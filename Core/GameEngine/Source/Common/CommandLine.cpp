@@ -35,7 +35,6 @@
 #include "GameClient/GameText.h"
 #include "GameNetwork/NetworkDefs.h"
 #include "GameNetwork/NetworkAutoStart.h"
-#include "WWLib/trim.h"
 
 #include <errno.h>
 #include <limits.h>
@@ -1403,6 +1402,7 @@ static CommandLineParam paramsForStartup[] =
 	// TheSuperHackers @feature L3-M 12/12/2026 Repeat -mod for each BIG file or folder. Earlier mods take priority.
 	{ "-mod", parseMod },
 #if defined(RTS_DEBUG)
+	// TheSuperHackers @feature bobtista 10/08/2026 Automate network match startup for multi-instance testing.
 	{ "-autoNetworkMode", parseAutoNetworkMode },
 #endif
 };
