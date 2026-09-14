@@ -38,7 +38,6 @@
 #include "GameClient/GameText.h"
 #include "GameNetwork/NetworkDefs.h"
 #include "GameNetwork/NetworkAutoStart.h"
-#include "WWLib/trim.h"
 
 
 
@@ -1319,6 +1318,7 @@ static CommandLineParam paramsForStartup[] =
 	// In Zero Hour, the Generals InstallPath registry folder loads after them. Relative paths are resolved from the working directory.
 	{ "-dataDir", parseDataDir },
 #if defined(RTS_DEBUG)
+	// TheSuperHackers @feature bobtista 10/08/2026 Automate network match startup for multi-instance testing.
 	{ "-autoNetworkMode", parseAutoNetworkMode },
 #endif
 };
