@@ -1062,6 +1062,24 @@ void WorldHeightMapEdit::blendTile(Int xIndex, Int yIndex, Int srcXIndex, Int sr
 	blendSpecificTiles(xIndex, yIndex, srcXIndex, srcYIndex, curTileNdx, blendTileNdx, false, edgeClass);
 }
 
+/*Return the index of an existing blend description in m_blendedTiles[], or -1*/
+Int WorldHeightMapEdit::findBlendTile(const TBlendTileInfo *pBlendInfo) const
+{
+	// Make a quick scan through the blended tiles, and see if we already got this one.
+	int k;
+	for (k=1; k<m_numBlendedTiles; k++) {
+		const TBlendTileInfo *curInfo = &m_blendedTiles[k];
+		#define MATCH(x) (curInfo->x==pBlendInfo->x)
+		if (MATCH(blendNdx) && MATCH(horiz) && MATCH(vert) && MATCH(rightDiagonal) &&
+				MATCH(leftDiagonal) && MATCH(longDiagonal) && MATCH(inverted) && MATCH(customBlendEdgeClass)) {
+			// got a match.
+			return k;
+		}
+		#undef MATCH
+	}
+	return -1;
+}
+
 /*Allocate a new blend description or return existing one out of m_blendedTiles[] and increment m_numBlendedTiles*/
 Int WorldHeightMapEdit::findOrCreateBlendTile(TBlendTileInfo *pBlendInfo)
 {
@@ -1072,17 +1090,9 @@ Int WorldHeightMapEdit::findOrCreateBlendTile(TBlendTileInfo *pBlendInfo)
 	if (pBlendTile == nullptr) {
 		return(-1);
 	}
-	// Make a quick scan through the blended tiles, and see if we already got this one.
-	int k;
-	for (k=1; k<m_numBlendedTiles; k++) {
-		TBlendTileInfo *curInfo = &m_blendedTiles[k];
-		#define MATCH(x) (curInfo->x==pBlendInfo->x)
-		if (MATCH(blendNdx) && MATCH(horiz) && MATCH(vert) && MATCH(rightDiagonal) &&
-				MATCH(leftDiagonal) && MATCH(longDiagonal) && MATCH(inverted) && MATCH(customBlendEdgeClass)) {
-			// got a match.
-			return k;
-		}
-		#undef MATCH
+	Int existingNdx = findBlendTile(pBlendInfo);
+	if (existingNdx >= 0) {
+		return existingNdx;
 	}
 
 	if (m_numBlendedTiles>=NUM_BLEND_TILES) {
@@ -1096,6 +1106,27 @@ Int WorldHeightMapEdit::findOrCreateBlendTile(TBlendTileInfo *pBlendInfo)
 	return(newNdx);
 
 }
+
+/*Find or create two blend descriptions out of m_blendedTiles[], or none of them when they do not both fit*/
+Bool WorldHeightMapEdit::findOrCreateBlendTiles(TBlendTileInfo *pBlendInfo1, TBlendTileInfo *pBlendInfo2, Short *pNdx1, Short *pNdx2)
+{
+	if (m_sourceTiles[pBlendInfo1->blendNdx>>2] == nullptr || m_sourceTiles[pBlendInfo2->blendNdx>>2] == nullptr) {
+		return false;
+	}
+	Int numNewTiles = 0;
+	if (findBlendTile(pBlendInfo1) < 0)
+		numNewTiles++;
+	if (findBlendTile(pBlendInfo2) < 0)
+		numNewTiles++;
+	if (m_numBlendedTiles + numNewTiles > NUM_BLEND_TILES) {
+		m_warnTooManyBlend = true;
+		return false;  // out of new tiles
+	}
+	*pNdx1 = findOrCreateBlendTile(pBlendInfo1);
+	*pNdx2 = findOrCreateBlendTile(pBlendInfo2);
+	return true;
+}
+
 /*Blend blendTileNdx over curTileNdx. Blend from srcIndex to Index coordinates.
 Updates m_blendTileNdxes[] for this coordinate with index into m_blendedTiles[]*/
 void WorldHeightMapEdit::blendSpecificTiles(Int xIndex, Int yIndex, Int srcXIndex, Int srcYIndex,
@@ -1174,25 +1205,29 @@ void WorldHeightMapEdit::blendSpecificTiles(Int xIndex, Int yIndex, Int srcXInde
 	if (baseBlendInfo && baseBlendInfo->blendNdx == blendTileNdx)
 		return;
 
-	Short newNdx = findOrCreateBlendTile(&blendInfo);
+	Short newNdx = -1;
+	Short newBaseNdx = m_blendTileNdxes[ndx];
+	//force the primary layer to flip if the extra blend layer needs flip.
+	//we only do this on vertical/horizontal base blends because they work in either flip cases.
+	if (baseBlendInfo && flipped && !baseIsDiagonal)
+	{
+		//Find a new tile so as not to affect other cells using the base one.
+		TBlendTileInfo tempBlendTileInfo=*baseBlendInfo;
+		tempBlendTileInfo.inverted |= FLIPPED_MASK;
+		// TheSuperHackers @bugfix Get both tiles or none, so the base layer never gets an invalid tile when the table is full.
+		findOrCreateBlendTiles(&blendInfo, &tempBlendTileInfo, &newNdx, &newBaseNdx);
+	}
+	else
+		newNdx = findOrCreateBlendTile(&blendInfo);
+
 	if (newNdx >= 0) {
-		Int ndx = (yIndex*m_width)+xIndex;
 		m_tileNdxes[ndx] = curTileNdx;
-		if (TheGlobalData->m_use3WayTerrainBlends && m_blendTileNdxes[ndx] != 0)
+		if (baseBlendInfo)
 		{
 			//this tile already has a blend applied to it.  So we put the new blend into the
 			//secondary layer.
 			m_extraBlendTileNdxes[ndx]=newNdx;
-			//force the primary layer to flip if the extra blend layer needs flip.
-			//we only do this on vertical/horizontal base blends because they work in either flip cases.
-			if (flipped && !baseIsDiagonal)
-			{
-				//Find a new tile so as not to affect other cells using the base one.
-				TBlendTileInfo tempBlendTileInfo=m_blendedTiles[m_blendTileNdxes[ndx]];
-				tempBlendTileInfo.inverted |= FLIPPED_MASK;
-				Short newNdx = findOrCreateBlendTile(&tempBlendTileInfo);
-				m_blendTileNdxes[ndx] = newNdx;	//remap this tile to use a new one.
-			}
+			m_blendTileNdxes[ndx] = newBaseNdx;	//remap this tile to use a new one.
 		}
 		else
 			m_blendTileNdxes[ndx] = newNdx;
