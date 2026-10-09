@@ -241,6 +241,128 @@ void Non_Fatal_Log_DX8_ErrorCode(unsigned res,const char * file,int line)
 	WWDEBUG_SAY(("DX8 Error: %s (0x%08X), File: %s, Line: %d",Get_DX8_Error_Code_Name(res),res,file,line));
 }
 
+static bool Get_Supported_Texture_Format(WW3DFormat& format, bool rendertarget)
+{
+	const DX8Caps* caps=DX8Wrapper::Get_Current_Caps();
+	while (!(rendertarget ? caps->Support_Render_To_Texture_Format(format) : caps->Support_Texture_Format(format)))
+	{
+		switch (format)
+		{
+		case WW3D_FORMAT_R8G8B8:
+			format=WW3D_FORMAT_X8R8G8B8;
+			break;
+		case WW3D_FORMAT_X1R5G5B5:
+		case WW3D_FORMAT_R3G3B2:
+		case WW3D_FORMAT_X4R4G4B4:
+			format=WW3D_FORMAT_R5G6B5;
+			break;
+		case WW3D_FORMAT_A4L4:
+			format=WW3D_FORMAT_A4R4G4B4;
+			break;
+		case WW3D_FORMAT_X8L8V8U8:
+			format=WW3D_FORMAT_L6V5U5;
+			break;
+		case WW3D_FORMAT_A8:
+		case WW3D_FORMAT_A8R3G3B2:
+		case WW3D_FORMAT_A8P8:
+		case WW3D_FORMAT_P8:
+		case WW3D_FORMAT_A8L8:
+		case WW3D_FORMAT_DXT1:
+		case WW3D_FORMAT_DXT2:
+		case WW3D_FORMAT_DXT3:
+		case WW3D_FORMAT_DXT4:
+		case WW3D_FORMAT_DXT5:
+			format=WW3D_FORMAT_A8R8G8B8;
+			break;
+		default:
+			return false;
+		}
+	}
+	return true;
+}
+
+static void Get_Supported_Texture_Size(unsigned& size, unsigned max_size, bool pow2, WW3DFormat format)
+{
+	if (pow2)
+	{
+		size=std::bit_ceil(size);
+	}
+	size=MIN(size,max_size);
+
+	switch (format)
+	{
+	case WW3D_FORMAT_DXT1:
+	case WW3D_FORMAT_DXT2:
+	case WW3D_FORMAT_DXT3:
+	case WW3D_FORMAT_DXT4:
+	case WW3D_FORMAT_DXT5:
+		size=(size+3)&~3u;
+		break;
+	default:
+		break;
+	}
+}
+
+static unsigned Get_Supported_Mip_Level_Count(unsigned mip_level_count, unsigned size)
+{
+	unsigned max_level_count=1;
+	while (size>1)
+	{
+		size>>=1;
+		++max_level_count;
+	}
+	if (mip_level_count==0 || mip_level_count>max_level_count)
+	{
+		return max_level_count;
+	}
+	return mip_level_count;
+}
+
+static HRESULT Create_D3D_Texture(unsigned width, unsigned height, unsigned mip_level_count, DWORD usage, WW3DFormat format, D3DPOOL pool, IDirect3DTexture8** texture)
+{
+	const D3DCAPS8& caps=DX8Wrapper::Get_Current_Caps()->Get_DX8_Caps();
+	if (!Get_Supported_Texture_Format(format,usage==D3DUSAGE_RENDERTARGET))
+	{
+		return D3DERR_NOTAVAILABLE;
+	}
+	const bool pow2=(caps.TextureCaps&D3DPTEXTURECAPS_POW2)!=0;
+	Get_Supported_Texture_Size(width,caps.MaxTextureWidth,pow2,format);
+	Get_Supported_Texture_Size(height,caps.MaxTextureHeight,pow2,format);
+	if (caps.TextureCaps&D3DPTEXTURECAPS_SQUAREONLY)
+	{
+		width=height=MAX(width,height);
+	}
+	mip_level_count=Get_Supported_Mip_Level_Count(mip_level_count,MAX(width,height));
+	return DX8Wrapper::_Get_D3D_Device8()->CreateTexture(width,height,mip_level_count,usage,WW3DFormat_To_D3DFormat(format),pool,texture);
+}
+
+static HRESULT Create_D3D_Cube_Texture(unsigned size, unsigned mip_level_count, DWORD usage, WW3DFormat format, D3DPOOL pool, IDirect3DCubeTexture8** texture)
+{
+	const D3DCAPS8& caps=DX8Wrapper::Get_Current_Caps()->Get_DX8_Caps();
+	if (!Get_Supported_Texture_Format(format,usage==D3DUSAGE_RENDERTARGET))
+	{
+		return D3DERR_NOTAVAILABLE;
+	}
+	Get_Supported_Texture_Size(size,caps.MaxTextureWidth,(caps.TextureCaps&D3DPTEXTURECAPS_CUBEMAP_POW2)!=0,format);
+	mip_level_count=Get_Supported_Mip_Level_Count(mip_level_count,size);
+	return DX8Wrapper::_Get_D3D_Device8()->CreateCubeTexture(size,mip_level_count,usage,WW3DFormat_To_D3DFormat(format),pool,texture);
+}
+
+static HRESULT Create_D3D_Volume_Texture(unsigned width, unsigned height, unsigned depth, unsigned mip_level_count, WW3DFormat format, D3DPOOL pool, IDirect3DVolumeTexture8** texture)
+{
+	const D3DCAPS8& caps=DX8Wrapper::Get_Current_Caps()->Get_DX8_Caps();
+	if (!Get_Supported_Texture_Format(format,false))
+	{
+		return D3DERR_NOTAVAILABLE;
+	}
+	const bool pow2=(caps.TextureCaps&D3DPTEXTURECAPS_VOLUMEMAP_POW2)!=0;
+	Get_Supported_Texture_Size(width,caps.MaxVolumeExtent,pow2,format);
+	Get_Supported_Texture_Size(height,caps.MaxVolumeExtent,pow2,format);
+	Get_Supported_Texture_Size(depth,caps.MaxVolumeExtent,pow2,WW3D_FORMAT_UNKNOWN);
+	mip_level_count=Get_Supported_Mip_Level_Count(mip_level_count,MAX(MAX(width,height),depth));
+	return DX8Wrapper::_Get_D3D_Device8()->CreateVolumeTexture(width,height,depth,mip_level_count,0,WW3DFormat_To_D3DFormat(format),pool,texture);
+}
+
 // TheSuperHackers @info helmutbuhler 14/04/2025
 // Helper function that moves x and y such that the inner rect fits into the outer rect.
 // If the inner rect already is in the outer rect, then this does nothing.
@@ -2341,15 +2463,7 @@ IDirect3DTexture8 * DX8Wrapper::_Create_DX8_Texture
 	// Render target may return NOTAVAILABLE, in
 	// which case we return null.
 	if (rendertarget) {
-		unsigned ret=D3DXCreateTexture(
-			DX8Wrapper::_Get_D3D_Device8(),
-			width,
-			height,
-			mip_level_count,
-			D3DUSAGE_RENDERTARGET,
-			WW3DFormat_To_D3DFormat(format),
-			pool,
-			&texture);
+		unsigned ret=Create_D3D_Texture(width,height,mip_level_count,D3DUSAGE_RENDERTARGET,format,pool,&texture);
 
 		if (ret==D3DERR_NOTAVAILABLE) {
 			Non_Fatal_Log_DX8_ErrorCode(ret,__FILE__,__LINE__);
@@ -2365,15 +2479,7 @@ IDirect3DTexture8 * DX8Wrapper::_Create_DX8_Texture
 			// Invalidate the mesh cache
 			WW3D::_Invalidate_Mesh_Cache();
 
-			ret=D3DXCreateTexture(
-				DX8Wrapper::_Get_D3D_Device8(),
-				width,
-				height,
-				mip_level_count,
-				D3DUSAGE_RENDERTARGET,
-				WW3DFormat_To_D3DFormat(format),
-				pool,
-				&texture);
+			ret=Create_D3D_Texture(width,height,mip_level_count,D3DUSAGE_RENDERTARGET,format,pool,&texture);
 
 			if (SUCCEEDED(ret)) {
 				WWDEBUG_SAY(("...Render target creation successful."));
@@ -2396,15 +2502,7 @@ IDirect3DTexture8 * DX8Wrapper::_Create_DX8_Texture
 	// We should never run out of video memory when allocating a non-rendertarget texture.
 	// However, it seems to happen sometimes when there are a lot of textures in memory and so
 	// if it happens we'll release assets and try again (anything is better than crashing).
-	unsigned ret=D3DXCreateTexture(
-		DX8Wrapper::_Get_D3D_Device8(),
-		width,
-		height,
-		mip_level_count,
-		0,
-		WW3DFormat_To_D3DFormat(format),
-		pool,
-		&texture);
+	unsigned ret=Create_D3D_Texture(width,height,mip_level_count,0,format,pool,&texture);
 
 	// If ran out of texture ram, try invalidating some textures and mesh cache.
 	if (ret==D3DERR_OUTOFVIDEOMEMORY) {
@@ -2415,15 +2513,7 @@ IDirect3DTexture8 * DX8Wrapper::_Create_DX8_Texture
 		// Invalidate the mesh cache
 		WW3D::_Invalidate_Mesh_Cache();
 
-		ret=D3DXCreateTexture(
-			DX8Wrapper::_Get_D3D_Device8(),
-			width,
-			height,
-			mip_level_count,
-			0,
-			WW3DFormat_To_D3DFormat(format),
-			pool,
-			&texture);
+		ret=Create_D3D_Texture(width,height,mip_level_count,0,format,pool,&texture);
 		if (SUCCEEDED(ret)) {
 			WWDEBUG_SAY(("...Texture creation successful."));
 		}
@@ -2583,16 +2673,7 @@ IDirect3DCubeTexture8* DX8Wrapper::_Create_DX8_Cube_Texture
 	// which case we return null.
 	if (rendertarget)
 	{
-		unsigned ret=D3DXCreateCubeTexture
-		(
-			DX8Wrapper::_Get_D3D_Device8(),
-			width,
-			mip_level_count,
-			D3DUSAGE_RENDERTARGET,
-			WW3DFormat_To_D3DFormat(format),
-			pool,
-			&texture
-		);
+		unsigned ret=Create_D3D_Cube_Texture(width,mip_level_count,D3DUSAGE_RENDERTARGET,format,pool,&texture);
 
 		if (ret==D3DERR_NOTAVAILABLE)
 		{
@@ -2610,16 +2691,7 @@ IDirect3DCubeTexture8* DX8Wrapper::_Create_DX8_Cube_Texture
 			// Invalidate the mesh cache
 			WW3D::_Invalidate_Mesh_Cache();
 
-			ret=D3DXCreateCubeTexture
-			(
-				DX8Wrapper::_Get_D3D_Device8(),
-				width,
-				mip_level_count,
-				D3DUSAGE_RENDERTARGET,
-				WW3DFormat_To_D3DFormat(format),
-				pool,
-				&texture
-			);
+			ret=Create_D3D_Cube_Texture(width,mip_level_count,D3DUSAGE_RENDERTARGET,format,pool,&texture);
 
 			if (SUCCEEDED(ret))
 			{
@@ -2645,16 +2717,7 @@ IDirect3DCubeTexture8* DX8Wrapper::_Create_DX8_Cube_Texture
 	// We should never run out of video memory when allocating a non-rendertarget texture.
 	// However, it seems to happen sometimes when there are a lot of textures in memory and so
 	// if it happens we'll release assets and try again (anything is better than crashing).
-	unsigned ret=D3DXCreateCubeTexture
-	(
-		DX8Wrapper::_Get_D3D_Device8(),
-		width,
-		mip_level_count,
-		0,
-		WW3DFormat_To_D3DFormat(format),
-		pool,
-		&texture
-	);
+	unsigned ret=Create_D3D_Cube_Texture(width,mip_level_count,0,format,pool,&texture);
 
 	// If ran out of texture ram, try invalidating some textures and mesh cache.
 	if (ret==D3DERR_OUTOFVIDEOMEMORY)
@@ -2666,16 +2729,7 @@ IDirect3DCubeTexture8* DX8Wrapper::_Create_DX8_Cube_Texture
 		// Invalidate the mesh cache
 		WW3D::_Invalidate_Mesh_Cache();
 
-		ret=D3DXCreateCubeTexture
-		(
-			DX8Wrapper::_Get_D3D_Device8(),
-			width,
-			mip_level_count,
-			0,
-			WW3DFormat_To_D3DFormat(format),
-			pool,
-			&texture
-		);
+		ret=Create_D3D_Cube_Texture(width,mip_level_count,0,format,pool,&texture);
 		if (SUCCEEDED(ret))
 		{
 			WWDEBUG_SAY(("...Texture creation successful."));
@@ -2720,18 +2774,7 @@ IDirect3DVolumeTexture8* DX8Wrapper::_Create_DX8_Volume_Texture
 	// We should never run out of video memory when allocating a non-rendertarget texture.
 	// However, it seems to happen sometimes when there are a lot of textures in memory and so
 	// if it happens we'll release assets and try again (anything is better than crashing).
-	unsigned ret=D3DXCreateVolumeTexture
-	(
-		DX8Wrapper::_Get_D3D_Device8(),
-		width,
-		height,
-		depth,
-		mip_level_count,
-		0,
-		WW3DFormat_To_D3DFormat(format),
-		pool,
-		&texture
-	);
+	unsigned ret=Create_D3D_Volume_Texture(width,height,depth,mip_level_count,format,pool,&texture);
 
 	// If ran out of texture ram, try invalidating some textures and mesh cache.
 	if (ret==D3DERR_OUTOFVIDEOMEMORY)
@@ -2743,18 +2786,7 @@ IDirect3DVolumeTexture8* DX8Wrapper::_Create_DX8_Volume_Texture
 		// Invalidate the mesh cache
 		WW3D::_Invalidate_Mesh_Cache();
 
-		ret=D3DXCreateVolumeTexture
-		(
-			DX8Wrapper::_Get_D3D_Device8(),
-			width,
-			height,
-			depth,
-			mip_level_count,
-			0,
-			WW3DFormat_To_D3DFormat(format),
-			pool,
-			&texture
-		);
+		ret=Create_D3D_Volume_Texture(width,height,depth,mip_level_count,format,pool,&texture);
 		if (SUCCEEDED(ret))
 		{
 			WWDEBUG_SAY(("...Texture creation successful."));
