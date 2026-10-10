@@ -187,11 +187,11 @@ class GameTextManager : public GameTextInterface
 
 		void						stripSpaces ( WideChar *string );
 		void						removeLeadingAndTrailing ( Char *m_buffer );
-		void						readToEndOfQuote( File *file, Char *in, Char *out, Char *wavefile, Int maxBufLen );
+		Bool						readToEndOfQuote( File *file, Char *in, Char *out, Char *wavefile, Int maxBufLen );
 		void						reverseWord ( Char *file, Char *lp );
 		void						translateCopy( WideChar *outbuf, Char *inbuf );
 		Bool						getCSFInfo( const Char *filename, LanguageID& language );
-		Bool						parseCSF( const Char *filename, StringInfoVec& out );
+		Bool						parseCSF( const Char *filename, StringInfoVec& out, Bool strictCounts );
 		Bool						parseStringFile( const char *filename, StringInfoVec& out, Bool filterLanguage );
 		Bool						readLine( char *buffer, Int max, File *file );
 		Char						readChar( File *file );
@@ -309,7 +309,7 @@ void GameTextManager::init()
 	if ( !m_useStringFile || !parseStringFile( g_strFile, merged, FALSE ) )
 	{
 		merged.clear();
-		if ( !getCSFInfo( csfFile.str(), m_language ) || !parseCSF( csfFile.str(), merged ) )
+		if ( !getCSFInfo( csfFile.str(), m_language ) || !parseCSF( csfFile.str(), merged, FALSE ) )
 		{
 			return;
 		}
@@ -479,7 +479,7 @@ void GameTextManager::removeLeadingAndTrailing ( Char *buffer )
 // GameTextManager::readToEndOfQuote
 //============================================================================
 
-void GameTextManager::readToEndOfQuote( File *file, Char *in, Char *out, Char *wavefile, Int maxBufLen )
+Bool GameTextManager::readToEndOfQuote( File *file, Char *in, Char *out, Char *wavefile, Int maxBufLen )
 {
 	Int slash = FALSE;
 	Int state = 0;
@@ -488,8 +488,11 @@ void GameTextManager::readToEndOfQuote( File *file, Char *in, Char *out, Char *w
 	Int ccount = 0;
 	Int len = 0;
 	Int done = FALSE;
+	Bool closed = FALSE;
+	// Room for the 'e' suffix and the terminator.
+	const Int maxWaveLen = maxBufLen - 2;
 
-	while ( maxBufLen )
+	while ( maxBufLen > 1 )
 	{
 		// get next Char
 
@@ -506,9 +509,11 @@ void GameTextManager::readToEndOfQuote( File *file, Char *in, Char *out, Char *w
 			ch = readChar ( file );
 		}
 
-		if ( ch == EOF )
+		if ( ch == 0 )
 		{
-			return ;
+			*out = 0;
+			*wavefile = 0;
+			return FALSE;
 		}
 
 		if ( ch == '\n' )
@@ -528,6 +533,7 @@ void GameTextManager::readToEndOfQuote( File *file, Char *in, Char *out, Char *w
 		}
 		else if ( ch == '"' && !slash )
 		{
+			closed = TRUE;
 			break; // done
 		}
 		else
@@ -546,6 +552,12 @@ void GameTextManager::readToEndOfQuote( File *file, Char *in, Char *out, Char *w
 
 	*out = 0;
 
+	if ( !closed )
+	{
+		*wavefile = 0;
+		return FALSE;
+	}
+
 	while ( !done )
 	{
 		// get next Char
@@ -563,7 +575,7 @@ void GameTextManager::readToEndOfQuote( File *file, Char *in, Char *out, Char *w
 			ch = readChar ( file );
 		}
 
-		if ( ch == '\n' || ch == EOF )
+		if ( ch == '\n' || ch == 0 )
 		{
 			break;
 		}
@@ -582,6 +594,11 @@ void GameTextManager::readToEndOfQuote( File *file, Char *in, Char *out, Char *w
 			case 1:
 				if ( ( ch >= 'a' && ch <= 'z') || ( ch >= 'A' && ch <='Z') || (ch >= '0' && ch <= '9') || ch == '_' )
 				{
+					if ( len >= maxWaveLen )
+					{
+						*wavefile = 0;
+						return FALSE;
+					}
 					*wavefile++ = ch;
 					len++;
 					break;
@@ -604,6 +621,7 @@ void GameTextManager::readToEndOfQuote( File *file, Char *in, Char *out, Char *w
 		}
 	}
 
+	return TRUE;
 }
 
 
@@ -816,13 +834,15 @@ Bool GameTextManager::getCSFInfo( const Char *filename, LanguageID& language )
 // GameTextManager::parseCSF
 //============================================================================
 
-Bool GameTextManager::parseCSF( const Char *filename, StringInfoVec& out )
+Bool GameTextManager::parseCSF( const Char *filename, StringInfoVec& out, Bool strictCounts )
 {
 	File *file;
 	Int id;
 	Int len;
 	Int listCount = 0;
+	Int stringCount = 0;
 	Bool ok = FALSE;
+	Bool headerCountsValid;
 	CSFHeader header;
 
 	file = TheFileSystem->openFile(filename, File::READ | File::BINARY);
@@ -834,18 +854,30 @@ Bool GameTextManager::parseCSF( const Char *filename, StringInfoVec& out )
 
 	if (  file->read ( &header, sizeof ( CSFHeader)) != sizeof ( CSFHeader) )
 	{
-		return FALSE;
+		goto quit;
 	}
 
-	if ( header.id != CSF_ID )
+	// A label record is at least 12 bytes.
+	headerCountsValid = header.num_labels >= 0 && header.num_labels <= file->size() / 12 && header.num_strings >= 0;
+
+	// The game's own string file only needs readable records, because the original game never checked the header counts.
+	if ( header.id != CSF_ID || ( strictCounts && !headerCountsValid ) )
 	{
 		goto quit;
 	}
 
-	out.reserve( header.num_labels );
-
-	while( file->read ( &id, sizeof (id)) == sizeof ( id) )
+	if ( headerCountsValid )
 	{
+		out.reserve( header.num_labels );
+	}
+
+	while ( TRUE )
+	{
+		Int bytesRead = file->read( &id, sizeof(id) );
+		if ( bytesRead == 0 )
+			break;
+		if ( bytesRead != sizeof(id) )
+			goto quit;
 		Int num;
 		Int num_strings;
 		StringInfo info;
@@ -855,13 +887,28 @@ Bool GameTextManager::parseCSF( const Char *filename, StringInfoVec& out )
 			goto quit;
 		}
 
-		file->read ( &num_strings, sizeof ( Int ) );
+		if ( file->read ( &num_strings, sizeof ( Int ) ) != (Int)(sizeof ( Int )) ||
+			num_strings < 0 || ( strictCounts && num_strings > header.num_strings - stringCount ) )
+		{
+			goto quit;
+		}
 
-		file->read ( &len, sizeof ( Int ) );
+		if ( file->read ( &len, sizeof ( Int ) ) != (Int)(sizeof ( Int )) )
+		{
+			goto quit;
+		}
+
+		if ( len < 0 || len >= MAX_UITEXT_LENGTH )
+		{
+			goto quit;
+		}
 
 		if ( len )
 		{
-			file->read ( m_buffer, len );
+			if ( file->read ( m_buffer, len ) != (Int)(len) )
+			{
+				goto quit;
+			}
 		}
 
 		m_buffer[len] = 0;
@@ -877,18 +924,32 @@ Bool GameTextManager::parseCSF( const Char *filename, StringInfoVec& out )
 
 		while ( num < num_strings )
 		{
-			file->read ( &id, sizeof ( Int ) );
+			if ( file->read ( &id, sizeof ( Int ) ) != (Int)(sizeof ( Int )) )
+			{
+				goto quit;
+			}
 
 			if ( id != CSF_STRING && id != CSF_STRINGWITHWAVE )
 			{
 				goto quit;
 			}
 
-			file->read ( &len, sizeof ( Int ) );
+			if ( file->read ( &len, sizeof ( Int ) ) != (Int)(sizeof ( Int )) )
+			{
+				goto quit;
+			}
+
+			if ( len < 0 || len >= MAX_UITEXT_LENGTH*2 )
+			{
+				goto quit;
+			}
 
 			if ( len )
 			{
-				file->read ( m_tbuffer, len*sizeof(WideChar) );
+				if ( file->read ( m_tbuffer, len*sizeof(WideChar) ) != (Int)(len*sizeof(WideChar)) )
+				{
+					goto quit;
+				}
 			}
 
 			if ( num == 0 )
@@ -914,10 +975,20 @@ Bool GameTextManager::parseCSF( const Char *filename, StringInfoVec& out )
 
 			if ( id == CSF_STRINGWITHWAVE )
 			{
-				file->read ( &len, sizeof ( Int ) );
+				if ( file->read ( &len, sizeof ( Int ) ) != (Int)(sizeof ( Int )) )
+				{
+					goto quit;
+				}
+				if ( len < 0 || len >= MAX_UITEXT_LENGTH )
+				{
+					goto quit;
+				}
 				if ( len )
 				{
-					file->read ( m_buffer, len );
+					if ( file->read ( m_buffer, len ) != (Int)(len) )
+					{
+						goto quit;
+					}
 				}
 				m_buffer[len] = 0;
 
@@ -934,9 +1005,16 @@ Bool GameTextManager::parseCSF( const Char *filename, StringInfoVec& out )
 
 		out.push_back( info );
 		listCount++;
+		stringCount += num_strings;
 	}
 
 	ok = TRUE;
+	if ( listCount != (Int)header.num_labels || stringCount != header.num_strings )
+	{
+		DEBUG_LOG(("GameText: '%s' header says %d labels and %d strings, file has %d and %d",
+			filename, (Int)header.num_labels, (Int)header.num_strings, listCount, stringCount));
+		ok = !strictCounts;
+	}
 
 quit:
 
@@ -967,9 +1045,15 @@ Bool GameTextManager::parseStringFile( const char *filename, StringInfoVec& out,
 		Int len;
 		StringInfo info;
 
-		if( !readLine( m_buffer, MAX_UITEXT_LENGTH, file ))
+		if( !readLine( m_buffer, sizeof(m_buffer)-1, file ))
 		{
 			break;
+		}
+
+		if ( strlen( m_buffer ) >= sizeof(m_buffer)-1 )
+		{
+			ok = FALSE;
+			goto quit;
 		}
 
 		removeLeadingAndTrailing ( m_buffer );
@@ -999,9 +1083,15 @@ Bool GameTextManager::parseStringFile( const char *filename, StringInfoVec& out,
 		Bool readString = FALSE;
 		while( ok )
 		{
-			if (!readLine ( m_buffer, sizeof(m_buffer)-1, file ))
+			if (!readLine ( m_buffer, sizeof(m_buffer)-2, file ))
 			{
 				DEBUG_CRASH (("Unexpected end of string file"));
+				ok = FALSE;
+				goto quit;
+			}
+
+			if ( strlen( m_buffer ) >= sizeof(m_buffer)-2 )
+			{
 				ok = FALSE;
 				goto quit;
 			}
@@ -1013,7 +1103,11 @@ Bool GameTextManager::parseStringFile( const char *filename, StringInfoVec& out,
 				len = strlen(m_buffer);
 				m_buffer[ len ] = '\n';
 				m_buffer[ len+1] = 0;
-				readToEndOfQuote( file, &m_buffer[1], m_buffer2, m_buffer3, MAX_UITEXT_LENGTH );
+				if ( !readToEndOfQuote( file, &m_buffer[1], m_buffer2, m_buffer3, MAX_UITEXT_LENGTH ) )
+				{
+					ok = FALSE;
+					goto quit;
+				}
 
 				if ( readString )
 				{
@@ -1041,6 +1135,12 @@ Bool GameTextManager::parseStringFile( const char *filename, StringInfoVec& out,
 			}
 		}
 
+		if ( !readString )
+		{
+			DEBUG_LOG(("String label '%s' has no string, skipping", info.label.str()));
+			continue;
+		}
+
 		out.push_back( info );
 	}
 
@@ -1059,7 +1159,10 @@ quit:
 void GameTextManager::initMapStringFile( const AsciiString& filename )
 {
 	StringInfoVec parsed;
-	parseStringFile( filename.str(), parsed, TRUE );
+	if ( !parseStringFile( filename.str(), parsed, TRUE ) )
+	{
+		parsed.clear();
+	}
 
 	m_mapTextCount = (Int)parsed.size();
 	m_mapStringInfo = NEW StringInfo[m_mapTextCount];
