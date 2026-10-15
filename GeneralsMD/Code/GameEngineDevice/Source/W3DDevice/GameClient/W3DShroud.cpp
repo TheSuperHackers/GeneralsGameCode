@@ -781,22 +781,27 @@ void W3DShroud::applyFogSnap()
 }
 
 //-----------------------------------------------------------------------------
-Bool W3DShroud::isFadingAt(Real worldX, Real worldY, Real radius) const
+Bool W3DShroud::isClearAt(Real worldX, Real worldY, Real radius) const
 {
-	if (!m_fogFading || !TheGlobalData->m_shroudInterpolation)
+	if (!m_currentFogData)
+	{
+		return TRUE;
+	}
+
+	const W3DShroudLevel clearLevel = (W3DShroudLevel)TheGlobalData->m_clearAlpha;
+
+	const Real margin = m_shroudFilter == TextureFilterClass::FILTER_TYPE_NONE ? 0.0f : 0.5f;
+	Int minX = REAL_TO_INT_FLOOR((worldX - radius) / m_cellWidth - margin);
+	Int minY = REAL_TO_INT_FLOOR((worldY - radius) / m_cellHeight - margin);
+	Int maxX = REAL_TO_INT_FLOOR((worldX + radius) / m_cellWidth + margin);
+	Int maxY = REAL_TO_INT_FLOOR((worldY + radius) / m_cellHeight + margin);
+
+	if (margin > 0.0f && m_boderShroudLevel < clearLevel &&
+		(minX < 0 || minY < 0 || maxX >= m_numCellsX || maxY >= m_numCellsY))
 	{
 		return FALSE;
 	}
 
-	if (!m_finalFogData || !m_currentFogData)
-	{
-		return FALSE;
-	}
-
-	Int minX = REAL_TO_INT_FLOOR((worldX - radius) / m_cellWidth);
-	Int minY = REAL_TO_INT_FLOOR((worldY - radius) / m_cellHeight);
-	Int maxX = REAL_TO_INT_FLOOR((worldX + radius) / m_cellWidth);
-	Int maxY = REAL_TO_INT_FLOOR((worldY + radius) / m_cellHeight);
 	if (minX < 0)
 		minX = 0;
 	if (minY < 0)
@@ -811,13 +816,13 @@ Bool W3DShroud::isFadingAt(Real worldX, Real worldY, Real radius) const
 		const Int row = y*m_numCellsX;
 		for (Int x = minX; x <= maxX; ++x)
 		{
-			if (m_currentFogData[row + x] != m_finalFogData[row + x])
+			if (m_currentFogData[row + x] < clearLevel)
 			{
-				return TRUE;
+				return FALSE;
 			}
 		}
 	}
-	return FALSE;
+	return TRUE;
 }
 
 //-----------------------------------------------------------------------------
