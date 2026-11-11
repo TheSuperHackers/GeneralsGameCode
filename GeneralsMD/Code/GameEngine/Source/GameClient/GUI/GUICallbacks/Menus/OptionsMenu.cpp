@@ -76,6 +76,7 @@
 
 #include "WW3D2/ww3d.h"
 #include "WW3D2/texturefilter.h"
+#include <Utility/bit_adapter.h>
 
 // This is for non-RC builds only!!!
 #define VERBOSE_VERSION L"Release"
@@ -1177,7 +1178,7 @@ void OptionsMenuInit( WindowLayout *layout, void *userData )
 	Int pos = 0;
 
 	// TheSuperHackers @info We are converting from human readable value to comboBox entry position
-	val = highestBit(val);
+	val = val > 0 ? std::bit_floor((UnsignedInt)val) : 0;
 
 	if (val == WW3D::MULTISAMPLE_MODE_NONE)
 		pos = OptionPreferences::AntiAliasingMode_OFF;

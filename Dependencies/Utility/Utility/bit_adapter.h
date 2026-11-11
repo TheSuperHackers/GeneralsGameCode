@@ -16,8 +16,9 @@
 **	along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-// This file provides std::bit_cast and std::bit_ceil. VC6 has no <bit> header and gets fallback functions: bit_cast
-// copies the bytes with memcpy, and bit_ceil doubles 1 until it reaches the value.
+// This file provides std::bit_cast, std::bit_ceil and std::bit_floor. VC6 has no <bit> header and gets fallback
+// functions: bit_cast copies the bytes with memcpy, bit_ceil doubles 1 until it reaches the value, and bit_floor doubles
+// 1 once for each bit below the highest set bit.
 //
 // Use std::bit_cast to reinterpret the bits of a float as an integer or the other way around, instead of reading
 // the value through a pointer of the other type, which violates the strict aliasing rule.
@@ -26,7 +27,7 @@
 // - They are not constexpr.
 // - bit_cast does not check that the types are trivially copyable.
 // - bit_cast requires the destination type to be default constructible.
-// - bit_ceil does not check that the type is an unsigned integer.
+// - bit_ceil and bit_floor do not check that the type is an unsigned integer.
 
 #pragma once
 
@@ -50,6 +51,19 @@ inline T bit_ceil(T x)
 {
 	T result = 1;
 	while (result < x)
+		result <<= 1;
+
+	return result;
+}
+
+template <class T>
+inline T bit_floor(T x)
+{
+	if (x == 0)
+		return 0;
+
+	T result = 1;
+	while ((x >>= 1) != 0)
 		result <<= 1;
 
 	return result;

@@ -120,6 +120,7 @@
 #include "shdlib.h"
 #include "framgrab.h"
 #include "Lib/BaseType.h"
+#include <Utility/bit_adapter.h>
 
 
 const char* DAZZLE_INI_FILENAME="DAZZLE.INI";
@@ -777,7 +778,7 @@ void WW3D::Set_Texture_Filter(int texture_filter)
 void WW3D::Set_Anisotropy_Level(int level)
 {
 	level = clamp((int)TextureFilterClass::TEXTURE_FILTER_ANISOTROPIC_2X, level, (int)TextureFilterClass::TEXTURE_FILTER_ANISOTROPIC_16X);
-	level = highestBit(level);
+	level = std::bit_floor((unsigned int)level);
 
 	AnisotropyLevel = level;
 	TextureFilterClass::_Set_Max_Anisotropy((TextureFilterClass::AnisotropicFilterMode)AnisotropyLevel);
