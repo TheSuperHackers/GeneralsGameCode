@@ -3,7 +3,11 @@ set(COMRPESS_SRC
 )
 
 add_executable(core_compress WIN32)
-set_target_properties(core_compress PROPERTIES OUTPUT_NAME compress)
+
+set_target_file_info(core_compress
+    OUTPUT_NAME compress
+    DESCRIPTION "Compression Tool"
+)
 
 target_sources(core_compress PRIVATE ${COMRPESS_SRC})
 

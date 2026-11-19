@@ -194,6 +194,12 @@ set(WORLDBUILDER_SRC
 
 add_executable(g_worldbuilder WIN32)
 
+set_target_file_info(g_worldbuilder
+    OUTPUT_NAME WorldBuilderV${RTS_BUILD_OUTPUT_SUFFIX}
+    DESCRIPTION "World Builder"
+    RC_FILE res/WorldBuilder.rc
+)
+
 target_include_directories(g_worldbuilder PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}
     include
@@ -222,9 +228,6 @@ if(WIN32 OR "${CMAKE_SYSTEM}" MATCHES "Windows")
     target_link_options(g_worldbuilder PRIVATE /NODEFAULTLIB:libci.lib /NODEFAULTLIB:libc.lib)
 
     target_sources(g_worldbuilder PRIVATE res/WorldBuilder.rc)
-    set_target_properties(g_worldbuilder PROPERTIES OUTPUT_NAME "WorldBuilderV${RTS_BUILD_OUTPUT_SUFFIX}")
-else()
-    set_target_properties(g_worldbuilder PROPERTIES OUTPUT_NAME "worldbuilderv${RTS_BUILD_OUTPUT_SUFFIX}")
 endif()
 
 target_sources(g_worldbuilder PRIVATE ${WORLDBUILDER_SRC})
