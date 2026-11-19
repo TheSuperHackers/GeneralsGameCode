@@ -1,11 +1,12 @@
 add_executable(g_generals WIN32)
 
-# Use a binary name that doesn't conflict with original game.
-if("${CMAKE_SYSTEM}" MATCHES "Windows")
-    set_target_properties(g_generals PROPERTIES OUTPUT_NAME "generalsv${RTS_BUILD_OUTPUT_SUFFIX}")
-else()
-    set_target_properties(g_generals PROPERTIES OUTPUT_NAME "generalsv${RTS_BUILD_OUTPUT_SUFFIX}")
-endif()
+# Uses a binary name that does not conflict with the original game.
+set_target_file_info(g_generals
+    OUTPUT_NAME generalsv${RTS_BUILD_OUTPUT_SUFFIX}
+    DESCRIPTION "Game App"
+    RC_FILE RTS.RC
+    VERSION_HEADERS
+)
 
 target_link_libraries(g_generals PRIVATE
     comctl32
@@ -16,44 +17,12 @@ target_link_libraries(g_generals PRIVATE
     winmm
 )
 
-# TODO Originally referred to build host and user, replace with git info perhaps?
-file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/GeneratedVersion.h
-"#pragma once
-
-#define VERSION_LOCALBUILDNUM 0
-#define VERSION_BUILDUSER \"\"
-#define VERSION_BUILDLOC \"\"
-"
-)
-
-# Based on original binary values for these variables.
-if (IS_VS6_BUILD)
-file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/BuildVersion.h
-"#pragma once
-
-#define VERSION_MAJOR 1
-#define VERSION_MINOR 7
-#define VERSION_BUILDNUM 601
-"
-)
-else()
-file(WRITE ${CMAKE_CURRENT_BINARY_DIR}/BuildVersion.h
-"#pragma once
-
-#define VERSION_MAJOR 1
-#define VERSION_MINOR 8
-#define VERSION_BUILDNUM 601
-"
-)
-endif()
-
 if(MSVC)
     target_link_options(g_generals PRIVATE "/NODEFAULTLIB:libci.lib")
 endif()
 
 target_include_directories(g_generals PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}
-    ${CMAKE_CURRENT_BINARY_DIR}
     ${CMAKE_BINARY_DIR}/Code/Libraries
 )
 
