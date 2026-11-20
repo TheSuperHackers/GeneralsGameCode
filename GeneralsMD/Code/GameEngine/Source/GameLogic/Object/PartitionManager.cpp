@@ -1729,7 +1729,7 @@ void PartitionData::addSubPixToCoverage(PartitionCell *cell)
 		// see if we already have a coi for this cell.
 		CellAndObjectIntersection *coi = m_coiArray;
 		CellAndObjectIntersection *coiToUse = nullptr;
-		for (Int i = __min(m_coiInUseCount,m_coiArrayCount); i; --i, ++coi)
+		for (Int i = min(m_coiInUseCount,m_coiArrayCount); i; --i, ++coi)
 		{
 			if (coi->getCell() == cell)
 			{
