@@ -269,7 +269,7 @@ static void parseBitString( const char *inBuffer, UnsignedInt *bits, ConstCharPt
 	// do not modify the inBuffer argument
 	strlcpy(buffer, inBuffer, ARRAY_SIZE(buffer));
 
-	if( strncmp( buffer, "NULL", 4 ) != 0 )
+	if( !startsWith(buffer, "NULL") )
 	{
 		for( tok = strtok( buffer, "+" ); tok; tok = strtok( nullptr, "+" ) )
 		{
