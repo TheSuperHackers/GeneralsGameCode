@@ -914,16 +914,13 @@ m_easy(true),
 m_normal(true),
 m_hard(true),
 m_delayEvaluationSeconds(0),
-m_conditionTime(0),
-m_conditionExecutedCount(0),
 m_frameToEvaluateAt(0),
 m_isSubroutine(false),
 m_hasWarnings(false),
 m_nextScript(nullptr),
 m_condition(nullptr),
 m_action(nullptr),
-m_actionFalse(nullptr),
-m_curTime(0.0f)
+m_actionFalse(nullptr)
 {
 }
 
