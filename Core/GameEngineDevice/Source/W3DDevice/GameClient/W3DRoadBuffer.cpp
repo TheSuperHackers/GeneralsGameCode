@@ -3114,7 +3114,8 @@ void W3DRoadBuffer::allocateRoadBuffers()
 	m_maxRoadSegments = TheGlobalData->m_maxRoadSegments;
 	m_maxRoadVertex = TheGlobalData->m_maxRoadVertex;
 	m_maxRoadIndex = TheGlobalData->m_maxRoadIndex;
-	m_maxRoadTypes = TheGlobalData->m_maxRoadTypes;
+	// TheSuperHackers @bugfix Jaredl-Dev 27/11/2026 Ensure m_maxRoadTypes fits all roads defined in Roads.ini.
+	m_maxRoadTypes = max(TheGlobalData->m_maxRoadTypes, TheTerrainRoads->roadCount());
 
 #ifdef LOAD_TEST_ASSETS
 	m_maxRoadTypes+=4;
