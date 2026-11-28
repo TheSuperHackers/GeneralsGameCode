@@ -149,8 +149,11 @@ Object *TunnelTracker::getCurNemesis()
 	if (target) {
 		//If the enemy unit is stealthed and not detected, then we can't attack it!
 	if( target->testStatus( OBJECT_STATUS_STEALTHED ) &&
-			!target->testStatus( OBJECT_STATUS_DETECTED ) &&
-			!target->testStatus( OBJECT_STATUS_DISGUISED ) )
+			!target->testStatus( OBJECT_STATUS_DETECTED )
+#if !(RTS_GENERALS && RETAIL_COMPATIBLE_CRC)
+			&& !target->testStatus( OBJECT_STATUS_DISGUISED )
+#endif
+			)
 		{
 			target = nullptr;
 		}

@@ -696,6 +696,7 @@ void Player::update()
 	//Update the academy stats (this only checks applicable things that require a polling method)
 	getAcademyStats()->update();
 
+#if !(RTS_GENERALS && (RETAIL_COMPATIBLE_CRC || RETAIL_COMPATIBLE_NETWORKING))
 	//Kris: August 25, 2003 (DAY OF CODE LOCK -- NO NEW FEATURES, REALLY!)
 	if( ThePlayerList->getLocalPlayer() == this )
 	{
@@ -717,6 +718,7 @@ void Player::update()
 			}
 		}
 	}
+#endif
 
 #if !(RETAIL_COMPATIBLE_CRC || PRESERVE_TUNNEL_HEAL_STACKING)
 	// TheSuperHackers @bugfix Stubbjax 26/09/2025 The Tunnel System now heals
@@ -2349,7 +2351,29 @@ void sellBuildings( Object *obj, void *userData )
 //=============================================================================
 void Player::sellEverythingUnderTheSun()
 {
+#if RTS_GENERALS && RETAIL_COMPATIBLE_CRC
+	for (PlayerTeamList::iterator it = m_playerTeamPrototypes.begin();
+			 it != m_playerTeamPrototypes.end(); ++it) {
+		for (DLINK_ITERATOR<Team> iter = (*it)->iterate_TeamInstanceList(); !iter.done(); iter.advance()) {
+			Team *team = iter.cur();
+			if (!team) {
+				continue;
+			}
+
+			for (DLINK_ITERATOR<Object> iterObj = team->iterate_TeamMemberList(); !iterObj.done(); iterObj.advance()) {
+				Object *obj = iterObj.cur();
+				if (!obj) {
+					continue;
+				}
+
+				// sell the object
+				TheBuildAssistant->sellObject( obj );
+			}
+		}
+	}
+#else
   iterateObjects( sellBuildings, nullptr );
+#endif
 }
 
 
@@ -2983,8 +3007,10 @@ Bool Player::canBuild(const ThingTemplate *tmplate) const
 
 	}
 
+#if !(RTS_GENERALS && RETAIL_COMPATIBLE_CRC)
   if ( !canBuildMoreOfType( tmplate ) )
     return false;
+#endif
 
 
 	return true;
