@@ -561,11 +561,7 @@ void GameEngine::init()
 		//
 		if (TheMapCache && TheGlobalData->m_shellMapOn)
 		{
-			AsciiString lowerName = TheGlobalData->m_shellMapName;
-			lowerName.toLower();
-
-			MapCache::const_iterator it = TheMapCache->find(lowerName);
-			if (it == TheMapCache->end())
+			if (TheMapCache->findMap(TheGlobalData->m_shellMapName) == nullptr)
 			{
 				TheWritableGlobalData->m_shellMapOn = FALSE;
 			}
