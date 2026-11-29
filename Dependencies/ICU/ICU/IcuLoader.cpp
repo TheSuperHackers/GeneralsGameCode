@@ -40,6 +40,7 @@ typedef UBiDi* (__cdecl* BidiOpen)();
 typedef void (__cdecl* BidiClose)(UBiDi*);
 typedef void (__cdecl* BidiSetPara)(UBiDi*, const IcuLoader::Char*, int, IcuLoader::Level, IcuLoader::Level*,
 	IcuLoader::ErrorCode*);
+typedef void (__cdecl* BidiSetLine)(const UBiDi*, int, int, UBiDi*, IcuLoader::ErrorCode*);
 typedef IcuLoader::Level (__cdecl* BidiGetParaLevel)(const UBiDi*);
 typedef int (__cdecl* BidiWriteReordered)(UBiDi*, IcuLoader::Char*, int, unsigned short, IcuLoader::ErrorCode*);
 typedef void (__cdecl* BidiGetVisualMap)(UBiDi*, int*, IcuLoader::ErrorCode*);
@@ -54,6 +55,7 @@ ShapeArabic Shape = nullptr;
 BidiOpen Open = nullptr;
 BidiClose Close = nullptr;
 BidiSetPara SetPara = nullptr;
+BidiSetLine SetLine = nullptr;
 BidiGetParaLevel GetParaLevel = nullptr;
 BidiWriteReordered WriteReordered = nullptr;
 BidiGetVisualMap GetVisualMap = nullptr;
@@ -109,6 +111,7 @@ void freeResources()
 	Open = nullptr;
 	Close = nullptr;
 	SetPara = nullptr;
+	SetLine = nullptr;
 	GetParaLevel = nullptr;
 	WriteReordered = nullptr;
 	GetVisualMap = nullptr;
@@ -135,6 +138,7 @@ bool loadModule(const wchar_t* path)
 	Open = reinterpret_cast<BidiOpen>(GetProcAddress(Module, "ubidi_open"));
 	Close = reinterpret_cast<BidiClose>(GetProcAddress(Module, "ubidi_close"));
 	SetPara = reinterpret_cast<BidiSetPara>(GetProcAddress(Module, "ubidi_setPara"));
+	SetLine = reinterpret_cast<BidiSetLine>(GetProcAddress(Module, "ubidi_setLine"));
 	GetParaLevel = reinterpret_cast<BidiGetParaLevel>(GetProcAddress(Module, "ubidi_getParaLevel"));
 	WriteReordered = reinterpret_cast<BidiWriteReordered>(GetProcAddress(Module, "ubidi_writeReordered"));
 	GetVisualMap = reinterpret_cast<BidiGetVisualMap>(GetProcAddress(Module, "ubidi_getVisualMap"));
@@ -144,7 +148,7 @@ bool loadModule(const wchar_t* path)
 
 bool hasBidi()
 {
-	return Open != nullptr && Close != nullptr && SetPara != nullptr && GetParaLevel != nullptr
+	return Open != nullptr && Close != nullptr && SetPara != nullptr && SetLine != nullptr && GetParaLevel != nullptr
 		&& WriteReordered != nullptr && GetVisualMap != nullptr;
 }
 
@@ -232,8 +236,8 @@ bool IcuLoader::shapeArabic(const Char* src, int srcLength, Char* dest, int capa
 	return true;
 }
 
-bool IcuLoader::bidi(const Char* text, int length, Level* level, Char* dest, unsigned short options,
-	int* visualMap, ErrorCode* error)
+bool IcuLoader::bidi(const Char* text, int length, Level* level, int lineStart, int lineLength, Char* dest,
+	unsigned short options, int* visualMap, ErrorCode* error)
 {
 	LoaderLock lock;
 	if (!load() || !hasBidi())
@@ -241,31 +245,44 @@ bool IcuLoader::bidi(const Char* text, int length, Level* level, Char* dest, uns
 		return false;
 	}
 
-	UBiDi* handle = Open();
-	if (handle == nullptr)
+	UBiDi* paragraph = Open();
+	if (paragraph == nullptr)
 	{
 		return false;
 	}
 
 	// ICU functions do nothing once error holds a failure, so the calls can run in sequence.
-	SetPara(handle, text, length, *level, nullptr, error);
+	SetPara(paragraph, text, length, *level, nullptr, error);
 	if (*error <= 0)
 	{
-		*level = GetParaLevel(handle);
+		*level = GetParaLevel(paragraph);
 	}
 
-	if (dest != nullptr)
+	bool opened = true;
+	if (dest != nullptr || visualMap != nullptr)
 	{
-		WriteReordered(handle, dest, length, options, error);
+		UBiDi* line = Open();
+		opened = line != nullptr;
+		if (opened)
+		{
+			SetLine(paragraph, lineStart, lineStart + lineLength, line, error);
+			if (dest != nullptr)
+			{
+				WriteReordered(line, dest, lineLength, options, error);
+			}
+
+			if (visualMap != nullptr)
+			{
+				GetVisualMap(line, visualMap, error);
+			}
+
+			// A line object must be closed before its paragraph.
+			Close(line);
+		}
 	}
 
-	if (visualMap != nullptr)
-	{
-		GetVisualMap(handle, visualMap, error);
-	}
-
-	Close(handle);
-	return true;
+	Close(paragraph);
+	return opened;
 }
 
 #endif

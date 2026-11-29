@@ -23,10 +23,32 @@
 #include <string>
 #include <wchar.h>
 
+#if defined(RTS_ICU_DYNAMIC)
+#include <windows.h>
+#endif
+
 namespace
 {
 
 typedef std::basic_string<unichar> String;
+
+// Windows before 10 1903 and Wine have no system icu.dll, and the functions return false.
+// When the DLL exists, the tests must pass, so a broken IcuLoader fails them instead of skipping.
+bool IcuAvailable()
+{
+#if defined(RTS_ICU_DYNAMIC)
+	std::wstring path(MAX_PATH, L'\0');
+	path.resize(GetSystemDirectoryW(&path[0], MAX_PATH));
+	path += L"\\icu.dll";
+	return GetFileAttributesW(path.c_str()) != INVALID_FILE_ATTRIBUTES;
+#else
+	return true;
+#endif
+}
+
+#define SKIP_WITHOUT_ICU() \
+	if (!IcuAvailable()) \
+		GTEST_SKIP() << "Windows has no icu.dll"
 
 int ParagraphLevel(const unichar* text)
 {
@@ -35,12 +57,16 @@ int ParagraphLevel(const unichar* text)
 	return level;
 }
 
+String ReorderLine(const unichar* paragraph, size_t lineStart, size_t lineLength, int level)
+{
+	String display(lineLength, L'?');
+	EXPECT_TRUE(Bidi_Reorder_Line(&display[0], nullptr, paragraph, wcslen(paragraph), lineStart, lineLength, level));
+	return display;
+}
+
 String Reorder(const unichar* text, int level)
 {
-	const size_t length = wcslen(text);
-	String display(length, L'?');
-	EXPECT_TRUE(Bidi_Reorder_Line(&display[0], nullptr, text, length, level));
-	return display;
+	return ReorderLine(text, 0, wcslen(text), level);
 }
 
 String Shape(const unichar* text)
@@ -57,6 +83,7 @@ String Shape(const unichar* text)
 
 TEST(Bidi, ParagraphLevelFollowsFirstStrongCharacter)
 {
+	SKIP_WITHOUT_ICU();
 	EXPECT_EQ(ParagraphLevel(L""), 0);
 	EXPECT_EQ(ParagraphLevel(L"123 !"), 0);
 	EXPECT_EQ(ParagraphLevel(L"Hello"), 0);
@@ -67,6 +94,8 @@ TEST(Bidi, ParagraphLevelFollowsFirstStrongCharacter)
 
 TEST(Bidi, ReordersRightToLeftRuns)
 {
+	SKIP_WITHOUT_ICU();
+
 	// Hebrew "shalom" reads right to left, so its letters are drawn in reverse.
 	EXPECT_EQ(Reorder(L"\x05E9\x05DC\x05D5\x05DD", 1), String(L"\x05DD\x05D5\x05DC\x05E9"));
 
@@ -80,17 +109,32 @@ TEST(Bidi, ReordersRightToLeftRuns)
 	EXPECT_EQ(Reorder(L"Hello (1)", 0), String(L"Hello (1)"));
 }
 
+TEST(Bidi, ReordersLineWithParagraphContext)
+{
+	SKIP_WITHOUT_ICU();
+
+	// After an Arabic letter, "1-2" holds Arabic numbers and the hyphen is drawn as right to left.
+	EXPECT_EQ(ReorderLine(L"\x0628 1-2", 2, 3, 1), String(L"2-1"));
+
+	// The same line on its own holds European numbers and stays one number.
+	EXPECT_EQ(Reorder(L"1-2", 1), String(L"1-2"));
+}
+
 TEST(Bidi, MirrorsBracketsInRightToLeftRuns)
 {
+	SKIP_WITHOUT_ICU();
 	EXPECT_EQ(Reorder(L"\x05D0(\x05D1)", 1), String(L"(\x05D1)\x05D0"));
 }
 
 TEST(Bidi, MapsDisplayPositionsToLogicalIndices)
 {
-	const unichar text[] = L"ab \x05D0\x05D1";
+	SKIP_WITHOUT_ICU();
+
+	// The second line of the paragraph, "ab " followed by two Hebrew letters. Indices are within the line.
+	const unichar text[] = L"xy ab \x05D0\x05D1";
 	unichar display[5];
 	int logicalIndex[5] = { -1, -1, -1, -1, -1 };
-	ASSERT_TRUE(Bidi_Reorder_Line(display, logicalIndex, text, 5, 0));
+	ASSERT_TRUE(Bidi_Reorder_Line(display, logicalIndex, text, 8, 3, 5, 0));
 
 	const int expected[5] = { 0, 1, 2, 4, 3 };
 	for (int i = 0; i < 5; ++i)
@@ -99,8 +143,33 @@ TEST(Bidi, MapsDisplayPositionsToLogicalIndices)
 	}
 }
 
+TEST(Bidi, MapsSurrogatePairsInRightToLeftRuns)
+{
+	SKIP_WITHOUT_ICU();
+	if (sizeof(unichar) != 2)
+	{
+		GTEST_SKIP() << "unichar holds UTF-32";
+	}
+
+	// An emoji (U+1F600) between two Hebrew letters keeps its two units in order in the display text and map.
+	const unichar text[] = { 0x05D0, 0xD83D, 0xDE00, 0x05D1, 0 };
+	unichar display[4];
+	int logicalIndex[4] = { -1, -1, -1, -1 };
+	ASSERT_TRUE(Bidi_Reorder_Line(display, logicalIndex, text, 4, 0, 4, 1));
+
+	const unichar expectedDisplay[4] = { 0x05D1, 0xD83D, 0xDE00, 0x05D0 };
+	const int expectedIndex[4] = { 3, 1, 2, 0 };
+	for (int i = 0; i < 4; ++i)
+	{
+		EXPECT_EQ(display[i], expectedDisplay[i]);
+		EXPECT_EQ(logicalIndex[i], expectedIndex[i]);
+	}
+}
+
 TEST(Bidi, ShapesArabicLetters)
 {
+	SKIP_WITHOUT_ICU();
+
 	// Beh joins both neighbors: initial, medial and final forms.
 	EXPECT_EQ(Shape(L"\x0628\x0628\x0628"), String(L"\xFE91\xFE92\xFE90"));
 
@@ -114,6 +183,8 @@ TEST(Bidi, ShapesArabicLetters)
 TEST(Bidi, RejectsInvalidArguments)
 {
 	unichar display[2];
-	EXPECT_FALSE(Bidi_Reorder_Line(display, nullptr, L"ab", 2, 2));
-	EXPECT_FALSE(Bidi_Reorder_Line(display, nullptr, L"ab", 2, -1));
+	EXPECT_FALSE(Bidi_Reorder_Line(display, nullptr, L"ab", 2, 0, 2, 2));
+	EXPECT_FALSE(Bidi_Reorder_Line(display, nullptr, L"ab", 2, 0, 2, -1));
+	EXPECT_FALSE(Bidi_Reorder_Line(display, nullptr, L"ab", 2, 1, 2, 0));
+	EXPECT_FALSE(Bidi_Reorder_Line(display, nullptr, L"ab", 2, 3, 0, 0));
 }

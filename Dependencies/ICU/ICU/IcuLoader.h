@@ -45,10 +45,11 @@ public:
 
 	// Runs the bidi algorithm on one paragraph of text. level is the paragraph level to use, or
 	// UBIDI_DEFAULT_LTR to detect it, and receives the level used. When dest is not null, it receives
-	// the text in display order, written with the ubidi_writeReordered options. When visualMap is
-	// not null, it receives the logical index of each display position.
-	static bool bidi(const Char* text, int length, Level* level, Char* dest, unsigned short options,
-		int* visualMap, ErrorCode* error);
+	// the line of lineLength units at lineStart in display order, written with the ubidi_writeReordered
+	// options. When visualMap is not null, it receives the logical index within the line of each display
+	// position.
+	static bool bidi(const Char* text, int length, Level* level, int lineStart, int lineLength, Char* dest,
+		unsigned short options, int* visualMap, ErrorCode* error);
 
 private:
 	IcuLoader();

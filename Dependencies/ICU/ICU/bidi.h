@@ -24,6 +24,7 @@
 // Text is stored in logical order, the order in which it is typed and read. Display order is the
 // order in which its glyphs are drawn from left to right. Lengths count unichar units.
 // Each function returns false when ICU is unavailable or fails, and the caller keeps the text as it is.
+// dest must not overlap the input text, because ICU rejects overlapping buffers.
 
 // Gets the direction of the first paragraph from its first strong character, such as a Latin or an
 // Arabic letter: 0 for left to right and 1 for right to left. Text without one is left to right.
@@ -34,7 +35,10 @@ bool Bidi_Get_Paragraph_Level(const unichar* text, size_t length, int* level);
 // ligature, so destLength can be less than length.
 bool Bidi_Shape_Arabic(unichar* dest, size_t* destLength, const unichar* text, size_t length);
 
-// Reorders one line from logical to display order at the paragraph level, and mirrors brackets in
-// right-to-left runs. dest needs room for length units. When logicalIndex is not null, it receives the
-// logical index of the character at each display position.
-bool Bidi_Reorder_Line(unichar* dest, int* logicalIndex, const unichar* text, size_t length, int level);
+// Reorders the line of lineLength units at lineStart in a paragraph from logical to display order at
+// the paragraph level, and mirrors brackets in right-to-left runs. The whole paragraph is analyzed, so a
+// wrapped line displays the same as in the unwrapped paragraph. dest needs room for lineLength units.
+// When logicalIndex is not null, it needs room for lineLength ints and receives the logical index within
+// the line of the character at each display position.
+bool Bidi_Reorder_Line(unichar* dest, int* logicalIndex, const unichar* paragraph, size_t paragraphLength,
+	size_t lineStart, size_t lineLength, int level);

@@ -20,6 +20,7 @@
 #include "ICU/IcuLoader.h"
 
 #include <limits.h>
+#include <wchar.h>
 
 #if defined(RTS_HAS_ICU)
 #include <unicode/ubidi.h>
@@ -41,6 +42,16 @@ bool FitsInt(size_t length)
 	return length <= static_cast<size_t>(INT_MAX);
 }
 
+bool IsHighSurrogate(unichar c)
+{
+	return c >= 0xD800 && c <= 0xDBFF;
+}
+
+bool IsLowSurrogate(unichar c)
+{
+	return c >= 0xDC00 && c <= 0xDFFF;
+}
+
 #if defined(RTS_HAS_ICU)
 
 static_assert(DefaultLtr == UBIDI_DEFAULT_LTR, "UBIDI_DEFAULT_LTR");
@@ -49,47 +60,73 @@ static_assert(ShapeLetters == (U_SHAPE_LETTERS_SHAPE | U_SHAPE_LENGTH_GROW_SHRIN
 	"U_SHAPE_LETTERS_SHAPE");
 
 // Linked ICU runs where unichar holds UTF-32. Each unit becomes one UTF-16 unit, so indices stay the same.
-// shortcut: characters above U+FFFF become U+FFFD, use surrogate pairs and index maps once these platforms draw text.
-void ToUtf16(std::vector<UChar>& dest, const unichar* src, int length)
+// shortcut: text with characters above U+FFFF is rejected, use surrogate pairs and index maps once these platforms draw text.
+bool ToUtf16(std::vector<UChar>& dest, const unichar* src, int length)
 {
 	dest.resize(length);
 	for (int i = 0; i < length; ++i)
 	{
-		dest[i] = src[i] <= 0xFFFF ? static_cast<UChar>(src[i]) : static_cast<UChar>(0xFFFD);
+		if (static_cast<unsigned long>(src[i]) > 0xFFFF)
+		{
+			return false;
+		}
+
+		dest[i] = static_cast<UChar>(src[i]);
 	}
+
+	return true;
 }
 
-bool RunBidi(const unichar* text, int length, unsigned char* level, unichar* dest, int* visualMap)
+bool RunBidi(const unichar* text, int length, unsigned char* level, int lineStart, int lineLength, unichar* dest,
+	int* visualMap)
 {
 	std::vector<UChar> utf16;
-	std::vector<UChar> reordered(length);
-	ToUtf16(utf16, text, length);
+	if (!ToUtf16(utf16, text, length))
+	{
+		return false;
+	}
 
-	UBiDi* handle = ubidi_open();
-	if (handle == nullptr)
+	UBiDi* paragraph = ubidi_open();
+	if (paragraph == nullptr)
 	{
 		return false;
 	}
 
 	// ICU functions do nothing once error holds a failure, so the calls can run in sequence.
 	UErrorCode error = U_ZERO_ERROR;
-	ubidi_setPara(handle, &utf16[0], length, *level, nullptr, &error);
+	ubidi_setPara(paragraph, &utf16[0], length, *level, nullptr, &error);
 	if (U_SUCCESS(error))
 	{
-		*level = ubidi_getParaLevel(handle);
+		*level = ubidi_getParaLevel(paragraph);
 	}
 
-	if (dest != nullptr)
+	std::vector<UChar> reordered(dest != nullptr ? lineLength : 0);
+	if (dest != nullptr || visualMap != nullptr)
 	{
-		ubidi_writeReordered(handle, &reordered[0], length, DoMirroring, &error);
+		UBiDi* line = ubidi_open();
+		if (line == nullptr)
+		{
+			error = U_MEMORY_ALLOCATION_ERROR;
+		}
+		else
+		{
+			ubidi_setLine(paragraph, lineStart, lineStart + lineLength, line, &error);
+			if (dest != nullptr)
+			{
+				ubidi_writeReordered(line, &reordered[0], lineLength, DoMirroring, &error);
+			}
+
+			if (visualMap != nullptr)
+			{
+				ubidi_getVisualMap(line, visualMap, &error);
+			}
+
+			// A line object must be closed before its paragraph.
+			ubidi_close(line);
+		}
 	}
 
-	if (visualMap != nullptr)
-	{
-		ubidi_getVisualMap(handle, visualMap, &error);
-	}
-
-	ubidi_close(handle);
+	ubidi_close(paragraph);
 	if (U_FAILURE(error))
 	{
 		return false;
@@ -106,9 +143,12 @@ bool RunBidi(const unichar* text, int length, unsigned char* level, unichar* des
 bool RunShape(const unichar* text, int length, unichar* dest, int* destLength)
 {
 	std::vector<UChar> utf16;
-	std::vector<UChar> shaped(length);
-	ToUtf16(utf16, text, length);
+	if (!ToUtf16(utf16, text, length))
+	{
+		return false;
+	}
 
+	std::vector<UChar> shaped(length);
 	UErrorCode error = U_ZERO_ERROR;
 	*destLength = u_shapeArabic(&utf16[0], length, &shaped[0], length, ShapeLetters, &error);
 	if (U_FAILURE(error))
@@ -123,10 +163,15 @@ bool RunShape(const unichar* text, int length, unichar* dest, int* destLength)
 #elif defined(RTS_ICU_DYNAMIC)
 
 // unichar holds UTF-16 on Windows, which ICU uses as is.
-bool RunBidi(const unichar* text, int length, unsigned char* level, unichar* dest, int* visualMap)
+#if !defined(WCHAR_MAX) || (WCHAR_MAX > 0xFFFF)
+#error "IcuLoader requires a 16-bit unichar"
+#endif
+
+bool RunBidi(const unichar* text, int length, unsigned char* level, int lineStart, int lineLength, unichar* dest,
+	int* visualMap)
 {
 	IcuLoader::ErrorCode error = 0;
-	return IcuLoader::bidi(reinterpret_cast<const IcuLoader::Char*>(text), length, level,
+	return IcuLoader::bidi(reinterpret_cast<const IcuLoader::Char*>(text), length, level, lineStart, lineLength,
 		reinterpret_cast<IcuLoader::Char*>(dest), DoMirroring, visualMap, &error) && error <= 0;
 }
 
@@ -150,7 +195,7 @@ bool Bidi_Get_Paragraph_Level(const unichar* text, size_t length, int* level)
 	}
 
 	unsigned char paraLevel = DefaultLtr;
-	if (!FitsInt(length) || !RunBidi(text, static_cast<int>(length), &paraLevel, nullptr, nullptr))
+	if (!FitsInt(length) || !RunBidi(text, static_cast<int>(length), &paraLevel, 0, 0, nullptr, nullptr))
 	{
 		return false;
 	}
@@ -177,14 +222,43 @@ bool Bidi_Shape_Arabic(unichar* dest, size_t* destLength, const unichar* text, s
 	return true;
 }
 
-bool Bidi_Reorder_Line(unichar* dest, int* logicalIndex, const unichar* text, size_t length, int level)
+bool Bidi_Reorder_Line(unichar* dest, int* logicalIndex, const unichar* paragraph, size_t paragraphLength,
+	size_t lineStart, size_t lineLength, int level)
 {
-	if (length == 0)
+	if ((level != 0 && level != 1) || lineStart > paragraphLength || lineLength > paragraphLength - lineStart)
 	{
-		return level == 0 || level == 1;
+		return false;
+	}
+
+	if (lineLength == 0)
+	{
+		return true;
 	}
 
 	unsigned char paraLevel = static_cast<unsigned char>(level);
-	return FitsInt(length) && (level == 0 || level == 1)
-		&& RunBidi(text, static_cast<int>(length), &paraLevel, dest, logicalIndex);
+	if (!FitsInt(paragraphLength) || !RunBidi(paragraph, static_cast<int>(paragraphLength), &paraLevel,
+		static_cast<int>(lineStart), static_cast<int>(lineLength), dest, logicalIndex))
+	{
+		return false;
+	}
+
+	// ubidi_writeReordered keeps a surrogate pair in order, but ubidi_getVisualMap reverses its units
+	// in right-to-left runs. Swap them back so the map matches the written text.
+	if (logicalIndex != nullptr)
+	{
+		const unichar* line = paragraph + lineStart;
+		for (size_t i = 0; i + 1 < lineLength; ++i)
+		{
+			const int first = logicalIndex[i];
+			const int second = logicalIndex[i + 1];
+			if (first == second + 1 && IsHighSurrogate(line[second]) && IsLowSurrogate(line[first]))
+			{
+				logicalIndex[i] = second;
+				logicalIndex[i + 1] = first;
+				++i;
+			}
+		}
+	}
+
+	return true;
 }
