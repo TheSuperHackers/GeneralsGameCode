@@ -3870,6 +3870,26 @@ Bool Player::getAttackedBy( Int playerNdx ) const
 }
 
 // ------------------------------------------------------------------------------------------------
+// Little wrapper function so I can use it in iterateObjects, which is cool.
+struct VisionSpiedStruct
+{
+	Bool setting;
+	KindOfMaskType whichUnits;
+	PlayerIndex byWhom;
+};
+
+MAYBE_UNUSED static void iterator_setUnitsVisionSpied( Object *obj, void * voidData)
+{
+	VisionSpiedStruct *data = (VisionSpiedStruct *)voidData;
+
+	// I feel I have to disapprove of the naming of this gathering of cell functions.  It is called by death,
+	// alliance change, containment, spy change, and dynamic view range as well as partition cell change.
+	if( obj && obj->isAnyKindOf(data->whichUnits) )
+		obj->setVisionSpied(data->setting, data->byWhom);
+}
+
+#if RTS_GENERALS && RETAIL_COMPATIBLE_CRC
+// ------------------------------------------------------------------------------------------------
 static void callHandleShroud( Object *obj, void * )
 {
 	// I feel I have to disapprove of the naming of this gathering of cell functions.  It is called by death,
@@ -3877,10 +3897,15 @@ static void callHandleShroud( Object *obj, void * )
 	if( obj )
 		obj->handlePartitionCellMaintenance();
 }
+#endif
 
 // ------------------------------------------------------------------------------------------------
-void Player::setUnitsVisionSpied( Bool setting, PlayerIndex byWhom )
+void Player::setUnitsVisionSpied( Bool setting, KindOfMaskType whichUnits, PlayerIndex byWhom )
 {
+#if RTS_GENERALS && RETAIL_COMPATIBLE_CRC
+	// TheSuperHackers @info Retail Generals spies on all units of the player, so whichUnits is not used.
+	(void)whichUnits;
+
 	Bool needRefresh = FALSE; // If this setting is an edge trigger on the reference count, I need
 	// to tell all of my guys to handleShroud so they will start/stop looking for the new team.
 
@@ -3912,6 +3937,14 @@ void Player::setUnitsVisionSpied( Bool setting, PlayerIndex byWhom )
 
 		iterateObjects( callHandleShroud, nullptr );
 	}
+#else
+	VisionSpiedStruct data;
+	data.setting = setting;
+	data.whichUnits = whichUnits;
+	data.byWhom = byWhom;
+	// Being spied is now a property of the unit, not us, since we can spy only a portion of the enemy.
+	iterateObjects( iterator_setUnitsVisionSpied, &data );
+#endif
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -3986,13 +4019,18 @@ void Player::crc( Xfer *xfer )
 	* 6: Store m_unitsShouldHunt, set to true after the script "Tell player to hunt" is called.
 	* 7: added Preorder flag
 	* 8: Save m_disabledSciences & m_hiddenSciences. jba.
+	* 9: TheSuperHackers @info Generals without retail compatibility no longer saves m_visionSpiedBy and m_visionSpiedMask
 	*/
 // ------------------------------------------------------------------------------------------------
 void Player::xfer( Xfer *xfer )
 {
 
 	// version
+#if !RTS_GENERALS || RETAIL_COMPATIBLE_XFER_SAVE
 	const XferVersion currentVersion = 8;
+#else
+	const XferVersion currentVersion = 9;
+#endif
 	XferVersion version = currentVersion;
 	xfer->xferVersion( &version, currentVersion );
 
@@ -4334,11 +4372,23 @@ void Player::xfer( Xfer *xfer )
 	// attacked by
 	xfer->xferUser( m_attackedBy, sizeof( Bool ) * MAX_PLAYER_COUNT );
 
+#if RTS_GENERALS && RETAIL_COMPATIBLE_XFER_SAVE
 	// vision spied by
 	xfer->xferUser( m_visionSpiedBy, sizeof( Int ) * MAX_PLAYER_COUNT );
 
 	// vision spied by mask
 	xfer->xferUser( &m_visionSpiedMask, sizeof( PlayerMaskType ) );
+#elif RTS_GENERALS
+	if( version < 9 )
+	{
+		// TheSuperHackers @info Objects hold the vision spied state now, so the player fields of older saves are skipped.
+		Int visionSpiedBy[MAX_PLAYER_COUNT];
+		xfer->xferUser( visionSpiedBy, sizeof( Int ) * MAX_PLAYER_COUNT );
+
+		PlayerMaskType visionSpiedMask;
+		xfer->xferUser( &visionSpiedMask, sizeof( PlayerMaskType ) );
+	}
+#endif
 
 	// cash bounty percent
 	xfer->xferReal( &m_cashBountyPercent );
