@@ -1518,11 +1518,11 @@ void PeerThreadClass::Thread_Function()
 						valueStrings[3],
 						valueStrings[4]
 					};
-					snprintf(values[0], 20, "%d", incomingRequest.statsToPush.locale);
-					snprintf(values[1], 20, "%d", incomingRequest.statsToPush.wins);
-					snprintf(values[2], 20, "%d", incomingRequest.statsToPush.losses);
-					snprintf(values[3], 20, "%d", incomingRequest.statsToPush.rankPoints);
-					snprintf(values[4], 20, "%d", incomingRequest.statsToPush.side);
+					snprintf(values[0], sizeof(valueStrings[0]), "%d", incomingRequest.statsToPush.locale);
+					snprintf(values[1], sizeof(valueStrings[0]), "%d", incomingRequest.statsToPush.wins);
+					snprintf(values[2], sizeof(valueStrings[0]), "%d", incomingRequest.statsToPush.losses);
+					snprintf(values[3], sizeof(valueStrings[0]), "%d", incomingRequest.statsToPush.rankPoints);
+					snprintf(values[4], sizeof(valueStrings[0]), "%d", incomingRequest.statsToPush.side);
 					peerSetGlobalKeys(peer, ARRAY_SIZE(keys), (const char **)keys, (const char **)values);
 					peerSetGlobalWatchKeys(peer, GroupRoom,   0, nullptr, PEERFalse);
 					peerSetGlobalWatchKeys(peer, StagingRoom, 0, nullptr, PEERFalse);

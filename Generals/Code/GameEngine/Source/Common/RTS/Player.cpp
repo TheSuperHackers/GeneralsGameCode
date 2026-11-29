@@ -3931,18 +3931,13 @@ void Player::crc( Xfer *xfer )
 	* 6: Store m_unitsShouldHunt, set to true after the script "Tell player to hunt" is called.
 	* 7: added Preorder flag
 	* 8: Save m_disabledSciences & m_hiddenSciences. jba.
-	* 9: TheSuperHackers @tweak Removed the preorder flag
 	*/
 // ------------------------------------------------------------------------------------------------
 void Player::xfer( Xfer *xfer )
 {
 
 	// version
-#if RETAIL_COMPATIBLE_XFER_SAVE
 	const XferVersion currentVersion = 8;
-#else
-	const XferVersion currentVersion = 9;
-#endif
 	XferVersion version = currentVersion;
 	xfer->xferVersion( &version, currentVersion );
 
@@ -3956,11 +3951,11 @@ void Player::xfer( Xfer *xfer )
 		upgradeCount++;
 	xfer->xferUnsignedShort( &upgradeCount );
 
-	if (version >= 7 && version <= 8)
+	if (version >= 7)
 	{
-		// preorder info
-		Bool isPreorder = FALSE;
-		xfer->xferBool( &isPreorder );
+		// TheSuperHackers @info The preorder flag is no longer used, but remains in the save data for compatibility.
+		Bool obsoleteIsPreorder = FALSE;
+		xfer->xferBool( &obsoleteIsPreorder );
 	}
 
 	if (version >= 8)
