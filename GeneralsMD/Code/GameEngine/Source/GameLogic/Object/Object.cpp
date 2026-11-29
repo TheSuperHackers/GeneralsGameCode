@@ -4109,6 +4109,7 @@ void Object::crc( Xfer *xfer )
 	* 7: save full mtx, not pos+orient.
 	* 8: Kris: Conversion of object status bits from UnsignedInt to BitFlags<>
 	* 9: Extra sighting for reveal to all with different range units (Added in Zero Hour)
+	*    TheSuperHackers @info Also xfers m_visionSpiedBy and m_visionSpiedMask in Generals (Added in Zero Hour)
 	*/
 //-------------------------------------------------------------------------------------------------
 void Object::xfer( Xfer *xfer )
@@ -4228,11 +4229,16 @@ void Object::xfer( Xfer *xfer )
 	// sighting info, last shroud - must be saved cause we save PartitionCell::m_shroudLevel
 	xfer->xferSnapshot( m_partitionLastShroud );
 
-	// vision spied by
-	xfer->xferUser( m_visionSpiedBy, sizeof( Int ) * MAX_PLAYER_COUNT );
+#if RTS_GENERALS
+	if( version >= 9 )
+#endif
+	{
+		// vision spied by
+		xfer->xferUser( m_visionSpiedBy, sizeof( Int ) * MAX_PLAYER_COUNT );
 
-	// vision spied by mask
-	xfer->xferUser( &m_visionSpiedMask, sizeof( PlayerMaskType ) );
+		// vision spied by mask
+		xfer->xferUser( &m_visionSpiedMask, sizeof( PlayerMaskType ) );
+	}
 
 	// sighting info, last threat
 	// John M says we don't need to save this (CBD)
@@ -5165,7 +5171,7 @@ void Object::look()
 					}
 
 					// Other players can also be looking through our eyes.
-#if RTS_GENERALS
+#if RTS_GENERALS && RETAIL_COMPATIBLE_CRC
 					lookingMask |= controller->getVisionSpiedMask();
 #else
 					lookingMask |= m_visionSpiedMask;
