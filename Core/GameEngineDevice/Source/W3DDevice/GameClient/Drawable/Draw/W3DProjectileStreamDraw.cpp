@@ -37,8 +37,6 @@
 #include "WW3D2/segline.h"
 #include "WWMath/vector3.h"
 
-#include <Utility/minmax_adapter.h>
-
 //-------------------------------------------------------------------------------------------------
 W3DProjectileStreamDrawModuleData::W3DProjectileStreamDrawModuleData()
 {
@@ -155,7 +153,7 @@ void W3DProjectileStreamDraw::doDrawModule(const Matrix3D* )
 		// If I have a drawing cap, I need to increase the start point in the array.  The furthest (oldest)
 		// point from the tank is in spot zero.
 		currentMasterPoint = pointsUsed - data->m_maxSegments;
-		currentMasterPoint = std::max( currentMasterPoint, 0 ); // (but if they say to draw more than exists, draw all)
+		currentMasterPoint = max( 0, currentMasterPoint ); // (but if they say to draw more than exists, draw all)
 	}
 
 	// Okay.  I have an array of ordered points that may have blanks in it.  I need to copy to the staging area

@@ -35,8 +35,6 @@
 #include "EAC/huffcodex.h"
 #include "EAC/refcodex.h"
 
-#include <Utility/minmax_adapter.h>
-
 
 // TheSuperHackers @todo Recover debug logging in this file?
 #define DEBUG_LOG(x)
@@ -470,8 +468,8 @@ void DoCompressTest()
 			CompData d = cd->second;
 
 			Real ratio = d.compressedSize[i]/(Real)d.origSize;
-			maxCompression = std::min(ratio, maxCompression);
-			minCompression = std::max(ratio, minCompression);
+			maxCompression = min(maxCompression, ratio);
+			minCompression = max(minCompression, ratio);
 
 			totalUncompressedBytes += d.origSize;
 			totalCompressedBytes += d.compressedSize[i];

@@ -69,8 +69,6 @@
 #include "GameLogic/Module/PhysicsUpdate.h"
 #include "GameLogic/Module/StealthUpdate.h"
 
-#include <Utility/minmax_adapter.h>
-
 
 static Bool cannotPossiblyAttackObject( State *thisState, void* userData );
 
@@ -530,7 +528,7 @@ StateReturnType AIRappelState::onEnter()
 
 	AIUpdateInterface *ai = obj->getAI();
 	Real MAX_RAPPEL_RATE = WWMath::Fabs(TheGlobalData->m_gravity) * LOGICFRAMES_PER_SECOND * 2.5f;
-	m_rappelRate = -std::min(MAX_RAPPEL_RATE, ai->getDesiredSpeed());
+	m_rappelRate = -min(ai->getDesiredSpeed(), MAX_RAPPEL_RATE);
 
 	return STATE_CONTINUE;
 }
@@ -605,8 +603,8 @@ StateReturnType AIRappelState::update()
 					// Garrison doesn't have reserveDoor or exitDelay, so if we do nothing, everyone will appear on top
 					// of each other and get stuck inside each others' extent (except for the first guy).  So we'll
 					// scatter the start point around a little to make it better.
-					Real offset = std::min(bldg->getGeometryInfo().getBoundingCircleRadius(),
-														obj->getGeometryInfo().getBoundingCircleRadius());
+					Real offset = min(obj->getGeometryInfo().getBoundingCircleRadius(),
+														bldg->getGeometryInfo().getBoundingCircleRadius());
 					Real angle = GameLogicRandomValueReal( PI, 2*PI );//Downish.
 					Coord3D startPosition = *bldg->getPosition();
 					startPosition.x += offset * Cos( angle );

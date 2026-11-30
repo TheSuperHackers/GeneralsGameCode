@@ -27,8 +27,6 @@
 #include "GameNetwork/NetworkDefs.h"
 #include "GameNetwork/NetworkInterface.h"
 
-#include <Utility/minmax_adapter.h>
-
 
 FramePacer* TheFramePacer = nullptr;
 
@@ -72,7 +70,7 @@ void FramePacer::update()
 		}
 		else
 		{
-			m_logicFramePhase = std::min(m_logicFramePhase + timeScale, 1.0f);
+			m_logicFramePhase = min(1.0f, m_logicFramePhase + timeScale);
 		}
 	}
 }
@@ -225,7 +223,7 @@ Real FramePacer::getActualLogicTimeScaleRatio(LogicTimeQueryFlags flags) const
 Real FramePacer::getActualLogicTimeScaleOverFpsRatio(LogicTimeQueryFlags flags) const
 {
 	// Clamps ratio to min 1, because the logic frame rate is currently capped by the render frame rate.
-	return std::min((Real)getActualLogicTimeScaleFps(flags) / getUpdateFps(), 1.0f);
+	return min(1.0f, (Real)getActualLogicTimeScaleFps(flags) / getUpdateFps());
 }
 
 Real FramePacer::getLogicTimeStepSeconds(LogicTimeQueryFlags flags) const

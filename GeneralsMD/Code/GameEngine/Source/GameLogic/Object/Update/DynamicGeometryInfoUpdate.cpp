@@ -34,8 +34,6 @@
 #include "GameLogic/Module/DynamicGeometryInfoUpdate.h"
 #include "GameLogic/Object.h"
 
-#include <Utility/minmax_adapter.h>
-
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 DynamicGeometryInfoUpdateModuleData::DynamicGeometryInfoUpdateModuleData()
@@ -88,7 +86,7 @@ DynamicGeometryInfoUpdate::DynamicGeometryInfoUpdate( Thing *thing, const Module
 {
 	DynamicGeometryInfoUpdateModuleData *modData = (DynamicGeometryInfoUpdateModuleData *)moduleData;
 	m_startingDelayCountdown = modData->m_initialDelay;
-	m_startingDelayCountdown = std::max( 1u, m_startingDelayCountdown );
+	m_startingDelayCountdown = max( m_startingDelayCountdown, 1u );
 	m_timeActive = 0;
 
 	m_started = FALSE;

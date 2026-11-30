@@ -80,8 +80,6 @@
 #include <limits.h>
 #include <utility>
 
-#include <Utility/minmax_adapter.h>
-
 // TheSuperHackers @fix bobtista 22/10/2026 Compute the buffer sizes from the header, or 0 when the header is invalid.
 long TGAHeader::PaletteBufferSize() const
 {

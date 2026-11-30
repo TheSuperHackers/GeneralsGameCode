@@ -26,16 +26,11 @@
 #include "mydebug.h"
 
 #include <ghttp/ghttp.h>
-// GameSpy defines min and max macros, which break std::min and std::max.
-#undef min
-#undef max
 
 #include <cmath>
 #include <cstdlib>
 #include <algorithm>
 #include <strstream>
-
-#include <Utility/minmax_adapter.h>
 
 #ifdef _UNIX
 using namespace std;
@@ -467,7 +462,7 @@ double GeneralsMatcher::computeMatchFitness(const std::string& i1, const General
 		return 0.0;
 
 	// check point percentage ranges
-	int p1 = std::max(u1->points, 1), p2 = std::max(u2->points, 1);
+	int p1 = max(1,u1->points), p2 = max(1,u2->points);
 	double p1percent = (double)p2/(double)p1;
 	double p2percent = (double)p1/(double)p2;
 	//DBGMSG("points: " << p1 << "," << p2 << " - " << p1percent << "," << p2percent);
@@ -478,8 +473,8 @@ double GeneralsMatcher::computeMatchFitness(const std::string& i1, const General
 		return 0.0;
 
 
-	int minP = std::min(p2, p1);
-	int maxP = std::max(p2, p1);
+	int minP = min(p1, p2);
+	int maxP = max(p1, p2);
 	double pointPercent = (double)minP/(double)maxP;
 	//DBGMSG("\tpointPercent = "<<pointPercent);
 
@@ -922,7 +917,7 @@ bool GeneralsMatcher::handleUserInfo(const char *nick, const std::string& msg)
 		}
 		else if (k == "Points")
 		{
-			userInfo->points = std::max(atoi(v.c_str()), 1);
+			userInfo->points = max(1, atoi(v.c_str()));
 		}
 		else if (k == "Discons")
 		{

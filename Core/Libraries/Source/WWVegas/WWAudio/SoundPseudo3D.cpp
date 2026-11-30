@@ -39,8 +39,6 @@
 #include "Utils.h"
 #include "soundhandle.h"
 
-#include <Utility/minmax_adapter.h>
-
 
 ////////////////////////////////////////////////////////////////////////////////////////////////
 //
@@ -138,8 +136,8 @@ SoundPseudo3DClass::Update_Pseudo_Volume (float distance)
 		float volume = 1.0F;
 		if (distance > min_distance) {
 			volume = 1.0F - ((distance - min_distance) / delta);
-			volume = std::min (1.0F, volume);
-			volume = std::max (0.0F, volume);
+			volume = min (volume, 1.0F);
+			volume = max (volume, 0.0F);
 		}
 
 		// Multiply the 'max' volume with the calculated volume

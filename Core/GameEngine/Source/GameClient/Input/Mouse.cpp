@@ -49,8 +49,6 @@
 #include "GameLogic/GameLogic.h"
 #include "GameLogic/ScriptEngine.h"
 
-#include <Utility/minmax_adapter.h>
-
 
 // PUBLIC DATA ////////////////////////////////////////////////////////////////////////////////////
 Mouse *TheMouse = nullptr;
@@ -1191,7 +1189,7 @@ void Mouse::drawTooltip()
 			yPos -= /*40 +*/ height;
 		}
 
-		Int boxWidth = (m_tooltipAnimateBackground)?(std::min(m_highlightPos, width)):width;
+		Int boxWidth = (m_tooltipAnimateBackground)?(min(width, m_highlightPos)):width;
 
 #define GMC(x) GameMakeColor(x.red, x.green, x.blue, x.alpha)
 #define COLOR(x) GMC(m_tooltipColor##x)

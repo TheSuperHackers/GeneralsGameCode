@@ -72,8 +72,6 @@
 
 #include "Common/UnitTimings.h" //Contains the DO_UNIT_TIMINGS define jba.
 
-#include <Utility/minmax_adapter.h>
-
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
@@ -1601,10 +1599,10 @@ Int ThingTemplate::calcTimeToBuild( const Player* player) const
 	Real EnergyShort = 1.0f - EnergyPercent;					//so I am 20% short
 	EnergyShort *= TheGlobalData->m_LowEnergyPenaltyModifier;	//which is a 40% penalty, or a 10% penalty
 	Real penaltyRate = 1.0f - EnergyShort;
-	penaltyRate = std::max(TheGlobalData->m_MinLowEnergyProductionSpeed, penaltyRate);	//bind so 0% does not dead stop you
+	penaltyRate = max(penaltyRate, TheGlobalData->m_MinLowEnergyProductionSpeed);	//bind so 0% does not dead stop you
 
 	if( EnergyPercent < 1.0f )	//and make 99% look like 80% (eg) since most of the time you are down only a little
-		penaltyRate = std::min(TheGlobalData->m_MaxLowEnergyProductionSpeed, penaltyRate);
+		penaltyRate = min(penaltyRate, TheGlobalData->m_MaxLowEnergyProductionSpeed);
 
 	if (penaltyRate <= 0.0f)
 		penaltyRate = 0.01f;	// Design won't make the minimum 0, they promise

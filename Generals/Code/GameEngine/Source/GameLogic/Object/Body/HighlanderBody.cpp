@@ -33,8 +33,6 @@
 
 #include "GameLogic/Module/HighlanderBody.h"
 
-#include <Utility/minmax_adapter.h>
-
 // PUBLIC FUNCTIONS ///////////////////////////////////////////////////////////////////////////////
 
 //-------------------------------------------------------------------------------------------------
@@ -57,7 +55,7 @@ void HighlanderBody::attemptDamage( DamageInfo *damageInfo )
 {
 	// Bind to one hitpoint remaining afterwards, unless it is Unresistable damage
 	if( damageInfo->in.m_damageType != DAMAGE_UNRESISTABLE )
-		damageInfo->in.m_amount = std::min( getHealth() - 1, damageInfo->in.m_amount );
+		damageInfo->in.m_amount = min( damageInfo->in.m_amount, getHealth() - 1 );
 
 	ActiveBody::attemptDamage(damageInfo);
 }

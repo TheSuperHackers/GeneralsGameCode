@@ -20,8 +20,6 @@
 
 #include "BaseFunctions.h"
 
-#include <Utility/minmax_adapter.h>
-
 // NOTE: Keep the types simple; avoid constructors and destructors so they can be used within unions
 
 // real-valued range defined by low and high values
@@ -44,7 +42,7 @@ struct RealRange
 	// both ranges
 	void combine( RealRange &other )
 	{
-		lo = std::min( other.lo, lo );
-		hi = std::max( other.hi, hi );
+		lo = min( lo, other.lo );
+		hi = max( hi, other.hi );
 	}
 };

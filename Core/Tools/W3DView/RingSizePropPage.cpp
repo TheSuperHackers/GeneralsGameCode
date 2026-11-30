@@ -26,8 +26,6 @@
 #include "Utils.h"
 #include "ScaleDialog.h"
 
-#include <Utility/minmax_adapter.h>
-
 #ifdef RTS_DEBUG
 #define new DEBUG_NEW
 #undef THIS_FILE
@@ -589,8 +587,8 @@ RingSizePropPageClass::Update_Inner_Scale_Array ()
 			y_time = y_values[y_index].Get_Time ();
 		}
 
-		time = std::min (time, x_time);
-		time = std::min (time, y_time);
+		time = min (x_time, time);
+		time = min (y_time, time);
 
 		if (x_time == time) {
 			x_index ++;
@@ -686,8 +684,8 @@ RingSizePropPageClass::Update_Outer_Scale_Array ()
 			y_time = y_values[y_index].Get_Time ();
 		}
 
-		time = std::min (time, x_time);
-		time = std::min (time, y_time);
+		time = min (x_time, time);
+		time = min (y_time, time);
 
 		if (x_time == time) {
 			x_index ++;

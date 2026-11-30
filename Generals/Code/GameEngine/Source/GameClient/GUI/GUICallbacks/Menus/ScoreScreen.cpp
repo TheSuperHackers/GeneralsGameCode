@@ -98,8 +98,6 @@
 #include "GameNetwork/GameSpy/PersistentStorageThread.h"
 #include "GameClient/InGameUI.h"
 
-#include <Utility/minmax_adapter.h>
-
 
 //-----------------------------------------------------------------------------
 // DEFINES ////////////////////////////////////////////////////////////////////
@@ -1026,15 +1024,15 @@ static void updateSkirmishBattleHonors(SkirmishBattleHonors& stats)
 		Int oldBrutal = stats.getEnduranceMedal(TheGameInfo->getMap(), SLOT_BRUTAL_AI);
 		if (numEasy)
 		{
-			stats.setEnduranceMedal(TheGameInfo->getMap(), SLOT_EASY_AI, std::max(numEasy + numMedium + numBrutal, oldEasy));
+			stats.setEnduranceMedal(TheGameInfo->getMap(), SLOT_EASY_AI, max(oldEasy, numEasy + numMedium + numBrutal));
 		}
 		if (numMedium)
 		{
-			stats.setEnduranceMedal(TheGameInfo->getMap(), SLOT_MED_AI, std::max(numMedium + numBrutal, oldMedium));
+			stats.setEnduranceMedal(TheGameInfo->getMap(), SLOT_MED_AI, max(oldMedium, numMedium + numBrutal));
 		}
 		if (numBrutal)
 		{
-			stats.setEnduranceMedal(TheGameInfo->getMap(), SLOT_BRUTAL_AI, std::max(numBrutal, oldBrutal));
+			stats.setEnduranceMedal(TheGameInfo->getMap(), SLOT_BRUTAL_AI, max(oldBrutal, numBrutal));
 		}
 	}
 }
@@ -1368,7 +1366,7 @@ winName.format("ScoreScreen.wnd:StaticTextScore%d", pos);
 		{
 			stats.setWins(stats.getWins()+1);
 			stats.setWinStreak(stats.getWinStreak()+1);
-			stats.setBestWinStreak(std::max(stats.getWinStreak(), stats.getBestWinStreak()));
+			stats.setBestWinStreak(max(stats.getBestWinStreak(), stats.getWinStreak()));
 			updateSkirmishBattleHonors(stats);
 			Int challengeMedals = stats.getChallengeMedals();
 			updateChallengeMedals(challengeMedals);
@@ -1429,13 +1427,13 @@ winName.format("ScoreScreen.wnd:StaticTextScore%d", pos);
 						}
 						if (slot->isOccupied())
 						{
-							lastFrameOfGame = std::max(slot->lastFrameInGame(), lastFrameOfGame);
+							lastFrameOfGame = max(lastFrameOfGame, slot->lastFrameInGame());
 						}
 						if (slot->isHuman())
 						{
 							if (i != localSlotNum)
 							{
-								latestHumanInGame = std::max(slot->lastFrameInGame(), latestHumanInGame);
+								latestHumanInGame = max(latestHumanInGame, slot->lastFrameInGame());
 							}
 						}
 						if (slot->isAI())
@@ -1474,7 +1472,7 @@ winName.format("ScoreScreen.wnd:StaticTextScore%d", pos);
 						{
 							// we pinged on the last frame someone was there - i.e. game ended in a disconnect.
 							// check if we were to blame.
-							if (TheNetwork->getPingsReceived() < std::max(TheNetwork->getPingsSent()/2, 1)) /// @todo: what's a good percent of pings to have gotten?
+							if (TheNetwork->getPingsReceived() < max(1, TheNetwork->getPingsSent()/2)) /// @todo: what's a good percent of pings to have gotten?
 							{
 								DEBUG_LOG(("We were to blame.  Leaving gameEndedInDisconnect = true"));
 							}
@@ -1603,7 +1601,7 @@ winName.format("ScoreScreen.wnd:StaticTextScore%d", pos);
 						stats.desyncsInARow++;
 						stats.disconsInARow = 0;
 						stats.winsInARow = 0;
-						stats.maxDesyncsInARow = std::max(stats.maxDesyncsInARow, stats.desyncsInARow);
+						stats.maxDesyncsInARow = max(stats.desyncsInARow, stats.maxDesyncsInARow);
 					}
 					else if (gameEndedInDisconnect)
 					{
@@ -1613,7 +1611,7 @@ winName.format("ScoreScreen.wnd:StaticTextScore%d", pos);
 						stats.desyncsInARow = 0;
 						stats.disconsInARow++;
 						stats.winsInARow = 0;
-						stats.maxDisconsInARow = std::max(stats.maxDisconsInARow, stats.disconsInARow);
+						stats.maxDisconsInARow = max(stats.disconsInARow, stats.maxDisconsInARow);
 					}
 					else if (TheVictoryConditions->isLocalAlliedVictory())
 					{
@@ -1623,7 +1621,7 @@ winName.format("ScoreScreen.wnd:StaticTextScore%d", pos);
 						stats.desyncsInARow = 0;
 						stats.disconsInARow = 0;
 						stats.winsInARow++;
-						stats.maxWinsInARow = std::max(stats.maxWinsInARow, stats.winsInARow);
+						stats.maxWinsInARow = max(stats.winsInARow, stats.maxWinsInARow);
 					}
 					else
 					{
@@ -1633,7 +1631,7 @@ winName.format("ScoreScreen.wnd:StaticTextScore%d", pos);
 						stats.desyncsInARow = 0;
 						stats.disconsInARow = 0;
 						stats.winsInARow = 0;
-						stats.maxLossesInARow = std::max(stats.maxLossesInARow, stats.lossesInARow);
+						stats.maxLossesInARow = max(stats.lossesInARow, stats.maxLossesInARow);
 					}
 
 					ScoreKeeper *s = player->getScoreKeeper();

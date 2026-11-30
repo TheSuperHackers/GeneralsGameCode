@@ -55,8 +55,6 @@
 #include "GameClient/InGameUI.h"
 #include "WWLib/TARGA.h"
 
-#include <Utility/minmax_adapter.h>
-
 static Bool hasValidTransferFileExtension(const AsciiString& filePath)
 {
 	static const char* const validExtensions[] = {
@@ -924,7 +922,7 @@ void ConnectionManager::processFileProgress(NetFileProgressCommandMsg *msg)
 	}
 	const UnsignedShort fileID = msg->getFileID();
 	const Int oldProgress = s_fileProgressMap[playerID][fileID];
-	s_fileProgressMap[playerID][fileID] = std::max(msg->getProgress(), oldProgress);
+	s_fileProgressMap[playerID][fileID] = max(oldProgress, msg->getProgress());
 }
 
 void ConnectionManager::processProgress( NetProgressCommandMsg *msg )

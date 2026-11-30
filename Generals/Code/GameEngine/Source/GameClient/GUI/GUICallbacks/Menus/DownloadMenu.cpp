@@ -60,8 +60,6 @@
 #include "GameNetwork/DownloadManager.h"
 #include "GameNetwork/GameSpy/MainMenuUtils.h"
 
-#include <Utility/minmax_adapter.h>
-
 // PRIVATE DATA ///////////////////////////////////////////////////////////////////////////////////
 static NameKeyType buttonCancelID = NAMEKEY_INVALID;
 static NameKeyType staticTextSizeID = NAMEKEY_INVALID;
@@ -203,7 +201,7 @@ HRESULT DownloadManagerMunkee::OnProgressUpdate( Int bytesread, Int totalsize, I
 		if (timeleft)
 		{
 			DEBUG_ASSERTCRASH(timeleft > 0, ("Time left is negative!"));
-			timeleft = std::max(timeleft, 1);
+			timeleft = max(1, timeleft);
 			Int takenHour, takenMin, takenSec;
 			takenHour = timeleft / 60 / 60;
 			takenMin = timeleft / 60;
@@ -299,7 +297,7 @@ void DownloadMenuUpdate( WindowLayout *layout, void *userData )
 		if (timeLeft)
 		{
 			DEBUG_ASSERTCRASH(timeLeft > 0, ("Time left is negative!"));
-			timeLeft = std::max(timeLeft, 1);
+			timeLeft = max(1, timeLeft);
 			Int takenHour, takenMin, takenSec;
 			takenHour = timeLeft / 60 / 60;
 			takenMin = timeLeft / 60;

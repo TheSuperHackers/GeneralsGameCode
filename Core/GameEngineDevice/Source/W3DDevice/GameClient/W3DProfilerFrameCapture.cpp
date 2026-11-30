@@ -18,8 +18,6 @@
 
 #include "Lib/Profile.h"
 
-#include <Utility/minmax_adapter.h>
-
 #ifdef PROFILER_ENABLED
 
 #include "W3DDevice/GameClient/W3DProfilerFrameCapture.h"
@@ -93,7 +91,7 @@ void W3DProfilerFrameCapture::Capture(UnsignedInt displayWidth, UnsignedInt disp
 
 	// allocate surface class
 	const Real aspectRatio = (Real)displayHeight / (Real)displayWidth;
-	unsigned int profilerImageHeight = std::min(PROFILER_FRAME_IMAGE_SIZE, (int)WWMath::Roundf(PROFILER_FRAME_IMAGE_SIZE * aspectRatio));
+	unsigned int profilerImageHeight = min((int)WWMath::Roundf(PROFILER_FRAME_IMAGE_SIZE * aspectRatio), PROFILER_FRAME_IMAGE_SIZE);
 	SurfaceClass *surfaceClass = NEW_REF(SurfaceClass, (PROFILER_FRAME_IMAGE_SIZE, profilerImageHeight, WW3D_FORMAT_A8R8G8B8));
 	if (!surfaceClass)
 	{

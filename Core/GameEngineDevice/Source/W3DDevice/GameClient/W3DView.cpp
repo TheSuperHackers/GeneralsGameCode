@@ -98,8 +98,6 @@
 
 #include "W3DDevice/GameClient/CameraShakeSystem.h"
 
-#include <Utility/minmax_adapter.h>
-
 // 30 fps
 Real TheW3DFrameLengthInMsec = MSEC_PER_LOGICFRAME_REAL; // default is 33msec/frame == 30fps. but we may change it depending on sys config.
 static const Real DRAWABLE_OVERSCAN = 75.0f;  ///< 3D world coords of how much to overscan in the 3D screen region
@@ -142,10 +140,10 @@ Real W3DView::getHeightAroundPos(Real x, Real y, Real terrainSampleSize) const
 	else
 	{
 		// find best approximation of max terrain height we can see
-		terrainHeight = std::max(TheTerrainLogic->getGroundHeight(x+terrainSampleSize, y-terrainSampleSize), terrainHeight);
-		terrainHeight = std::max(TheTerrainLogic->getGroundHeight(x-terrainSampleSize, y-terrainSampleSize), terrainHeight);
-		terrainHeight = std::max(TheTerrainLogic->getGroundHeight(x+terrainSampleSize, y+terrainSampleSize), terrainHeight);
-		terrainHeight = std::max(TheTerrainLogic->getGroundHeight(x-terrainSampleSize, y+terrainSampleSize), terrainHeight);
+		terrainHeight = max(terrainHeight, TheTerrainLogic->getGroundHeight(x+terrainSampleSize, y-terrainSampleSize));
+		terrainHeight = max(terrainHeight, TheTerrainLogic->getGroundHeight(x-terrainSampleSize, y-terrainSampleSize));
+		terrainHeight = max(terrainHeight, TheTerrainLogic->getGroundHeight(x+terrainSampleSize, y+terrainSampleSize));
+		terrainHeight = max(terrainHeight, TheTerrainLogic->getGroundHeight(x-terrainSampleSize, y+terrainSampleSize));
 	}
 
 	return terrainHeight;
@@ -2649,7 +2647,7 @@ void W3DView::initHeightForMap()
 	// jba - starting ground level can't exceed this height.
 	constexpr const Real MAX_GROUND_LEVEL = 120.0f;
 	const Real accurateGroundLevel = TheTerrainLogic->getGroundHeight(m_pos.x, m_pos.y);
-	m_initialGroundLevel = std::min(accurateGroundLevel, MAX_GROUND_LEVEL);
+	m_initialGroundLevel = min(MAX_GROUND_LEVEL, accurateGroundLevel);
 #endif
 
 	resetPivotToGround();
@@ -3451,10 +3449,10 @@ void W3DView::moveAlongWaypointPath(Real milliseconds)
 		setPosition(pos);
 		// Note - assuming that the scripter knows what he is doing, we adjust the constraints so that
 		// the scripted action can occur.
-		m_cameraAreaConstraints.lo.x = std::min(pos.x, m_cameraAreaConstraints.lo.x);
-		m_cameraAreaConstraints.hi.x = std::max(pos.x, m_cameraAreaConstraints.hi.x);
-		m_cameraAreaConstraints.lo.y = std::min(pos.y, m_cameraAreaConstraints.lo.y);
-		m_cameraAreaConstraints.hi.y = std::max(pos.y, m_cameraAreaConstraints.hi.y);
+		m_cameraAreaConstraints.lo.x = min(m_cameraAreaConstraints.lo.x, pos.x);
+		m_cameraAreaConstraints.hi.x = max(m_cameraAreaConstraints.hi.x, pos.x);
+		m_cameraAreaConstraints.lo.y = min(m_cameraAreaConstraints.lo.y, pos.y);
+		m_cameraAreaConstraints.hi.y = max(m_cameraAreaConstraints.hi.y, pos.y);
 		return;
 	}
 
@@ -3558,10 +3556,10 @@ void W3DView::moveAlongWaypointPath(Real milliseconds)
 	setPosition(result);
 	// Note - assuming that the scripter knows what he is doing, we adjust the constraints so that
 	// the scripted action can occur.
-	m_cameraAreaConstraints.lo.x = std::min(result.x, m_cameraAreaConstraints.lo.x);
-	m_cameraAreaConstraints.hi.x = std::max(result.x, m_cameraAreaConstraints.hi.x);
-	m_cameraAreaConstraints.lo.y = std::min(result.y, m_cameraAreaConstraints.lo.y);
-	m_cameraAreaConstraints.hi.y = std::max(result.y, m_cameraAreaConstraints.hi.y);
+	m_cameraAreaConstraints.lo.x = min(m_cameraAreaConstraints.lo.x, result.x);
+	m_cameraAreaConstraints.hi.x = max(m_cameraAreaConstraints.hi.x, result.x);
+	m_cameraAreaConstraints.lo.y = min(m_cameraAreaConstraints.lo.y, result.y);
+	m_cameraAreaConstraints.hi.y = max(m_cameraAreaConstraints.hi.y, result.y);
 
 }
 

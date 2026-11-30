@@ -46,8 +46,6 @@
 #include "GameLogic/Module/BodyModule.h"
 #include "GameLogic/Module/AIUpdate.h"
 
-#include <Utility/minmax_adapter.h>
-
 
 static const Real DONUT_TIME_DELAY_SECONDS=2.5f;
 static const Real DONUT_DISTANCE=4.0*PATHFIND_CELL_SIZE_F;
@@ -2656,7 +2654,7 @@ void Locomotor::maintainCurrentPositionHover(Object* obj, PhysicsBehavior *physi
 		//
 		// Stop
 		//
-		Real minSpeed = std::max( getMinSpeed(), 1.0E-10f );
+		Real minSpeed = max( 1.0E-10f, getMinSpeed() );
 		Real speedDelta = minSpeed - actualSpeed;
 		if (WWMath::Fabs(speedDelta) > minSpeed)
 		{

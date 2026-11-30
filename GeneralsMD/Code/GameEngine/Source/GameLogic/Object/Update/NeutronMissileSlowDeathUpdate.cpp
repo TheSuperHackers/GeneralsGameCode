@@ -47,8 +47,6 @@
 #include "GameLogic/TerrainLogic.h"
 #include "WWMath/wwmath.h"
 
-#include <Utility/minmax_adapter.h>
-
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -300,7 +298,7 @@ static void debugDrawBlastCircle( const Coord3D *center, Real radius, Real tileW
 		return;
 
 	// space the icons roughly one tile apart along the circumference, within sane bounds
-	tileWidth = std::max( 1.0f, tileWidth );
+	tileWidth = max( tileWidth, 1.0f );
 	Int segments = (Int)WWMath::Ceilf( (2.0f * PI * radius) / tileWidth * 0.5f );
 	segments = clamp(1, segments, 256);
 

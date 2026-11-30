@@ -35,8 +35,6 @@
 #include "GameLogic/Object.h"
 #include "GameLogic/Module/SlowDeathBehavior.h"
 
-#include <Utility/minmax_adapter.h>
-
 // PUBLIC FUNCTIONS ///////////////////////////////////////////////////////////////////////////////
 
 //-------------------------------------------------------------------------------------------------
@@ -92,7 +90,7 @@ void UndeadBody::attemptDamage( DamageInfo *damageInfo )
 			IsHealthDamagingDamage(damageInfo->in.m_damageType)
 			)
 	{
-		damageInfo->in.m_amount = std::min( getHealth() - 1, damageInfo->in.m_amount );
+		damageInfo->in.m_amount = min( damageInfo->in.m_amount, getHealth() - 1 );
 		shouldStartSecondLife = TRUE;
 	}
 

@@ -81,8 +81,6 @@
 
 #include "WW3D2/ww3d.h"
 
-#include <Utility/minmax_adapter.h>
-
 #define VERY_TRANSPARENT_MATERIAL_PASS_OPACITY (0.001f)
 #define MATERIAL_PASS_OPACITY_FADE_SCALAR (0.8f)
 
@@ -2685,7 +2683,7 @@ static Bool computeHealthRegion( const Drawable *draw, IRegion2D& region )
 	healthBoxHeight *= heightScale;
 
 	// do this so health bar doesn't get too skinny or fat after scaling
-	//healthBoxHeight = std::max(healthBoxHeight, 3.0f);
+	//healthBoxHeight = max(3.0f, healthBoxHeight);
 	healthBoxHeight = 3.0f;
 
 	// figure out the final region for the health box
@@ -3879,7 +3877,7 @@ void Drawable::drawHealthBar(const IRegion2D* healthBarRegion)
 ///		Real scale = 1.3f / TheTacticalView->getZoom();
 		Real healthBoxWidth = healthBarRegion->hi.x - healthBarRegion->lo.x;
 
-		Real healthBoxHeight = std::max(healthBarRegion->hi.y - healthBarRegion->lo.y, 3);
+		Real healthBoxHeight = max(3, healthBarRegion->hi.y - healthBarRegion->lo.y);
 		Real healthBoxOutlineSize = 1.0f;
 
 		// draw the health box outline

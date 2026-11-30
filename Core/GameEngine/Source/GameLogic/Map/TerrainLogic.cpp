@@ -60,8 +60,6 @@
 #include "WWMath/plane.h"
 #include "WWMath/tri.h"
 
-#include <Utility/minmax_adapter.h>
-
 
 // GLOBALS ////////////////////////////////////////////////////////////////////////////////////////
 TerrainLogic *TheTerrainLogic = nullptr;

@@ -31,9 +31,6 @@
 #include "PreRTS.h"	// This must go first in EVERY cpp file in the GameEngine
 
 #include "gamespy/ghttp/ghttp.h"
-// GameSpy defines min and max macros, which break std::min and std::max.
-#undef min
-#undef max
 
 #include "Common/AudioAffect.h"
 #include "Common/AudioSettings.h"

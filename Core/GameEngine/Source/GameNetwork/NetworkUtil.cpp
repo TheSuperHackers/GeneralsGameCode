@@ -27,8 +27,6 @@
 
 #include "GameNetwork/networkutil.h"
 
-#include <Utility/minmax_adapter.h>
-
 #ifdef DEBUG_LOGGING
 
 void dumpBufferToLog(const void *vBuf, Int len, const char *fname, Int line)
@@ -46,7 +44,7 @@ void dumpBufferToLog(const void *vBuf, Int len, const char *fname, Int line)
 		Int offset = dumpindex*8;
 		DEBUG_LOG_RAW(("\t%5.5d\t", offset));
 		Int dumpindex2;
-		Int numBytesThisLine = std::min(len - offset, 8);
+		Int numBytesThisLine = min(8, len - offset);
 		for (dumpindex2 = 0; dumpindex2 < numBytesThisLine; ++dumpindex2)
 		{
 			Int c = (buf[offset + dumpindex2] & 0xff);

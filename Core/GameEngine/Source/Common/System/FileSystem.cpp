@@ -54,8 +54,6 @@
 #include "Common/LocalFileSystem.h"
 #include "Common/PerfTimer.h"
 
-#include <Utility/minmax_adapter.h>
-
 
 
 DECLARE_PERF_TIMER(FileSystem)
@@ -306,7 +304,7 @@ Bool FileSystem::doesFileExist(const Char *filename, FileInstance instance) cons
 		{
 			FastCriticalSectionClass::LockClass lock(m_fileExistMutex);
 			FileExistMap::mapped_type& value = m_fileExist[key];
-			value.instanceExists = std::max(instance, value.instanceExists);
+			value.instanceExists = max(value.instanceExists, instance);
 		}
 #endif
 		return TRUE;
@@ -316,7 +314,7 @@ Bool FileSystem::doesFileExist(const Char *filename, FileInstance instance) cons
 	{
 		FastCriticalSectionClass::LockClass lock(m_fileExistMutex);
 		FileExistMap::mapped_type& value = m_fileExist[key];
-		value.instanceDoesNotExist = std::min(instance, value.instanceDoesNotExist);
+		value.instanceDoesNotExist = min(value.instanceDoesNotExist, instance);
 	}
 #endif
 	return FALSE;

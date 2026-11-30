@@ -56,8 +56,6 @@
 #include "GameLogic/Module/DamageModule.h"
 #include "GameLogic/Module/DieModule.h"
 
-#include <Utility/minmax_adapter.h>
-
 
 
 #define YELLOW_DAMAGE_PERCENT (0.25f)
@@ -243,7 +241,7 @@ void ActiveBody::setDamageState( BodyDamageType newState )
 		ratio = 0.0f;
 	}
 	Real desiredHealth = m_maxHealth * ratio - 1;// -1 because < not <= in calcState
-	desiredHealth = std::max( 0.0f, desiredHealth );
+	desiredHealth = max( desiredHealth, 0.0f );
 	internalChangeHealth( desiredHealth - m_currentHealth );
 	setCorrectDamageState();
 }

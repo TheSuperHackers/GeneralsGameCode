@@ -34,8 +34,6 @@
 #include "GameLogic/Damage.h"
 #include "GameLogic/Module/ImmortalBody.h"
 
-#include <Utility/minmax_adapter.h>
-
 // PUBLIC FUNCTIONS ///////////////////////////////////////////////////////////////////////////////
 
 //-------------------------------------------------------------------------------------------------
@@ -57,7 +55,7 @@ ImmortalBody::~ImmortalBody()
 void ImmortalBody::internalChangeHealth( Real delta )
 {
 	// Don't let anything changes us to below one hit point
-	delta = std::max( -getHealth() + 1, delta );
+	delta = max( delta, -getHealth() + 1 );
 
 	// extend functionality, but I go first because I can't let you die and then fix it, I must prevent
 	ActiveBody::internalChangeHealth( delta );

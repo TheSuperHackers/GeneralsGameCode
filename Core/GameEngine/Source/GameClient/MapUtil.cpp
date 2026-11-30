@@ -61,8 +61,6 @@
 #include "GameNetwork/GameInfo.h"
 #include "GameNetwork/NetworkDefs.h"
 
-#include <Utility/minmax_adapter.h>
-
 
 //-------------------------------------------------------------------------------
 // PRIVATE DATA ///////////////////////////////////////////////////////////////////////////////////
@@ -309,7 +307,7 @@ void WaypointMap::update()
 		}
 	}
 
-	m_numStartSpots = std::max(m_numStartSpots, 1);
+	m_numStartSpots = max(1, m_numStartSpots);
 }
 
 const char *const MapCache::m_mapCacheName = "MapCache.ini";
@@ -934,7 +932,7 @@ Int populateMapListboxNoReset( GameWindow *listbox, Bool useSystemMaps, Bool isM
 		lbData.battleHonors = new SkirmishBattleHonors;
 
 		lbData.w = lbData.brutalImage ? lbData.brutalImage->getImageWidth() : 10;
-		lbData.w = std::min(lbData.w, GadgetListBoxGetColumnWidth(listbox, 0));
+		lbData.w = min(GadgetListBoxGetColumnWidth(listbox, 0), lbData.w);
 		lbData.h = lbData.w;
 	}
 
@@ -980,7 +978,7 @@ Int populateMapListboxNoReset( GameWindow *listbox, Bool useSystemMaps, Bool isM
 
 		if (lbData.selectionIndex >= bottomIndex)
 		{
-			Int newTop = std::max( lbData.selectionIndex - std::max( rowsOnScreen / 2, 1 ), 0 );
+			Int newTop = max( 0, lbData.selectionIndex - max( 1, rowsOnScreen / 2 ) );
 			//The trouble is that rowsOnScreen/2 can be zero if bottom is 1 and top is zero
 			GadgetListBoxSetTopVisibleEntry( listbox, newTop );
 		}

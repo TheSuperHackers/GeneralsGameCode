@@ -35,8 +35,6 @@
 #include "GameNetwork/FileTransfer.h"
 #include "GameNetwork/networkutil.h"
 
-#include <Utility/minmax_adapter.h>
-
 //-------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------
 
@@ -87,7 +85,7 @@ static Bool doFileTransfer( AsciiString filename, MapTransferLoadScreen *ls, Int
 				if (TheGameInfo->getConstSlot(i)->isHuman() && !TheGameInfo->getConstSlot(i)->hasMap())
 				{
 					Int slotTransferPercent = TheNetwork->getFileTransferProgress(i, filename);
-					fileTransferPercent = std::min(slotTransferPercent, fileTransferPercent);
+					fileTransferPercent = min(fileTransferPercent, slotTransferPercent);
 
 					if (slotTransferPercent == 0)
 						ls->processProgress(i, slotTransferPercent, "MapTransfer:Preparing");
