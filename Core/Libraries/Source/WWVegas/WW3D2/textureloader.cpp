@@ -835,6 +835,8 @@ void TextureLoader::Flush_Pending_Load_Tasks()
 // Nework update macro for texture loader.
 #pragma warning(disable:4201) // warning C4201: nonstandard extension used : nameless struct/union
 #include <mmsystem.h>
+
+#include <algorithm>
 #define UPDATE_NETWORK 											\
 	if (network_callback) {                            \
 		unsigned long time2 = timeGetTime();            \
@@ -1307,7 +1309,7 @@ static unsigned Get_Requested_Reduction(unsigned width, unsigned height, unsigne
 	unsigned reqReduction = WW3D::Get_Texture_Reduction();
 
 	// Leave only the lowest level
-	if (reqReduction >= max(mip_count, 1u))
+	if (reqReduction >= std::max(1u, mip_count))
 		reqReduction = mip_count-1;
 
 	// Clamp reduction
@@ -1433,8 +1435,8 @@ static void Apply_Dim_Reduction(unsigned& width, unsigned& height, unsigned& red
 
 	for (unsigned r = reduction; r < mip_count; ++r)
 	{
-		unsigned w = max(width >> r, MinTextureDim);
-		unsigned h = max(height >> r, MinTextureDim);
+		unsigned w = std::max(MinTextureDim, width >> r);
+		unsigned h = std::max(MinTextureDim, height >> r);
 		unsigned tmp_w = w;
 		unsigned tmp_h = h;
 
@@ -1456,9 +1458,9 @@ static void Apply_Dim_Reduction_With_Depth(unsigned& width, unsigned& height, un
 {
 	for (unsigned r = reduction; r < mip_count; ++r)
 	{
-		unsigned w = max(width >> r, MinTextureDim);
-		unsigned h = max(height >> r, MinTextureDim);
-		unsigned d = max(depth >> r, MinTextureDepth);
+		unsigned w = std::max(MinTextureDim, width >> r);
+		unsigned h = std::max(MinTextureDim, height >> r);
+		unsigned d = std::max(MinTextureDepth, depth >> r);
 		unsigned tmp_w = w;
 		unsigned tmp_h = h;
 		unsigned tmp_d = d;
@@ -2526,7 +2528,7 @@ bool VolumeTextureLoadTaskClass::Load_Compressed_Mipmap()
 
 		width >>= 1;
 		height >>= 1;
-		depth = max(depth >> 1, MinTextureDepth);
+		depth = std::max(MinTextureDepth, depth >> 1);
 	}
 
 	return true;

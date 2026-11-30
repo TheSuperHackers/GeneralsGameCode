@@ -45,6 +45,8 @@
 #include "WW3D2/dx8indexbuffer.h"
 #include "WW3D2/sortingrenderer.h"
 
+#include <algorithm>
+
 
 ///////////////////////////////////////////////////////////////////
 //
@@ -316,7 +318,7 @@ void
 ScreenCursorClass::Get_Obj_Space_Bounding_Sphere(SphereClass & sphere) const
 {
 	sphere.Center = Get_Transform().Get_Translation();
-	sphere.Radius = max (m_Width, m_Height);
+	sphere.Radius = std::max (m_Height, m_Width);
 }
 
 
