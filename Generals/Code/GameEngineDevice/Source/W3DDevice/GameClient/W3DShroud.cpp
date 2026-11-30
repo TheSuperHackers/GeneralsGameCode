@@ -43,6 +43,8 @@
 #include "Common/GlobalData.h"
 #include "GameLogic/PartitionManager.h"
 
+#include <algorithm>
+
 
 //-----------------------------------------------------------------------------
 
@@ -518,8 +520,8 @@ void W3DShroud::render(CameraClass *cam)
 		pSurface->Get_Description(desc);
 
 		//Check if source data is larger than our current shroud
-		desc.Width = min(desc.Width,m_numCellsX);
-		desc.Height = min(desc.Height,m_numCellsY);
+		desc.Width = std::min(m_numCellsX, desc.Width);
+		desc.Height = std::min(m_numCellsY, desc.Height);
 
 		for (Int y=0; y<desc.Height; y++)
 		{
