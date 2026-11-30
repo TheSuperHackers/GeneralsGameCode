@@ -42,6 +42,8 @@ enum EvaMessage CPP_11(: Int)
 
 	EVA_LowPower,
 	EVA_InsufficientFunds,
+
+	// TheSuperHackers @info Added in Zero Hour, with legacy names for Generals data in INI::parseEvaEvent:
 	EVA_SuperweaponDetected_Own_ParticleCannon,
 	EVA_SuperweaponDetected_Own_Nuke,
 	EVA_SuperweaponDetected_Own_ScudStorm,
@@ -69,16 +71,20 @@ enum EvaMessage CPP_11(: Int)
   EVA_SuperweaponReady_Enemy_ParticleCannon,
   EVA_SuperweaponReady_Enemy_Nuke,
   EVA_SuperweaponReady_Enemy_ScudStorm,
+
 	EVA_BuldingLost,
 	EVA_BaseUnderAttack,
 	EVA_AllyUnderAttack,
 	EVA_BeaconDetected,
+
+	// TheSuperHackers @info Added in Zero Hour:
   EVA_EnemyBlackLotusDetected,
   EVA_EnemyJarmenKellDetected,
   EVA_EnemyColonelBurtonDetected,
   EVA_OwnBlackLotusDetected,
   EVA_OwnJarmenKellDetected,
   EVA_OwnColonelBurtonDetected,
+
 	EVA_UnitLost,
 	EVA_GeneralLevelUp,
 	EVA_VehicleStolen,
@@ -86,6 +92,8 @@ enum EvaMessage CPP_11(: Int)
 	EVA_CashStolen,
 	EVA_UpgradeComplete,
 	EVA_BuildingBeingStolen,
+
+	// TheSuperHackers @info Added in Zero Hour:
 	EVA_BuildingSabotaged,
 	EVA_SuperweaponLaunched_Own_GPS_Scrambler,
   EVA_SuperweaponLaunched_Ally_GPS_Scrambler,
