@@ -56,7 +56,7 @@
 #include "WWDebug/wwprofile.h"
 #include "MilesLoader.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 #ifdef G_CODE_BASE

@@ -28,7 +28,7 @@
 #include <math.h>
 #include "Utils.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 #ifdef RTS_DEBUG

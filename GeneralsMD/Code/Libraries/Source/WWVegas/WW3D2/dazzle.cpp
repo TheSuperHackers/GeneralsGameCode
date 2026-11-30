@@ -67,7 +67,7 @@
 #include <limits.h>
 #include <WWDebug/wwprofile.h>
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 // All dazzle types appear under Dazzles_List in the dazzle.ini file.

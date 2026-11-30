@@ -33,7 +33,7 @@
 
 #include "GameLogic/Module/HighlanderBody.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 // PUBLIC FUNCTIONS ///////////////////////////////////////////////////////////////////////////////
 

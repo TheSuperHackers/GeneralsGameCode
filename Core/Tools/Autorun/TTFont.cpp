@@ -60,7 +60,7 @@
 #include "JSUPPORT.h"		// [OYO]
 #include "Locale_API.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 #define FONTINFOMAXHEIGHT		4

@@ -37,7 +37,7 @@
 #include "GameLogic/GameLogic.h"
 #include "GameLogic/Object.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 // tinting is all handled in drawable, now, Graham look near the bottom of Drawable::UpdateDrawable()

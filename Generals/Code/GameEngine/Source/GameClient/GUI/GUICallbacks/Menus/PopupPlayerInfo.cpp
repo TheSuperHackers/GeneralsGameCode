@@ -60,7 +60,7 @@
 
 #include "WWDownload/Registry.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 // PRIVATE DATA ///////////////////////////////////////////////////////////////////////////////////

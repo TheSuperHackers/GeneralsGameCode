@@ -58,7 +58,7 @@
 #include "W3DDevice/GameClient/Module/W3DModelDraw.h"
 #include "W3DDevice/GameClient/W3DShadow.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 /** @todo: We're going to have a pool of a couple rendertargets to use

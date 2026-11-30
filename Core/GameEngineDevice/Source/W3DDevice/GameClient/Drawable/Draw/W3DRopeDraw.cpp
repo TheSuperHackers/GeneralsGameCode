@@ -44,7 +44,7 @@
 #include "W3DDevice/GameClient/W3DScene.h"
 #include "Common/GameState.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////

@@ -89,7 +89,7 @@
 #include "GameNetwork/GameInfo.h"
 #include "GameNetwork/NetworkInterface.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 

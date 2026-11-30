@@ -37,7 +37,7 @@
 #include "WW3D2/segline.h"
 #include "WWMath/vector3.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 //-------------------------------------------------------------------------------------------------
 W3DProjectileStreamDrawModuleData::W3DProjectileStreamDrawModuleData()

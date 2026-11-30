@@ -113,6 +113,8 @@ static void drawFramerateBar();
 
 #include "WinMain.h"
 
+#include <Utility/minmax_adapter.h>
+
 
 // DEFINE AND ENUMS ///////////////////////////////////////////////////////////
 

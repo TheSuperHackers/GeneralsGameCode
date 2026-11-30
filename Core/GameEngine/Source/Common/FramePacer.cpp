@@ -27,7 +27,7 @@
 #include "GameNetwork/NetworkDefs.h"
 #include "GameNetwork/NetworkInterface.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 FramePacer* TheFramePacer = nullptr;

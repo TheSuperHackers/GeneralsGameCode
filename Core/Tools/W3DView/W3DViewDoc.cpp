@@ -61,7 +61,7 @@
 #include "WW3D2/soundrobj.h"
 #include "WW3D2/dazzle.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 #ifdef RTS_DEBUG

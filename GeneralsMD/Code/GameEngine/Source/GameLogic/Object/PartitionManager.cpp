@@ -88,7 +88,7 @@
 #include "Common/MapObject.h"
 #endif
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 #ifdef DUMP_PERF_STATS
 	long s_countInClosestObjects = 0;

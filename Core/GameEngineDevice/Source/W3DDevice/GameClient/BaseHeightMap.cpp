@@ -97,7 +97,7 @@
 #include "W3DDevice/GameClient/W3DSmudge.h"
 #include "W3DDevice/GameClient/W3DSnow.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 extern FlatHeightMapRenderObjClass *TheFlatHeightMap;

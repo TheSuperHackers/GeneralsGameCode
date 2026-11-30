@@ -115,7 +115,7 @@
 #include "Common/AudioEventInfo.h"
 #include "Common/DynamicAudioEventInfo.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 #ifdef DEBUG_OBJECT_ID_EXISTS

@@ -65,7 +65,7 @@ public:
 #include <WWLib/chunkio.h>
 #include "WWLib/ffactory.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 /*

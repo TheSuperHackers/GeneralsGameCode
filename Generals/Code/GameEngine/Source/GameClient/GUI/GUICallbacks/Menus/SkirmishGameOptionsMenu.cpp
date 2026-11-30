@@ -67,7 +67,7 @@
 #include "GameNetwork/IPEnumeration.h"
 #include "WWDownload/Registry.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 SkirmishGameInfo *TheSkirmishGameInfo = nullptr;

@@ -29,6 +29,9 @@
 #include "PreRTS.h"	// This must go first in EVERY cpp file in the GameEngine
 
 #include "gamespy/gstats/gpersist.h"
+// GameSpy defines min and max macros, which break std::min and std::max.
+#undef min
+#undef max
 
 #include "GameClient/Shell.h"
 #include "GameClient/MessageBox.h"

@@ -77,7 +77,7 @@
 #include "GameLogic/Module/SpawnBehavior.h"
 #include "GameLogic/TerrainLogic.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 #define RATIONALIZE_ATTACK_RANGE
 #define ATTACK_RANGE_IS_2D

@@ -50,7 +50,7 @@
 #include "GameLogic/ObjectCreationList.h"
 #include "GameLogic/Weapon.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 const Real BEGIN_MIDPOINT_RATIO = 0.35f;

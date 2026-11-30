@@ -26,7 +26,7 @@
 #include "Utils.h"
 #include "ScaleDialog.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 #ifdef RTS_DEBUG
 #define new DEBUG_NEW

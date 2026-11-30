@@ -55,7 +55,7 @@
 #include "GameLogic/Module/DozerAIUpdate.h"
 #include "GameClient/InGameUI.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 // FORWARD DECLARATIONS ///////////////////////////////////////////////////////////////////////////

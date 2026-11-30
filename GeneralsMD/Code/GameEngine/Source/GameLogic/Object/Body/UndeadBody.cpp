@@ -35,7 +35,7 @@
 #include "GameLogic/Object.h"
 #include "GameLogic/Module/SlowDeathBehavior.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 // PUBLIC FUNCTIONS ///////////////////////////////////////////////////////////////////////////////
 

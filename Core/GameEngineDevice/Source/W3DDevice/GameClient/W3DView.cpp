@@ -98,7 +98,7 @@
 
 #include "W3DDevice/GameClient/CameraShakeSystem.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 // 30 fps
 Real TheW3DFrameLengthInMsec = MSEC_PER_LOGICFRAME_REAL; // default is 33msec/frame == 30fps. but we may change it depending on sys config.

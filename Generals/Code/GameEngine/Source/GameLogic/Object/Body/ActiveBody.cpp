@@ -56,7 +56,7 @@
 #include "GameLogic/Module/DamageModule.h"
 #include "GameLogic/Module/DieModule.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 

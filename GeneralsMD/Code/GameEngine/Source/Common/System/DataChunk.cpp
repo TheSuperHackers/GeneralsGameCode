@@ -34,7 +34,7 @@
 #include "Common/file.h"
 #include "Common/FileSystem.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 // If verbose, lots of debug logging.
 #define not_VERBOSE

@@ -61,7 +61,7 @@
 #include "WW3D2/ww3d.h"
 #include "WW3D2/render2d.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 // DEFINES ////////////////////////////////////////////////////////////////////
 

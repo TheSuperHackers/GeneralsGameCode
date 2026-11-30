@@ -61,7 +61,7 @@
 #include "GameClient/Display.h"
 #include "GameClient/GlobalLanguage.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 //-----------------------------------------------------------------------------
 // DEFINES ////////////////////////////////////////////////////////////////////

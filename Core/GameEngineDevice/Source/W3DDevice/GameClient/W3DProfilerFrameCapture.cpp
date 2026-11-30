@@ -18,7 +18,7 @@
 
 #include "Lib/Profile.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 #ifdef PROFILER_ENABLED
 

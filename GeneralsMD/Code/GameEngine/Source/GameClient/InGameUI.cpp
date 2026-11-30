@@ -93,7 +93,7 @@
 
 #include "Common/UnitTimings.h" //Contains the DO_UNIT_TIMINGS define jba.
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 

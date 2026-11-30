@@ -32,7 +32,7 @@
 #include "Common/PlayerList.h"
 #include "Common/Player.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 /**
  * Base constructor

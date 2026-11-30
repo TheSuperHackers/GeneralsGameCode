@@ -55,7 +55,7 @@
 #include "GameClient/InGameUI.h"
 #include "WWLib/TARGA.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 static Bool hasValidTransferFileExtension(const AsciiString& filePath)
 {

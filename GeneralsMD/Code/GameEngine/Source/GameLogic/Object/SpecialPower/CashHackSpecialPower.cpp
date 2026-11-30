@@ -39,7 +39,7 @@
 #include "GameLogic/Module/CashHackSpecialPower.h"
 #include "GameClient/InGameUI.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------

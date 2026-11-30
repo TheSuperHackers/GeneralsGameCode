@@ -80,7 +80,7 @@
 #include "GameClient/Line2D.h"
 #include "GameClient/ControlBar.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 #ifdef RTS_DEBUG
 //#include "GameClient/InGameUI.h"	// for debugHints

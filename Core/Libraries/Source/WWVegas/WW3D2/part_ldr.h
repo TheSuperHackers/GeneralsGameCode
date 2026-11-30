@@ -41,7 +41,7 @@
 #include "WW3D2/w3d_util.h"
 #include "part_emt.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 

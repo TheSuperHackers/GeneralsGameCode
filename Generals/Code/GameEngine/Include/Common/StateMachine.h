@@ -34,7 +34,7 @@
 #include "Common/Snapshot.h"
 #include "Common/Xfer.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------

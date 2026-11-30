@@ -55,7 +55,7 @@
 #include "GameClient/GadgetTabControl.h"
 #include "GameClient/Gadget.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 // DEFINES ////////////////////////////////////////////////////////////////////
 

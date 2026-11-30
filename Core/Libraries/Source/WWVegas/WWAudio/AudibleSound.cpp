@@ -47,7 +47,7 @@
 #include "soundstreamhandle.h"
 #include "sound2dhandle.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 ////////////////////////////////////////////////////////////////////////////////////////////////

@@ -46,7 +46,7 @@
 #include "GameLogic/Module/BodyModule.h"
 #include "GameLogic/Module/AIUpdate.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 static const Real DONUT_TIME_DELAY_SECONDS=2.5f;

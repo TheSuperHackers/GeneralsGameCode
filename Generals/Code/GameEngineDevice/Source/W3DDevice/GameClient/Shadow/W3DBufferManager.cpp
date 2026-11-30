@@ -26,7 +26,7 @@
 #include "Common/Debug.h"
 #include "W3DDevice/GameClient/W3DBufferManager.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 W3DBufferManager *TheW3DBufferManager=nullptr;	//singleton
 

@@ -26,11 +26,16 @@
 #include "mydebug.h"
 
 #include <ghttp/ghttp.h>
+// GameSpy defines min and max macros, which break std::min and std::max.
+#undef min
+#undef max
 
 #include <cmath>
 #include <cstdlib>
 #include <algorithm>
 #include <strstream>
+
+#include <Utility/minmax_adapter.h>
 
 #ifdef _UNIX
 using namespace std;

@@ -52,7 +52,7 @@
 #include "Common/Recorder.h"
 #include "GameClient/MessageBox.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 #if defined(DEBUG_CRC) && !RETAIL_COMPATIBLE_NETWORKING

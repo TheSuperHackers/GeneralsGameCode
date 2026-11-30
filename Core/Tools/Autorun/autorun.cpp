@@ -123,7 +123,7 @@
 #include "Common/BIGFileSystem.h"
 #endif
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 //-----------------------------------------------------------------------------
 //  DEFINES

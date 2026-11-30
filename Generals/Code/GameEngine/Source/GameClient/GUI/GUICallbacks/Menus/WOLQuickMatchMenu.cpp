@@ -67,7 +67,7 @@
 #include "GameNetwork/RankPointValue.h"
 #include "GameNetwork/GameSpy/LadderDefs.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 #ifdef DEBUG_LOGGING
 #include "Common/MiniLog.h"

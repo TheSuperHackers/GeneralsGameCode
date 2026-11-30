@@ -32,7 +32,7 @@
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
 #include "Common/STLTypedefs.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 class INI;
 class Xfer;

@@ -54,7 +54,7 @@
 #include "Common/LocalFileSystem.h"
 #include "Common/PerfTimer.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 

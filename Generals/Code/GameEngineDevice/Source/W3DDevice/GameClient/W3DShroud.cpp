@@ -43,7 +43,7 @@
 #include "Common/GlobalData.h"
 #include "GameLogic/PartitionManager.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 //-----------------------------------------------------------------------------

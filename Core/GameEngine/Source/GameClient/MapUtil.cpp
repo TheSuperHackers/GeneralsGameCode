@@ -61,7 +61,7 @@
 #include "GameNetwork/GameInfo.h"
 #include "GameNetwork/NetworkDefs.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 //-------------------------------------------------------------------------------

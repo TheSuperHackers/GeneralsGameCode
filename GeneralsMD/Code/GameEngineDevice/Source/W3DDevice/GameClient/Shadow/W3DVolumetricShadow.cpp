@@ -63,7 +63,7 @@
 #include "wwshade/shdsubmesh.h"
 #endif
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 // Global Variables and Functions /////////////////////////////////////////////

@@ -33,7 +33,7 @@
 
 #include <list>
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 RoadOptions *RoadOptions::m_staticThis = nullptr;
 Bool RoadOptions::m_updating = false;

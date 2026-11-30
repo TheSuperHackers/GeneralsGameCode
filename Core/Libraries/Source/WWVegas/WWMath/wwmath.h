@@ -45,7 +45,7 @@
 
 #if USE_DETERMINISTIC_MATH
 #include <gmath.h>
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 #endif
 
 /*

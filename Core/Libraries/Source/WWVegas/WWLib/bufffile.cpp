@@ -38,7 +38,7 @@
 #include	"bufffile.h"
 #include	"WWDebug/wwdebug.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 int		BufferedFileClass::_DesiredBufferSize	=	1024*16;
 

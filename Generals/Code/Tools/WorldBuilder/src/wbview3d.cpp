@@ -95,7 +95,7 @@
 
 #include <d3dx8.h>
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 // ----------------------------------------------------------------------------

@@ -34,7 +34,7 @@
 #include "GameLogic/Damage.h"
 #include "GameLogic/Module/ImmortalBody.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 // PUBLIC FUNCTIONS ///////////////////////////////////////////////////////////////////////////////
 

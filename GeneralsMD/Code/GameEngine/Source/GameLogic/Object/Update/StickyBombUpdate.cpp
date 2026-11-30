@@ -47,7 +47,7 @@
 #include "GameLogic/Module/BodyModule.h"
 #include "GameLogic/GameLogic.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 // PRIVATE ////////////////////////////////////////////////////////////////////////////////////////
 

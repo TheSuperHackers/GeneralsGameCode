@@ -41,7 +41,7 @@
 #include "WWDebug/wwmemlog.h"
 #include "dx8wrapper.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 ////////////////////////////////////////////////////////////////////////////////////

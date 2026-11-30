@@ -45,7 +45,7 @@
 #include "GameLogic/Module/AutoHealBehavior.h"
 #include "GameLogic/Weapon.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 // detonation never puts our health below this, since we probably auto-regen

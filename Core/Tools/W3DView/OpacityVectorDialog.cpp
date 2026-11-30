@@ -30,7 +30,7 @@
 #include "WWMath/euler.h"
 #include "WWMath/matrix3.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 #ifdef RTS_DEBUG
 #define new DEBUG_NEW

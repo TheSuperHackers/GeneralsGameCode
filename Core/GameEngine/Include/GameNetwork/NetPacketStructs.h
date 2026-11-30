@@ -21,7 +21,7 @@
 #include "GameNetwork/NetworkDefs.h"
 #include "Utility/stringex.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 class AsciiString;
 class UnicodeString;

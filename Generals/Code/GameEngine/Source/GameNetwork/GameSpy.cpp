@@ -30,6 +30,9 @@
 
 #include "gamespy/gp/gp.h"
 #include "gamespy/gstats/gpersist.h"
+// GameSpy defines min and max macros, which break std::min and std::max.
+#undef min
+#undef max
 
 #include "GameNetwork/FirewallHelper.h"
 #include "GameNetwork/GameSpy.h"

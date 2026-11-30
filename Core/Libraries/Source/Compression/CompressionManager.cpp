@@ -35,7 +35,7 @@
 #include "EAC/huffcodex.h"
 #include "EAC/refcodex.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 // TheSuperHackers @todo Recover debug logging in this file?

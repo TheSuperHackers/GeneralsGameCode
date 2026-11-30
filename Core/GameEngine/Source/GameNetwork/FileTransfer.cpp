@@ -35,7 +35,7 @@
 #include "GameNetwork/FileTransfer.h"
 #include "GameNetwork/networkutil.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 //-------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------

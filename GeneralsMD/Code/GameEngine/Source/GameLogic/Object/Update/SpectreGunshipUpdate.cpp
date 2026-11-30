@@ -63,7 +63,7 @@
 #include "GameLogic/Module/AIUpdate.h"
 #include "GameLogic/Module/ContainModule.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 

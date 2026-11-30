@@ -34,7 +34,7 @@
 #include "GameLogic/Module/DynamicGeometryInfoUpdate.h"
 #include "GameLogic/Object.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------

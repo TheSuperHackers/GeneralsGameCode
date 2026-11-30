@@ -37,7 +37,7 @@
 #include "Common/WellKnownKeys.h"
 #include "wbview3d.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 BuildList *BuildList::m_staticThis = nullptr;
 Bool BuildList::m_updating = false;

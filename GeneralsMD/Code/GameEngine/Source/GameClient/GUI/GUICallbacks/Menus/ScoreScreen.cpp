@@ -102,7 +102,7 @@
 #include "GameClient/InGameUI.h"
 #include "GameClient/ChallengeGenerals.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 //-----------------------------------------------------------------------------

@@ -91,7 +91,7 @@
 
 #include "WW3D2/ww3d.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 #if defined(RTS_DEBUG)
 /*non-static*/ Real TheSkateDistOverride = 0.0f;

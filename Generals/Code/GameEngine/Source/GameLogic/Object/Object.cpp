@@ -106,7 +106,7 @@
 #include "Common/CRCDebug.h"
 #include "Common/MiscAudio.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 #ifdef DEBUG_OBJECT_ID_EXISTS

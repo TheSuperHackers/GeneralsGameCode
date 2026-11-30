@@ -51,7 +51,7 @@
 #include "GameLogic/Object.h"
 #include "GameLogic/TerrainLogic.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 //------------------------------------------------------------------------------ Performance Timers

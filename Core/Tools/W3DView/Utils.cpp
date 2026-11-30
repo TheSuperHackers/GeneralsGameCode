@@ -36,7 +36,7 @@
 #include <VFW.h>
 #include "WWLib/rcfile.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 ////////////////////////////////////////////////////////////////////////////

@@ -60,7 +60,7 @@
 #include "GameLogic/Module/OCLUpdate.h"
 #include "GameLogic/Module/SabotageSupplyCenterCrateCollide.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 

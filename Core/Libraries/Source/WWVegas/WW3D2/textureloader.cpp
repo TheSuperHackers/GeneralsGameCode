@@ -836,7 +836,7 @@ void TextureLoader::Flush_Pending_Load_Tasks()
 #pragma warning(disable:4201) // warning C4201: nonstandard extension used : nameless struct/union
 #include <mmsystem.h>
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 #define UPDATE_NETWORK 											\
 	if (network_callback) {                            \
 		unsigned long time2 = timeGetTime();            \

@@ -24,7 +24,7 @@
 #include "ColorBar.h"
 #include "ColorPicker.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 #ifdef RTS_DEBUG

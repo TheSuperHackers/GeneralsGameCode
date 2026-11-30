@@ -69,7 +69,7 @@
 #include "GameLogic/Module/PhysicsUpdate.h"
 #include "GameLogic/Module/StealthUpdate.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 static Bool cannotPossiblyAttackObject( State *thisState, void* userData );

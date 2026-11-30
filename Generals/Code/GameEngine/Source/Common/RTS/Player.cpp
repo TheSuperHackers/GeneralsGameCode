@@ -101,7 +101,7 @@
 
 #include "GameNetwork/GameInfo.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 //Grey for neutral.

@@ -109,7 +109,7 @@
 
 #include "Common/version.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 //-------------------------------------------------------------------------------------------------

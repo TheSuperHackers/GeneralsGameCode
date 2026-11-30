@@ -20,7 +20,7 @@
 
 #include "BaseFunctions.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 // NOTE: Keep the types simple; avoid constructors and destructors so they can be used within unions
 

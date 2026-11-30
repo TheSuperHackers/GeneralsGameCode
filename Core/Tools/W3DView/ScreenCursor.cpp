@@ -45,7 +45,7 @@
 #include "WW3D2/dx8indexbuffer.h"
 #include "WW3D2/sortingrenderer.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 ///////////////////////////////////////////////////////////////////

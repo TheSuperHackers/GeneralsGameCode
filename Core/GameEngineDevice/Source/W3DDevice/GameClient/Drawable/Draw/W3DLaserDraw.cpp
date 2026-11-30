@@ -51,7 +51,7 @@
 #include "WWMath/vector3.h"
 #include "WW3D2/assetmgr.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 

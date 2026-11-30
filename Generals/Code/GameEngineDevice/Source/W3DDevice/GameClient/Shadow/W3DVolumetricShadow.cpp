@@ -58,7 +58,7 @@
 #include "WW3D2/dx8caps.h"
 #include "GameClient/Drawable.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 // Global Variables and Functions /////////////////////////////////////////////

@@ -42,7 +42,7 @@
 
 #include "GameText.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 #define MISSING_STRING_HINTS_MAX (20)
 

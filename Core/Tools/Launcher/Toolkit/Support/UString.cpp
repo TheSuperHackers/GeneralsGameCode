@@ -40,7 +40,7 @@
 #include <stdlib.h>
 #include <assert.h>
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 // Convert character to lowercase
 template<typename T> T CharToLower(const T ch)

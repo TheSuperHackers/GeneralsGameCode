@@ -46,7 +46,7 @@
 #include "GameLogic/Module/PhysicsUpdate.h"
 #include "GameLogic/Weapon.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 //-----------------------------------------------------------------------------

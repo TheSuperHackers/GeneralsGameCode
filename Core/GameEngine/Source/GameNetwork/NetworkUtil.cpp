@@ -27,7 +27,7 @@
 
 #include "GameNetwork/networkutil.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 #ifdef DEBUG_LOGGING
 

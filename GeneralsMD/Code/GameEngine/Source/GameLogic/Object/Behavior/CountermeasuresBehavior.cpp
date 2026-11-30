@@ -47,7 +47,7 @@
 #include "GameLogic/Object.h"
 #include "GameLogic/PartitionManager.h"
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 
 //-------------------------------------------------------------------------------------------------

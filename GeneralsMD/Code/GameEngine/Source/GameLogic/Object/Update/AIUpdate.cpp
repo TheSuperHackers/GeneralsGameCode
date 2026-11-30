@@ -71,7 +71,7 @@
 #include "GameLogic/Weapon.h"
 #include "Common/Radar.h"									// For TheRadar
 
-#include <algorithm>
+#include <Utility/minmax_adapter.h>
 
 #define SLEEPY_AI
 
