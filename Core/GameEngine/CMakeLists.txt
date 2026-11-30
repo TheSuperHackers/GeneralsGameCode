@@ -1204,13 +1204,9 @@ target_link_libraries(corei_gameengine_public INTERFACE
     core_compression
     core_minidumper
     #core_wwvegas
+    deps_icu
     d3d8lib
     deps_dbghelp
     gamespy::gamespy
     stlport
 )
-
-# ReactOS ATL for MinGW-w64 only (MSVC uses native ATL)
-if(MINGW)
-    target_link_libraries(corei_gameengine_public INTERFACE reactos_atl)
-endif()
