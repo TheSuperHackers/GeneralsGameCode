@@ -629,8 +629,8 @@ void W3DShroud::render(CameraClass *cam)
 
 	{
 		//USE_PERF_TIMER(shroudCopy)
-		const Int copyWidth = min((Int)(srcRect.right - srcRect.left), (Int)(m_dstTextureWidth - dstPoint.x));
-		const Int copyHeight = min((Int)(srcRect.bottom - srcRect.top), (Int)(m_dstTextureHeight - dstPoint.y));
+		const Int copyWidth = std::min((Int)(m_dstTextureWidth - dstPoint.x), (Int)(srcRect.right - srcRect.left));
+		const Int copyHeight = std::min((Int)(m_dstTextureHeight - dstPoint.y), (Int)(srcRect.bottom - srcRect.top));
 		Int dstPitch = 0;
 		char *dst = (char *)pDestSurface->Lock(&dstPitch, Vector2i(dstPoint.x, dstPoint.y), Vector2i(dstPoint.x + copyWidth, dstPoint.y + copyHeight));
 		if (dst != nullptr)

@@ -303,7 +303,7 @@ Bool ParticleUplinkCannonUpdate::initiateIntentToDoSpecialPower(const SpecialPow
 		Coord3D pos;
 		pos.set( *way->getLocation() );
 
-		m_startAttackFrame = max( now, (UnsignedInt)1 );
+		m_startAttackFrame = std::max( (UnsignedInt)1, now );
 #if !RETAIL_COMPATIBLE_CRC
 		m_manualTargetMode = FALSE;
 #endif
@@ -357,7 +357,7 @@ Bool ParticleUplinkCannonUpdate::initiateIntentToDoSpecialPower(const SpecialPow
 		//All computer controlled players have automatic control -- the "S" curve.
 		UnsignedInt now = TheGameLogic->getFrame();
 		m_initialTargetPosition.set( pos );
-		m_startAttackFrame = max( now, (UnsignedInt)1 );
+		m_startAttackFrame = std::max( (UnsignedInt)1, now );
 		m_laserStatus = LASERSTATUS_NONE;
 		setLogicalStatus( STATUS_READY_TO_FIRE );
 		m_specialPowerModule->setReadyFrame( now );

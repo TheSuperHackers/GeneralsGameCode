@@ -30,6 +30,9 @@
 
 #error this file is obsolete
 #include "gamespy/peer/peer.h"
+// GameSpy defines min and max macros, which break std::min and std::max.
+#undef min
+#undef max
 
 #include "GameNetwork/GameInfo.h"
 
