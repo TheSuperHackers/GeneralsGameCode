@@ -764,6 +764,9 @@ def main():
     #unify_file(Game.ZEROHOUR, "GameEngineDevice/Source/W3DDevice/GameClient/W3DRoadBuffer.cpp", Game.CORE, "GameEngineDevice/Source/W3DDevice/GameClient/W3DRoadBuffer.cpp")
     #unify_file(Game.ZEROHOUR, "GameEngineDevice/Include/W3DDevice/GameClient/W3DRoadBuffer.h", Game.CORE, "GameEngineDevice/Include/W3DDevice/GameClient/W3DRoadBuffer.h")
 
+    #unify_file(Game.ZEROHOUR, "GameEngine/Include/GameClient/Eva.h", Game.CORE, "GameEngine/Include/GameClient/Eva.h")
+    #unify_file(Game.ZEROHOUR, "GameEngine/Source/GameClient/Eva.cpp", Game.CORE, "GameEngine/Source/GameClient/Eva.cpp")
+
     return
 
 
