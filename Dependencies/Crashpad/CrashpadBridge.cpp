@@ -173,6 +173,12 @@ extern "C" int __cdecl RtsCrashpadInitialize(const char* userDirectory,
     {
         RtsCrashpadShutdown();
     }
+    else if (previousFilter)
+    {
+        // Keep the game's filter so it still logs the exception before it
+        // calls RtsCrashpadCaptureException.
+        SetUnhandledExceptionFilter(previousFilter);
+    }
 
     return active;
 }
@@ -201,6 +207,15 @@ extern "C" void __cdecl RtsCrashpadCaptureFatal()
     // Removes the heap-corruption vectored handler too. The client leaves its
     // IPC state alive for process lifetime; never unload this DLL.
     client.reset();
+}
+
+extern "C" void __cdecl RtsCrashpadCaptureException(EXCEPTION_POINTERS* exception)
+{
+    if (active)
+    {
+        // Writes the report and terminates the process.
+        crashpad::CrashpadClient::DumpAndCrash(exception);
+    }
 }
 
 extern "C" void __cdecl RtsCrashpadShutdown()

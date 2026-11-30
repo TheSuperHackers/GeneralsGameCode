@@ -30,6 +30,7 @@
 namespace
 {
     RtsCrashpadCaptureFatalFunction capture;
+    RtsCrashpadCaptureExceptionFunction dumpException;
     RtsCrashpadShutdownFunction stop;
     Bool awaitingUserDirectory;
 
@@ -45,13 +46,15 @@ namespace
         RtsCrashpadInitializeFunction start = reinterpret_cast<RtsCrashpadInitializeFunction>(
             GetProcAddress(module, "RtsCrashpadInitialize"));
         capture = reinterpret_cast<RtsCrashpadCaptureFatalFunction>(GetProcAddress(module, "RtsCrashpadCaptureFatal"));
+        dumpException = reinterpret_cast<RtsCrashpadCaptureExceptionFunction>(
+            GetProcAddress(module, "RtsCrashpadCaptureException"));
         stop = reinterpret_cast<RtsCrashpadShutdownFunction>(GetProcAddress(module, "RtsCrashpadShutdown"));
 #if RTS_ZEROHOUR
         const char* game = "Zero Hour";
 #else
         const char* game = "Generals";
 #endif
-        if (start && capture && stop && start(userDirectory.str(), game, GitSHA1, GitUncommittedChanges))
+        if (start && capture && dumpException && stop && start(userDirectory.str(), game, GitSHA1, GitUncommittedChanges))
         {
             return true;
         }
@@ -59,6 +62,7 @@ namespace
         // Crashpad retains process-lifetime pointers even after failed startup.
         // Keep the module loaded; its initializer restores the previous filter.
         capture = nullptr;
+        dumpException = nullptr;
         stop = nullptr;
         return false;
     }
@@ -128,6 +132,27 @@ void CrashReporting::captureFatal()
 #endif
 }
 
+void CrashReporting::captureException(struct _EXCEPTION_POINTERS* exception)
+{
+#ifdef RTS_USE_CRASHPAD
+    if (dumpException)
+    {
+        dumpException(exception);
+        return;
+    }
+#endif
+#ifdef RTS_ENABLE_CRASHDUMP
+    if (TheMiniDumper && TheMiniDumper->IsInitialized())
+    {
+        // Create both minimal and full memory dumps
+        TheMiniDumper->TriggerMiniDumpForException(exception, DumpType_Minimal);
+        TheMiniDumper->TriggerMiniDumpForException(exception, DumpType_Full);
+    }
+
+    MiniDumper::shutdownMiniDumper();
+#endif
+}
+
 void CrashReporting::shutdown()
 {
 #ifdef RTS_USE_CRASHPAD
@@ -136,6 +161,7 @@ void CrashReporting::shutdown()
         stop();
         stop = nullptr;
         capture = nullptr;
+        dumpException = nullptr;
     }
 #endif
 #ifdef RTS_ENABLE_CRASHDUMP

@@ -52,8 +52,9 @@ the game process exits.
 Crashpad handles unhandled exceptions and both explicit fatal-error paths.
 Explicit fatal errors capture once, before legacy diagnostics. A watchdog
 terminates the game if that capture stalls for 15 seconds, provided the process
-remains schedulable. Headless mode adds no dialogs. Crashpad reports omit the
-legacy unhandled-exception text and do not provide the legacy full-memory dump.
+remains schedulable. Headless mode adds no dialogs. The game's unhandled-exception
+filter still writes the legacy exception text before Crashpad captures the
+report. Crashpad reports do not provide the legacy full-memory dump.
 
 ## Reports and deployment
 

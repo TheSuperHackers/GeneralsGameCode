@@ -18,14 +18,18 @@
 
 #pragma once
 
+struct _EXCEPTION_POINTERS;
+
 // C ABI only. No allocation or C++ object crosses the game/DLL boundary.
 // The game loads these exports explicitly so a missing DLL permits fallback.
 typedef int (__cdecl* RtsCrashpadInitializeFunction)(const char* userDirectory,
     const char* game, const char* revision, int dirty);
 typedef void (__cdecl* RtsCrashpadCaptureFatalFunction)();
+typedef void (__cdecl* RtsCrashpadCaptureExceptionFunction)(struct _EXCEPTION_POINTERS* exception);
 typedef void (__cdecl* RtsCrashpadShutdownFunction)();
 
 extern "C" int __cdecl RtsCrashpadInitialize(const char* userDirectory,
     const char* game, const char* revision, int dirty);
 extern "C" void __cdecl RtsCrashpadCaptureFatal();
+extern "C" void __cdecl RtsCrashpadCaptureException(struct _EXCEPTION_POINTERS* exception);
 extern "C" void __cdecl RtsCrashpadShutdown();

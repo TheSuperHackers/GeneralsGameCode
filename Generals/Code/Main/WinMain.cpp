@@ -63,9 +63,6 @@
 #include "BuildVersion.h"
 #include "GeneratedVersion.h"
 #include "resource.h"
-#ifdef RTS_ENABLE_CRASHDUMP
-#include "MiniDumper/MiniDumper.h"
-#endif
 #include "Common/CrashReporting.h"
 
 
@@ -776,16 +773,7 @@ static CriticalSection critSec1, critSec2, critSec3, critSec4;
 static LONG WINAPI UnHandledExceptionFilter( struct _EXCEPTION_POINTERS* e_info )
 {
 	DumpExceptionInfo( e_info->ExceptionRecord->ExceptionCode, e_info );
-#ifdef RTS_ENABLE_CRASHDUMP
-	if (TheMiniDumper && TheMiniDumper->IsInitialized())
-	{
-		// Create both minimal and full memory dumps
-		TheMiniDumper->TriggerMiniDumpForException(e_info, DumpType_Minimal);
-		TheMiniDumper->TriggerMiniDumpForException(e_info, DumpType_Full);
-	}
-
-	MiniDumper::shutdownMiniDumper();
-#endif
+	CrashReporting::captureException(e_info);
 	return EXCEPTION_EXECUTE_HANDLER;
 }
 
