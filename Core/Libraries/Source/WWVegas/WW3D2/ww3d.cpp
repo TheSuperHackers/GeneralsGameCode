@@ -77,6 +77,8 @@
 #include "framgrab.h"
 #include "Lib/BaseType.h"
 
+#include <algorithm>
+
 
 const char* DAZZLE_INI_FILENAME="DAZZLE.INI";
 
@@ -998,9 +1000,7 @@ void WW3D::Make_Screen_Shot( const char * filename_base , const float gamma, con
 					for (y = 0; y < (int) height; y++) {
 						memcpy(&temp[0], &image[ 3 * width * (height - y - 1)], 3 * width * sizeof(char));
 						for (x = 0; x < width; x++) {
-							char t2 = temp[3 * x];
-							temp[3 * x] = temp[3 * x + 2];
-							temp[3 * x + 2] = t2;
+							std::swap(temp[3 * x], temp[3 * x + 2]);
 						}
 						num = file->Write(&temp[0], len * sizeof(char));
 						WWASSERT(num == len * (int)sizeof(char));

@@ -48,6 +48,8 @@
 #include "Common/Dict.h"
 #include "Common/GameMemory.h"
 
+#include <algorithm>
+
 // -----------------------------------------------------
 void Dict::DictPair::copyFrom(DictPair* that)
 {
@@ -448,9 +450,7 @@ void Dict::sortPairs()
 				DictPair* b = m_data->peek() + j + gap;
 				if (a->getName() > b->getName())
 				{
-					DictPair tmp = *a;
-					*a = *b;
-					*b = tmp;
+					std::swap(*a, *b);
 				}
 				else
 				{
