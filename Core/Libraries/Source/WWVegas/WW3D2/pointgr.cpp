@@ -104,6 +104,7 @@ PointGroupClass::PointGroupClass() :
 	PointOrientation(nullptr),
 	PointFrame(nullptr),
 	PointCount(0),
+	TextureUVRects(nullptr),
 	FrameRowColumnCountLog2(0),
 	Texture(nullptr),
 	Flags(0),
@@ -207,6 +208,11 @@ void PointGroupClass::Set_Arrays(
 	VPYMin = vpymin;
 	VPXMax = vpxmax;
 	VPYMax = vpymax;
+}
+
+void PointGroupClass::Set_Texture_UV_Rects(const RectClass* rects)
+{
+	TextureUVRects = rects;
 }
 
 // WARNING: This size is ignored if a size array is present.
@@ -515,6 +521,23 @@ void PointGroupClass::Render(RenderInfoClass &rinfo)
 	Update_Arrays(current_loc, current_diffuse, current_size, current_orient, current_frame,
 		PointCount, PointLoc->Get_Count(), vnum, pnum);
 
+	// TheSuperHackers @performance stephanmeesters 21/11/2026 Add support for texture atlas rendering.
+	// Each point's UV rect marks where its texture sits in the atlas.
+	if (TextureUVRects)
+	{
+		WWASSERT(APT == nullptr);
+		const int verts_per_point = (PointMode == QUADS) ? 4 : 3;
+		for (int point = 0, vert = 0; point < PointCount; ++point)
+		{
+			const RectClass& rect = TextureUVRects[point];
+			for (const int end = vert + verts_per_point; vert < end; ++vert)
+			{
+				VertexUV[vert].Set(rect.Left + VertexUV[vert].X * rect.Width(),
+				                   rect.Top + VertexUV[vert].Y * rect.Height());
+			}
+		}
+	}
+
 	// the locations are now in view space
 	// so set world and view matrices to identity and render
 
@@ -522,9 +545,9 @@ void PointGroupClass::Render(RenderInfoClass &rinfo)
 	Renderer::Set_Transform(RenderTransform_World,identity);
 	Renderer::Set_Transform(RenderTransform_View,identity);
 
-	DX8Wrapper::Set_Material(PointMaterial);
-	DX8Wrapper::Set_Shader(Shader);
-	DX8Wrapper::Set_Texture(0,Texture);
+	Renderer::Set_Material(PointMaterial);
+	Renderer::Set_Shader(Shader);
+	Renderer::Set_Texture(0,Texture);
 
 	// Enable sorting if the primitives are translucent and alpha testing is not enabled.
 	// TheSuperHackers @bugfix stephanmeesters 30/06/2026 However, do not apply sorting to ground-aligned particles.
@@ -580,8 +603,8 @@ void PointGroupClass::Render(RenderInfoClass &rinfo)
 			}
 		}
 
-		DX8Wrapper::Set_Index_Buffer (indexbuffer, 0);
-		DX8Wrapper::Set_Vertex_Buffer (PointVerts);
+		Renderer::Set_Index_Buffer (indexbuffer, 0);
+		Renderer::Set_Vertex_Buffer (PointVerts);
 
 		if ( sort )
 		{
@@ -589,7 +612,7 @@ void PointGroupClass::Render(RenderInfoClass &rinfo)
 		}
 		else
 		{
-			DX8Wrapper::Draw_Triangles (0, delta / verticesperprimitive, 0, delta);
+			Renderer::Draw_Triangles (0, delta / verticesperprimitive, 0, delta);
 		}
 
 		current+=delta;
@@ -1407,9 +1430,9 @@ void PointGroupClass::RenderVolumeParticle(RenderInfoClass &rinfo, unsigned int 
 		Renderer::Set_Transform(RenderTransform_World,identity);
 		Renderer::Set_Transform(RenderTransform_View,identity);
 
-		DX8Wrapper::Set_Material(PointMaterial);
-		DX8Wrapper::Set_Shader(Shader);
-		DX8Wrapper::Set_Texture(0,Texture);
+		Renderer::Set_Material(PointMaterial);
+		Renderer::Set_Shader(Shader);
+		Renderer::Set_Texture(0,Texture);
 
 		// Enable sorting if the primitives are translucent and alpha testing is not enabled.
 		// TheSuperHackers @info Volumetric particles, both billboarded and ground-aligned, must have sorting enabled to
@@ -1464,8 +1487,8 @@ void PointGroupClass::RenderVolumeParticle(RenderInfoClass &rinfo, unsigned int 
 				}
 			}
 
-			DX8Wrapper::Set_Index_Buffer (indexbuffer, 0);
-			DX8Wrapper::Set_Vertex_Buffer (PointVerts);
+			Renderer::Set_Index_Buffer (indexbuffer, 0);
+			Renderer::Set_Vertex_Buffer (PointVerts);
 
 			/// @todo lorenzen sez: precompute these params, above
 
@@ -1473,7 +1496,7 @@ void PointGroupClass::RenderVolumeParticle(RenderInfoClass &rinfo, unsigned int 
 			if ( sort )
 					SortingRendererClass::Insert_Triangles (0, delta / verticesperprimitive, 0, delta);
 			else
-				DX8Wrapper::Draw_Triangles (0, delta / verticesperprimitive, 0, delta);
+				Renderer::Draw_Triangles (0, delta / verticesperprimitive, 0, delta);
 
 
 			current+=delta;

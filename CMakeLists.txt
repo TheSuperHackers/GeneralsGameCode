@@ -48,7 +48,6 @@ include(FetchContent)
 # MinGW-w64 specific configuration
 if(MINGW)
     include(cmake/mingw.cmake)
-    include(cmake/reactos-atl.cmake)
 endif()
 
 # Find/Add build dependencies and stubs shared by all projects
@@ -64,6 +63,7 @@ endif()
 
 include(cmake/config.cmake)
 include(cmake/fileinfo.cmake)
+include(cmake/icu.cmake)
 include(cmake/gamespy.cmake)
 if (IS_VS6_BUILD)
     add_library(gamemath INTERFACE)
