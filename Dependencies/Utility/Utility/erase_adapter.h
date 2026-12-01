@@ -17,18 +17,21 @@
 */
 
 // This file provides std::erase and std::erase_if for std::vector, std::list and std::deque. C++20 declares them in
-// each container header, so this file includes those headers on modern compilers. VC6 has no C++20 and gets function
-// templates that move the kept elements to the front with std::remove_if and then erase the rest in one call.
+// each container header, so this file includes those headers. VC6 has no C++20 and gets function templates that do
+// what the standard functions do: on a vector or deque they move the kept elements to the front with std::remove_if
+// and erase the rest in one call, and on a list they erase the matching nodes, so iterators to the kept elements still
+// point to the same values.
 // Use them instead of writing a loop that erases the elements that equal a value or match a predicate.
 //
 // The VC6 functions differ from the standard functions in these points:
-// - They accept any sequence container with erase(first, last). They do not work on std::map, std::set and the other
-//   associative containers.
-// - On a std::list they move elements by assignment where the standard function relinks the nodes.
 // - std::erase converts the value to the element type before it compares them.
 // - They return size_t instead of the size_type of the container.
 
 #pragma once
+
+#include <deque>
+#include <list>
+#include <vector>
 
 #if defined(_MSC_VER) && _MSC_VER < 1300
 
@@ -38,12 +41,41 @@
 
 namespace std
 {
-template <class Container, class Predicate>
-inline size_t erase_if(Container& container, Predicate pred)
+template <class T, class Alloc, class Predicate>
+inline size_t erase_if(vector<T, Alloc>& container, Predicate pred)
 {
 	const size_t oldSize = container.size();
 	container.erase(std::remove_if(container.begin(), container.end(), pred), container.end());
 	return oldSize - container.size();
+}
+
+template <class T, class Alloc, class Predicate>
+inline size_t erase_if(deque<T, Alloc>& container, Predicate pred)
+{
+	const size_t oldSize = container.size();
+	container.erase(std::remove_if(container.begin(), container.end(), pred), container.end());
+	return oldSize - container.size();
+}
+
+template <class T, class Alloc, class Predicate>
+inline size_t erase_if(list<T, Alloc>& container, Predicate pred)
+{
+	// std::remove_if would move values between the nodes, so erase the matching nodes one by one.
+	size_t count = 0;
+	typename list<T, Alloc>::iterator it = container.begin();
+	while (it != container.end())
+	{
+		if (pred(*it))
+		{
+			it = container.erase(it);
+			++count;
+		}
+		else
+		{
+			++it;
+		}
+	}
+	return count;
 }
 
 template <class Container, class T>
@@ -53,11 +85,5 @@ inline size_t erase(Container& container, const T& value)
 	return std::erase_if(container, std::bind2nd(std::equal_to<value_type>(), value));
 }
 }
-
-#else
-
-#include <deque>
-#include <list>
-#include <vector>
 
 #endif
