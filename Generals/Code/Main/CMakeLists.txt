@@ -36,7 +36,7 @@ target_sources(g_generals PRIVATE
     WinMain.h
 )
 
-# RC files are optional for MinGW builds
+# RTS.RC is optional for MinGW builds
 # Icon: LoadIcon() handles missing resource gracefully (uses default system icon)
 # Manifest: DPI awareness metadata (nice to have but not essential)
 # TYPELIB: Broken (0 bytes) and causes windres memory exhaustion errors
