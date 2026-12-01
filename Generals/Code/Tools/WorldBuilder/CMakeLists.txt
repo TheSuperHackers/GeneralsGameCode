@@ -195,7 +195,8 @@ set(WORLDBUILDER_SRC
 add_executable(g_worldbuilder WIN32)
 
 set_target_file_info(g_worldbuilder
-    OUTPUT_NAME WorldBuilderV${RTS_BUILD_OUTPUT_SUFFIX}
+    OUTPUT_NAME WorldBuilderV
+    OUTPUT_SUFFIX
     DESCRIPTION "World Builder"
     RC_FILE res/WorldBuilder.rc
 )

@@ -38,7 +38,8 @@ set(GUIEDIT_SRC
 add_executable(z_guiedit WIN32)
 
 set_target_file_info(z_guiedit
-    OUTPUT_NAME guiedit${RTS_BUILD_OUTPUT_SUFFIX}
+    OUTPUT_NAME guiedit
+    OUTPUT_SUFFIX
     DESCRIPTION "GUI Editor"
     RC_FILE Resource/GUIEdit.rc
 )

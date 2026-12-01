@@ -1,7 +1,8 @@
 add_executable(z_w3dview WIN32)
 
 set_target_file_info(z_w3dview
-    OUTPUT_NAME W3DViewZH${RTS_BUILD_OUTPUT_SUFFIX}
+    OUTPUT_NAME W3DViewZH
+    OUTPUT_SUFFIX
     DESCRIPTION "W3D Viewer"
     RC_FILE ${CMAKE_SOURCE_DIR}/Core/Tools/W3DView/W3DView.rc
 )

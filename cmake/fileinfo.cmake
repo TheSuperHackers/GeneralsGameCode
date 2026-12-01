@@ -30,6 +30,7 @@ endfunction()
 # set_target_file_info(<target>
 #     OUTPUT_NAME <name>     Name of the binary without extension. It is lowercased when not
 #                            building for Windows.
+#     [OUTPUT_SUFFIX]        Append RTS_BUILD_OUTPUT_SUFFIX to the name. It keeps its case.
 #     DESCRIPTION <text>     FileDescription. The compiler and build configuration are
 #                            appended to it.
 #     [RC_FILE <file>]       Resource script of the target that does #include "FileInfo.rc".
@@ -40,7 +41,7 @@ endfunction()
 #   number. The resource is rebuilt whenever the git state changes.
 
 function(set_target_file_info target)
-    cmake_parse_arguments(PARSE_ARGV 1 arg "VERSION_HEADERS" "OUTPUT_NAME;DESCRIPTION;RC_FILE" "")
+    cmake_parse_arguments(PARSE_ARGV 1 arg "VERSION_HEADERS;OUTPUT_SUFFIX" "OUTPUT_NAME;DESCRIPTION;RC_FILE" "")
 
     if(NOT arg_OUTPUT_NAME OR NOT arg_DESCRIPTION)
         message(FATAL_ERROR "set_target_file_info(${target}): OUTPUT_NAME and DESCRIPTION are required")
@@ -52,6 +53,9 @@ function(set_target_file_info target)
     set(output_name "${arg_OUTPUT_NAME}")
     if(NOT (WIN32 OR "${CMAKE_SYSTEM}" MATCHES "Windows"))
         string(TOLOWER "${output_name}" output_name)
+    endif()
+    if(arg_OUTPUT_SUFFIX)
+        string(APPEND output_name "${RTS_BUILD_OUTPUT_SUFFIX}")
     endif()
     set_target_properties(${target} PROPERTIES OUTPUT_NAME "${output_name}")
 

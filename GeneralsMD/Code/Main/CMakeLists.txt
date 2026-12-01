@@ -7,7 +7,8 @@ endif()
 
 # Uses a binary name that does not conflict with the original game.
 set_target_file_info(z_generals
-    OUTPUT_NAME generalszh${RTS_BUILD_OUTPUT_SUFFIX}
+    OUTPUT_NAME generalszh
+    OUTPUT_SUFFIX
     DESCRIPTION "Game App"
     ${rts_rc_file}
     VERSION_HEADERS

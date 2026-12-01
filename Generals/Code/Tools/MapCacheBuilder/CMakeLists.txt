@@ -1,7 +1,8 @@
 add_executable(g_mapcachebuilder WIN32)
 
 set_target_file_info(g_mapcachebuilder
-    OUTPUT_NAME mapcachebuilder${RTS_BUILD_OUTPUT_SUFFIX}
+    OUTPUT_NAME mapcachebuilder
+    OUTPUT_SUFFIX
     DESCRIPTION "Map Cache Builder"
     RC_FILE ${CMAKE_SOURCE_DIR}/Core/Tools/MapCacheBuilder/Resource/MapCacheBuilder.rc
 )
