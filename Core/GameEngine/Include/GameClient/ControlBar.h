@@ -966,7 +966,7 @@ protected:
 
 	//cameo flash
 	Bool m_flash;                                       ///< tells update whether or not to check for flash
-	Real m_commandFlashTimeAccumulator;
+	Real m_commandFlashTimeAccumulator;                 ///< Frame time accumulated within the current command flash interval, in seconds
 
 	Bool m_sideSelectAnimateDown;
 	ICoord2D m_animateDownWin1Size;
