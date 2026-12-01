@@ -1,8 +1,11 @@
 # Windows file info (the VERSIONINFO resource shown in the file properties) and output names
 # for the executables and libraries we ship.
 
-set(FILEINFO_COMPANY_NAME "TheSuperHackers")
-set(FILEINFO_COPYRIGHT "Electronic Arts, TheSuperHackers, GPL-3.0")
+# Other projects that build this code can set their own company name, for example on their CI.
+set(RTS_BUILD_COMPANY_NAME "TheSuperHackers" CACHE STRING "Company name in the Windows file info of the binaries")
+
+set(FILEINFO_COMPANY_NAME "${RTS_BUILD_COMPANY_NAME}")
+set(FILEINFO_COPYRIGHT "Electronic Arts, TheSuperHackers, Licensed under the terms of the GPL version 3 or later")
 
 set(FILEINFO_TEMPLATE_DIR "${CMAKE_SOURCE_DIR}/resources/fileinfo")
 
