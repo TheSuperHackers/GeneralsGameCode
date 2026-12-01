@@ -22,9 +22,6 @@
 
 #include <list>
 #include "gamespy/ghttp/ghttp.h"
-// GameSpy defines min and max macros, which break std::min and std::max.
-#undef min
-#undef max
 #include "DownloadManager.h"
 
 #include "CHATAPI.h"

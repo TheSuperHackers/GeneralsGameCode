@@ -29,9 +29,6 @@
 #pragma once
 
 #include "gamespy/peer/peer.h"
-// GameSpy defines min and max macros, which break std::min and std::max.
-#undef min
-#undef max
 
 #include "GameClient/Color.h"
 #include "Common/STLTypedefs.h"
