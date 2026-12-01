@@ -1,10 +1,15 @@
 add_executable(z_generals WIN32)
 
+# RTS.RC is compiled only with MSVC, see below. Other compilers get the generated FileInfo.rc on its own.
+if(MSVC)
+    set(rts_rc_file RC_FILE RTS.RC)
+endif()
+
 # Uses a binary name that does not conflict with the original game.
 set_target_file_info(z_generals
     OUTPUT_NAME generalszh${RTS_BUILD_OUTPUT_SUFFIX}
     DESCRIPTION "Game App"
-    RC_FILE RTS.RC
+    ${rts_rc_file}
     VERSION_HEADERS
 )
 

@@ -25,7 +25,7 @@ BEGIN
       VALUE "CompanyName",      "@FILEINFO_COMPANY_NAME@\0"
       VALUE "FileDescription",  "@FILEINFO_DESCRIPTION@\0"
       VALUE "FileVersion",      "@FILEINFO_VERSION@." GITINFO_REVISION_STR "\0"
-      VALUE "InternalName",     "@FILEINFO_FILE_NAME@\0"
+      VALUE "InternalName",     "@FILEINFO_INTERNAL_NAME@\0"
       VALUE "LegalCopyright",   "@FILEINFO_COPYRIGHT@\0"
       VALUE "OriginalFilename", "@FILEINFO_FILE_NAME@\0"
       VALUE "ProductName",      "@FILEINFO_PRODUCT_NAME@\0"

@@ -4,11 +4,7 @@
 set(FILEINFO_COMPANY_NAME "TheSuperHackers")
 set(FILEINFO_COPYRIGHT "Electronic Arts, TheSuperHackers, GPL-3.0")
 
-# get_file_info_template_dir(<out_var>): folder of the file info templates.
-
-function(get_file_info_template_dir result)
-    set(${result} "${CMAKE_SOURCE_DIR}/resources/fileinfo" PARENT_SCOPE)
-endfunction()
+set(FILEINFO_TEMPLATE_DIR "${CMAKE_SOURCE_DIR}/resources/fileinfo")
 
 # set_common_file_info(PRODUCT_NAME <name> VERSION <major>.<minor>.<build>)
 #   Sets the product name and version that every set_target_file_info call in the calling
@@ -62,14 +58,13 @@ function(set_target_file_info target)
     set(generated_dir "${CMAKE_CURRENT_BINARY_DIR}/fileinfo/${target}")
 
     if(arg_VERSION_HEADERS)
-        get_file_info_template_dir(template_dir)
         configure_file(
-            "${template_dir}/BuildVersion.h.in"
+            "${FILEINFO_TEMPLATE_DIR}/BuildVersion.h.in"
             "${generated_dir}/BuildVersion.h"
             @ONLY
         )
         configure_file(
-            "${template_dir}/GeneratedVersion.h.in"
+            "${FILEINFO_TEMPLATE_DIR}/GeneratedVersion.h.in"
             "${generated_dir}/GeneratedVersion.h"
             @ONLY
         )
@@ -118,13 +113,14 @@ function(set_windows_target_file_info target generated_dir description rc_file)
     # The file name is resolved at generate time so that it includes the prefix and suffix
     # that CMake gives the binary, for example the .dle of the 3ds Max plugin.
     set(FILEINFO_FILE_NAME "$<TARGET_FILE_NAME:${target}>")
+    set(FILEINFO_INTERNAL_NAME "$<TARGET_FILE_BASE_NAME:${target}>")
 
-    get_file_info_template_dir(template_dir)
     configure_file(
-        "${template_dir}/FileInfo.rc.in"
+        "${FILEINFO_TEMPLATE_DIR}/FileInfo.rc.in"
         "${generated_dir}/FileInfo.rc.genex"
         @ONLY
     )
+    # One output for all configurations, so the file name must not depend on the configuration.
     file(GENERATE
         OUTPUT "${generated_dir}/FileInfo.rc"
         INPUT "${generated_dir}/FileInfo.rc.genex"
