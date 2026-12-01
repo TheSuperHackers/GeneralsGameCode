@@ -1350,6 +1350,14 @@ void ControlBar::reset()
 		m_animateDownWindow = nullptr;
 	}
 
+	for( Int i = 0; i < MAX_COMMANDS_PER_SET; ++i )
+	{
+		if( m_commandWindows[ i ] )
+		{
+			GadgetButtonSetData( m_commandWindows[ i ], nullptr );
+		}
+	}
+
 	// Remove any overridden sets.
 	CommandSet *set, *nextSet;
 	set = m_commandSets;
