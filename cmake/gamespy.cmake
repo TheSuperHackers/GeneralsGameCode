@@ -4,7 +4,7 @@ set(GAMESPY_SERVER_NAME "server.cnc-online.net")
 FetchContent_Declare(
     gamespy
     GIT_REPOSITORY https://github.com/TheSuperHackers/GamespySDK.git
-    GIT_TAG        07e3d15c500415abc281efb74322ab6d9c857eb8
+    GIT_TAG        b1b77d8f1f30d289b4b4910d305a377f706a0bf7
 )
 
 FetchContent_MakeAvailable(gamespy)

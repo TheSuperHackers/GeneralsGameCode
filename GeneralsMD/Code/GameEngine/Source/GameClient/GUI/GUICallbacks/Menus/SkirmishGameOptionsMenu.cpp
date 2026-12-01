@@ -286,7 +286,7 @@ AsciiString SkirmishPreferences::getPreferredMap()
 		return ret;
 	}
 
-	ret = QuotedPrintableToAsciiString(it->second);
+	ret = FileSystem::normalizePathSeparators(QuotedPrintableToAsciiString(it->second));
 	ret.trim();
 	if (ret.isEmpty() || !isValidMap(ret, TRUE))
 	{
