@@ -153,8 +153,8 @@ jobs:
           "CCACHE_NOMSVC_UTF8=1" >> $env:GITHUB_ENV
           # ccache cannot see #define or __TIME__ changes inside a precompiled header, so it skips PCH users unless told to ignore them.
           "CCACHE_SLOPPINESS=pch_defines,time_macros" >> $env:GITHUB_ENV
-          # Bound each game/preset cache to limit storage across the build matrix.
-          "CCACHE_MAXSIZE=500M" >> $env:GITHUB_ENV
+          # Leave room for the old and new entries of a full rebuild. The saved cache only keeps the entries the build used.
+          "CCACHE_MAXSIZE=1G" >> $env:GITHUB_ENV
           "toolchain=$($env:VCToolsVersion ?? 'VC6SP6')" >> $env:GITHUB_OUTPUT
 
       - name: Restore MSVC Compilation Cache
