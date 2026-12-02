@@ -1722,6 +1722,7 @@ Bool Condition::ParseConditionDataChunk(DataChunkInput &file, DataChunkInfo *inf
 					throw ERROR_CORRUPT_FILE_FORMAT;
 				pCondition->m_parms[pCondition->m_numParms] = newInstance(Parameter)(Parameter::SURFACES_ALLOWED, 3);
 				pCondition->m_numParms = 3;
+				break;
 			}
 		}
 	}
