@@ -87,6 +87,9 @@ void ControlBar::populateButtonProc( Object *obj, void *userData )
 	// Enable the button
 	info->inventoryButtons[ info->buttonIndex ]->winEnable( info->self->isControlEnabled() );
 
+	if( !info->self->isControlEnabled() )
+		info->inventoryButtons[ info->buttonIndex ]->winSetStatus( WIN_STATUS_OBSERVER_DISABLED );
+
 	// move to the next button index
 	info->buttonIndex++;
 
@@ -151,6 +154,7 @@ void ControlBar::populateStructureInventory( Object *building )
 		m_commandWindows[ i ]->winEnable( FALSE );
 		m_commandWindows[ i ]->winSetStatus( WIN_STATUS_ALWAYS_COLOR );
 		m_commandWindows[ i ]->winClearStatus( WIN_STATUS_NOT_READY );
+		m_commandWindows[ i ]->winClearStatus( WIN_STATUS_OBSERVER_DISABLED );
 
 		// set an inventory command into the game window UI element
 		setControlCommand( m_commandWindows[ i ], exitCommand );
@@ -180,13 +184,13 @@ void ControlBar::populateStructureInventory( Object *building )
 
 	if(isControlEnabled())
 	{
-		m_commandWindows[ EVACUATE_ID ]->winClearStatus(WIN_STATUS_ALWAYS_COLOR);
-		m_commandWindows[ STOP_ID ]->winClearStatus(WIN_STATUS_ALWAYS_COLOR);
+		m_commandWindows[ EVACUATE_ID ]->winClearStatus(WIN_STATUS_OBSERVER_DISABLED);
+		m_commandWindows[ STOP_ID ]->winClearStatus(WIN_STATUS_OBSERVER_DISABLED);
 	}
 	else {
-		m_commandWindows[ EVACUATE_ID ]->winSetStatus(WIN_STATUS_ALWAYS_COLOR);
-		m_commandWindows[ STOP_ID ]->winSetStatus(WIN_STATUS_ALWAYS_COLOR);
-	}	
+		m_commandWindows[ EVACUATE_ID ]->winSetStatus(WIN_STATUS_OBSERVER_DISABLED);
+		m_commandWindows[ STOP_ID ]->winSetStatus(WIN_STATUS_OBSERVER_DISABLED);
+	}
 	//
 	// iterate each of the objects inside the container and put them in a button, note
 	// we're iterating in reverse order here

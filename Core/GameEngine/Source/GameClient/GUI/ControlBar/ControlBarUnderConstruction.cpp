@@ -88,11 +88,11 @@ void ControlBar::populateUnderConstruction( Object *objectUnderConstruction )
 	win->winSetStatus( WIN_STATUS_USE_OVERLAY_STATES );
 
 	if (isControlEnabled()) {
-		win->winClearStatus(WIN_STATUS_ALWAYS_COLOR);
+		win->winClearStatus(WIN_STATUS_OBSERVER_DISABLED);
 		win->winEnable(TRUE);
 	}
 	else {
-		win->winSetStatus(WIN_STATUS_ALWAYS_COLOR);
+		win->winSetStatus(WIN_STATUS_OBSERVER_DISABLED);
 		win->winEnable(FALSE);
 	}
 	// set the text description of what is building

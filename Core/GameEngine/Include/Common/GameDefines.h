@@ -164,6 +164,12 @@
 #define ALLOW_MONEY_PER_MINUTE_FOR_PLAYER (0) // When enabled, a money-per-minute stat is calculated and displayed in-game
 #endif
 
+// Let observers inspect the command, inventory and construction UI of selected objects.
+// Disable to restore the original observer control bar.
+#ifndef ENABLE_OBSERVER_CONTROL_BAR_INSPECTION
+#define ENABLE_OBSERVER_CONTROL_BAR_INSPECTION (1)
+#endif
+
 // Previously the configurable shroud sat behind #if defined(RTS_DEBUG)
 // Enable the configurable shroud to properly draw the terrain in World Builder without RTS_DEBUG compiled in.
 // Disable the configurable shroud to make shroud hacking a bit less accessible in Release game builds.

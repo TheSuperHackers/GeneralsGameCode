@@ -1011,7 +1011,8 @@ private:
 	CommandSet *findNonConstCommandSet( const AsciiString& name );
 	Bool isApparentControllingPlayerNeutral(const Object* obj) const;
 	Bool isControllingPlayerNeutral(const Object* obj) const;
-	Bool isControlEnabled() const { return !isObserverControlBarOn(); }
+	Bool isObserverInspectionOn() const;
+	Bool isControlEnabled() const { return !isObserverInspectionOn(); }
 
 	const Image *m_genStarOn;
 	const Image *m_genStarOff;

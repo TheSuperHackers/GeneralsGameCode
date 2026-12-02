@@ -127,6 +127,11 @@ void ControlBar::populateInvDataCallback( Object *obj, void *userData )
 	// enable the control
 	control->winEnable(data->enableButton);
 
+	if( data->enableButton )
+		control->winClearStatus( WIN_STATUS_OBSERVER_DISABLED );
+	else
+		control->winSetStatus( WIN_STATUS_OBSERVER_DISABLED );
+
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -201,6 +206,8 @@ void ControlBar::doTransportInventoryUI( Object *transport, const CommandSet *co
 			// show the window, but disable by default unless something is actually loaded in there
 			m_commandWindows[ i ]->winHide( FALSE );
 			m_commandWindows[ i ]->winEnable( FALSE );
+
+			m_commandWindows[ i ]->winClearStatus( WIN_STATUS_OBSERVER_DISABLED );
 
 			//Clear any potential veterancy rank, or else we'll see it when it's empty!
 			GadgetButtonDrawOverlayImage( m_commandWindows[ i ], nullptr );
@@ -851,10 +858,14 @@ void ControlBar::updateContextCommand()
 		{
 			win->winClearStatus(WIN_STATUS_NOT_READY);
 			win->winClearStatus(WIN_STATUS_ALWAYS_COLOR);
+			win->winClearStatus(WIN_STATUS_OBSERVER_DISABLED);
 		}
 		else
 		{
 			win->winSetStatus(WIN_STATUS_ALWAYS_COLOR);
+
+			if( command->getCommandType() != GUI_COMMAND_EXIT_CONTAINER )
+				win->winSetStatus(WIN_STATUS_OBSERVER_DISABLED);
 		}
 
 		// is the command available

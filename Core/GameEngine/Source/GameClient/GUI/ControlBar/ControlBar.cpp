@@ -1777,7 +1777,7 @@ void ControlBar::evaluateContextUI()
 	//we don't show any GUI commands for them!!!
 	//This is used when we select enemy objects or objects on another team.
 	//@todo we may want to show their portrait
-	if( !isObserverControlBarOn() && !TheInGameUI->areSelectedObjectsControllable())
+	if( !isObserverInspectionOn() && !TheInGameUI->areSelectedObjectsControllable())
 	{
 		//Also make sure the unit isn't a garrisonable neutral civ team building!
 		Drawable *draw = selectedDrawables->front();
@@ -1843,7 +1843,7 @@ void ControlBar::evaluateContextUI()
 		// but is represented in the UI as a single unit,
 		// so we must isolate and evaluate only the Nexus
 		drawToEvaluateFor = TheGameClient->findDrawableByID( TheInGameUI->getSoloNexusSelectedDrawableID() ) ;
-		multiSelect = ( drawToEvaluateFor == nullptr ) && !isObserverControlBarOn();
+		multiSelect = ( drawToEvaluateFor == nullptr ) && !isObserverInspectionOn();
 
 	}
 	else // get the first and only drawble in the selection list
@@ -1904,7 +1904,7 @@ void ControlBar::evaluateContextUI()
 				//handle it!
 
 				// we cannot select objects that are controlled by our enemies
-				if( obj->isLocallyControlled() == TRUE || isObserverControlBarOn() || isControllingPlayerNeutral(obj))
+				if( obj->isLocallyControlled() == TRUE || isObserverInspectionOn() || isControllingPlayerNeutral(obj))
 					switchToContext( CB_CONTEXT_STRUCTURE_INVENTORY, drawToEvaluateFor );
 
 			}
@@ -1914,7 +1914,7 @@ void ControlBar::evaluateContextUI()
 			}
 			else if( obj->getCommandSetString().isEmpty() == FALSE )
 			{
-				if (obj->isLocallyControlled() == TRUE || isObserverControlBarOn() || isControllingPlayerNeutral(obj))
+				if (obj->isLocallyControlled() == TRUE || isObserverInspectionOn() || isControllingPlayerNeutral(obj))
 					switchToContext( CB_CONTEXT_COMMAND, drawToEvaluateFor );
 
 			}
@@ -2405,7 +2405,7 @@ void ControlBar::switchToContext( ControlBarContext context, Drawable *draw )
 
 void ControlBar::switchToDefaultContext(Drawable* draw)
 {
-	if (isObserverControlBarOn() && getObservedPlayer() == nullptr)
+	if (isObserverInspectionOn() && getObservedPlayer() == nullptr)
 		switchToContext(CB_CONTEXT_OBSERVER_LIST, nullptr);
 	else
 		switchToContext(CB_CONTEXT_NONE, draw);
@@ -2415,6 +2415,12 @@ void ControlBar::setCommandBarBorder( GameWindow *button, CommandButtonMappedBor
 {
 	if(!button)
 		return;
+
+	if (isObserverInspectionOn())
+	{
+		GadgetButtonSetBorder(button, 0, FALSE);
+		return;
+	}
 
 	switch( type )
 	{
@@ -3598,6 +3604,16 @@ Bool ControlBar::isApparentControllingPlayerNeutral(const Object* obj) const
 		return localPlayer->getRelationship(otherPlayer->getDefaultTeam()) == NEUTRAL;
 
 	return isControllingPlayerNeutral(obj);
+}
+
+//-------------------------------------------------------------------------------------------------
+Bool ControlBar::isObserverInspectionOn() const
+{
+#if ENABLE_OBSERVER_CONTROL_BAR_INSPECTION
+	return isObserverControlBarOn();
+#else
+	return FALSE;
+#endif
 }
 
 Bool ControlBar::isControllingPlayerNeutral(const Object* obj) const
