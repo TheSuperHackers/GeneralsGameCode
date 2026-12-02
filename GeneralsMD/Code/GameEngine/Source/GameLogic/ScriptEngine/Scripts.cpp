@@ -1706,7 +1706,6 @@ Bool Condition::ParseConditionDataChunk(DataChunkInput &file, DataChunkInfo *inf
 		}
 	}
 	pCondition->m_numParms =file.readInt();
-	// TheSuperHackers @fix stephanmeesters 23/10/2026 Reject invalid parameter counts.
 	if (pCondition->m_numParms < 0 || pCondition->m_numParms > MAX_PARMS)
 		throw ERROR_CORRUPT_FILE_FORMAT;
 	Int i;
@@ -2254,7 +2253,6 @@ Parameter *Parameter::ReadParameter(DataChunkInput &file)
 		}
     else
     {
-			// TheSuperHackers @fix stephanmeesters 23/10/2026 Reject invalid kindof indices.
 			if (pParm->m_int < 0 || pParm->m_int >= KINDOF_COUNT)
 				throw ERROR_CORRUPT_FILE_FORMAT;
 			// Seems weird, but this is so WB will load them into the proper format.
@@ -2484,7 +2482,6 @@ ScriptAction *ScriptAction::ParseAction(DataChunkInput &file, DataChunkInfo *inf
 	at2->m_firstMapUsed = TheGlobalData->m_mapName;
 #endif
 	pScriptAction->m_numParms =file.readInt();
-	// TheSuperHackers @fix stephanmeesters 23/10/2026 Reject invalid parameter counts.
 	if (pScriptAction->m_numParms < 0 || pScriptAction->m_numParms > MAX_PARMS)
 		throw ERROR_CORRUPT_FILE_FORMAT;
 	Int i;
