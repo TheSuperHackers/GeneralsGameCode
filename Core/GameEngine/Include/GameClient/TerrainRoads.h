@@ -209,6 +209,7 @@ public:
 	TerrainRoadType *newRoad( AsciiString name );			///< allocate new road, assign name, and link to list
 	TerrainRoadType *firstRoad() { return m_roadList; }			///< return first road
 	TerrainRoadType *nextRoad( TerrainRoadType *road );						///< get next road
+	Int roadCount();										///< return number of roads
 
 	TerrainRoadType *findBridge( AsciiString name );	///< find bridge with matching name
 	TerrainRoadType *newBridge( AsciiString name );		///< allocate new bridge, assign name, and link

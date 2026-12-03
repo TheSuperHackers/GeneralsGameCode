@@ -1,5 +1,5 @@
 /*
-**	Command & Conquer Generals(tm)
+**	Command & Conquer Generals Zero Hour(tm)
 **	Copyright 2025 Electronic Arts Inc.
 **
 **	This program is free software: you can redistribute it and/or modify
@@ -39,16 +39,49 @@ const char *const TheEvaMessageNames[] =
 {
 	"LOWPOWER",
 	"INSUFFICIENTFUNDS",
-	"SUPERWEAPONDETECTED_PARTICLECANNON",
-	"SUPERWEAPONDETECTED_NUKE",
-	"SUPERWEAPONDETECTED_SCUDSTORM",
-	"SUPERWEAPONLAUNCHED_PARTICLECANNON",
-	"SUPERWEAPONLAUNCHED_NUKE",
-	"SUPERWEAPONLAUNCHED_SCUDSTORM",
+
+	// TheSuperHackers @info Added in Zero Hour, with legacy names for Generals data in INI::parseEvaEvent:
+	"SUPERWEAPONDETECTED_OWN_PARTICLECANNON",
+	"SUPERWEAPONDETECTED_OWN_NUKE",
+	"SUPERWEAPONDETECTED_OWN_SCUDSTORM",
+  "SUPERWEAPONDETECTED_ALLY_PARTICLECANNON",
+  "SUPERWEAPONDETECTED_ALLY_NUKE",
+  "SUPERWEAPONDETECTED_ALLY_SCUDSTORM",
+  "SUPERWEAPONDETECTED_ENEMY_PARTICLECANNON",
+  "SUPERWEAPONDETECTED_ENEMY_NUKE",
+  "SUPERWEAPONDETECTED_ENEMY_SCUDSTORM",
+	"SUPERWEAPONLAUNCHED_OWN_PARTICLECANNON",
+	"SUPERWEAPONLAUNCHED_OWN_NUKE",
+	"SUPERWEAPONLAUNCHED_OWN_SCUDSTORM",
+  "SUPERWEAPONLAUNCHED_ALLY_PARTICLECANNON",
+  "SUPERWEAPONLAUNCHED_ALLY_NUKE",
+  "SUPERWEAPONLAUNCHED_ALLY_SCUDSTORM",
+  "SUPERWEAPONLAUNCHED_ENEMY_PARTICLECANNON",
+  "SUPERWEAPONLAUNCHED_ENEMY_NUKE",
+  "SUPERWEAPONLAUNCHED_ENEMY_SCUDSTORM",
+  "SUPERWEAPONREADY_OWN_PARTICLECANNON",
+  "SUPERWEAPONREADY_OWN_NUKE",
+  "SUPERWEAPONREADY_OWN_SCUDSTORM",
+  "SUPERWEAPONREADY_ALLY_PARTICLECANNON",
+  "SUPERWEAPONREADY_ALLY_NUKE",
+  "SUPERWEAPONREADY_ALLY_SCUDSTORM",
+  "SUPERWEAPONREADY_ENEMY_PARTICLECANNON",
+  "SUPERWEAPONREADY_ENEMY_NUKE",
+  "SUPERWEAPONREADY_ENEMY_SCUDSTORM",
+
 	"BUILDINGLOST",
 	"BASEUNDERATTACK",
 	"ALLYUNDERATTACK",
 	"BEACONDETECTED",
+
+	// TheSuperHackers @info Added in Zero Hour:
+  "ENEMYBLACKLOTUSDETECTED",
+  "ENEMYJARMENKELLDETECTED",
+  "ENEMYCOLONELBURTONDETECTED",
+  "OWNBLACKLOTUSDETECTED",
+  "OWNJARMENKELLDETECTED",
+  "OWNCOLONELBURTONDETECTED",
+
 	"UNITLOST",
 	"GENERALLEVELUP",
 	"VEHICLESTOLEN",
@@ -56,8 +89,107 @@ const char *const TheEvaMessageNames[] =
 	"CASHSTOLEN",
 	"UPGRADECOMPLETE",
 	"BUILDINGBEINGSTOLEN",
+
+	// TheSuperHackers @info Added in Zero Hour:
+	"BUILDINGSABOTAGED",
+  "SUPERWEAPONLAUNCHED_OWN_GPS_SCRAMBLER",
+  "SUPERWEAPONLAUNCHED_ALLY_GPS_SCRAMBLER",
+  "SUPERWEAPONLAUNCHED_ENEMY_GPS_SCRAMBLER",
+  "SUPERWEAPONLAUNCHED_OWN_SNEAK_ATTACK",
+  "SUPERWEAPONLAUNCHED_ALLY_SNEAK_ATTACK",
+  "SUPERWEAPONLAUNCHED_ENEMY_SNEAK_ATTACK",
+
+	//****************************************************************************
+	//Kris: Don't forget to add another handler below -- it's ghey-ly implemented.
+	//****************************************************************************
 };
 static_assert(ARRAY_SIZE(TheEvaMessageNames) == EVA_COUNT, "Incorrect array size");
+
+//-------------------------------------------------------------------------------------------------
+const ShouldPlayFunc Eva::s_shouldPlayFuncs[] =
+{
+	Eva::shouldPlayLowPower,
+	Eva::shouldPlayGenericHandler,
+	Eva::shouldPlayGenericHandler,
+	Eva::shouldPlayGenericHandler,
+	Eva::shouldPlayGenericHandler,
+	Eva::shouldPlayGenericHandler,
+	Eva::shouldPlayGenericHandler,
+	Eva::shouldPlayGenericHandler,
+	Eva::shouldPlayGenericHandler,
+	Eva::shouldPlayGenericHandler,
+	Eva::shouldPlayGenericHandler,
+	Eva::shouldPlayGenericHandler,
+	Eva::shouldPlayGenericHandler,
+	Eva::shouldPlayGenericHandler,
+	Eva::shouldPlayGenericHandler,
+	Eva::shouldPlayGenericHandler,
+	Eva::shouldPlayGenericHandler,
+	Eva::shouldPlayGenericHandler,
+	Eva::shouldPlayGenericHandler,
+	Eva::shouldPlayGenericHandler,
+  Eva::shouldPlayGenericHandler,
+  Eva::shouldPlayGenericHandler,
+  Eva::shouldPlayGenericHandler,
+  Eva::shouldPlayGenericHandler,
+  Eva::shouldPlayGenericHandler,
+  Eva::shouldPlayGenericHandler,
+  Eva::shouldPlayGenericHandler,
+  Eva::shouldPlayGenericHandler,
+  Eva::shouldPlayGenericHandler,
+  Eva::shouldPlayGenericHandler,
+  Eva::shouldPlayGenericHandler,
+  Eva::shouldPlayGenericHandler,
+  Eva::shouldPlayGenericHandler,
+  Eva::shouldPlayGenericHandler,
+  Eva::shouldPlayGenericHandler,
+  Eva::shouldPlayGenericHandler,
+  Eva::shouldPlayGenericHandler,
+  Eva::shouldPlayGenericHandler,
+  Eva::shouldPlayGenericHandler,
+  Eva::shouldPlayGenericHandler,
+  Eva::shouldPlayGenericHandler,
+  Eva::shouldPlayGenericHandler,
+  Eva::shouldPlayGenericHandler,
+  Eva::shouldPlayGenericHandler,
+  Eva::shouldPlayGenericHandler,
+  Eva::shouldPlayGenericHandler,
+  Eva::shouldPlayGenericHandler,
+  Eva::shouldPlayGenericHandler,
+  Eva::shouldPlayGenericHandler,
+  Eva::shouldPlayGenericHandler,
+  Eva::shouldPlayGenericHandler,
+  Eva::shouldPlayGenericHandler,
+  Eva::shouldPlayGenericHandler,
+};
+
+#if RTS_GENERALS
+//-------------------------------------------------------------------------------------------------
+// TheSuperHackers @info Generals INI data uses one event name per superweapon for all launches.
+// Copy its settings to the separate Own, Ally and Enemy launch events used by the shared code.
+// Map the legacy detected names only to the Enemy events, matching Generals behavior.
+struct EvaLegacyEventName
+{
+	const char *m_name;
+	EvaMessage m_message;
+};
+
+static const EvaLegacyEventName TheEvaLegacyEventNames[] =
+{
+	{ "SUPERWEAPONDETECTED_PARTICLECANNON", EVA_SuperweaponDetected_Enemy_ParticleCannon },
+	{ "SUPERWEAPONDETECTED_NUKE", EVA_SuperweaponDetected_Enemy_Nuke },
+	{ "SUPERWEAPONDETECTED_SCUDSTORM", EVA_SuperweaponDetected_Enemy_ScudStorm },
+	{ "SUPERWEAPONLAUNCHED_PARTICLECANNON", EVA_SuperweaponLaunched_Own_ParticleCannon },
+	{ "SUPERWEAPONLAUNCHED_PARTICLECANNON", EVA_SuperweaponLaunched_Ally_ParticleCannon },
+	{ "SUPERWEAPONLAUNCHED_PARTICLECANNON", EVA_SuperweaponLaunched_Enemy_ParticleCannon },
+	{ "SUPERWEAPONLAUNCHED_NUKE", EVA_SuperweaponLaunched_Own_Nuke },
+	{ "SUPERWEAPONLAUNCHED_NUKE", EVA_SuperweaponLaunched_Ally_Nuke },
+	{ "SUPERWEAPONLAUNCHED_NUKE", EVA_SuperweaponLaunched_Enemy_Nuke },
+	{ "SUPERWEAPONLAUNCHED_SCUDSTORM", EVA_SuperweaponLaunched_Own_ScudStorm },
+	{ "SUPERWEAPONLAUNCHED_SCUDSTORM", EVA_SuperweaponLaunched_Ally_ScudStorm },
+	{ "SUPERWEAPONLAUNCHED_SCUDSTORM", EVA_SuperweaponLaunched_Enemy_ScudStorm },
+};
+#endif
 
 //------------------------------------------------------------------------------ INI::parseEvaEvent
 void INI::parseEvaEvent( INI* ini )
@@ -67,6 +199,36 @@ void INI::parseEvaEvent( INI* ini )
 	// read the name
 	const char* c = ini->getNextToken();
 	name.set( c );
+
+#if RTS_GENERALS
+	Bool isLegacyName = FALSE;
+	EvaCheckInfo *legacyCheck = nullptr;
+	for (size_t i = 0; i < ARRAY_SIZE(TheEvaLegacyEventNames); ++i)
+	{
+		if (name.compareNoCase(TheEvaLegacyEventNames[i].m_name) != 0)
+			continue;
+
+		isLegacyName = TRUE;
+		EvaCheckInfo *check = TheEva->newEvaCheckInfo( Eva::messageToName( TheEvaLegacyEventNames[i].m_message ) );
+		if (!check) {
+			// could be null because it already exists.
+			continue;
+		}
+
+		if (legacyCheck) {
+			// copy the definition parsed for the first message of this legacy name
+			*check = *legacyCheck;
+			check->m_message = TheEvaLegacyEventNames[i].m_message;
+		} else {
+			// parse the ini definition
+			ini->initFromINI( check, check->getFieldParse() );
+			legacyCheck = check;
+		}
+	}
+
+	if (isLegacyName)
+		return;
+#endif
 
 	EvaCheckInfo *check = TheEva->newEvaCheckInfo( name );
 	if (!check) {
@@ -101,7 +263,7 @@ const FieldParse EvaSideSounds::s_evaSideSounds[] =
 //------------------------------------------------------------------------------------ EvaCheckInfo
 EvaCheckInfo::EvaCheckInfo() :
 	m_message(EVA_COUNT),
-	m_priority(0), // lowest of all priorities
+	m_priority(1), // lowest of all priorities
 	m_framesBetweenChecks(900),	// 30 seconds at 30 fps
 	m_framesToExpire(150) // 5 seconds at 30 fps
 {
@@ -118,31 +280,6 @@ const FieldParse EvaCheckInfo::s_evaEventInfo[] =
 	{ "SideSounds",						parseSideSoundsList,						nullptr,			offsetof( EvaCheckInfo, m_evaSideSounds ) },
 	{ nullptr, nullptr, nullptr, 0 },
 
-};
-
-
-//-------------------------------------------------------------------------------------------------
-const ShouldPlayFunc Eva::s_shouldPlayFuncs[] =
-{
-	Eva::shouldPlayLowPower,
-	Eva::shouldPlayGenericHandler,
-	Eva::shouldPlayGenericHandler,
-	Eva::shouldPlayGenericHandler,
-	Eva::shouldPlayGenericHandler,
-	Eva::shouldPlayGenericHandler,
-	Eva::shouldPlayGenericHandler,
-	Eva::shouldPlayGenericHandler,
-	Eva::shouldPlayGenericHandler,
-	Eva::shouldPlayGenericHandler,
-	Eva::shouldPlayGenericHandler,
-	Eva::shouldPlayGenericHandler,
-	Eva::shouldPlayGenericHandler,
-	Eva::shouldPlayGenericHandler,
-	Eva::shouldPlayGenericHandler,
-	Eva::shouldPlayGenericHandler,
-	Eva::shouldPlayGenericHandler,
-	Eva::shouldPlayGenericHandler,
-	Eva::shouldPlayGenericHandler,
 };
 
 //-------------------------------------------------------------------------------------------------
@@ -250,13 +387,13 @@ EvaMessage Eva::nameToMessage(const AsciiString& name)
 	}
 
 	DEBUG_CRASH(("Invalid requested Eva message translation :%s: jkmcd", name.str()));
-	return EVA_COUNT;
+	return EVA_Invalid;
 }
 
 //-------------------------------------------------------------------------------------------------
 AsciiString Eva::messageToName(EvaMessage message)
 {
-	if (message >= EVA_FIRST && message < EVA_COUNT)
+  if (message >= EVA_FIRST && message < EVA_COUNT)
 		return TheEvaMessageNames[message];
 
 	DEBUG_CRASH(("Invalid requested Eva message translation. jkmcd"));
@@ -300,6 +437,8 @@ const EvaCheckInfo *Eva::getEvaCheckInfo(AsciiString name)
 void Eva::setShouldPlay(EvaMessage messageToPlay)
 {
 	m_shouldPlay[messageToPlay] = TRUE;
+
+  // DEBUG_LOG( ( "Eva message %s play requested", messageToName( messageToPlay).str() ) );
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -433,16 +572,17 @@ void Eva::processPlayingMessages(UnsignedInt currentFrame)
 	AsciiString side = rts::getObservedOrLocalPlayer()->getSide();
 	Int numSides = storedIt->m_evaInfo->m_evaSideSounds.size();
 
+  // clear it. If we can't find the side we want, don't play anything
+  m_evaSpeech.setEventName(AsciiString::TheEmptyString);
+
 	for (Int i = 0; i < numSides; ++i) {
 		if (side.compareNoCase(storedIt->m_evaInfo->m_evaSideSounds[i].m_side) == 0) {
 			// Its this one.
 			if (!storedIt->m_evaInfo->m_evaSideSounds[i].m_soundNames.empty()) {
 				Int soundToPlay = GameClientRandomValue(0, storedIt->m_evaInfo->m_evaSideSounds[i].m_soundNames.size() - 1);
 				m_evaSpeech.setEventName(storedIt->m_evaInfo->m_evaSideSounds[i].m_soundNames[soundToPlay]);
-			} else {
-				// clear it.
-				m_evaSpeech.setEventName(AsciiString::TheEmptyString);
 			}
+      break;
 		}
 	}
 
@@ -455,6 +595,23 @@ void Eva::processPlayingMessages(UnsignedInt currentFrame)
 	m_evaSpeech.setPlayerIndex(m_localPlayer->getPlayerIndex());
 
 	m_evaSpeech.setPlayingHandle(TheAudio->addAudioEvent(&m_evaSpeech));
+}
+
+//-------------------------------------------------------------------------------------------------
+/** Parses the name of an Eva message from an INI file */
+//-------------------------------------------------------------------------------------------------
+/*static*/void Eva::parseEvaMessageFromIni( INI * ini, void *instance, void *store, const void* userData )
+{
+  const char *token = ini->getNextToken();
+
+  EvaMessage message = nameToMessage( token );
+  if ( message == EVA_Invalid )
+  {
+    // debug message already displayed
+    throw ERROR_BAD_INI;
+  }
+
+  *((EvaMessage *)store) = message;
 }
 
 //-------------------------------------------------------------------------------------------------
