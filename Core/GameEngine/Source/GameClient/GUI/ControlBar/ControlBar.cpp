@@ -1386,6 +1386,8 @@ void ControlBar::reset()
 			possibleAdjustment = TRUE;
 		}
 
+		button->setFlashCount(0);
+
 		Overridable *stillValid = button->deleteOverrides();
 		if (stillValid == nullptr && possibleAdjustment) {
 			m_commandButtons = nextButton;
