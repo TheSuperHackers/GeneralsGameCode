@@ -1350,7 +1350,7 @@ void ControlBar::reset()
 		m_animateDownWindow = nullptr;
 	}
 
-	for( Int i = 0; i < MAX_COMMANDS_PER_SET; ++i )
+	for( size_t i = 0; i < ARRAY_SIZE(m_commandWindows); ++i )
 	{
 		if( m_commandWindows[ i ] )
 		{
@@ -1503,7 +1503,7 @@ void ControlBar::update()
 	if( flashStep )
 	{
 		// go through all the command buttons to see which one needs to flash
-		for( Int i = 0; i < MAX_COMMANDS_PER_SET; ++i )
+		for( size_t i = 0; i < ARRAY_SIZE(m_commandWindows); ++i )
 		{
 			GameWindow *button = m_commandWindows[ i ];
 			if( button != nullptr)
