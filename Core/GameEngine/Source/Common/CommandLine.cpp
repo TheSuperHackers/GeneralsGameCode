@@ -706,7 +706,7 @@ static Bool isReservedSaveFilename(const char *filename)
 	{
 		--baseLength;
 	}
-	for (size_t i = 0; i < sizeof(reservedNames) / sizeof(reservedNames[0]); ++i)
+	for (size_t i = 0; i < ARRAY_SIZE(reservedNames); ++i)
 	{
 		if (baseLength == strlen(reservedNames[i]) && strnicmp(filename, reservedNames[i], baseLength) == 0)
 		{
