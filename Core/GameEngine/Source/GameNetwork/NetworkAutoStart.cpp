@@ -235,7 +235,7 @@ UnicodeString NetworkAutoStart::getPlayerName()
 	}
 	else
 	{
-		name.format(L"AutoNet%02u", rts::ClientInstance::getInstanceId());
+		name.format(L"N%08X%02u", TheLAN->GetLocalIP(), rts::ClientInstance::getInstanceId());
 	}
 	name.truncateTo(g_lanPlayerNameLength);
 	return name;
