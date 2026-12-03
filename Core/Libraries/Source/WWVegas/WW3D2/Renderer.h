@@ -60,6 +60,30 @@ enum RenderTransform
     RenderTransform_Projection
 };
 
+enum RenderBlend
+{
+    RenderBlend_Zero,
+    RenderBlend_One,
+    RenderBlend_SrcColor,
+    RenderBlend_InvSrcColor,
+    RenderBlend_SrcAlpha,
+    RenderBlend_InvSrcAlpha,
+    RenderBlend_DestAlpha,
+    RenderBlend_InvDestAlpha,
+    RenderBlend_DestColor,
+    RenderBlend_InvDestColor,
+    RenderBlend_SrcAlphaSat
+};
+
+enum RenderBlendOp
+{
+    RenderBlendOp_Add,
+    RenderBlendOp_Subtract,
+    RenderBlendOp_RevSubtract,
+    RenderBlendOp_Min,
+    RenderBlendOp_Max
+};
+
 // The interface holds only the methods that callers route through. The rest of
 // the DX8Wrapper API is called directly.
 
@@ -83,6 +107,16 @@ public:
     static bool Has_Stencil();
     static WW3DFormat Get_Back_Buffer_Format();
 
+    static bool Supports_Texture_Format(WW3DFormat format);
+    static bool Supports_DXTC();
+    static bool Supports_Dot3();
+    static bool Supports_Point_Sprites();
+    static bool Supports_NPatches();
+    static bool Supports_Bump_Envmap();
+    static bool Supports_Bump_Envmap_Luminance();
+    static bool Supports_ZBias();
+    static int Get_Max_Textures_Per_Pass();
+
     static void Set_Gamma(float gamma, float bright, float contrast, bool calibrate = true, bool uselimit = true);
 
     static void Begin_Scene();
@@ -103,6 +137,10 @@ public:
     static void Set_Texture(unsigned stage, TextureBaseClass * texture);
     static void Apply_Render_State_Changes();
 
+    static void Set_Alpha_Blend_Enable(bool enable);
+    static void Set_Blend_Factors(RenderBlend src, RenderBlend dest);
+    static void Set_Blend_Op(RenderBlendOp op);
+
     static void Set_Vertex_Buffer(const VertexBufferClass * vb, unsigned stream = 0);
     static void Set_Vertex_Buffer(const DynamicVBAccessClass & vba);
     static void Set_Index_Buffer(const IndexBufferClass * ib, unsigned int index_base_offset);
@@ -119,6 +157,7 @@ public:
     static void Set_Transform(RenderTransform transform, const Matrix4x4 & m);
     static void Set_Transform(RenderTransform transform, const Matrix3D & m);
     static void Get_Transform(RenderTransform transform, Matrix4x4 & m);
+    static void Set_Texture_Transform(unsigned stage, const Matrix4x4 & m);
     static void Set_World_Identity();
     static void Set_View_Identity();
     static void Set_Projection_Transform_With_Z_Bias(const Matrix4x4 & matrix, float znear, float zfar);
