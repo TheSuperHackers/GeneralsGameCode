@@ -54,6 +54,13 @@ Int GameMain()
 		// run it
 		TheGameEngine->execute();
 		exitcode = TheGameEngine->getExitCode();
+#if defined(RTS_DEBUG)
+		if (TheGlobalData->m_saveAtFrame > 0)
+		{
+			DEBUG_LOG(("Command line save frame %d was never reached", TheGlobalData->m_saveAtFrame));
+			exitcode = 1;
+		}
+#endif
 	}
 
 	// since execute() returned, we are exiting the game
