@@ -4044,6 +4044,15 @@ void Drawable::setIndicatorColor(Color color)
 	}
 }
 
+//-------------------------------------------------------------------------------------------------
+void Drawable::setColorTintEnvelope(const TintEnvelope& source)
+{
+	if (m_colorTintEnvelope && !m_colorTintEnvelope->isEffective())
+	{
+		*m_colorTintEnvelope = source;
+	}
+}
+
 // ------------------------------------------------------------------------------------------------
 const GeometryInfo& Drawable::getDrawableGeometryInfo() const
 {
@@ -4096,6 +4105,12 @@ void Drawable::friend_bindToObject( Object *obj ) ///< bind this drawable to an 
 	m_object = obj;
 	if (getObject())
 	{
+		// TheSuperHackers @bugfix Set tint status here because the object may get disabled before the drawable is attached.
+		if (getObject()->isDisabledByType(DISABLED_UNDERPOWERED))
+		{
+			setTintStatus(TINT_STATUS_DISABLED);
+		}
+
 		if (TheGlobalData->m_timeOfDay == TIME_OF_DAY_NIGHT)
 			setIndicatorColor(getObject()->getNightIndicatorColor());
 		else
