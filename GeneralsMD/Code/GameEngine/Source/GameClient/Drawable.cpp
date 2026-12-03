@@ -4044,6 +4044,15 @@ void Drawable::setIndicatorColor(Color color)
 	}
 }
 
+//-------------------------------------------------------------------------------------------------
+void Drawable::setColorTintEnvelope(const TintEnvelope& source)
+{
+	if (m_colorTintEnvelope && !m_colorTintEnvelope->isEffective())
+	{
+		*m_colorTintEnvelope = source;
+	}
+}
+
 // ------------------------------------------------------------------------------------------------
 const GeometryInfo& Drawable::getDrawableGeometryInfo() const
 {
