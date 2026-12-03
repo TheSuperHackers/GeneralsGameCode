@@ -944,14 +944,9 @@ Bool ImagePacker::getSettingsFromDialog( HWND dialog )
 	// if we are using a user target image size, it must be a power of 2
 	if( IsDlgButtonChecked( dialog, RADIO_TARGET_OTHER ) )
 	{
-		UnsignedInt size;
+		UnsignedInt size = GetDlgItemInt( dialog, EDIT_WIDTH, nullptr, FALSE );
 
-		size = GetDlgItemInt( dialog, EDIT_WIDTH, nullptr, FALSE );
-
-		//
-		// if the size does not have exactly one bit set, this is not a power of 2 ... it also
-		// guards us from entering a size of zero :)
-		//
+		// has_single_bit also rejects a size of zero
 		if( !std::has_single_bit( size ) )
 		{
 
