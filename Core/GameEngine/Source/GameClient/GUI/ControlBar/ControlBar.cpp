@@ -1496,29 +1496,32 @@ void ControlBar::update()
 			m_commandFlashTimeAccumulator -= flashIntervalSeconds;
 		}
 
-		// go through all the command buttons to see which one needs to flash
-		for( Int i = 0; i < MAX_COMMANDS_PER_SET; ++i )
+		if( flashStep )
 		{
-			GameWindow *button = m_commandWindows[ i ];
-			if( button != nullptr)
+			// go through all the command buttons to see which one needs to flash
+			for( Int i = 0; i < MAX_COMMANDS_PER_SET; ++i )
 			{
-				const CommandButton *commandButton = (const CommandButton *)GadgetButtonGetData(button);
-				if( commandButton != nullptr )
+				GameWindow *button = m_commandWindows[ i ];
+				if( button != nullptr)
 				{
-					if( commandButton->getFlashCount() > 0 && flashStep )
+					const CommandButton *commandButton = (const CommandButton *)GadgetButtonGetData(button);
+					if( commandButton != nullptr )
 					{
-						if( commandButton->getFlashCount() % 2 == 0 )
+						if( commandButton->getFlashCount() > 0 )
 						{
-							commandButton->setFlashCount(commandButton->getFlashCount() - 1);
-							button->winSetStatus( WIN_STATUS_FLASHING );
-						}
-						else
-						{
-							commandButton->setFlashCount(commandButton->getFlashCount() - 1);
-							button->winClearStatus( WIN_STATUS_FLASHING );
-							if( commandButton->getFlashCount() == 0 )
+							if( commandButton->getFlashCount() % 2 == 0 )
 							{
-								setFlash( FALSE );
+								commandButton->setFlashCount(commandButton->getFlashCount() - 1);
+								button->winSetStatus( WIN_STATUS_FLASHING );
+							}
+							else
+							{
+								commandButton->setFlashCount(commandButton->getFlashCount() - 1);
+								button->winClearStatus( WIN_STATUS_FLASHING );
+								if( commandButton->getFlashCount() == 0 )
+								{
+									setFlash( FALSE );
+								}
 							}
 						}
 					}
