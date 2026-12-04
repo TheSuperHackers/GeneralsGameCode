@@ -879,10 +879,7 @@ protected:
 	void updateOCLTimerTextDisplay( UnsignedInt totalSeconds, Real percent );
 
 	void setUpDownImages();
-		// methods for flashing cameos
 public:
-	void setFlash( Bool b ) { m_flash = b; }
-
 	// get method for list of commandbuttons
 	const CommandButton *getCommandButtons() { return m_commandButtons; }
 
@@ -965,7 +962,6 @@ protected:
 	QueueEntry m_queueData[ MAX_BUILD_QUEUE_BUTTONS ];	///< what the build queue represents
 
 	//cameo flash
-	Bool m_flash;                                       ///< tells update whether or not to check for flash
 	Real m_commandFlashTimeAccumulator;                 ///< Frame time accumulated within the current command flash interval, in seconds
 
 	Bool m_sideSelectAnimateDown;
