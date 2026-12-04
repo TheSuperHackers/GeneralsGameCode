@@ -98,6 +98,8 @@
 
 #include "W3DDevice/GameClient/CameraShakeSystem.h"
 
+extern HeightMapRenderObjClass *TheHeightMap;
+
 // 30 fps
 Real TheW3DFrameLengthInMsec = MSEC_PER_LOGICFRAME_REAL; // default is 33msec/frame == 30fps. but we may change it depending on sys config.
 static const Real DRAWABLE_OVERSCAN = 75.0f;  ///< 3D world coords of how much to overscan in the 3D screen region
@@ -3700,18 +3702,17 @@ void W3DView::Add_Camera_Shake (const Coord3D & position,float radius,float dura
 	CameraShakerSystem.Add_Camera_Shake(vpos,radius,duration,power);
 }
 
-bool W3DView::getDesiredTerrainDrawSize(ICoord2D &dimensions, Vector2 &drawCenter, bool &useDrawCenter) const
+const Vector2 *W3DView::getDesiredTerrainDrawSize(ICoord2D &dimensions, Vector2 *drawCenter) const
 {
-	useDrawCenter = false;
 	const WorldHeightMap *map = TheTerrainRenderObject->getMap();
 	if (!map)
-		return false;
+		return nullptr;
 
 	// Keep the map-sized fallback for invalid camera data and footprints larger than the map.
 	dimensions.x = map->getXExtent();
 	dimensions.y = map->getYExtent();
 	if (TheGlobalData && TheGlobalData->m_drawEntireTerrain)
-		return true;
+		return nullptr;
 
 	// TheSuperHackers @bugfix sailro 06/09/2026 Cover the visible terrain without yaw-dependent buffer
 	// reallocations. The two cached terrain height limits also cover valleys and nearby higher ground.
@@ -3737,7 +3738,7 @@ bool W3DView::getDesiredTerrainDrawSize(ICoord2D &dimensions, Vector2 &drawCente
 		std::min(TheTerrainRenderObject->getMaxHeight(), cameraLocation.Z)
 	};
 	if (!cameraLocation.Is_Valid() || cameraLocation.Z <= groundZ[0])
-		return true;
+		return nullptr;
 
 	Vector2 viewPlaneMin, viewPlaneMax;
 	m_3DCamera->Get_View_Plane(viewPlaneMin, viewPlaneMax);
@@ -3751,7 +3752,7 @@ bool W3DView::getDesiredTerrainDrawSize(ICoord2D &dimensions, Vector2 &drawCente
 		const Real rayZ = cameraTransform[2][0]*ray.X + cameraTransform[2][1]*ray.Y - cameraTransform[2][2];
 		if (!(rayZ < 0.0f))
 		{
-			return true;
+			return nullptr;
 		}
 
 		const Real inverseRayZ = 1.0f/rayZ;
@@ -3760,7 +3761,7 @@ bool W3DView::getDesiredTerrainDrawSize(ICoord2D &dimensions, Vector2 &drawCente
 			Vector3 &corner = corners[plane*4 + i];
 			corner = ray * ((groundZ[plane] - cameraLocation.Z)*inverseRayZ);
 			if (!corner.Is_Valid())
-				return true;
+				return nullptr;
 			const Vector2 offset(
 				cameraTransform[0][0]*corner.X + cameraTransform[0][1]*corner.Y + cameraTransform[0][2]*corner.Z,
 				cameraTransform[1][0]*corner.X + cameraTransform[1][1]*corner.Y + cameraTransform[1][2]*corner.Z);
@@ -3783,7 +3784,7 @@ bool W3DView::getDesiredTerrainDrawSize(ICoord2D &dimensions, Vector2 &drawCente
 			const Real deltaZ = groundZ[cornerIndex/4] - groundZ[otherCornerIndex/4];
 			const Real distanceSquared = delta.Length2() - deltaZ*deltaZ;
 			if (!(distanceSquared < worldBound*worldBound))
-				return true;
+				return nullptr;
 			diameterSquared = std::max(diameterSquared, distanceSquared);
 		}
 	}
@@ -3797,28 +3798,30 @@ bool W3DView::getDesiredTerrainDrawSize(ICoord2D &dimensions, Vector2 &drawCente
 	if (dimensions.x > std::min(map->getXExtent(), minimumSize.x)
 		|| dimensions.y > std::min(map->getYExtent(), minimumSize.y))
 	{
-		drawCenter.Set(cameraLocation.X + (footprintMin.X + footprintMax.X)*0.5f,
+		drawCenter->Set(cameraLocation.X + (footprintMin.X + footprintMax.X)*0.5f,
 			cameraLocation.Y + (footprintMin.Y + footprintMax.Y)*0.5f);
-		useDrawCenter = true;
+		return drawCenter;
 	}
-	return true;
+	return nullptr;
 }
 
 void W3DView::updateTerrain()
 {
 	DEBUG_ASSERTCRASH(TheTerrainRenderObject != nullptr, ("TheTerrainRenderObject is null"));
+	if (!TheTerrainRenderObject->getMap())
+		return;
 
 	ICoord2D drawSize;
 	Vector2 drawCenter;
-	bool useDrawCenter;
-	if (getDesiredTerrainDrawSize(drawSize, drawCenter, useDrawCenter))
-	{
-		TheTerrainRenderObject->setTerrainDrawSize(drawSize.x, drawSize.y);
-	}
+	const Vector2 *desiredDrawCenter = getDesiredTerrainDrawSize(drawSize, &drawCenter);
+	TheTerrainRenderObject->setTerrainDrawSize(drawSize.x, drawSize.y);
 
 	RefRenderObjListClass* lightlist = W3DDisplay::m_3DScene->getLightList();
 	RefRenderObjListIterator it(lightlist);
 
 	const Vector3 cameraPivot(m_pos.x, m_pos.y, m_pos.z);
-	TheTerrainRenderObject->updateCenter(m_3DCamera, &cameraPivot, &it, useDrawCenter ? &drawCenter : nullptr);
+	if (desiredDrawCenter && TheTerrainRenderObject == TheHeightMap)
+		TheHeightMap->updateCenter(m_3DCamera, &cameraPivot, &it, desiredDrawCenter);
+	else
+		TheTerrainRenderObject->updateCenter(m_3DCamera, &cameraPivot, &it);
 }
