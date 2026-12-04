@@ -100,6 +100,12 @@ protected:
 	{
 		getGenerateMinefieldBehaviorModuleData()->m_upgradeMuxData.performUpgradeFX(getObject());
 	}
+	virtual void processUpgradeRemoval() override
+	{
+		// I can't take it any more.  Let the record show that I think the UpgradeMux multiple inheritance is CRAP.
+		getGenerateMinefieldBehaviorModuleData()->m_upgradeMuxData.muxDataProcessUpgradeRemoval(getObject());
+	}
+
 	virtual Bool requiresAllActivationUpgrades() const override
 	{
 		return getGenerateMinefieldBehaviorModuleData()->m_upgradeMuxData.m_requiresAllTriggers;
