@@ -41,6 +41,7 @@
 #include "WWLib/INI.h"
 #include "WWLib/XSTRAW.h"
 #include "dx8wrapper.h"
+#include "Renderer.h"
 
 
 static unsigned int unique=1;
@@ -60,6 +61,42 @@ public:
 #define Material				(MaterialOld)
 #define SRCMATPTR(src)	((src)->MaterialOld)
 #endif
+
+static RenderMaterialState Make_Render_Material_State(const D3DMATERIAL8 & mat)
+{
+	RenderMaterialState state;
+	state.diffuse[0] = mat.Diffuse.r;
+	state.diffuse[1] = mat.Diffuse.g;
+	state.diffuse[2] = mat.Diffuse.b;
+	state.diffuse[3] = mat.Diffuse.a;
+	state.ambient[0] = mat.Ambient.r;
+	state.ambient[1] = mat.Ambient.g;
+	state.ambient[2] = mat.Ambient.b;
+	state.ambient[3] = mat.Ambient.a;
+	state.specular[0] = mat.Specular.r;
+	state.specular[1] = mat.Specular.g;
+	state.specular[2] = mat.Specular.b;
+	state.specular[3] = mat.Specular.a;
+	state.emissive[0] = mat.Emissive.r;
+	state.emissive[1] = mat.Emissive.g;
+	state.emissive[2] = mat.Emissive.b;
+	state.emissive[3] = mat.Emissive.a;
+	state.power = mat.Power;
+	return state;
+}
+
+static RenderMaterialColorSource To_Render_Color_Source(unsigned int source)
+{
+	switch (source)
+	{
+	case D3DMCS_COLOR1:
+		return RenderMaterialColorSource_Color1;
+	case D3DMCS_COLOR2:
+		return RenderMaterialColorSource_Color2;
+	default:
+		return RenderMaterialColorSource_Material;
+	}
+}
 
 /*
 ** VertexMaterialClass Implementation
@@ -943,15 +980,15 @@ void VertexMaterialClass::Apply() const
 {
 	int i;
 
-	DX8Wrapper::Set_DX8_Material(Material);
+	Renderer::Apply_Material_State(Make_Render_Material_State(*Material));
 
 	if (WW3D::Is_Coloring_Enabled())
-		DX8Wrapper::Set_DX8_Render_State(D3DRS_LIGHTING,FALSE);
+		Renderer::Set_Lighting_Enable(false);
 	else
-		DX8Wrapper::Set_DX8_Render_State(D3DRS_LIGHTING,UseLighting);
-	DX8Wrapper::Set_DX8_Render_State(D3DRS_AMBIENTMATERIALSOURCE,AmbientColorSource);
-	DX8Wrapper::Set_DX8_Render_State(D3DRS_DIFFUSEMATERIALSOURCE,DiffuseColorSource);
-	DX8Wrapper::Set_DX8_Render_State(D3DRS_EMISSIVEMATERIALSOURCE,EmissiveColorSource);
+		Renderer::Set_Lighting_Enable(UseLighting);
+	Renderer::Set_Material_Color_Source(To_Render_Color_Source(AmbientColorSource),
+		To_Render_Color_Source(DiffuseColorSource),
+		To_Render_Color_Source(EmissiveColorSource));
 
 	// set to default values if no mappers
 	for (i=0; i<MeshBuilderClass::MAX_STAGES; i++) {
@@ -976,12 +1013,12 @@ void VertexMaterialClass::Apply_Null()
 		1.0f									// power
 	};
 
-	DX8Wrapper::Set_DX8_Render_State(D3DRS_LIGHTING,FALSE);
-	DX8Wrapper::Set_DX8_Material(&default_settings);
+	Renderer::Set_Lighting_Enable(false);
+	Renderer::Apply_Material_State(Make_Render_Material_State(default_settings));
 
-	DX8Wrapper::Set_DX8_Render_State(D3DRS_AMBIENTMATERIALSOURCE,D3DMCS_MATERIAL);
-	DX8Wrapper::Set_DX8_Render_State(D3DRS_DIFFUSEMATERIALSOURCE,D3DMCS_MATERIAL);
-	DX8Wrapper::Set_DX8_Render_State(D3DRS_EMISSIVEMATERIALSOURCE,D3DMCS_MATERIAL);
+	Renderer::Set_Material_Color_Source(RenderMaterialColorSource_Material,
+		RenderMaterialColorSource_Material,
+		RenderMaterialColorSource_Material);
 
 	// set to default values if no mappers
 	for (i=0; i<MeshBuilderClass::MAX_STAGES; i++) {

@@ -28,6 +28,7 @@
 #include "WW3D2/lightenvironment.h"
 #include "WWDebug/wwdebug.h"
 #include "Lib/BaseType.h"
+#include <cstring>
 
 static D3DTRANSFORMSTATETYPE To_D3D_Transform(RenderTransform transform)
 {
@@ -42,6 +43,21 @@ static D3DTRANSFORMSTATETYPE To_D3D_Transform(RenderTransform transform)
     }
     WWASSERT(0);
     return D3DTS_WORLD;
+}
+
+static D3DMATERIALCOLORSOURCE To_D3D_Material_Color_Source(RenderMaterialColorSource source)
+{
+    switch (source)
+    {
+    case RenderMaterialColorSource_Material:
+        return D3DMCS_MATERIAL;
+    case RenderMaterialColorSource_Color1:
+        return D3DMCS_COLOR1;
+    case RenderMaterialColorSource_Color2:
+        return D3DMCS_COLOR2;
+    }
+    WWASSERT(0);
+    return D3DMCS_MATERIAL;
 }
 
 static bool Initialized = false;
@@ -365,4 +381,44 @@ void Renderer::Clear_Light(unsigned index)
 void Renderer::Set_Fog(bool enable, const Vector3 & color, float start, float end)
 {
     DX8Wrapper::Set_Fog(enable, color, start, end);
+}
+
+void Renderer::Apply_Material_State(const RenderMaterialState & material)
+{
+    D3DMATERIAL8 dx_material;
+    memcpy(&dx_material.Diffuse, material.diffuse, sizeof(dx_material.Diffuse));
+    memcpy(&dx_material.Ambient, material.ambient, sizeof(dx_material.Ambient));
+    memcpy(&dx_material.Specular, material.specular, sizeof(dx_material.Specular));
+    memcpy(&dx_material.Emissive, material.emissive, sizeof(dx_material.Emissive));
+    dx_material.Power = material.power;
+    DX8Wrapper::Set_DX8_Material(&dx_material);
+}
+
+void Renderer::Set_Material_Color_Source(RenderMaterialColorSource ambient_source,
+                                           RenderMaterialColorSource diffuse_source,
+                                           RenderMaterialColorSource emissive_source)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_AMBIENTMATERIALSOURCE, To_D3D_Material_Color_Source(ambient_source));
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_DIFFUSEMATERIALSOURCE, To_D3D_Material_Color_Source(diffuse_source));
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_EMISSIVEMATERIALSOURCE, To_D3D_Material_Color_Source(emissive_source));
+}
+
+void Renderer::Set_Lighting_Enable(bool enable)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_LIGHTING, enable ? TRUE : FALSE);
+}
+
+void Renderer::Set_Fog_Enable(bool enable)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_FOGENABLE, enable ? TRUE : FALSE);
+}
+
+void Renderer::Set_Fog_Color(unsigned argb)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_FOGCOLOR, argb);
+}
+
+void Renderer::Set_Specular_Enable(bool enable)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_SPECULARENABLE, enable ? TRUE : FALSE);
 }
