@@ -80,6 +80,23 @@ enum RenderCompare
     RenderCompare_Always
 };
 
+enum RenderTextureFilterCapability
+{
+    RenderTextureFilterCapability_MinLinear,
+    RenderTextureFilterCapability_MagLinear,
+    RenderTextureFilterCapability_MipLinear,
+    RenderTextureFilterCapability_MinAnisotropic,
+    RenderTextureFilterCapability_MagAnisotropic
+};
+
+enum RenderTextureFilter
+{
+    RenderTextureFilter_None,
+    RenderTextureFilter_Point,
+    RenderTextureFilter_Linear,
+    RenderTextureFilter_Anisotropic
+};
+
 // The interface holds only the methods that callers route through. The rest of
 // the DX8Wrapper API is called directly.
 
@@ -112,6 +129,7 @@ public:
     static bool Supports_Bump_Envmap_Luminance();
     static bool Supports_ZBias();
     static int Get_Max_Textures_Per_Pass();
+    static bool Supports_Texture_Filter(RenderTextureFilterCapability capability);
 
     static void Set_Gamma(float gamma, float bright, float contrast, bool calibrate = true, bool uselimit = true);
 
@@ -156,6 +174,10 @@ public:
     static void Set_Texture_Coord_Source(unsigned stage, RenderTexcoordSource source, unsigned uv_array_index = 0);
     // A coord_count of 0 disables the texture transform of the stage.
     static void Set_Texture_Transform_Count(unsigned stage, unsigned coord_count);
+    static void Set_Texture_Sample_Filter(unsigned stage, RenderTextureFilter min_filter, RenderTextureFilter mag_filter, RenderTextureFilter mip_filter);
+    static void Set_Texture_Min_Mag_Filter(unsigned stage, RenderTextureFilter min_filter, RenderTextureFilter mag_filter);
+    static void Set_Texture_Mip_Filter(unsigned stage, RenderTextureFilter mip_filter);
+    static void Set_Texture_Max_Anisotropy(unsigned stage, unsigned max_anisotropy);
     static void Set_World_Identity();
     static void Set_View_Identity();
     static void Set_Projection_Transform_With_Z_Bias(const Matrix4x4 & matrix, float znear, float zfar);
