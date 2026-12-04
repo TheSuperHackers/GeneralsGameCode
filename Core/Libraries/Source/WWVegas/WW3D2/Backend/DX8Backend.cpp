@@ -44,6 +44,44 @@ static D3DTRANSFORMSTATETYPE To_D3D_Transform(RenderTransform transform)
     return D3DTS_WORLD;
 }
 
+static D3DFILLMODE To_D3D_Fill_Mode(RenderFillMode mode)
+{
+    switch (mode)
+    {
+    case RenderFillMode_Point:
+        return D3DFILL_POINT;
+    case RenderFillMode_Wireframe:
+        return D3DFILL_WIREFRAME;
+    case RenderFillMode_Solid:
+        return D3DFILL_SOLID;
+    }
+    WWASSERT(0);
+    return D3DFILL_SOLID;
+}
+
+static unsigned int To_D3D_Color_Write_Mask(RenderColorWriteMask mask)
+{
+    WWASSERT((mask & ~(RenderColorWrite_RGB | RenderColorWrite_Alpha)) == 0);
+    unsigned int d3dMask = 0;
+    if (mask & RenderColorWrite_Red)
+    {
+        d3dMask |= D3DCOLORWRITEENABLE_RED;
+    }
+    if (mask & RenderColorWrite_Green)
+    {
+        d3dMask |= D3DCOLORWRITEENABLE_GREEN;
+    }
+    if (mask & RenderColorWrite_Blue)
+    {
+        d3dMask |= D3DCOLORWRITEENABLE_BLUE;
+    }
+    if (mask & RenderColorWrite_Alpha)
+    {
+        d3dMask |= D3DCOLORWRITEENABLE_ALPHA;
+    }
+    return d3dMask;
+}
+
 static bool Initialized = false;
 static bool Lite = false;
 
@@ -136,6 +174,51 @@ WW3DFormat Renderer::Get_Back_Buffer_Format()
     return DX8Wrapper::getBackBufferFormat();
 }
 
+bool Renderer::Supports_Texture_Format(WW3DFormat format)
+{
+    return DX8Wrapper::Get_Current_Caps()->Support_Texture_Format(format);
+}
+
+bool Renderer::Supports_DXTC()
+{
+    return DX8Wrapper::Get_Current_Caps()->Support_DXTC();
+}
+
+bool Renderer::Supports_Dot3()
+{
+    return DX8Wrapper::Get_Current_Caps()->Support_Dot3();
+}
+
+bool Renderer::Supports_Point_Sprites()
+{
+    return DX8Wrapper::Get_Current_Caps()->Support_PointSprites();
+}
+
+bool Renderer::Supports_NPatches()
+{
+    return DX8Wrapper::Get_Current_Caps()->Support_NPatches();
+}
+
+bool Renderer::Supports_Bump_Envmap()
+{
+    return DX8Wrapper::Get_Current_Caps()->Support_Bump_Envmap();
+}
+
+bool Renderer::Supports_Bump_Envmap_Luminance()
+{
+    return DX8Wrapper::Get_Current_Caps()->Support_Bump_Envmap_Luminance();
+}
+
+bool Renderer::Supports_ZBias()
+{
+    return DX8Wrapper::Get_Current_Caps()->Support_ZBias();
+}
+
+int Renderer::Get_Max_Textures_Per_Pass()
+{
+    return DX8Wrapper::Get_Current_Caps()->Get_Max_Textures_Per_Pass();
+}
+
 void Renderer::Set_Gamma(float gamma, float bright, float contrast, bool calibrate, bool uselimit)
 {
     DX8Wrapper::Set_Gamma(gamma, bright, contrast, calibrate, uselimit);
@@ -215,6 +298,16 @@ void Renderer::Apply_Render_State_Changes()
     DX8Wrapper::Apply_Render_State_Changes();
 }
 
+void Renderer::Set_Fill_Mode(RenderFillMode mode)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_FILLMODE, To_D3D_Fill_Mode(mode));
+}
+
+void Renderer::Set_Color_Write_Mask(RenderColorWriteMask mask)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_COLORWRITEENABLE, To_D3D_Color_Write_Mask(mask));
+}
+
 void Renderer::Set_Vertex_Buffer(const VertexBufferClass * vb, unsigned stream)
 {
     DX8Wrapper::Set_Vertex_Buffer(vb, stream);
@@ -269,6 +362,11 @@ void Renderer::Set_Transform(RenderTransform transform, const Matrix4x4 & m)
 void Renderer::Set_Transform(RenderTransform transform, const Matrix3D & m)
 {
     DX8Wrapper::Set_Transform(To_D3D_Transform(transform), m);
+}
+
+void Renderer::Set_Texture_Transform(unsigned stage, const Matrix4x4 & m)
+{
+    DX8Wrapper::Set_Transform(static_cast<D3DTRANSFORMSTATETYPE>(D3DTS_TEXTURE0 + stage), m);
 }
 
 void Renderer::Get_Transform(RenderTransform transform, Matrix4x4 & m)
