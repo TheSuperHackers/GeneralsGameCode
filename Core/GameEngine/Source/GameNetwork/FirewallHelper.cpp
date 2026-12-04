@@ -55,6 +55,8 @@
 #include "GameNetwork/NetworkDefs.h"
 #include "GameNetwork/GameSpy/GSConfig.h"
 
+#include <algorithm>
+
 
 FirewallHelperClass *TheFirewallHelper = nullptr;
 
@@ -1043,12 +1045,8 @@ Int FirewallHelperClass::getNATPortAllocationScheme(Int numPorts, UnsignedShort 
 	for (Int x=0 ; x<numPorts ; x++) {
 		for (Int y=0 ; y<numPorts-1 ; y++) {
 			if (mangledPorts[y] > mangledPorts[y+1]) {
-				Int temp = mangledPorts[y];
-				mangledPorts[y] = mangledPorts[y+1];
-				mangledPorts[y+1] = temp;
-				temp = originalPorts[y];
-				originalPorts[y] = originalPorts[y+1];
-				originalPorts[y+1] = temp;
+				std::swap(mangledPorts[y], mangledPorts[y+1]);
+				std::swap(originalPorts[y], originalPorts[y+1]);
 			}
 		}
 	}
