@@ -83,6 +83,16 @@ public:
     static bool Has_Stencil();
     static WW3DFormat Get_Back_Buffer_Format();
 
+    static bool Supports_Texture_Format(WW3DFormat format);
+    static bool Supports_DXTC();
+    static bool Supports_Dot3();
+    static bool Supports_Point_Sprites();
+    static bool Supports_NPatches();
+    static bool Supports_Bump_Envmap();
+    static bool Supports_Bump_Envmap_Luminance();
+    static bool Supports_ZBias();
+    static int Get_Max_Textures_Per_Pass();
+
     static void Set_Gamma(float gamma, float bright, float contrast, bool calibrate = true, bool uselimit = true);
 
     static void Begin_Scene();
@@ -119,6 +129,7 @@ public:
     static void Set_Transform(RenderTransform transform, const Matrix4x4 & m);
     static void Set_Transform(RenderTransform transform, const Matrix3D & m);
     static void Get_Transform(RenderTransform transform, Matrix4x4 & m);
+    static void Set_Texture_Transform(unsigned stage, const Matrix4x4 & m);
     static void Set_World_Identity();
     static void Set_View_Identity();
     static void Set_Projection_Transform_With_Z_Bias(const Matrix4x4 & matrix, float znear, float zfar);
