@@ -8,6 +8,11 @@ endif()
 # Set where the build results will end up
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR})
 
+set_common_file_info(
+    PRODUCT_NAME "Community C&C Generals Zero Hour"
+    VERSION 1.4.601
+)
+
 # Add main build targets
 add_subdirectory(Code)
 

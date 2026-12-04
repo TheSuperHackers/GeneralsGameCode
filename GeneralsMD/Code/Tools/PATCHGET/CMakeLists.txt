@@ -1,5 +1,11 @@
-macro(setup_patchgrabber appname)
+macro(setup_patchgrabber appname output_name)
     add_executable(${appname} WIN32)
+
+    set_target_file_info(${appname}
+        OUTPUT_NAME ${output_name}
+        DESCRIPTION "Patch Grabber"
+        RC_FILE ${CMAKE_SOURCE_DIR}/Core/Tools/PATCHGET/SCRIPT1.RC
+    )
 
     target_link_libraries(${appname} PRIVATE
         corei_patchgrabber
@@ -8,14 +14,10 @@ macro(setup_patchgrabber appname)
     )
 endmacro()
 
-setup_patchgrabber(z_patchgrabber_en)
-setup_patchgrabber(z_patchgrabber_de)
-setup_patchgrabber(z_patchgrabber_fr)
-setup_patchgrabber(z_patchgrabber_es)
-set_target_properties(z_patchgrabber_en PROPERTIES OUTPUT_NAME patchgrabber_en)
-set_target_properties(z_patchgrabber_de PROPERTIES OUTPUT_NAME patchgrabber_de)
-set_target_properties(z_patchgrabber_fr PROPERTIES OUTPUT_NAME patchgrabber_fr)
-set_target_properties(z_patchgrabber_es PROPERTIES OUTPUT_NAME patchgrabber_es)
+setup_patchgrabber(z_patchgrabber_en patchgrabber_en)
+setup_patchgrabber(z_patchgrabber_de patchgrabber_de)
+setup_patchgrabber(z_patchgrabber_fr patchgrabber_fr)
+setup_patchgrabber(z_patchgrabber_es patchgrabber_es)
 target_compile_definitions(z_patchgrabber_en PRIVATE AFX_RESOURCE_DLL)
 target_compile_definitions(z_patchgrabber_de PRIVATE AFX_TARG_DEU AFX_RESOURCE_DLL)
 target_compile_definitions(z_patchgrabber_fr PRIVATE AFX_TARG_FRA AFX_RESOURCE_DLL)
