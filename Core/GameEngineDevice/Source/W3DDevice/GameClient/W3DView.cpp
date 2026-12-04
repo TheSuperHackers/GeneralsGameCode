@@ -3777,12 +3777,12 @@ bool W3DView::getDesiredTerrainDrawSize(ICoord2D &dimensions, Vector2 &drawCente
 	// yaw-dependent rounding at allocation thresholds; remove the height difference between planes.
 	Real diameterSquared = 0.0f;
 	const Real worldBound = std::max(map->getXExtent(), map->getYExtent())*MAP_XY_FACTOR;
-	for (Int i = 0; i < planeCount*4; ++i)
+	for (Int cornerIndex = 0; cornerIndex < planeCount*4; ++cornerIndex)
 	{
-		for (Int j = 0; j < i; ++j)
+		for (Int otherCornerIndex = 0; otherCornerIndex < cornerIndex; ++otherCornerIndex)
 		{
-			const Vector3 delta = corners[i] - corners[j];
-			const Real deltaZ = groundZ[i/4] - groundZ[j/4];
+			const Vector3 delta = corners[cornerIndex] - corners[otherCornerIndex];
+			const Real deltaZ = groundZ[cornerIndex/4] - groundZ[otherCornerIndex/4];
 			const Real distanceSquared = delta.Length2() - deltaZ*deltaZ;
 			if (!(distanceSquared < worldBound*worldBound))
 				return true;
