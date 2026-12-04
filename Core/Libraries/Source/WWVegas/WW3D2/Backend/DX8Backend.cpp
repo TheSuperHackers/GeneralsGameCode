@@ -71,6 +71,31 @@ static D3DCMPFUNC To_D3D_Compare(RenderCompare compare)
     return D3DCMP_LESSEQUAL;
 }
 
+static D3DSTENCILOP To_D3D_Stencil_Op(RenderStencilOp op)
+{
+    switch (op)
+    {
+    case RenderStencilOp_Keep:
+        return D3DSTENCILOP_KEEP;
+    case RenderStencilOp_Zero:
+        return D3DSTENCILOP_ZERO;
+    case RenderStencilOp_Replace:
+        return D3DSTENCILOP_REPLACE;
+    case RenderStencilOp_IncrementSaturate:
+        return D3DSTENCILOP_INCRSAT;
+    case RenderStencilOp_DecrementSaturate:
+        return D3DSTENCILOP_DECRSAT;
+    case RenderStencilOp_Invert:
+        return D3DSTENCILOP_INVERT;
+    case RenderStencilOp_Increment:
+        return D3DSTENCILOP_INCR;
+    case RenderStencilOp_Decrement:
+        return D3DSTENCILOP_DECR;
+    }
+    WWASSERT(0);
+    return D3DSTENCILOP_KEEP;
+}
+
 static D3DTRANSFORMSTATETYPE To_D3D_Transform(RenderTransform transform)
 {
     switch (transform)
@@ -419,6 +444,71 @@ void Renderer::Set_Blend_Op(RenderBlendOp op)
 void Renderer::Set_Depth_Compare(RenderCompare compare)
 {
     DX8Wrapper::Set_DX8_Render_State(D3DRS_ZFUNC, To_D3D_Compare(compare));
+}
+
+void Renderer::Set_Depth_Test_Enable(bool enable)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_ZENABLE, enable ? TRUE : FALSE);
+}
+
+void Renderer::Set_Depth_Write_Enable(bool enable)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_ZWRITEENABLE, enable ? TRUE : FALSE);
+}
+
+void Renderer::Set_Stencil_Enable(bool enable)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILENABLE, enable ? TRUE : FALSE);
+}
+
+void Renderer::Set_Stencil_Compare(RenderCompare compare)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILFUNC, To_D3D_Compare(compare));
+}
+
+void Renderer::Set_Stencil_Ref(unsigned ref)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILREF, ref);
+}
+
+void Renderer::Set_Stencil_Mask(unsigned mask)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILMASK, mask);
+}
+
+void Renderer::Set_Stencil_Write_Mask(unsigned mask)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILWRITEMASK, mask);
+}
+
+void Renderer::Set_Stencil_Fail_Op(RenderStencilOp op)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILFAIL, To_D3D_Stencil_Op(op));
+}
+
+void Renderer::Set_Stencil_ZFail_Op(RenderStencilOp op)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILZFAIL, To_D3D_Stencil_Op(op));
+}
+
+void Renderer::Set_Stencil_Pass_Op(RenderStencilOp op)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILPASS, To_D3D_Stencil_Op(op));
+}
+
+void Renderer::Set_Alpha_Test_Enable(bool enable)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_ALPHATESTENABLE, enable ? TRUE : FALSE);
+}
+
+void Renderer::Set_Alpha_Test_Compare(RenderCompare compare)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_ALPHAFUNC, To_D3D_Compare(compare));
+}
+
+void Renderer::Set_Alpha_Test_Reference(unsigned ref)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_ALPHAREF, ref);
 }
 
 void Renderer::Set_Vertex_Buffer(const VertexBufferClass * vb, unsigned stream)

@@ -122,6 +122,18 @@ enum RenderCompare
     RenderCompare_Always
 };
 
+enum RenderStencilOp
+{
+    RenderStencilOp_Keep,
+    RenderStencilOp_Zero,
+    RenderStencilOp_Replace,
+    RenderStencilOp_IncrementSaturate,
+    RenderStencilOp_DecrementSaturate,
+    RenderStencilOp_Invert,
+    RenderStencilOp_Increment,
+    RenderStencilOp_Decrement
+};
+
 // The interface holds only the methods that callers route through. The rest of
 // the DX8Wrapper API is called directly.
 
@@ -176,7 +188,22 @@ public:
     static void Apply_Render_State_Changes();
     // Overrides the depth test of the applied shader. The shader state cache does not
     // track the override, so the caller restores the previous depth test.
+    static void Set_Depth_Test_Enable(bool enable);
+    static void Set_Depth_Write_Enable(bool enable);
     static void Set_Depth_Compare(RenderCompare compare);
+
+    static void Set_Stencil_Enable(bool enable);
+    static void Set_Stencil_Compare(RenderCompare compare);
+    static void Set_Stencil_Ref(unsigned ref);
+    static void Set_Stencil_Mask(unsigned mask);
+    static void Set_Stencil_Write_Mask(unsigned mask);
+    static void Set_Stencil_Fail_Op(RenderStencilOp op);
+    static void Set_Stencil_ZFail_Op(RenderStencilOp op);
+    static void Set_Stencil_Pass_Op(RenderStencilOp op);
+
+    static void Set_Alpha_Test_Enable(bool enable);
+    static void Set_Alpha_Test_Compare(RenderCompare compare);
+    static void Set_Alpha_Test_Reference(unsigned ref);
 
     static void Set_Fill_Mode(RenderFillMode mode);
     static void Set_Color_Write_Mask(RenderColorWriteMask mask);
