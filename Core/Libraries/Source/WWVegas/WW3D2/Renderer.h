@@ -149,6 +149,8 @@ public:
     static void Set_Shader(const ShaderClass & shader);
     static void Set_Material(const VertexMaterialClass * material);
     static void Set_Texture(unsigned stage, TextureBaseClass * texture);
+    static void Bind_Texture_Immediate(unsigned int stage, TextureBaseClass * texture);
+    static void Bind_Texture_Raw(unsigned int stage, TextureBaseClass * texture);
     static void Apply_Render_State_Changes();
     // Overrides the depth test of the applied shader. The shader state cache does not
     // track the override, so the caller restores the previous depth test.
