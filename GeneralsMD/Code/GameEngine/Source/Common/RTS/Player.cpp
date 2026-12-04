@@ -101,6 +101,8 @@
 
 #include "GameNetwork/GameInfo.h"
 
+#include <Utility/minmax_adapter.h>
+
 
 //Grey for neutral.
 #define NEUTRAL_PLAYER_COLOR 0xffffffff
@@ -2504,11 +2506,11 @@ Bool Player::addSkillPoints(Int delta)
 	if( delta == 0 )
 		return false;
 
-	Int levelCap = min( TheGameLogic->getRankLevelLimit(), TheRankInfoStore->getRankLevelCount() );
+	Int levelCap = std::min( TheRankInfoStore->getRankLevelCount(), TheGameLogic->getRankLevelLimit() );
 	Int pointCap = TheRankInfoStore->getRankInfo(levelCap)->m_skillPointsNeeded; // Cap at lowest point of cap level, not highest.
 
 	Bool levelGained = FALSE;
-	m_skillPoints = min( pointCap, (m_skillPoints + delta) );
+	m_skillPoints = std::min( (m_skillPoints + delta), pointCap );
 	while( m_skillPoints >= m_levelUp )
 	{
 		// LevelUp gets increased as a side effect of setRankLevel, and this won't infinitely loop,
@@ -3506,8 +3508,8 @@ void Player::changeBattlePlan( BattlePlanStatus plan, Int delta, const BattlePla
 		//First, inverse the bonuses
 		BattlePlanBonusesData invertedBonus = *bonus;
 
-		invertedBonus.m_armorScalar = 1.0f / __max(bonus->m_armorScalar, 0.01f);
-		invertedBonus.m_sightRangeScalar = 1.0f / __max(bonus->m_sightRangeScalar, 0.01f);
+		invertedBonus.m_armorScalar = 1.0f / std::max(0.01f, bonus->m_armorScalar);
+		invertedBonus.m_sightRangeScalar = 1.0f / std::max(0.01f, bonus->m_sightRangeScalar);
 		if (invertedBonus.m_bombardment > 0)
 		{
 			invertedBonus.m_bombardment = -1;
@@ -3638,8 +3640,8 @@ void Player::removeBattlePlanBonusesForObject( Object *obj ) const
 {
 	//Create inverted bonuses.
 	BattlePlanBonusesData bonus;
-	bonus.m_armorScalar = 1.0f / __max( m_battlePlanBonuses->m_armorScalar, 0.01f );
-	bonus.m_sightRangeScalar = 1.0f / __max( m_battlePlanBonuses->m_sightRangeScalar, 0.01f );
+	bonus.m_armorScalar = 1.0f / std::max( 0.01f, m_battlePlanBonuses->m_armorScalar );
+	bonus.m_sightRangeScalar = 1.0f / std::max( 0.01f, m_battlePlanBonuses->m_sightRangeScalar );
 	bonus.m_bombardment = -ALL_PLANS; //Safe to remove as it clears the weapon bonus flag
 	bonus.m_searchAndDestroy = -ALL_PLANS; //Safe to remove as it clears the weapon bonus flag
 	bonus.m_holdTheLine = -ALL_PLANS; //Safe to remove as it clears the weapon bonus flag

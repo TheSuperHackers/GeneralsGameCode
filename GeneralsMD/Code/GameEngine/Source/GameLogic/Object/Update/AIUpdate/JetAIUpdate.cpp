@@ -47,6 +47,8 @@
 #include "GameLogic/PartitionManager.h"
 #include "GameLogic/Weapon.h"
 
+#include <Utility/minmax_adapter.h>
+
 const Real BIGNUM = 99999.0f;
 
 

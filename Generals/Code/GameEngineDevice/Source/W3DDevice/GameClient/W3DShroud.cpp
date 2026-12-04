@@ -43,6 +43,8 @@
 #include "Common/GlobalData.h"
 #include "GameLogic/PartitionManager.h"
 
+#include <Utility/minmax_adapter.h>
+
 
 //-----------------------------------------------------------------------------
 
@@ -518,8 +520,8 @@ void W3DShroud::render(CameraClass *cam)
 		pSurface->Get_Description(desc);
 
 		//Check if source data is larger than our current shroud
-		desc.Width = __min(desc.Width,m_numCellsX);
-		desc.Height = __min(desc.Height,m_numCellsY);
+		desc.Width = std::min(m_numCellsX, desc.Width);
+		desc.Height = std::min(m_numCellsY, desc.Height);
 
 		for (Int y=0; y<desc.Height; y++)
 		{
@@ -627,8 +629,8 @@ void W3DShroud::render(CameraClass *cam)
 
 	{
 		//USE_PERF_TIMER(shroudCopy)
-		const Int copyWidth = min((Int)(srcRect.right - srcRect.left), (Int)(m_dstTextureWidth - dstPoint.x));
-		const Int copyHeight = min((Int)(srcRect.bottom - srcRect.top), (Int)(m_dstTextureHeight - dstPoint.y));
+		const Int copyWidth = std::min((Int)(m_dstTextureWidth - dstPoint.x), (Int)(srcRect.right - srcRect.left));
+		const Int copyHeight = std::min((Int)(m_dstTextureHeight - dstPoint.y), (Int)(srcRect.bottom - srcRect.top));
 		Int dstPitch = 0;
 		char *dst = (char *)pDestSurface->Lock(&dstPitch, Vector2i(dstPoint.x, dstPoint.y), Vector2i(dstPoint.x + copyWidth, dstPoint.y + copyHeight));
 		if (dst != nullptr)
