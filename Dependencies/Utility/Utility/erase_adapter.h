@@ -19,8 +19,8 @@
 // This file provides std::erase and std::erase_if for std::vector, std::list and std::deque. C++20 declares them in
 // each container header, so this file includes those headers. VC6 has no C++20 and gets function templates that do
 // what the standard functions do: on a vector or deque they move the kept elements to the front with std::remove_if
-// and erase the rest in one call, and on a list they erase the matching nodes, so iterators to the kept elements still
-// point to the same values.
+// and erase the rest in one call, and on a list they move the matching nodes to the back and erase them at the end, so
+// iterators to the kept elements still point to the same values.
 // Use them instead of writing a loop that erases the elements that equal a value or match a predicate.
 //
 // The VC6 functions differ from the standard functions in these points:
@@ -60,21 +60,30 @@ inline size_t erase_if(deque<T, Alloc>& container, Predicate pred)
 template <class T, class Alloc, class Predicate>
 inline size_t erase_if(list<T, Alloc>& container, Predicate pred)
 {
-	// std::remove_if would move values between the nodes, so erase the matching nodes one by one.
+	// std::remove_if would move values between the nodes, so move the matching nodes to the back of the list instead.
+	// Like the standard function, this destroys them only after the predicate has seen every element.
 	size_t count = 0;
+	typename list<T, Alloc>::iterator removed = container.end();
 	typename list<T, Alloc>::iterator it = container.begin();
-	while (it != container.end())
+	while (it != removed && it != container.end())
 	{
+		typename list<T, Alloc>::iterator next = it;
+		++next;
 		if (pred(*it))
 		{
-			it = container.erase(it);
+			container.splice(container.end(), container, it);
+			if (removed == container.end())
+			{
+				removed = it;
+			}
+
 			++count;
 		}
-		else
-		{
-			++it;
-		}
+
+		it = next;
 	}
+
+	container.erase(removed, container.end());
 	return count;
 }
 
