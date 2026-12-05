@@ -153,8 +153,8 @@ jobs:
           "CCACHE_NOMSVC_UTF8=1" >> $env:GITHUB_ENV
           # ccache cannot see #define or __TIME__ changes inside a precompiled header, so it skips PCH users unless told to ignore them.
           "CCACHE_SLOPPINESS=pch_defines,time_macros" >> $env:GITHUB_ENV
-          # Bound each game/preset cache to limit storage across the build matrix.
-          "CCACHE_MAXSIZE=500M" >> $env:GITHUB_ENV
+          # Leave room for the old and new entries of a full rebuild. The saved cache only keeps the entries the build used.
+          "CCACHE_MAXSIZE=1G" >> $env:GITHUB_ENV
           "toolchain=$($env:VCToolsVersion ?? 'VC6SP6')" >> $env:GITHUB_OUTPUT
 
       - name: Restore MSVC Compilation Cache
@@ -217,7 +217,9 @@ jobs:
       - name: Reset ccache Statistics
         if: steps.ccache.outcome == 'success'
         shell: pwsh
-        run: ccache --zero-stats
+        run: |
+          ccache --zero-stats
+          "CCACHE_BUILD_START=$([DateTimeOffset]::UtcNow.ToUnixTimeSeconds())" >> $env:GITHUB_ENV
 
       - name: Build ${{ inputs.game }} with CMake Using ${{ inputs.preset }}${{ inputs.tools && '+t' || '' }}${{ inputs.extras && '+e' || '' }} Preset
         shell: pwsh
@@ -228,6 +230,16 @@ jobs:
         if: ${{ always() && steps.ccache.outcome == 'success' }}
         shell: pwsh
         run: ccache --show-stats --verbose
+
+      # Entries from older commits fill the size limit, and ccache then evicts entries the next build needs.
+      - name: Remove ccache Entries Not Used by This Build
+        if: ${{ steps.ccache.outcome == 'success' && github.event_name != 'pull_request' && steps.ccache-restore.outputs.cache-hit != 'true' }}
+        shell: pwsh
+        run: |
+          # Keep a 60 second margin so entries used right at the build start are not evicted.
+          $age = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds() - [long]$env:CCACHE_BUILD_START + 60
+          ccache --evict-older-than "${age}s"
+          ccache --show-stats
 
       # Pull requests only restore, so caches change only after changes reach main.
       - name: Save MSVC Compilation Cache
