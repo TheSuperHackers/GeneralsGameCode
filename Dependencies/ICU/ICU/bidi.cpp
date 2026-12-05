@@ -118,7 +118,7 @@ bool RunBidi(const unichar* text, int length, unsigned char* level, int lineStar
 		else
 		{
 			ubidi_setLine(paragraph, lineStart, lineStart + lineLength, line, &error);
-			*resultLength = ubidi_getResultLength(line, &error);
+			*resultLength = ubidi_getResultLength(line);
 			if (dest != nullptr)
 			{
 				ubidi_writeReordered(line, &reordered[0], lineLength, DoMirroring | RemoveBidiControls, &error);

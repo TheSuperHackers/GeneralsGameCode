@@ -43,7 +43,7 @@ typedef void (__cdecl* BidiSetPara)(UBiDi*, const IcuLoader::Char*, int, IcuLoad
 typedef void (__cdecl* BidiSetLine)(const UBiDi*, int, int, UBiDi*, IcuLoader::ErrorCode*);
 typedef void (__cdecl* BidiSetReorderingOptions)(UBiDi*, unsigned int);
 typedef IcuLoader::Level (__cdecl* BidiGetParaLevel)(const UBiDi*);
-typedef int (__cdecl* BidiGetResultLength)(const UBiDi*, IcuLoader::ErrorCode*);
+typedef int (__cdecl* BidiGetResultLength)(const UBiDi*);
 typedef int (__cdecl* BidiWriteReordered)(UBiDi*, IcuLoader::Char*, int, unsigned short, IcuLoader::ErrorCode*);
 typedef void (__cdecl* BidiGetVisualMap)(UBiDi*, int*, IcuLoader::ErrorCode*);
 
@@ -269,7 +269,7 @@ bool IcuLoader::bidi(const Char* text, int length, Level* level, unsigned int re
 		if (opened)
 		{
 			SetLine(paragraph, lineStart, lineStart + lineLength, line, error);
-			*resultLength = GetResultLength(line, error);
+			*resultLength = GetResultLength(line);
 			if (dest != nullptr)
 			{
 				WriteReordered(line, dest, lineLength, writeOptions, error);
