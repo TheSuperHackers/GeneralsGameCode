@@ -18,6 +18,4 @@ if(RTS_BUILD_OPTION_CRASHPAD)
     add_subdirectory(Source/Crashpad)
 endif()
 
-add_subdirectory(Source/EABrowserDispatch)
-add_subdirectory(Source/EABrowserEngine)
 add_subdirectory(Source/Compression)
