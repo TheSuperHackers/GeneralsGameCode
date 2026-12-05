@@ -160,7 +160,7 @@ FlightDeckBehavior::~FlightDeckBehavior()
 }
 
 //-------------------------------------------------------------------------------------------------
-// TheSuperHackers @bugfix CryoTheRenegade 05/11/2026 Never build more rows than every runway has space bones for, and none without runways.
+// TheSuperHackers @fix CryoTheRenegade 05/11/2026 Never build more rows than every runway has space bones for, and none without runways.
 UnsignedInt FlightDeckBehavior::getNumRows() const
 {
 	const FlightDeckBehaviorModuleData* data = getFlightDeckBehaviorModuleData();
@@ -184,7 +184,7 @@ UnsignedInt FlightDeckBehavior::getNumRows() const
 }
 
 //-------------------------------------------------------------------------------------------------
-// TheSuperHackers @bugfix CryoTheRenegade 05/11/2026 There are fewer spaces than runways only when buildInfo could build no rows.
+// TheSuperHackers @fix CryoTheRenegade 05/11/2026 There are fewer spaces than runways only when buildInfo could build no rows.
 UnsignedInt FlightDeckBehavior::getFrontSpaceCount() const
 {
 	return min( getFlightDeckBehaviorModuleData()->m_numCols, (UnsignedInt)m_spaces.size() );
