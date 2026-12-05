@@ -497,28 +497,32 @@ void ScriptEngine::init()
 
 	// Set up the script action templates.
 	Template *curTemplate = &m_actionTemplates[ScriptAction::DEBUG_MESSAGE_BOX];
-	curTemplate->m_name = "[Scripting] Debug message and pause";
+	curTemplate->m_internalName = "DEBUG_MESSAGE_BOX";
+	curTemplate->m_uiName = "[Scripting] Debug message and pause";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::TEXT_STRING;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Show debug string and pause: ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::DEBUG_STRING];
-	curTemplate->m_name = "[Scripting] Debug string";
+	curTemplate->m_internalName = "DEBUG_STRING";
+	curTemplate->m_uiName = "[Scripting] Debug string";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::TEXT_STRING;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Show debug string without pausing: ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::DEBUG_CRASH_BOX];
-	curTemplate->m_name = "[Scripting] Display a crash box (debug/internal builds only).";
+	curTemplate->m_internalName = "DEBUG_CRASH_BOX";
+	curTemplate->m_uiName = "[Scripting] Display a crash box (debug/internal builds only).";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::TEXT_STRING;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Display a crash box with the text: ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::SET_FLAG];
-	curTemplate->m_name = "[Scripting] Set flag to value";
+	curTemplate->m_internalName = "SET_FLAG";
+	curTemplate->m_uiName = "[Scripting] Set flag to value";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::FLAG;
 	curTemplate->m_parameters[1] = Parameter::BOOLEAN;
@@ -527,7 +531,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " to ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::SET_COUNTER];
-	curTemplate->m_name = "[Scripting] Counter -- set to a value";
+	curTemplate->m_internalName = "SET_COUNTER";
+	curTemplate->m_uiName = "[Scripting] Counter -- set to a value";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::COUNTER;
 	curTemplate->m_parameters[1] = Parameter::INT;
@@ -536,7 +541,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " to ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::SET_TREE_SWAY];
-	curTemplate->m_name = "[Map] Set wind sway amount and direction.";
+	curTemplate->m_internalName = "SET_TREE_SWAY";
+	curTemplate->m_uiName = "[Map] Set wind sway amount and direction.";
 	curTemplate->m_numParameters = 5;
 	curTemplate->m_parameters[0] = Parameter::ANGLE;
 	curTemplate->m_parameters[1] = Parameter::ANGLE;
@@ -552,7 +558,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[5] = "(0=lock step, 1=large random variation).";
 
 	curTemplate = &m_actionTemplates[ScriptAction::SET_INFANTRY_LIGHTING_OVERRIDE];
-	curTemplate->m_name = "[Map] Infantry Lighting - Set.";
+	curTemplate->m_internalName = "SET_INFANTRY_LIGHTING_OVERRIDE";
+	curTemplate->m_uiName = "[Map] Infantry Lighting - Set.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::REAL;
 	curTemplate->m_numUiStrings = 2;
@@ -560,37 +567,43 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " (0.0==min, 1.0==normal day, 2.0==max (which is normal night).)";
 
 	curTemplate = &m_actionTemplates[ScriptAction::RESET_INFANTRY_LIGHTING_OVERRIDE];
-	curTemplate->m_name = "[Map] Infantry Lighting - Reset.";
+	curTemplate->m_internalName = "RESET_INFANTRY_LIGHTING_OVERRIDE";
+	curTemplate->m_uiName = "[Map] Infantry Lighting - Reset.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Reset infantry lighting to the normal setting. 1.0 for the two day states, 2.0 for the two night states. (Look in GamesData.ini)";
 
 	curTemplate = &m_actionTemplates[ScriptAction::QUICKVICTORY];
-	curTemplate->m_name = "[User] Announce quick win";
+	curTemplate->m_internalName = "QUICKVICTORY";
+	curTemplate->m_uiName = "[User] Announce quick win";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "End game in victory immediately.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::VICTORY];
-	curTemplate->m_name = "[User] Announce win";
+	curTemplate->m_internalName = "VICTORY";
+	curTemplate->m_uiName = "[User] Announce win";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Announce win.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::DEFEAT];
-	curTemplate->m_name = "[User] Announce loss";
+	curTemplate->m_internalName = "DEFEAT";
+	curTemplate->m_uiName = "[User] Announce loss";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Announce loss.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NO_OP];
-	curTemplate->m_name = "[Scripting] Null operation.";
+	curTemplate->m_internalName = "NO_OP";
+	curTemplate->m_uiName = "[Scripting] Null operation.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Null operation. (Does nothing.)";
 
 	curTemplate = &m_actionTemplates[ScriptAction::SET_TIMER];
-	curTemplate->m_name = "[Scripting] Frame countdown timer -- set.";
+	curTemplate->m_internalName = "SET_TIMER";
+	curTemplate->m_uiName = "[Scripting] Frame countdown timer -- set.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::COUNTER;
 	curTemplate->m_parameters[1] = Parameter::INT;
@@ -600,7 +613,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " frames.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::SET_RANDOM_TIMER];
-	curTemplate->m_name = "[Scripting] Frame countdown timer -- set random.";
+	curTemplate->m_internalName = "SET_RANDOM_TIMER";
+	curTemplate->m_uiName = "[Scripting] Frame countdown timer -- set random.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::COUNTER;
 	curTemplate->m_parameters[1] = Parameter::INT;
@@ -612,21 +626,24 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = " frames.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::STOP_TIMER];
-	curTemplate->m_name = "[Scripting] Timer -- stop.";
+	curTemplate->m_internalName = "STOP_TIMER";
+	curTemplate->m_uiName = "[Scripting] Timer -- stop.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::COUNTER;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Stop timer ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::RESTART_TIMER];
-	curTemplate->m_name = "[Scripting] Timer -- restart stopped.";
+	curTemplate->m_internalName = "RESTART_TIMER";
+	curTemplate->m_uiName = "[Scripting] Timer -- restart stopped.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::COUNTER;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Restart timer ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::PLAY_SOUND_EFFECT];
-	curTemplate->m_name = "[Multimedia] Play sound effect.";
+	curTemplate->m_internalName = "PLAY_SOUND_EFFECT";
+	curTemplate->m_uiName = "[Multimedia] Play sound effect.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::SOUND;
 	curTemplate->m_numUiStrings = 2;
@@ -634,7 +651,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = ".";
 
 	curTemplate = &m_actionTemplates[ScriptAction::ENABLE_SCRIPT];
-	curTemplate->m_name = "[Scripting] Script -- enable.";
+	curTemplate->m_internalName = "ENABLE_SCRIPT";
+	curTemplate->m_uiName = "[Scripting] Script -- enable.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::SCRIPT;
 	curTemplate->m_numUiStrings = 2;
@@ -642,7 +660,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = ".";
 
 	curTemplate = &m_actionTemplates[ScriptAction::DISABLE_SCRIPT];
-	curTemplate->m_name = "[Scripting] Script -- disable.";
+	curTemplate->m_internalName = "DISABLE_SCRIPT";
+	curTemplate->m_uiName = "[Scripting] Script -- disable.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::SCRIPT;
 	curTemplate->m_numUiStrings = 2;
@@ -650,7 +669,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = ".";
 
 	curTemplate = &m_actionTemplates[ScriptAction::CALL_SUBROUTINE];
-	curTemplate->m_name = "[Scripting] Script -- run.";
+	curTemplate->m_internalName = "CALL_SUBROUTINE";
+	curTemplate->m_uiName = "[Scripting] Script -- run.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::SCRIPT_SUBROUTINE;
 	curTemplate->m_numUiStrings = 2;
@@ -658,7 +678,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = ".";
 
 	curTemplate = &m_actionTemplates[ScriptAction::PLAY_SOUND_EFFECT_AT];
-	curTemplate->m_name = "[Multimedia] Play sound effect at waypoint.";
+	curTemplate->m_internalName = "PLAY_SOUND_EFFECT_AT";
+	curTemplate->m_uiName = "[Multimedia] Play sound effect at waypoint.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SOUND;
 	curTemplate->m_parameters[1] = Parameter::WAYPOINT;
@@ -668,7 +689,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
  	curTemplate = &m_actionTemplates[ScriptAction::DAMAGE_MEMBERS_OF_TEAM];
-	curTemplate->m_name = "[Team] Damage the members of a team.";
+ 	curTemplate->m_internalName = "DAMAGE_MEMBERS_OF_TEAM";
+	curTemplate->m_uiName = "[Team] Damage the members of a team.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::REAL;
@@ -678,7 +700,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " (-1==kill).";
 
  	curTemplate = &m_actionTemplates[ScriptAction::MOVE_TEAM_TO];
-	curTemplate->m_name = "[Team] Set to move to a location.";
+ 	curTemplate->m_internalName = "MOVE_TEAM_TO";
+	curTemplate->m_uiName = "[Team] Set to move to a location.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::WAYPOINT;
@@ -688,7 +711,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
  	curTemplate = &m_actionTemplates[ScriptAction::TEAM_FOLLOW_WAYPOINTS];
-	curTemplate->m_name = "[Team] Set to follow a waypoint path.";
+ 	curTemplate->m_internalName = "TEAM_FOLLOW_WAYPOINTS";
+	curTemplate->m_uiName = "[Team] Set to follow a waypoint path.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::WAYPOINT_PATH;
@@ -699,7 +723,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " , as a team is ";
 
  	curTemplate = &m_actionTemplates[ScriptAction::TEAM_FOLLOW_WAYPOINTS_EXACT];
-	curTemplate->m_name = "[Team] Set to EXACTLY follow a waypoint path.";
+ 	curTemplate->m_internalName = "TEAM_FOLLOW_WAYPOINTS_EXACT";
+	curTemplate->m_uiName = "[Team] Set to EXACTLY follow a waypoint path.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::WAYPOINT_PATH;
@@ -710,7 +735,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " , as a team is ";
 
  	curTemplate = &m_actionTemplates[ScriptAction::TEAM_WANDER_IN_PLACE];
-	curTemplate->m_name = "[Team] Set to wander around current location.";
+ 	curTemplate->m_internalName = "TEAM_WANDER_IN_PLACE";
+	curTemplate->m_uiName = "[Team] Set to wander around current location.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_numUiStrings = 2;
@@ -718,7 +744,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " wander around its current location.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::TEAM_INCREASE_PRIORITY];
-	curTemplate->m_name = "[Team] AI - Increase priority by Success Priority Increase amount.";
+ 	curTemplate->m_internalName = "TEAM_INCREASE_PRIORITY";
+	curTemplate->m_uiName = "[Team] AI - Increase priority by Success Priority Increase amount.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_numUiStrings = 2;
@@ -726,7 +753,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " by its Success Priority Increase amount.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::TEAM_DECREASE_PRIORITY];
-	curTemplate->m_name = "[Team] AI - Reduce priority by Failure Priority Decrease amount.";
+ 	curTemplate->m_internalName = "TEAM_DECREASE_PRIORITY";
+	curTemplate->m_uiName = "[Team] AI - Reduce priority by Failure Priority Decrease amount.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_numUiStrings = 2;
@@ -734,7 +762,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " by its Failure Priority Decrease amount.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::TEAM_WANDER];
-	curTemplate->m_name = "[Team] Set to follow a waypoint path -- wander.";
+ 	curTemplate->m_internalName = "TEAM_WANDER";
+	curTemplate->m_uiName = "[Team] Set to follow a waypoint path -- wander.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::WAYPOINT_PATH;
@@ -743,7 +772,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " wander along ";
 
  	curTemplate = &m_actionTemplates[ScriptAction::TEAM_PANIC];
-	curTemplate->m_name = "[Team] Set to follow a waypoint path -- panic.";
+ 	curTemplate->m_internalName = "TEAM_PANIC";
+	curTemplate->m_uiName = "[Team] Set to follow a waypoint path -- panic.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::WAYPOINT_PATH;
@@ -752,7 +782,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " move in panic along ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::MOVE_NAMED_UNIT_TO];
-	curTemplate->m_name = "[Unit] Move a specific unit to a location.";
+	curTemplate->m_internalName = "MOVE_NAMED_UNIT_TO";
+	curTemplate->m_uiName = "[Unit] Move a specific unit to a location.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::WAYPOINT;
@@ -762,7 +793,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
  	curTemplate = &m_actionTemplates[ScriptAction::TEAM_SET_STATE];
-	curTemplate->m_name = "[Team] Team custom state - set state.";
+ 	curTemplate->m_internalName = "TEAM_SET_STATE";
+	curTemplate->m_uiName = "[Team] Team custom state - set state.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::TEAM_STATE;
@@ -772,7 +804,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
  	curTemplate = &m_actionTemplates[ScriptAction::CREATE_REINFORCEMENT_TEAM];
-	curTemplate->m_name = "[Team] Spawn a reinforcement team.";
+ 	curTemplate->m_internalName = "CREATE_REINFORCEMENT_TEAM";
+	curTemplate->m_uiName = "[Team] Spawn a reinforcement team.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::WAYPOINT;
@@ -782,7 +815,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
  	curTemplate = &m_actionTemplates[ScriptAction::CREATE_REINFORCEMENT_TEAM];
-	curTemplate->m_name = "[Team] Spawn a reinforcement team.";
+ 	curTemplate->m_internalName = "CREATE_REINFORCEMENT_TEAM";
+	curTemplate->m_uiName = "[Team] Spawn a reinforcement team.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::WAYPOINT;
@@ -792,7 +826,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
  	curTemplate = &m_actionTemplates[ScriptAction::SKIRMISH_BUILD_BUILDING];
-	curTemplate->m_name = "[Skirmish Only] Build a building.";
+ 	curTemplate->m_internalName = "SKIRMISH_BUILD_BUILDING";
+	curTemplate->m_uiName = "[Skirmish Only] Build a building.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::OBJECT_TYPE;
 	curTemplate->m_numUiStrings = 1;
@@ -800,7 +835,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = ".";
 
   curTemplate = &m_actionTemplates[ScriptAction::AI_PLAYER_BUILD_SUPPLY_CENTER];
-	curTemplate->m_name = "[Player] AI player build near a supply source.";
+  curTemplate->m_internalName = "AI_PLAYER_BUILD_SUPPLY_CENTER";
+	curTemplate->m_uiName = "[Player] AI player build near a supply source.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::OBJECT_TYPE;
@@ -812,7 +848,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = " available resources.";
 
   curTemplate = &m_actionTemplates[ScriptAction::TEAM_GUARD_SUPPLY_CENTER];
-	curTemplate->m_name = "[Team] Set to guard - a supply source.";
+  curTemplate->m_internalName = "TEAM_GUARD_SUPPLY_CENTER";
+	curTemplate->m_uiName = "[Team] Set to guard - a supply source.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::INT;
@@ -822,7 +859,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " available resources";
 
   curTemplate = &m_actionTemplates[ScriptAction::AI_PLAYER_BUILD_UPGRADE];
-	curTemplate->m_name = "[Player] AI player build an upgrade.";
+  curTemplate->m_internalName = "AI_PLAYER_BUILD_UPGRADE";
+	curTemplate->m_uiName = "[Player] AI player build an upgrade.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::UPGRADE;
@@ -831,7 +869,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " build this upgrade: ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::SKIRMISH_FOLLOW_APPROACH_PATH	];
-	curTemplate->m_name = "[Skirmish Only] Team follow approach path.";
+	curTemplate->m_internalName = "SKIRMISH_FOLLOW_APPROACH_PATH";
+	curTemplate->m_uiName = "[Skirmish Only] Team follow approach path.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::SKIRMISH_WAYPOINT_PATH;
@@ -842,7 +881,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ", as a team is ";
 
  	curTemplate = &m_actionTemplates[ScriptAction::SKIRMISH_MOVE_TO_APPROACH_PATH	];
-	curTemplate->m_name = "[Skirmish Only] Team move to approach path.";
+ 	curTemplate->m_internalName = "SKIRMISH_MOVE_TO_APPROACH_PATH";
+	curTemplate->m_uiName = "[Skirmish Only] Team move to approach path.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::SKIRMISH_WAYPOINT_PATH;
@@ -852,19 +892,22 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
  	curTemplate = &m_actionTemplates[ScriptAction::SKIRMISH_BUILD_BASE_DEFENSE_FRONT];
-	curTemplate->m_name = "[Skirmish Only] Build base defense on front perimeter.";
+ 	curTemplate->m_internalName = "SKIRMISH_BUILD_BASE_DEFENSE_FRONT";
+	curTemplate->m_uiName = "[Skirmish Only] Build base defense on front perimeter.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Build one additional perimeter base defenses, on the front.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::SKIRMISH_BUILD_BASE_DEFENSE_FLANK];
-	curTemplate->m_name = "[Skirmish Only] Build base defense on flank perimeter.";
+ 	curTemplate->m_internalName = "SKIRMISH_BUILD_BASE_DEFENSE_FLANK";
+	curTemplate->m_uiName = "[Skirmish Only] Build base defense on flank perimeter.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Build one additional perimeter base defenses, on the flank.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::SKIRMISH_BUILD_STRUCTURE_FRONT];
-	curTemplate->m_name = "[Skirmish Only] Build structure on front perimeter.";
+ 	curTemplate->m_internalName = "SKIRMISH_BUILD_STRUCTURE_FRONT";
+	curTemplate->m_uiName = "[Skirmish Only] Build structure on front perimeter.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::OBJECT_TYPE;
 	curTemplate->m_numUiStrings = 2;
@@ -872,7 +915,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = ", on the front.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::SKIRMISH_BUILD_STRUCTURE_FLANK];
-	curTemplate->m_name = "[Skirmish Only] Build structure on flank perimeter.";
+ 	curTemplate->m_internalName = "SKIRMISH_BUILD_STRUCTURE_FLANK";
+	curTemplate->m_uiName = "[Skirmish Only] Build structure on flank perimeter.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::OBJECT_TYPE;
 	curTemplate->m_numUiStrings = 2;
@@ -880,7 +924,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = ", on the flank.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::RECRUIT_TEAM];
-	curTemplate->m_name = "[Team] Recruit a team.";
+ 	curTemplate->m_internalName = "RECRUIT_TEAM";
+	curTemplate->m_uiName = "[Team] Recruit a team.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::REAL;
@@ -890,7 +935,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
  	curTemplate = &m_actionTemplates[ScriptAction::MOVE_CAMERA_TO];
-	curTemplate->m_name = "[Camera (M)] Move the camera to a location.";
+ 	curTemplate->m_internalName = "MOVE_CAMERA_TO";
+	curTemplate->m_uiName = "[Camera (M)] Move the camera to a location.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::WAYPOINT;
 	curTemplate->m_parameters[1] = Parameter::REAL;
@@ -902,7 +948,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = " seconds.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::ZOOM_CAMERA];
-	curTemplate->m_name = "[Camera] Change the camera zoom.";
+ 	curTemplate->m_internalName = "ZOOM_CAMERA";
+	curTemplate->m_uiName = "[Camera] Change the camera zoom.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::REAL;
 	curTemplate->m_parameters[1] = Parameter::REAL;
@@ -912,7 +959,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " seconds.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::CAMERA_FADE_ADD];
-	curTemplate->m_name = "[Camera] Fade using an add blend to white.";
+ 	curTemplate->m_internalName = "CAMERA_FADE_ADD";
+	curTemplate->m_uiName = "[Camera] Fade using an add blend to white.";
 	curTemplate->m_numParameters = 5;
 	curTemplate->m_parameters[0] = Parameter::REAL;
 	curTemplate->m_parameters[1] = Parameter::REAL;
@@ -928,7 +976,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[5] = " frames.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::CAMERA_FADE_SUBTRACT];
-	curTemplate->m_name = "[Camera] Fade using a subtractive blend to black.";
+ 	curTemplate->m_internalName = "CAMERA_FADE_SUBTRACT";
+	curTemplate->m_uiName = "[Camera] Fade using a subtractive blend to black.";
 	curTemplate->m_numParameters = 5;
 	curTemplate->m_parameters[0] = Parameter::REAL;
 	curTemplate->m_parameters[1] = Parameter::REAL;
@@ -944,7 +993,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[5] = " frames.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::CAMERA_FADE_MULTIPLY];
-	curTemplate->m_name = "[Camera] Fade using a multiply blend to black.";
+ 	curTemplate->m_internalName = "CAMERA_FADE_MULTIPLY";
+	curTemplate->m_uiName = "[Camera] Fade using a multiply blend to black.";
 	curTemplate->m_numParameters = 5;
 	curTemplate->m_parameters[0] = Parameter::REAL;
 	curTemplate->m_parameters[1] = Parameter::REAL;
@@ -960,7 +1010,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[5] = " frames.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::CAMERA_FADE_SATURATE];
-	curTemplate->m_name = "[Camera] Fade using a saturate blend.";
+ 	curTemplate->m_internalName = "CAMERA_FADE_SATURATE";
+	curTemplate->m_uiName = "[Camera] Fade using a saturate blend.";
 	curTemplate->m_numParameters = 5;
 	curTemplate->m_parameters[0] = Parameter::REAL;
 	curTemplate->m_parameters[1] = Parameter::REAL;
@@ -976,7 +1027,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[5] = " frames.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::PITCH_CAMERA];
-	curTemplate->m_name = "[Camera] Change the camera pitch.";
+	curTemplate->m_internalName = "PITCH_CAMERA";
+	curTemplate->m_uiName = "[Camera] Change the camera pitch.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::REAL;
 	curTemplate->m_parameters[1] = Parameter::REAL;
@@ -986,7 +1038,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " seconds.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::CAMERA_FOLLOW_NAMED];
-	curTemplate->m_name = "[Camera] Follow a specific unit.";
+ 	curTemplate->m_internalName = "CAMERA_FOLLOW_NAMED";
+	curTemplate->m_uiName = "[Camera] Follow a specific unit.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::BOOLEAN;
@@ -996,13 +1049,15 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
  	curTemplate = &m_actionTemplates[ScriptAction::CAMERA_STOP_FOLLOW];
-	curTemplate->m_name = "[Camera] Stop following any units.";
+ 	curTemplate->m_internalName = "CAMERA_STOP_FOLLOW";
+	curTemplate->m_uiName = "[Camera] Stop following any units.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Stop following any units.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::SETUP_CAMERA];
-	curTemplate->m_name = "[Camera] Set up the camera.";
+	curTemplate->m_internalName = "SETUP_CAMERA";
+	curTemplate->m_uiName = "[Camera] Set up the camera.";
 	curTemplate->m_numParameters = 4;
 	curTemplate->m_parameters[0] = Parameter::WAYPOINT;
 	curTemplate->m_parameters[1] = Parameter::REAL;
@@ -1017,7 +1072,8 @@ void ScriptEngine::init()
 
 
  	curTemplate = &m_actionTemplates[ScriptAction::INCREMENT_COUNTER];
-	curTemplate->m_name = "[Scripting] Counter -- increment.";
+ 	curTemplate->m_internalName = "INCREMENT_COUNTER";
+	curTemplate->m_uiName = "[Scripting] Counter -- increment.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::INT;
 	curTemplate->m_parameters[1] = Parameter::COUNTER;
@@ -1026,7 +1082,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " to counter ";
 
  	curTemplate = &m_actionTemplates[ScriptAction::DECREMENT_COUNTER];
-	curTemplate->m_name = "[Scripting] Counter -- decrement.";
+ 	curTemplate->m_internalName = "DECREMENT_COUNTER";
+	curTemplate->m_uiName = "[Scripting] Counter -- decrement.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::INT;
 	curTemplate->m_parameters[1] = Parameter::COUNTER;
@@ -1035,7 +1092,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " from counter ";
 
  	curTemplate = &m_actionTemplates[ScriptAction::MOVE_CAMERA_ALONG_WAYPOINT_PATH];
-	curTemplate->m_name = "[Camera (M)] Move along a waypoint path.";
+ 	curTemplate->m_internalName = "MOVE_CAMERA_ALONG_WAYPOINT_PATH";
+	curTemplate->m_uiName = "[Camera (M)] Move along a waypoint path.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::WAYPOINT;
 	curTemplate->m_parameters[1] = Parameter::REAL;
@@ -1047,7 +1105,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = " seconds.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::ROTATE_CAMERA];
-	curTemplate->m_name = "[Camera (R)] Rotate around the current viewpoint.";
+ 	curTemplate->m_internalName = "ROTATE_CAMERA";
+	curTemplate->m_uiName = "[Camera (R)] Rotate around the current viewpoint.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::REAL;
 	curTemplate->m_parameters[1] = Parameter::REAL;
@@ -1057,7 +1116,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " seconds total.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::RESET_CAMERA];
-	curTemplate->m_name = "[Camera (M)] Reset to the default view.";
+	curTemplate->m_internalName = "RESET_CAMERA";
+	curTemplate->m_uiName = "[Camera (M)] Reset to the default view.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::WAYPOINT;
 	curTemplate->m_parameters[1] = Parameter::REAL;
@@ -1067,13 +1127,15 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " seconds.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::MOVE_CAMERA_TO_SELECTION];
-	curTemplate->m_name = "[Camera mod(M)] End movement at selected unit.";
+	curTemplate->m_internalName = "MOVE_CAMERA_TO_SELECTION";
+	curTemplate->m_uiName = "[Camera mod(M)] End movement at selected unit.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "End movement at selected unit.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::SET_MILLISECOND_TIMER];
-	curTemplate->m_name = "[Scripting] Seconds countdown timer -- set.";
+	curTemplate->m_internalName = "SET_MILLISECOND_TIMER";
+	curTemplate->m_uiName = "[Scripting] Seconds countdown timer -- set.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::COUNTER;
 	curTemplate->m_parameters[1] = Parameter::REAL;
@@ -1083,7 +1145,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " seconds.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::SET_RANDOM_MSEC_TIMER];
-	curTemplate->m_name = "[Scripting] Seconds countdown timer -- set random.";
+	curTemplate->m_internalName = "SET_RANDOM_MSEC_TIMER";
+	curTemplate->m_uiName = "[Scripting] Seconds countdown timer -- set random.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::COUNTER;
 	curTemplate->m_parameters[1] = Parameter::REAL;
@@ -1095,7 +1158,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = " seconds.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::ADD_TO_MSEC_TIMER];
-	curTemplate->m_name = "[Scripting] Seconds countdown timer -- add seconds.";
+	curTemplate->m_internalName = "ADD_TO_MSEC_TIMER";
+	curTemplate->m_uiName = "[Scripting] Seconds countdown timer -- add seconds.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::REAL;
 	curTemplate->m_parameters[1] = Parameter::COUNTER;
@@ -1105,7 +1169,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " .";
 
 	curTemplate = &m_actionTemplates[ScriptAction::SUB_FROM_MSEC_TIMER];
-	curTemplate->m_name = "[Scripting] Seconds countdown timer -- subtract seconds.";
+	curTemplate->m_internalName = "SUB_FROM_MSEC_TIMER";
+	curTemplate->m_uiName = "[Scripting] Seconds countdown timer -- subtract seconds.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::REAL;
 	curTemplate->m_parameters[1] = Parameter::COUNTER;
@@ -1115,31 +1180,36 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " .";
 
 	curTemplate = &m_actionTemplates[ScriptAction::CAMERA_MOD_FREEZE_TIME];
-	curTemplate->m_name = "[Camera mod(RM)] Freeze time during the camera movement.";
+	curTemplate->m_internalName = "CAMERA_MOD_FREEZE_TIME";
+	curTemplate->m_uiName = "[Camera mod(RM)] Freeze time during the camera movement.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Freeze time during the camera movement.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::CAMERA_MOD_FREEZE_ANGLE];
-	curTemplate->m_name = "[Camera mod(M)] Freeze camera angle during the camera movement.";
+	curTemplate->m_internalName = "CAMERA_MOD_FREEZE_ANGLE";
+	curTemplate->m_uiName = "[Camera mod(M)] Freeze camera angle during the camera movement.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Freeze camera angle during the camera movement.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::SUSPEND_BACKGROUND_SOUNDS];
-	curTemplate->m_name = "[Multimedia] Suspend all sounds.";
+	curTemplate->m_internalName = "SUSPEND_BACKGROUND_SOUNDS";
+	curTemplate->m_uiName = "[Multimedia] Suspend all sounds.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Suspend background sounds.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::RESUME_BACKGROUND_SOUNDS];
-	curTemplate->m_name = "[Multimedia] Resume all sounds.";
+	curTemplate->m_internalName = "RESUME_BACKGROUND_SOUNDS";
+	curTemplate->m_uiName = "[Multimedia] Resume all sounds.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Resume background sounds.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::CAMERA_MOD_SET_FINAL_ZOOM];
-	curTemplate->m_name = "[Camera mod(RM)] Final zoom for camera movement.";
+	curTemplate->m_internalName = "CAMERA_MOD_SET_FINAL_ZOOM";
+	curTemplate->m_uiName = "[Camera mod(RM)] Final zoom for camera movement.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::REAL;
 	curTemplate->m_numUiStrings = 2;
@@ -1147,7 +1217,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " (1.0==max height, 0.0==in the ground.)";
 
 	curTemplate = &m_actionTemplates[ScriptAction::CAMERA_MOD_SET_FINAL_PITCH];
-	curTemplate->m_name = "[Camera mod(RM)] Final pitch for camera movement.";
+	curTemplate->m_internalName = "CAMERA_MOD_SET_FINAL_PITCH";
+	curTemplate->m_uiName = "[Camera mod(RM)] Final pitch for camera movement.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::REAL;
 	curTemplate->m_numUiStrings = 2;
@@ -1155,7 +1226,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " (1.0==default, 0.0==toward horizon, >1 = toward ground.)";
 
 	curTemplate = &m_actionTemplates[ScriptAction::SET_VISUAL_SPEED_MULTIPLIER];
-	curTemplate->m_name = "[Multimedia] Modify visual game time.";
+	curTemplate->m_internalName = "SET_VISUAL_SPEED_MULTIPLIER";
+	curTemplate->m_uiName = "[Multimedia] Modify visual game time.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::INT;
 	curTemplate->m_numUiStrings = 2;
@@ -1163,7 +1235,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " time normal (1=normal, 2 = twice as fast, ...).";
 
 	curTemplate = &m_actionTemplates[ScriptAction::CAMERA_MOD_SET_FINAL_SPEED_MULTIPLIER];
-	curTemplate->m_name = "[Camera mod(RM)] Final visual game time for camera movement.";
+	curTemplate->m_internalName = "CAMERA_MOD_SET_FINAL_SPEED_MULTIPLIER";
+	curTemplate->m_uiName = "[Camera mod(RM)] Final visual game time for camera movement.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::INT;
 	curTemplate->m_numUiStrings = 2;
@@ -1171,7 +1244,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " times normal (1=normal, 2 = twice as fast, ...).";
 
 	curTemplate = &m_actionTemplates[ScriptAction::CAMERA_MOD_SET_ROLLING_AVERAGE];
-	curTemplate->m_name = "[Camera mod(M)] Number of frames to average movements.";
+	curTemplate->m_internalName = "CAMERA_MOD_SET_ROLLING_AVERAGE";
+	curTemplate->m_uiName = "[Camera mod(M)] Number of frames to average movements.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::INT;
 	curTemplate->m_numUiStrings = 2;
@@ -1179,7 +1253,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " frames. (1=no smoothing, 5 = very smooth)";
 
 	curTemplate = &m_actionTemplates[ScriptAction::CAMERA_MOD_FINAL_LOOK_TOWARD];
-	curTemplate->m_name = "[Camera mod(M)] Final camera look toward point.";
+	curTemplate->m_internalName = "CAMERA_MOD_FINAL_LOOK_TOWARD";
+	curTemplate->m_uiName = "[Camera mod(M)] Final camera look toward point.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::WAYPOINT;
 	curTemplate->m_numUiStrings = 2;
@@ -1187,7 +1262,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " at the end of the camera movement.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::CAMERA_MOD_LOOK_TOWARD];
-	curTemplate->m_name = "[Camera mod(M)] Camera look toward point.";
+	curTemplate->m_internalName = "CAMERA_MOD_LOOK_TOWARD";
+	curTemplate->m_uiName = "[Camera mod(M)] Camera look toward point.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::WAYPOINT;
 	curTemplate->m_numUiStrings = 2;
@@ -1195,7 +1271,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " during the camera movement.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::CREATE_OBJECT];
-	curTemplate->m_name = "[Unit] Spawn -- object.";
+	curTemplate->m_internalName = "CREATE_OBJECT";
+	curTemplate->m_uiName = "[Unit] Spawn -- object.";
 	curTemplate->m_numParameters = 4;
 	curTemplate->m_parameters[0] = Parameter::OBJECT_TYPE;
 	curTemplate->m_parameters[1] = Parameter::TEAM;
@@ -1209,7 +1286,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[4] = " .";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_ATTACK_TEAM];
-	curTemplate->m_name = "[Team] Set to attack -- another team.";
+	curTemplate->m_internalName = "TEAM_ATTACK_TEAM";
+	curTemplate->m_uiName = "[Team] Set to attack -- another team.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::TEAM;
@@ -1218,7 +1296,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " begin attack on ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_ATTACK_NAMED];
-	curTemplate->m_name = "[Unit] Set unit to attack another unit.";
+	curTemplate->m_internalName = "NAMED_ATTACK_NAMED";
+	curTemplate->m_uiName = "[Unit] Set unit to attack another unit.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::UNIT;
@@ -1227,7 +1306,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " begin attack on ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::CREATE_NAMED_ON_TEAM_AT_WAYPOINT];
-	curTemplate->m_name = "[Unit] Spawn -- named unit on a team at a waypoint.";
+	curTemplate->m_internalName = "CREATE_NAMED_ON_TEAM_AT_WAYPOINT";
+	curTemplate->m_uiName = "[Unit] Spawn -- named unit on a team at a waypoint.";
 	curTemplate->m_numParameters = 4;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::OBJECT_TYPE;
@@ -1240,7 +1320,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = " at waypoint ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::CREATE_UNNAMED_ON_TEAM_AT_WAYPOINT];
-	curTemplate->m_name = "[Unit] Spawn -- unnamed unit on a team at a waypoint.";
+	curTemplate->m_internalName = "CREATE_UNNAMED_ON_TEAM_AT_WAYPOINT";
+	curTemplate->m_uiName = "[Unit] Spawn -- unnamed unit on a team at a waypoint.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::OBJECT_TYPE;
 	curTemplate->m_parameters[1] = Parameter::TEAM;
@@ -1251,7 +1332,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " at waypoint ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_APPLY_ATTACK_PRIORITY_SET];
-	curTemplate->m_name = "[Unit] Apply unit's attack priority set.";
+	curTemplate->m_internalName = "NAMED_APPLY_ATTACK_PRIORITY_SET";
+	curTemplate->m_uiName = "[Unit] Apply unit's attack priority set.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::ATTACK_PRIORITY_SET;
@@ -1261,7 +1343,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_APPLY_ATTACK_PRIORITY_SET];
-	curTemplate->m_name = "[Team] Apply a team's attack priority set.";
+	curTemplate->m_internalName = "TEAM_APPLY_ATTACK_PRIORITY_SET";
+	curTemplate->m_uiName = "[Team] Apply a team's attack priority set.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::ATTACK_PRIORITY_SET;
@@ -1271,7 +1354,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
 	curTemplate = &m_actionTemplates[ScriptAction::SET_ATTACK_PRIORITY_THING];
-	curTemplate->m_name = "[Attack Priority Set] Modify priority for a single unit type.";
+	curTemplate->m_internalName = "SET_ATTACK_PRIORITY_THING";
+	curTemplate->m_uiName = "[Attack Priority Set] Modify priority for a single unit type.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::ATTACK_PRIORITY_SET;
 	curTemplate->m_parameters[1] = Parameter::OBJECT_TYPE;
@@ -1282,7 +1366,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " to ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::SET_ATTACK_PRIORITY_KIND_OF];
-	curTemplate->m_name = "[Attack Priority Set] Modify priorities for all of a kind.";
+	curTemplate->m_internalName = "SET_ATTACK_PRIORITY_KIND_OF";
+	curTemplate->m_uiName = "[Attack Priority Set] Modify priorities for all of a kind.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::ATTACK_PRIORITY_SET;
 	curTemplate->m_parameters[1] = Parameter::KIND_OF_PARAM;
@@ -1293,7 +1378,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " to ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::SET_DEFAULT_ATTACK_PRIORITY];
-	curTemplate->m_name = "[Attack Priority Set] Set the default priority.";
+	curTemplate->m_internalName = "SET_DEFAULT_ATTACK_PRIORITY";
+	curTemplate->m_uiName = "[Attack Priority Set] Set the default priority.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::ATTACK_PRIORITY_SET;
 	curTemplate->m_parameters[1] = Parameter::INT;
@@ -1302,7 +1388,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " set the default priority to ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::PLAYER_ADD_SKILLPOINTS];
-	curTemplate->m_name = "[Player] Add/Subtract Skill Points.";
+	curTemplate->m_internalName = "PLAYER_ADD_SKILLPOINTS";
+	curTemplate->m_uiName = "[Player] Add/Subtract Skill Points.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::INT;
@@ -1312,7 +1399,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " Skill Points.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::PLAYER_ADD_RANKLEVEL];
-	curTemplate->m_name = "[Player] Add/Subtract Rank Levels.";
+	curTemplate->m_internalName = "PLAYER_ADD_RANKLEVEL";
+	curTemplate->m_uiName = "[Player] Add/Subtract Rank Levels.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::INT;
@@ -1322,7 +1410,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " Rank Levels.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::PLAYER_SET_RANKLEVEL];
-	curTemplate->m_name = "[Player] Set Rank Level.";
+	curTemplate->m_internalName = "PLAYER_SET_RANKLEVEL";
+	curTemplate->m_uiName = "[Player] Set Rank Level.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::INT;
@@ -1332,7 +1421,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
 	curTemplate = &m_actionTemplates[ScriptAction::PLAYER_SET_RANKLEVELLIMIT];
-	curTemplate->m_name = "[Map] Set Rank Level Limit for current Map.";
+	curTemplate->m_internalName = "PLAYER_SET_RANKLEVELLIMIT";
+	curTemplate->m_uiName = "[Map] Set Rank Level Limit for current Map.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::INT;
 	curTemplate->m_numUiStrings = 2;
@@ -1340,7 +1430,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = ".";
 
 	curTemplate = &m_actionTemplates[ScriptAction::PLAYER_GRANT_SCIENCE];
-	curTemplate->m_name = "[Player] Grant a Science to a given Player (ignoring prerequisites).";
+	curTemplate->m_internalName = "PLAYER_GRANT_SCIENCE";
+	curTemplate->m_uiName = "[Player] Grant a Science to a given Player (ignoring prerequisites).";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::SCIENCE;
@@ -1350,7 +1441,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
 	curTemplate = &m_actionTemplates[ScriptAction::PLAYER_PURCHASE_SCIENCE];
-	curTemplate->m_name = "[Player] Player attempts to purchase a Science.";
+	curTemplate->m_internalName = "PLAYER_PURCHASE_SCIENCE";
+	curTemplate->m_uiName = "[Player] Player attempts to purchase a Science.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::SCIENCE;
@@ -1360,7 +1452,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
 	curTemplate = &m_actionTemplates[ScriptAction::PLAYER_SCIENCE_AVAILABILITY];
-	curTemplate->m_name = "[Player] Set science availability.";
+	curTemplate->m_internalName = "PLAYER_SCIENCE_AVAILABILITY";
+	curTemplate->m_uiName = "[Player] Set science availability.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::SCIENCE;
@@ -1372,7 +1465,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = ".";
 
 	curTemplate = &m_actionTemplates[ScriptAction::SET_BASE_CONSTRUCTION_SPEED];
-	curTemplate->m_name = "[Player] Set the delay between building teams.";
+	curTemplate->m_internalName = "SET_BASE_CONSTRUCTION_SPEED";
+	curTemplate->m_uiName = "[Player] Set the delay between building teams.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::INT;
@@ -1382,7 +1476,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " seconds between building teams.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_SET_ATTITUDE];
-	curTemplate->m_name = "[Unit] Set the general attitude of a specific unit.";
+	curTemplate->m_internalName = "NAMED_SET_ATTITUDE";
+	curTemplate->m_uiName = "[Unit] Set the general attitude of a specific unit.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::AI_MOOD;
@@ -1391,7 +1486,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " changes his attitude to ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_SET_ATTITUDE];
-	curTemplate->m_name = "[Team] Set the general attitude of a team.";
+	curTemplate->m_internalName = "TEAM_SET_ATTITUDE";
+	curTemplate->m_uiName = "[Team] Set the general attitude of a team.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::AI_MOOD;
@@ -1400,7 +1496,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " change their attitude to ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_SET_REPULSOR];
-	curTemplate->m_name = "[Unit] Set the REPULSOR flag of a specific unit.";
+	curTemplate->m_internalName = "NAMED_SET_REPULSOR";
+	curTemplate->m_uiName = "[Unit] Set the REPULSOR flag of a specific unit.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::BOOLEAN;
@@ -1409,7 +1506,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " REPULSOR flag is ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_SET_REPULSOR];
-	curTemplate->m_name = "[Team] Set the REPULSOR flag of a team.";
+	curTemplate->m_internalName = "TEAM_SET_REPULSOR";
+	curTemplate->m_uiName = "[Team] Set the REPULSOR flag of a team.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::BOOLEAN;
@@ -1418,7 +1516,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " REPULSOR flag is ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_ATTACK_AREA];
-	curTemplate->m_name = "[Unit] Set a specific unit to attack a specific trigger area.";
+	curTemplate->m_internalName = "NAMED_ATTACK_AREA";
+	curTemplate->m_uiName = "[Unit] Set a specific unit to attack a specific trigger area.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::TRIGGER_AREA;
@@ -1427,7 +1526,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " attacks anything in ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_ATTACK_TEAM];
-	curTemplate->m_name = "[Unit] Set a specific unit to attack a team.";
+	curTemplate->m_internalName = "NAMED_ATTACK_TEAM";
+	curTemplate->m_uiName = "[Unit] Set a specific unit to attack a team.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::TEAM;
@@ -1436,7 +1536,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " attacks ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_ATTACK_AREA];
-	curTemplate->m_name = "[Team] Set to attack -- trigger area.";
+	curTemplate->m_internalName = "TEAM_ATTACK_AREA";
+	curTemplate->m_uiName = "[Team] Set to attack -- trigger area.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::TRIGGER_AREA;
@@ -1445,7 +1546,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " attack anything in ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_ATTACK_NAMED];
-	curTemplate->m_name = "[Team] Set to attack -- specific unit.";
+	curTemplate->m_internalName = "TEAM_ATTACK_NAMED";
+	curTemplate->m_uiName = "[Team] Set to attack -- specific unit.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::UNIT;
@@ -1454,7 +1556,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " attacks ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_LOAD_TRANSPORTS];
-	curTemplate->m_name = "[Team] Transport -- automatically load.";
+	curTemplate->m_internalName = "TEAM_LOAD_TRANSPORTS";
+	curTemplate->m_uiName = "[Team] Transport -- automatically load.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_numUiStrings = 2;
@@ -1462,7 +1565,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " load into transports.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_ENTER_NAMED];
-	curTemplate->m_name = "[Unit] Transport -- load unit into specific transport.";
+	curTemplate->m_internalName = "NAMED_ENTER_NAMED";
+	curTemplate->m_uiName = "[Unit] Transport -- load unit into specific transport.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::UNIT;
@@ -1471,7 +1575,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " loads into ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_ENTER_NAMED];
-	curTemplate->m_name = "[Team] Transport -- load team into specific transport.";
+	curTemplate->m_internalName = "TEAM_ENTER_NAMED";
+	curTemplate->m_uiName = "[Team] Transport -- load team into specific transport.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::UNIT;
@@ -1480,7 +1585,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " attempt to load into ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_EXIT_ALL];
-	curTemplate->m_name = "[Unit] Transport -- unload units from specific transport.";
+	curTemplate->m_internalName = "NAMED_EXIT_ALL";
+	curTemplate->m_uiName = "[Unit] Transport -- unload units from specific transport.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_numUiStrings = 2;
@@ -1488,7 +1594,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " unloads.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_EXIT_ALL];
-	curTemplate->m_name = "[Team] Transport -- unload team from all.";
+	curTemplate->m_internalName = "TEAM_EXIT_ALL";
+	curTemplate->m_uiName = "[Team] Transport -- unload team from all.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_numUiStrings = 2;
@@ -1496,7 +1603,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " unload.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_FOLLOW_WAYPOINTS];
-	curTemplate->m_name = "[Unit] Set a specific unit to follow a waypoint path.";
+	curTemplate->m_internalName = "NAMED_FOLLOW_WAYPOINTS";
+	curTemplate->m_uiName = "[Unit] Set a specific unit to follow a waypoint path.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::WAYPOINT_PATH;
@@ -1505,7 +1613,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " follows waypoints, beginning at ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_FOLLOW_WAYPOINTS_EXACT];
-	curTemplate->m_name = "[Unit] Set a specific unit to EXACTLY follow a waypoint path.";
+	curTemplate->m_internalName = "NAMED_FOLLOW_WAYPOINTS_EXACT";
+	curTemplate->m_uiName = "[Unit] Set a specific unit to EXACTLY follow a waypoint path.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::WAYPOINT_PATH;
@@ -1514,7 +1623,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " EXACTLY follows waypoints, beginning at ";
 
 		curTemplate = &m_actionTemplates[ScriptAction::NAMED_GUARD];
-	curTemplate->m_name = "[Unit] Set to guard.";
+		curTemplate->m_internalName = "NAMED_GUARD";
+	curTemplate->m_uiName = "[Unit] Set to guard.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_numUiStrings = 2;
@@ -1522,7 +1632,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " begins guarding.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_GUARD];
-	curTemplate->m_name = "[Team] Set to guard -- current location.";
+	curTemplate->m_internalName = "TEAM_GUARD";
+	curTemplate->m_uiName = "[Team] Set to guard -- current location.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_numUiStrings = 2;
@@ -1530,7 +1641,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " begins guarding.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_GUARD_POSITION];
-	curTemplate->m_name = "[Team] Set to guard -- location.";
+	curTemplate->m_internalName = "TEAM_GUARD_POSITION";
+	curTemplate->m_uiName = "[Team] Set to guard -- location.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::WAYPOINT;
@@ -1539,7 +1651,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " begins guarding at ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_GUARD_OBJECT];
-	curTemplate->m_name = "[Team] Set to guard -- specific unit.";
+	curTemplate->m_internalName = "TEAM_GUARD_OBJECT";
+	curTemplate->m_uiName = "[Team] Set to guard -- specific unit.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::UNIT;
@@ -1548,7 +1661,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " begins guarding ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_GUARD_AREA];
-	curTemplate->m_name = "[Team] Set to guard -- area.";
+	curTemplate->m_internalName = "TEAM_GUARD_AREA";
+	curTemplate->m_uiName = "[Team] Set to guard -- area.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::TRIGGER_AREA;
@@ -1557,7 +1671,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " begins guarding ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_HUNT];
-	curTemplate->m_name = "[Unit] Set a specific unit to hunt.";
+	curTemplate->m_internalName = "NAMED_HUNT";
+	curTemplate->m_uiName = "[Unit] Set a specific unit to hunt.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_numUiStrings = 2;
@@ -1565,7 +1680,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " begins hunting.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_HUNT_WITH_COMMAND_BUTTON];
-	curTemplate->m_name = "[Team] Set to hunt using commandbutton ability.";
+	curTemplate->m_internalName = "TEAM_HUNT_WITH_COMMAND_BUTTON";
+	curTemplate->m_uiName = "[Team] Set to hunt using commandbutton ability.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::COMMANDBUTTON_ALL_ABILITIES;
@@ -1575,7 +1691,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_HUNT];
-	curTemplate->m_name = "[Team] Set to hunt.";
+	curTemplate->m_internalName = "TEAM_HUNT";
+	curTemplate->m_uiName = "[Team] Set to hunt.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_numUiStrings = 2;
@@ -1583,7 +1700,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " begins hunting.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::PLAYER_HUNT];
-	curTemplate->m_name = "[Player] Set all of a player's units to hunt.";
+	curTemplate->m_internalName = "PLAYER_HUNT";
+	curTemplate->m_uiName = "[Player] Set all of a player's units to hunt.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_numUiStrings = 2;
@@ -1591,7 +1709,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " begins hunting.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::PLAYER_SELL_EVERYTHING];
-	curTemplate->m_name = "[Player] Set a player to sell everything.";
+	curTemplate->m_internalName = "PLAYER_SELL_EVERYTHING";
+	curTemplate->m_uiName = "[Player] Set a player to sell everything.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_numUiStrings = 2;
@@ -1599,7 +1718,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " sells everything.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::PLAYER_DISABLE_BASE_CONSTRUCTION];
-	curTemplate->m_name = "[Player] Set a player to be unable to build buildings.";
+	curTemplate->m_internalName = "PLAYER_DISABLE_BASE_CONSTRUCTION";
+	curTemplate->m_uiName = "[Player] Set a player to be unable to build buildings.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_numUiStrings = 2;
@@ -1607,7 +1727,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " is unable to build buildings.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::PLAYER_DISABLE_FACTORIES];
-	curTemplate->m_name = "[Player] Set a player to be unable to build from a specific building.";
+	curTemplate->m_internalName = "PLAYER_DISABLE_FACTORIES";
+	curTemplate->m_uiName = "[Player] Set a player to be unable to build from a specific building.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::OBJECT_TYPE;
@@ -1616,7 +1737,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " is unable to build from ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::PLAYER_DISABLE_UNIT_CONSTRUCTION];
-	curTemplate->m_name = "[Player] Set a player to be unable to build units.";
+	curTemplate->m_internalName = "PLAYER_DISABLE_UNIT_CONSTRUCTION";
+	curTemplate->m_uiName = "[Player] Set a player to be unable to build units.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_numUiStrings = 2;
@@ -1624,7 +1746,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " is unable to build units.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::PLAYER_ENABLE_BASE_CONSTRUCTION];
-	curTemplate->m_name = "[Player] Set a player to be able to build buildings.";
+	curTemplate->m_internalName = "PLAYER_ENABLE_BASE_CONSTRUCTION";
+	curTemplate->m_uiName = "[Player] Set a player to be able to build buildings.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_numUiStrings = 2;
@@ -1632,7 +1755,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " is able to build buildings.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::PLAYER_ENABLE_FACTORIES];
-	curTemplate->m_name = "[Player] Set a player to be able to build from a specific building.";
+	curTemplate->m_internalName = "PLAYER_ENABLE_FACTORIES";
+	curTemplate->m_uiName = "[Player] Set a player to be able to build from a specific building.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::OBJECT_TYPE;
@@ -1641,7 +1765,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " is able to build from ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::PLAYER_ENABLE_UNIT_CONSTRUCTION];
-	curTemplate->m_name = "[Player] Set a player to be able to build units.";
+	curTemplate->m_internalName = "PLAYER_ENABLE_UNIT_CONSTRUCTION";
+	curTemplate->m_uiName = "[Player] Set a player to be able to build units.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_numUiStrings = 2;
@@ -1649,13 +1774,15 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " is able to build units.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::CAMERA_MOVE_HOME];
-	curTemplate->m_name = "[Camera (M)] Move the camera to the home position.";
+	curTemplate->m_internalName = "CAMERA_MOVE_HOME";
+	curTemplate->m_uiName = "[Camera (M)] Move the camera to the home position.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "The camera moves to the home base.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::OVERSIZE_TERRAIN];
-	curTemplate->m_name = "[Camera] Oversize the terrain.";
+	curTemplate->m_internalName = "OVERSIZE_TERRAIN";
+	curTemplate->m_uiName = "[Camera] Oversize the terrain.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::INT;
 	curTemplate->m_numUiStrings = 2;
@@ -1663,14 +1790,16 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " tiles on each side [0 = reset to normal].";
 
 	curTemplate = &m_actionTemplates[ScriptAction::BUILD_TEAM];
-	curTemplate->m_name = "[Team] Build a team.";
+	curTemplate->m_internalName = "BUILD_TEAM";
+	curTemplate->m_uiName = "[Team] Build a team.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Build team ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_DAMAGE];
-	curTemplate->m_name = "[Unit] Deal damage to a specific unit.";
+	curTemplate->m_internalName = "NAMED_DAMAGE";
+	curTemplate->m_uiName = "[Unit] Deal damage to a specific unit.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::INT;
@@ -1680,7 +1809,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " points of damage.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_DELETE];
-	curTemplate->m_name = "[Unit] Delete a specific unit.";
+	curTemplate->m_internalName = "NAMED_DELETE";
+	curTemplate->m_uiName = "[Unit] Delete a specific unit.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_numUiStrings = 2;
@@ -1688,7 +1818,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " is removed from the world.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_DELETE];
-	curTemplate->m_name = "[Team] Delete a team.";
+	curTemplate->m_internalName = "TEAM_DELETE";
+	curTemplate->m_uiName = "[Team] Delete a team.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_numUiStrings = 2;
@@ -1696,7 +1827,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " is removed from the world.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_DELETE_LIVING];
-	curTemplate->m_name = "[Team] Delete a team, but ignore dead guys.";
+	curTemplate->m_internalName = "TEAM_DELETE_LIVING";
+	curTemplate->m_uiName = "[Team] Delete a team, but ignore dead guys.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_numUiStrings = 2;
@@ -1704,7 +1836,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " is removed from the world.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_KILL];
-	curTemplate->m_name = "[Unit] Kill a specific unit.";
+	curTemplate->m_internalName = "NAMED_KILL";
+	curTemplate->m_uiName = "[Unit] Kill a specific unit.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_numUiStrings = 2;
@@ -1712,7 +1845,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = "is dealt a lethal amount of damage.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_KILL];
-	curTemplate->m_name = "[Team] Kill an entire team.";
+	curTemplate->m_internalName = "TEAM_KILL";
+	curTemplate->m_uiName = "[Team] Kill an entire team.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_numUiStrings = 2;
@@ -1720,7 +1854,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " is dealt a lethal amount of damage.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::PLAYER_KILL];
-	curTemplate->m_name = "[Player] Kill a player.";
+	curTemplate->m_internalName = "PLAYER_KILL";
+	curTemplate->m_uiName = "[Player] Kill a player.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_numUiStrings = 2;
@@ -1728,7 +1863,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = "'s buildings and units are dealt a lethal amount of damage.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::DISPLAY_TEXT];
-	curTemplate->m_name = "[User] Display a string.";
+	curTemplate->m_internalName = "DISPLAY_TEXT";
+	curTemplate->m_uiName = "[User] Display a string.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::LOCALIZED_TEXT;
 	curTemplate->m_numUiStrings = 2;
@@ -1736,7 +1872,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " in the text log and message area.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::DISPLAY_CINEMATIC_TEXT];
-	curTemplate->m_name = "[User] Display a cinematic string.";
+	curTemplate->m_internalName = "DISPLAY_CINEMATIC_TEXT";
+	curTemplate->m_uiName = "[User] Display a cinematic string.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::LOCALIZED_TEXT;
 	curTemplate->m_parameters[1] = Parameter::FONT_NAME;
@@ -1748,7 +1885,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = " seconds.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::CAMEO_FLASH];
-	curTemplate->m_name = "[User] Flash a cameo for a specified amount of time.";
+	curTemplate->m_internalName = "CAMEO_FLASH";
+	curTemplate->m_uiName = "[User] Flash a cameo for a specified amount of time.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::COMMAND_BUTTON;
 	curTemplate->m_parameters[1] = Parameter::INT;
@@ -1758,7 +1896,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " seconds.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_FLASH];
-	curTemplate->m_name = "[User] Flash a specific unit for a specified amount of time.";
+	curTemplate->m_internalName = "NAMED_FLASH";
+	curTemplate->m_uiName = "[User] Flash a specific unit for a specified amount of time.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::INT;
@@ -1768,7 +1907,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " seconds.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_FLASH];
-	curTemplate->m_name = "[User] Flash a team for a specified amount of time.";
+	curTemplate->m_internalName = "TEAM_FLASH";
+	curTemplate->m_uiName = "[User] Flash a team for a specified amount of time.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::INT;
@@ -1778,7 +1918,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " seconds.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_CUSTOM_COLOR];
-	curTemplate->m_name = "[User] Set a specific unit to use a special indicator color.";
+	curTemplate->m_internalName = "NAMED_CUSTOM_COLOR";
+	curTemplate->m_uiName = "[User] Set a specific unit to use a special indicator color.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::COLOR;
@@ -1788,7 +1929,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " .";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_FLASH_WHITE];
-	curTemplate->m_name = "[User] Flash a specific unit white for a specified amount of time.";
+	curTemplate->m_internalName = "NAMED_FLASH_WHITE";
+	curTemplate->m_uiName = "[User] Flash a specific unit white for a specified amount of time.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::INT;
@@ -1798,7 +1940,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " seconds.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_FLASH_WHITE];
-	curTemplate->m_name = "[User] Flash a team white for a specified amount of time.";
+	curTemplate->m_internalName = "TEAM_FLASH_WHITE";
+	curTemplate->m_uiName = "[User] Flash a team white for a specified amount of time.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::INT;
@@ -1808,7 +1951,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " seconds.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::INGAME_POPUP_MESSAGE];
-	curTemplate->m_name = "[User] Display Popup Message Box.";
+	curTemplate->m_internalName = "INGAME_POPUP_MESSAGE";
+	curTemplate->m_uiName = "[User] Display Popup Message Box.";
 	curTemplate->m_numParameters = 5;
 	curTemplate->m_parameters[0] = Parameter::LOCALIZED_TEXT;
 	curTemplate->m_parameters[1] = Parameter::INT;
@@ -1824,7 +1968,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[5] = " )";
 
 	curTemplate = &m_actionTemplates[ScriptAction::MOVIE_PLAY_FULLSCREEN];
-	curTemplate->m_name = "[Multimedia] Play a movie in fullscreen mode.";
+	curTemplate->m_internalName = "MOVIE_PLAY_FULLSCREEN";
+	curTemplate->m_uiName = "[Multimedia] Play a movie in fullscreen mode.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::MOVIE;
 	curTemplate->m_numUiStrings = 2;
@@ -1832,7 +1977,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " plays fullscreen.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::MOVIE_PLAY_RADAR];
-	curTemplate->m_name = "[Multimedia] Play a movie in the radar.";
+	curTemplate->m_internalName = "MOVIE_PLAY_RADAR";
+	curTemplate->m_uiName = "[Multimedia] Play a movie in the radar.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::MOVIE;
 	curTemplate->m_numUiStrings = 2;
@@ -1840,7 +1986,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " plays in the radar window.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::SOUND_PLAY_NAMED];
-	curTemplate->m_name = "[Multimedia] Play a sound as though coming from a specific unit.";
+	curTemplate->m_internalName = "SOUND_PLAY_NAMED";
+	curTemplate->m_uiName = "[Multimedia] Play a sound as though coming from a specific unit.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEXT_STRING;
 	curTemplate->m_parameters[1] = Parameter::UNIT;
@@ -1849,7 +1996,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " plays as though coming from ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::SPEECH_PLAY];
-	curTemplate->m_name = "[Multimedia] Play a speech file.";
+	curTemplate->m_internalName = "SPEECH_PLAY";
+	curTemplate->m_uiName = "[Multimedia] Play a speech file.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::DIALOG;
 	curTemplate->m_parameters[1] = Parameter::BOOLEAN;
@@ -1859,7 +2007,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " (true to allow, false to disallow).";
 
 	curTemplate = &m_actionTemplates[ScriptAction::PLAYER_TRANSFER_OWNERSHIP_PLAYER];
-	curTemplate->m_name = "[Player] Transfer assets from one player to another player.";
+	curTemplate->m_internalName = "PLAYER_TRANSFER_OWNERSHIP_PLAYER";
+	curTemplate->m_uiName = "[Player] Transfer assets from one player to another player.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::SIDE;
@@ -1868,7 +2017,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " are transferred to ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_TRANSFER_OWNERSHIP_PLAYER];
-	curTemplate->m_name = "[Player] Transfer a specific unit to the control of a player.";
+	curTemplate->m_internalName = "NAMED_TRANSFER_OWNERSHIP_PLAYER";
+	curTemplate->m_uiName = "[Player] Transfer a specific unit to the control of a player.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::SIDE;
@@ -1877,7 +2027,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " is transferred to the command of ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::PLAYER_EXCLUDE_FROM_SCORE_SCREEN];
-	curTemplate->m_name = "[Player] Exclude this player from the score screen.";
+	curTemplate->m_internalName = "PLAYER_EXCLUDE_FROM_SCORE_SCREEN";
+	curTemplate->m_uiName = "[Player] Exclude this player from the score screen.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_numUiStrings = 2;
@@ -1885,19 +2036,22 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " from the score screen.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::ENABLE_SCORING];
-	curTemplate->m_name = "[Scripting] Turn on scoring.";
+	curTemplate->m_internalName = "ENABLE_SCORING";
+	curTemplate->m_uiName = "[Scripting] Turn on scoring.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Turn on scoring.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::DISABLE_SCORING];
-	curTemplate->m_name = "[Scripting] Turn off scoring.";
+	curTemplate->m_internalName = "DISABLE_SCORING";
+	curTemplate->m_uiName = "[Scripting] Turn off scoring.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Turn off scoring.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::PLAYER_RELATES_PLAYER];
-	curTemplate->m_name = "[Player] Change how a player relates to another player.";
+	curTemplate->m_internalName = "PLAYER_RELATES_PLAYER";
+	curTemplate->m_uiName = "[Player] Change how a player relates to another player.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::SIDE;
@@ -1908,7 +2062,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " to be ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::RADAR_CREATE_EVENT];
-	curTemplate->m_name = "[Radar] Create a radar event at a specified location.";
+	curTemplate->m_internalName = "RADAR_CREATE_EVENT";
+	curTemplate->m_uiName = "[Radar] Create a radar event at a specified location.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::COORD3D;
 	curTemplate->m_parameters[1] = Parameter::RADAR_EVENT_TYPE;
@@ -1917,7 +2072,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " of type ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::OBJECT_CREATE_RADAR_EVENT];
-	curTemplate->m_name = "[Radar] Create a radar event at a specific object.";
+	curTemplate->m_internalName = "OBJECT_CREATE_RADAR_EVENT";
+	curTemplate->m_uiName = "[Radar] Create a radar event at a specific object.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::RADAR_EVENT_TYPE;
@@ -1926,7 +2082,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " of type ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_CREATE_RADAR_EVENT];
-	curTemplate->m_name = "[Radar] Create a radar event at a specific team.";
+	curTemplate->m_internalName = "TEAM_CREATE_RADAR_EVENT";
+	curTemplate->m_uiName = "[Radar] Create a radar event at a specific team.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::RADAR_EVENT_TYPE;
@@ -1935,19 +2092,22 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " of type ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::RADAR_DISABLE];
-	curTemplate->m_name = "[Radar] Disable the radar.";
+	curTemplate->m_internalName = "RADAR_DISABLE";
+	curTemplate->m_uiName = "[Radar] Disable the radar.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "The radar is disabled.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::RADAR_ENABLE];
-	curTemplate->m_name = "[Radar] Enable the radar.";
+	curTemplate->m_internalName = "RADAR_ENABLE";
+	curTemplate->m_uiName = "[Radar] Enable the radar.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "The radar is enabled.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_SET_STEALTH_ENABLED];
-	curTemplate->m_name = "[Unit] Stealth set enabled or disabled.";
+	curTemplate->m_internalName = "NAMED_SET_STEALTH_ENABLED";
+	curTemplate->m_uiName = "[Unit] Stealth set enabled or disabled.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::BOOLEAN;
@@ -1957,7 +2117,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_SET_STEALTH_ENABLED];
-	curTemplate->m_name = "[Team] Stealth set enabled or disabled.";
+	curTemplate->m_internalName = "TEAM_SET_STEALTH_ENABLED";
+	curTemplate->m_uiName = "[Team] Stealth set enabled or disabled.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::BOOLEAN;
@@ -1967,7 +2128,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
 	curTemplate = &m_actionTemplates[ScriptAction::MAP_REVEAL_AT_WAYPOINT];
-	curTemplate->m_name = "[Map] Reveal map at waypoint -- fog.";
+	curTemplate->m_internalName = "MAP_REVEAL_AT_WAYPOINT";
+	curTemplate->m_uiName = "[Map] Reveal map at waypoint -- fog.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::WAYPOINT;
 	curTemplate->m_parameters[1] = Parameter::REAL;
@@ -1979,7 +2141,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = ".";
 
 	curTemplate = &m_actionTemplates[ScriptAction::MAP_SHROUD_AT_WAYPOINT];
-	curTemplate->m_name = "[Map] Reveal map at waypoint -- undo fog.";
+	curTemplate->m_internalName = "MAP_SHROUD_AT_WAYPOINT";
+	curTemplate->m_uiName = "[Map] Reveal map at waypoint -- undo fog.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::WAYPOINT;
 	curTemplate->m_parameters[1] = Parameter::REAL;
@@ -1991,7 +2154,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = ".";
 
 	curTemplate = &m_actionTemplates[ScriptAction::MAP_REVEAL_ALL];
-	curTemplate->m_name = "[Map] Reveal the entire map for a player.";
+	curTemplate->m_internalName = "MAP_REVEAL_ALL";
+	curTemplate->m_uiName = "[Map] Reveal the entire map for a player.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_numUiStrings = 2;
@@ -1999,7 +2163,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = ".";
 
 	curTemplate = &m_actionTemplates[ScriptAction::MAP_REVEAL_ALL_PERM];
-	curTemplate->m_name = "[Map] Reveal the entire map permanently for a player.";
+	curTemplate->m_internalName = "MAP_REVEAL_ALL_PERM";
+	curTemplate->m_uiName = "[Map] Reveal the entire map permanently for a player.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_numUiStrings = 2;
@@ -2007,7 +2172,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = ".";
 
 	curTemplate = &m_actionTemplates[ScriptAction::MAP_REVEAL_ALL_UNDO_PERM];
-	curTemplate->m_name = "[Map] Reveal the entire map permanently is un-done for a player.";
+	curTemplate->m_internalName = "MAP_REVEAL_ALL_UNDO_PERM";
+	curTemplate->m_uiName = "[Map] Reveal the entire map permanently is un-done for a player.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_numUiStrings = 2;
@@ -2015,7 +2181,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = ".  This will mess things up badly if called when there has been no permanent reveal.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::MAP_SHROUD_ALL];
-	curTemplate->m_name = "[Map] Shroud the entire map for a player.";
+	curTemplate->m_internalName = "MAP_SHROUD_ALL";
+	curTemplate->m_uiName = "[Map] Shroud the entire map for a player.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_numUiStrings = 2;
@@ -2023,19 +2190,22 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = ".";
 
 	curTemplate = &m_actionTemplates[ScriptAction::DISABLE_BORDER_SHROUD];
-	curTemplate->m_name = "[Map] Border Shroud is turned off.";
+	curTemplate->m_internalName = "DISABLE_BORDER_SHROUD";
+	curTemplate->m_uiName = "[Map] Border Shroud is turned off.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Shroud off the map edges is turned off.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::ENABLE_BORDER_SHROUD];
-	curTemplate->m_name = "[Map] Border Shroud is turned on.";
+	curTemplate->m_internalName = "ENABLE_BORDER_SHROUD";
+	curTemplate->m_uiName = "[Map] Border Shroud is turned on.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Shroud off the map edges is turned on.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_GARRISON_SPECIFIC_BUILDING];
-	curTemplate->m_name = "[Team] Garrison a specific building with a team.";
+	curTemplate->m_internalName = "TEAM_GARRISON_SPECIFIC_BUILDING";
+	curTemplate->m_uiName = "[Team] Garrison a specific building with a team.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::UNIT;
@@ -2044,7 +2214,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " enters into building named ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::EXIT_SPECIFIC_BUILDING];
-	curTemplate->m_name = "[Unit] Empty a specific building.";
+	curTemplate->m_internalName = "EXIT_SPECIFIC_BUILDING";
+	curTemplate->m_uiName = "[Unit] Empty a specific building.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_numUiStrings = 2;
@@ -2052,7 +2223,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " empties.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_GARRISON_NEAREST_BUILDING];
-	curTemplate->m_name = "[Team] Garrison a nearby building with a team.";
+	curTemplate->m_internalName = "TEAM_GARRISON_NEAREST_BUILDING";
+	curTemplate->m_uiName = "[Team] Garrison a nearby building with a team.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_numUiStrings = 2;
@@ -2060,7 +2232,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " garrison a nearby building.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_EXIT_ALL_BUILDINGS];
-	curTemplate->m_name = "[Team] Exit all buildings a team is in.";
+	curTemplate->m_internalName = "TEAM_EXIT_ALL_BUILDINGS";
+	curTemplate->m_uiName = "[Team] Exit all buildings a team is in.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_numUiStrings = 2;
@@ -2068,7 +2241,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " exits all buildings.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_GARRISON_SPECIFIC_BUILDING];
-	curTemplate->m_name = "[Unit] Garrison a specific building with a specific unit.";
+	curTemplate->m_internalName = "NAMED_GARRISON_SPECIFIC_BUILDING";
+	curTemplate->m_uiName = "[Unit] Garrison a specific building with a specific unit.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::UNIT;
@@ -2077,7 +2251,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " garrison building ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_GARRISON_NEAREST_BUILDING];
-	curTemplate->m_name = "[Unit] Garrison a nearby building with a specific unit.";
+	curTemplate->m_internalName = "NAMED_GARRISON_NEAREST_BUILDING";
+	curTemplate->m_uiName = "[Unit] Garrison a nearby building with a specific unit.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_numUiStrings = 2;
@@ -2085,7 +2260,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " garrison a nearby building.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_EXIT_BUILDING];
-	curTemplate->m_name = "[Unit] Exit the building the unit is in.";
+	curTemplate->m_internalName = "NAMED_EXIT_BUILDING";
+	curTemplate->m_uiName = "[Unit] Exit the building the unit is in.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_numUiStrings = 2;
@@ -2093,7 +2269,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " leaves the building.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::PLAYER_GARRISON_ALL_BUILDINGS];
-	curTemplate->m_name = "[Player] Garrison as many buildings as player has units for.";
+	curTemplate->m_internalName = "PLAYER_GARRISON_ALL_BUILDINGS";
+	curTemplate->m_uiName = "[Player] Garrison as many buildings as player has units for.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_numUiStrings = 2;
@@ -2101,7 +2278,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " garrison buildings.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::PLAYER_EXIT_ALL_BUILDINGS];
-	curTemplate->m_name = "[Player] All units leave their garrisons.";
+	curTemplate->m_internalName = "PLAYER_EXIT_ALL_BUILDINGS";
+	curTemplate->m_uiName = "[Player] All units leave their garrisons.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_numUiStrings = 2;
@@ -2109,7 +2287,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " evacuate.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_AVAILABLE_FOR_RECRUITMENT];
-	curTemplate->m_name = "[Team] Set whether members of a team can be recruited into another team.";
+	curTemplate->m_internalName = "TEAM_AVAILABLE_FOR_RECRUITMENT";
+	curTemplate->m_uiName = "[Team] Set whether members of a team can be recruited into another team.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::BOOLEAN;
@@ -2118,7 +2297,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " sets their willingness to join teams to ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_COLLECT_NEARBY_FOR_TEAM];
-	curTemplate->m_name = "[Team] Set to collect nearby units.";
+	curTemplate->m_internalName = "TEAM_COLLECT_NEARBY_FOR_TEAM";
+	curTemplate->m_uiName = "[Team] Set to collect nearby units.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_numUiStrings = 2;
@@ -2126,7 +2306,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " attempts to collect nearby units for a team.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_MERGE_INTO_TEAM];
-	curTemplate->m_name = "[Team] Merge a team into another team.";
+	curTemplate->m_internalName = "TEAM_MERGE_INTO_TEAM";
+	curTemplate->m_uiName = "[Team] Merge a team into another team.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::TEAM;
@@ -2135,43 +2316,50 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " merges onto ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::IDLE_ALL_UNITS];
-	curTemplate->m_name = "[Scripting] Idle all units for all players.";
+	curTemplate->m_internalName = "IDLE_ALL_UNITS";
+	curTemplate->m_uiName = "[Scripting] Idle all units for all players.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Idle all units for all players.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::RESUME_SUPPLY_TRUCKING];
-	curTemplate->m_name = "[Scripting] All idle Supply Trucks attempt to resume supply routes.";
+	curTemplate->m_internalName = "RESUME_SUPPLY_TRUCKING";
+	curTemplate->m_uiName = "[Scripting] All idle Supply Trucks attempt to resume supply routes.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "All idle Supply Trucks attempt to resume supply routes.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::DISABLE_INPUT];
-	curTemplate->m_name = "[User] User input -- disable.";
+	curTemplate->m_internalName = "DISABLE_INPUT";
+	curTemplate->m_uiName = "[User] User input -- disable.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Disable mouse and keyboard input.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::ENABLE_INPUT];
-	curTemplate->m_name = "[User] User input -- enable.";
+	curTemplate->m_internalName = "ENABLE_INPUT";
+	curTemplate->m_uiName = "[User] User input -- enable.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Enable mouse and keyboard input.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::SOUND_AMBIENT_PAUSE];
-	curTemplate->m_name = "[Multimedia] Pause the ambient sounds.";
+	curTemplate->m_internalName = "SOUND_AMBIENT_PAUSE";
+	curTemplate->m_uiName = "[Multimedia] Pause the ambient sounds.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Pause the ambient sounds.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::SOUND_AMBIENT_RESUME];
-	curTemplate->m_name = "[Multimedia] Resume the ambient sounds.";
+	curTemplate->m_internalName = "SOUND_AMBIENT_RESUME";
+	curTemplate->m_uiName = "[Multimedia] Resume the ambient sounds.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Resume the ambient sounds.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::MUSIC_SET_TRACK];
-	curTemplate->m_name = "[Multimedia] Play a music track.";
+	curTemplate->m_internalName = "MUSIC_SET_TRACK";
+	curTemplate->m_uiName = "[Multimedia] Play a music track.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::MUSIC;
 	curTemplate->m_parameters[1] = Parameter::BOOLEAN;
@@ -2183,32 +2371,37 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = ").";
 
 	curTemplate = &m_actionTemplates[ScriptAction::CAMERA_LETTERBOX_BEGIN];
-	curTemplate->m_name = "[Camera] Start letterbox mode.";
+	curTemplate->m_internalName = "CAMERA_LETTERBOX_BEGIN";
+	curTemplate->m_uiName = "[Camera] Start letterbox mode.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Start letterbox mode (hide UI, add border).";
 
 	curTemplate = &m_actionTemplates[ScriptAction::CAMERA_LETTERBOX_END];
-	curTemplate->m_name = "[Camera] End letterbox mode.";
+	curTemplate->m_internalName = "CAMERA_LETTERBOX_END";
+	curTemplate->m_uiName = "[Camera] End letterbox mode.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "End letterbox mode (show UI, remove border).";
 
 	curTemplate = &m_actionTemplates[ScriptAction::CAMERA_BW_MODE_BEGIN];
-	curTemplate->m_name = "[Camera] Start black & white mode.";
+	curTemplate->m_internalName = "CAMERA_BW_MODE_BEGIN";
+	curTemplate->m_uiName = "[Camera] Start black & white mode.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::INT;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Frames to fade into black & white mode = ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::CAMERA_BW_MODE_END];
-	curTemplate->m_name = "[Camera] End black & white mode.";
+	curTemplate->m_internalName = "CAMERA_BW_MODE_END";
+	curTemplate->m_uiName = "[Camera] End black & white mode.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Frames to fade into color mode = ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::CAMERA_MOTION_BLUR];
-	curTemplate->m_name = "[Camera] Motion blur zoom.";
+	curTemplate->m_internalName = "CAMERA_MOTION_BLUR";
+	curTemplate->m_uiName = "[Camera] Motion blur zoom.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::BOOLEAN;
 	curTemplate->m_parameters[1] = Parameter::BOOLEAN;
@@ -2217,7 +2410,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " (true=zoom in, false = zoom out), saturate colors = ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::CAMERA_MOTION_BLUR_JUMP];
-	curTemplate->m_name = "[Camera] Motion blur zoom with jump cut.";
+	curTemplate->m_internalName = "CAMERA_MOTION_BLUR_JUMP";
+	curTemplate->m_uiName = "[Camera] Motion blur zoom with jump cut.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::WAYPOINT;
 	curTemplate->m_parameters[1] = Parameter::BOOLEAN;
@@ -2226,7 +2420,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = ", saturate colors = ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::CAMERA_MOTION_BLUR_FOLLOW];
-	curTemplate->m_name = "[Camera] Start motion blur as the camera moves.";
+	curTemplate->m_internalName = "CAMERA_MOTION_BLUR_FOLLOW";
+	curTemplate->m_uiName = "[Camera] Start motion blur as the camera moves.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[1] = Parameter::INT;
 	curTemplate->m_numUiStrings = 2;
@@ -2234,37 +2429,43 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " (start with 30 and adjust up or down). ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::CAMERA_MOTION_BLUR_END_FOLLOW];
-	curTemplate->m_name = "[Camera] End motion blur as the camera moves.";
+	curTemplate->m_internalName = "CAMERA_MOTION_BLUR_END_FOLLOW";
+	curTemplate->m_uiName = "[Camera] End motion blur as the camera moves.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "End motion blur as the camera moves.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::DRAW_SKYBOX_BEGIN];
-	curTemplate->m_name = "[Camera] Start skybox mode.";
+	curTemplate->m_internalName = "DRAW_SKYBOX_BEGIN";
+	curTemplate->m_uiName = "[Camera] Start skybox mode.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Start skybox mode (draw sky background).";
 
 	curTemplate = &m_actionTemplates[ScriptAction::DRAW_SKYBOX_END];
-	curTemplate->m_name = "[Camera] End skybox mode.";
+	curTemplate->m_internalName = "DRAW_SKYBOX_END";
+	curTemplate->m_uiName = "[Camera] End skybox mode.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "End skybox mode (draw black background).";
 
 	curTemplate = &m_actionTemplates[ScriptAction::FREEZE_TIME];
-	curTemplate->m_name = "[Scripting] Time -- freeze .";
+	curTemplate->m_internalName = "FREEZE_TIME";
+	curTemplate->m_uiName = "[Scripting] Time -- freeze .";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Freeze time.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::UNFREEZE_TIME];
-	curTemplate->m_name = "[Scripting] Time -- unfreeze.";
+	curTemplate->m_internalName = "UNFREEZE_TIME";
+	curTemplate->m_uiName = "[Scripting] Time -- unfreeze.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Unfreeze time.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::SHOW_MILITARY_CAPTION];
-	curTemplate->m_name = "[Scripting] Show military briefing caption.";
+	curTemplate->m_internalName = "SHOW_MILITARY_CAPTION";
+	curTemplate->m_uiName = "[Scripting] Show military briefing caption.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEXT_STRING;
 	curTemplate->m_parameters[1] = Parameter::INT;
@@ -2274,14 +2475,16 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " milliseconds.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::CAMERA_SET_AUDIBLE_DISTANCE];
-	curTemplate->m_name = "[Camera] Set the audible distance for camera-up shots.";
+	curTemplate->m_internalName = "CAMERA_SET_AUDIBLE_DISTANCE";
+	curTemplate->m_uiName = "[Camera] Set the audible distance for camera-up shots.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::REAL;
 	curTemplate->m_numUiStrings = 2;
 	curTemplate->m_uiStrings[0] = "Set the audible range during camera-up shots to ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_SET_HELD];
-	curTemplate->m_name = "[Unit] Set unit to be held in place, ignoring Physics, Locomotors, etc.";
+	curTemplate->m_internalName = "NAMED_SET_HELD";
+	curTemplate->m_uiName = "[Unit] Set unit to be held in place, ignoring Physics, Locomotors, etc.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::BOOLEAN;
@@ -2291,7 +2494,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_SET_STOPPING_DISTANCE];
-	curTemplate->m_name = "[Unit] Set stopping distance for current locomotor.";
+	curTemplate->m_internalName = "NAMED_SET_STOPPING_DISTANCE";
+	curTemplate->m_uiName = "[Unit] Set stopping distance for current locomotor.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::REAL;
@@ -2301,7 +2505,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
 	curTemplate = &m_actionTemplates[ScriptAction::SET_STOPPING_DISTANCE];
-	curTemplate->m_name = "[Team] Set stopping distance for each unit's current locomotor.";
+	curTemplate->m_internalName = "SET_STOPPING_DISTANCE";
+	curTemplate->m_uiName = "[Team] Set stopping distance for each unit's current locomotor.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::REAL;
@@ -2311,7 +2516,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
 	curTemplate = &m_actionTemplates[ScriptAction::SET_FPS_LIMIT];
-	curTemplate->m_name = "[Scripting] Set max frames per second.";
+	curTemplate->m_internalName = "SET_FPS_LIMIT";
+	curTemplate->m_uiName = "[Scripting] Set max frames per second.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::INT;
 	curTemplate->m_numUiStrings = 2;
@@ -2319,19 +2525,22 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = ".  (0 sets to default.)";
 
 	curTemplate = &m_actionTemplates[ScriptAction::DISABLE_SPECIAL_POWER_DISPLAY];
-	curTemplate->m_name = "[Scripting] Special power countdown display -- disable.";
+	curTemplate->m_internalName = "DISABLE_SPECIAL_POWER_DISPLAY";
+	curTemplate->m_uiName = "[Scripting] Special power countdown display -- disable.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Disables special power countdown display.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::ENABLE_SPECIAL_POWER_DISPLAY];
-	curTemplate->m_name = "[Scripting] Special power countdown display -- enable.";
+	curTemplate->m_internalName = "ENABLE_SPECIAL_POWER_DISPLAY";
+	curTemplate->m_uiName = "[Scripting] Special power countdown display -- enable.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Enables special power countdown display.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_HIDE_SPECIAL_POWER_DISPLAY];
-	curTemplate->m_name = "[Unit] Special power countdown timer -- hide.";
+	curTemplate->m_internalName = "NAMED_HIDE_SPECIAL_POWER_DISPLAY";
+	curTemplate->m_uiName = "[Unit] Special power countdown timer -- hide.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_numUiStrings = 2;
@@ -2339,7 +2548,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = ".";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_SHOW_SPECIAL_POWER_DISPLAY];
-	curTemplate->m_name = "[Unit] Special power countdown timer -- display.";
+	curTemplate->m_internalName = "NAMED_SHOW_SPECIAL_POWER_DISPLAY";
+	curTemplate->m_uiName = "[Unit] Special power countdown timer -- display.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_numUiStrings = 2;
@@ -2347,7 +2557,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = ".";
 
 	curTemplate = &m_actionTemplates[ScriptAction::MUSIC_SET_VOLUME];
-	curTemplate->m_name = "[Multimedia] Set the current music volume.";
+	curTemplate->m_internalName = "MUSIC_SET_VOLUME";
+	curTemplate->m_uiName = "[Multimedia] Set the current music volume.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::REAL;
 	curTemplate->m_numUiStrings = 2;
@@ -2355,7 +2566,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = "%. (0-100)";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_TRANSFER_TO_PLAYER];
-	curTemplate->m_name = "[Team] Transfer control of a team to a player.";
+	curTemplate->m_internalName = "TEAM_TRANSFER_TO_PLAYER";
+	curTemplate->m_uiName = "[Team] Transfer control of a team to a player.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::SIDE;
@@ -2364,7 +2576,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " transfers to ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::PLAYER_SET_MONEY];
-	curTemplate->m_name = "[Player] Set player's money.";
+	curTemplate->m_internalName = "PLAYER_SET_MONEY";
+	curTemplate->m_uiName = "[Player] Set player's money.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::INT;
@@ -2373,7 +2586,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = "'s money to $";
 
 	curTemplate = &m_actionTemplates[ScriptAction::PLAYER_GIVE_MONEY];
-	curTemplate->m_name = "[Player] Gives/takes from player's money.";
+	curTemplate->m_internalName = "PLAYER_GIVE_MONEY";
+	curTemplate->m_uiName = "[Player] Gives/takes from player's money.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::INT;
@@ -2382,7 +2596,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " gets $";
 
 	curTemplate = &m_actionTemplates[ScriptAction::DISPLAY_COUNTER];
-	curTemplate->m_name = "[Scripting] Counter -- display an individual counter to the user.";
+	curTemplate->m_internalName = "DISPLAY_COUNTER";
+	curTemplate->m_uiName = "[Scripting] Counter -- display an individual counter to the user.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::COUNTER;
 	curTemplate->m_parameters[1] = Parameter::LOCALIZED_TEXT;
@@ -2391,14 +2606,16 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " with text ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::HIDE_COUNTER];
-	curTemplate->m_name = "[Scripting] Counter -- hides an individual counter from the user.";
+	curTemplate->m_internalName = "HIDE_COUNTER";
+	curTemplate->m_uiName = "[Scripting] Counter -- hides an individual counter from the user.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::COUNTER;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Hide ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::DISPLAY_COUNTDOWN_TIMER];
-	curTemplate->m_name = "[Scripting] Timer -- display an individual timer to the user.";
+	curTemplate->m_internalName = "DISPLAY_COUNTDOWN_TIMER";
+	curTemplate->m_uiName = "[Scripting] Timer -- display an individual timer to the user.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::COUNTER;
 	curTemplate->m_parameters[1] = Parameter::LOCALIZED_TEXT;
@@ -2407,26 +2624,30 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " with text ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::HIDE_COUNTDOWN_TIMER];
-	curTemplate->m_name = "[Scripting] Timer -- hides an individual timer from the user.";
+	curTemplate->m_internalName = "HIDE_COUNTDOWN_TIMER";
+	curTemplate->m_uiName = "[Scripting] Timer -- hides an individual timer from the user.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::COUNTER;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Hide ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::DISABLE_COUNTDOWN_TIMER_DISPLAY];
-	curTemplate->m_name = "[Scripting] Timer -- hide all timers from the user.";
+	curTemplate->m_internalName = "DISABLE_COUNTDOWN_TIMER_DISPLAY";
+	curTemplate->m_uiName = "[Scripting] Timer -- hide all timers from the user.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Disables timer display.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::ENABLE_COUNTDOWN_TIMER_DISPLAY];
-	curTemplate->m_name = "[Scripting] Timer -- display all timers to the user.";
+	curTemplate->m_internalName = "ENABLE_COUNTDOWN_TIMER_DISPLAY";
+	curTemplate->m_uiName = "[Scripting] Timer -- display all timers to the user.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Enables timer display.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_STOP_SPECIAL_POWER_COUNTDOWN];
-	curTemplate->m_name = "[Unit] Special power countdown timer -- pause.";
+	curTemplate->m_internalName = "NAMED_STOP_SPECIAL_POWER_COUNTDOWN";
+	curTemplate->m_uiName = "[Unit] Special power countdown timer -- pause.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::SPECIAL_POWER;
@@ -2436,7 +2657,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " countdown.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_START_SPECIAL_POWER_COUNTDOWN];
-	curTemplate->m_name = "[Unit] Special power countdown timer -- resume.";
+	curTemplate->m_internalName = "NAMED_START_SPECIAL_POWER_COUNTDOWN";
+	curTemplate->m_uiName = "[Unit] Special power countdown timer -- resume.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::SPECIAL_POWER;
@@ -2446,7 +2668,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " countdown.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_SET_SPECIAL_POWER_COUNTDOWN];
-	curTemplate->m_name = "[Unit] Special power countdown timer -- set.";
+	curTemplate->m_internalName = "NAMED_SET_SPECIAL_POWER_COUNTDOWN";
+	curTemplate->m_uiName = "[Unit] Special power countdown timer -- set.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::SPECIAL_POWER;
@@ -2458,7 +2681,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = " seconds.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_ADD_SPECIAL_POWER_COUNTDOWN];
-	curTemplate->m_name = "[Unit] Special power countdown timer -- add seconds.";
+	curTemplate->m_internalName = "NAMED_ADD_SPECIAL_POWER_COUNTDOWN";
+	curTemplate->m_uiName = "[Unit] Special power countdown timer -- add seconds.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::SPECIAL_POWER;
@@ -2470,7 +2694,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = " seconds added to it.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::SKIRMISH_FIRE_SPECIAL_POWER_AT_MOST_COST];
-	curTemplate->m_name = "[Skirmish] Special power -- fire at enemy's highest cost area.";
+	curTemplate->m_internalName = "SKIRMISH_FIRE_SPECIAL_POWER_AT_MOST_COST";
+	curTemplate->m_uiName = "[Skirmish] Special power -- fire at enemy's highest cost area.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::SPECIAL_POWER;
@@ -2480,7 +2705,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " at enemy's most costly area.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::PLAYER_REPAIR_NAMED_STRUCTURE];
-	curTemplate->m_name = "[Player] Repair named bridge or structure.";
+	curTemplate->m_internalName = "PLAYER_REPAIR_NAMED_STRUCTURE";
+	curTemplate->m_uiName = "[Player] Repair named bridge or structure.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::UNIT;
@@ -2490,7 +2716,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_FIRE_SPECIAL_POWER_AT_WAYPOINT];
-	curTemplate->m_name = "[Unit] Special power -- fire at location.";
+	curTemplate->m_internalName = "NAMED_FIRE_SPECIAL_POWER_AT_WAYPOINT";
+	curTemplate->m_uiName = "[Unit] Special power -- fire at location.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::SPECIAL_POWER;
@@ -2502,7 +2729,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = ".";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_FIRE_SPECIAL_POWER_AT_NAMED];
-	curTemplate->m_name = "[Unit] Special power -- fire at unit.";
+	curTemplate->m_internalName = "NAMED_FIRE_SPECIAL_POWER_AT_NAMED";
+	curTemplate->m_uiName = "[Unit] Special power -- fire at unit.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::SPECIAL_POWER;
@@ -2514,13 +2742,15 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = ".";
 
 	curTemplate = &m_actionTemplates[ScriptAction::REFRESH_RADAR];
-	curTemplate->m_name = "[Scripting] Refresh radar terrain.";
+	curTemplate->m_internalName = "REFRESH_RADAR";
+	curTemplate->m_uiName = "[Scripting] Refresh radar terrain.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Refresh radar terrain.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_STOP];
-	curTemplate->m_name = "[Unit] Set a specific unit to stop.";
+	curTemplate->m_internalName = "NAMED_STOP";
+	curTemplate->m_uiName = "[Unit] Set a specific unit to stop.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_numUiStrings = 2;
@@ -2528,7 +2758,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " stops.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_STOP];
-	curTemplate->m_name = "[Team] Set to stop.";
+	curTemplate->m_internalName = "TEAM_STOP";
+	curTemplate->m_uiName = "[Team] Set to stop.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_numUiStrings = 2;
@@ -2536,7 +2767,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " stops.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_STOP_AND_DISBAND];
-	curTemplate->m_name = "[Team] Set to stop, then disband.";
+	curTemplate->m_internalName = "TEAM_STOP_AND_DISBAND";
+	curTemplate->m_uiName = "[Team] Set to stop, then disband.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_numUiStrings = 2;
@@ -2544,7 +2776,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " stops, then disbands.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_SET_OVERRIDE_RELATION_TO_TEAM];
-	curTemplate->m_name = "[Team] Override a team's relationship to another team.";
+	curTemplate->m_internalName = "TEAM_SET_OVERRIDE_RELATION_TO_TEAM";
+	curTemplate->m_uiName = "[Team] Override a team's relationship to another team.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::TEAM;
@@ -2556,7 +2789,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = " (rather than using the player relationship).";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_REMOVE_OVERRIDE_RELATION_TO_TEAM];
-	curTemplate->m_name = "[Team] Remove an override to a team's relationship to another team.";
+	curTemplate->m_internalName = "TEAM_REMOVE_OVERRIDE_RELATION_TO_TEAM";
+	curTemplate->m_uiName = "[Team] Remove an override to a team's relationship to another team.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::TEAM;
@@ -2565,7 +2799,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " uses the player relationship to ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_REMOVE_ALL_OVERRIDE_RELATIONS];
-	curTemplate->m_name = "[Team] Remove all overrides to team's relationship to teams and/or players.";
+	curTemplate->m_internalName = "TEAM_REMOVE_ALL_OVERRIDE_RELATIONS";
+	curTemplate->m_uiName = "[Team] Remove all overrides to team's relationship to teams and/or players.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_numUiStrings = 2;
@@ -2573,7 +2808,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " uses the player relationship to all other teams and players.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::CAMERA_TETHER_NAMED];
-	curTemplate->m_name = "[Camera] Tether camera to a specific unit.";
+ 	curTemplate->m_internalName = "CAMERA_TETHER_NAMED";
+	curTemplate->m_uiName = "[Camera] Tether camera to a specific unit.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::BOOLEAN;
@@ -2585,13 +2821,15 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = ".";
 
  	curTemplate = &m_actionTemplates[ScriptAction::CAMERA_STOP_TETHER_NAMED];
-	curTemplate->m_name = "[Camera] Stop tether to any units.";
+ 	curTemplate->m_internalName = "CAMERA_STOP_TETHER_NAMED";
+	curTemplate->m_uiName = "[Camera] Stop tether to any units.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Stop tether to any units.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::CAMERA_SET_DEFAULT];
-	curTemplate->m_name = "[Camera] Set default camera.";
+	curTemplate->m_internalName = "CAMERA_SET_DEFAULT";
+	curTemplate->m_uiName = "[Camera] Set default camera.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::REAL;
 	curTemplate->m_parameters[1] = Parameter::REAL;
@@ -2603,7 +2841,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = "(1.0==default).";
 
  	curTemplate = &m_actionTemplates[ScriptAction::CAMERA_LOOK_TOWARD_OBJECT];
-	curTemplate->m_name = "[Camera (R)] Rotate toward unit.";
+ 	curTemplate->m_internalName = "CAMERA_LOOK_TOWARD_OBJECT";
+	curTemplate->m_uiName = "[Camera (R)] Rotate toward unit.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::REAL;
@@ -2615,7 +2854,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = " seconds.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::CAMERA_LOOK_TOWARD_WAYPOINT];
-	curTemplate->m_name = "[Camera (R)] Rotate to look at a waypoint.";
+ 	curTemplate->m_internalName = "CAMERA_LOOK_TOWARD_WAYPOINT";
+	curTemplate->m_uiName = "[Camera (R)] Rotate to look at a waypoint.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::WAYPOINT;
 	curTemplate->m_parameters[1] = Parameter::REAL;
@@ -2625,7 +2865,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " seconds.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::UNIT_DESTROY_ALL_CONTAINED];
-	curTemplate->m_name = "[Unit] Kill all units contained within a specific transport or structure.";
+ 	curTemplate->m_internalName = "UNIT_DESTROY_ALL_CONTAINED";
+	curTemplate->m_uiName = "[Unit] Kill all units contained within a specific transport or structure.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 //	curTemplate->m_parameters[1] = Parameter::INT;
@@ -2634,7 +2875,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " are killed.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_FIRE_WEAPON_FOLLOWING_WAYPOINT_PATH];
-	curTemplate->m_name = "[Unit] Fire waypoint-weapon following waypoint path.";
+	curTemplate->m_internalName = "NAMED_FIRE_WEAPON_FOLLOWING_WAYPOINT_PATH";
+	curTemplate->m_uiName = "[Unit] Fire waypoint-weapon following waypoint path.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::WAYPOINT_PATH;
@@ -2644,7 +2886,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_SET_OVERRIDE_RELATION_TO_PLAYER];
-	curTemplate->m_name = "[Team] Override a team's relationship to another player.";
+	curTemplate->m_internalName = "TEAM_SET_OVERRIDE_RELATION_TO_PLAYER";
+	curTemplate->m_uiName = "[Team] Override a team's relationship to another player.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::SIDE;
@@ -2656,7 +2899,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = " (rather than using the player relationship).";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_REMOVE_OVERRIDE_RELATION_TO_PLAYER];
-	curTemplate->m_name = "[Team] Remove an override to a team's relationship to another player.";
+	curTemplate->m_internalName = "TEAM_REMOVE_OVERRIDE_RELATION_TO_PLAYER";
+	curTemplate->m_uiName = "[Team] Remove an override to a team's relationship to another player.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::SIDE;
@@ -2665,7 +2909,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " uses the player relationship to ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::PLAYER_SET_OVERRIDE_RELATION_TO_TEAM];
-	curTemplate->m_name = "[Player] Override a player's relationship to another team.";
+	curTemplate->m_internalName = "PLAYER_SET_OVERRIDE_RELATION_TO_TEAM";
+	curTemplate->m_uiName = "[Player] Override a player's relationship to another team.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::TEAM;
@@ -2677,7 +2922,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = " (rather than using the player relationship).";
 
 	curTemplate = &m_actionTemplates[ScriptAction::PLAYER_REMOVE_OVERRIDE_RELATION_TO_TEAM];
-	curTemplate->m_name = "[Player] Remove an override to a player's relationship to another team.";
+	curTemplate->m_internalName = "PLAYER_REMOVE_OVERRIDE_RELATION_TO_TEAM";
+	curTemplate->m_uiName = "[Player] Remove an override to a player's relationship to another team.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::TEAM;
@@ -2686,7 +2932,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " uses the player relationship to ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::UNIT_EXECUTE_SEQUENTIAL_SCRIPT];
-	curTemplate->m_name = "[Unit] Set a specific unit to execute a script sequentially.";
+	curTemplate->m_internalName = "UNIT_EXECUTE_SEQUENTIAL_SCRIPT";
+	curTemplate->m_uiName = "[Unit] Set a specific unit to execute a script sequentially.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::SCRIPT;
@@ -2696,7 +2943,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " sequentially.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::UNIT_EXECUTE_SEQUENTIAL_SCRIPT_LOOPING];
-	curTemplate->m_name = "[Unit] Set a specific unit to execute a looping sequential script.";
+	curTemplate->m_internalName = "UNIT_EXECUTE_SEQUENTIAL_SCRIPT_LOOPING";
+	curTemplate->m_uiName = "[Unit] Set a specific unit to execute a looping sequential script.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::SCRIPT;
@@ -2708,7 +2956,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = " times. (0=forever)";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_EXECUTE_SEQUENTIAL_SCRIPT];
-	curTemplate->m_name = "[Team] Execute script sequentially -- start.";
+	curTemplate->m_internalName = "TEAM_EXECUTE_SEQUENTIAL_SCRIPT";
+	curTemplate->m_uiName = "[Team] Execute script sequentially -- start.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::SCRIPT;
@@ -2718,7 +2967,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " sequentially.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_EXECUTE_SEQUENTIAL_SCRIPT_LOOPING];
-	curTemplate->m_name = "[Team] Execute script sequentially -- looping.";
+	curTemplate->m_internalName = "TEAM_EXECUTE_SEQUENTIAL_SCRIPT_LOOPING";
+	curTemplate->m_uiName = "[Team] Execute script sequentially -- looping.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::SCRIPT;
@@ -2730,7 +2980,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = " times. (0=forever)";
 
 	curTemplate = &m_actionTemplates[ScriptAction::UNIT_STOP_SEQUENTIAL_SCRIPT];
-	curTemplate->m_name = "[Unit] Set a specific unit to stop executing a sequential script.";
+	curTemplate->m_internalName = "UNIT_STOP_SEQUENTIAL_SCRIPT";
+	curTemplate->m_uiName = "[Unit] Set a specific unit to stop executing a sequential script.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_numUiStrings = 2;
@@ -2738,7 +2989,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " stops executing.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_STOP_SEQUENTIAL_SCRIPT];
-	curTemplate->m_name = "[Team] Execute script sequentially -- stop.";
+	curTemplate->m_internalName = "TEAM_STOP_SEQUENTIAL_SCRIPT";
+	curTemplate->m_uiName = "[Team] Execute script sequentially -- stop.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_numUiStrings = 2;
@@ -2746,7 +2998,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " stops executing.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::UNIT_GUARD_FOR_FRAMECOUNT];
-	curTemplate->m_name = "[Unit] Set to guard for some number of frames.";
+	curTemplate->m_internalName = "UNIT_GUARD_FOR_FRAMECOUNT";
+	curTemplate->m_uiName = "[Unit] Set to guard for some number of frames.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::INT;
@@ -2756,7 +3009,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " frames.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::UNIT_IDLE_FOR_FRAMECOUNT];
-	curTemplate->m_name = "[Unit] Set to idle for some number of frames.";
+	curTemplate->m_internalName = "UNIT_IDLE_FOR_FRAMECOUNT";
+	curTemplate->m_uiName = "[Unit] Set to idle for some number of frames.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::INT;
@@ -2766,7 +3020,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " frames.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_GUARD_FOR_FRAMECOUNT];
-	curTemplate->m_name = "[Team] Set to guard -- number of frames.";
+	curTemplate->m_internalName = "TEAM_GUARD_FOR_FRAMECOUNT";
+	curTemplate->m_uiName = "[Team] Set to guard -- number of frames.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::INT;
@@ -2776,7 +3031,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " frames.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_IDLE_FOR_FRAMECOUNT];
-	curTemplate->m_name = "[Team] Set to idle for some number of frames.";
+	curTemplate->m_internalName = "TEAM_IDLE_FOR_FRAMECOUNT";
+	curTemplate->m_uiName = "[Team] Set to idle for some number of frames.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::INT;
@@ -2786,7 +3042,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " frames.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::WATER_CHANGE_HEIGHT];
-	curTemplate->m_name = "[Map] Adjust water height to a new level";
+	curTemplate->m_internalName = "WATER_CHANGE_HEIGHT";
+	curTemplate->m_uiName = "[Map] Adjust water height to a new level";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TRIGGER_AREA;
 	curTemplate->m_parameters[1] = Parameter::REAL;
@@ -2795,7 +3052,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " changes altitude to ";
 
 	curTemplate = &m_actionTemplates[ ScriptAction::WATER_CHANGE_HEIGHT_OVER_TIME ];
-	curTemplate->m_name = "[Map] Adjust water height to a new level with damage over time";
+	curTemplate->m_internalName = "WATER_CHANGE_HEIGHT_OVER_TIME";
+	curTemplate->m_uiName = "[Map] Adjust water height to a new level with damage over time";
 	curTemplate->m_numParameters = 4;
 	curTemplate->m_parameters[0] = Parameter::TRIGGER_AREA;
 	curTemplate->m_parameters[1] = Parameter::REAL;
@@ -2809,7 +3067,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[4] = " dam/sec.";
 
 	curTemplate = &m_actionTemplates[ ScriptAction::NAMED_USE_COMMANDBUTTON_ABILITY ];
-	curTemplate->m_name = "[Unit] Use commandbutton ability.";
+	curTemplate->m_internalName = "NAMED_USE_COMMANDBUTTON_ABILITY";
+	curTemplate->m_uiName = "[Unit] Use commandbutton ability.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::COMMANDBUTTON_ABILITY;
@@ -2819,7 +3078,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
 	curTemplate = &m_actionTemplates[ ScriptAction::NAMED_USE_COMMANDBUTTON_ABILITY_ON_NAMED ];
-	curTemplate->m_name = "[Unit] Use commandbutton ability on an object.";
+	curTemplate->m_internalName = "NAMED_USE_COMMANDBUTTON_ABILITY_ON_NAMED";
+	curTemplate->m_uiName = "[Unit] Use commandbutton ability on an object.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::COMMANDBUTTON_ABILITY;
@@ -2831,7 +3091,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = ".";
 
 	curTemplate = &m_actionTemplates[ ScriptAction::NAMED_USE_COMMANDBUTTON_ABILITY_AT_WAYPOINT ];
-	curTemplate->m_name = "[Unit] Use commandbutton ability at a waypoint.";
+	curTemplate->m_internalName = "NAMED_USE_COMMANDBUTTON_ABILITY_AT_WAYPOINT";
+	curTemplate->m_uiName = "[Unit] Use commandbutton ability at a waypoint.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::COMMANDBUTTON_ABILITY;
@@ -2843,7 +3104,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = ".";
 
 	curTemplate = &m_actionTemplates[ ScriptAction::TEAM_USE_COMMANDBUTTON_ABILITY ];
-	curTemplate->m_name = "[Team] Use commandbutton ability.";
+	curTemplate->m_internalName = "TEAM_USE_COMMANDBUTTON_ABILITY";
+	curTemplate->m_uiName = "[Team] Use commandbutton ability.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::COMMANDBUTTON_ALL_ABILITIES;
@@ -2853,7 +3115,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
 	curTemplate = &m_actionTemplates[ ScriptAction::TEAM_USE_COMMANDBUTTON_ABILITY_ON_NAMED ];
-	curTemplate->m_name = "[Team] Use commandbutton ability on an object.";
+	curTemplate->m_internalName = "TEAM_USE_COMMANDBUTTON_ABILITY_ON_NAMED";
+	curTemplate->m_uiName = "[Team] Use commandbutton ability on an object.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::COMMANDBUTTON_ALL_ABILITIES;
@@ -2865,7 +3128,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = ".";
 
 	curTemplate = &m_actionTemplates[ ScriptAction::TEAM_USE_COMMANDBUTTON_ABILITY_AT_WAYPOINT ];
-	curTemplate->m_name = "[Team] Use commandbutton ability at a waypoint.";
+	curTemplate->m_internalName = "TEAM_USE_COMMANDBUTTON_ABILITY_AT_WAYPOINT";
+	curTemplate->m_uiName = "[Team] Use commandbutton ability at a waypoint.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::COMMANDBUTTON_ALL_ABILITIES;
@@ -2877,7 +3141,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = ".";
 
 	curTemplate = &m_actionTemplates[ScriptAction::MAP_SWITCH_BORDER];
-	curTemplate->m_name = "[Map] Change the active boundary.";
+	curTemplate->m_internalName = "MAP_SWITCH_BORDER";
+	curTemplate->m_uiName = "[Map] Change the active boundary.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::BOUNDARY;
 	curTemplate->m_numUiStrings = 2;
@@ -2885,7 +3150,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " becomes the active border.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::OBJECT_FORCE_SELECT];
-	curTemplate->m_name = "[Scripting] Select the first object type on a team.";
+	curTemplate->m_internalName = "OBJECT_FORCE_SELECT";
+	curTemplate->m_uiName = "[Scripting] Select the first object type on a team.";
 	curTemplate->m_numParameters = 4;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::OBJECT_TYPE;
@@ -2898,27 +3164,31 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = ") while playing ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::RADAR_FORCE_ENABLE];
-	curTemplate->m_name = "[Radar] Force enable the radar.";
+	curTemplate->m_internalName = "RADAR_FORCE_ENABLE";
+	curTemplate->m_uiName = "[Radar] Force enable the radar.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "The radar is now forced to be enabled.";
 
 
 	curTemplate = &m_actionTemplates[ScriptAction::RADAR_REVERT_TO_NORMAL];
-	curTemplate->m_name = "[Radar] Revert radar to normal behavior.";
+	curTemplate->m_internalName = "RADAR_REVERT_TO_NORMAL";
+	curTemplate->m_uiName = "[Radar] Revert radar to normal behavior.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "The radar is now reverting to its normal behavior.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::SCREEN_SHAKE];
-	curTemplate->m_name = "[Camera] Shake Screen.";
+	curTemplate->m_internalName = "SCREEN_SHAKE";
+	curTemplate->m_uiName = "[Camera] Shake Screen.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::SHAKE_INTENSITY;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "The screen will shake with ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TECHTREE_MODIFY_BUILDABILITY_OBJECT];
-	curTemplate->m_name = "[Map] Adjust the tech tree for a specific object type.";
+	curTemplate->m_internalName = "TECHTREE_MODIFY_BUILDABILITY_OBJECT";
+	curTemplate->m_uiName = "[Map] Adjust the tech tree for a specific object type.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::OBJECT_TYPE;
 	curTemplate->m_parameters[1] = Parameter::BUILDABLE;
@@ -2927,7 +3197,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " becomes ";
 
  	curTemplate = &m_actionTemplates[ScriptAction::SET_CAVE_INDEX];
-	curTemplate->m_name = "[Unit] Set Cave connectivity index.";
+ 	curTemplate->m_internalName = "SET_CAVE_INDEX";
+	curTemplate->m_uiName = "[Unit] Set Cave connectivity index.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::INT;
@@ -2937,7 +3208,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ", but only if both Cave listings have no occupants. ";
 
  	curTemplate = &m_actionTemplates[ScriptAction::WAREHOUSE_SET_VALUE];
-	curTemplate->m_name = "[Unit] Set cash value of Warehouse.";
+ 	curTemplate->m_internalName = "WAREHOUSE_SET_VALUE";
+	curTemplate->m_uiName = "[Unit] Set cash value of Warehouse.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::INT;
@@ -2947,7 +3219,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " dollars worth of boxes. ";
 
  	curTemplate = &m_actionTemplates[ScriptAction::SOUND_DISABLE_TYPE];
-	curTemplate->m_name = "[Multimedia] Sound Events -- disable type.";
+ 	curTemplate->m_internalName = "SOUND_DISABLE_TYPE";
+	curTemplate->m_uiName = "[Multimedia] Sound Events -- disable type.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::SOUND;
 	curTemplate->m_numUiStrings = 2;
@@ -2955,7 +3228,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " is disabled.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::SOUND_ENABLE_TYPE];
-	curTemplate->m_name = "[Multimedia] Sound Events -- enable type.";
+ 	curTemplate->m_internalName = "SOUND_ENABLE_TYPE";
+	curTemplate->m_uiName = "[Multimedia] Sound Events -- enable type.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::SOUND;
 	curTemplate->m_numUiStrings = 2;
@@ -2963,7 +3237,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " is enabled.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::SOUND_REMOVE_TYPE];
-	curTemplate->m_name = "[Multimedia] Sound Events -- remove type.";
+ 	curTemplate->m_internalName = "SOUND_REMOVE_TYPE";
+	curTemplate->m_uiName = "[Multimedia] Sound Events -- remove type.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::SOUND;
 	curTemplate->m_numUiStrings = 2;
@@ -2971,17 +3246,20 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " is removed.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::SOUND_REMOVE_ALL_DISABLED];
-	curTemplate->m_name = "[Multimedia] Sound Events -- remove all disabled.";
+ 	curTemplate->m_internalName = "SOUND_REMOVE_ALL_DISABLED";
+	curTemplate->m_uiName = "[Multimedia] Sound Events -- remove all disabled.";
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Remove all disabled sound events.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::SOUND_ENABLE_ALL];
-	curTemplate->m_name = "[Multimedia] Sound Events -- enable all.";
+ 	curTemplate->m_internalName = "SOUND_ENABLE_ALL";
+	curTemplate->m_uiName = "[Multimedia] Sound Events -- enable all.";
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Enable all sound events.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::AUDIO_OVERRIDE_VOLUME_TYPE];
-	curTemplate->m_name = "[Multimedia] Sound Events -- override volume -- type.";
+ 	curTemplate->m_internalName = "AUDIO_OVERRIDE_VOLUME_TYPE";
+	curTemplate->m_uiName = "[Multimedia] Sound Events -- override volume -- type.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SOUND;
 	curTemplate->m_parameters[1] = Parameter::REAL;
@@ -2991,7 +3269,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = "% of full volume.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::AUDIO_RESTORE_VOLUME_TYPE];
-	curTemplate->m_name = "[Multimedia] Sound Events -- restore volume -- type.";
+ 	curTemplate->m_internalName = "AUDIO_RESTORE_VOLUME_TYPE";
+	curTemplate->m_uiName = "[Multimedia] Sound Events -- restore volume -- type.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::SOUND;
 	curTemplate->m_numUiStrings = 3;
@@ -2999,12 +3278,14 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " play at normal volume.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::AUDIO_RESTORE_VOLUME_ALL_TYPE];
-	curTemplate->m_name = "[Multimedia] Sound Events -- restore volume -- all.";
+ 	curTemplate->m_internalName = "AUDIO_RESTORE_VOLUME_ALL_TYPE";
+	curTemplate->m_uiName = "[Multimedia] Sound Events -- restore volume -- all.";
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "All sound events play at normal volume.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::NAMED_SET_TOPPLE_DIRECTION];
-	curTemplate->m_name = "[Unit] Set topple direction.";
+ 	curTemplate->m_internalName = "NAMED_SET_TOPPLE_DIRECTION";
+	curTemplate->m_uiName = "[Unit] Set topple direction.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::COORD3D;
@@ -3014,7 +3295,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " if destroyed.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::UNIT_MOVE_TOWARDS_NEAREST_OBJECT_TYPE];
-	curTemplate->m_name = "[Unit] Move unit towards the nearest object of a specific type.";
+ 	curTemplate->m_internalName = "UNIT_MOVE_TOWARDS_NEAREST_OBJECT_TYPE";
+	curTemplate->m_uiName = "[Unit] Move unit towards the nearest object of a specific type.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::OBJECT_TYPE;
@@ -3025,7 +3307,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " within ";
 
  	curTemplate = &m_actionTemplates[ScriptAction::TEAM_MOVE_TOWARDS_NEAREST_OBJECT_TYPE];
-	curTemplate->m_name = "[Team] Move team towards the nearest object of a specific type.";
+ 	curTemplate->m_internalName = "TEAM_MOVE_TOWARDS_NEAREST_OBJECT_TYPE";
+	curTemplate->m_uiName = "[Team] Move team towards the nearest object of a specific type.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::OBJECT_TYPE;
@@ -3036,7 +3319,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " within ";
 
  	curTemplate = &m_actionTemplates[ScriptAction::SKIRMISH_ATTACK_NEAREST_GROUP_WITH_VALUE];
-	curTemplate->m_name = "[Skirmish] Team attacks nearest group matching value comparison.";
+ 	curTemplate->m_internalName = "SKIRMISH_ATTACK_NEAREST_GROUP_WITH_VALUE";
+	curTemplate->m_uiName = "[Skirmish] Team attacks nearest group matching value comparison.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::COMPARISON;
@@ -3047,7 +3331,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " ";
 
  	curTemplate = &m_actionTemplates[ScriptAction::SKIRMISH_PERFORM_COMMANDBUTTON_ON_MOST_VALUABLE_OBJECT];
-	curTemplate->m_name = "[Skirmish] Team performs command ability on most valuable object.";
+ 	curTemplate->m_internalName = "SKIRMISH_PERFORM_COMMANDBUTTON_ON_MOST_VALUABLE_OBJECT";
+	curTemplate->m_uiName = "[Skirmish] Team performs command ability on most valuable object.";
 	curTemplate->m_numParameters = 4;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::COMMANDBUTTON_ALL_ABILITIES;
@@ -3061,7 +3346,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[4] = " (true = all valid sources, false = first valid source).";
 
  	curTemplate = &m_actionTemplates[ScriptAction::SKIRMISH_WAIT_FOR_COMMANDBUTTON_AVAILABLE_ALL];
-	curTemplate->m_name = "[Skirmish] Delay a sequential script until the specified command ability is ready - all.";
+ 	curTemplate->m_internalName = "SKIRMISH_WAIT_FOR_COMMANDBUTTON_AVAILABLE_ALL";
+	curTemplate->m_uiName = "[Skirmish] Delay a sequential script until the specified command ability is ready - all.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::TEAM;
@@ -3073,7 +3359,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = " is ready.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::SKIRMISH_WAIT_FOR_COMMANDBUTTON_AVAILABLE_PARTIAL];
-	curTemplate->m_name = "[Skirmish] Delay a sequential script until the specified command ability is ready - partial.";
+ 	curTemplate->m_internalName = "SKIRMISH_WAIT_FOR_COMMANDBUTTON_AVAILABLE_PARTIAL";
+	curTemplate->m_uiName = "[Skirmish] Delay a sequential script until the specified command ability is ready - partial.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::TEAM;
@@ -3085,7 +3372,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = " ready.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::TEAM_SPIN_FOR_FRAMECOUNT];
-	curTemplate->m_name = "[Team] Set to continue current action for some number of frames.";
+ 	curTemplate->m_internalName = "TEAM_SPIN_FOR_FRAMECOUNT";
+	curTemplate->m_uiName = "[Team] Set to continue current action for some number of frames.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::INT;
@@ -3095,7 +3383,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " frames.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::TEAM_ALL_USE_COMMANDBUTTON_ON_NAMED];
-	curTemplate->m_name = "[Team] Use command ability -- all -- named enemy";
+ 	curTemplate->m_internalName = "TEAM_ALL_USE_COMMANDBUTTON_ON_NAMED";
+	curTemplate->m_uiName = "[Team] Use command ability -- all -- named enemy";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::COMMANDBUTTON_ALL_ABILITIES;
@@ -3106,7 +3395,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " on ";
 
  	curTemplate = &m_actionTemplates[ScriptAction::TEAM_ALL_USE_COMMANDBUTTON_ON_NEAREST_ENEMY_UNIT];
-	curTemplate->m_name = "[Team] Use command ability -- all -- nearest enemy unit";
+ 	curTemplate->m_internalName = "TEAM_ALL_USE_COMMANDBUTTON_ON_NEAREST_ENEMY_UNIT";
+	curTemplate->m_uiName = "[Team] Use command ability -- all -- nearest enemy unit";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::COMMANDBUTTON_ALL_ABILITIES;
@@ -3116,7 +3406,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " on nearest enemy unit.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::TEAM_ALL_USE_COMMANDBUTTON_ON_NEAREST_GARRISONED_BUILDING];
-	curTemplate->m_name = "[Team] Use command ability -- all -- nearest enemy garrisoned building.";
+ 	curTemplate->m_internalName = "TEAM_ALL_USE_COMMANDBUTTON_ON_NEAREST_GARRISONED_BUILDING";
+	curTemplate->m_uiName = "[Team] Use command ability -- all -- nearest enemy garrisoned building.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::COMMANDBUTTON_ALL_ABILITIES;
@@ -3126,7 +3417,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " on nearest enemy garrisoned building.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::TEAM_ALL_USE_COMMANDBUTTON_ON_NEAREST_KINDOF];
-	curTemplate->m_name = "[Team] Use command ability -- all -- nearest enemy object with kind of.";
+ 	curTemplate->m_internalName = "TEAM_ALL_USE_COMMANDBUTTON_ON_NEAREST_KINDOF";
+	curTemplate->m_uiName = "[Team] Use command ability -- all -- nearest enemy object with kind of.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::COMMANDBUTTON_ALL_ABILITIES;
@@ -3138,7 +3430,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[4] = ".";
 
  	curTemplate = &m_actionTemplates[ScriptAction::TEAM_ALL_USE_COMMANDBUTTON_ON_NEAREST_ENEMY_BUILDING];
-	curTemplate->m_name = "[Team] Use command ability -- all -- nearest enemy building.";
+ 	curTemplate->m_internalName = "TEAM_ALL_USE_COMMANDBUTTON_ON_NEAREST_ENEMY_BUILDING";
+	curTemplate->m_uiName = "[Team] Use command ability -- all -- nearest enemy building.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::COMMANDBUTTON_ALL_ABILITIES;
@@ -3148,7 +3441,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " on nearest enemy building.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::TEAM_ALL_USE_COMMANDBUTTON_ON_NEAREST_ENEMY_BUILDING_CLASS];
-	curTemplate->m_name = "[Team] Use command ability -- all -- nearest enemy building kindof.";
+ 	curTemplate->m_internalName = "TEAM_ALL_USE_COMMANDBUTTON_ON_NEAREST_ENEMY_BUILDING_CLASS";
+	curTemplate->m_uiName = "[Team] Use command ability -- all -- nearest enemy building kindof.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::COMMANDBUTTON_ALL_ABILITIES;
@@ -3159,7 +3453,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " on nearest enemy building with ";
 
  	curTemplate = &m_actionTemplates[ScriptAction::TEAM_ALL_USE_COMMANDBUTTON_ON_NEAREST_OBJECTTYPE];
-	curTemplate->m_name = "[Team] Use command ability -- all -- nearest object type.";
+ 	curTemplate->m_internalName = "TEAM_ALL_USE_COMMANDBUTTON_ON_NEAREST_OBJECTTYPE";
+	curTemplate->m_uiName = "[Team] Use command ability -- all -- nearest object type.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::COMMANDBUTTON_ALL_ABILITIES;
@@ -3171,7 +3466,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = ".";
 
  	curTemplate = &m_actionTemplates[ScriptAction::TEAM_PARTIAL_USE_COMMANDBUTTON];
-	curTemplate->m_name = "[Team] Use command ability -- partial -- self.";
+ 	curTemplate->m_internalName = "TEAM_PARTIAL_USE_COMMANDBUTTON";
+	curTemplate->m_uiName = "[Team] Use command ability -- partial -- self.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::REAL;
 	curTemplate->m_parameters[1] = Parameter::TEAM;
@@ -3183,7 +3479,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = ".";
 
  	curTemplate = &m_actionTemplates[ScriptAction::TEAM_CAPTURE_NEAREST_UNOWNED_FACTION_UNIT];
-	curTemplate->m_name = "[Team] Capture unowned faction unit -- nearest.";
+ 	curTemplate->m_internalName = "TEAM_CAPTURE_NEAREST_UNOWNED_FACTION_UNIT";
+	curTemplate->m_uiName = "[Team] Capture unowned faction unit -- nearest.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_numUiStrings = 2;
@@ -3191,7 +3488,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " capture the nearest unowned faction unit.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::PLAYER_CREATE_TEAM_FROM_CAPTURED_UNITS];
-	curTemplate->m_name = "[Player] Create team from all captured units.";
+ 	curTemplate->m_internalName = "PLAYER_CREATE_TEAM_FROM_CAPTURED_UNITS";
+	curTemplate->m_uiName = "[Player] Create team from all captured units.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::TEAM;
@@ -3201,7 +3499,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " from units it has captured. (There's nothing quite like being assaulted by your own captured units!)";
 
  	curTemplate = &m_actionTemplates[ScriptAction::TEAM_WAIT_FOR_NOT_CONTAINED_ALL];
-	curTemplate->m_name = "[Team] Delay a sequential script until the team is no longer contained - all";
+ 	curTemplate->m_internalName = "TEAM_WAIT_FOR_NOT_CONTAINED_ALL";
+	curTemplate->m_uiName = "[Team] Delay a sequential script until the team is no longer contained - all";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_numUiStrings = 2;
@@ -3209,7 +3508,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " all delay until they are no longer contained.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::TEAM_WAIT_FOR_NOT_CONTAINED_PARTIAL];
-	curTemplate->m_name = "[Team] Delay a sequential script until the team is no longer contained - partial";
+ 	curTemplate->m_internalName = "TEAM_WAIT_FOR_NOT_CONTAINED_PARTIAL";
+	curTemplate->m_uiName = "[Team] Delay a sequential script until the team is no longer contained - partial";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_numUiStrings = 2;
@@ -3217,7 +3517,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " delay until at least one of them is no longer contained.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_SET_EMOTICON];
-	curTemplate->m_name = "[Team] Set emoticon for duration (-1.0 permanent, otherwise duration in sec).";
+	curTemplate->m_internalName = "TEAM_SET_EMOTICON";
+	curTemplate->m_uiName = "[Team] Set emoticon for duration (-1.0 permanent, otherwise duration in sec).";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::EMOTICON;
@@ -3229,7 +3530,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = " seconds.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_SET_EMOTICON];
-	curTemplate->m_name = "[Unit] Set emoticon for duration (-1.0 permanent, otherwise duration in sec).";
+	curTemplate->m_internalName = "NAMED_SET_EMOTICON";
+	curTemplate->m_uiName = "[Unit] Set emoticon for duration (-1.0 permanent, otherwise duration in sec).";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::EMOTICON;
@@ -3241,7 +3543,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = " seconds.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::OBJECTLIST_ADDOBJECTTYPE];
-	curTemplate->m_name = "[Scripting] Object Type List -- Add Object Type.";
+ 	curTemplate->m_internalName = "OBJECTLIST_ADDOBJECTTYPE";
+	curTemplate->m_uiName = "[Scripting] Object Type List -- Add Object Type.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::OBJECT_TYPE_LIST;
 	curTemplate->m_parameters[1] = Parameter::OBJECT_TYPE;
@@ -3250,7 +3553,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " : add ";
 
  	curTemplate = &m_actionTemplates[ScriptAction::OBJECTLIST_REMOVEOBJECTTYPE];
-	curTemplate->m_name = "[Scripting] Object Type List -- Remove Object Type.";
+ 	curTemplate->m_internalName = "OBJECTLIST_REMOVEOBJECTTYPE";
+	curTemplate->m_uiName = "[Scripting] Object Type List -- Remove Object Type.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::OBJECT_TYPE_LIST;
 	curTemplate->m_parameters[1] = Parameter::OBJECT_TYPE;
@@ -3259,7 +3563,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " : remove ";
 
  	curTemplate = &m_actionTemplates[ScriptAction::MAP_REVEAL_PERMANENTLY_AT_WAYPOINT];
-	curTemplate->m_name = "[Map] Reveal map at waypoint -- permanently.";
+ 	curTemplate->m_internalName = "MAP_REVEAL_PERMANENTLY_AT_WAYPOINT";
+	curTemplate->m_uiName = "[Map] Reveal map at waypoint -- permanently.";
 	curTemplate->m_numParameters = 4;
 	curTemplate->m_parameters[0] = Parameter::WAYPOINT;
 	curTemplate->m_parameters[1] = Parameter::REAL;
@@ -3273,7 +3578,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[4] = ").";
 
  	curTemplate = &m_actionTemplates[ScriptAction::MAP_UNDO_REVEAL_PERMANENTLY_AT_WAYPOINT];
-	curTemplate->m_name = "[Map] Reveal map at waypoint -- undo permanently.";
+ 	curTemplate->m_internalName = "MAP_UNDO_REVEAL_PERMANENTLY_AT_WAYPOINT";
+	curTemplate->m_uiName = "[Map] Reveal map at waypoint -- undo permanently.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::REVEALNAME;
 	curTemplate->m_numUiStrings = 2;
@@ -3281,7 +3587,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " is undone.";
 
  	curTemplate = &m_actionTemplates[ScriptAction::EVA_SET_ENABLED_DISABLED];
-	curTemplate->m_name = "[Scripting] Enable or Disable EVA.";
+ 	curTemplate->m_internalName = "EVA_SET_ENABLED_DISABLED";
+	curTemplate->m_uiName = "[Scripting] Enable or Disable EVA.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::BOOLEAN;
 	curTemplate->m_numUiStrings = 2;
@@ -3289,7 +3596,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " (False to disable.)";
 
  	curTemplate = &m_actionTemplates[ScriptAction::OPTIONS_SET_OCCLUSION_MODE];
-	curTemplate->m_name = "[Scripting] Enable or Disable Occlusion (Drawing Behind Buildings).";
+ 	curTemplate->m_internalName = "OPTIONS_SET_OCCLUSION_MODE";
+	curTemplate->m_uiName = "[Scripting] Enable or Disable Occlusion (Drawing Behind Buildings).";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::BOOLEAN;
 	curTemplate->m_numUiStrings = 2;
@@ -3297,7 +3605,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " (False to disable.)";
 
 	curTemplate = &m_actionTemplates[ScriptAction::OPTIONS_SET_DRAWICON_UI_MODE];
-	curTemplate->m_name = "[Scripting] Enable or Disable Draw-icon UI.";
+	curTemplate->m_internalName = "OPTIONS_SET_DRAWICON_UI_MODE";
+	curTemplate->m_uiName = "[Scripting] Enable or Disable Draw-icon UI.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::BOOLEAN;
 	curTemplate->m_numUiStrings = 2;
@@ -3305,7 +3614,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " (False to disable.)";
 
 	curTemplate = &m_actionTemplates[ScriptAction::OPTIONS_SET_PARTICLE_CAP_MODE];
-	curTemplate->m_name = "[Scripting] Enable or Disable Particle Cap.";
+	curTemplate->m_internalName = "OPTIONS_SET_PARTICLE_CAP_MODE";
+	curTemplate->m_uiName = "[Scripting] Enable or Disable Particle Cap.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::BOOLEAN;
 	curTemplate->m_numUiStrings = 2;
@@ -3313,7 +3623,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " (False to disable.)";
 
 	curTemplate = &m_actionTemplates[ScriptAction::UNIT_AFFECT_OBJECT_PANEL_FLAGS];
-	curTemplate->m_name = "[Unit] Affect flags set on object panel.";
+	curTemplate->m_internalName = "UNIT_AFFECT_OBJECT_PANEL_FLAGS";
+	curTemplate->m_uiName = "[Unit] Affect flags set on object panel.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::OBJECT_PANEL_FLAG;
@@ -3325,7 +3636,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = ".";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_AFFECT_OBJECT_PANEL_FLAGS];
-	curTemplate->m_name = "[Team] Affect flags set on object panel - all.";
+	curTemplate->m_internalName = "TEAM_AFFECT_OBJECT_PANEL_FLAGS";
+	curTemplate->m_uiName = "[Team] Affect flags set on object panel - all.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::OBJECT_PANEL_FLAG;
@@ -3337,7 +3649,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = ".";
 
 	curTemplate = &m_actionTemplates[ScriptAction::PLAYER_SELECT_SKILLSET];
-	curTemplate->m_name = "[Player] Set the skillset for a computer player.";
+	curTemplate->m_internalName = "PLAYER_SELECT_SKILLSET";
+	curTemplate->m_uiName = "[Player] Set the skillset for a computer player.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::INT;
@@ -3347,7 +3660,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " (1-5).";
 
 	curTemplate = &m_actionTemplates[ScriptAction::SCRIPTING_OVERRIDE_HULK_LIFETIME ];
-	curTemplate->m_name = "[Scripting] Hulk set override lifetime.";
+	curTemplate->m_internalName = "SCRIPTING_OVERRIDE_HULK_LIFETIME";
+	curTemplate->m_uiName = "[Scripting] Hulk set override lifetime.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::REAL;
 	curTemplate->m_numUiStrings = 2;
@@ -3355,7 +3669,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " seconds. Negative value reverts to normal behavior.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_FACE_NAMED];
-	curTemplate->m_name = "[Unit] Set unit to face another unit.";
+	curTemplate->m_internalName = "NAMED_FACE_NAMED";
+	curTemplate->m_uiName = "[Unit] Set unit to face another unit.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::UNIT;
@@ -3364,7 +3679,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " begin facing ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::NAMED_FACE_WAYPOINT];
-	curTemplate->m_name = "[Unit] Set unit to face a waypoint.";
+	curTemplate->m_internalName = "NAMED_FACE_WAYPOINT";
+	curTemplate->m_uiName = "[Unit] Set unit to face a waypoint.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::WAYPOINT;
@@ -3373,7 +3689,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " begin facing ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_FACE_NAMED];
-	curTemplate->m_name = "[Team] Set team to face another unit.";
+	curTemplate->m_internalName = "TEAM_FACE_NAMED";
+	curTemplate->m_uiName = "[Team] Set team to face another unit.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::UNIT;
@@ -3382,7 +3699,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " begin facing ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_FACE_WAYPOINT];
-	curTemplate->m_name = "[Team] Set team to face a waypoint.";
+	curTemplate->m_internalName = "TEAM_FACE_WAYPOINT";
+	curTemplate->m_uiName = "[Team] Set team to face a waypoint.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::WAYPOINT;
@@ -3391,7 +3709,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " begin facing ";
 
 	curTemplate = &m_actionTemplates[ScriptAction::COMMANDBAR_REMOVE_BUTTON_OBJECTTYPE];
-	curTemplate->m_name = "[Scripting] Remove a command button from an object type.";
+	curTemplate->m_internalName = "COMMANDBAR_REMOVE_BUTTON_OBJECTTYPE";
+	curTemplate->m_uiName = "[Scripting] Remove a command button from an object type.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::COMMAND_BUTTON;
 	curTemplate->m_parameters[1] = Parameter::OBJECT_TYPE;
@@ -3401,7 +3720,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
 	curTemplate = &m_actionTemplates[ScriptAction::COMMANDBAR_ADD_BUTTON_OBJECTTYPE_SLOT];
-	curTemplate->m_name = "[Scripting] Add a command button to an object type.";
+	curTemplate->m_internalName = "COMMANDBAR_ADD_BUTTON_OBJECTTYPE_SLOT";
+	curTemplate->m_uiName = "[Scripting] Add a command button to an object type.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::COMMAND_BUTTON;
 	curTemplate->m_parameters[1] = Parameter::OBJECT_TYPE;
@@ -3413,7 +3733,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = " (1-12).";
 
 	curTemplate = &m_actionTemplates[ScriptAction::UNIT_SPAWN_NAMED_LOCATION_ORIENTATION];
-	curTemplate->m_name = "[Unit] Spawn -- named unit on a team at a position with an orientation.";
+	curTemplate->m_internalName = "UNIT_SPAWN_NAMED_LOCATION_ORIENTATION";
+	curTemplate->m_uiName = "[Unit] Spawn -- named unit on a team at a position with an orientation.";
 	curTemplate->m_numParameters = 5;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::OBJECT_TYPE;
@@ -3429,7 +3750,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[5] = " .";
 
 	curTemplate = &m_actionTemplates[ScriptAction::PLAYER_AFFECT_RECEIVING_EXPERIENCE];
-	curTemplate->m_name = "[Player] Change the modifier to generals experience that a player receives.";
+	curTemplate->m_internalName = "PLAYER_AFFECT_RECEIVING_EXPERIENCE";
+	curTemplate->m_uiName = "[Player] Change the modifier to generals experience that a player receives.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::REAL;
@@ -3439,7 +3761,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " times the usual rate (0.0 for no gain, 1.0 for normal rate)";
 
 	curTemplate = &m_actionTemplates[ScriptAction::SOUND_SET_VOLUME];
-	curTemplate->m_name = "[Multimedia] Set the current sound volume.";
+	curTemplate->m_internalName = "SOUND_SET_VOLUME";
+	curTemplate->m_uiName = "[Multimedia] Set the current sound volume.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::REAL;
 	curTemplate->m_numUiStrings = 2;
@@ -3447,7 +3770,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = "%. (0-100)";
 
 	curTemplate = &m_actionTemplates[ScriptAction::SPEECH_SET_VOLUME];
-	curTemplate->m_name = "[Multimedia] Set the current speech volume.";
+	curTemplate->m_internalName = "SPEECH_SET_VOLUME";
+	curTemplate->m_uiName = "[Multimedia] Set the current speech volume.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::REAL;
 	curTemplate->m_numUiStrings = 2;
@@ -3455,7 +3779,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = "%. (0-100)";
 
 	curTemplate = &m_actionTemplates[ScriptAction::OBJECT_ALLOW_BONUSES];
-	curTemplate->m_name = "[Map] Adjust Object Bonuses based on difficulty.";
+	curTemplate->m_internalName = "OBJECT_ALLOW_BONUSES";
+	curTemplate->m_uiName = "[Map] Adjust Object Bonuses based on difficulty.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::BOOLEAN;
 	curTemplate->m_numUiStrings = 2;
@@ -3463,7 +3788,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " (true to enable, false to disable).";
 
 	curTemplate = &m_actionTemplates[ScriptAction::TEAM_GUARD_IN_TUNNEL_NETWORK];
-	curTemplate->m_name = "[Team] Set to guard - from inside tunnel network.";
+	curTemplate->m_internalName = "TEAM_GUARD_IN_TUNNEL_NETWORK";
+	curTemplate->m_uiName = "[Team] Set to guard - from inside tunnel network.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_numUiStrings = 2;
@@ -3471,25 +3797,29 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " Enter and guard from tunnel network.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::LOCALDEFEAT];
-	curTemplate->m_name = "[Multiplayer] Announce local defeat.";
+	curTemplate->m_internalName = "LOCALDEFEAT";
+	curTemplate->m_uiName = "[Multiplayer] Announce local defeat.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Show 'Game Over' window";
 
 	curTemplate = &m_actionTemplates[ScriptAction::VICTORY];
-	curTemplate->m_name = "[Multiplayer] Announce victory.";
+	curTemplate->m_internalName = "VICTORY";
+	curTemplate->m_uiName = "[Multiplayer] Announce victory.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Show 'Victorious' window and end game";
 
 	curTemplate = &m_actionTemplates[ScriptAction::DEFEAT];
-	curTemplate->m_name = "[Multiplayer] Announce defeat.";
+	curTemplate->m_internalName = "DEFEAT";
+	curTemplate->m_uiName = "[Multiplayer] Announce defeat.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Show 'Defeated' window and end game";
 
 	curTemplate = &m_actionTemplates[ScriptAction::RESIZE_VIEW_GUARDBAND];
-	curTemplate->m_name = "[Map] Resize view guardband.";
+	curTemplate->m_internalName = "RESIZE_VIEW_GUARDBAND";
+	curTemplate->m_uiName = "[Map] Resize view guardband.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::REAL;
 	curTemplate->m_parameters[1] = Parameter::REAL;
@@ -3499,13 +3829,15 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ") Width then height, in world units.";
 
 	curTemplate = &m_actionTemplates[ScriptAction::DELETE_ALL_UNMANNED];
-	curTemplate->m_name = "[Scripting] Delete all unmanned (sniped) vehicles.";
+	curTemplate->m_internalName = "DELETE_ALL_UNMANNED";
+	curTemplate->m_uiName = "[Scripting] Delete all unmanned (sniped) vehicles.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Delete all unmanned (sniped) vehicles." ;
 
 	curTemplate = &m_actionTemplates[ScriptAction::CHOOSE_VICTIM_ALWAYS_USES_NORMAL];
-	curTemplate->m_name = "[Map] Force ChooseVictim to ignore game difficulty and always use Normal setting.";
+	curTemplate->m_internalName = "CHOOSE_VICTIM_ALWAYS_USES_NORMAL";
+	curTemplate->m_uiName = "[Map] Force ChooseVictim to ignore game difficulty and always use Normal setting.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::BOOLEAN;
 	curTemplate->m_numUiStrings = 2;
@@ -3524,13 +3856,15 @@ void ScriptEngine::init()
 
 	// Set up condition templates.
 	curTemplate = &m_conditionTemplates[Condition::CONDITION_FALSE];
-	curTemplate->m_name = "[Scripting] False.";
+	curTemplate->m_internalName = "CONDITION_FALSE";
+	curTemplate->m_uiName = "[Scripting] False.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "False.";
 
 	curTemplate = &m_conditionTemplates[Condition::COUNTER];
-	curTemplate->m_name = "[Scripting] Counter compared to a value.";
+	curTemplate->m_internalName = "COUNTER";
+	curTemplate->m_uiName = "[Scripting] Counter compared to a value.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::COUNTER;
 	curTemplate->m_parameters[1] = Parameter::COMPARISON;
@@ -3541,7 +3875,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " ";
 
 	curTemplate = &m_conditionTemplates[Condition::UNIT_HEALTH];
-	curTemplate->m_name = "[Unit] Unit health % compared to a value.";
+	curTemplate->m_internalName = "UNIT_HEALTH";
+	curTemplate->m_uiName = "[Unit] Unit health % compared to a value.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::COMPARISON;
@@ -3553,7 +3888,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = " percent.";
 
 	curTemplate = &m_conditionTemplates[Condition::FLAG];
-	curTemplate->m_name = "[Scripting] Flag compared to a value.";
+	curTemplate->m_internalName = "FLAG";
+	curTemplate->m_uiName = "[Scripting] Flag compared to a value.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::FLAG;
 	curTemplate->m_parameters[1] = Parameter::BOOLEAN;
@@ -3562,7 +3898,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " IS ";
 
 	curTemplate = &m_conditionTemplates[Condition::TEAM_STATE_IS];
-	curTemplate->m_name = "[Team] Team state is.";
+	curTemplate->m_internalName = "TEAM_STATE_IS";
+	curTemplate->m_uiName = "[Team] Team state is.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::TEAM_STATE;
@@ -3571,7 +3908,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " state IS ";
 
 	curTemplate = &m_conditionTemplates[Condition::TEAM_STATE_IS_NOT];
-	curTemplate->m_name = "[Team] Team state is not.";
+	curTemplate->m_internalName = "TEAM_STATE_IS_NOT";
+	curTemplate->m_uiName = "[Team] Team state is not.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::TEAM_STATE;
@@ -3580,13 +3918,15 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " state IS NOT ";
 
 	curTemplate = &m_conditionTemplates[Condition::CONDITION_TRUE];
-	curTemplate->m_name = "[Scripting] True.";
+	curTemplate->m_internalName = "CONDITION_TRUE";
+	curTemplate->m_uiName = "[Scripting] True.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "True.";
 
 	curTemplate = &m_conditionTemplates[Condition::TIMER_EXPIRED];
-	curTemplate->m_name = "[Scripting] Timer expired.";
+	curTemplate->m_internalName = "TIMER_EXPIRED";
+	curTemplate->m_uiName = "[Scripting] Timer expired.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::COUNTER;
 	curTemplate->m_numUiStrings = 2;
@@ -3594,7 +3934,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " has expired.";
 
 	curTemplate = &m_conditionTemplates[Condition::PLAYER_ALL_DESTROYED];
-	curTemplate->m_name = "[Player] All destroyed.";
+	curTemplate->m_internalName = "PLAYER_ALL_DESTROYED";
+	curTemplate->m_uiName = "[Player] All destroyed.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_numUiStrings = 2;
@@ -3602,7 +3943,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " has been destroyed.";
 
 	curTemplate = &m_conditionTemplates[Condition::PLAYER_ALL_BUILDFACILITIES_DESTROYED];
-	curTemplate->m_name = "[Player] All factories destroyed.";
+	curTemplate->m_internalName = "PLAYER_ALL_BUILDFACILITIES_DESTROYED";
+	curTemplate->m_uiName = "[Player] All factories destroyed.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_numUiStrings = 2;
@@ -3611,7 +3953,8 @@ void ScriptEngine::init()
 
 
 	curTemplate = &m_conditionTemplates[Condition::TEAM_INSIDE_AREA_PARTIALLY];
-	curTemplate->m_name = "[Team] Team has units in an area.";
+	curTemplate->m_internalName = "TEAM_INSIDE_AREA_PARTIALLY";
+	curTemplate->m_uiName = "[Team] Team has units in an area.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::TRIGGER_AREA;
@@ -3623,7 +3966,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = ").";
 
 	curTemplate = &m_conditionTemplates[Condition::NAMED_INSIDE_AREA];
-	curTemplate->m_name = "[Unit] Unit entered area.";
+	curTemplate->m_internalName = "NAMED_INSIDE_AREA";
+	curTemplate->m_uiName = "[Unit] Unit entered area.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::TRIGGER_AREA;
@@ -3635,7 +3979,8 @@ void ScriptEngine::init()
 
 
 	curTemplate = &m_conditionTemplates[Condition::TEAM_DESTROYED];
-	curTemplate->m_name = "[Team] Team is destroyed.";
+	curTemplate->m_internalName = "TEAM_DESTROYED";
+	curTemplate->m_uiName = "[Team] Team is destroyed.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_numUiStrings = 2;
@@ -3643,7 +3988,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " has been destroyed.";
 
 	curTemplate = &m_conditionTemplates[Condition::NAMED_DESTROYED];
-	curTemplate->m_name = "[Unit] Unit is destroyed.";
+	curTemplate->m_internalName = "NAMED_DESTROYED";
+	curTemplate->m_uiName = "[Unit] Unit is destroyed.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_numUiStrings = 2;
@@ -3651,7 +3997,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " has been destroyed.";
 
 	curTemplate = &m_conditionTemplates[Condition::NAMED_DYING];
-	curTemplate->m_name = "[Unit] Unit is dying.";
+	curTemplate->m_internalName = "NAMED_DYING";
+	curTemplate->m_uiName = "[Unit] Unit is dying.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_numUiStrings = 2;
@@ -3659,7 +4006,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " has been killed, but still on screen.";
 
 	curTemplate = &m_conditionTemplates[Condition::NAMED_TOTALLY_DEAD];
-	curTemplate->m_name = "[Unit] Unit is finished dying.";
+	curTemplate->m_internalName = "NAMED_TOTALLY_DEAD";
+	curTemplate->m_uiName = "[Unit] Unit is finished dying.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_numUiStrings = 2;
@@ -3667,7 +4015,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " has been killed, and is finished dying.";
 
 	curTemplate = &m_conditionTemplates[Condition::BRIDGE_BROKEN];
-	curTemplate->m_name = "[Unit] Bridge is broken.";
+	curTemplate->m_internalName = "BRIDGE_BROKEN";
+	curTemplate->m_uiName = "[Unit] Bridge is broken.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::BRIDGE;
 	curTemplate->m_numUiStrings = 2;
@@ -3675,7 +4024,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " has been broken.";
 
 	curTemplate = &m_conditionTemplates[Condition::BRIDGE_REPAIRED];
-	curTemplate->m_name = "[Unit] Bridge is repaired.";
+	curTemplate->m_internalName = "BRIDGE_REPAIRED";
+	curTemplate->m_uiName = "[Unit] Bridge is repaired.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::BRIDGE;
 	curTemplate->m_numUiStrings = 2;
@@ -3683,7 +4033,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " has been repaired.";
 
 	curTemplate = &m_conditionTemplates[Condition::NAMED_NOT_DESTROYED];
-	curTemplate->m_name = "[Unit] Unit exists and is alive.";
+	curTemplate->m_internalName = "NAMED_NOT_DESTROYED";
+	curTemplate->m_uiName = "[Unit] Unit exists and is alive.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_numUiStrings = 2;
@@ -3691,7 +4042,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " exists and is alive.";
 
 	curTemplate = &m_conditionTemplates[Condition::TEAM_HAS_UNITS];
-	curTemplate->m_name = "[Team] Team has units.";
+	curTemplate->m_internalName = "TEAM_HAS_UNITS";
+	curTemplate->m_uiName = "[Team] Team has units.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_numUiStrings = 2;
@@ -3699,13 +4051,15 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " has one or more units.";
 
 	curTemplate = &m_conditionTemplates[Condition::CAMERA_MOVEMENT_FINISHED];
-	curTemplate->m_name = "[Camera] Camera movement finished.";
+	curTemplate->m_internalName = "CAMERA_MOVEMENT_FINISHED";
+	curTemplate->m_uiName = "[Camera] Camera movement finished.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "The camera movement has finished.";
 
 	curTemplate = &m_conditionTemplates[Condition::NAMED_INSIDE_AREA];
-	curTemplate->m_name = "[Unit] Unit inside an area.";
+	curTemplate->m_internalName = "NAMED_INSIDE_AREA";
+	curTemplate->m_uiName = "[Unit] Unit inside an area.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::TRIGGER_AREA;
@@ -3714,7 +4068,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " is inside ";
 
 	curTemplate = &m_conditionTemplates[Condition::NAMED_OUTSIDE_AREA];
-	curTemplate->m_name = "[Unit] Unit outside an area.";
+	curTemplate->m_internalName = "NAMED_OUTSIDE_AREA";
+	curTemplate->m_uiName = "[Unit] Unit outside an area.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::TRIGGER_AREA;
@@ -3723,7 +4078,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " is outside ";
 
 	curTemplate = &m_conditionTemplates[Condition::TEAM_INSIDE_AREA_ENTIRELY];
-	curTemplate->m_name = "[Team] Team completely inside an area.";
+	curTemplate->m_internalName = "TEAM_INSIDE_AREA_ENTIRELY";
+	curTemplate->m_uiName = "[Team] Team completely inside an area.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::TRIGGER_AREA;
@@ -3735,7 +4091,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = ").";
 
 	curTemplate = &m_conditionTemplates[Condition::TEAM_OUTSIDE_AREA_ENTIRELY];
-	curTemplate->m_name = "[Team] Team is completely outside an area.";
+	curTemplate->m_internalName = "TEAM_OUTSIDE_AREA_ENTIRELY";
+	curTemplate->m_uiName = "[Team] Team is completely outside an area.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::TRIGGER_AREA;
@@ -3747,7 +4104,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = ").";
 
 	curTemplate = &m_conditionTemplates[Condition::NAMED_ATTACKED_BY_OBJECTTYPE];
-	curTemplate->m_name = "[Unit] Unit is attacked by a specific unit type.";
+	curTemplate->m_internalName = "NAMED_ATTACKED_BY_OBJECTTYPE";
+	curTemplate->m_uiName = "[Unit] Unit is attacked by a specific unit type.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::OBJECT_TYPE;
@@ -3756,7 +4114,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " has been attacked by a(n) ";
 
 	curTemplate = &m_conditionTemplates[Condition::TEAM_ATTACKED_BY_OBJECTTYPE];
-	curTemplate->m_name = "[Team] Team is attacked by a specific unit type.";
+	curTemplate->m_internalName = "TEAM_ATTACKED_BY_OBJECTTYPE";
+	curTemplate->m_uiName = "[Team] Team is attacked by a specific unit type.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::OBJECT_TYPE;
@@ -3765,7 +4124,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " has been attacked by a(n) ";
 
 	curTemplate = &m_conditionTemplates[Condition::NAMED_ATTACKED_BY_PLAYER];
-	curTemplate->m_name = "[Unit] Unit has been attacked by a player.";
+	curTemplate->m_internalName = "NAMED_ATTACKED_BY_PLAYER";
+	curTemplate->m_uiName = "[Unit] Unit has been attacked by a player.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::SIDE;
@@ -3774,7 +4134,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " has been attacked by ";
 
 	curTemplate = &m_conditionTemplates[Condition::TEAM_ATTACKED_BY_PLAYER];
-	curTemplate->m_name = "[Team] Team has been attacked by a player.";
+	curTemplate->m_internalName = "TEAM_ATTACKED_BY_PLAYER";
+	curTemplate->m_uiName = "[Team] Team has been attacked by a player.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::SIDE;
@@ -3783,7 +4144,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " has been attacked by ";
 
 	curTemplate = &m_conditionTemplates[Condition::BUILT_BY_PLAYER];
-	curTemplate->m_name = "[Player] Player has built an object type.";
+	curTemplate->m_internalName = "BUILT_BY_PLAYER";
+	curTemplate->m_uiName = "[Player] Player has built an object type.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::OBJECT_TYPE;
 	curTemplate->m_parameters[1] = Parameter::SIDE;
@@ -3792,7 +4154,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " has been built by ";
 
 	curTemplate = &m_conditionTemplates[Condition::NAMED_CREATED];
-	curTemplate->m_name = "[Unit] Unit has been created.";
+	curTemplate->m_internalName = "NAMED_CREATED";
+	curTemplate->m_uiName = "[Unit] Unit has been created.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_numUiStrings = 2;
@@ -3800,7 +4163,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " has been created.";
 
 	curTemplate = &m_conditionTemplates[Condition::TEAM_CREATED];
-	curTemplate->m_name = "[Team] Team has been created.";
+	curTemplate->m_internalName = "TEAM_CREATED";
+	curTemplate->m_uiName = "[Team] Team has been created.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_numUiStrings = 2;
@@ -3808,7 +4172,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " has been created.";
 
 	curTemplate = &m_conditionTemplates[Condition::PLAYER_HAS_CREDITS];
-	curTemplate->m_name = "[Player] Player has (comparison) to a number of credits.";
+	curTemplate->m_internalName = "PLAYER_HAS_CREDITS";
+	curTemplate->m_uiName = "[Player] Player has (comparison) to a number of credits.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::INT;
 	curTemplate->m_parameters[1] = Parameter::COMPARISON;
@@ -3819,7 +4184,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " the number of credits possessed by ";
 
 	curTemplate = &m_conditionTemplates[Condition::NAMED_DISCOVERED];
-	curTemplate->m_name = "[Player] Player has discovered a specific unit.";
+	curTemplate->m_internalName = "NAMED_DISCOVERED";
+	curTemplate->m_uiName = "[Player] Player has discovered a specific unit.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::SIDE;
@@ -3828,7 +4194,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " has been discovered by ";
 
 	curTemplate = &m_conditionTemplates[Condition::NAMED_BUILDING_IS_EMPTY];
-	curTemplate->m_name = "[Unit] A specific building is empty.";
+	curTemplate->m_internalName = "NAMED_BUILDING_IS_EMPTY";
+	curTemplate->m_uiName = "[Unit] A specific building is empty.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
  	curTemplate->m_numUiStrings = 2;
@@ -3836,7 +4203,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " is empty.";
 
 	curTemplate = &m_conditionTemplates[Condition::BUILDING_ENTERED_BY_PLAYER];
-	curTemplate->m_name = "[Player] Player has entered a specific building.";
+	curTemplate->m_internalName = "BUILDING_ENTERED_BY_PLAYER";
+	curTemplate->m_uiName = "[Player] Player has entered a specific building.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::UNIT;
@@ -3845,7 +4213,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " has entered building named ";
 
 	curTemplate = &m_conditionTemplates[Condition::ENEMY_SIGHTED];
-	curTemplate->m_name = "[Unit] Unit has sighted a(n) friendly/neutral/enemy unit belonging to a side.";
+	curTemplate->m_internalName = "ENEMY_SIGHTED";
+	curTemplate->m_uiName = "[Unit] Unit has sighted a(n) friendly/neutral/enemy unit belonging to a side.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::RELATION;
@@ -3857,7 +4226,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = ".";
 
 	curTemplate = &m_conditionTemplates[Condition::TYPE_SIGHTED];
-	curTemplate->m_name = "[Unit] Unit has sighted a type of unit belonging to a side.";
+	curTemplate->m_internalName = "TYPE_SIGHTED";
+	curTemplate->m_uiName = "[Unit] Unit has sighted a type of unit belonging to a side.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::OBJECT_TYPE;
@@ -3869,7 +4239,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = ".";
 
 	curTemplate = &m_conditionTemplates[Condition::TEAM_DISCOVERED];
-	curTemplate->m_name = "[Player] Player has discovered a team.";
+	curTemplate->m_internalName = "TEAM_DISCOVERED";
+	curTemplate->m_uiName = "[Player] Player has discovered a team.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::SIDE;
@@ -3878,7 +4249,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " has been discovered by ";
 
 	curTemplate = &m_conditionTemplates[Condition::MISSION_ATTEMPTS];
-	curTemplate->m_name = "[Player] Player has attempted the mission a number of times.";
+	curTemplate->m_internalName = "MISSION_ATTEMPTS";
+	curTemplate->m_uiName = "[Player] Player has attempted the mission a number of times.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::COMPARISON;
@@ -3890,7 +4262,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = " times.";
 
 	curTemplate = &m_conditionTemplates[Condition::NAMED_OWNED_BY_PLAYER];
-	curTemplate->m_name = "[Player] Player owns the specific Unit.";
+	curTemplate->m_internalName = "NAMED_OWNED_BY_PLAYER";
+	curTemplate->m_uiName = "[Player] Player owns the specific Unit.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::SIDE;
@@ -3899,7 +4272,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " is owned by ";
 
 	curTemplate = &m_conditionTemplates[Condition::TEAM_OWNED_BY_PLAYER];
-	curTemplate->m_name = "[Player] Player owns a specific team.";
+	curTemplate->m_internalName = "TEAM_OWNED_BY_PLAYER";
+	curTemplate->m_uiName = "[Player] Player owns a specific team.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::SIDE;
@@ -3908,7 +4282,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " is owned by ";
 
 	curTemplate = &m_conditionTemplates[Condition::PLAYER_HAS_N_OR_FEWER_BUILDINGS];
-	curTemplate->m_name = "[Player] Player currently owns N or fewer buildings.";
+	curTemplate->m_internalName = "PLAYER_HAS_N_OR_FEWER_BUILDINGS";
+	curTemplate->m_uiName = "[Player] Player currently owns N or fewer buildings.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::INT;
@@ -3918,7 +4293,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " or fewer buildings.";
 
 	curTemplate = &m_conditionTemplates[Condition::PLAYER_HAS_N_OR_FEWER_FACTION_BUILDINGS];
-	curTemplate->m_name = "[Player] Player currently owns N or fewer faction buildings.";
+	curTemplate->m_internalName = "PLAYER_HAS_N_OR_FEWER_FACTION_BUILDINGS";
+	curTemplate->m_uiName = "[Player] Player currently owns N or fewer faction buildings.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::INT;
@@ -3928,7 +4304,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " or fewer faction buildings.";
 
 	curTemplate = &m_conditionTemplates[Condition::PLAYER_HAS_POWER];
-	curTemplate->m_name = "[Player] Player's base currently has power.";
+	curTemplate->m_internalName = "PLAYER_HAS_POWER";
+	curTemplate->m_uiName = "[Player] Player's base currently has power.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_numUiStrings = 2;
@@ -3936,7 +4313,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " buildings are powered.";
 
 	curTemplate = &m_conditionTemplates[Condition::PLAYER_HAS_NO_POWER];
-	curTemplate->m_name = "[Player] Player's base currently has no power.";
+	curTemplate->m_internalName = "PLAYER_HAS_NO_POWER";
+	curTemplate->m_uiName = "[Player] Player's base currently has no power.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_numUiStrings = 2;
@@ -3944,7 +4322,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " buildings are not powered.";
 
 	curTemplate = &m_conditionTemplates[Condition::NAMED_REACHED_WAYPOINTS_END];
-	curTemplate->m_name = "[Unit] Unit has reached the end of a specific waypoint path.";
+	curTemplate->m_internalName = "NAMED_REACHED_WAYPOINTS_END";
+	curTemplate->m_uiName = "[Unit] Unit has reached the end of a specific waypoint path.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::WAYPOINT_PATH;
@@ -3953,7 +4332,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " has reached the end of ";
 
 	curTemplate = &m_conditionTemplates[Condition::TEAM_REACHED_WAYPOINTS_END];
-	curTemplate->m_name = "[Team] Team has reached the end of a specific waypoint path.";
+	curTemplate->m_internalName = "TEAM_REACHED_WAYPOINTS_END";
+	curTemplate->m_uiName = "[Team] Team has reached the end of a specific waypoint path.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::WAYPOINT_PATH;
@@ -3962,7 +4342,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " has reached the end of ";
 
 	curTemplate = &m_conditionTemplates[Condition::NAMED_SELECTED];
-	curTemplate->m_name = "[Unit] Unit currently selected.";
+	curTemplate->m_internalName = "NAMED_SELECTED";
+	curTemplate->m_uiName = "[Unit] Unit currently selected.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_numUiStrings = 2;
@@ -3970,7 +4351,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " is currently selected.";
 
 	curTemplate = &m_conditionTemplates[Condition::NAMED_ENTERED_AREA];
-	curTemplate->m_name = "[Unit] Unit enters an area.";
+	curTemplate->m_internalName = "NAMED_ENTERED_AREA";
+	curTemplate->m_uiName = "[Unit] Unit enters an area.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::TRIGGER_AREA;
@@ -3979,7 +4361,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " enters ";
 
 	curTemplate = &m_conditionTemplates[Condition::NAMED_EXITED_AREA];
-	curTemplate->m_name = "[Unit] Unit exits an area.";
+	curTemplate->m_internalName = "NAMED_EXITED_AREA";
+	curTemplate->m_uiName = "[Unit] Unit exits an area.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::TRIGGER_AREA;
@@ -3988,7 +4371,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " exits ";
 
 	curTemplate = &m_conditionTemplates[Condition::TEAM_ENTERED_AREA_ENTIRELY];
-	curTemplate->m_name = "[Team] Team entirely enters an area.";
+	curTemplate->m_internalName = "TEAM_ENTERED_AREA_ENTIRELY";
+	curTemplate->m_uiName = "[Team] Team entirely enters an area.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::TRIGGER_AREA;
@@ -4002,7 +4386,8 @@ void ScriptEngine::init()
 
 
 	curTemplate = &m_conditionTemplates[Condition::TEAM_ENTERED_AREA_PARTIALLY];
-	curTemplate->m_name = "[Team] One unit enters an area.";
+	curTemplate->m_internalName = "TEAM_ENTERED_AREA_PARTIALLY";
+	curTemplate->m_uiName = "[Team] One unit enters an area.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::TRIGGER_AREA;
@@ -4014,7 +4399,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = ").";
 
 	curTemplate = &m_conditionTemplates[Condition::TEAM_EXITED_AREA_ENTIRELY];
-	curTemplate->m_name = "[Team] Team entirely exits an area.";
+	curTemplate->m_internalName = "TEAM_EXITED_AREA_ENTIRELY";
+	curTemplate->m_uiName = "[Team] Team entirely exits an area.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::TRIGGER_AREA;
@@ -4026,7 +4412,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = ").";
 
 	curTemplate = &m_conditionTemplates[Condition::TEAM_EXITED_AREA_PARTIALLY];
-	curTemplate->m_name = "[Team] One unit exits an area.";
+	curTemplate->m_internalName = "TEAM_EXITED_AREA_PARTIALLY";
+	curTemplate->m_uiName = "[Team] One unit exits an area.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::TRIGGER_AREA;
@@ -4038,25 +4425,29 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = ").";
 
 	curTemplate = &m_conditionTemplates[Condition::MULTIPLAYER_ALLIED_VICTORY];
-	curTemplate->m_name = "[Multiplayer] Multiplayer allied victory.";
+	curTemplate->m_internalName = "MULTIPLAYER_ALLIED_VICTORY";
+	curTemplate->m_uiName = "[Multiplayer] Multiplayer allied victory.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "The multiplayer game has ended in victory for the local player and his allies.";
 
 	curTemplate = &m_conditionTemplates[Condition::MULTIPLAYER_ALLIED_DEFEAT];
-	curTemplate->m_name = "[Multiplayer] Multiplayer allied defeat.";
+	curTemplate->m_internalName = "MULTIPLAYER_ALLIED_DEFEAT";
+	curTemplate->m_uiName = "[Multiplayer] Multiplayer allied defeat.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "The multiplayer game has ended in defeat for the local player and his allies.";
 
 	curTemplate = &m_conditionTemplates[Condition::MULTIPLAYER_PLAYER_DEFEAT];
-	curTemplate->m_name = "[Multiplayer] Multiplayer local player defeat check.";
+	curTemplate->m_internalName = "MULTIPLAYER_PLAYER_DEFEAT";
+	curTemplate->m_uiName = "[Multiplayer] Multiplayer local player defeat check.";
 	curTemplate->m_numParameters = 0;
 	curTemplate->m_numUiStrings = 1;
 	curTemplate->m_uiStrings[0] = "Everything belonging to the local player has been destroyed, but his allies may or may not have been defeated.";
 
 	curTemplate = &m_conditionTemplates[Condition::HAS_FINISHED_VIDEO];
-	curTemplate->m_name = "[Multimedia] Video has completed playing.";
+	curTemplate->m_internalName = "HAS_FINISHED_VIDEO";
+	curTemplate->m_uiName = "[Multimedia] Video has completed playing.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::MOVIE;
 	curTemplate->m_numUiStrings = 2;
@@ -4064,7 +4455,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " has completed playing.";
 
 	curTemplate = &m_conditionTemplates[Condition::HAS_FINISHED_SPEECH];
-	curTemplate->m_name = "[Multimedia] Speech has completed playing.";
+	curTemplate->m_internalName = "HAS_FINISHED_SPEECH";
+	curTemplate->m_uiName = "[Multimedia] Speech has completed playing.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::DIALOG;
 	curTemplate->m_numUiStrings = 2;
@@ -4072,7 +4464,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " has completed playing.";
 
 	curTemplate = &m_conditionTemplates[Condition::HAS_FINISHED_AUDIO];
-	curTemplate->m_name = "[Multimedia] Sound has completed playing.";
+	curTemplate->m_internalName = "HAS_FINISHED_AUDIO";
+	curTemplate->m_uiName = "[Multimedia] Sound has completed playing.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::SOUND;
 	curTemplate->m_numUiStrings = 2;
@@ -4080,7 +4473,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " has completed playing.";
 
 	curTemplate = &m_conditionTemplates[Condition::PLAYER_TRIGGERED_SPECIAL_POWER];
-	curTemplate->m_name = "[Player] Player starts using a special power.";
+	curTemplate->m_internalName = "PLAYER_TRIGGERED_SPECIAL_POWER";
+	curTemplate->m_uiName = "[Player] Player starts using a special power.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::SPECIAL_POWER;
@@ -4090,7 +4484,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
 	curTemplate = &m_conditionTemplates[Condition::PLAYER_TRIGGERED_SPECIAL_POWER_FROM_NAMED];
-	curTemplate->m_name = "[Player] Player start using a special power from a named unit.";
+	curTemplate->m_internalName = "PLAYER_TRIGGERED_SPECIAL_POWER_FROM_NAMED";
+	curTemplate->m_uiName = "[Player] Player start using a special power from a named unit.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::SPECIAL_POWER;
@@ -4102,7 +4497,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = ".";
 
 	curTemplate = &m_conditionTemplates[Condition::PLAYER_MIDWAY_SPECIAL_POWER];
-	curTemplate->m_name = "[Player] Player is midway through using a special power.";
+	curTemplate->m_internalName = "PLAYER_MIDWAY_SPECIAL_POWER";
+	curTemplate->m_uiName = "[Player] Player is midway through using a special power.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::SPECIAL_POWER;
@@ -4112,7 +4508,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
 	curTemplate = &m_conditionTemplates[Condition::PLAYER_MIDWAY_SPECIAL_POWER_FROM_NAMED];
-	curTemplate->m_name = "[Player] Player is midway through using a special power from a named unit.";
+	curTemplate->m_internalName = "PLAYER_MIDWAY_SPECIAL_POWER_FROM_NAMED";
+	curTemplate->m_uiName = "[Player] Player is midway through using a special power from a named unit.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::SPECIAL_POWER;
@@ -4124,7 +4521,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = ".";
 
 	curTemplate = &m_conditionTemplates[Condition::PLAYER_COMPLETED_SPECIAL_POWER];
-	curTemplate->m_name = "[Player] Player completed using a special power.";
+	curTemplate->m_internalName = "PLAYER_COMPLETED_SPECIAL_POWER";
+	curTemplate->m_uiName = "[Player] Player completed using a special power.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::SPECIAL_POWER;
@@ -4134,7 +4532,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
 	curTemplate = &m_conditionTemplates[Condition::PLAYER_COMPLETED_SPECIAL_POWER_FROM_NAMED];
-	curTemplate->m_name = "[Player] Player completed using a special power from a named unit.";
+	curTemplate->m_internalName = "PLAYER_COMPLETED_SPECIAL_POWER_FROM_NAMED";
+	curTemplate->m_uiName = "[Player] Player completed using a special power from a named unit.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::SPECIAL_POWER;
@@ -4146,7 +4545,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = ".";
 
 	curTemplate = &m_conditionTemplates[Condition::PLAYER_ACQUIRED_SCIENCE];
-	curTemplate->m_name = "[Player] Player acquired a Science.";
+	curTemplate->m_internalName = "PLAYER_ACQUIRED_SCIENCE";
+	curTemplate->m_uiName = "[Player] Player acquired a Science.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::SCIENCE;
@@ -4156,7 +4556,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
 	curTemplate = &m_conditionTemplates[Condition::PLAYER_CAN_PURCHASE_SCIENCE];
-	curTemplate->m_name = "[Player] Player can purchase a particular Science (has all prereqs & points).";
+	curTemplate->m_internalName = "PLAYER_CAN_PURCHASE_SCIENCE";
+	curTemplate->m_uiName = "[Player] Player can purchase a particular Science (has all prereqs & points).";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::SCIENCE;
@@ -4166,7 +4567,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
 	curTemplate = &m_conditionTemplates[Condition::PLAYER_HAS_SCIENCEPURCHASEPOINTS];
-	curTemplate->m_name = "[Player] Player has a certain number of Science Purchase Points available.";
+	curTemplate->m_internalName = "PLAYER_HAS_SCIENCEPURCHASEPOINTS";
+	curTemplate->m_uiName = "[Player] Player has a certain number of Science Purchase Points available.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::INT;
@@ -4176,7 +4578,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " Science Purchase Points available.";
 
 	curTemplate = &m_conditionTemplates[Condition::PLAYER_BUILT_UPGRADE];
-	curTemplate->m_name = "[Player] Player built an upgrade.";
+	curTemplate->m_internalName = "PLAYER_BUILT_UPGRADE";
+	curTemplate->m_uiName = "[Player] Player built an upgrade.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::UPGRADE;
@@ -4186,7 +4589,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
 	curTemplate = &m_conditionTemplates[Condition::PLAYER_BUILT_UPGRADE_FROM_NAMED];
-	curTemplate->m_name = "[Player] Player built an upgrade from a named unit.";
+	curTemplate->m_internalName = "PLAYER_BUILT_UPGRADE_FROM_NAMED";
+	curTemplate->m_uiName = "[Player] Player built an upgrade from a named unit.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::UPGRADE;
@@ -4198,7 +4602,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = ".";
 
 	curTemplate = &m_conditionTemplates[Condition::PLAYER_DESTROYED_N_BUILDINGS_PLAYER];
-	curTemplate->m_name = "[Player] Player destroyed N or more of an opponent's buildings.";
+	curTemplate->m_internalName = "PLAYER_DESTROYED_N_BUILDINGS_PLAYER";
+	curTemplate->m_uiName = "[Player] Player destroyed N or more of an opponent's buildings.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::INT;
@@ -4210,7 +4615,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = ".";
 
 	curTemplate = &m_conditionTemplates[Condition::PLAYER_HAS_OBJECT_COMPARISON];
-	curTemplate->m_name = "[Player] Player has (comparison) unit type.";
+	curTemplate->m_internalName = "PLAYER_HAS_OBJECT_COMPARISON";
+	curTemplate->m_uiName = "[Player] Player has (comparison) unit type.";
 	curTemplate->m_numParameters = 4;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::COMPARISON;
@@ -4223,7 +4629,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = " unit or structure of type ";
 
 	curTemplate = &m_conditionTemplates[Condition::PLAYER_HAS_COMPARISON_UNIT_TYPE_IN_TRIGGER_AREA];
-	curTemplate->m_name = "[Player] Player has (comparison) unit type in an area.";
+	curTemplate->m_internalName = "PLAYER_HAS_COMPARISON_UNIT_TYPE_IN_TRIGGER_AREA";
+	curTemplate->m_uiName = "[Player] Player has (comparison) unit type in an area.";
 	curTemplate->m_numParameters = 5;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::COMPARISON;
@@ -4238,7 +4645,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[4] = " in the ";
 
 	curTemplate = &m_conditionTemplates[Condition::PLAYER_HAS_COMPARISON_UNIT_KIND_IN_TRIGGER_AREA];
-	curTemplate->m_name = "[Player] Player has (comparison) kind of unit or structure in an area.";
+	curTemplate->m_internalName = "PLAYER_HAS_COMPARISON_UNIT_KIND_IN_TRIGGER_AREA";
+	curTemplate->m_uiName = "[Player] Player has (comparison) kind of unit or structure in an area.";
 	curTemplate->m_numParameters = 5;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::COMPARISON;
@@ -4253,7 +4661,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[4] = " in the ";
 
 	curTemplate = &m_conditionTemplates[Condition::PLAYER_POWER_COMPARE_PERCENT];
-	curTemplate->m_name = "[Player] Player has (comparison) percent power supply to consumption.";
+	curTemplate->m_internalName = "PLAYER_POWER_COMPARE_PERCENT";
+	curTemplate->m_uiName = "[Player] Player has (comparison) percent power supply to consumption.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::COMPARISON;
@@ -4265,7 +4674,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = " percent power supply ratio.";
 
 	curTemplate = &m_conditionTemplates[Condition::PLAYER_EXCESS_POWER_COMPARE_VALUE];
-	curTemplate->m_name = "[Player] Player has (comparison) kilowatts excess power supply.";
+	curTemplate->m_internalName = "PLAYER_EXCESS_POWER_COMPARE_VALUE";
+	curTemplate->m_uiName = "[Player] Player has (comparison) kilowatts excess power supply.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::COMPARISON;
@@ -4277,7 +4687,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = " excess kilowatts power supply.";
 
 	curTemplate = &m_conditionTemplates[Condition::UNIT_EMPTIED];
-	curTemplate->m_name = "[Unit] Unit has emptied its contents.";
+	curTemplate->m_internalName = "UNIT_EMPTIED";
+	curTemplate->m_uiName = "[Unit] Unit has emptied its contents.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_numUiStrings = 2;
@@ -4285,7 +4696,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " emptied its contents.";
 
 	curTemplate = &m_conditionTemplates[Condition::SKIRMISH_SPECIAL_POWER_READY];
-	curTemplate->m_name = "[Skirmish] Player's special power is ready to fire.";
+	curTemplate->m_internalName = "SKIRMISH_SPECIAL_POWER_READY";
+	curTemplate->m_uiName = "[Skirmish] Player's special power is ready to fire.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::SPECIAL_POWER;
@@ -4295,7 +4707,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
 	curTemplate = &m_conditionTemplates[Condition::UNIT_HAS_OBJECT_STATUS];
-	curTemplate->m_name = "[Unit] Unit has object status.";
+	curTemplate->m_internalName = "UNIT_HAS_OBJECT_STATUS";
+	curTemplate->m_uiName = "[Unit] Unit has object status.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::UNIT;
 	curTemplate->m_parameters[1] = Parameter::OBJECT_STATUS;
@@ -4304,7 +4717,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " has ";
 
 	curTemplate = &m_conditionTemplates[Condition::TEAM_ALL_HAS_OBJECT_STATUS];
-	curTemplate->m_name = "[Team] Team has object status - all.";
+	curTemplate->m_internalName = "TEAM_ALL_HAS_OBJECT_STATUS";
+	curTemplate->m_uiName = "[Team] Team has object status - all.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::OBJECT_STATUS;
@@ -4313,7 +4727,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " has ";
 
 	curTemplate = &m_conditionTemplates[Condition::TEAM_SOME_HAVE_OBJECT_STATUS];
-	curTemplate->m_name = "[Team] Team has object status - partial.";
+	curTemplate->m_internalName = "TEAM_SOME_HAVE_OBJECT_STATUS";
+	curTemplate->m_uiName = "[Team] Team has object status - partial.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::TEAM;
 	curTemplate->m_parameters[1] = Parameter::OBJECT_STATUS;
@@ -4322,7 +4737,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " has ";
 
 	curTemplate = &m_conditionTemplates[Condition::SKIRMISH_VALUE_IN_AREA];
-	curTemplate->m_name = "[Skirmish Only] Player has total value in area.";
+	curTemplate->m_internalName = "SKIRMISH_VALUE_IN_AREA";
+	curTemplate->m_uiName = "[Skirmish Only] Player has total value in area.";
 	curTemplate->m_numParameters = 4;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::COMPARISON;
@@ -4335,7 +4751,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = " within area ";
 
 	curTemplate = &m_conditionTemplates[Condition::SKIRMISH_PLAYER_FACTION];
-	curTemplate->m_name = "[Skirmish] Player is faction. - untested";
+	curTemplate->m_internalName = "SKIRMISH_PLAYER_FACTION";
+	curTemplate->m_uiName = "[Skirmish] Player is faction. - untested";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::FACTION_NAME;
@@ -4344,7 +4761,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " is ";
 
 	curTemplate = &m_conditionTemplates[Condition::SKIRMISH_SUPPLIES_VALUE_WITHIN_DISTANCE];
-	curTemplate->m_name = "[Skirmish Only] Supplies are within specified distance.";
+	curTemplate->m_internalName = "SKIRMISH_SUPPLIES_VALUE_WITHIN_DISTANCE";
+	curTemplate->m_uiName = "[Skirmish Only] Supplies are within specified distance.";
 	curTemplate->m_numParameters = 4;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::REAL;
@@ -4358,7 +4776,8 @@ void ScriptEngine::init()
 
 
 	curTemplate = &m_conditionTemplates[Condition::SKIRMISH_TECH_BUILDING_WITHIN_DISTANCE];
-	curTemplate->m_name = "[Skirmish Only] Tech building is within specified distance.";
+	curTemplate->m_internalName = "SKIRMISH_TECH_BUILDING_WITHIN_DISTANCE";
+	curTemplate->m_uiName = "[Skirmish Only] Tech building is within specified distance.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::REAL;
@@ -4369,7 +4788,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " of ";
 
 	curTemplate = &m_conditionTemplates[Condition::SKIRMISH_COMMAND_BUTTON_READY_ALL];
-	curTemplate->m_name = "[Skirmish] Command Ability is ready - all.";
+	curTemplate->m_internalName = "SKIRMISH_COMMAND_BUTTON_READY_ALL";
+	curTemplate->m_uiName = "[Skirmish] Command Ability is ready - all.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::TEAM;
@@ -4381,7 +4801,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = " (all applicable members).";
 
 	curTemplate = &m_conditionTemplates[Condition::SKIRMISH_COMMAND_BUTTON_READY_PARTIAL];
-	curTemplate->m_name = "[Skirmish] Command Ability is ready - partial";
+	curTemplate->m_internalName = "SKIRMISH_COMMAND_BUTTON_READY_PARTIAL";
+	curTemplate->m_uiName = "[Skirmish] Command Ability is ready - partial";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::TEAM;
@@ -4393,7 +4814,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = " (at least one member).";
 
 	curTemplate = &m_conditionTemplates[Condition::SKIRMISH_UNOWNED_FACTION_UNIT_EXISTS];
-	curTemplate->m_name = "[Skirmish] Unowned faction unit -- comparison.";
+	curTemplate->m_internalName = "SKIRMISH_UNOWNED_FACTION_UNIT_EXISTS";
+	curTemplate->m_uiName = "[Skirmish] Unowned faction unit -- comparison.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::COMPARISON;
@@ -4406,7 +4828,8 @@ void ScriptEngine::init()
 
 
 	curTemplate = &m_conditionTemplates[Condition::SKIRMISH_PLAYER_HAS_PREREQUISITE_TO_BUILD];
-	curTemplate->m_name = "[Skirmish] Player has prerequisites to build an object type.";
+	curTemplate->m_internalName = "SKIRMISH_PLAYER_HAS_PREREQUISITE_TO_BUILD";
+	curTemplate->m_uiName = "[Skirmish] Player has prerequisites to build an object type.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::OBJECT_TYPE;
@@ -4416,7 +4839,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
 	curTemplate = &m_conditionTemplates[Condition::SKIRMISH_PLAYER_HAS_COMPARISON_GARRISONED];
-	curTemplate->m_name = "[Skirmish] Player has garrisoned buildings -- comparison.";
+	curTemplate->m_internalName = "SKIRMISH_PLAYER_HAS_COMPARISON_GARRISONED";
+	curTemplate->m_uiName = "[Skirmish] Player has garrisoned buildings -- comparison.";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::COMPARISON;
@@ -4428,7 +4852,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = " garrisoned buildings.";
 
 	curTemplate = &m_conditionTemplates[Condition::SKIRMISH_PLAYER_HAS_COMPARISON_CAPTURED_UNITS];
-	curTemplate->m_name = "[Skirmish] Player has captured units -- comparison";
+	curTemplate->m_internalName = "SKIRMISH_PLAYER_HAS_COMPARISON_CAPTURED_UNITS";
+	curTemplate->m_uiName = "[Skirmish] Player has captured units -- comparison";
 	curTemplate->m_numParameters = 3;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::COMPARISON;
@@ -4440,7 +4865,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[3] = " units.";
 
 	curTemplate = &m_conditionTemplates[Condition::SKIRMISH_NAMED_AREA_EXIST];
-	curTemplate->m_name = "[Skirmish] Area exists.";
+	curTemplate->m_internalName = "SKIRMISH_NAMED_AREA_EXIST";
+	curTemplate->m_uiName = "[Skirmish] Area exists.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::TRIGGER_AREA;
@@ -4450,7 +4876,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " exists.";
 
 	curTemplate = &m_conditionTemplates[Condition::SKIRMISH_PLAYER_HAS_UNITS_IN_AREA];
-	curTemplate->m_name = "[Skirmish] Player has units in an area";
+	curTemplate->m_internalName = "SKIRMISH_PLAYER_HAS_UNITS_IN_AREA";
+	curTemplate->m_uiName = "[Skirmish] Player has units in an area";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::TRIGGER_AREA;
@@ -4460,7 +4887,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
 	curTemplate = &m_conditionTemplates[Condition::SKIRMISH_PLAYER_HAS_BEEN_ATTACKED_BY_PLAYER];
-	curTemplate->m_name = "[Skirmish] Player has been attacked by player.";
+	curTemplate->m_internalName = "SKIRMISH_PLAYER_HAS_BEEN_ATTACKED_BY_PLAYER";
+	curTemplate->m_uiName = "[Skirmish] Player has been attacked by player.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::SIDE;
@@ -4470,7 +4898,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
 	curTemplate = &m_conditionTemplates[Condition::SKIRMISH_PLAYER_IS_OUTSIDE_AREA];
-	curTemplate->m_name = "[Skirmish] Player doesn't have units in an area.";
+	curTemplate->m_internalName = "SKIRMISH_PLAYER_IS_OUTSIDE_AREA";
+	curTemplate->m_uiName = "[Skirmish] Player doesn't have units in an area.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::TRIGGER_AREA;
@@ -4480,7 +4909,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
 	curTemplate = &m_conditionTemplates[Condition::SKIRMISH_PLAYER_HAS_DISCOVERED_PLAYER];
-	curTemplate->m_name = "[Skirmish] Player has discovered another player.";
+	curTemplate->m_internalName = "SKIRMISH_PLAYER_HAS_DISCOVERED_PLAYER";
+	curTemplate->m_uiName = "[Skirmish] Player has discovered another player.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::SIDE;
@@ -4490,7 +4920,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = ".";
 
 	curTemplate = &m_conditionTemplates[Condition::MUSIC_TRACK_HAS_COMPLETED];
-	curTemplate->m_name = "[Multimedia] Music track has completed some number of times.";
+	curTemplate->m_internalName = "MUSIC_TRACK_HAS_COMPLETED";
+	curTemplate->m_uiName = "[Multimedia] Music track has completed some number of times.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::MUSIC;
 	curTemplate->m_parameters[1] = Parameter::INT;
@@ -4501,7 +4932,8 @@ void ScriptEngine::init()
 		"start other music. USING THIS SCRIPT IN ANY OTHER WAY WILL CAUSE REPLAYS TO NOT WORK.)";
 
 	curTemplate = &m_conditionTemplates[Condition::SUPPLY_SOURCE_SAFE];
-	curTemplate->m_name = "[Skirmish] Supply source is safe.";
+	curTemplate->m_internalName = "SUPPLY_SOURCE_SAFE";
+	curTemplate->m_uiName = "[Skirmish] Supply source is safe.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::INT;
@@ -4511,7 +4943,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " available resources is SAFE from enemy influence.";
 
 	curTemplate = &m_conditionTemplates[Condition::SUPPLY_SOURCE_ATTACKED];
-	curTemplate->m_name = "[Skirmish] Supply source is attacked.";
+	curTemplate->m_internalName = "SUPPLY_SOURCE_ATTACKED";
+	curTemplate->m_uiName = "[Skirmish] Supply source is attacked.";
 	curTemplate->m_numParameters = 1;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_numUiStrings = 2;
@@ -4519,7 +4952,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[1] = " supply source is under attack.";
 
 	curTemplate = &m_conditionTemplates[Condition::START_POSITION_IS];
-	curTemplate->m_name = "[Skirmish] Start position.";
+	curTemplate->m_internalName = "START_POSITION_IS";
+	curTemplate->m_uiName = "[Skirmish] Start position.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::INT;
@@ -4529,7 +4963,8 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[2] = " .";
 
 	curTemplate = &m_conditionTemplates[Condition::PLAYER_LOST_OBJECT_TYPE];
-	curTemplate->m_name = "[Player] Player has lost an object of type.";
+	curTemplate->m_internalName = "PLAYER_LOST_OBJECT_TYPE";
+	curTemplate->m_uiName = "[Player] Player has lost an object of type.";
 	curTemplate->m_numParameters = 2;
 	curTemplate->m_parameters[0] = Parameter::SIDE;
 	curTemplate->m_parameters[1] = Parameter::OBJECT_TYPE;
@@ -4537,6 +4972,19 @@ void ScriptEngine::init()
 	curTemplate->m_uiStrings[0] = "";
 	curTemplate->m_uiStrings[1] = " has lost an object of type ";
 	curTemplate->m_uiStrings[2] = " (can be an object type list).";
+
+#if !(RTS_GENERALS && RETAIL_COMPATIBLE_CRC)
+	// TheSuperHackers @info Making name keys at startup shifts the keys made after them, which retail Generals
+	// does not do. Retail compatible Generals finds its script templates by type instead, see ScriptAction::ParseAction.
+	Int i;
+	for (i=0; i<Condition::NUM_ITEMS; i++) {
+		m_conditionTemplates[i].m_internalNameKey = NAMEKEY(m_conditionTemplates[i].m_internalName);
+	}
+
+	for (i=0; i<ScriptAction::NUM_ITEMS; i++) {
+		m_actionTemplates[i].m_internalNameKey = NAMEKEY(m_actionTemplates[i].m_internalName);
+	}
+#endif
 
 
 	reset();
