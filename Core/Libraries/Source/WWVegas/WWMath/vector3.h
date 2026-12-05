@@ -38,6 +38,7 @@
 #include "WWLib/always.h"
 #include "wwmath.h"
 #include <assert.h>
+#include <algorithm>
 #ifdef _UNIX
 #include "osdep.h"
 #endif
@@ -316,12 +317,10 @@ WWINLINE float Vector3::Quick_Length() const
 	float max = WWMath::Fabsf_Legacy(X);
 	float mid = WWMath::Fabsf_Legacy(Y);
 	float min = WWMath::Fabsf_Legacy(Z);
-	float tmp;
 
-	if (max < mid) { tmp = max; max = mid; mid = tmp; }
-	if (max < min) { tmp = max; max = min; min = tmp; }
-	// TheSuperHackers @bugfix CryoTheRenegade 24/11/2026 Store the old mid value in min to complete the swap.
-	if (mid < min) { tmp = mid; mid = min; min = tmp; }
+	if (max < mid) std::swap(max, mid);
+	if (max < min) std::swap(max, min);
+	if (mid < min) std::swap(mid, min);
 
 	return max + (11.0f / 32.0f)*mid + (1.0f / 4.0f)*min;
 }
