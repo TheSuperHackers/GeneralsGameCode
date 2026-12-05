@@ -231,7 +231,9 @@ void FlightDeckBehavior::buildInfo(Bool createUnits)
 			Matrix3D mtx;
 
 			//Convert the module data bone names into coordinates that we can use
-			getObject()->getSingleLogicalBonePosition( it->str(), &flightDeckInfo.m_prep, &mtx );
+			// TheSuperHackers @fix CryoTheRenegade 05/12/2026 A row past the bone list gets no bone name and falls back to the carrier position.
+			const char* boneName = it != spaces.end() ? it->str() : "";
+			getObject()->getSingleLogicalBonePosition( boneName, &flightDeckInfo.m_prep, &mtx );
 			flightDeckInfo.m_orientation = mtx.Get_Z_Rotation();
 
 			//Init basic runway stuff
