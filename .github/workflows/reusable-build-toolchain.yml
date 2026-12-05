@@ -236,6 +236,7 @@ jobs:
         if: ${{ steps.ccache.outcome == 'success' && github.event_name != 'pull_request' && steps.ccache-restore.outputs.cache-hit != 'true' }}
         shell: pwsh
         run: |
+          # Keep a 60 second margin so entries used right at the build start are not evicted.
           $age = [DateTimeOffset]::UtcNow.ToUnixTimeSeconds() - [long]$env:CCACHE_BUILD_START + 60
           ccache --evict-older-than "${age}s"
           ccache --show-stats
