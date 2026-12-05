@@ -70,7 +70,7 @@ void ExpectUtf8ToWide(const char* utf8, size_t utf8Len, const unichar* wide, siz
 	FillWide(dest, UTF8_TEST_COUNT(dest));
 	ASSERT_EQ(Utf8_To_Wide(dest, UTF8_TEST_COUNT(dest), utf8, utf8Len), wideLen);
 	EXPECT_EQ(memcmp(dest, wide, wideLen * sizeof(unichar)), 0);
-	EXPECT_EQ(dest[wideLen], L'\0');
+	EXPECT_EQ(dest[wideLen], 0);
 }
 
 void ExpectRoundTrip(const char* utf8, size_t utf8Len, const unichar* wide, size_t wideLen)
@@ -86,7 +86,7 @@ void ExpectInvalidUtf8(const char* utf8, size_t utf8Len)
 	unichar dest[8];
 	FillWide(dest, UTF8_TEST_COUNT(dest));
 	EXPECT_EQ(Utf8_To_Wide(dest, UTF8_TEST_COUNT(dest), utf8, utf8Len), UTF8_INVALID);
-	EXPECT_EQ(dest[0], L'\0');
+	EXPECT_EQ(dest[0], 0);
 }
 
 } // namespace
@@ -105,7 +105,7 @@ TEST(Utf8, EmptyInputIsEmpty)
 	unichar wide[4];
 	FillWide(wide, UTF8_TEST_COUNT(wide));
 	EXPECT_EQ(Utf8_To_Wide(wide, UTF8_TEST_COUNT(wide), "", 0), 0u);
-	EXPECT_EQ(wide[0], L'\0');
+	EXPECT_EQ(wide[0], 0);
 }
 
 TEST(Utf8, RoundTripsAscii)
@@ -331,9 +331,9 @@ TEST(Utf8, Utf8ToWideTruncatesOnCodepointBoundary)
 	FillWide(dest, UTF8_TEST_COUNT(dest));
 	// The surrogate pair does not fit, so neither half is written.
 	EXPECT_EQ(Utf8_To_Wide(dest, 3, utf8, utf8Len), 5u);
-	EXPECT_EQ(dest[0], L'a');
-	EXPECT_EQ(dest[1], L'b');
-	EXPECT_EQ(dest[2], L'\0');
+	EXPECT_EQ(dest[0], 'a');
+	EXPECT_EQ(dest[1], 'b');
+	EXPECT_EQ(dest[2], 0);
 	EXPECT_EQ(dest[3], WideSentinel);
 
 	FillWide(dest, UTF8_TEST_COUNT(dest));

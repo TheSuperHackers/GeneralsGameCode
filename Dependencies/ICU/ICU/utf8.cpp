@@ -45,8 +45,6 @@ static bool Fits_Int(size_t length)
 
 #if defined(RTS_HAS_ICU)
 
-// unichar is ICU's UChar wherever ICU is linked, so the conversions below need no casts.
-
 // ICU still reports the needed length when the destination is too small.
 static bool Icu_Succeeded(UErrorCode error)
 {
