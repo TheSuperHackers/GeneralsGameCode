@@ -60,7 +60,10 @@ int ParagraphLevel(const unichar* text)
 String ReorderLine(const unichar* paragraph, size_t lineStart, size_t lineLength, int level)
 {
 	String display(lineLength, L'?');
-	EXPECT_TRUE(Bidi_Reorder_Line(&display[0], nullptr, paragraph, wcslen(paragraph), lineStart, lineLength, level));
+	size_t displayLength = 0;
+	EXPECT_TRUE(Bidi_Reorder_Line(&display[0], &displayLength, nullptr, paragraph, wcslen(paragraph), lineStart,
+		lineLength, level));
+	display.resize(displayLength);
 	return display;
 }
 
@@ -134,13 +137,46 @@ TEST(Bidi, MapsDisplayPositionsToLogicalIndices)
 	const unichar text[] = L"xy ab \x05D0\x05D1";
 	unichar display[5];
 	int logicalIndex[5] = { -1, -1, -1, -1, -1 };
-	ASSERT_TRUE(Bidi_Reorder_Line(display, logicalIndex, text, 8, 3, 5, 0));
+	size_t displayLength = 0;
+	ASSERT_TRUE(Bidi_Reorder_Line(display, &displayLength, logicalIndex, text, 8, 3, 5, 0));
+	ASSERT_EQ(displayLength, 5u);
 
 	const int expected[5] = { 0, 1, 2, 4, 3 };
 	for (int i = 0; i < 5; ++i)
 	{
 		EXPECT_EQ(logicalIndex[i], expected[i]);
 	}
+}
+
+TEST(Bidi, LeavesOutBidiControls)
+{
+	SKIP_WITHOUT_ICU();
+
+	// A Hebrew name in first strong isolates (U+2068, U+2069) inside left-to-right text.
+	const unichar text[] = L"a \x2068\x05D0\x05D1\x2069 b";
+	unichar display[8];
+	size_t displayLength = 0;
+	int logicalIndex[8];
+	ASSERT_TRUE(Bidi_Reorder_Line(display, &displayLength, logicalIndex, text, 8, 0, 8, 0));
+	ASSERT_EQ(displayLength, 6u);
+	EXPECT_EQ(String(display, displayLength), String(L"a \x05D1\x05D0 b"));
+
+	const int expected[6] = { 0, 1, 4, 3, 6, 7 };
+	for (int i = 0; i < 6; ++i)
+	{
+		EXPECT_EQ(logicalIndex[i], expected[i]);
+	}
+}
+
+TEST(Bidi, RejectsLineAcrossParagraphSeparator)
+{
+	SKIP_WITHOUT_ICU();
+
+	// ICU ends a paragraph at '\n', so a line across it fails, and a line after it works.
+	unichar display[3];
+	size_t displayLength = 0;
+	EXPECT_FALSE(Bidi_Reorder_Line(display, &displayLength, nullptr, L"ab\ncd", 5, 1, 3, 0));
+	EXPECT_TRUE(Bidi_Reorder_Line(display, &displayLength, nullptr, L"ab\ncd", 5, 3, 2, 0));
 }
 
 TEST(Bidi, MapsSurrogatePairsInRightToLeftRuns)
@@ -155,7 +191,9 @@ TEST(Bidi, MapsSurrogatePairsInRightToLeftRuns)
 	const unichar text[] = { 0x05D0, 0xD83D, 0xDE00, 0x05D1, 0 };
 	unichar display[4];
 	int logicalIndex[4] = { -1, -1, -1, -1 };
-	ASSERT_TRUE(Bidi_Reorder_Line(display, logicalIndex, text, 4, 0, 4, 1));
+	size_t displayLength = 0;
+	ASSERT_TRUE(Bidi_Reorder_Line(display, &displayLength, logicalIndex, text, 4, 0, 4, 1));
+	ASSERT_EQ(displayLength, 4u);
 
 	const unichar expectedDisplay[4] = { 0x05D1, 0xD83D, 0xDE00, 0x05D0 };
 	const int expectedIndex[4] = { 3, 1, 2, 0 };
@@ -183,8 +221,9 @@ TEST(Bidi, ShapesArabicLetters)
 TEST(Bidi, RejectsInvalidArguments)
 {
 	unichar display[2];
-	EXPECT_FALSE(Bidi_Reorder_Line(display, nullptr, L"ab", 2, 0, 2, 2));
-	EXPECT_FALSE(Bidi_Reorder_Line(display, nullptr, L"ab", 2, 0, 2, -1));
-	EXPECT_FALSE(Bidi_Reorder_Line(display, nullptr, L"ab", 2, 1, 2, 0));
-	EXPECT_FALSE(Bidi_Reorder_Line(display, nullptr, L"ab", 2, 3, 0, 0));
+	size_t displayLength = 0;
+	EXPECT_FALSE(Bidi_Reorder_Line(display, &displayLength, nullptr, L"ab", 2, 0, 2, 2));
+	EXPECT_FALSE(Bidi_Reorder_Line(display, &displayLength, nullptr, L"ab", 2, 0, 2, -1));
+	EXPECT_FALSE(Bidi_Reorder_Line(display, &displayLength, nullptr, L"ab", 2, 1, 2, 0));
+	EXPECT_FALSE(Bidi_Reorder_Line(display, &displayLength, nullptr, L"ab", 2, 3, 0, 0));
 }

@@ -43,13 +43,13 @@ public:
 	static bool shapeArabic(const Char* src, int srcLength, Char* dest, int capacity, unsigned int options,
 		int* length, ErrorCode* error);
 
-	// Runs the bidi algorithm on one paragraph of text. level is the paragraph level to use, or
-	// UBIDI_DEFAULT_LTR to detect it, and receives the level used. When dest is not null, it receives
-	// the line of lineLength units at lineStart in display order, written with the ubidi_writeReordered
-	// options. When visualMap is not null, it receives the logical index within the line of each display
-	// position.
-	static bool bidi(const Char* text, int length, Level* level, int lineStart, int lineLength, Char* dest,
-		unsigned short options, int* visualMap, ErrorCode* error);
+	// Runs the bidi algorithm on one paragraph of text with the ubidi_setReorderingOptions options. level
+	// is the paragraph level to use, or UBIDI_DEFAULT_LTR to detect it, and receives the level used.
+	// When resultLength is not null, it receives the display length of the line of lineLength units at
+	// lineStart. dest then receives that line in display order, written with the ubidi_writeReordered
+	// options, and visualMap the logical index within the line of each display position.
+	static bool bidi(const Char* text, int length, Level* level, unsigned int reorderingOptions, int lineStart,
+		int lineLength, int* resultLength, Char* dest, unsigned short writeOptions, int* visualMap, ErrorCode* error);
 
 private:
 	IcuLoader();

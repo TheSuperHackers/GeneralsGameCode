@@ -37,8 +37,11 @@ bool Bidi_Shape_Arabic(unichar* dest, size_t* destLength, const unichar* text, s
 
 // Reorders the line of lineLength units at lineStart in a paragraph from logical to display order at
 // the paragraph level, and mirrors brackets in right-to-left runs. The whole paragraph is analyzed, so a
-// wrapped line displays the same as in the unwrapped paragraph. dest needs room for lineLength units.
-// When logicalIndex is not null, it needs room for lineLength ints and receives the logical index within
-// the line of the character at each display position.
-bool Bidi_Reorder_Line(unichar* dest, int* logicalIndex, const unichar* paragraph, size_t paragraphLength,
-	size_t lineStart, size_t lineLength, int level);
+// wrapped line displays the same as in the unwrapped paragraph. ICU ends a paragraph at '\n', '\r' and
+// U+2029, so the caller splits the text there, and a line across one fails.
+// Bidi control characters, such as the isolates U+2066 to U+2069 and the marks U+200E and U+200F, are
+// left out, so destLength receives the display length, which can be less than lineLength. dest can be
+// null; otherwise it needs room for lineLength units. When logicalIndex is not null, it needs room for
+// lineLength ints and receives the logical index within the line of the character at each display position.
+bool Bidi_Reorder_Line(unichar* dest, size_t* destLength, int* logicalIndex, const unichar* paragraph,
+	size_t paragraphLength, size_t lineStart, size_t lineLength, int level);
