@@ -22,7 +22,7 @@ function(rts_enable_crashpad game engine)
     # Tools may link the same engine, but never initialize this optional backend.
     # Neither the engine nor tools link the Crashpad client or DLL import library.
     target_compile_definitions(${engine} PRIVATE RTS_USE_CRASHPAD=1)
-    target_include_directories(${engine} PRIVATE "${CMAKE_SOURCE_DIR}/Dependencies/Crashpad")
+    target_include_directories(${engine} PRIVATE "${CMAKE_SOURCE_DIR}/Core/Libraries/Source/Crashpad")
     # Refresh runtime files before linking, even when only the DLL changed.
     add_custom_target(${game}_crashpad_runtime
         COMMAND ${CMAKE_COMMAND} -E make_directory "$<TARGET_FILE_DIR:${game}>"

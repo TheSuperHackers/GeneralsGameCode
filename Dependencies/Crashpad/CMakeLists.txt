@@ -6,7 +6,7 @@ set(RTS_CRASHPAD_REVISION "7e0af1d4d45b526f01677e74a56f4a951b70517d")
 set(RTS_CRASHPAD_MINI_CHROMIUM_REVISION "dce72d97d1c2e9beb5e206c6a05a702269794ca3")
 set(package "${RTS_CRASHPAD_PACKAGE_ROOT}")
 if(NOT EXISTS "${package}/share/crashpad/vcpkg.spdx.json")
-    message(FATAL_ERROR "Set RTS_CRASHPAD_PACKAGE_ROOT to the x86-windows-static prefix built with Dependencies/Crashpad/vcpkg.json. See docs/crashpad.md.")
+    message(FATAL_ERROR "Set RTS_CRASHPAD_PACKAGE_ROOT to the x86-windows-static prefix built with Dependencies/Crashpad/vcpkg.json. See Dependencies/Crashpad/README.md.")
 endif()
 file(READ "${package}/share/crashpad/vcpkg.spdx.json" provenance)
 foreach(required "crashpad:x86-windows-static@2024-04-11#7"
@@ -29,19 +29,10 @@ if(NOT EXISTS "${handler}")
 endif()
 set(RTS_CRASHPAD_HANDLER "${handler}" PARENT_SCOPE)
 
-# Static CRT, matching the package, so no VC runtime DLLs ship beside the game.
-add_library(rts_crashpad SHARED CrashpadBridge.cpp CrashpadBridge.h CrashpadBridge.def)
-target_compile_features(rts_crashpad PRIVATE cxx_std_20)
-target_link_libraries(rts_crashpad PRIVATE crashpad::crashpad)
-set_target_properties(rts_crashpad PROPERTIES
-    MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>"
-    MSVC_DEBUG_INFORMATION_FORMAT Embedded
-    DISABLE_PRECOMPILE_HEADERS ON)
-target_link_options(rts_crashpad PRIVATE /DEBUG)
-target_compile_definitions(rts_crashpad PRIVATE
-    "RTS_CRASHPAD_COMPILER=\"${CMAKE_CXX_COMPILER_ID} ${CMAKE_CXX_COMPILER_VERSION}\""
-    "RTS_CRASHPAD_CONFIGURATION=\"$<CONFIG>\""
-    "RTS_CRASHPAD_REVISION=\"${RTS_CRASHPAD_REVISION}\"")
+# The rts_crashpad bridge in Core/Libraries/Source/Crashpad links this.
+add_library(deps_crashpad INTERFACE)
+target_link_libraries(deps_crashpad INTERFACE crashpad::crashpad)
+target_compile_definitions(deps_crashpad INTERFACE "RTS_CRASHPAD_REVISION=\"${RTS_CRASHPAD_REVISION}\"")
 
 set(notices "${CMAKE_CURRENT_BINARY_DIR}/notices")
 file(MAKE_DIRECTORY "${notices}")

@@ -851,7 +851,7 @@ Int APIENTRY WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance,
 		gLoadScreenBitmap = (HBITMAP)LoadImage(hInstance, "Install_Final.bmp", IMAGE_BITMAP, 0, 0, LR_SHARED|LR_LOADFROMFILE);
 #endif
 
-		// Initialize reporting after parseCommandLineForStartup provides the user-data path.
+		// Initialize crash reporting - requires TheGlobalData so performed after parseCommandLineForStartup
 		CrashReporting::initialize(TheGlobalData->getPath_UserData());
 
 		// register windows class and create application window

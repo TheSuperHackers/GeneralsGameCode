@@ -24,9 +24,9 @@ struct _EXCEPTION_POINTERS;
 // Keep this interface compatible with VC6 and tools that only use MiniDumper.
 namespace CrashReporting
 {
-    void initialize(const AsciiString& userDirectory);
-    void userDirectoryReady(const AsciiString& userDirectory);
-    void captureFatal();
-    void captureException(struct _EXCEPTION_POINTERS* exception);
-    void shutdown();
+	void initialize(const AsciiString& userDirectory);
+	void userDirectoryReady(const AsciiString& userDirectory);
+	void captureFatal();
+	void captureException(struct _EXCEPTION_POINTERS* exception);
+	void shutdown();
 }
