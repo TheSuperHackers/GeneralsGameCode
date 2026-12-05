@@ -149,11 +149,11 @@ enum { K_SCRIPT_LIST_DATA_VERSION_1 = 1,
 			K_SCRIPT_DATA_VERSION_2 = 2,
 			K_SCRIPT_OR_CONDITION_DATA_VERSION_1=1,
 			K_SCRIPT_ACTION_VERSION_1 = 1,
-			K_SCRIPT_ACTION_VERSION_2 = 2,
+			K_SCRIPT_ACTION_VERSION_2 = 2, // Added name key. Added in Zero Hour.
 			K_SCRIPT_CONDITION_VERSION_1 = 1,
 			K_SCRIPT_CONDITION_VERSION_2 = 2,
 			K_SCRIPT_CONDITION_VERSION_3 = 3,
-			K_SCRIPT_CONDITION_VERSION_4 = 4,
+			K_SCRIPT_CONDITION_VERSION_4 = 4, // Added name key. Added in Zero Hour.
 			K_SCRIPTS_DATA_VERSION_1,
 			end_of_the_enumeration
 };
@@ -686,14 +686,18 @@ void ScriptGroup::crc( Xfer *xfer )
 /** Xfer method
 	* Version Info:
 	* 1: Initial version
-	* 2: m_isGroupActive, since it is twiddled by other scripts.  Only its initial state is determined by the map.
+	* 2: m_isGroupActive, since it is twiddled by other scripts.  Only its initial state is determined by the map. (Added in Zero Hour)
 */
 // ------------------------------------------------------------------------------------------------
 void ScriptGroup::xfer( Xfer *xfer )
 {
 
 	// version
+#if RTS_GENERALS && RETAIL_COMPATIBLE_XFER_SAVE
+	XferVersion currentVersion = 1;
+#else
 	XferVersion currentVersion = 2;
+#endif
 	XferVersion version = currentVersion;
 	xfer->xferVersion( &version, currentVersion );
 
@@ -1648,6 +1652,12 @@ void Condition::WriteConditionDataChunk(DataChunkOutput &chunkWriter, Condition	
 {
 	/**********Condition  DATA ***********************/
 	while (pCondition) {
+#if RTS_GENERALS && (RETAIL_COMPATIBLE_DATA || RETAIL_COMPATIBLE_CRC)
+		// TheSuperHackers @info Retail Generals does not read the name key that version 4 conditions add,
+		// and retail compatible Generals makes no name keys for its templates, see ScriptEngine::init.
+		chunkWriter.openDataChunk("Condition", K_SCRIPT_CONDITION_VERSION_3);
+			chunkWriter.writeInt(pCondition->m_conditionType);
+#else
 		chunkWriter.openDataChunk("Condition", K_SCRIPT_CONDITION_VERSION_4);
 			chunkWriter.writeInt(pCondition->m_conditionType);
 			const ConditionTemplate* ct = TheScriptEngine->getConditionTemplate(pCondition->m_conditionType);
@@ -1657,6 +1667,7 @@ void Condition::WriteConditionDataChunk(DataChunkOutput &chunkWriter, Condition	
 				DEBUG_CRASH(("Invalid condition."));
 				chunkWriter.writeNameKey(NAMEKEY("Bogus"));
 			}
+#endif
 			chunkWriter.writeInt(pCondition->m_numParms);
 			Int i;
 			for (i=0; i<pCondition->m_numParms; i++) {
@@ -1680,6 +1691,16 @@ Bool Condition::ParseConditionDataChunk(DataChunkInput &file, DataChunkInfo *inf
 	pCondition->m_conditionType = (enum ConditionType)file.readInt();
 	const ConditionTemplate* ct = TheScriptEngine->getConditionTemplate(pCondition->m_conditionType);
 	if (info->version >= K_SCRIPT_CONDITION_VERSION_4) {
+#if RTS_GENERALS && RETAIL_COMPATIBLE_CRC
+		// TheSuperHackers @info Retail compatible Generals makes no name keys for its templates, see ScriptEngine::init.
+		// Its condition types are the first Zero Hour condition types in the same order, so the type identifies the condition.
+		file.readNameKey();
+		if (pCondition->m_conditionType < 0 || pCondition->m_conditionType >= NAMED_HAS_FREE_CONTAINER_SLOTS) {
+			DEBUG_CRASH(("Invalid script condition.  Making it false."));
+			pCondition->m_conditionType = CONDITION_FALSE;
+			pCondition->m_numParms = 0;
+		}
+#else
 		NameKeyType key = file.readNameKey();
 		Bool match = false;
 		if (ct && ct->m_internalNameKey == key) {
@@ -1704,6 +1725,7 @@ Bool Condition::ParseConditionDataChunk(DataChunkInput &file, DataChunkInfo *inf
 			pCondition->m_conditionType = CONDITION_FALSE;
 			pCondition->m_numParms = 0;
 		}
+#endif
 	}
 	pCondition->m_numParms =file.readInt();
 	Int i;
@@ -1738,12 +1760,15 @@ Bool Condition::ParseConditionDataChunk(DataChunkInput &file, DataChunkInfo *inf
 	conT->m_numTimesUsed++;
 	conT->m_firstMapUsed = TheGlobalData->m_mapName;
 #endif
+#if !(RTS_GENERALS && RETAIL_COMPATIBLE_CRC)
+	// TheSuperHackers @info Retail Generals keeps conditions with a different parameter count.
 	if (ct->getNumParameters() != pCondition->getNumParameters()) {
 		// Invalid script [3/20/2003]
 		DEBUG_CRASH(("Invalid script condition.  Making it false. jba."));
 		pCondition->m_conditionType = ConditionType::CONDITION_FALSE;
 		pCondition->m_numParms = 0;
 	}
+#endif
 	Condition *pLast = pOr->getFirstAndCondition();
 	while (pLast && pLast->getNext()) {
 		pLast = pLast->getNext();
@@ -2404,6 +2429,12 @@ void ScriptAction::WriteActionDataChunk(DataChunkOutput &chunkWriter, ScriptActi
 {
 	/**********ACTION  DATA ***********************/
 	while (pScriptAction) {
+#if RTS_GENERALS && (RETAIL_COMPATIBLE_DATA || RETAIL_COMPATIBLE_CRC)
+		// TheSuperHackers @info Retail Generals does not read the name key that version 2 actions add,
+		// and retail compatible Generals makes no name keys for its templates, see ScriptEngine::init.
+		chunkWriter.openDataChunk("ScriptAction", K_SCRIPT_ACTION_VERSION_1);
+			chunkWriter.writeInt(pScriptAction->m_actionType);
+#else
 		chunkWriter.openDataChunk("ScriptAction", K_SCRIPT_ACTION_VERSION_2);
 			chunkWriter.writeInt(pScriptAction->m_actionType);
 			const ActionTemplate* at = TheScriptEngine->getActionTemplate(pScriptAction->m_actionType);
@@ -2413,6 +2444,7 @@ void ScriptAction::WriteActionDataChunk(DataChunkOutput &chunkWriter, ScriptActi
 				DEBUG_CRASH(("Invalid action."));
 				chunkWriter.writeNameKey(NAMEKEY("Bogus"));
 			}
+#endif
 			chunkWriter.writeInt(pScriptAction->m_numParms);
 			Int i;
 			for (i=0; i<pScriptAction->m_numParms; i++) {
@@ -2438,6 +2470,16 @@ ScriptAction *ScriptAction::ParseAction(DataChunkInput &file, DataChunkInfo *inf
 
 	const ActionTemplate* at = TheScriptEngine->getActionTemplate(pScriptAction->m_actionType);
 	if (info->version >= K_SCRIPT_ACTION_VERSION_2) {
+#if RTS_GENERALS && RETAIL_COMPATIBLE_CRC
+		// TheSuperHackers @info Retail compatible Generals makes no name keys for its templates, see ScriptEngine::init.
+		// Its action types are the first Zero Hour action types in the same order, so the type identifies the action.
+		file.readNameKey();
+		if (pScriptAction->m_actionType < 0 || pScriptAction->m_actionType >= CAMERA_ENABLE_SLAVE_MODE) {
+			DEBUG_CRASH(("Invalid script action.  Making it noop."));
+			pScriptAction->m_actionType = ScriptAction::NO_OP;
+			pScriptAction->m_numParms = 0;
+		}
+#else
 		NameKeyType key = file.readNameKey();
 		Bool match = false;
 		if (at && at->m_internalNameKey == key) {
@@ -2462,6 +2504,7 @@ ScriptAction *ScriptAction::ParseAction(DataChunkInput &file, DataChunkInfo *inf
 				pScriptAction->m_numParms = 0;
 			}
 		}
+#endif
 	}
 #ifdef DEBUG_CRASHING
 	Script *pScript = (Script *)userData;
@@ -2482,6 +2525,10 @@ ScriptAction *ScriptAction::ParseAction(DataChunkInput &file, DataChunkInfo *inf
 	}
 
 	// heal old files.
+#if RTS_GENERALS && RETAIL_COMPATIBLE_CRC
+	// TheSuperHackers @info Retail Generals does not heal false actions.
+	if (info->label != "ScriptActionFalse")
+#endif
 	switch (pScriptAction->getActionType())
 	{
 		case SKIRMISH_FIRE_SPECIAL_POWER_AT_MOST_COST:
@@ -2542,6 +2589,8 @@ ScriptAction *ScriptAction::ParseAction(DataChunkInput &file, DataChunkInfo *inf
 				pScriptAction->m_parms[1] = newInstance(Parameter)(Parameter::BOOLEAN, 1);
 			}
 			break;
+#if !RTS_GENERALS
+		// TheSuperHackers @info The Generals camera action templates do not have these parameters, see ScriptEngine::init.
 		case CAMERA_MOD_SET_FINAL_ZOOM:
 		case CAMERA_MOD_SET_FINAL_PITCH:
 			if (pScriptAction->getNumParameters() == 1)
@@ -2587,14 +2636,18 @@ ScriptAction *ScriptAction::ParseAction(DataChunkInput &file, DataChunkInfo *inf
 			}
 
 			break;
+#endif
 	}
 
+#if !(RTS_GENERALS && RETAIL_COMPATIBLE_CRC)
+	// TheSuperHackers @info Retail Generals keeps actions with a different parameter count.
 	if (at->getNumParameters() != pScriptAction->getNumParameters()) {
 		// Invalid script [3/20/2003]
 		DEBUG_CRASH(("Invalid script action.  Making it noop. jba."));
 		pScriptAction->m_actionType = ScriptAction::NO_OP;
 		pScriptAction->m_numParms = 0;
 	}
+#endif
 	DEBUG_ASSERTCRASH(file.atEndOfChunk(), ("Unexpected data left over."));
 	return pScriptAction;
 }
@@ -2641,6 +2694,12 @@ void ScriptAction::WriteActionFalseDataChunk(DataChunkOutput &chunkWriter, Scrip
 {
 	/**********ACTION  DATA ***********************/
 	while (pScriptAction) {
+#if RTS_GENERALS && (RETAIL_COMPATIBLE_DATA || RETAIL_COMPATIBLE_CRC)
+		// TheSuperHackers @info Retail Generals does not read the name key that version 2 actions add,
+		// and retail compatible Generals makes no name keys for its templates, see ScriptEngine::init.
+		chunkWriter.openDataChunk("ScriptActionFalse", K_SCRIPT_ACTION_VERSION_1);
+			chunkWriter.writeInt(pScriptAction->m_actionType);
+#else
 		chunkWriter.openDataChunk("ScriptActionFalse", K_SCRIPT_ACTION_VERSION_2);
 			chunkWriter.writeInt(pScriptAction->m_actionType);
 			const ActionTemplate* at = TheScriptEngine->getActionTemplate(pScriptAction->m_actionType);
@@ -2650,6 +2709,7 @@ void ScriptAction::WriteActionFalseDataChunk(DataChunkOutput &chunkWriter, Scrip
 				DEBUG_CRASH(("Invalid action."));
 				chunkWriter.writeNameKey(NAMEKEY("Bogus"));
 			}
+#endif
 			chunkWriter.writeInt(pScriptAction->m_numParms);
 			Int i;
 			for (i=0; i<pScriptAction->m_numParms; i++) {

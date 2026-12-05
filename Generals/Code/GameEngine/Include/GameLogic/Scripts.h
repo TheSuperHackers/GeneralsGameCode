@@ -42,6 +42,9 @@
 #define THIS_PLAYER "<This Player>"
 #define LOCAL_PLAYER "<Local Player>"
 
+#define THE_PLAYER "ThePlayer"
+#define TEAM_THE_PLAYER "teamThePlayer"
+
 #define THIS_PLAYER_ENEMY "<This Player's Enemy>"
 
 #define WATER_GRID "Water Grid"
@@ -51,16 +54,6 @@
 #define SKIRMISH_FLANK "Flank"
 #define SKIRMISH_BACKDOOR "Backdoor"
 #define SKIRMISH_SPECIAL "Special"
-
-#if 0
-// Skirmish Player names
-#define SKIRMISH_PLAYER_AI		"AI"
-#define SKIRMISH_PLAYER_HUMAN "Human"
-#define SKIRMISH_PLAYER_AI_ALLIES	"AI Allies"
-#define SKIRMISH_PLAYER_AI_ENEMIES	"AI Enemies"
-#define SKIRMISH_PLAYER_HUMAN_ALLIES	"Human Allies"
-#define SKIRMISH_PLAYER_HUMAN_ENEMIES	"Human Enemies"
-#endif
 
 // Skirmish Player Areas
 #define SKIRMISH_AREA_HOME_BASE				"Home Base"
@@ -204,10 +197,9 @@ class ScriptAction : public MemoryPoolObject // This is the action class.
 // friend bad for MPOs. (srj)
 //friend class EditAction;
 public:
-	/// @todo Use a "symbol table" so we can re-order this enum without breaking old maps (MSB)
 	enum ScriptActionType
 	{
-		DEBUG_MESSAGE_BOX=0,							///< Show a message box.
+		DEBUG_MESSAGE_BOX,							///< Show a message box.
 		SET_FLAG,													///< Set a flag true of false.
 		SET_COUNTER,											///< Set a counter to an integer.
 		VICTORY,													///< Announce victory.
@@ -237,7 +229,7 @@ public:
 		CAMERA_MOD_SET_FINAL_PITCH,				///< Sets the final pitch for a camera movement
 		CAMERA_MOD_FREEZE_ANGLE,					///< Freeze camera angle during a camera movement.
 		CAMERA_MOD_SET_FINAL_SPEED_MULTIPLIER,///< Sets the final time multiplier for a camera movement.
-		CAMERA_MOD_SET_ROLLING_AVERAGE,		///< Sets the number of frames to average changes (angle, positoin) to smooth out a camera movement.
+		CAMERA_MOD_SET_ROLLING_AVERAGE,		///< Sets the number of frames to average changes (angle, position) to smooth out a camera movement.
 		CAMERA_MOD_FINAL_LOOK_TOWARD,			///< Sets the look toward point for the end of a camera movement.
 		CAMERA_MOD_LOOK_TOWARD,						///< Sets the look toward point during a camera movement.
 		TEAM_ATTACK_TEAM,									///< Tell team to attack other team
@@ -517,7 +509,7 @@ public:
 		COMMANDBAR_REMOVE_BUTTON_OBJECTTYPE,			///< Remove a button from a command bar for an objecttype
 		COMMANDBAR_ADD_BUTTON_OBJECTTYPE_SLOT,		///< Add a button to the command bar for an objecttype, in a specific slot
 		UNIT_SPAWN_NAMED_LOCATION_ORIENTATION,		///< Create a named unit at the specified location, altitude, and orientation
-		PLAYER_AFFECT_RECEIVING_EXPERIENCE,				///< Adjust whether or not a player is receieving experience for kills
+		PLAYER_AFFECT_RECEIVING_EXPERIENCE,				///< Adjust whether or not a player is receiving experience for kills
 		PLAYER_EXCLUDE_FROM_SCORE_SCREEN,					///< This player should be listed in the score screen.  Should only be used in campaign games.
 		TEAM_GUARD_SUPPLY_CENTER,									///< Have an ai team guard the nearest available supply center..
 		ENABLE_SCORING,														///< Turn on scoring of kills, units destroyed, etc.
@@ -538,6 +530,21 @@ public:
 		DELETE_ALL_UNMANNED,											///< Delete all unmanned (sniped) vehicles
 		CHOOSE_VICTIM_ALWAYS_USES_NORMAL,					///< choose victim always uses normal AI behavior, ignoring game difficulty
 
+		// TheSuperHackers @info Added in Zero Hour:
+		CAMERA_ENABLE_SLAVE_MODE,
+		CAMERA_DISABLE_SLAVE_MODE,
+		CAMERA_ADD_SHAKER_AT,			              	///< WST added 10.12.2002 (MBL)
+		SET_TRAIN_HELD,				                    ///< LORENZEN -- Forbids trains from departing stations while true
+    NAMED_SET_EVAC_LEFT_OR_RIGHT,	            ///< LORENZEN -- Which side of the garrisoned unit (LIKELY A TRAIN) do you want units to evacuate from?
+    ENABLE_OBJECT_SOUND,                      ///< Enables the ambient sound on an object or fire the one-shot "ambient" sound on an object
+    DISABLE_OBJECT_SOUND,                     ///< Disable the ambient sound on an object or kill the one-shot "ambient" sound on an object
+		NAMED_USE_COMMANDBUTTON_ABILITY_USING_WAYPOINT_PATH, ///< Added for particle cannon to have beam follow waypoint path.
+		NAMED_SET_UNMANNED_STATUS,								///< Make unit unmanned or manned.
+		TEAM_SET_UNMANNED_STATUS,									///< Make all units on team unmanned or manned.
+		NAMED_SET_BOOBYTRAPPED,										///< Add boobytrap to unit.
+		TEAM_SET_BOOBYTRAPPED,										///< Add boobytrap to all units on team.
+		SHOW_WEATHER,															///< show map defined weather.
+		AI_PLAYER_BUILD_TYPE_NEAREST_TEAM,				///< Tell the ai player to build an object nearest team.
 		// add new items here, please
 		NUM_ITEMS
 	};
@@ -582,6 +589,9 @@ public:
 	static Bool ParseActionDataChunk(DataChunkInput &file, DataChunkInfo *info, void *userData);
 	static void WriteActionFalseDataChunk(DataChunkOutput &chunkWriter, ScriptAction *pAct);
 	static Bool ParseActionFalseDataChunk(DataChunkInput &file, DataChunkInfo *info, void *userData);
+
+protected:
+	static ScriptAction *ParseAction(DataChunkInput &file, DataChunkInfo *info, void *userData);
 
 };
 
@@ -763,6 +773,10 @@ public:
 		OBJECT_TYPE_LIST,		// String, Special case of Object Type.
 		REVEALNAME,					// String, the name of the look taking place.
 		SCIENCE_AVAILABILITY, // String, the name of the different science availabilities.
+
+		// TheSuperHackers @info Added in Zero Hour:
+    LEFT_OR_RIGHT,        // 1=left, 2=right, okay?
+		PERCENT,						// Real.  A percentage.
 		NUM_ITEMS
 	};
 
@@ -851,7 +865,7 @@ class Condition : public MemoryPoolObject  // This is the conditional class.
 public:
 	enum ConditionType
 	{
-		CONDITION_FALSE=0,										// Always evaluates to false.
+		CONDITION_FALSE,										// Always evaluates to false.
 		COUNTER,															// COUNTER, COMPARISON, INT
 		FLAG,																	// FLAG BOOLEAN compares flag to value.
 		CONDITION_TRUE,												// Always evaluates to true.
@@ -961,6 +975,10 @@ public:
 		SUPPLY_SOURCE_SAFE,											// True if the nearest available supply source is not under enemy influence.
 		SUPPLY_SOURCE_ATTACKED,									// True if our supply depot or dozer near depot was attacked.
 		START_POSITION_IS,											// True if our start position matches.
+
+		// TheSuperHackers @info Added in Zero Hour:
+		NAMED_HAS_FREE_CONTAINER_SLOTS,					///< Kris -- Checks if any given container has any free slots.
+
 		NUM_ITEMS		 // Always the last condition.
 	};
 
@@ -974,14 +992,15 @@ public:
 protected:
 	Condition();  ///< Protected constructor for read.
 
-protected:
+private:
 	enum ConditionType	m_conditionType;
 	Int 		m_numParms;
 	Parameter *m_parms[MAX_PARMS];
 	Condition *m_nextAndCondition;
 
 	Int				m_hasWarnings; ///< Runtime flag used by the editor only.
-	Int				m_customData;
+	Int				m_customData;  ///< Custom data for cacheing.
+	UnsignedInt m_customFrame; ///< Custom frame count for cacheing.
 
 public:
 	void setConditionType(enum ConditionType type);
@@ -1006,10 +1025,15 @@ public:
 	Int getCustomData() const {return m_customData;}
 	void setCustomData(Int val) { m_customData = val;}
 
+	Int getCustomFrame() const {return m_customFrame;}
+	void setCustomFrame(Int val) { m_customFrame = val;}
+
 	static void WriteConditionDataChunk(DataChunkOutput &chunkWriter, Condition *pCond);
 	static Bool ParseConditionDataChunk(DataChunkInput &file, DataChunkInfo *info, void *userData);
 
 };
+
+#define dontCOUNT_SCRIPT_USAGE
 
 //-------------------------------------------------------------------------------------------------
 // ******************************** class Template ***********************************************
@@ -1022,16 +1046,26 @@ class Template : public MemoryPoolObject
 // friend bad for MPOs. (srj)
 //friend class ScriptEngine;
 public:
-	AsciiString m_name;
+	AsciiString m_uiName;
+	AsciiString m_uiName2;
+	AsciiString m_internalName;
+	NameKeyType m_internalNameKey; // matches internal name.jba [3/20/2003]
 	Int					m_numUiStrings;
 	AsciiString m_uiStrings[MAX_PARMS];
 	Int					m_numParameters;
 	enum Parameter::ParameterType m_parameters[MAX_PARMS];
+	AsciiString m_helpText;
+#ifdef COUNT_SCRIPT_USAGE
+	mutable Int					m_numTimesUsed;
+	mutable AsciiString m_firstMapUsed;
+#endif
+
 public:
 	Template();
 
 public:
-	AsciiString getName() const {return m_name;}
+	AsciiString getName() const {return m_uiName;}
+	AsciiString getName2() const {return m_uiName2;}
 	Int getUiStrings(AsciiString strings[MAX_PARMS]) const;
 	Int getNumParameters() const {return m_numParameters;}
 	enum Parameter::ParameterType getParameterType(Int ndx) const;

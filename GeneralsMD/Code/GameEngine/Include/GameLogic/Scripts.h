@@ -529,6 +529,8 @@ public:
 		RESIZE_VIEW_GUARDBAND,										///< Allow bigger objects to be perceived as onscreen near the edge
 		DELETE_ALL_UNMANNED,											///< Delete all unmanned (sniped) vehicles
 		CHOOSE_VICTIM_ALWAYS_USES_NORMAL,					///< choose victim always uses normal AI behavior, ignoring game difficulty
+
+		// TheSuperHackers @info Added in Zero Hour:
 		CAMERA_ENABLE_SLAVE_MODE,
 		CAMERA_DISABLE_SLAVE_MODE,
 		CAMERA_ADD_SHAKER_AT,			              	///< WST added 10.12.2002 (MBL)
@@ -771,6 +773,8 @@ public:
 		OBJECT_TYPE_LIST,		// String, Special case of Object Type.
 		REVEALNAME,					// String, the name of the look taking place.
 		SCIENCE_AVAILABILITY, // String, the name of the different science availabilities.
+
+		// TheSuperHackers @info Added in Zero Hour:
     LEFT_OR_RIGHT,        // 1=left, 2=right, okay?
 		PERCENT,						// Real.  A percentage.
 		NUM_ITEMS
@@ -971,6 +975,8 @@ public:
 		SUPPLY_SOURCE_SAFE,											// True if the nearest available supply source is not under enemy influence.
 		SUPPLY_SOURCE_ATTACKED,									// True if our supply depot or dozer near depot was attacked.
 		START_POSITION_IS,											// True if our start position matches.
+
+		// TheSuperHackers @info Added in Zero Hour:
 		NAMED_HAS_FREE_CONTAINER_SLOTS,					///< Kris -- Checks if any given container has any free slots.
 
 		NUM_ITEMS		 // Always the last condition.
