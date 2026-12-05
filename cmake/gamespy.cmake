@@ -9,7 +9,10 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(gamespy)
 
-# The game code includes winsock.h through windows.h, so the GameSpy headers must not include winsock2.h.
+# The SDK passes GSI_WINSOCK2 to consumers, so the GameSpy headers include winsock2.h.
+# The game code does not define WIN32_LEAN_AND_MEAN, so windows.h already includes winsock.h,
+# and winsock2.h then redefines every socket type. GS_WINSOCK2 OFF would build the SDK itself with winsock1.
+# TheSuperHackers @todo Define WIN32_LEAN_AND_MEAN for the whole project, then remove this block.
 get_target_property(GAMESPY_INTERFACE_DEFINITIONS gamespy INTERFACE_COMPILE_DEFINITIONS)
 if(GAMESPY_INTERFACE_DEFINITIONS)
     list(REMOVE_ITEM GAMESPY_INTERFACE_DEFINITIONS GSI_WINSOCK2)
