@@ -318,6 +318,7 @@ void Renderer::Set_Transform(RenderTransform transform, const Matrix3D & m)
 
 void Renderer::Set_Texture_Transform(unsigned stage, const Matrix4x4 & m)
 {
+    WWASSERT(stage < MAX_TEXTURE_STAGES);
     DX8Wrapper::Set_Transform(static_cast<D3DTRANSFORMSTATETYPE>(D3DTS_TEXTURE0 + stage), m);
 }
 
