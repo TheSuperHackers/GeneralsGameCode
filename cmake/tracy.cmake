@@ -1,5 +1,6 @@
 find_package(Tracy CONFIG QUIET)
 if(NOT Tracy_FOUND)
+    set(TRACY_ENABLE ON CACHE BOOL "Enable Tracy profiling")
     FetchContent_Declare(
         tracy
         EXCLUDE_FROM_ALL # Exclude Tracy's development files from the INSTALL target.
@@ -9,12 +10,12 @@ if(NOT Tracy_FOUND)
     FetchContent_MakeAvailable(tracy)
 endif()
 
-if(NOT TARGET TracyClient)
-    message(FATAL_ERROR "Tracy is enabled but TracyClient was not found.")
+if(NOT TARGET Tracy::TracyClient)
+    message(FATAL_ERROR "Tracy is enabled but Tracy::TracyClient was not found.")
 endif()
 
-target_compile_definitions(TracyClient INTERFACE
+add_library(core_profile_tracy INTERFACE)
+target_compile_definitions(core_profile_tracy INTERFACE
     RTS_PROFILE_TRACY
 )
-
-add_library(core_profile_tracy ALIAS TracyClient)
+target_link_libraries(core_profile_tracy INTERFACE Tracy::TracyClient)
