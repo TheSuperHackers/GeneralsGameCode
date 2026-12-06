@@ -1191,6 +1191,11 @@ void GlobalData::parseGameDataDefinition( INI* ini )
 	// parse the ini weapon definition
 	ini->initFromINI( TheWritableGlobalData, s_GlobalDataFieldParseTable );
 
+	if ( TheWritableGlobalData->m_numGlobalLights < 0 )
+		TheWritableGlobalData->m_numGlobalLights = 0;
+	else if ( TheWritableGlobalData->m_numGlobalLights > MAX_GLOBAL_LIGHTS )
+		TheWritableGlobalData->m_numGlobalLights = MAX_GLOBAL_LIGHTS;
+
 	TheWritableGlobalData->m_userDataDir.clear();
 	TheWritableGlobalData->m_userDataDir = BuildUserDataPathFromIni();
 	CreateDirectory(TheWritableGlobalData->m_userDataDir.str(), nullptr);
