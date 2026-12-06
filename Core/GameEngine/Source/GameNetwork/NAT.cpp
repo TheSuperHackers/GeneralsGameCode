@@ -42,6 +42,8 @@
 #include "GameNetwork/GameSpy/PersistentStorageThread.h"
 #include "GameNetwork/GameSpy/GSConfig.h"
 
+#include <Utility/stringex.h>
+
 
 /*
  * In case you're wondering, we do this weird connection pairing scheme

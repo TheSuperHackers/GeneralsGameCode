@@ -69,6 +69,8 @@
 #include "Common/GlobalData.h"
 #include "Common/GameCommon.h"
 
+#include <Utility/stringex.h>
+
 
 //---------------------------------------------------------------------
 // Constants

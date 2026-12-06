@@ -71,6 +71,8 @@
 #include "GameClient/GameText.h"
 #include "GameClient/HeaderTemplate.h"
 
+#include <Utility/stringex.h>
+
 
 
 // DEFINES ////////////////////////////////////////////////////////////////////

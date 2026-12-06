@@ -40,6 +40,8 @@
 #include <assert.h>
 #include <windows.h>
 
+#include <Utility/stringex.h>
+
 //#include "wwdebug.h"
 
 bool RegistryClass::IsLocked = false;

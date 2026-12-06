@@ -68,6 +68,8 @@
 #include "Common/PerfTimer.h"
 #include "Common/GlobalData.h"
 
+#include <Utility/stringex.h>
+
 
 //---------------------------------------------------------------------
 // Constants

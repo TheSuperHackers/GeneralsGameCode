@@ -48,6 +48,8 @@
 #include "W3DDevice/GameClient/Module/W3DTankDraw.h"
 #include "WW3D2/matinfo.h"
 
+#include <Utility/stringex.h>
+
 
 class Matrix3D;
 
