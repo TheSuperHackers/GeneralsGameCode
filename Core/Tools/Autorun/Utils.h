@@ -30,27 +30,11 @@
  *                                                                         *
  * 	              Last Update : April 06, 1998  [MML]               	   *
  *                                                                         *
- *-------------------------------------------------------------------------*
- * Functions:                                                              *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
 #pragma once
 
 #include <windows.h>
-
-
-/******************************************************************************
-**	Swaps two objects.
-*/
-template<class T>
-void swap( T & left, T & right )
-{
-	T temp;
-
-	temp  = left;
-	left  = right;
-	right = temp;
-}
 
 
 void		Fix_Single_Ampersands  			( LPSTR pszString, bool upper_case );

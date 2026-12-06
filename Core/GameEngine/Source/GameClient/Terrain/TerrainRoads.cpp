@@ -446,6 +446,19 @@ TerrainRoadType *TerrainRoadCollection::nextRoad( TerrainRoadType *road )
 }
 
 //-------------------------------------------------------------------------------------------------
+/** Return number of roads in list */
+//-------------------------------------------------------------------------------------------------
+Int TerrainRoadCollection::roadCount()
+{
+	Int count = 0;
+	for( TerrainRoadType *road = m_roadList; road; road = nextRoad( road ) )
+	{
+		++count;
+	}
+	return count;
+}
+
+//-------------------------------------------------------------------------------------------------
 /** Return next bridge in list */
 //-------------------------------------------------------------------------------------------------
 TerrainRoadType *TerrainRoadCollection::nextBridge( TerrainRoadType *bridge )

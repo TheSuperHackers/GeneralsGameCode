@@ -31,17 +31,12 @@
  *                                                                                             *
  *                    $Revision:: 5                                                           $*
  *                                                                                             *
- *---------------------------------------------------------------------------------------------*
- * Functions:                                                                                  *
- *   EulerAnglesClass::EulerAnglesClass -- constructor                                         *
- *   EulerAnglesClass::Get_Angle -- returns angle 'i' of the euler angles                      *
- *   EulerAnglesClass::From_Matrix -- computes the equivalent euler angles for the given matrix*
- *   EulerAnglesClass::To_Matrix -- Builds a matrix from the given euler angles                *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
 
 #include "euler.h"
 #include <float.h>
+#include <algorithm>
 
 
 /*********************************************************************
@@ -126,52 +121,16 @@ static int _euler_axis_k(int order);
 static int _euler_axis_h(int order);
 
 
-/***********************************************************************************************
- * EulerAnglesClass::EulerAnglesClass -- constructor                                           *
- *                                                                                             *
- * INPUT:                                                                                      *
- *                                                                                             *
- * OUTPUT:                                                                                     *
- *                                                                                             *
- * WARNINGS:                                                                                   *
- *                                                                                             *
- * HISTORY:                                                                                    *
- *   08/11/1997 GH  : Created.                                                                 *
- *=============================================================================================*/
 EulerAnglesClass::EulerAnglesClass(const Matrix3D & M,int order)
 {
 	this->From_Matrix(M,order);
 }
 
-/***********************************************************************************************
- * EulerAnglesClass::Get_Angle -- returns angle 'i' of the euler angles                        *
- *                                                                                             *
- * INPUT:                                                                                      *
- *                                                                                             *
- * OUTPUT:                                                                                     *
- *                                                                                             *
- * WARNINGS:                                                                                   *
- *                                                                                             *
- * HISTORY:                                                                                    *
- *   08/11/1997 GH  : Created.                                                                 *
- *=============================================================================================*/
 double EulerAnglesClass::Get_Angle(int i)
 {
 	return Angle[i];
 }
 
-/***********************************************************************************************
- * EulerAnglesClass::From_Matrix -- computes the equivalent euler angles for the given matrix  *
- *                                                                                             *
- * INPUT:                                                                                      *
- *                                                                                             *
- * OUTPUT:                                                                                     *
- *                                                                                             *
- * WARNINGS:                                                                                   *
- *                                                                                             *
- * HISTORY:                                                                                    *
- *   08/11/1997 GH  : Created.                                                                 *
- *=============================================================================================*/
 void EulerAnglesClass::From_Matrix(const Matrix3D & M, int order)
 {
 	int i,j,k,h,n,s,f;
@@ -214,7 +173,7 @@ void EulerAnglesClass::From_Matrix(const Matrix3D & M, int order)
 	}
 
 	if (n==EULER_PARITY_ODD) { Angle[0] = -Angle[0]; Angle[1] = -Angle[1]; Angle[2] = -Angle[2]; }
-	if (f==EULER_FRAME_ROTATING) { double t = Angle[0]; Angle[0] = Angle[2]; Angle[2] = t; }
+	if (f==EULER_FRAME_ROTATING) { std::swap(Angle[0], Angle[2]); }
 
 	// Trying to "clean" up the eulers, special cased for XYZr
 	if (order == EulerOrderXYZr) {
@@ -250,18 +209,6 @@ void EulerAnglesClass::From_Matrix(const Matrix3D & M, int order)
 
 
 
-/***********************************************************************************************
- * EulerAnglesClass::To_Matrix -- Builds a matrix from the given euler angles                  *
- *                                                                                             *
- * INPUT:                                                                                      *
- *                                                                                             *
- * OUTPUT:                                                                                     *
- *                                                                                             *
- * WARNINGS:                                                                                   *
- *                                                                                             *
- * HISTORY:                                                                                    *
- *   08/11/1997 GH  : Created.                                                                 *
- *=============================================================================================*/
 void EulerAnglesClass::To_Matrix(Matrix3D & M)
 {
 	M.Make_Identity();
@@ -276,7 +223,7 @@ void EulerAnglesClass::To_Matrix(Matrix3D & M)
 
 	_euler_unpack_order(Order,i,j,k,h,n,s,f);
 	if (f == EULER_FRAME_ROTATING) {
-		double t = a0; a0 = a2; a2 = t;
+		std::swap(a0, a2);
 	}
 
 	if (n == EULER_PARITY_ODD) {

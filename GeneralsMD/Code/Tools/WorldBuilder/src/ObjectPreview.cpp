@@ -47,6 +47,7 @@
 
 #include "W3DDevice/GameClient/W3DAssetManager.h"
 #include "WW3D2/dx8wrapper.h"
+#include "WW3D2/Renderer.h"
 #include "WWLib/TARGA.h"
 
 /////////////////////////////////////////////////////////////////////////////
@@ -124,7 +125,7 @@ static UnsignedByte * saveSurface(IDirect3DSurface8 *surface)
 	targ.Header.Height=height;
 	targ.Header.PixelDepth=24;
 	targ.Header.ImageType=TGA_TRUECOLOR;
-	targ.SetImage(image);
+	targ.SetImage(image, sizeof(image));
 	targ.YFlip();
 
 	targ.Save("ObjectPreview.tga",TGAF_IMAGE,false);
@@ -218,7 +219,7 @@ static UnsignedByte * generatePreview( const ThingTemplate *tt )
 			}
 
 			// Set the render target
-			DX8Wrapper::Set_Render_Target_With_Z(objectTexture);
+			Renderer::Set_Render_Target_With_Z(objectTexture);
 
 			// create the camera
 			Bool orthoCamera = false;
@@ -250,7 +251,7 @@ static UnsignedByte * generatePreview( const ThingTemplate *tt )
 			}
 
 			// Change the rendertarget back to the main backbuffer
-			DX8Wrapper::Set_Render_Target((IDirect3DSurface8 *)nullptr);
+			Renderer::Set_Default_Render_Target();
 
 			if (renderResult == WW3D_ERROR_OK)
 			{

@@ -34,8 +34,6 @@
  *                                                                                             *
  * 06/27/02 KM Texture class abstraction																			*
  * 08/05/02 KM Texture class redesign (revisited)
- *---------------------------------------------------------------------------------------------*
- * Functions:                                                                                  *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
 #include "textureloader.h"
@@ -49,6 +47,7 @@
 #include "ww3d.h"
 #include "assetmgr.h"
 #include "dx8wrapper.h"
+#include "Renderer.h"
 #include "dx8caps.h"
 #include "missingtexture.h"
 #include "WWLib/TARGA.h"
@@ -284,7 +283,7 @@ static bool Is_Format_Compressed(WW3DFormat texture_format,bool allow_compressio
 
 	bool compressed=false;
 	if (texture_format!=WW3D_FORMAT_UNKNOWN) {
-		if (!DX8Wrapper::Get_Current_Caps()->Support_DXTC() || !allow_compression) {
+		if (!Renderer::Supports_DXTC() || !allow_compression) {
 			WWASSERT(texture_format!=WW3D_FORMAT_DXT1);
 			WWASSERT(texture_format!=WW3D_FORMAT_DXT2);
 			WWASSERT(texture_format!=WW3D_FORMAT_DXT3);
@@ -304,7 +303,7 @@ static bool Is_Format_Compressed(WW3DFormat texture_format,bool allow_compressio
 	// defined as non-compressed.
 	compressed|=(
 		texture_format==WW3D_FORMAT_UNKNOWN &&
-		DX8Wrapper::Get_Current_Caps()->Support_DXTC() &&
+		Renderer::Supports_DXTC() &&
 		allow_compression);
 
 	return compressed;
@@ -564,7 +563,7 @@ IDirect3DSurface8* TextureLoader::Load_Surface_Immediate(
 
 	// NOTE: We load the palette but we do not yet support paletted textures!
 	char palette[256*4];
-	targa.SetPalette(palette);
+	targa.SetPalette(palette, sizeof(palette));
 	if (TARGA_ERROR_HANDLER(targa.Load(filename, TGAF_IMAGE, false),filename)) return MissingTexture::_Create_Missing_Surface();
 
 	unsigned char* src_surface=(unsigned char*)targa.GetImage();
@@ -1736,7 +1735,7 @@ bool TextureLoadTaskClass::Load_Uncompressed_Mipmap()
 	dest_format = Get_Format();	// Texture can be requested in different format than the most obvious from the TGA
 
 	char palette[256*4];
-	targa.SetPalette(palette);
+	targa.SetPalette(palette, sizeof(palette));
 
 	unsigned int src_width	= targa.Header.Width;
 	unsigned int src_height	= targa.Header.Height;

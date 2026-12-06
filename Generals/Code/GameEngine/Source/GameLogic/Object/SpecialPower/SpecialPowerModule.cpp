@@ -31,6 +31,7 @@
 #include "PreRTS.h"	// This must go first in EVERY cpp file in the GameEngine
 
 #include "Common/GameAudio.h"
+#include "Common/GameUtility.h"
 #include "Common/GlobalData.h"
 #include "Common/INI.h"
 #include "Common/Player.h"
@@ -98,11 +99,7 @@ SpecialPowerModule::SpecialPowerModule( Thing *thing, const ModuleData *moduleDa
 									: BehaviorModule( thing, moduleData )
 {
 
-#if RETAIL_COMPATIBLE_CRC
 	m_availableOnFrame = 0;
-#else
-	m_availableOnFrame = 0xFFFFFFFF;
-#endif
 	m_pausedCount = 0;
 	m_pausedOnFrame = 0;
 	m_pausedPercent = 0.0f;
@@ -278,6 +275,11 @@ Bool SpecialPowerModule::isModuleForPower( const SpecialPowerTemplate *specialPo
 //-------------------------------------------------------------------------------------------------
 Bool SpecialPowerModule::isReady() const
 {
+#if !RETAIL_COMPATIBLE_CRC
+	if (!canDoSpecialPower())
+		return FALSE;
+#endif
+
 #if defined(RTS_DEBUG) || defined(_ALLOW_DEBUG_CHEATS_IN_RELEASE)
 	// this is a cheat ... remove this for release!
 	if( TheGlobalData->m_specialPowerUsesDelay == FALSE )
@@ -310,6 +312,7 @@ Bool SpecialPowerModule::isReady() const
 //-------------------------------------------------------------------------------------------------
 Real SpecialPowerModule::getPercentReady() const
 {
+#if RETAIL_COMPATIBLE_CRC
 #if defined(RTS_DEBUG) || defined(_ALLOW_DEBUG_CHEATS_IN_RELEASE)
 	if( TheGlobalData->m_specialPowerUsesDelay == FALSE )
 		return 1.0f;
@@ -350,6 +353,23 @@ Real SpecialPowerModule::getPercentReady() const
 												 (Real)modData->m_specialPowerTemplate->getReloadTime());
 
 	return percent;
+#else
+	if( getObject()->testStatus( OBJECT_STATUS_UNDER_CONSTRUCTION ) )
+		return 0.0f;
+
+	if( isReady() )
+		return 1.0f;
+
+	Real percent = m_pausedPercent;
+	if( m_pausedCount == 0 )
+	{
+		const UnsignedInt readyFrame = getReadyFrame();
+		const UnsignedInt now = TheGameLogic->getFrame();
+		percent = (readyFrame > now) ? 1.0f - (readyFrame - now) / (Real)getSpecialPowerTemplate()->getReloadTime() : 1.0f;
+	}
+
+	return clamp(0.0f, percent, 0.99999f);
+#endif
 }
 
 Bool SpecialPowerModule::startsReady() const
@@ -522,18 +542,98 @@ void SpecialPowerModule::aboutToDoSpecialPower( const Coord3D *location )
 	// Let EVA do her thing
 	SpecialPowerType type = getSpecialPowerModuleData()->m_specialPowerTemplate->getSpecialPowerType();
 
-	// Only play the EVA sounds if this is not the local player, and the local player doesn't consider the
+	Player *localPlayer = rts::getObservedOrLocalPlayer();
+	Relationship relationship = localPlayer->getRelationship(getObject()->getTeam());
+
+  // Only play the EVA sounds if this is not the local player, and the local player doesn't consider the
 	// person an enemy.
 	// Kris: Actually, all players need to hear these warnings.
-	//Player *localPlayer = ThePlayerList->getLocalPlayer();
-	//if (localPlayer != getObject()->getControllingPlayer() && localPlayer->getRelationship(getObject()->getTeam()) != ENEMIES) {
-		if (type == SPECIAL_PARTICLE_UPLINK_CANNON)
-			TheEva->setShouldPlay(EVA_SuperweaponLaunched_ParticleCannon);
-		else if (type == SPECIAL_NEUTRON_MISSILE)
-			TheEva->setShouldPlay(EVA_SuperweaponLaunched_Nuke);
+  // Ian: But now there are different Eva messages depending on who launched
+	//if (localPlayer != getObject()->getControllingPlayer() && localPlayer->getRelationship(getObject()->getTeam()) != ENEMIES)
+  {
+		if( type == SPECIAL_PARTICLE_UPLINK_CANNON || type == SUPW_SPECIAL_PARTICLE_UPLINK_CANNON || type == LAZR_SPECIAL_PARTICLE_UPLINK_CANNON )
+    {
+      if ( localPlayer == getObject()->getControllingPlayer() )
+      {
+        TheEva->setShouldPlay(EVA_SuperweaponLaunched_Own_ParticleCannon);
+      }
+      else if (relationship != ENEMIES)
+      {
+        // Note: counting relationship NEUTRAL as ally. Not sure if this makes a difference???
+        TheEva->setShouldPlay(EVA_SuperweaponLaunched_Ally_ParticleCannon);
+      }
+      else
+      {
+        TheEva->setShouldPlay(EVA_SuperweaponLaunched_Enemy_ParticleCannon);
+      }
+    }
+    else if( type == SPECIAL_NEUTRON_MISSILE || type == NUKE_SPECIAL_NEUTRON_MISSILE || type == SUPW_SPECIAL_NEUTRON_MISSILE )
+    {
+      if ( localPlayer == getObject()->getControllingPlayer() )
+      {
+        TheEva->setShouldPlay(EVA_SuperweaponLaunched_Own_Nuke);
+      }
+      else if (relationship != ENEMIES)
+      {
+        // Note: counting relationship NEUTRAL as ally. Not sure if this makes a difference???
+        TheEva->setShouldPlay(EVA_SuperweaponLaunched_Ally_Nuke);
+      }
+      else
+      {
+        TheEva->setShouldPlay(EVA_SuperweaponLaunched_Enemy_Nuke);
+      }
+    }
 		else if (type == SPECIAL_SCUD_STORM)
-			TheEva->setShouldPlay(EVA_SuperweaponLaunched_ScudStorm);
-	//}
+    {
+      if ( localPlayer == getObject()->getControllingPlayer() )
+      {
+        TheEva->setShouldPlay(EVA_SuperweaponLaunched_Own_ScudStorm);
+      }
+      else if (relationship != ENEMIES)
+      {
+        // Note: counting relationship NEUTRAL as ally. Not sure if this makes a difference???
+        TheEva->setShouldPlay(EVA_SuperweaponLaunched_Ally_ScudStorm);
+      }
+      else
+      {
+        TheEva->setShouldPlay(EVA_SuperweaponLaunched_Enemy_ScudStorm);
+      }
+    }
+		else if (type == SPECIAL_GPS_SCRAMBLER || type == SLTH_SPECIAL_GPS_SCRAMBLER )
+    {
+			// This is Ghetto.  Voices should be ini lines in the special power entry.  You shouldn't have to
+			// add to an enum to get a new voice
+      if ( localPlayer == getObject()->getControllingPlayer() )
+      {
+        TheEva->setShouldPlay(EVA_SuperweaponLaunched_Own_GPS_Scrambler);
+      }
+      else if (relationship != ENEMIES)
+      {
+        // Note: counting relationship NEUTRAL as ally. Not sure if this makes a difference???
+        TheEva->setShouldPlay(EVA_SuperweaponLaunched_Ally_GPS_Scrambler);
+      }
+      else
+      {
+        TheEva->setShouldPlay(EVA_SuperweaponLaunched_Enemy_GPS_Scrambler);
+      }
+    }
+		else if (type == SPECIAL_SNEAK_ATTACK)
+    {
+      if ( localPlayer == getObject()->getControllingPlayer() )
+      {
+        TheEva->setShouldPlay(EVA_SuperweaponLaunched_Own_Sneak_Attack);
+      }
+      else if (relationship != ENEMIES)
+      {
+        // Note: counting relationship NEUTRAL as ally. Not sure if this makes a difference???
+        TheEva->setShouldPlay(EVA_SuperweaponLaunched_Ally_Sneak_Attack);
+      }
+      else
+      {
+        TheEva->setShouldPlay(EVA_SuperweaponLaunched_Enemy_Sneak_Attack);
+      }
+    }
+	}
 
 	// get module data
 	const SpecialPowerModuleData *modData = getSpecialPowerModuleData();
@@ -557,6 +657,23 @@ void SpecialPowerModule::aboutToDoSpecialPower( const Coord3D *location )
 }
 
 //-------------------------------------------------------------------------------------------------
+Bool SpecialPowerModule::canDoSpecialPower() const
+{
+	if (getObject()->isDisabled())
+		return false;
+
+#if !RETAIL_COMPATIBLE_CRC
+	if (m_pausedCount > 0)
+		return false;
+
+	if (getObject()->testStatus(OBJECT_STATUS_UNDER_CONSTRUCTION))
+		return false;
+#endif
+
+	return true;
+}
+
+//-------------------------------------------------------------------------------------------------
 //By default, special powers are not triggered by it's update module -- in which case
 //it triggers it and resets its timer immediately. When the update module triggers it,
 //then all we do is initiate the special power, and trust that the update module will
@@ -564,7 +681,13 @@ void SpecialPowerModule::aboutToDoSpecialPower( const Coord3D *location )
 //-------------------------------------------------------------------------------------------------
 void SpecialPowerModule::doSpecialPower( UnsignedInt commandOptions )
 {
-	if (m_pausedCount > 0 || getObject()->isDisabled()) {
+#if RETAIL_COMPATIBLE_CRC
+	if (m_pausedCount > 0) {
+		return;
+	}
+#endif
+
+	if (!canDoSpecialPower()) {
 		return;
 	}
 
@@ -586,7 +709,13 @@ void SpecialPowerModule::doSpecialPower( UnsignedInt commandOptions )
 //-------------------------------------------------------------------------------------------------
 void SpecialPowerModule::doSpecialPowerAtObject( Object *obj, UnsignedInt commandOptions )
 {
-	if (m_pausedCount > 0 || getObject()->isDisabled()) {
+#if RETAIL_COMPATIBLE_CRC
+	if (m_pausedCount > 0) {
+		return;
+	}
+#endif
+
+	if (!canDoSpecialPower()) {
 		return;
 	}
 
@@ -608,7 +737,13 @@ void SpecialPowerModule::doSpecialPowerAtObject( Object *obj, UnsignedInt comman
 //-------------------------------------------------------------------------------------------------
 void SpecialPowerModule::doSpecialPowerAtLocation( const Coord3D *loc, Real angle, UnsignedInt commandOptions )
 {
-	if (m_pausedCount > 0 || getObject()->isDisabled()) {
+#if RETAIL_COMPATIBLE_CRC
+	if (m_pausedCount > 0) {
+		return;
+	}
+#endif
+
+	if (!canDoSpecialPower()) {
 		return;
 	}
 
@@ -630,7 +765,13 @@ void SpecialPowerModule::doSpecialPowerAtLocation( const Coord3D *loc, Real angl
 //-------------------------------------------------------------------------------------------------
 void SpecialPowerModule::doSpecialPowerUsingWaypoints( const Waypoint *way, UnsignedInt commandOptions )
 {
-	if (m_pausedCount > 0 || getObject()->isDisabled()) {
+#if RETAIL_COMPATIBLE_CRC
+	if (m_pausedCount > 0) {
+		return;
+	}
+#endif
+
+	if (!canDoSpecialPower()) {
 		return;
 	}
 

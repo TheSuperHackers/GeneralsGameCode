@@ -190,18 +190,28 @@ Int SkirmishBattleHonors::getHonors() const
 	return getInt("Honors", 0);
 }
 
+// TheSuperHackers @bugfix bobtista 29/11/2026 Keep backslash map paths in medal keys on every platform so saved medals stay readable.
+static AsciiString getEnduranceMedalKey(const AsciiString& mapName, Int difficulty)
+{
+	AsciiString path;
+	for (const char* c = mapName.str(); *c; ++c)
+	{
+		path.concat(*c == '/' ? '\\' : *c);
+	}
+
+	AsciiString key;
+	key.format("%s_%d", path.str(), difficulty);
+	return key;
+}
+
 void SkirmishBattleHonors::setEnduranceMedal(AsciiString mapName, Int difficulty, int numAIs)
 {
-	AsciiString key;
-	key.format("%s_%d", mapName.str(), difficulty);
-	setInt(key, numAIs);
+	setInt(getEnduranceMedalKey(mapName, difficulty), numAIs);
 }
 
 Int SkirmishBattleHonors::getEnduranceMedal(AsciiString mapName, Int difficulty) const
 {
-	AsciiString key;
-	key.format("%s_%d", mapName.str(), difficulty);
-	return getInt(key, 0);
+	return getInt(getEnduranceMedalKey(mapName, difficulty), 0);
 }
 
 void SkirmishBattleHonors::setLastGeneral(AsciiString val)
