@@ -77,6 +77,8 @@
 #include "GameLogic/Module/SpawnBehavior.h"
 #include "GameLogic/TerrainLogic.h"
 
+#include <Utility/minmax_adapter.h>
+
 #define RATIONALIZE_ATTACK_RANGE
 #define ATTACK_RANGE_IS_2D
 
@@ -1382,7 +1384,7 @@ void WeaponTemplate::dealDamageInternal(ObjectID sourceID, ObjectID victimID, co
 		DEBUG_ASSERTCRASH(secondaryRadius >= primaryRadius || secondaryRadius == 0.0f, ("secondary radius should be >= primary radius (or zero)"));
 
 		Real primaryRadiusSqr = sqr(primaryRadius);
-		Real radius = max(primaryRadius, secondaryRadius);
+		Real radius = std::max(secondaryRadius, primaryRadius);
 		if (radius > 0.0f)
 		{
 			iter = ThePartitionManager->iterateObjectsInRange(pos, radius, DAMAGE_RANGE_CALC_TYPE);
@@ -1553,7 +1555,7 @@ void WeaponTemplate::dealDamageInternal(ObjectID sourceID, ObjectID victimID, co
 				//if( body )
 				//{
 				//	Real curVictimHealth = curVictim->getBodyModule()->getHealth();
-				//	damageInfo.in.m_amount = __max( damageInfo.in.m_amount, curVictimHealth );
+				//	damageInfo.in.m_amount = std::max( curVictimHealth, damageInfo.in.m_amount );
 				//}
 			}
 

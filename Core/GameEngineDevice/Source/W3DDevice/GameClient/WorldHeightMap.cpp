@@ -55,6 +55,8 @@
 #include "Common/file.h"
 #include "Utility/stringex.h"
 
+#include <Utility/minmax_adapter.h>
+
 
 #define K_OBSOLETE_HEIGHT_MAP_VERSION 8
 
