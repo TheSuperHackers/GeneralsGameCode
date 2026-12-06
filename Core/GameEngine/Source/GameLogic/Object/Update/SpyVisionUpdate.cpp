@@ -61,14 +61,20 @@ SpyVisionUpdate::~SpyVisionUpdate()
 void SpyVisionUpdate::activateSpyVision( UnsignedInt duration )
 {
 	UnsignedInt now = TheGameLogic->getFrame();
-	if( duration == 0 )
+#if RTS_GENERALS && RETAIL_COMPATIBLE_CRC
+	// TheSuperHackers @info Retail Generals data has no NeedsUpgrade, so a duration of 0 still ends spy vision at once for that data.
+	const Bool stayOn = duration == 0 && getSpyVisionUpdateModuleData()->m_needsUpgrade;
+#else
+	const Bool stayOn = duration == 0;
+#endif
+	if( stayOn )
 		m_deactivateFrame = UINT_MAX;
 	else
 		m_deactivateFrame = now + duration;
 
 	doActivationWork( getObject()->getControllingPlayer(), TRUE );
 
-	if( duration == 0 )
+	if( stayOn )
 		setWakeFrame(getObject(), UPDATE_SLEEP_FOREVER);
 	else
 		setWakeFrame( getObject(), UPDATE_SLEEP(duration) );
@@ -110,22 +116,26 @@ void SpyVisionUpdate::setDisabledUntilFrame( UnsignedInt frame )
 //-------------------------------------------------------------------------------------------------
 void SpyVisionUpdate::onCapture( Player *oldOwner, Player *newOwner )
 {
+#if !(RTS_GENERALS && RETAIL_COMPATIBLE_CRC)
 	if( m_currentlyActive )
 	{
 		// If on, flick the switch real fast to get everything to update for the new owner
 		doActivationWork( oldOwner, FALSE );
 		doActivationWork( newOwner, TRUE );
 	}
+#endif
 }
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 void SpyVisionUpdate::onDisabledEdge( Bool nowDisabled )
 {
+#if !(RTS_GENERALS && (RETAIL_COMPATIBLE_CRC || RETAIL_COMPATIBLE_XFER_SAVE))
 	if( nowDisabled )
 		setDisabledUntilFrame(UINT_MAX);
 	else
 		setDisabledUntilFrame(0);
+#endif
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -238,13 +248,19 @@ void SpyVisionUpdate::crc( Xfer *xfer )
 // ------------------------------------------------------------------------------------------------
 /** Xfer method
 	* Version Info:
-	* 1: Initial version */
+	* 1: Initial version. Zero Hour also saves m_currentlyActive, Generals does not.
+	* 2: Saves m_resetTimersNextUpdate and m_disabledUntilFrame (Added in Zero Hour)
+	*/
 // ------------------------------------------------------------------------------------------------
 void SpyVisionUpdate::xfer( Xfer *xfer )
 {
 
 	// version
+#if RTS_GENERALS && RETAIL_COMPATIBLE_XFER_SAVE
+	XferVersion currentVersion = 1;
+#else
 	XferVersion currentVersion = 2;
+#endif
 	XferVersion version = currentVersion;
 	xfer->xferVersion( &version, currentVersion );
 
@@ -254,7 +270,25 @@ void SpyVisionUpdate::xfer( Xfer *xfer )
 	// deactivate frame
 	xfer->xferUnsignedInt( &m_deactivateFrame );
 
-	xfer->xferBool( &m_currentlyActive );
+#if RTS_GENERALS
+	if( version < 2 )
+	{
+		// TheSuperHackers @info Generals version 1 has no active flag. Spy vision was active while a deactivate frame was set.
+		if( xfer->getXferMode() == XFER_LOAD )
+		{
+#if RETAIL_COMPATIBLE_CRC || RETAIL_COMPATIBLE_XFER_SAVE
+			m_currentlyActive = m_deactivateFrame != 0;
+#else
+			// TheSuperHackers @info The player spy counts of this save are not loaded, so load it inactive to keep the counts balanced.
+			m_currentlyActive = FALSE;
+#endif
+		}
+	}
+	else
+#endif
+	{
+		xfer->xferBool( &m_currentlyActive );
+	}
 
 	if( version >= 2 )
 	{
