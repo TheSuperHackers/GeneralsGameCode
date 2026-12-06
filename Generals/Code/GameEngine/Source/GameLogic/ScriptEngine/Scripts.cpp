@@ -1659,6 +1659,11 @@ Bool Condition::ParseConditionDataChunk(DataChunkInput &file, DataChunkInfo *inf
 	OrCondition *pOr = (OrCondition *)userData;
 	pCondition->m_conditionType = (enum ConditionType)file.readInt();
 	pCondition->m_numParms =file.readInt();
+	if (pCondition->m_numParms < 0 || pCondition->m_numParms > MAX_PARMS) {
+		DEBUG_CRASH(("Invalid script condition parameter count %d.  Making it false.", pCondition->m_numParms));
+		pCondition->m_conditionType = CONDITION_FALSE;
+		pCondition->m_numParms = 0;
+	}
 	Int i;
 	for (i=0; i<pCondition->m_numParms; i++)
 	{
@@ -1667,7 +1672,7 @@ Bool Condition::ParseConditionDataChunk(DataChunkInput &file, DataChunkInfo *inf
 
 	if (file.getChunkVersion() < K_SCRIPT_CONDITION_VERSION_2) {
 		for (int j = 0; ParameterChangesVer2[j] != -1; ++j) {
-			if (pCondition->m_conditionType == ParameterChangesVer2[j]) {
+			if (pCondition->m_conditionType == ParameterChangesVer2[j] && pCondition->m_numParms < MAX_PARMS) {
 				pCondition->m_parms[pCondition->m_numParms] = newInstance(Parameter)(Parameter::SURFACES_ALLOWED, 3);
 				pCondition->m_numParms = 3;
 			}
@@ -2364,6 +2369,11 @@ Bool ScriptAction::ParseActionDataChunk(DataChunkInput &file, DataChunkInfo *inf
 #endif
 
 	pScriptAction->m_numParms =file.readInt();
+	if (pScriptAction->m_numParms < 0 || pScriptAction->m_numParms > MAX_PARMS) {
+		DEBUG_CRASH(("Invalid script action parameter count %d.  Making it noop.", pScriptAction->m_numParms));
+		pScriptAction->m_actionType = NO_OP;
+		pScriptAction->m_numParms = 0;
+	}
 	Int i;
 	for (i=0; i<pScriptAction->m_numParms; i++)
 	{
@@ -2491,6 +2501,11 @@ Bool ScriptAction::ParseActionFalseDataChunk(DataChunkInput &file, DataChunkInfo
 
 	pScriptAction->m_actionType = (enum ScriptActionType)file.readInt();
 	pScriptAction->m_numParms =file.readInt();
+	if (pScriptAction->m_numParms < 0 || pScriptAction->m_numParms > MAX_PARMS) {
+		DEBUG_CRASH(("Invalid script action parameter count %d.  Making it noop.", pScriptAction->m_numParms));
+		pScriptAction->m_actionType = NO_OP;
+		pScriptAction->m_numParms = 0;
+	}
 	Int i;
 	for (i=0; i<pScriptAction->m_numParms; i++) {
 		pScriptAction->m_parms[i] = Parameter::ReadParameter(file);
