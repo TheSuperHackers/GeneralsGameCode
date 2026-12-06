@@ -1086,7 +1086,7 @@ void ParticleUplinkCannonUpdate::removeAllEffects()
 	const ParticleUplinkCannonUpdateModuleData *data = getParticleUplinkCannonUpdateModuleData();
 	for( UnsignedInt i = 0; i < data->m_outerEffectNumBones; i++ )
 	{
-		if( m_outerSystemIDs && m_outerSystemIDs[ i ] )
+		if( m_outerSystemIDs[ i ] != INVALID_PARTICLE_SYSTEM_ID )
 		{
 			TheParticleSystemManager->destroyParticleSystemByID( m_outerSystemIDs[ i ] );
 			m_outerSystemIDs[ i ] = INVALID_PARTICLE_SYSTEM_ID;
@@ -1098,12 +1098,12 @@ void ParticleUplinkCannonUpdate::removeAllEffects()
 			m_laserBeamIDs[ i ] = INVALID_DRAWABLE_ID;
 		}
 	}
-	if( m_connectorSystemID )
+	if( m_connectorSystemID != INVALID_PARTICLE_SYSTEM_ID )
 	{
 		TheParticleSystemManager->destroyParticleSystemByID( m_connectorSystemID );
 		m_connectorSystemID = INVALID_PARTICLE_SYSTEM_ID;
 	}
-	if( m_laserBaseSystemID )
+	if( m_laserBaseSystemID != INVALID_PARTICLE_SYSTEM_ID )
 	{
 		TheParticleSystemManager->destroyParticleSystemByID( m_laserBaseSystemID );
 		m_laserBaseSystemID = INVALID_PARTICLE_SYSTEM_ID;
