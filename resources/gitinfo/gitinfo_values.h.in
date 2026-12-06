@@ -1,0 +1,42 @@
+/*
+**	Command & Conquer Generals Zero Hour(tm)
+**	Copyright 2026 TheSuperHackers
+**
+**	This program is free software: you can redistribute it and/or modify
+**	it under the terms of the GNU General Public License as published by
+**	the Free Software Foundation, either version 3 of the License, or
+**	(at your option) any later version.
+**
+**	This program is distributed in the hope that it will be useful,
+**	but WITHOUT ANY WARRANTY; without even the implied warranty of
+**	MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+**	GNU General Public License for more details.
+**
+**	You should have received a copy of the GNU General Public License
+**	along with this program.  If not, see <http://www.gnu.org/licenses/>.
+*/
+
+// The git state as preprocessor macros, written by git_watcher.cmake at build time.
+// It holds only preprocessor lines so that resource scripts can include it too.
+
+#pragma once
+
+#define GITINFO_BOOL_true 1
+#define GITINFO_BOOL_false 0
+
+#define GITINFO_SHA1 "@GIT_HEAD_SHA1@"
+#define GITINFO_SHORT_SHA1 "@GIT_HEAD_SHORT_SHA1@"
+#define GITINFO_COMMIT_DATE "@GIT_COMMIT_DATE_ISO8601@"
+#define GITINFO_AUTHOR_NAME "@GIT_AUTHOR_NAME@"
+#define GITINFO_TAG "@GIT_TAG@"
+#define GITINFO_COMMIT_TSTAMP @GIT_COMMIT_TSTAMP@
+#define GITINFO_IS_DIRTY GITINFO_BOOL_@GIT_IS_DIRTY@
+#define GITINFO_HAVE_INFO GITINFO_BOOL_@GIT_RETRIEVED_STATE@
+#define GITINFO_REVISION @GIT_REV_LIST_COUNT@
+#define GITINFO_REVISION_STR "@GIT_REV_LIST_COUNT@"
+
+#if GITINFO_IS_DIRTY
+#define GITINFO_DIRTY_PREFIX "~"
+#else
+#define GITINFO_DIRTY_PREFIX ""
+#endif

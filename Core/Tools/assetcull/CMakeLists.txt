@@ -3,7 +3,11 @@ set(ASSETCULL_SRC
 )
 
 add_executable(core_assetcull WIN32)
-set_target_properties(core_assetcull PROPERTIES OUTPUT_NAME assetcull)
+
+set_target_file_info(core_assetcull
+    OUTPUT_NAME assetcull
+    DESCRIPTION "Asset Cull Tool"
+)
 
 target_sources(core_assetcull PRIVATE ${ASSETCULL_SRC})
 

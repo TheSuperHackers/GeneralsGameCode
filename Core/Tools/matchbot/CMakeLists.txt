@@ -60,7 +60,11 @@ set(MATCHBOT_SRC
 )
 
 add_executable(core_matchbot WIN32)
-set_target_properties(core_matchbot PROPERTIES OUTPUT_NAME matchbot)
+
+set_target_file_info(core_matchbot
+    OUTPUT_NAME matchbot
+    DESCRIPTION "Matchmaking Bot"
+)
 
 target_sources(core_matchbot PRIVATE ${MATCHBOT_SRC})
 

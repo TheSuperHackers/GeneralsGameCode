@@ -4,7 +4,12 @@ set(TEXTURECOMPRESS_SRC
 )
 
 add_executable(core_texturecompress WIN32)
-set_target_properties(core_texturecompress PROPERTIES OUTPUT_NAME texturecompress)
+
+set_target_file_info(core_texturecompress
+    OUTPUT_NAME texturecompress
+    DESCRIPTION "Texture Compression Tool"
+    RC_FILE textureCompress.rc
+)
 
 target_sources(core_texturecompress PRIVATE ${TEXTURECOMPRESS_SRC})
 
