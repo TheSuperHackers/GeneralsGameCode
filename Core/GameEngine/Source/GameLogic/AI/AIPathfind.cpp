@@ -227,7 +227,7 @@ void Pathfinder::reset()
 
 #if RTS_ZEROHOUR && RETAIL_COMPATIBLE_PATHFINDING
 	m_classifyFenceZeroInit = false;
-	m_tightenPathInitMode = 0;
+	m_tightenPathInitMode = TightenPathInitMode_None;
 	m_tightenPathCoords.zero();
 #endif
 }
@@ -1499,7 +1499,9 @@ Bool Pathfinder::checkForAdjust(Object *obj, const LocomotorSet& locomotorSet, B
 			adjustedPathExists = true;
 		}	else {
 #if RTS_ZEROHOUR && RETAIL_COMPATIBLE_PATHFINDING
-			m_tightenPathInitMode = groupDest != nullptr;
+			// TheSuperHackers @info Caball009 11/11/2026 Set the mode before and after the calls to
+			// Pathfinder::clientSafeQuickDoesPathExist, so that m_tightenPathCoords can be updated appropriately.
+			m_tightenPathInitMode = groupDest ? TightenPathInitMode_BridgeHeight : TightenPathInitMode_None;
 #endif
 
 			Bool pathExists = clientSafeQuickDoesPathExist( locomotorSet, obj->getPosition(), dest);
@@ -1510,7 +1512,7 @@ Bool Pathfinder::checkForAdjust(Object *obj, const LocomotorSet& locomotorSet, B
 			}
 
 #if RTS_ZEROHOUR && RETAIL_COMPATIBLE_PATHFINDING
-			m_tightenPathInitMode = 0;
+			m_tightenPathInitMode = TightenPathInitMode_None;
 #endif
 		}
 		if ( adjustedPathExists	) {
@@ -4583,25 +4585,27 @@ void Pathfinder::tightenPath(Object *obj, const LocomotorSet& locomotorSet, Coor
 	TightenPathStruct info;
 
 	getRadiusAndCenter(obj, info.radius, info.center);
+#if RTS_ZEROHOUR && RETAIL_COMPATIBLE_PATHFINDING
+	// TheSuperHackers @info Caball009 11/11/2026 Set the mode before and after the call to
+	// TerrainLogic::getLayerForDestination, so that m_tightenPathCoords can be updated appropriately.
+	m_tightenPathInitMode = TightenPathInitMode_CalcCoordinates;
+#endif
+	info.layer = TheTerrainLogic->getLayerForDestination(from);
+#if RTS_ZEROHOUR && RETAIL_COMPATIBLE_PATHFINDING
+	m_tightenPathInitMode = TightenPathInitMode_None;
+#endif
 	info.obj = obj;
 	info.locomotorSet = &locomotorSet;
 	info.foundNewDest = false;
 	info.orgDestPos = *to;
 #if RETAIL_COMPATIBLE_PATHFINDING
-
 #if RTS_ZEROHOUR
-	m_tightenPathInitMode = 2;
-	info.layer = TheTerrainLogic->getLayerForDestination(from);
-	m_tightenPathInitMode = 0;
-
+	// TheSuperHackers @info Caball009 11/11/2026 m_tightenPathCoords may get updated by the
+	// call to TerrainLogic::getLayerForDestination, so this assignment has to happen afterwards.
 	info.newDestPos = m_tightenPathCoords;
 #else
-	info.layer = TheTerrainLogic->getLayerForDestination(from);
 	info.newDestPos.zero();
 #endif
-
-#else
-	info.layer = TheTerrainLogic->getLayerForDestination(from);
 #endif
 	iterateCellsAlongLine(*from, *to, info.layer, tightenPathCallback, &info);
 	if (info.foundNewDest) {

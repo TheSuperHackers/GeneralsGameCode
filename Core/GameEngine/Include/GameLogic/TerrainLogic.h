@@ -207,7 +207,7 @@ public:
 
 #if RTS_ZEROHOUR && RETAIL_COMPATIBLE_PATHFINDING
 private:
-	Bool isPointOnBridge2(const Coord3D& pos, Bool specialInit, Coord3D& out) const;
+	Bool isPointOnBridgeRetailInit(const Coord3D& pos, Bool calcCoordinates, Coord3D& out) const;
 #endif
 
 };

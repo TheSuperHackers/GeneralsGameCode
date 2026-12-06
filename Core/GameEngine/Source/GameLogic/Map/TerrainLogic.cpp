@@ -437,9 +437,10 @@ Bool Bridge::isPointOnBridge(const Coord3D *pLoc)
 
 #if RTS_ZEROHOUR && RETAIL_COMPATIBLE_PATHFINDING
 	Pathfinder& pathfinder = *TheAI->pathfinder();
-	if (pathfinder.m_tightenPathInitMode)
+	if (pathfinder.m_tightenPathInitMode != Pathfinder::TightenPathInitMode_None)
 	{
-		return isPointOnBridge2(*pLoc, pathfinder.m_tightenPathInitMode == 2, pathfinder.m_tightenPathCoords);
+		return isPointOnBridgeRetailInit(*pLoc,
+			pathfinder.m_tightenPathInitMode == Pathfinder::TightenPathInitMode_CalcCoordinates, pathfinder.m_tightenPathCoords);
 	}
 #endif
 
@@ -461,9 +462,21 @@ Bool Bridge::isPointOnBridge(const Coord3D *pLoc)
 }
 
 #if RTS_ZEROHOUR && RETAIL_COMPATIBLE_PATHFINDING
+static Coord3D calcBridgeCoordinates(const Vector3& tri_point0, const Vector3& tri_point1, const Vector3& tri_point2)
+{
+	const Vector2 p0p1(tri_point1[0] - tri_point0[0], tri_point1[1] - tri_point0[1]);
+	const Vector2 p0p2(tri_point2[0] - tri_point0[0], tri_point2[1] - tri_point0[1]);
+	const Real z = Vector2::Perp_Dot_Product(p0p1, p0p2);
+
+	Coord3D result;
+	result.set(p0p1.X, p0p1.Y, z);
+
+	return result;
+}
+
 // TheSuperHackers @info Caball009 11/11/2026 Special version of function Bridge::isPointOnBridge for retail compatibility.
 // The purpose of this function is to get the values for the originally uninitialized variable in Pathfinder::tightenPathCallback.
-Bool Bridge::isPointOnBridge2(const Coord3D& pos, Bool specialInit, Coord3D& out) const
+Bool Bridge::isPointOnBridgeRetailInit(const Coord3D& pos, Bool calcCoordinates, Coord3D& out) const
 {
 	const Vector3 testPt(pos.x, pos.y, pos.z);
 	const Vector3  left1(m_bridgeInfo.fromLeft.x,  m_bridgeInfo.fromLeft.y,  m_bridgeInfo.fromLeft.z);
@@ -475,19 +488,13 @@ Bool Bridge::isPointOnBridge2(const Coord3D& pos, Bool specialInit, Coord3D& out
 
 	if (Point_In_Triangle_2D(left1, right1, left2, testPt, 0, 1, flags))
 	{
-		if (specialInit)
+		if (calcCoordinates)
 		{
-			const Vector3& tri_point0 = left1;
-			const Vector3& tri_point1 = right1;
-
-			const Vector2 p0p1(tri_point1[0] - tri_point0[0], tri_point1[1] - tri_point0[1]);
-			const Vector2 p0pT(testPt[0] - tri_point0[0], testPt[1] - tri_point0[1]);
-			const float z = Vector2::Perp_Dot_Product(p0p1, p0pT);
-
-			out.set(p0p1.X, p0p1.Y, z);
+			out = calcBridgeCoordinates(left1, right1, testPt);
 		}
 		else
 		{
+			// these coordinate values are set in Bridge::getBridgeHeight originally
 			out.set(0.0f, 1000000000.0f, 0.0f);
 		}
 
@@ -495,21 +502,15 @@ Bool Bridge::isPointOnBridge2(const Coord3D& pos, Bool specialInit, Coord3D& out
 	}
 	else
 	{
-		const bool inTriangle = Point_In_Triangle_2D(right1, left2, right2, testPt, 0, 1, flags);
+		const Bool inTriangle = Point_In_Triangle_2D(right1, left2, right2, testPt, 0, 1, flags);
 
-		if (specialInit)
+		if (calcCoordinates)
 		{
-			const Vector3& tri_point0 = right1;
-			const Vector3& tri_point1 = left2;
-
-			const Vector2 p0p1(tri_point1[0] - tri_point0[0], tri_point1[1] - tri_point0[1]);
-			const Vector2 p0pT(testPt[0] - tri_point0[0], testPt[1] - tri_point0[1]);
-			const float z = Vector2::Perp_Dot_Product(p0p1, p0pT);
-
-			out.set(p0p1.X, p0p1.Y, z);
+			out = calcBridgeCoordinates(right1, left2, testPt);
 		}
 		else if (inTriangle)
 		{
+			// these coordinate values are set in Bridge::getBridgeHeight originally
 			out.set(0.0f, 1000000000.0f, 0.0f);
 		}
 		else
