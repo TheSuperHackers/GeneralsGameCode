@@ -4106,6 +4106,7 @@ void Object::crc( Xfer *xfer )
 	* 7: save full mtx, not pos+orient.
 	* 8: Kris: Conversion of object status bits from UnsignedInt to BitFlags<>
 	* 9: Extra sighting for reveal to all with different range units
+	* 10: TheSuperHackers @info Xfers m_visionSpiedBy and m_visionSpiedMask in Generals (Added in Zero Hour)
 	*/
 //-------------------------------------------------------------------------------------------------
 void Object::xfer( Xfer *xfer )
@@ -4117,7 +4118,7 @@ void Object::xfer( Xfer *xfer )
 #if RETAIL_COMPATIBLE_XFER_SAVE
 	const XferVersion currentVersion = 7;
 #else
-	const XferVersion currentVersion = 8;
+	const XferVersion currentVersion = 10;
 #endif
 
 #else
@@ -4225,17 +4226,25 @@ void Object::xfer( Xfer *xfer )
 	// sighting info, last look - must be saved cause we save PartitionCell::m_shroudLevel
 	xfer->xferSnapshot( m_partitionLastLook );
 
+#if !RTS_GENERALS
+	// TheSuperHackers @info Generals skips version 9, which only Zero Hour writes.
 	if( version >= 9 )
 		xfer->xferSnapshot( m_partitionRevealAllLastLook );
+#endif
 
 	// sighting info, last shroud - must be saved cause we save PartitionCell::m_shroudLevel
 	xfer->xferSnapshot( m_partitionLastShroud );
 
-	// vision spied by
-	xfer->xferUser( m_visionSpiedBy, sizeof( Int ) * MAX_PLAYER_COUNT );
+#if RTS_GENERALS
+	if( version >= 10 )
+#endif
+	{
+		// vision spied by
+		xfer->xferUser( m_visionSpiedBy, sizeof( Int ) * MAX_PLAYER_COUNT );
 
-	// vision spied by mask
-	xfer->xferUser( &m_visionSpiedMask, sizeof( PlayerMaskType ) );
+		// vision spied by mask
+		xfer->xferUser( &m_visionSpiedMask, sizeof( PlayerMaskType ) );
+	}
 
 	// sighting info, last threat
 	// John M says we don't need to save this (CBD)
@@ -5167,7 +5176,11 @@ void Object::look()
 					}
 
 					// Other players can also be looking through our eyes.
+#if RTS_GENERALS && (RETAIL_COMPATIBLE_CRC || RETAIL_COMPATIBLE_XFER_SAVE)
+					lookingMask |= controller->getVisionSpiedMask();
+#else
 					lookingMask |= m_visionSpiedMask;
+#endif
 				}
 
 				Coord3D pos = *getPosition();
