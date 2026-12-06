@@ -1,5 +1,6 @@
 find_package(Tracy CONFIG QUIET)
 if(NOT Tracy_FOUND)
+    set(TRACY_ENABLE ON CACHE BOOL "Enable Tracy profiling")
     FetchContent_Declare(
         tracy
         EXCLUDE_FROM_ALL # Exclude Tracy's development files from the INSTALL target.

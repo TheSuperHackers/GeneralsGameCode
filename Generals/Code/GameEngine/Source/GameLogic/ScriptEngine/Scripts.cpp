@@ -914,8 +914,7 @@ m_hasWarnings(false),
 m_nextScript(nullptr),
 m_condition(nullptr),
 m_action(nullptr),
-m_actionFalse(nullptr),
-m_curTime(0.0f)
+m_actionFalse(nullptr)
 {
 }
 

@@ -4830,18 +4830,6 @@ void ScriptEngine::update()
 }
 
 //-------------------------------------------------------------------------------------------------
-/** getStats */
-//-------------------------------------------------------------------------------------------------
-AsciiString ScriptEngine::getStats(Real *curTimePtr, Real *script1Time, Real *script2Time)
-{
-	*curTimePtr = 0;
-	*script1Time = 0;
-	*script2Time = 0;
-	AsciiString msg = "Script Engine Profiling disabled.";
-	return msg;
-}
-
-//-------------------------------------------------------------------------------------------------
 /** startQuickEndGameTimer */
 //-------------------------------------------------------------------------------------------------
 void ScriptEngine::startQuickEndGameTimer()
@@ -6107,7 +6095,6 @@ void ScriptEngine::checkConditionsForTeamNames(Script *pScript)
 void ScriptEngine::executeScript( Script *pScript )
 {
 
-	pScript->setCurTime(0);
 	// If script is not active, return.
 	if (!pScript->isActive()) {
 		return;
@@ -6131,8 +6118,6 @@ void ScriptEngine::executeScript( Script *pScript )
 	if (delaySeconds>0) {
 		pScript->setFrameToEvaluate(TheGameLogic->getFrame()+delaySeconds*LOGICFRAMES_PER_SECOND);
 	}
-#ifdef DEBUG_LOGGING
-#endif
 
 	Team *pSavConditionTeam = m_conditionTeam;
 	TeamPrototype *pProto = nullptr;
@@ -6192,8 +6177,6 @@ void ScriptEngine::executeScript( Script *pScript )
 			}
 		}
 	}
-#ifdef DEBUG_LOGGING
-#endif
 
 	m_conditionTeam = pSavConditionTeam;
 }

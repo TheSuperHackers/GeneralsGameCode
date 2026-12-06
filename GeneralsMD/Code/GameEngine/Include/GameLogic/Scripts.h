@@ -630,7 +630,6 @@ protected:	// Note - If you add any member vars, you must take them into account
 	Bool				m_hasWarnings; ///< Runtime flag used by the editor only.
 	AsciiString	m_conditionTeamName; ///< Runtime name used by ScriptEngine only.
 	Real				m_conditionTime;		///< Amount of time (cum) to evaluate conditions.
-	Real				m_curTime;		///< Amount of time (cum) to evaluate conditions.
 	Int					m_conditionExecutedCount; ///< Number of times conditions evaluated.
 
 public:
@@ -660,13 +659,11 @@ public:
 	void setFrameToEvaluate(UnsignedInt frame) {m_frameToEvaluateAt=frame;}
 	void incrementConditionCount() {m_conditionExecutedCount++;}
 	void addToConditionTime(Real time) {m_conditionTime += time;}
-	void setCurTime(Real time) {m_curTime	= time;}
 	void setDelayEvalSeconds(Int delay) {m_delayEvaluationSeconds = delay;}
 
 	UnsignedInt getFrameToEvaluate() {return m_frameToEvaluateAt;}
 	Int getConditionCount() {return m_conditionExecutedCount;}
 	Real getConditionTime() {return m_conditionTime;}
-	Real getCurTime() {return m_curTime;}
 	Int getDelayEvalSeconds() {return m_delayEvaluationSeconds;}
 
 	const AsciiString& getName() const { return m_scriptName;}

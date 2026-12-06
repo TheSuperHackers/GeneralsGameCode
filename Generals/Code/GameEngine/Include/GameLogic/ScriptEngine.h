@@ -232,7 +232,6 @@ public:
 	void removeAllSequentialScripts(Object *obj);
 	void removeAllSequentialScripts(Team *team);
 
-	AsciiString getStats(Real *curTime, Real *script1Time, Real *script2Time);
 
 	virtual void newMap(  );	///< reset script engine for new map
 	virtual const ActionTemplate *getActionTemplate( Int ndx); ///< Get the template for a script action.
