@@ -94,9 +94,9 @@ LaserUpdate::LaserUpdate( Thing *thing, const ModuleData* moduleData ) : ClientU
 LaserUpdate::~LaserUpdate()
 {
 
-	if( m_particleSystemID )
+	if( m_particleSystemID != INVALID_PARTICLE_SYSTEM_ID )
 		TheParticleSystemManager->destroyParticleSystemByID( m_particleSystemID );
-	if( m_targetParticleSystemID )
+	if( m_targetParticleSystemID != INVALID_PARTICLE_SYSTEM_ID )
 		TheParticleSystemManager->destroyParticleSystemByID( m_targetParticleSystemID );
 
 }
@@ -252,7 +252,7 @@ void LaserUpdate::initLaser( const Object *parent, const Coord3D *startPos, cons
 		return;
 	}
 
-	if( !m_particleSystemID )
+	if( m_particleSystemID == INVALID_PARTICLE_SYSTEM_ID )
 	{
 		//If we don't have a particle system for the lense flare (muzzle flare), create it.
 		if( data->m_particleSystemName.isNotEmpty() )
@@ -278,7 +278,7 @@ void LaserUpdate::initLaser( const Object *parent, const Coord3D *startPos, cons
 	}
 
 	//Adjust the position of any existing particle system.
-	if( m_particleSystemID )
+	if( m_particleSystemID != INVALID_PARTICLE_SYSTEM_ID )
 	{
 		system = TheParticleSystemManager->findParticleSystem( m_particleSystemID );
 		if( system )
@@ -286,7 +286,7 @@ void LaserUpdate::initLaser( const Object *parent, const Coord3D *startPos, cons
 			system->setPosition( &m_startPos );
 		}
 	}
-	if( m_targetParticleSystemID )
+	if( m_targetParticleSystemID != INVALID_PARTICLE_SYSTEM_ID )
 	{
 		system = TheParticleSystemManager->findParticleSystem( m_targetParticleSystemID );
 		if( system )
