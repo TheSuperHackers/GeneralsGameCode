@@ -54,6 +54,7 @@
 
 #include "Common/file.h"
 #include "Utility/stringex.h"
+#include <Utility/bit_adapter.h>
 
 
 #define K_OBSOLETE_HEIGHT_MAP_VERSION 8
@@ -2239,10 +2240,7 @@ TextureClass *WorldHeightMap::getTerrainTexture()
 	if (m_terrainTex == nullptr) {
 		Int edgeHeight;
 		Int height = updateTileTexturePositions(&edgeHeight);
-		Int pow2Height = 1;
-		while (pow2Height<height) {
-			pow2Height *=2;
-		}
+		Int pow2Height = std::bit_ceil(static_cast<UnsignedInt>(height));
 		REF_PTR_RELEASE(m_terrainTex);
 		m_terrainTex = MSGNEW("WorldHeightMap_getTerrainTexture") TerrainTextureClass(pow2Height);
 		m_terrainTexHeight = m_terrainTex->update(this);
@@ -2250,10 +2248,7 @@ TextureClass *WorldHeightMap::getTerrainTexture()
 		REF_PTR_RELEASE(m_alphaTerrainTex);
 		m_alphaTerrainTex = MSGNEW("WorldHeightMap_getTerrainTexture") AlphaTerrainTextureClass(m_terrainTex);
 
-		pow2Height = 1;
-		while (pow2Height<edgeHeight) {
-			pow2Height *=2;
-		}
+		pow2Height = std::bit_ceil(static_cast<UnsignedInt>(edgeHeight));
 		REF_PTR_RELEASE(m_alphaEdgeTex);
 		m_alphaEdgeTex = MSGNEW("WorldHeightMap_getTerrainTexture") AlphaEdgeTextureClass(pow2Height);
 		m_alphaEdgeHeight = m_alphaEdgeTex->update(this);
@@ -2304,10 +2299,7 @@ TerrainTextureClass *WorldHeightMap::getFlatTexture(Int xCell, Int yCell, Int ce
 			pixelsPerCell /= 2;
 		}
 	}
-	Int pow2Height = 1;
-	while (pow2Height<cellWidth*pixelsPerCell) {
-		pow2Height *=2;
-	}
+	Int pow2Height = std::bit_ceil(static_cast<UnsignedInt>(cellWidth*pixelsPerCell));
 	TerrainTextureClass *newTexture = MSGNEW("WorldHeightMap_getTerrainTexture") TerrainTextureClass(pow2Height, pow2Height);
 	newTexture->updateFlat(this, xCell, yCell, cellWidth, pixelsPerCell);
 	return newTexture;
