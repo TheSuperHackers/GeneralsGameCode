@@ -3000,7 +3000,8 @@ const FieldParse ParticleSystemTemplate::m_fieldParseTable[] =
 	{ "VolCylinderLength",			INI::parseReal,																nullptr,		offsetof( ParticleSystemTemplate, m_emissionVolume.cylinder.length ) },
 
 	{ "IsHollow",								INI::parseBool,																nullptr,		offsetof( ParticleSystemTemplate, m_isEmissionVolumeHollow ) },
-	{ "IsGroundAligned",				INI::parseIndexList,		GroundAlignmentTypeNames,		offsetof( ParticleSystemTemplate, m_particleAlignment ) },
+	{ "GroundAlignment",				INI::parseLookupList,		GroundAlignmentLookup,			offsetof( ParticleSystemTemplate, m_particleAlignment ) },
+	{ "IsGroundAligned",				INI::parseLookupList,		GroundAlignmentLookup,			offsetof( ParticleSystemTemplate, m_particleAlignment ) }, // TheSuperHackers @info Legacy name
 	{ "IsEmitAboveGroundOnly",	INI::parseBool,																nullptr,		offsetof( ParticleSystemTemplate, m_isEmitAboveGroundOnly) },
 	{ "IsParticleUpTowardsEmitter",	INI::parseBool,																nullptr,		offsetof( ParticleSystemTemplate, m_isParticleUpTowardsEmitter) },
 
