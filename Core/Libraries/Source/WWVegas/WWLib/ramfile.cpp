@@ -34,6 +34,7 @@
 
 #include	"always.h"
 #include "RAMFILE.h"
+#include <Utility/algorithm_adapter.h>
 
 
 // Access to the buffer will appear as if it was accessing a file. This is different from the
@@ -166,7 +167,7 @@ int RAMFileClass::Read(void * buffer, int size)
 		}
 	}
 
-	int tocopy = (size < (Length-Offset)) ? size : (Length-Offset);
+	int tocopy = std::min(Length - Offset, size);
 	memmove(buffer, &Buffer[Offset], tocopy);
 	Offset += tocopy;
 
@@ -240,7 +241,7 @@ int RAMFileClass::Write(void const * buffer, int size)
 	}
 
 	int maxwrite = MaxLength - Offset;
-	int towrite = (size < maxwrite) ? size : maxwrite;
+	int towrite = std::min(maxwrite, size);
 	memmove(&Buffer[Offset], buffer, towrite);
 	Offset += towrite;
 

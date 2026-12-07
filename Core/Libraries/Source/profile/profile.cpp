@@ -31,6 +31,7 @@
 #include "internal.h"
 #include <new>
 #include "mmsystem.h"
+#include <Utility/algorithm_adapter.h>
 
 // yuk, I'm doing this so weird because the destructor
 // of cmd must never be called...
@@ -72,7 +73,7 @@ void *ProfileReAllocMemory(void *oldPtr, unsigned newSize)
     if (!h)
       DCRASH_RELEASE("Debug mem realloc failed");
     unsigned oldSize=GlobalSize((HGLOBAL)oldPtr);
-    memcpy((void *)h,oldPtr,oldSize<newSize?oldSize:newSize);
+    memcpy((void *)h,oldPtr,std::min(newSize,oldSize));
     GlobalFree((HGLOBAL)oldPtr);
   }
 

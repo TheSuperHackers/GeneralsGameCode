@@ -29,6 +29,7 @@
 
 #include "debug/debug.h"
 #include <windows.h>
+#include <Utility/algorithm_adapter.h>
 
 void DebugInternalAssert(const char *file, int line, const char *expr)
 {
@@ -74,7 +75,7 @@ void *DebugReAllocMemory(void *oldPtr, unsigned newSize)
     if (!h)
       DCRASH_RELEASE("Debug mem realloc failed");
     unsigned oldSize=GlobalSize((HGLOBAL)oldPtr);
-    memcpy((void *)h,oldPtr,oldSize<newSize?oldSize:newSize);
+    memcpy((void *)h,oldPtr,std::min(newSize,oldSize));
     GlobalFree((HGLOBAL)oldPtr);
   }
 

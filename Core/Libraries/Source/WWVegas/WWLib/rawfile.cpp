@@ -41,6 +41,7 @@
 #include	<errno.h>
 #include <sys/types.h>
 #include <sys/stat.h>
+#include <Utility/algorithm_adapter.h>
 
 
 #if 0		//#ifdef NEVER    (gth) the MAX sdk must #define NEVER! yikes :-)
@@ -391,7 +392,7 @@ int RawFileClass::Read(void * buffer, int size)
 	*/
 	if (BiasLength != -1) {
 		int remainder = BiasLength - Seek(0);
-		size = size < remainder ? size : remainder;
+		size = std::min(remainder, size);
 	}
 
 	long total = 0;
@@ -706,9 +707,9 @@ void RawFileClass::Bias(int start, int length)
 	BiasLength = RawFileClass::Size();
 	BiasStart += start;
 	if (length != -1) {
-		BiasLength = BiasLength < length ? BiasLength : length;
+		BiasLength = std::min(length, BiasLength);
 	}
-	BiasLength = BiasLength > 0 ? BiasLength : 0;
+	BiasLength = std::max(0, BiasLength);
 
 	/*
 	**	Move the current file offset to a legal position if necessary and the
