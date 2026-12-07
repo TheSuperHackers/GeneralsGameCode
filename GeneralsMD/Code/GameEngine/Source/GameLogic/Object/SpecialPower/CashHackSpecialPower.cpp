@@ -39,6 +39,8 @@
 #include "GameLogic/Module/CashHackSpecialPower.h"
 #include "GameClient/InGameUI.h"
 
+#include <Utility/algorithm_adapter.h>
+
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
 CashHackSpecialPowerModuleData::CashHackSpecialPowerModuleData()
@@ -149,7 +151,7 @@ void CashHackSpecialPower::doSpecialPowerAtObject( Object *victim, UnsignedInt c
 		UnsignedInt cash = targetMoney->countMoney();
 		UnsignedInt desiredAmount = findAmountToSteal();
 		//Check to see if they have 1000 cash, otherwise, take the remainder!
-		cash = min( desiredAmount, cash );
+		cash = std::min( cash, desiredAmount );
 		if( cash > 0 )
 		{
 			//Steal the cash

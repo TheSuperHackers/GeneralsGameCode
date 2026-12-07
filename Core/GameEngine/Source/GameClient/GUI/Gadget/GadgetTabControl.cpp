@@ -52,6 +52,8 @@
 #include "GameClient/Gadget.h"
 #include "GameClient/GadgetTabControl.h"
 
+#include <Utility/algorithm_adapter.h>
+
 // DEFINES ////////////////////////////////////////////////////////////////////
 
 // PRIVATE TYPES //////////////////////////////////////////////////////////////
@@ -295,7 +297,7 @@ void GadgetTabControlShowSubPane( GameWindow *tabControl, Int whichPane)
 	else
 		tabData->activeTab = 0;
 
-	tabData->activeTab = min( tabData->activeTab, tabData->tabCount - 1 );
+	tabData->activeTab = std::min( tabData->tabCount - 1, tabData->activeTab );
 
 	tabData->subPanes[tabData->activeTab]->winHide( false );
 }

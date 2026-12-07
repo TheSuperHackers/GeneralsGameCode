@@ -42,6 +42,8 @@
 
 #include "GameText.h"
 
+#include <Utility/algorithm_adapter.h>
+
 #define MISSING_STRING_HINTS_MAX (20)
 
 const unichar *localeStringsMissing[ MISSING_STRING_HINTS_MAX ] =
@@ -363,7 +365,7 @@ const unichar* Locale_GetString( int StringID, unichar *String )
 
 		if (localeStr == nullptr)
 		{
-			return localeStringsMissing[ min( MISSING_STRING_HINTS_MAX - 1, StringID ) ];
+			return localeStringsMissing[ std::min( StringID, MISSING_STRING_HINTS_MAX - 1 ) ];
 		}
 		else
 		{

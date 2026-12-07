@@ -1355,7 +1355,7 @@ void SpecialAbilityUpdate::triggerAbilityEffect()
 				UnsignedInt desiredAmount = data->m_effectValue;
 #endif
 				//Check to see if they have the cash, otherwise, take the remainder!
-				cash = min( desiredAmount, cash );
+				cash = std::min( cash, desiredAmount );
 				if( cash > 0 )
 				{
 					//Steal the cash

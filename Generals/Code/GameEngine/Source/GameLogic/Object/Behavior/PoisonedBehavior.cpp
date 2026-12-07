@@ -37,6 +37,8 @@
 #include "GameLogic/GameLogic.h"
 #include "GameLogic/Object.h"
 
+#include <Utility/algorithm_adapter.h>
+
 
 // tinting is all handled in drawable, now, Graham look near the bottom of Drawable::UpdateDrawable()
 //static const RGBColor poisonedTint = {0.0f, 1.0f, 0.0f};
@@ -167,7 +169,7 @@ void PoisonedBehavior::startPoisonedEffects( const DamageInfo *damageInfo )
 
 	// If we are getting re-poisoned, don't reset the damage counter if running, but do set it if unset
 	if( m_poisonDamageFrame != 0 )
-		m_poisonDamageFrame = min( m_poisonDamageFrame, now + d->m_poisonDamageIntervalData );
+		m_poisonDamageFrame = std::min( now + d->m_poisonDamageIntervalData, m_poisonDamageFrame );
 	else
 		m_poisonDamageFrame = now + d->m_poisonDamageIntervalData;
 

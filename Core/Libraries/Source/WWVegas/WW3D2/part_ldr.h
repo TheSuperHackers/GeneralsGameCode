@@ -41,6 +41,8 @@
 #include "WW3D2/w3d_util.h"
 #include "part_emt.h"
 
+#include <Utility/algorithm_adapter.h>
+
 
 
 // Forward declarations
@@ -68,7 +70,7 @@ class Vector3Randomizer;
 	(((float)byte) / 255.0F)	\
 
 #define FLOAT_TO_BYTE(fval)			\
-	((unsigned char)(max(fval,0.0F) * 255.0F))	\
+	((unsigned char)(std::max(0.0F, fval) * 255.0F))	\
 
 #define RGBA_TO_VECTOR3(rgba)																			\
 	Vector3 (BYTE_TO_FLOAT(rgba.R), BYTE_TO_FLOAT (rgba.G), BYTE_TO_FLOAT (rgba.B))	\

@@ -37,6 +37,8 @@
 #include "Common/WellKnownKeys.h"
 #include "wbview3d.h"
 
+#include <Utility/algorithm_adapter.h>
+
 BuildList *BuildList::m_staticThis = nullptr;
 Bool BuildList::m_updating = false;
 
@@ -412,8 +414,8 @@ void BuildList::OnSelchangeBuildList()
 	if (energyProduction)
 	{
 		energyUsed = (Real)energyConsumption/(Real)energyProduction;
-		energyUsed = min(1.0f, energyUsed);
-		energyUsed = max(0.0f, energyUsed);
+		energyUsed = std::min(energyUsed, 1.0f);
+		energyUsed = std::max(energyUsed, 0.0f);
 	}
 	else if (energyConsumption)
 	{

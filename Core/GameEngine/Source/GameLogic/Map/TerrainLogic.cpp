@@ -60,6 +60,8 @@
 #include "WWMath/plane.h"
 #include "WWMath/tri.h"
 
+#include <Utility/algorithm_adapter.h>
+
 
 // GLOBALS ////////////////////////////////////////////////////////////////////////////////////////
 TerrainLogic *TheTerrainLogic = nullptr;

@@ -38,6 +38,8 @@
 #include	"bufffile.h"
 #include	"WWDebug/wwdebug.h"
 
+#include <Utility/algorithm_adapter.h>
+
 int		BufferedFileClass::_DesiredBufferSize	=	1024*16;
 
 BufferedFileClass::BufferedFileClass() :
@@ -79,7 +81,7 @@ int BufferedFileClass::Read(void * buffer, int size)
 
 	// If there is anything in the buffer, copy it in.
 	if ( BufferAvailable > 0 ) {
-		int amount = min( size, BufferAvailable );
+		int amount = std::min( BufferAvailable, size );
 		::memcpy( buffer, &Buffer[BufferOffset], amount );
 		BufferAvailable -= amount;
 		BufferOffset += amount;
@@ -124,7 +126,7 @@ int BufferedFileClass::Read(void * buffer, int size)
 
 	// If there is anything in the buffer, copy it in.
 	if ( BufferAvailable > 0 ) {
-		int amount = min( size, BufferAvailable );
+		int amount = std::min( BufferAvailable, size );
 		::memcpy( buffer, &Buffer[BufferOffset], amount );
 		BufferAvailable -= amount;
 		BufferOffset += amount;
@@ -162,7 +164,7 @@ int BufferedFileClass::Seek(int pos, int dir)
 	}
 
 	// use up what we can of the buffer
-	int amount = min( pos, BufferAvailable );
+	int amount = std::min( BufferAvailable, pos );
 	pos -= amount;
 	BufferAvailable -= amount;
 	BufferOffset += amount;

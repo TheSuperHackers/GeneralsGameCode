@@ -34,6 +34,8 @@
 #include "GameLogic/Object.h"
 #include "GameLogic/Module/DynamicShroudClearingRangeUpdate.h"
 
+#include <Utility/algorithm_adapter.h>
+
 
 
 
@@ -91,7 +93,7 @@ DynamicShroudClearingRangeUpdate::DynamicShroudClearingRangeUpdate( Thing *thing
 
 
 	m_stateCountDown = md->m_shrinkDelay + md->m_shrinkTime;// total time
-	m_totalFrames = max(1,m_stateCountDown);
+	m_totalFrames = std::max(m_stateCountDown, 1);
 	m_shrinkStartDeadline = m_stateCountDown - md->m_shrinkDelay;
 	m_growStartDeadline =   m_stateCountDown - md->m_growDelay;
 	m_sustainDeadline  = m_growStartDeadline - md->m_growTime;
@@ -238,7 +240,7 @@ UpdateSleepTime DynamicShroudClearingRangeUpdate::update()
 		{
 			animateGridDecals();
 
-			m_currentClearingRange += m_nativeClearingRange / max(1.0f, (Real)md->m_growTime);
+			m_currentClearingRange += m_nativeClearingRange / std::max((Real)md->m_growTime, 1.0f);
 			if (m_currentClearingRange >= m_nativeClearingRange)
 				m_state = DSCRU_SUSTAINING;
 			break;
@@ -251,7 +253,7 @@ UpdateSleepTime DynamicShroudClearingRangeUpdate::update()
 		}
 		case DSCRU_SHRINKING :
 		{
-			m_currentClearingRange -= (m_nativeClearingRange-md->m_finalVision) / max(1.0f, (Real)md->m_shrinkTime);
+			m_currentClearingRange -= (m_nativeClearingRange-md->m_finalVision) / std::max((Real)md->m_shrinkTime, 1.0f);
 			break;
 		}
 		case DSCRU_DONE_FOREVER :
