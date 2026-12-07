@@ -100,8 +100,8 @@ public:
 	void setDecayFrames( UnsignedInt decayFrames ) { m_laserRadius.setDecayFrames(decayFrames); }
 	Real getWidthScale() const { return m_laserRadius.getWidthScale(); }
 
-	const Coord3D* getStartPos() const { return &m_startPos; }
-	const Coord3D* getEndPos() const { return &m_endPos; }
+	const Coord3D* getCurrentStartPos() const { return &m_currentStartPos; }
+	const Coord3D* getCurrentEndPos() const { return &m_currentEndPos; }
 
 	Real getTemplateLaserRadius() const;
 	Real getCurrentLaserRadius() const;
@@ -113,12 +113,14 @@ public:
 
 protected:
 
-	void updateStartPos(); ///< figures out and sets startPos
-	void updateEndPos(); ///< figures out and sets endPos
+	void updateCurrentStartPos(); ///< figures out and sets startPos
+	void updateCurrentEndPos(); ///< figures out and sets endPos
 
 	//If the master dies, so will this laser (although if it has a fade delay, it'll just skip to the fade)
 	Coord3D m_startPos;
 	Coord3D m_endPos;
+	Coord3D m_currentStartPos;
+	Coord3D m_currentEndPos;
 
 	DrawableID m_parentID;
 	DrawableID m_targetID;

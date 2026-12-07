@@ -88,6 +88,8 @@ LaserUpdate::LaserUpdate( Thing *thing, const ModuleData* moduleData ) : ClientU
 	m_dirty = FALSE;
 	m_endPos.zero();
 	m_startPos.zero();
+	m_currentStartPos.zero();
+	m_currentEndPos.zero();
 	m_particleSystemID = INVALID_PARTICLE_SYSTEM_ID;
 	m_targetParticleSystemID = INVALID_PARTICLE_SYSTEM_ID;
 	m_parentID = INVALID_DRAWABLE_ID;
@@ -108,16 +110,30 @@ LaserUpdate::~LaserUpdate()
 }
 
 //-------------------------------------------------------------------------------------------------
-void LaserUpdate::updateStartPos()
+static const Drawable* getTrackedDrawable(DrawableID id)
 {
-	Coord3D oldStartPos = m_startPos;
+	if( id == INVALID_DRAWABLE_ID )
+		return nullptr;
 
-	if( m_parentID == INVALID_DRAWABLE_ID )
-		return;// Can't update if not told to update
+	const Drawable* drawable = TheGameClient->findDrawableByID(id);
+	if( drawable == nullptr )
+		return nullptr;
 
-	const Drawable *parentDrawable = TheGameClient->findDrawableByID(m_parentID);
-	if( parentDrawable == nullptr )
-		return;// Can't update if no one to ask
+	return drawable;
+}
+
+void LaserUpdate::updateCurrentStartPos()
+{
+	Coord3D oldCurrentStartPos = m_currentStartPos;
+
+	const Drawable* parentDrawable = getTrackedDrawable(m_parentID);
+	if(parentDrawable == nullptr)
+	{
+		m_currentStartPos = m_startPos;
+		if( !(m_currentStartPos == oldCurrentStartPos) )
+			m_dirty = TRUE;
+		return;
+	}
 
 	if( m_parentBoneName.isNotEmpty() )
 	{
@@ -131,66 +147,68 @@ void LaserUpdate::updateStartPos()
 			//      create a nasty assert.
 			//TheGameClient->destroyDrawable( getDrawable() );
 
-			m_startPos.set( *parentDrawable->getPosition() );
+			m_currentStartPos.set( *parentDrawable->getPosition() );
 			DEBUG_CRASH( ("LaserUpdate::updateStartPos() -- Drawable %s is expecting to find a bone %s but can't. Defaulting to position of drawable.",
 				parentDrawable->getTemplate()->getName().str(), m_parentBoneName.str() ) );
 
 			return;
 		}
 
-
-
-		m_startPos.x = startPosMatrix.Get_X_Translation();
-		m_startPos.y = startPosMatrix.Get_Y_Translation();
-		m_startPos.z = startPosMatrix.Get_Z_Translation();
+		m_currentStartPos.x = startPosMatrix.Get_X_Translation();
+		m_currentStartPos.y = startPosMatrix.Get_Y_Translation();
+		m_currentStartPos.z = startPosMatrix.Get_Z_Translation();
 	}
 	else
 	{
 		// Just use parent position
-		m_startPos = *parentDrawable->getPosition();
+		m_currentStartPos = *parentDrawable->getPosition();
 	}
 
-	if( !(m_startPos == oldStartPos) ) // No != operator.  Heh.
+	if( !(m_currentStartPos == oldCurrentStartPos) ) // No != operator.  Heh.
 		m_dirty = TRUE;
 }
 
 //-------------------------------------------------------------------------------------------------
-void LaserUpdate::updateEndPos()
+void LaserUpdate::updateCurrentEndPos()
 {
+	Coord3D oldEndPos = m_currentEndPos;
+
+	const Drawable* targetDrawable = getTrackedDrawable(m_targetID);
+	if(targetDrawable == nullptr)
+	{
+		m_currentEndPos = m_endPos;
+		if( !(m_currentEndPos == oldEndPos) )
+			m_dirty = TRUE;
+		return;
+	}
+
 	const LaserUpdateModuleData *data = getLaserUpdateModuleData();
-	Coord3D oldEndPos = m_endPos;
-
-	if( m_targetID == INVALID_DRAWABLE_ID )
-		return;// Can't update if not told to update
-
-	const Drawable *targetDrawable = TheGameClient->findDrawableByID(m_targetID);
-	Bool targetDead = (targetDrawable && targetDrawable->getObject())
-										? targetDrawable->getObject()->isEffectivelyDead()
-										: FALSE;
-	if( targetDrawable == nullptr || targetDead )
+	Bool targetDead = targetDrawable->getObject() ? targetDrawable->getObject()->isEffectivelyDead() : FALSE;
+	if( targetDead )
 	{
 		// If here, we used to track something, but now it is gone.  So make our end point pierce through
 		// the old spot, and then stop trying to find a target Drawable
 		if( data->m_punchThroughScalar > 0 )
 		{
 			Vector3 laserVector;
-			laserVector.Set(m_endPos.x, m_endPos.y, m_endPos.z);
-			laserVector = laserVector - Vector3(m_startPos.x, m_startPos.y, m_startPos.z);
+			laserVector.Set(m_currentEndPos.x, m_currentEndPos.y, m_currentEndPos.z);
+			laserVector = laserVector - Vector3(m_currentStartPos.x, m_currentStartPos.y, m_currentStartPos.z);
 			laserVector *= data->m_punchThroughScalar;
-			laserVector = laserVector + Vector3(m_startPos.x, m_startPos.y, m_startPos.z);
-			m_endPos.x = laserVector.X;
-			m_endPos.y = laserVector.Y;
-			m_endPos.z = laserVector.Z;
+			laserVector = laserVector + Vector3(m_currentStartPos.x, m_currentStartPos.y, m_currentStartPos.z);
+			m_currentEndPos.x = laserVector.X;
+			m_currentEndPos.y = laserVector.Y;
+			m_currentEndPos.z = laserVector.Z;
 		}
 
+		m_endPos = m_currentEndPos;
 		m_targetID = INVALID_DRAWABLE_ID;
 	}
 	else
 	{
-		m_endPos = *targetDrawable->getPosition();
+		m_currentEndPos = *targetDrawable->getPosition();
 	}
 
-	if( !(m_endPos == oldEndPos) ) // No != operator.  Heh.
+	if( !(m_currentEndPos == oldEndPos) ) // No != operator.  Heh.
 		m_dirty = TRUE;
 }
 
@@ -199,8 +217,8 @@ void LaserUpdate::updateEndPos()
 //-------------------------------------------------------------------------------------------------
 void LaserUpdate::clientUpdate()
 {
-	updateStartPos();
-	updateEndPos();
+	updateCurrentStartPos();
+	updateCurrentEndPos();
 	m_dirty |= m_laserRadius.updateRadius();
 }
 
@@ -309,7 +327,7 @@ void LaserUpdate::initLaser( const Object *parent, const Object *target, const C
 		if( parent->getDrawable() )
 			m_parentID = parent->getDrawable()->getID();
 
-		updateStartPos();
+		m_startPos = *parent->getPosition();
 	}
 	else if( startPos )
 	{
@@ -342,6 +360,9 @@ void LaserUpdate::initLaser( const Object *parent, const Object *target, const C
 		TheGameClient->destroyDrawable( getDrawable() );
 		return;
 	}
+
+	updateCurrentStartPos();
+	updateCurrentEndPos();
 
 	// Create special particle systems
 	if( m_particleSystemID == INVALID_PARTICLE_SYSTEM_ID )
@@ -382,7 +403,7 @@ void LaserUpdate::initLaser( const Object *parent, const Object *target, const C
 		system = TheParticleSystemManager->findParticleSystem( m_particleSystemID );
 		if( system )
 		{
-			system->setPosition( &m_startPos );
+			system->setPosition( &m_currentStartPos );
 		}
 	}
 
@@ -391,7 +412,7 @@ void LaserUpdate::initLaser( const Object *parent, const Object *target, const C
 		system = TheParticleSystemManager->findParticleSystem( m_targetParticleSystemID );
 		if( system )
 		{
-			system->setPosition( &m_endPos );
+			system->setPosition( &m_currentEndPos );
 		}
 	}
 
