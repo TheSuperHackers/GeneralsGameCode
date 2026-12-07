@@ -286,7 +286,7 @@ void W3DView::buildCameraPosition( Vector3& sourcePos, Vector3& targetPos )
 	// set position of camera itself
 	if (m_useRealZoomCam) //WST 10/10/2002 Real Zoom using FOV
 	{
-		Real cappedZoom = clamp(MIN_CAPPED_ZOOM, zoom, 1.0f);
+		Real cappedZoom = std::clamp(zoom, MIN_CAPPED_ZOOM, 1.0f);
 		m_FOV = DEG_TO_RADF(50.0f) * cappedZoom * cappedZoom;
 	}
 	else
@@ -339,7 +339,7 @@ void W3DView::buildCameraPosition( Vector3& sourcePos, Vector3& targetPos )
 
 		if (!TheDisplay->isLetterBoxed())
 		{
-			Real cappedZoom = clamp(MIN_CAPPED_ZOOM, zoom, 1.0f);
+			Real cappedZoom = std::clamp(zoom, MIN_CAPPED_ZOOM, 1.0f);
 			sourcePos.Z = sourcePos.Z * (0.5f + cappedZoom * 0.5f); // move camera down physically
 			pitchAdjust = cappedZoom; // adjust camera to pitch up
 		}

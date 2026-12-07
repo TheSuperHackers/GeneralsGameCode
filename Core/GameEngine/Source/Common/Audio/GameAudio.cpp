@@ -69,6 +69,7 @@
 #include "GameLogic/TerrainLogic.h"
 
 #include "WWMath/matrix3d.h"
+#include <Utility/algorithm_adapter.h>
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -780,7 +781,7 @@ Real AudioManager::getVolume( AudioAffect whichToGet )
 //-------------------------------------------------------------------------------------------------
 void AudioManager::set3DVolumeAdjustment( Real volumeAdjustment )
 {
-	const Real newVolume = clamp(0.0f, volumeAdjustment * m_scriptSound3DVolume * m_systemSound3DVolume, 1.0f);
+	const Real newVolume = std::clamp(volumeAdjustment * m_scriptSound3DVolume * m_systemSound3DVolume, 0.0f, 1.0f);
 
 	if (m_sound3DVolume != newVolume)
 	{

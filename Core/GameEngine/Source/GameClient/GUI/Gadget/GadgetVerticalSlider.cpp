@@ -50,6 +50,7 @@
 #include "Common/Language.h"
 #include "GameClient/GameWindowManager.h"
 #include "GameClient/Gadget.h"
+#include <Utility/algorithm_adapter.h>
 
 // DEFINES ////////////////////////////////////////////////////////////////////
 
@@ -385,7 +386,7 @@ WindowMsgHandledType GadgetVerticalSliderSystem( GameWindow *window, UnsignedInt
 
 			// Translate to window coords
 			newPos = (Int)((s->maxVal - newPos) * s->numTicks);
-			newPos = clamp(0, newPos, (Int)((s->maxVal - s->minVal) * s->numTicks));
+			newPos = std::clamp(newPos, 0, (Int)((s->maxVal - s->minVal) * s->numTicks));
 
 			child->winSetPosition( 0, newPos );
 

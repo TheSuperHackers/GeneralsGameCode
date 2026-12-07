@@ -76,6 +76,7 @@
 
 #include "WW3D2/ww3d.h"
 #include "WW3D2/texturefilter.h"
+#include <Utility/algorithm_adapter.h>
 
 // This is for non-RC builds only!!!
 #define VERBOSE_VERSION L"Release"
@@ -508,7 +509,7 @@ static void saveOptions()
 		Int mode = WW3D::MULTISAMPLE_MODE_NONE;
 
 		// TheSuperHackers @info We are converting comboBox entry position to MultiSampleModeEnum values
-		index = clamp((int)OptionPreferences::AntiAliasingMode_OFF, index, (int)OptionPreferences::AntiAliasingMode_MSAA_8X);
+		index = std::clamp(index, (int)OptionPreferences::AntiAliasingMode_OFF, (int)OptionPreferences::AntiAliasingMode_MSAA_8X);
 		mode = (index > 0) ? 1 << index : 0;
 
 		TheWritableGlobalData->m_antiAliasLevel = mode;
@@ -522,7 +523,7 @@ static void saveOptions()
 	val = pref->getTextureFilterMode();
 	if (val >= 0)
 	{
-		val = clamp((int)TextureFilterClass::TEXTURE_FILTER_NONE, val, (int)TextureFilterClass::TEXTURE_FILTER_ANISOTROPIC);
+		val = std::clamp(val, (int)TextureFilterClass::TEXTURE_FILTER_NONE, (int)TextureFilterClass::TEXTURE_FILTER_ANISOTROPIC);
 
 		TheWritableGlobalData->m_textureFilteringMode = val;
 		AsciiString prefString;
@@ -535,7 +536,7 @@ static void saveOptions()
 	val = pref->getTextureAnisotropyLevel();
 	if (val >= 0)
 	{
-		val = clamp((int)TextureFilterClass::TEXTURE_FILTER_ANISOTROPIC_2X, val, (int)TextureFilterClass::TEXTURE_FILTER_ANISOTROPIC_16X);
+		val = std::clamp(val, (int)TextureFilterClass::TEXTURE_FILTER_ANISOTROPIC_2X, (int)TextureFilterClass::TEXTURE_FILTER_ANISOTROPIC_16X);
 
 		TheWritableGlobalData->m_textureAnisotropyLevel = val;
 		AsciiString prefString;
