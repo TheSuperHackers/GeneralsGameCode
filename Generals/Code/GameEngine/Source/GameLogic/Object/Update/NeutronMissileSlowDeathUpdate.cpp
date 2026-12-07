@@ -46,6 +46,7 @@
 #include "GameLogic/Module/ToppleUpdate.h"
 #include "GameLogic/TerrainLogic.h"
 #include "WWMath/wwmath.h"
+#include <Utility/algorithm_adapter.h>
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -300,7 +301,7 @@ static void debugDrawBlastCircle( const Coord3D *center, Real radius, Real tileW
 	// space the icons roughly one tile apart along the circumference, within sane bounds
 	tileWidth = max( tileWidth, 1.0f );
 	Int segments = (Int)WWMath::Ceilf( (2.0f * PI * radius) / tileWidth * 0.5f );
-	segments = clamp(1, segments, 256);
+	segments = std::clamp(segments, 1, 256);
 
 	for( Int i = 0; i < segments; ++i )
 	{

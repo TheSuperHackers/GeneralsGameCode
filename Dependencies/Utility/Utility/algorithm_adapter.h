@@ -40,3 +40,19 @@ namespace std
 }
 
 #endif
+
+#if defined(_MSC_VER) && _MSC_VER < 1300
+
+// The VC6 standard library and STLport 4.5 have no std::clamp. Unlike the standard function, this one
+// takes the values by copy and tests value > high, because taking them by reference or testing
+// high < value makes VC6 generate different float code. The result is undefined when high < low.
+namespace std
+{
+	template <typename T>
+	inline T clamp(T value, T low, T high)
+	{
+		return value < low ? low : value > high ? high : value;
+	}
+}
+
+#endif

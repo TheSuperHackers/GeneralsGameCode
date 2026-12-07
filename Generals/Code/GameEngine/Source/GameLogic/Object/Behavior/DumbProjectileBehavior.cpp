@@ -44,6 +44,7 @@
 #include "GameLogic/Module/MissileAIUpdate.h"
 #include "GameLogic/Module/PhysicsUpdate.h"
 #include "GameLogic/Weapon.h"
+#include <Utility/algorithm_adapter.h>
 
 
 //-----------------------------------------------------------------------------
@@ -190,7 +191,7 @@ static Bool calcTrajectory(
 	{
 		Real t = horizDist / velocity;
 		Real vz = (dz/t + 0.5f*gravity*t);
-		Real sineOfAngle = clamp(-1.0f, vz / velocity, 1.0f);
+		Real sineOfAngle = std::clamp(vz / velocity, -1.0f, 1.0f);
 		theta = ASin(sineOfAngle)*0.5f;
 	}
 

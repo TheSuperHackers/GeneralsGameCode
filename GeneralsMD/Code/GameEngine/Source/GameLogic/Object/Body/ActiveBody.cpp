@@ -59,6 +59,7 @@
 #include "GameLogic/Module/ContainModule.h"
 #include "GameLogic/Module/DamageModule.h"
 #include "GameLogic/Module/DieModule.h"
+#include <Utility/algorithm_adapter.h>
 
 
 
@@ -1270,7 +1271,7 @@ void ActiveBody::internalAddSubdualDamage( Real delta )
 #else
 	// TheSuperHackers @bugfix Stubbjax 25/01/2026 Subdual damage can no longer go negative, which
 	// stops weak subdual damage + rapid healing from negatively stacking subdual damage over time.
-	m_currentSubdualDamage = clamp(0.0f, m_currentSubdualDamage, data->m_subdualDamageCap);
+	m_currentSubdualDamage = std::clamp(m_currentSubdualDamage, 0.0f, data->m_subdualDamageCap);
 #endif
 }
 

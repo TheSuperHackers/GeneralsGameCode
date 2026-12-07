@@ -54,6 +54,7 @@
 
 #include "Common/file.h"
 #include "Utility/stringex.h"
+#include <Utility/algorithm_adapter.h>
 
 
 #define K_OBSOLETE_HEIGHT_MAP_VERSION 8
@@ -2336,8 +2337,8 @@ WorldHeightMap::DrawArea WorldHeightMap::createDrawArea(Int xOrg, Int yOrg)
 	DrawArea area;
 	area.sizeX = std::min(m_drawWidthX, m_width);
 	area.sizeY = std::min(m_drawHeightY, m_height);
-	area.originX = clamp(0, xOrg, m_width - area.sizeX);
-	area.originY = clamp(0, yOrg, m_height - area.sizeY);
+	area.originX = std::clamp(xOrg, 0, m_width - area.sizeX);
+	area.originY = std::clamp(yOrg, 0, m_height - area.sizeY);
 
 	return area;
 }

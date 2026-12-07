@@ -47,6 +47,7 @@
 #include "GameLogic/TerrainLogic.h"
 #include "GameLogic/Weapon.h"
 #include "GameLogic/LogicRandomValue.h"
+#include <Utility/algorithm_adapter.h>
 
 const Real DEFAULT_MASS = 1.0f;
 
@@ -93,7 +94,7 @@ static Real angleBetweenVectors(const Coord3D& inCurDir, const Coord3D& inGoalDi
 	Real cosine = Vector3::Dot_Product(curDir, goalDir);
 
 	// bound it in case of numerical error
-	Real angleBetween = (Real)ACos(clamp(-1.0f, cosine, 1.0f));
+	Real angleBetween = (Real)ACos(std::clamp(cosine, -1.0f, 1.0f));
 
 	return angleBetween;
 }

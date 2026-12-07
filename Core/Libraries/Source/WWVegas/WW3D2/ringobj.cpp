@@ -56,6 +56,7 @@
 #include "sortingrenderer.h"
 #include "WWMath/Vector3i.h"
 #include "visrasterizer.h"
+#include <Utility/algorithm_adapter.h>
 
 
 static bool Ring_Array_Valid = false;
@@ -649,7 +650,7 @@ float RingRenderObjClass::Get_Post_Increment_Value() const
 
 void RingRenderObjClass::Set_LOD_Level(int lod)
 {
-	CurrentLOD = clamp(0, lod, RING_NUM_LOD);	// RING_NUM_LOD doesn't include the null LOD
+	CurrentLOD = std::clamp(lod, 0, RING_NUM_LOD);	// RING_NUM_LOD doesn't include the null LOD
 }
 
 int RingRenderObjClass::Get_LOD_Level() const

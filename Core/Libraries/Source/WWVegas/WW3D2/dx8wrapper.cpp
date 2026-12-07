@@ -82,6 +82,7 @@
 #include <Utility/bit_adapter.h>
 
 #include "shdlib.h"
+#include <Utility/algorithm_adapter.h>
 
 const int DEFAULT_RESOLUTION_WIDTH = 640;
 const int DEFAULT_RESOLUTION_HEIGHT = 480;
@@ -3578,9 +3579,9 @@ unsigned int DX8Wrapper::Get_Free_Texture_RAM()
 // Contrast - controls the difference between the maximum and the minimum of the curve
 void DX8Wrapper::Set_Gamma(float gamma,float bright,float contrast,bool calibrate,bool uselimit)
 {
-	gamma=clamp(0.6f,gamma,6.0f);
-	bright=clamp(-0.5f,bright,0.5f);
-	contrast=clamp(0.5f,contrast,2.0f);
+	gamma=std::clamp(gamma,0.6f,6.0f);
+	bright=std::clamp(bright,-0.5f,0.5f);
+	contrast=std::clamp(contrast,0.5f,2.0f);
 	float oo_gamma=1.0f/gamma;
 
 	DX8_Assert();
@@ -3603,10 +3604,10 @@ void DX8Wrapper::Set_Gamma(float gamma,float bright,float contrast,bool calibrat
 		float in,out;
 		in=i/256.0f;
 		float x=in-limit;
-		x=clamp(0.0f,x,1.0f);
+		x=std::clamp(x,0.0f,1.0f);
 		x=powf(x,oo_gamma);
 		out=contrast*x+bright;
-		out=clamp(0.0f,out,1.0f);
+		out=std::clamp(out,0.0f,1.0f);
 		ramp.red[i]=(WORD) (out*65535);
 		ramp.green[i]=(WORD) (out*65535);
 		ramp.blue[i]=(WORD) (out*65535);
