@@ -60,6 +60,10 @@ struct TransportMessageHeader
 
 static constexpr const Int MAX_SLOTS = MAX_PLAYER+1;
 
+// TheSuperHackers @info in case of an overflow this should become 0xff
+// This should stay compatible with the rest of the codebase where the relay is defined as UnsignedByte
+static constexpr const UnsignedByte ALL_SLOTS = (1 << MAX_SLOTS) - 1;
+
 // TheSuperHackers @info As we are not detecting for network fragmentation and dynamically adjusting payload sizes, we set an 1100 bytes UDP payload as a safe upper limit for various networks
 // We chose 1100 bytes as when taking mobile networks into account, maximum transmission unit sizes can vary from 1340 - 1500 bytes
 // and when the packet headers for PPPOE, IPV6 and other virtual network encapsulation are considered, we need a lower safe UDP payload to prevent fragmentation.
