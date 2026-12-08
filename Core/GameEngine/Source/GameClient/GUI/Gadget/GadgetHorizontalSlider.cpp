@@ -51,7 +51,6 @@
 #include "GameClient/GameWindowManager.h"
 #include "GameClient/Gadget.h"
 #include "GameClient/GadgetSlider.h"
-#include <Utility/algorithm_adapter.h>
 
 // DEFINES ////////////////////////////////////////////////////////////////////
 
@@ -402,7 +401,7 @@ WindowMsgHandledType GadgetHorizontalSliderSystem( GameWindow *window, UnsignedI
 
 			// Translate to window coords
 			newPos = (Int)((newPos - s->minVal) * s->numTicks);
-			newPos = std::clamp(newPos, 0, (Int)((s->maxVal - s->minVal) * s->numTicks));
+			newPos = clamp(0, newPos, (Int)((s->maxVal - s->minVal) * s->numTicks));
 
 			child->winSetPosition( newPos , HORIZONTAL_SLIDER_THUMB_POSITION );
 			break;
