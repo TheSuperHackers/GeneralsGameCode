@@ -27,6 +27,11 @@
 // Author: Michael S. Booth, January 2002
 #include "PreRTS.h"	// This must go first in EVERY cpp file in the GameEngine
 
+#include <algorithm>
+#include <cmath>
+#include <set>
+#include <vector>
+
 
 #include "Common/ActionManager.h"
 #include "Common/BuildAssistant.h"
@@ -54,7 +59,9 @@
 #include "GameLogic/Module/SpecialPowerModule.h"
 #include "GameLogic/Module/StealthUpdate.h"
 #include "GameLogic/Module/SpecialPowerUpdateModule.h"
+#include "GameLogic/Module/SupplyTruckAIUpdate.h"
 #include "GameLogic/ObjectIter.h"
+#include "GameLogic/PartitionManager.h"
 
 
 /**
@@ -2433,6 +2440,499 @@ void AIGroup::groupEnter( Object *obj, CommandSourceType cmdSource )
 		if (ai)
 		{
 			ai->aiEnter( obj, cmdSource );
+		}
+	}
+}
+
+namespace
+{
+	const Real SMART_LOAD_SEARCH_RADIUS = 400.0f;
+	const Real SMART_LOAD_SINGLE_QUERY_SPREAD_LIMIT_SQ = 1000.0f * 1000.0f;
+
+	// TheSuperHackers @feature Exclude supply collectors (e.g. USA Chinook) actively gathering,
+	// returning, queued for supplies, or carrying supply boxes so Smart Load does not interrupt them.
+	static Bool isTransportBusyCollectingSupplies( const Object *transport )
+	{
+		const AIUpdateInterface *ai = transport->getAIUpdateInterface();
+		if( ai == nullptr )
+			return FALSE;
+
+		const SupplyTruckAIInterface *supplyAI = ai->getSupplyTruckAIInterface();
+		if( supplyAI == nullptr )
+			return FALSE;
+
+		return supplyAI->isCurrentlyFerryingSupplies() ||
+					 supplyAI->isForcedIntoWantingState() ||
+					 supplyAI->hasQueuedSupplyCommand() ||
+					 supplyAI->getNumberBoxes() > 0;
+	}
+
+	// Returns true if a group member is a living, mobile, uncontained unit that can enter transports.
+	static Bool isEligibleSmartLoadUnit( const Object *unit )
+	{
+		if( unit == nullptr || unit->isEffectivelyDead() )
+			return FALSE;
+
+		if( unit->isKindOf( KINDOF_STRUCTURE ) || unit->isKindOf( KINDOF_IMMOBILE ) )
+			return FALSE;
+
+		if( unit->isKindOf( KINDOF_IGNORED_IN_GUI ) || unit->isKindOf( KINDOF_MOB_NEXUS ) )
+			return FALSE;
+
+		if( unit->getStatusBits().test( OBJECT_STATUS_UNDER_CONSTRUCTION ) ||
+				unit->getStatusBits().test( OBJECT_STATUS_SOLD ) )
+			return FALSE;
+
+		if( unit->isDisabledByType( DISABLED_HELD ) )
+			return FALSE;
+
+		if( unit->getTransportSlotCount() <= 0 )
+			return FALSE;
+
+		return unit->getAIUpdateInterface() != nullptr && unit->getControllingPlayer() != nullptr;
+	}
+
+	// Returns true if 'target' is present in 'objects'.
+	static Bool isObjectInList( const Object *target, const std::vector<Object *> &objects )
+	{
+		if( target == nullptr )
+			return FALSE;
+
+		for( size_t i = 0; i < objects.size(); ++i )
+		{
+			if( objects[ i ] == target )
+				return TRUE;
+		}
+		return FALSE;
+	}
+
+	// TheSuperHackers @feature Require secondary Smart Load transports to match the clicked transport's type.
+	static Bool isMatchingTransportType( const Object *candidate, const ThingTemplate *requiredTemplate )
+	{
+		if( requiredTemplate == nullptr )
+			return TRUE;
+		if( candidate == nullptr || candidate->getTemplate() == nullptr )
+			return FALSE;
+		return candidate->getTemplate()->isEquivalentTo( requiredTemplate );
+	}
+
+	// Returns true if any valid friendly mobile transport within 'radius' of 'origin' has open capacity
+	// for 'unit', accounting for both current passengers and non-excluded pending entrants.
+	static Bool hasAvailableSmartLoadTransportInRange( const Object *unit,
+																										 const Coord3D *origin,
+																										 Real radius,
+																										 const Player *player,
+																										 const ThingTemplate *requiredTemplate,
+																										 PartitionFilter **filters,
+																										 CommandSourceType cmdSource,
+																										 const ObjectID *excludeIDs,
+																										 Int excludeCount )
+	{
+		Int slotCost = unit->getTransportSlotCount();
+		ObjectIterator *iter = ThePartitionManager->iterateObjectsInRange( origin, radius, FROM_CENTER_2D, filters );
+		MemoryPoolObjectHolder hold( iter );
+		for( Object *candidate = iter->first(); candidate; candidate = iter->next() )
+		{
+			if( candidate == unit )
+				continue;
+
+			if( !isMatchingTransportType( candidate, requiredTemplate ) )
+				continue;
+
+			if( !AIGroup::isValidSmartLoadTransport( candidate, player ) )
+				continue;
+
+			if( !TheActionManager->canEnterObject( unit, candidate, cmdSource, CHECK_CAPACITY ) )
+				continue;
+
+			ContainModuleInterface *contain = candidate->getContain();
+			if( contain == nullptr )
+				continue;
+
+			Int maxSlots = contain->getContainMax();
+			Int usedSlots = (Int)contain->getContainCount() + contain->getExtraSlotsInUse();
+			Int pendingSlots = contain->getPendingEnterSlotCount( excludeIDs, excludeCount );
+			if( maxSlots - usedSlots - pendingSlots >= slotCost )
+				return TRUE;
+		}
+		return FALSE;
+	}
+
+	// Appends any valid, previously unseen friendly mobile transports returned by a partition scan.
+	static void appendValidTransportsInRange( const Coord3D *origin,
+																						Real radius,
+																						const Player *player,
+																						const ThingTemplate *requiredTemplate,
+																						PartitionFilter **filters,
+																						std::set<ObjectID> &seenTransportIDs,
+																						std::vector<Object *> &outTransports )
+	{
+		ObjectIterator *iter = ThePartitionManager->iterateObjectsInRange( origin, radius, FROM_CENTER_2D, filters );
+		MemoryPoolObjectHolder hold( iter );
+		for( Object *candidate = iter->first(); candidate; candidate = iter->next() )
+		{
+			if( isMatchingTransportType( candidate, requiredTemplate ) &&
+					AIGroup::isValidSmartLoadTransport( candidate, player ) &&
+					seenTransportIDs.insert( candidate->getID() ).second )
+			{
+				outTransports.push_back( candidate );
+			}
+		}
+	}
+
+	// Computes the 2D centroid and maximum squared distance from that centroid for a set of units.
+	static void computeUnitsBoundingCircle( const std::vector<Object *> &units,
+																					Coord3D &outCenter,
+																					Real &outMaxDistSq )
+	{
+		outCenter.zero();
+		for( size_t u = 0; u < units.size(); ++u )
+		{
+			outCenter.add( *units[ u ]->getPosition() );
+		}
+		Real invCount = 1.0f / (Real)units.size();
+		outCenter.x *= invCount;
+		outCenter.y *= invCount;
+		outCenter.z *= invCount;
+
+		outMaxDistSq = 0.0f;
+		for( size_t u = 0; u < units.size(); ++u )
+		{
+			const Coord3D *pos = units[ u ]->getPosition();
+			Real dx = pos->x - outCenter.x;
+			Real dy = pos->y - outCenter.y;
+			Real dSq = dx * dx + dy * dy;
+			if( dSq > outMaxDistSq )
+				outMaxDistSq = dSq;
+		}
+	}
+
+	// Discovers all valid friendly mobile transports within SMART_LOAD_SEARCH_RADIUS of either
+	// the explicitly clicked transport or any eligible selected unit.
+	static void collectSmartLoadTransports( const std::vector<Object *> &loadableUnits,
+																					Object *preferredTransport,
+																					std::vector<Object *> &outTransports )
+	{
+		std::set<ObjectID> seenTransportIDs;
+		const Player *player = loadableUnits[ 0 ]->getControllingPlayer();
+
+		PartitionFilterPlayer filterPlayer( player, TRUE );
+		PartitionFilterAlive filterAlive;
+		PartitionFilterSameMapStatus filterMapStatus( loadableUnits[ 0 ] );
+		PartitionFilter *filters[] = { &filterPlayer, &filterAlive, &filterMapStatus, nullptr };
+
+		// When a transport was explicitly clicked, use it as the sole 400-unit search origin
+		// so distant transports near the selected units are not pulled in instead of the clicked cluster.
+		if( preferredTransport != nullptr )
+		{
+			if( AIGroup::isValidSmartLoadTransport( preferredTransport, player ) )
+			{
+				if( seenTransportIDs.insert( preferredTransport->getID() ).second )
+					outTransports.push_back( preferredTransport );
+
+				appendValidTransportsInRange( preferredTransport->getPosition(),
+																			SMART_LOAD_SEARCH_RADIUS,
+																			player,
+																			preferredTransport->getTemplate(),
+																			filters,
+																			seenTransportIDs,
+																			outTransports );
+			}
+			return;
+		}
+
+		// Use a single combined partition scan when selected units are reasonably clustered;
+		// otherwise fall back to per-unit scans to avoid scanning across the whole map.
+		Coord3D center;
+		Real maxMemberDistSq = 0.0f;
+		computeUnitsBoundingCircle( loadableUnits, center, maxMemberDistSq );
+
+		if( maxMemberDistSq <= SMART_LOAD_SINGLE_QUERY_SPREAD_LIMIT_SQ )
+		{
+			Real queryRadius = sqrtf( maxMemberDistSq ) + SMART_LOAD_SEARCH_RADIUS;
+			appendValidTransportsInRange( &center, queryRadius, player, nullptr, filters, seenTransportIDs, outTransports );
+		}
+		else
+		{
+			for( size_t u = 0; u < loadableUnits.size(); ++u )
+			{
+				appendValidTransportsInRange( loadableUnits[ u ]->getPosition(),
+																			SMART_LOAD_SEARCH_RADIUS,
+																			player,
+																			nullptr,
+																			filters,
+																			seenTransportIDs,
+																			outTransports );
+			}
+		}
+	}
+
+	// Calculates remaining slot capacity for each transport, subtracting both current passengers
+	// and non-selected units already queued/walking to enter it.
+	static void computeTransportRemainingSlots( const std::vector<Object *> &transports,
+																							const std::vector<ObjectID> &selectedUnitIDs,
+																							std::vector<Int> &outRemainingSlots )
+	{
+		outRemainingSlots.assign( transports.size(), 0 );
+		const ObjectID *excludePtr = selectedUnitIDs.empty() ? nullptr : &selectedUnitIDs[ 0 ];
+		const Int excludeCount = (Int)selectedUnitIDs.size();
+
+		for( size_t t = 0; t < transports.size(); ++t )
+		{
+			ContainModuleInterface *contain = transports[ t ]->getContain();
+			if( contain == nullptr )
+				continue;
+
+			Int maxSlots = contain->getContainMax();
+			Int usedSlots = (Int)contain->getContainCount() + contain->getExtraSlotsInUse();
+			Int pendingSlots = contain->getPendingEnterSlotCount( excludePtr, excludeCount );
+			Int avail = maxSlots - usedSlots - pendingSlots;
+			outRemainingSlots[ t ] = (avail > 0) ? avail : 0;
+		}
+	}
+
+	// Builds all valid, in-range (unit, transport) candidate pairs that pass ActionManager checks.
+	static void buildSmartLoadCandidatePairs( const std::vector<Object *> &loadableUnits,
+																						const std::vector<Object *> &transports,
+																						const std::vector<Int> &remainingSlots,
+																						const Object *preferredTransport,
+																						CommandSourceType cmdSource,
+																						std::vector<AIGroup::SmartLoadCandidatePair> &outPairs )
+	{
+		const Real maxRangeSq = SMART_LOAD_SEARCH_RADIUS * SMART_LOAD_SEARCH_RADIUS;
+		const Coord3D *preferredPos = preferredTransport ? preferredTransport->getPosition() : nullptr;
+		outPairs.reserve( loadableUnits.size() * transports.size() );
+
+		for( size_t u = 0; u < loadableUnits.size(); ++u )
+		{
+			Object *unit = loadableUnits[ u ];
+			const Coord3D *unitPos = unit->getPosition();
+			Int slotCost = unit->getTransportSlotCount();
+
+			for( size_t t = 0; t < transports.size(); ++t )
+			{
+				if( remainingSlots[ t ] < slotCost )
+					continue;
+
+				Object *transport = transports[ t ];
+				if( unit == transport )
+					continue;
+
+				const Coord3D *transPos = transport->getPosition();
+				if( !AIGroup::isTransportInSmartLoadRange( *unitPos, *transPos, preferredPos, transport == preferredTransport, maxRangeSq ) )
+					continue;
+
+				if( !TheActionManager->canEnterObject( unit, transport, cmdSource, CHECK_CAPACITY ) )
+					continue;
+
+				Real dx = unitPos->x - transPos->x;
+				Real dy = unitPos->y - transPos->y;
+
+				AIGroup::SmartLoadCandidatePair pair;
+				pair.unitIndex = (Int)u;
+				pair.transportIndex = (Int)t;
+				pair.distSq = dx * dx + dy * dy;
+				pair.unitID = unit->getID();
+				pair.transportID = transport->getID();
+				outPairs.push_back( pair );
+			}
+		}
+	}
+}
+
+Bool AIGroup::isValidSmartLoadTransport( const Object *transport, const Player *player )
+{
+	if( transport == nullptr || transport->isEffectivelyDead() )
+		return FALSE;
+
+	if( transport->getControllingPlayer() != player )
+		return FALSE;
+
+	if( transport->isKindOf( KINDOF_STRUCTURE ) || transport->isKindOf( KINDOF_IGNORED_IN_GUI ) )
+		return FALSE;
+
+#ifdef ALLOW_SURRENDER
+	if( transport->isKindOf( KINDOF_PRISON ) || transport->isKindOf( KINDOF_POW_TRUCK ) )
+		return FALSE;
+#endif
+
+	if( transport->isDisabledByType( DISABLED_UNMANNED ) || transport->isDisabledByType( DISABLED_SUBDUED ) )
+		return FALSE;
+
+	if( transport->getStatusBits().test( OBJECT_STATUS_UNDER_CONSTRUCTION ) ||
+			transport->getStatusBits().test( OBJECT_STATUS_SOLD ) )
+		return FALSE;
+
+	if( transport->getContainedBy() != nullptr )
+		return FALSE;
+
+	const ContainModuleInterface *contain = transport->getContain();
+	if( contain == nullptr || contain->isHealContain() || contain->isSpecialZeroSlotContainer() )
+		return FALSE;
+
+	if( contain->getContainMax() <= 0 )
+		return FALSE;
+
+	if( isTransportBusyCollectingSupplies( transport ) )
+		return FALSE;
+
+	return TRUE;
+}
+
+// TheSuperHackers @feature Check whether a unit can Smart Load into a transport within 400 units of the clicked transport.
+Bool AIGroup::canUnitSmartLoadNearTransport( const Object *unit,
+																						 const Object *clickedTransport,
+																						 CommandSourceType cmdSource,
+																						 const ObjectID *excludeIDs,
+																						 Int excludeCount )
+{
+	if( ThePartitionManager == nullptr || TheActionManager == nullptr )
+		return FALSE;
+
+	if( !isEligibleSmartLoadUnit( unit ) )
+		return FALSE;
+
+	const Player *player = unit->getControllingPlayer();
+	if( !isValidSmartLoadTransport( clickedTransport, player ) )
+		return FALSE;
+
+	PartitionFilterPlayer filterPlayer( player, TRUE );
+	PartitionFilterAlive filterAlive;
+	PartitionFilterSameMapStatus filterMapStatus( unit );
+	PartitionFilter *filters[] = { &filterPlayer, &filterAlive, &filterMapStatus, nullptr };
+
+	return hasAvailableSmartLoadTransportInRange( unit,
+																								clickedTransport->getPosition(),
+																								SMART_LOAD_SEARCH_RADIUS,
+																								player,
+																								clickedTransport->getTemplate(),
+																								filters,
+																								cmdSource,
+																								excludeIDs,
+																								excludeCount );
+}
+
+Bool AIGroup::isTransportInSmartLoadRange( const Coord3D &unitPos,
+																					 const Coord3D &transPos,
+																					 const Coord3D *preferredPos,
+																					 Bool isPreferredTransport,
+																					 Real maxRangeSq )
+{
+	// Always allow the transport the player explicitly clicked.
+	if( isPreferredTransport )
+		return TRUE;
+
+	// When a transport was clicked, secondary transports must lie within 400 units of the clicked transport.
+	if( preferredPos != nullptr )
+	{
+		Real pdx = transPos.x - preferredPos->x;
+		Real pdy = transPos.y - preferredPos->y;
+		return (pdx * pdx + pdy * pdy <= maxRangeSq);
+	}
+
+	// Fallback when no specific transport was clicked: check range relative to the loading unit.
+	Real dx = unitPos.x - transPos.x;
+	Real dy = unitPos.y - transPos.y;
+	return (dx * dx + dy * dy <= maxRangeSq);
+}
+
+std::vector<Int> AIGroup::solveSmartLoadAssignments( const std::vector<Int> &unitSlotCosts,
+																										 std::vector<Int> &remainingSlots,
+																										 std::vector<SmartLoadCandidatePair> &pairs )
+{
+	std::vector<Int> assignedTransport( unitSlotCosts.size(), -1 );
+	if( pairs.empty() )
+		return assignedTransport;
+
+	// Sort globally by distance ascending (deterministic ObjectID tie-breakers keep MP/replays in sync).
+	std::sort( pairs.begin(), pairs.end() );
+
+	// Greedily assign closest (unit, transport) pairs while capacity remains.
+	for( size_t i = 0; i < pairs.size(); ++i )
+	{
+		const SmartLoadCandidatePair &pair = pairs[ i ];
+		if( pair.unitIndex < 0 || (size_t)pair.unitIndex >= unitSlotCosts.size() )
+			continue;
+		if( pair.transportIndex < 0 || (size_t)pair.transportIndex >= remainingSlots.size() )
+			continue;
+		if( assignedTransport[ pair.unitIndex ] != -1 )
+			continue;
+
+		Int slotCost = unitSlotCosts[ pair.unitIndex ];
+		if( slotCost <= 0 || remainingSlots[ pair.transportIndex ] < slotCost )
+			continue;
+
+		assignedTransport[ pair.unitIndex ] = pair.transportIndex;
+		remainingSlots[ pair.transportIndex ] -= slotCost;
+	}
+
+	return assignedTransport;
+}
+
+/**
+ * TheSuperHackers @feature Assign eligible group members to the nearest available friendly mobile
+ * transports, respecting both current passengers and units already queued to enter each transport.
+ */
+void AIGroup::groupSmartLoad( Object *preferredTransport, CommandSourceType cmdSource )
+{
+	if( m_memberList.empty() || ThePartitionManager == nullptr || TheActionManager == nullptr )
+		return;
+
+	// 1. Filter selected members down to living, uncontained, loadable units.
+	std::vector<Object *> loadableUnits;
+	std::vector<ObjectID> selectedUnitIDs;
+	std::vector<Int> unitSlotCosts;
+	loadableUnits.reserve( m_memberList.size() );
+	selectedUnitIDs.reserve( m_memberList.size() );
+	unitSlotCosts.reserve( m_memberList.size() );
+
+	for( std::list<Object *>::iterator it = m_memberList.begin(); it != m_memberList.end(); ++it )
+	{
+		Object *unit = *it;
+		if( !isEligibleSmartLoadUnit( unit ) )
+			continue;
+
+		loadableUnits.push_back( unit );
+		selectedUnitIDs.push_back( unit->getID() );
+		unitSlotCosts.push_back( unit->getTransportSlotCount() );
+	}
+
+	if( loadableUnits.empty() )
+		return;
+
+	// 2. Find nearby valid friendly mobile transports (excluding busy supply collectors).
+	std::vector<Object *> transports;
+	collectSmartLoadTransports( loadableUnits, preferredTransport, transports );
+	if( transports.empty() )
+		return;
+
+	// 3. Determine remaining free slots on each transport (accounting for passengers + pending walkers).
+	std::vector<Int> remainingSlots;
+	computeTransportRemainingSlots( transports, selectedUnitIDs, remainingSlots );
+
+	// 4. Build valid, in-range (unit, transport) candidate pairs and solve nearest-first assignments.
+	std::vector<SmartLoadCandidatePair> pairs;
+	buildSmartLoadCandidatePairs( loadableUnits, transports, remainingSlots, preferredTransport, cmdSource, pairs );
+
+	std::vector<Int> assignments = solveSmartLoadAssignments( unitSlotCosts, remainingSlots, pairs );
+
+	// 5. Issue enter commands for assigned units, and cancel stale enter orders on unassigned
+	//    units whose previously reserved seats in candidate transports were reassigned.
+	for( size_t u = 0; u < loadableUnits.size(); ++u )
+	{
+		AIUpdateInterface *ai = loadableUnits[ u ]->getAIUpdateInterface();
+		if( ai == nullptr )
+			continue;
+
+		Int transportIndex = assignments[ u ];
+		if( transportIndex >= 0 )
+		{
+			ai->aiEnter( transports[ transportIndex ], cmdSource );
+		}
+		else if( (ai->getCurrentStateID() == AI_ENTER && isObjectInList( ai->getGoalObject(), transports )) ||
+						 isObjectInList( ai->getPendingEnterTarget(), transports ) )
+		{
+			ai->aiIdle( cmdSource );
 		}
 	}
 }

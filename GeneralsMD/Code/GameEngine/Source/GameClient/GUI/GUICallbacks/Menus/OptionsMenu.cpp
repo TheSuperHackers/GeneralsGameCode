@@ -106,6 +106,9 @@ static GameWindow *		checkRetaliation		= nullptr;
 static NameKeyType		checkDoubleClickAttackMoveID	= NAMEKEY_INVALID;
 static GameWindow *		checkDoubleClickAttackMove		= nullptr;
 
+static NameKeyType		checkSmartLoadID	= NAMEKEY_INVALID;
+static GameWindow *		checkSmartLoad		= nullptr;
+
 static NameKeyType		sliderScrollSpeedID	= NAMEKEY_INVALID;
 static GameWindow *		sliderScrollSpeed		= nullptr;
 
@@ -263,6 +266,8 @@ static void setDefaults()
 	GadgetCheckBoxSetChecked(checkAlternateMouse, FALSE);
 	GadgetCheckBoxSetChecked(checkRetaliation, TRUE );
 	GadgetCheckBoxSetChecked( checkDoubleClickAttackMove, FALSE );
+	if( checkSmartLoad )
+		GadgetCheckBoxSetChecked( checkSmartLoad, TRUE );
 
 	//-------------------------------------------------------------------------------------------------
 //	// scroll speed val
@@ -580,6 +585,12 @@ static void saveOptions()
 
 	TheWritableGlobalData->m_doubleClickAttackMove = GadgetCheckBoxIsChecked( checkDoubleClickAttackMove );
 	(*pref)["UseDoubleClickAttackMove"] = TheWritableGlobalData->m_doubleClickAttackMove ? "yes" : "no";
+
+	if( checkSmartLoad )
+	{
+		TheWritableGlobalData->m_smartLoadEnabled = GadgetCheckBoxIsChecked( checkSmartLoad );
+		(*pref)["SmartLoad"] = TheWritableGlobalData->m_smartLoadEnabled ? "yes" : "no";
+	}
 
 	// TheSuperHackers @todo Add combo box ?
 	{
@@ -967,6 +978,66 @@ void OptionsMenuInit( WindowLayout *layout, void *userData )
 	checkRetaliation	     = TheWindowManager->winGetWindowFromId( nullptr, checkRetaliationID);
 	checkDoubleClickAttackMoveID = TheNameKeyGenerator->nameToKey( "OptionsMenu.wnd:CheckDoubleClickAttackMove" );
 	checkDoubleClickAttackMove   = TheWindowManager->winGetWindowFromId( nullptr, checkDoubleClickAttackMoveID );
+	// TheSuperHackers @feature Add Smart Load toggle checkbox to Control Options panel.
+	checkSmartLoadID             = TheNameKeyGenerator->nameToKey( "OptionsMenu.wnd:CheckSmartLoad" );
+	checkSmartLoad               = TheWindowManager->winGetWindowFromId( nullptr, checkSmartLoadID );
+	if( !checkSmartLoad && checkDoubleClickAttackMove )
+	{
+		GameWindow *parent = checkDoubleClickAttackMove->winGetParent();
+		Int x = 0, y = 0, w = 0, h = 0;
+		checkDoubleClickAttackMove->winGetPosition( &x, &y );
+		checkDoubleClickAttackMove->winGetSize( &w, &h );
+
+		Int stepY = h + 4;
+		if( checkRetaliation )
+		{
+			Int rx = 0, ry = 0;
+			checkRetaliation->winGetPosition( &rx, &ry );
+			Int diff = y - ry;
+			if( diff < 0 )
+				diff = -diff;
+			if( diff >= h )
+				stepY = diff;
+		}
+
+		Int newY = y + stepY;
+		if( parent )
+		{
+			Int pw = 0, ph = 0;
+			parent->winGetSize( &pw, &ph );
+			if( newY + h > ph )
+				newY = ph - h - 2;
+		}
+
+		WinInstanceData instData;
+		instData.init();
+		const WinInstanceData *srcInst = checkDoubleClickAttackMove->winGetInstanceData();
+		if( srcInst )
+		{
+			instData.m_style = srcInst->m_style;
+			instData.m_enabledText = srcInst->m_enabledText;
+			instData.m_disabledText = srcInst->m_disabledText;
+			instData.m_hiliteText = srcInst->m_hiliteText;
+			for( Int i = 0; i < MAX_DRAW_DATA; ++i )
+			{
+				instData.m_enabledDrawData[ i ] = srcInst->m_enabledDrawData[ i ];
+				instData.m_disabledDrawData[ i ] = srcInst->m_disabledDrawData[ i ];
+				instData.m_hiliteDrawData[ i ] = srcInst->m_hiliteDrawData[ i ];
+			}
+		}
+		instData.m_id = checkSmartLoadID;
+		instData.m_decoratedNameString.set( "OptionsMenu.wnd:CheckSmartLoad" );
+		instData.setText( TheGameText->fetchOrSubstitute( "GUI:SmartLoad", L"Smart Load" ) );
+		instData.setTooltipText( TheGameText->fetchOrSubstitute( "TOOLTIP:SmartLoad", L"Automatically load selected units across nearby available transports." ) );
+
+		checkSmartLoad = TheWindowManager->gogoGadgetCheckbox(
+			parent,
+			checkDoubleClickAttackMove->winGetStatus(),
+			x, newY, w, h,
+			&instData,
+			checkDoubleClickAttackMove->winGetFont(),
+			FALSE );
+	}
 	sliderScrollSpeedID	   = TheNameKeyGenerator->nameToKey( "OptionsMenu.wnd:SliderScrollSpeed" );
 	sliderScrollSpeed		   = TheWindowManager->winGetWindowFromId( nullptr,  sliderScrollSpeedID);
 	comboBoxAntiAliasingID = TheNameKeyGenerator->nameToKey( "OptionsMenu.wnd:ComboBoxAntiAliasing" );
@@ -1369,6 +1440,8 @@ void OptionsMenuInit( WindowLayout *layout, void *userData )
 	GadgetCheckBoxSetChecked(checkAlternateMouse, TheGlobalData->m_useAlternateMouse);
 	GadgetCheckBoxSetChecked(checkRetaliation, TheGlobalData->m_clientRetaliationModeEnabled);
 	GadgetCheckBoxSetChecked( checkDoubleClickAttackMove, TheGlobalData->m_doubleClickAttackMove );
+	if( checkSmartLoad )
+		GadgetCheckBoxSetChecked( checkSmartLoad, TheGlobalData->m_smartLoadEnabled );
 
 	// set scroll speed slider
 	// TheSuperHackers @tweak xezon 11/07/2025 No longer sets the slider position if the user setting

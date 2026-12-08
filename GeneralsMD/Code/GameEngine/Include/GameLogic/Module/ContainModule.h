@@ -119,6 +119,9 @@ public:
 	// returns true iff there are objects currently waiting to enter.
 	virtual Bool hasObjectsWantingToEnterOrExit() const = 0;
 
+	// TheSuperHackers @feature Return total transport slots of units queued to enter this container, excluding optional IDs.
+	virtual Int getPendingEnterSlotCount( const ObjectID *excludeIDs = nullptr, Int excludeCount = 0 ) const { return 0; }
+
 	/**
 		return the player that *appears* to control this unit, given an observing player.
 		if null, use getObject()->getControllingPlayer() instead.

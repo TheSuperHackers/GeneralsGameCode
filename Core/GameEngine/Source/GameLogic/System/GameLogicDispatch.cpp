@@ -607,6 +607,14 @@ void GameLogic::logicMessageDispatcher( GameMessage *msg, void *userData )
 			onEvacuate(msg, currentlySelectedGroup);
 			break;
 		}
+#if RTS_ZEROHOUR
+		// TheSuperHackers @feature Dispatch Smart Load command to the selected AI group.
+		case GameMessage::MSG_SMART_LOAD:
+		{
+			onSmartLoad(msg, currentlySelectedGroup);
+			break;
+		}
+#endif
 		case GameMessage::MSG_EXECUTE_RAILED_TRANSPORT:
 		{
 			onExecuteRailedTransport(msg, currentlySelectedGroup);
@@ -1562,6 +1570,28 @@ bool GameLogic::onEvacuate(MAYBE_UNUSED GameMessage *msg, AIGroupPtr &currentlyS
 
 	return true;
 }
+
+#if RTS_ZEROHOUR
+// TheSuperHackers @feature Handle Smart Load network message for the currently selected group.
+bool GameLogic::onSmartLoad(GameMessage *msg, AIGroupPtr &currentlySelectedGroup)
+{
+	if( currentlySelectedGroup )
+	{
+		Object *preferredTransport = nullptr;
+		if( msg && msg->getArgumentCount() > 0 )
+		{
+			ObjectID targetID = msg->getArgument( 0 )->objectID;
+			if( targetID != INVALID_ID )
+				preferredTransport = findObjectByID( targetID );
+		}
+
+		currentlySelectedGroup->releaseWeaponLockForGroup(LOCKED_TEMPORARILY);
+		currentlySelectedGroup->groupSmartLoad( preferredTransport, CMD_FROM_PLAYER );
+	}
+
+	return true;
+}
+#endif
 
 bool GameLogic::onExecuteRailedTransport(MAYBE_UNUSED GameMessage *msg, AIGroupPtr &currentlySelectedGroup)
 {

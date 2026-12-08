@@ -545,6 +545,15 @@ void pickAndPlayUnitVoiceResponse( const DrawableList *list, GameMessage::Type m
 				skip = true;
 				break;
 
+#if RTS_ZEROHOUR
+			// TheSuperHackers @feature Play enter voice response for Smart Load commands.
+			case GameMessage::MSG_SMART_LOAD:
+				soundToPlayPtr = templ->getPerUnitSound( "VoiceEnter" );
+				objectWithSound = obj;
+				skip = true;
+				break;
+#endif
+
 			case GameMessage::MSG_DO_MOVETO:
 			case GameMessage::MSG_DO_ATTACKMOVETO:
 			case GameMessage::MSG_GET_REPAIRED:
@@ -1437,6 +1446,23 @@ GameMessage::Type CommandTranslator::createEnterMessage( Drawable *enter,
 
 	if( m_teamExists )
 	{
+#if RTS_ZEROHOUR
+		// TheSuperHackers @feature Route multi-unit friendly mobile transport enter orders through Smart Load when enabled.
+		// If only 1 unit is selected, we use existing load logic.
+		if( TheGlobalData->m_smartLoadEnabled &&
+				TheInGameUI->getSelectCount() > 1 &&
+				AIGroup::isValidSmartLoadTransport( enter->getObject(), ThePlayerList->getLocalPlayer() ) )
+		{
+			msgType = GameMessage::MSG_SMART_LOAD;
+			PickAndPlayInfo info;
+			info.m_drawTarget = enter;
+			pickAndPlayUnitVoiceResponse( TheInGameUI->getAllSelectedDrawables(), msgType, &info );
+
+			GameMessage *smartMsg = TheMessageStream->appendMessage( msgType );
+			smartMsg->appendObjectIDArgument( enter->getObject()->getID() );
+			return msgType;
+		}
+#endif
 		PickAndPlayInfo info;
 		info.m_drawTarget = enter;
 		pickAndPlayUnitVoiceResponse(TheInGameUI->getAllSelectedDrawables(), msgType, &info );

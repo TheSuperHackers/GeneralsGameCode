@@ -1034,6 +1034,7 @@ InGameUI::InGameUI()
 
   m_inputEnabled = true;
 	m_isDragSelecting = false;
+	m_showSmartLoadCursorOverlay = false;
 	m_nextMoveHint = 0;
 	m_selectCount = 0;
 	m_frameSelectionChanged = 0;
@@ -2910,6 +2911,8 @@ void InGameUI::createCommandHint( const GameMessage *msg )
 		srcObj = (srcDraw ? srcDraw->getObject() : nullptr);
 	}
 
+	m_showSmartLoadCursorOverlay = false;
+
 	switch (m_mouseMode)
 	{
 		case MOUSEMODE_DEFAULT:
@@ -2972,6 +2975,12 @@ void InGameUI::createCommandHint( const GameMessage *msg )
 						break;
 					case GameMessage::MSG_ENTER_HINT:
 						setMouseCursor( Mouse::ENTER_FRIENDLY );
+						// TheSuperHackers @feature Show Smart Load lightbulb overlay for multi-unit selections hovering a valid friendly mobile transport.
+						if( TheGlobalData->m_smartLoadEnabled && getSelectCount() > 1 && obj &&
+								AIGroup::isValidSmartLoadTransport( obj, ThePlayerList->getLocalPlayer() ) )
+						{
+							m_showSmartLoadCursorOverlay = true;
+						}
 						break;
 					case GameMessage::MSG_CONVERT_TO_CARBOMB_HINT:
 					case GameMessage::MSG_HIJACK_HINT:
@@ -3155,6 +3164,9 @@ void InGameUI::setSelecting( Bool isSelecting )
 
 	//setMouseCursor( Mouse::SELECTING );
 	m_isSelecting = isSelecting;
+	// TheSuperHackers @feature Clear Smart Load cursor overlay when drag selection begins.
+	if( isSelecting )
+		m_showSmartLoadCursorOverlay = false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -4754,6 +4766,22 @@ Bool InGameUI::canSelectedObjectsDoAction( ActionType action, const Object *obje
 			case ACTIONTYPE_ENTER_OBJECT:
 				//additionalChecking is TRUE only if we want to check if transport is full first.
 				success = TheActionManager->canEnterObject( other->getObject(), objectToInteractWith, CMD_FROM_PLAYER, additionalChecking ? CHECK_CAPACITY : DONT_CHECK_CAPACITY );
+				// TheSuperHackers @feature Allow multi-unit Smart Load to trigger on a full friendly mobile transport when a nearby transport has open seats.
+				if( !success && additionalChecking && TheGlobalData->m_smartLoadEnabled && m_selectCount > 1 )
+				{
+					std::vector<ObjectID> selectedIDs;
+					selectedIDs.reserve( m_selectedDrawables.size() );
+					for( DrawableListCIt selIt = m_selectedDrawables.begin(); selIt != m_selectedDrawables.end(); ++selIt )
+					{
+						if( *selIt && (*selIt)->getObject() )
+							selectedIDs.push_back( (*selIt)->getObject()->getID() );
+					}
+					const ObjectID *excludePtr = selectedIDs.empty() ? nullptr : &selectedIDs[ 0 ];
+					if( AIGroup::canUnitSmartLoadNearTransport( other->getObject(), objectToInteractWith, CMD_FROM_PLAYER, excludePtr, (Int)selectedIDs.size() ) )
+					{
+						success = true;
+					}
+				}
 				break;
 			case ACTIONTYPE_ATTACK_OBJECT:
 				DEBUG_CRASH( ("Called InGameUI::canSelectedObjectsDoAction() with ACTIONTYPE_ATTACK_OBJECT. You must use InGameUI::getCanSelectedObjectsAttack() instead.") );

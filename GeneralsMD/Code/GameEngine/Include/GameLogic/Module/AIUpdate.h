@@ -659,6 +659,8 @@ public:
 #endif
 
 	Object* getGoalObject() { return getStateMachine()->getGoalObject(); }	///< return the id of the current state of the machine
+	// TheSuperHackers @feature Return delayed enter target if an AI module is deferring AICMD_ENTER (e.g. while packing up).
+	virtual Object* getPendingEnterTarget() const { return nullptr; }
 	const Coord3D* getGoalPosition() const { return getStateMachine()->getGoalPosition(); }	///< return the id of the current state of the machine
 
 	WhichTurretType friend_getTurretSync() const { return m_turretSyncFlag; }
