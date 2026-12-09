@@ -1392,6 +1392,13 @@ Object* Player::findNaturalCommandCenter()
 //-------------------------------------------------------------------------------------------------
 Object* Player::findMostReadyShortcutSpecialPowerOfType( SpecialPowerType spType )
 {
+	// TheSuperHackers @info Cargo planes also carry the command center special powers, so the command center takes precedence.
+	Object* commandCenter = findNaturalCommandCenter();
+	if( commandCenter == nullptr || commandCenter->hasSpecialPower( spType ) )
+	{
+		return commandCenter;
+	}
+
 	PlayerObjectFindInfo info;
 	info.player = this;
 	info.obj = nullptr;
