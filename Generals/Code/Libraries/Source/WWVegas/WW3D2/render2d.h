@@ -180,7 +180,7 @@ protected:
 	void	Internal_Add_Quad_VColors( unsigned long color1, unsigned long color2 );
 	void	Internal_Add_Quad_HColors( unsigned long color1, unsigned long color2 );
 	void	Internal_Flush_If_Full( int vertex_count, int index_count );
-	void	Internal_Add_Quad_Indicies( bool backfaced = false );
+	void	Internal_Add_Quad_Indices( bool backfaced = false );
 };
 
 
