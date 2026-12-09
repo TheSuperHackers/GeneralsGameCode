@@ -372,11 +372,6 @@ void	Render2DClass::Internal_Add_Quad_HColors( unsigned long color1, unsigned lo
 }
 
 
-static const int QUAD_VERTEX_COUNT = 4;
-static const int QUAD_INDEX_COUNT = 6;
-static const int TRI_VERTEX_COUNT = 3;
-static const int TRI_INDEX_COUNT = 3;
-
 // TheSuperHackers @fix arcticdolphin 12/10/2026 Render and reset before the next primitive would exceed the dynamic buffer capacity.
 void	Render2DClass::Internal_Flush_If_Full( int vertex_count, int index_count )
 {
@@ -389,7 +384,7 @@ void	Render2DClass::Internal_Flush_If_Full( int vertex_count, int index_count )
 
 void	Render2DClass::Internal_Add_Quad_Indicies( bool backfaced )
 {
-	Internal_Flush_If_Full( QUAD_VERTEX_COUNT, QUAD_INDEX_COUNT );
+	Internal_Flush_If_Full( 4, 6 );
 
 	int start_vert_index = Vertices.Count();
 
@@ -507,7 +502,7 @@ void	Render2DClass::Add_Quad( const RectClass & screen, unsigned long color )
 */
 void	Render2DClass::Add_Tri( const Vector2 & v0, const Vector2 & v1, const Vector2 & v2, const Vector2 & uv0, const Vector2 & uv1, const Vector2 & uv2, unsigned long color )
 {
-	Internal_Flush_If_Full( TRI_VERTEX_COUNT, TRI_INDEX_COUNT );
+	Internal_Flush_If_Full( 3, 3 );
 
 	int old_vert_count = Vertices.Count();
 
