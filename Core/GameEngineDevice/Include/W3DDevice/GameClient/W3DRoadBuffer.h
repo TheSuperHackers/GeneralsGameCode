@@ -1,5 +1,5 @@
 /*
-**	Command & Conquer Generals(tm)
+**	Command & Conquer Generals Zero Hour(tm)
 **	Copyright 2025 Electronic Arts Inc.
 **
 **	This program is free software: you can redistribute it and/or modify
@@ -59,6 +59,7 @@
 #include "Lib/BaseType.h"
 #include "Common/GameType.h"
 #include "Common/AsciiString.h"
+#include <algorithm>
 
 //-----------------------------------------------------------------------------
 //           Forward References
@@ -123,6 +124,7 @@ public:
 	Real			m_scale;				///< Scale.
 	Real			m_widthInTexture; ///< Width of the road in the texture.
 	Int				m_uniqueID;			///< Road type.
+	Bool			m_visible;
 protected:
 	Int										m_numVertex;
 	VertexFormatXYZDUV1*	m_vb;
@@ -216,7 +218,6 @@ protected:
 	Bool		m_initialized;		///< True if the subsystem initialized.
 	WorldHeightMap *m_map;		///< Pointer to the height map data.
 	RefRenderObjListIterator *m_lightsIterator;	///< Lighting iterator.
-	Int m_minX, m_maxX, m_minY, m_maxY; ///< Bounds on the terrain to be rendered.
 	Int m_curUniqueID;				///< Road type we are rendering at this pass.
 	Int m_curRoadType;
 #ifdef LOAD_TEST_ASSETS
@@ -237,7 +238,7 @@ protected:
 	void addMapObject(RoadSegment *pRoad, Bool updateTheCounts);
 	void adjustStacking(Int topUniqueID, Int bottomUniqueID);
 	Int findCrossTypeJoinVector(Vector2 loc, Vector2 *joinVector, Int uniqueID);
-	void flipTheRoad(RoadSegment *pRoad) {TRoadPt tmp=pRoad->m_pt1; pRoad->m_pt1 = pRoad->m_pt2; pRoad->m_pt2 = tmp;}; ///< Flips the loc1 and loc2 info.
+	void flipTheRoad(RoadSegment *pRoad) {std::swap(pRoad->m_pt1, pRoad->m_pt2);}; ///< Flips the loc1 and loc2 info.
 	void insertCurveSegmentAt(Int ndx1, Int ndx2);
 	void insertCrossTypeJoins();
 	void insertJoinAt(Int ndx);
@@ -275,6 +276,6 @@ protected:
 	void loadRoadSegment(UnsignedShort *ib, VertexFormatXYZDUV1 *vb, RoadSegment *pRoad); ///< Fills the index and vertex buffers for drawing 1 segment.
 	void allocateRoadBuffers();							 ///< Allocates the buffers.
 	void freeRoadBuffers();									 ///< Frees the index and vertex buffers.
-
+	Bool visibilityChanged(const IRegion2D &bounds);								///< Returns true if some roads are now visible that weren't, or vice versa.
 	void rotateAbout(Vector2 *ptP, Vector2 center, Real angle);
 };

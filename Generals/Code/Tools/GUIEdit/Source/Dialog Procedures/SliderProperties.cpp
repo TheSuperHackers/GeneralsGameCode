@@ -52,6 +52,8 @@
 #include "GameClient/GadgetSlider.h"
 #include "GameClient/Gadget.h"
 
+#include <algorithm>
+
 // DEFINES ////////////////////////////////////////////////////////////////////
 
 // PRIVATE TYPES //////////////////////////////////////////////////////////////
@@ -291,9 +293,7 @@ static LRESULT CALLBACK sliderPropertiesCallback( HWND hWndDialog,
 						// sanity
 						if( sliderData->minVal > sliderData->maxVal )
 						{
-							Int temp = sliderData->minVal;
-							sliderData->minVal = sliderData->maxVal;
-							sliderData->maxVal = temp;
+							std::swap(sliderData->minVal, sliderData->maxVal);
 
 							MessageBox( nullptr, "Slider min greater than max, the values were swapped",
 													"Warning", MB_OK | MB_ICONINFORMATION );
