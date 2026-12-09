@@ -430,8 +430,8 @@ void	Render2DClass::Add_Tri( const Vector2 & v0, const Vector2 & v1, const Vecto
 {
 	Internal_Flush_If_Full( 3, 3 );
 
-	int old_vert_count = Vertices.Count();
-	int new_vert_count = old_vert_count + 3;
+	int start_vert_index = Vertices.Count();
+	int new_vert_count = start_vert_index + 3;
 	int new_index_count = Indices.Count() + 3;
 
 	// Add the vertices (translated to new coordinates)
@@ -457,9 +457,9 @@ void	Render2DClass::Add_Tri( const Vector2 & v0, const Vector2 & v1, const Vecto
 	Colors.Add( color, new_vert_count );
 
 	// Add the faces
-	Indices.Add( old_vert_count + 0, new_index_count );
-	Indices.Add( old_vert_count + 1, new_index_count );
-	Indices.Add( old_vert_count + 2, new_index_count );
+	Indices.Add( start_vert_index + 0, new_index_count );
+	Indices.Add( start_vert_index + 1, new_index_count );
+	Indices.Add( start_vert_index + 2, new_index_count );
 
 }
 
