@@ -597,6 +597,8 @@ GlobalData::GlobalData()
 	m_vTune = false;
 	m_checkForLeaks = TRUE;
 	m_benchmarkTimer = -1;
+	m_saveAtFrame = 0;
+	m_saveToFile = "commandline.sav";
 
 
 	m_allowUnselectableSelection = FALSE;
@@ -992,10 +994,6 @@ GlobalData::GlobalData()
 
 	m_buildMapCache = FALSE;
 	m_initialFile.clear();
-#if defined(RTS_DEBUG)
-	m_saveAtFrame = 0;
-	m_saveToFile = "commandline.sav";
-#endif
 	m_pendingFile.clear();
 
 	m_simulateReplays.clear();

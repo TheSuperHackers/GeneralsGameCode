@@ -693,6 +693,8 @@ Int parseDisplayDebug(char *args[], int)
 	return 1;
 }
 
+static Bool s_hasSaveTo = FALSE;
+
 static Bool isReservedSaveFilename(const char *filename)
 {
 	const char *reservedNames[] = {
@@ -757,21 +759,6 @@ Int parseSaveTo(char *args[], int num)
 		exit(1);
 	}
 
-	if (strpbrk(args[1], "<>\"|?*") != nullptr)
-	{
-		printf("-saveto cannot use invalid Windows filename characters\n");
-		exit(1);
-	}
-
-	for (const char *character = args[1]; *character != '\0'; ++character)
-	{
-		if (static_cast<unsigned char>(*character) < 32)
-		{
-			printf("-saveto cannot use control characters in the filename\n");
-			exit(1);
-		}
-	}
-
 	if (isReservedSaveFilename(args[1]))
 	{
 		printf("-saveto cannot use a reserved Windows device name\n");
@@ -784,6 +771,7 @@ Int parseSaveTo(char *args[], int num)
 		filename.concat(".sav");
 	}
 	TheWritableGlobalData->m_saveToFile = filename;
+	s_hasSaveTo = TRUE;
 	return 2;
 }
 
@@ -1552,4 +1540,12 @@ void CommandLine::parseCommandLineForEngineInit()
 
 	parseCommandLine(paramsForEngineInit, ARRAY_SIZE(paramsForEngineInit),
 		TheWritableGlobalData->m_commandLineData.m_parsedArguments);
+
+#if defined(RTS_DEBUG)
+	if (s_hasSaveTo && TheGlobalData->m_saveAtFrame <= 0)
+	{
+		printf("-saveto requires -saveatframe\n");
+		exit(1);
+	}
+#endif
 }

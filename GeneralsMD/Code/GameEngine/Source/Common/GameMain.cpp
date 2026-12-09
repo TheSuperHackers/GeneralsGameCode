@@ -57,7 +57,7 @@ Int GameMain()
 #if defined(RTS_DEBUG)
 		if (TheGlobalData->m_saveAtFrame > 0)
 		{
-			DEBUG_LOG(("Command line save frame %d was never reached", TheGlobalData->m_saveAtFrame));
+			DEBUG_LOG(("Command line save at frame %d did not happen", TheGlobalData->m_saveAtFrame));
 			exitcode = 1;
 		}
 #endif

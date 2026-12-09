@@ -3237,7 +3237,7 @@ void GameLogic::update()
 			return;
 		}
 
-		if (TheInGameUI == nullptr || TheInGameUI->getInputEnabled())
+		if (TheInGameUI->getInputEnabled())
 		{
 			const AsciiString &saveName = TheGlobalData->m_saveToFile;
 			const SaveResult saveResult = TheGameState->saveGame(saveName, UnicodeString(L"Command line save"), SAVE_FILE_TYPE_NORMAL);
