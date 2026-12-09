@@ -18,9 +18,7 @@
 
 // This file provides std::gcd. The <numeric> of VC6 and STLport 4.5.3 does not have it.
 //
-// The VC6 function differs from the standard function in these points:
-// - Both arguments must have the same type.
-// - It is meant for unsigned types. It does not take the absolute value of negative arguments.
+// The VC6 function differs from the standard function in that both arguments must have the same type.
 
 #pragma once
 
@@ -38,7 +36,8 @@ inline T gcd(T a, T b)
 		b = remainder;
 	}
 
-	return a;
+	// The remainder keeps the sign of the dividend, so the result can be negative.
+	return a < 0 ? T(0) - a : a;
 }
 }
 
