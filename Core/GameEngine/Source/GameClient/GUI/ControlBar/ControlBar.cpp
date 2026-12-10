@@ -1482,7 +1482,7 @@ void ControlBar::update()
 
 		// TheSuperHackers @tweak Mr-Sheerlock 06/09/2026 while observing player don't add other UI components to prevent
 		// being locked out from unselecting players and selecting other players
-		if( getObservedPlayer() != nullptr )
+		if( !isObserverInspectionOn() || getObservedPlayer() != nullptr )
 			return;
 	}
 
@@ -1575,7 +1575,7 @@ void ControlBar::update()
 	{
 
 		// we better be in the default none context
-		DEBUG_ASSERTCRASH( m_currContext == CB_CONTEXT_NONE, ("ControlBar::update no selection, but not we're not showing the default NONE context") );
+		DEBUG_ASSERTCRASH( m_currContext == CB_CONTEXT_NONE || m_currContext == CB_CONTEXT_OBSERVER_LIST, ("ControlBar::update no selection, but not we're not showing the default NONE context") );
 		return;
 
 	}
