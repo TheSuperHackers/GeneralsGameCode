@@ -5020,7 +5020,7 @@ void GameLogic::xfer( Xfer *xfer )
 #if RETAIL_COMPATIBLE_XFER_SAVE
 	const XferVersion currentVersion = 10;
 #else
-	const XferVersion currentVersion = 12;
+	const XferVersion currentVersion = 11;
 #endif
 	XferVersion version = currentVersion;
 	xfer->xferVersion( &version, currentVersion );
@@ -5370,23 +5370,6 @@ void GameLogic::xfer( Xfer *xfer )
   {
     m_superweaponRestriction = 0;
   }
-
-// TheSuperHackers @feature Serialize active Pro Rules bitmask in game state.
-#if !RETAIL_COMPATIBLE_XFER_SAVE
-  if ( version >= 12 )
-  {
-    xfer->xferUnsignedShort( &m_proRules );
-  }
-  else if ( xfer->getXferMode() == XFER_LOAD )
-  {
-    m_proRules = 0;
-  }
-#else
-  if ( xfer->getXferMode() == XFER_LOAD )
-  {
-    m_proRules = 0;
-  }
-#endif
 }
 
 // ------------------------------------------------------------------------------------------------

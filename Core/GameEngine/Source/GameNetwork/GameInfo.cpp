@@ -1668,10 +1668,8 @@ void SkirmishGameInfo::xfer( Xfer *xfer )
 {
 #if RTS_GENERALS
 	const XferVersion currentVersion = 2;
-#elif RETAIL_COMPATIBLE_XFER_SAVE
-	const XferVersion currentVersion = 4;
 #else
-	const XferVersion currentVersion = 5;
+	const XferVersion currentVersion = 4;
 #endif
 	XferVersion version = currentVersion;
 	xfer->xferVersion( &version, currentVersion );
@@ -1769,23 +1767,6 @@ void SkirmishGameInfo::xfer( Xfer *xfer )
     m_superweaponRestriction = 0;
     m_startingCash = TheGlobalData->m_defaultStartingCash;
   }
-
-// TheSuperHackers @feature Serialize host Pro Rules bitmask in skirmish game info.
-#if !RETAIL_COMPATIBLE_XFER_SAVE && !RTS_GENERALS
-  if ( version >= 5 )
-  {
-    xfer->xferUnsignedShort( &m_proRules );
-  }
-  else if ( xfer->getXferMode() == XFER_LOAD )
-  {
-    m_proRules = 0;
-  }
-#else
-  if ( xfer->getXferMode() == XFER_LOAD )
-  {
-    m_proRules = 0;
-  }
-#endif
 
 }
 

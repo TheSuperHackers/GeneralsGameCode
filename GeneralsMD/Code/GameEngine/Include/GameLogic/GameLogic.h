@@ -235,6 +235,7 @@ public:
   void setSuperweaponRestriction();
   // TheSuperHackers @feature Expose synchronized host Pro Rules bitmask.
   UnsignedShort getProRules() const; ///< Get host-enforced Pro Rules bitmask
+  void setProRules( UnsignedShort proRules ); ///< Set host-enforced Pro Rules bitmask
 
 #ifdef DUMP_PERF_STATS
 	void getAIMetricsStatistics( UnsignedInt *numAI, UnsignedInt *numMoving, UnsignedInt *numAttacking, UnsignedInt *numWaitingForPath, UnsignedInt *overallFailedPathfinds );
@@ -505,6 +506,7 @@ inline Bool GameLogic::isInMultiplayerGame() const { return rts::isMultiplayerGa
 inline Bool GameLogic::isInInteractiveGame() const { return rts::isInteractiveGame(m_gameMode); }
 inline UnsignedShort GameLogic::getSuperweaponRestriction() const { return m_superweaponRestriction; }
 inline UnsignedShort GameLogic::getProRules() const { return m_proRules; }
+inline void GameLogic::setProRules( UnsignedShort proRules ) { m_proRules = proRules; }
 
 inline Object* GameLogic::findObjectByID( ObjectID id )
 {

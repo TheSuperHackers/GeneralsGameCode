@@ -37,6 +37,7 @@
 #include "Common/LatchRestore.h"
 #include "Common/MapObject.h"
 #include "Common/PlayerList.h"
+#include "Common/ProRules.h"
 #include "Common/RandomValue.h"
 #include "Common/Radar.h"
 #include "Common/Team.h"
@@ -58,6 +59,7 @@
 #include "GameLogic/ScriptEngine.h"
 #include "GameLogic/SidesList.h"
 #include "GameLogic/TerrainLogic.h"
+#include "GameNetwork/GameInfo.h"
 
 
 // PUBLIC DATA ////////////////////////////////////////////////////////////////////////////////////
@@ -1411,6 +1413,12 @@ void GameState::xferSaveData( Xfer *xfer, SnapshotType which )
 		AsciiString blockName;
 		SnapshotBlock *blockInfo;
 		SnapshotBlockListIterator it;
+		Bool wroteProRulesBlock = FALSE;
+		const Bool shouldWriteProRulesBlock =
+			getSaveGameInfo()->saveFileType != SAVE_FILE_TYPE_MISSION &&
+			TheGameLogic != nullptr &&
+			TheGameLogic->getProRules() != PRO_RULE_NONE;
+
 		for( it = m_snapshotBlockList[which].begin(); it != m_snapshotBlockList[which].end(); ++it )
 		{
 
@@ -1457,8 +1465,35 @@ void GameState::xferSaveData( Xfer *xfer, SnapshotType which )
 
 				}
 
+				// TheSuperHackers @feature Save active Pro Rules in an optional named chunk right after CHUNK_GameStateMap
+				// so standard matches stay byte-identical to retail 1.04 while Pro Rules matches preserve rules across save/load.
+				if( shouldWriteProRulesBlock && !wroteProRulesBlock && blockName.compareNoCase( "CHUNK_GameStateMap" ) == 0 )
+				{
+					AsciiString proRulesChunk = "CHUNK_ProRules";
+					xfer->xferAsciiString( &proRulesChunk );
+					xfer->beginBlock();
+					XferVersion proVersion = 1;
+					xfer->xferVersion( &proVersion, 1 );
+					UnsignedShort proRules = (UnsignedShort)(TheGameLogic->getProRules() & PRO_RULE_ALL_MASK);
+					xfer->xferUnsignedShort( &proRules );
+					xfer->endBlock();
+					wroteProRulesBlock = TRUE;
+				}
+
 			}
 
+		}
+
+		if( shouldWriteProRulesBlock && !wroteProRulesBlock )
+		{
+			AsciiString proRulesChunk = "CHUNK_ProRules";
+			xfer->xferAsciiString( &proRulesChunk );
+			xfer->beginBlock();
+			XferVersion proVersion = 1;
+			xfer->xferVersion( &proVersion, 1 );
+			UnsignedShort proRules = (UnsignedShort)(TheGameLogic->getProRules() & PRO_RULE_ALL_MASK);
+			xfer->xferUnsignedShort( &proRules );
+			xfer->endBlock();
 		}
 
 		// write an end of file token
@@ -1474,6 +1509,11 @@ void GameState::xferSaveData( Xfer *xfer, SnapshotType which )
 		Bool done = FALSE;
 		SnapshotBlock *blockInfo;
 
+		if( TheGameLogic != nullptr )
+		{
+			TheGameLogic->setProRules( PRO_RULE_NONE );
+		}
+
 		// read all data blocks in the file
 		while( done == FALSE )
 		{
@@ -1487,6 +1527,32 @@ void GameState::xferSaveData( Xfer *xfer, SnapshotType which )
 
 				// all done
 				done = TRUE;
+
+			}
+			else if( token.compareNoCase( "CHUNK_ProRules" ) == 0 )
+			{
+
+				// TheSuperHackers @feature Restore active Pro Rules from optional named save chunk before loading game logic objects.
+				blockSize = xfer->beginBlock();
+				(void)blockSize;
+				XferVersion proVersion = 1;
+				xfer->xferVersion( &proVersion, 1 );
+				UnsignedShort proRules = PRO_RULE_NONE;
+				if( proVersion >= 1 )
+				{
+					xfer->xferUnsignedShort( &proRules );
+					proRules = (UnsignedShort)(proRules & PRO_RULE_ALL_MASK);
+				}
+				xfer->endBlock();
+
+				if( TheGameLogic != nullptr )
+				{
+					TheGameLogic->setProRules( proRules );
+				}
+				if( TheSkirmishGameInfo != nullptr )
+				{
+					TheSkirmishGameInfo->setProRules( proRules );
+				}
 
 			}
 			else
