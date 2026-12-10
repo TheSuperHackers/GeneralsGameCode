@@ -899,6 +899,19 @@ Bool OptionPreferences::getShowMoneyPerMinute() const
 	return FALSE;
 }
 
+Bool OptionPreferences::getObserverControlBarInspectionEnabled() const
+{
+	OptionPreferences::const_iterator it = find("EnableObserverControlBarInspection");
+	if (it == end())
+		return TheGlobalData->m_enableObserverControlBarInspection;
+
+	if (stricmp(it->second.str(), "yes") == 0)
+	{
+		return TRUE;
+	}
+	return FALSE;
+}
+
 Real OptionPreferences::getGameWindowTransitionSpeedMultiplier() const
 {
 	OptionPreferences::const_iterator it = find("GameWindowTransitionSpeedMultiplier");

@@ -3612,11 +3612,7 @@ Bool ControlBar::isControllingPlayerNeutral(const Object* obj) const
 //-------------------------------------------------------------------------------------------------
 Bool ControlBar::isObserverInspectionOn() const
 {
-#if ENABLE_OBSERVER_CONTROL_BAR_INSPECTION
-	return isObserverControlBarOn();
-#else
-	return FALSE;
-#endif
+	return isObserverControlBarOn() && TheGlobalData->m_enableObserverControlBarInspection;
 }
 
 //-------------------------------------------------------------------------------------------------
