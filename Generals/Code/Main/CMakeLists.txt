@@ -5,7 +5,7 @@ if(MSVC)
     set(rts_rc_file RC_FILE RTS.RC)
 endif()
 
-# Uses a binary name that does not conflict with the original game.
+# Use a binary name that doesn't conflict with original game.
 set_target_file_info(g_generals
     OUTPUT_NAME generalsv
     OUTPUT_SUFFIX
