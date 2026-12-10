@@ -156,6 +156,16 @@ Bool UpgradeMux::wouldUpgrade( const UpgradeMaskType& keyMask ) const
 }
 
 //-------------------------------------------------------------------------------------------------
+void UpgradeMux::giveSelfUpgrade()
+{
+	// If I have an activation condition, and I haven't activated, and this key matches my condition.
+	performUpgradeFX();
+	processUpgradeRemoval();// Need to execute removals first, to prevent both being on for a moment.
+	upgradeImplementation();
+	setUpgradeExecuted(true);
+}
+
+//-------------------------------------------------------------------------------------------------
 Bool UpgradeMux::testUpgradeConditions( const UpgradeMaskType& keyMask ) const
 {
 	UpgradeMaskType activation, conflicting;

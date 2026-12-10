@@ -319,6 +319,7 @@ Player::Player( Int playerIndex )
 	m_searchAndDestroyBattlePlans = 0;
 	m_tunnelSystem = nullptr;
 	m_playerTemplate = nullptr;
+	m_visionSpiedMask = PLAYERMASK_NONE;
 	m_battlePlanBonuses = nullptr;
 	m_skillPointsModifier = 1.0f;
 	m_canBuildUnits = TRUE;
@@ -340,6 +341,7 @@ Player::Player( Int playerIndex )
 	for (i = 0; i < MAX_PLAYER_COUNT; ++i)
 	{
 		m_attackedBy[i] = false;
+		m_visionSpiedBy[i] = 0;
 	}
 	m_attackedFrame = 0;
 
@@ -694,6 +696,7 @@ void Player::update()
 	//Update the academy stats (this only checks applicable things that require a polling method)
 	getAcademyStats()->update();
 
+#if !(RTS_GENERALS && (RETAIL_COMPATIBLE_CRC || RETAIL_COMPATIBLE_NETWORKING))
 	//Kris: August 25, 2003 (DAY OF CODE LOCK -- NO NEW FEATURES, REALLY!)
 	if( ThePlayerList->getLocalPlayer() == this )
 	{
@@ -715,6 +718,7 @@ void Player::update()
 			}
 		}
 	}
+#endif
 
 #if !(RETAIL_COMPATIBLE_CRC || PRESERVE_TUNNEL_HEAL_STACKING)
 	// TheSuperHackers @bugfix Stubbjax 26/09/2025 The Tunnel System now heals
@@ -986,7 +990,9 @@ void Player::initFromDict(const Dict* d)
 	for ( i = 0; i < MAX_PLAYER_COUNT; ++i ) // For now, it has been decided to just fix this one.  Dear god me must reset.
 	{
 		m_attackedBy[i] = false;
+		m_visionSpiedBy[i] = 0;
 	}
+	m_visionSpiedMask = PLAYERMASK_NONE;
 
 	Int c = d->getInt(TheKey_playerColor, &exists);
 	if (exists)
@@ -1435,6 +1441,15 @@ Object* Player::findNaturalCommandCenter()
 //-------------------------------------------------------------------------------------------------
 Object* Player::findMostReadyShortcutSpecialPowerOfType( SpecialPowerType spType )
 {
+#if RTS_GENERALS
+	// TheSuperHackers @info Generals data also gives cargo planes the command center special powers, so the command center takes precedence.
+	Object* commandCenter = findNaturalCommandCenter();
+	if( commandCenter == nullptr || commandCenter->hasSpecialPower( spType ) )
+	{
+		return commandCenter;
+	}
+#endif
+
 	PlayerObjectFindInfo info;
 	info.player = this;
 	info.obj = nullptr;
@@ -2345,7 +2360,29 @@ void sellBuildings( Object *obj, void *userData )
 //=============================================================================
 void Player::sellEverythingUnderTheSun()
 {
+#if RTS_GENERALS && RETAIL_COMPATIBLE_CRC
+	for (PlayerTeamList::iterator it = m_playerTeamPrototypes.begin();
+			 it != m_playerTeamPrototypes.end(); ++it) {
+		for (DLINK_ITERATOR<Team> iter = (*it)->iterate_TeamInstanceList(); !iter.done(); iter.advance()) {
+			Team *team = iter.cur();
+			if (!team) {
+				continue;
+			}
+
+			for (DLINK_ITERATOR<Object> iterObj = team->iterate_TeamMemberList(); !iterObj.done(); iterObj.advance()) {
+				Object *obj = iterObj.cur();
+				if (!obj) {
+					continue;
+				}
+
+				// sell the object
+				TheBuildAssistant->sellObject( obj );
+			}
+		}
+	}
+#else
   iterateObjects( sellBuildings, nullptr );
+#endif
 }
 
 
@@ -2979,8 +3016,10 @@ Bool Player::canBuild(const ThingTemplate *tmplate) const
 
 	}
 
+#if !(RTS_GENERALS && RETAIL_COMPATIBLE_CRC)
   if ( !canBuildMoreOfType( tmplate ) )
     return false;
+#endif
 
 
 	return true;
@@ -3957,7 +3996,7 @@ struct VisionSpiedStruct
 	PlayerIndex byWhom;
 };
 
-static void iterator_setUnitsVisionSpied( Object *obj, void * voidData)
+MAYBE_UNUSED static void iterator_setUnitsVisionSpied( Object *obj, void * voidData)
 {
 	VisionSpiedStruct *data = (VisionSpiedStruct *)voidData;
 
@@ -3967,15 +4006,69 @@ static void iterator_setUnitsVisionSpied( Object *obj, void * voidData)
 		obj->setVisionSpied(data->setting, data->byWhom);
 }
 
+#if RTS_GENERALS && RETAIL_COMPATIBLE_CRC
+// ------------------------------------------------------------------------------------------------
+static void callHandleShroud( Object *obj, void * )
+{
+	// I feel I have to disapprove of the naming of this gathering of cell functions.  It is called by death,
+	// alliance change, containment, spy change, and dynamic view range as well as partition cell change.
+	if( obj )
+		obj->handlePartitionCellMaintenance();
+}
+#endif
+
 // ------------------------------------------------------------------------------------------------
 void Player::setUnitsVisionSpied( Bool setting, KindOfMaskType whichUnits, PlayerIndex byWhom )
 {
+#if RTS_GENERALS && RETAIL_COMPATIBLE_CRC
+	// TheSuperHackers @info Retail Generals spies on all units of the player, so whichUnits is not used.
+	(void)whichUnits;
+
+	Bool needRefresh = FALSE; // If this setting is an edge trigger on the reference count, I need
+	// to tell all of my guys to handleShroud so they will start/stop looking for the new team.
+
+	if( setting )
+	{
+		m_visionSpiedBy[ byWhom ] = m_visionSpiedBy[ byWhom ] + 1;
+		if( m_visionSpiedBy[ byWhom ] == 1 )
+			needRefresh = TRUE;
+	}
+	else
+	{
+		m_visionSpiedBy[ byWhom ] = m_visionSpiedBy[ byWhom ] - 1;
+		if( m_visionSpiedBy[ byWhom ] == 0 )
+			needRefresh = TRUE;
+	}
+
+	if( needRefresh )
+	{
+		PlayerMaskType workingMask = 0;
+		for (Int i = 0; i < MAX_PLAYER_COUNT; ++i)
+		{
+			if( m_visionSpiedBy[i] > 0 )
+				BitSet( workingMask, ( 1 << i ) );
+			else
+				BitClear( workingMask, ( 1 << i ) );
+		}
+
+		m_visionSpiedMask = workingMask;
+
+		iterateObjects( callHandleShroud, nullptr );
+	}
+#else
 	VisionSpiedStruct data;
 	data.setting = setting;
 	data.whichUnits = whichUnits;
 	data.byWhom = byWhom;
 	// Being spied is now a property of the unit, not us, since we can spy only a portion of the enemy.
 	iterateObjects( iterator_setUnitsVisionSpied, &data );
+#endif
+}
+
+// ------------------------------------------------------------------------------------------------
+PlayerMaskType Player::getVisionSpiedMask() const
+{
+	return m_visionSpiedMask;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -4041,13 +4134,18 @@ void Player::crc( Xfer *xfer )
 	* 6: Store m_unitsShouldHunt, set to true after the script "Tell player to hunt" is called.
 	* 7: added Preorder flag
 	* 8: Save m_disabledSciences & m_hiddenSciences. jba.
+	* 9: TheSuperHackers @info Generals without retail compatibility no longer saves m_visionSpiedBy and m_visionSpiedMask
 	*/
 // ------------------------------------------------------------------------------------------------
 void Player::xfer( Xfer *xfer )
 {
 
 	// version
+#if !RTS_GENERALS || RETAIL_COMPATIBLE_XFER_SAVE
 	const XferVersion currentVersion = 8;
+#else
+	const XferVersion currentVersion = 9;
+#endif
 	XferVersion version = currentVersion;
 	xfer->xferVersion( &version, currentVersion );
 
@@ -4388,6 +4486,24 @@ void Player::xfer( Xfer *xfer )
 	}
 	// attacked by
 	xfer->xferUser( m_attackedBy, sizeof( Bool ) * MAX_PLAYER_COUNT );
+
+#if RTS_GENERALS && RETAIL_COMPATIBLE_XFER_SAVE
+	// vision spied by
+	xfer->xferUser( m_visionSpiedBy, sizeof( Int ) * MAX_PLAYER_COUNT );
+
+	// vision spied by mask
+	xfer->xferUser( &m_visionSpiedMask, sizeof( PlayerMaskType ) );
+#elif RTS_GENERALS
+	if( version < 9 )
+	{
+		// TheSuperHackers @info Objects hold the vision spied state now, so the player fields of older saves are skipped.
+		Int visionSpiedBy[MAX_PLAYER_COUNT];
+		xfer->xferUser( visionSpiedBy, sizeof( Int ) * MAX_PLAYER_COUNT );
+
+		PlayerMaskType visionSpiedMask;
+		xfer->xferUser( &visionSpiedMask, sizeof( PlayerMaskType ) );
+	}
+#endif
 
 	// cash bounty percent
 	xfer->xferReal( &m_cashBountyPercent );
