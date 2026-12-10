@@ -91,7 +91,7 @@ void BIGFileSystem::init() {
 	loadArchiveFilesFromDirectory("", "*.big");
 
 	// TheSuperHackers @feature CryoTheRenegade 17/10/2026 Load the -dataDir folders in the listed order.
-	// Files already in the tree are kept, so earlier folders take priority.
+	// Files in the working directory take priority over those in any -dataDir folder, and earlier folders take priority over later ones.
 	if (TheGlobalData != nullptr)
 	{
 		const std::vector<AsciiString>& dataDirs = TheGlobalData->m_dataDirs;
