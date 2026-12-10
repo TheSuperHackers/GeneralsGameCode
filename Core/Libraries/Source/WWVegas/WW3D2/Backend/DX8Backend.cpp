@@ -29,6 +29,73 @@
 #include "WWDebug/wwdebug.h"
 #include "Lib/BaseType.h"
 
+static unsigned To_D3D_Texcoord_Index(RenderTexcoordSource source)
+{
+    switch (source)
+    {
+    case RenderTexcoordSource_MeshUV:
+        return D3DTSS_TCI_PASSTHRU;
+    case RenderTexcoordSource_CameraSpaceNormal:
+        return D3DTSS_TCI_CAMERASPACENORMAL;
+    case RenderTexcoordSource_CameraSpacePosition:
+        return D3DTSS_TCI_CAMERASPACEPOSITION;
+    case RenderTexcoordSource_CameraSpaceReflection:
+        return D3DTSS_TCI_CAMERASPACEREFLECTIONVECTOR;
+    }
+    WWASSERT(0);
+    return D3DTSS_TCI_PASSTHRU;
+}
+
+static D3DCMPFUNC To_D3D_Compare(RenderCompare compare)
+{
+    switch (compare)
+    {
+    case RenderCompare_Never:
+        return D3DCMP_NEVER;
+    case RenderCompare_Less:
+        return D3DCMP_LESS;
+    case RenderCompare_Equal:
+        return D3DCMP_EQUAL;
+    case RenderCompare_LessEqual:
+        return D3DCMP_LESSEQUAL;
+    case RenderCompare_Greater:
+        return D3DCMP_GREATER;
+    case RenderCompare_NotEqual:
+        return D3DCMP_NOTEQUAL;
+    case RenderCompare_GreaterEqual:
+        return D3DCMP_GREATEREQUAL;
+    case RenderCompare_Always:
+        return D3DCMP_ALWAYS;
+    }
+    WWASSERT(0);
+    return D3DCMP_LESSEQUAL;
+}
+
+static D3DSTENCILOP To_D3D_Stencil_Op(RenderStencilOp op)
+{
+    switch (op)
+    {
+    case RenderStencilOp_Keep:
+        return D3DSTENCILOP_KEEP;
+    case RenderStencilOp_Zero:
+        return D3DSTENCILOP_ZERO;
+    case RenderStencilOp_Replace:
+        return D3DSTENCILOP_REPLACE;
+    case RenderStencilOp_IncrementSaturate:
+        return D3DSTENCILOP_INCRSAT;
+    case RenderStencilOp_DecrementSaturate:
+        return D3DSTENCILOP_DECRSAT;
+    case RenderStencilOp_Invert:
+        return D3DSTENCILOP_INVERT;
+    case RenderStencilOp_Increment:
+        return D3DSTENCILOP_INCR;
+    case RenderStencilOp_Decrement:
+        return D3DSTENCILOP_DECR;
+    }
+    WWASSERT(0);
+    return D3DSTENCILOP_KEEP;
+}
+
 static D3DTRANSFORMSTATETYPE To_D3D_Transform(RenderTransform transform)
 {
     switch (transform)
@@ -260,6 +327,76 @@ void Renderer::Apply_Render_State_Changes()
     DX8Wrapper::Apply_Render_State_Changes();
 }
 
+void Renderer::Set_Depth_Compare(RenderCompare compare)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_ZFUNC, To_D3D_Compare(compare));
+}
+
+void Renderer::Set_Depth_Test_Enable(bool enable)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_ZENABLE, enable ? TRUE : FALSE);
+}
+
+void Renderer::Set_Depth_Write_Enable(bool enable)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_ZWRITEENABLE, enable ? TRUE : FALSE);
+}
+
+void Renderer::Set_Stencil_Enable(bool enable)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILENABLE, enable ? TRUE : FALSE);
+}
+
+void Renderer::Set_Stencil_Compare(RenderCompare compare)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILFUNC, To_D3D_Compare(compare));
+}
+
+void Renderer::Set_Stencil_Ref(unsigned ref)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILREF, ref);
+}
+
+void Renderer::Set_Stencil_Mask(unsigned mask)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILMASK, mask);
+}
+
+void Renderer::Set_Stencil_Write_Mask(unsigned mask)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILWRITEMASK, mask);
+}
+
+void Renderer::Set_Stencil_Fail_Op(RenderStencilOp op)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILFAIL, To_D3D_Stencil_Op(op));
+}
+
+void Renderer::Set_Stencil_ZFail_Op(RenderStencilOp op)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILZFAIL, To_D3D_Stencil_Op(op));
+}
+
+void Renderer::Set_Stencil_Pass_Op(RenderStencilOp op)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILPASS, To_D3D_Stencil_Op(op));
+}
+
+void Renderer::Set_Alpha_Test_Enable(bool enable)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_ALPHATESTENABLE, enable ? TRUE : FALSE);
+}
+
+void Renderer::Set_Alpha_Test_Compare(RenderCompare compare)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_ALPHAFUNC, To_D3D_Compare(compare));
+}
+
+void Renderer::Set_Alpha_Test_Reference(unsigned ref)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_ALPHAREF, ref);
+}
+
 void Renderer::Set_Vertex_Buffer(const VertexBufferClass * vb, unsigned stream)
 {
     DX8Wrapper::Set_Vertex_Buffer(vb, stream);
@@ -320,6 +457,17 @@ void Renderer::Set_Texture_Transform(unsigned stage, const Matrix4x4 & m)
 {
     WWASSERT(stage < MAX_TEXTURE_STAGES);
     DX8Wrapper::Set_Transform(static_cast<D3DTRANSFORMSTATETYPE>(D3DTS_TEXTURE0 + stage), m);
+}
+
+void Renderer::Set_Texture_Coord_Source(unsigned stage, RenderTexcoordSource source, unsigned uv_array_index)
+{
+    DX8Wrapper::Set_DX8_Texture_Stage_State(stage, D3DTSS_TEXCOORDINDEX, To_D3D_Texcoord_Index(source) | uv_array_index);
+}
+
+void Renderer::Set_Texture_Transform_Count(unsigned stage, unsigned coord_count)
+{
+    const unsigned flags = coord_count == 0 ? D3DTTFF_DISABLE : coord_count;
+    DX8Wrapper::Set_DX8_Texture_Stage_State(stage, D3DTSS_TEXTURETRANSFORMFLAGS, flags);
 }
 
 void Renderer::Get_Transform(RenderTransform transform, Matrix4x4 & m)
