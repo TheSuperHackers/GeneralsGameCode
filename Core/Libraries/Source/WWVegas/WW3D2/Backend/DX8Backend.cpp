@@ -419,11 +419,13 @@ void Renderer::Set_Texture_Transform(unsigned stage, const Matrix4x4 & m)
 
 void Renderer::Set_Texture_Coord_Source(unsigned stage, RenderTexcoordSource source, unsigned uv_array_index)
 {
+    WWASSERT(stage < MAX_TEXTURE_STAGES);
     DX8Wrapper::Set_DX8_Texture_Stage_State(stage, D3DTSS_TEXCOORDINDEX, To_D3D_Texcoord_Index(source) | uv_array_index);
 }
 
 void Renderer::Set_Texture_Transform_Count(unsigned stage, unsigned coord_count)
 {
+    WWASSERT(stage < MAX_TEXTURE_STAGES);
     const unsigned flags = coord_count == 0 ? D3DTTFF_DISABLE : coord_count;
     DX8Wrapper::Set_DX8_Texture_Stage_State(stage, D3DTSS_TEXTURETRANSFORMFLAGS, flags);
 }
