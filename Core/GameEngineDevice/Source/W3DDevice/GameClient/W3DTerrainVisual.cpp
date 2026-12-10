@@ -235,7 +235,6 @@ void W3DTerrainVisual::init()
 #ifdef DO_UNIT_TIMINGS
 #pragma MESSAGE("********************* WARNING- Doing UNIT TIMINGS. ")
 #else
-		// add water render object to the scene
 		W3DDisplay::m_3DScene->Add_Render_Object( m_waterRenderObject);
 #endif
 		if (TheGlobalData->m_useCloudPlane)

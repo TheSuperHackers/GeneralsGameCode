@@ -1357,6 +1357,7 @@ void WaterRenderObjClass::Render(RenderInfoClass & rinfo)
 	switch(m_waterType)
 	{
 		case WATER_TYPE_0_TRANSLUCENT:
+		case WATER_TYPE_1_FB_REFLECTION:
 		case WATER_TYPE_3_GRIDMESH:
 			//Draw the water surface as a bunch of alpha blended tiles covering areas where water is visible
 			renderWater();
@@ -1788,14 +1789,6 @@ void WaterRenderObjClass::renderSky()
 void WaterRenderObjClass::renderSkyBody(Matrix3D *mat)
 {
 	Matrix3D tm(1);
-#if 0
-	// Debug orientation: the moon rotates with the camera, staying upright on screen.
-	Vector3 vRight, vUp, vNormal;
-	mat->Get_X_Vector(&vRight);
-	mat->Get_Y_Vector(&vUp);
-	Vector3::Cross_Product(vRight, vUp, &vNormal);
-	tm = Matrix3D(vRight, vUp, vNormal, Vector3(0,0,0));
-#else
 	Vector3 cPos;
 
 	Vector3 pView,pRight,pUp,pPos(SKYBODY_X,SKYBODY_Y,SKYBODY_HEIGHT);
@@ -1822,7 +1815,6 @@ void WaterRenderObjClass::renderSkyBody(Matrix3D *mat)
 
 	tm.Set(rotAxis,angle);
 	tm.Adjust_Translation(Vector3(SKYBODY_X,SKYBODY_Y,SKYBODY_HEIGHT));
-#endif
 
 	Renderer::Set_Transform(RenderTransform_World,tm);
 
