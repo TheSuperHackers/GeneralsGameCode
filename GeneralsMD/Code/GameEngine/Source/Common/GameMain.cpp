@@ -73,8 +73,6 @@ Int GameMain()
 		{
 			TheLAN->RequestGameLeave();
 		}
-		delete TheLAN;
-		TheLAN = nullptr;
 		exitcode = 1;
 	}
 #endif
