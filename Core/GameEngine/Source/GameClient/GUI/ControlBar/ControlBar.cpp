@@ -1449,7 +1449,7 @@ void ControlBar::update()
 	}*/
 
 	updateSpecialPowerShortcut();
-	
+	// if we're an observer, don't do the complete update
 	if( m_isObserverCommandBar)
 	{
 		if((TheGameLogic->getFrame() % (LOGICFRAMES_PER_SECOND/2)) == 0)
@@ -3588,11 +3588,6 @@ Bool ControlBar::canShowSpecialPowerShortcut() const
 }
 
 //-------------------------------------------------------------------------------------------------
-// TheSuperHackers @info isApparentControllingPlayerNeutral tries to take into consideration
-// whether the stealth unit inside wouldn't change the appearance for an observing player compared
-// to getting the controlling player directly
-//-------------------------------------------------------------------------------------------------
-
 Bool ControlBar::isApparentControllingPlayerNeutral(const Object* obj) const
 {
 	ContainModuleInterface* contain = obj->getContain();
@@ -3600,10 +3595,18 @@ Bool ControlBar::isApparentControllingPlayerNeutral(const Object* obj) const
 		return FALSE;
 
 	Player* localPlayer = ThePlayerList->getLocalPlayer();
-	if (const Player* otherPlayer = contain->getApparentControllingPlayer(localPlayer))
+	const Player* otherPlayer = contain->getApparentControllingPlayer(localPlayer);
+	if (otherPlayer)
 		return localPlayer->getRelationship(otherPlayer->getDefaultTeam()) == NEUTRAL;
 
 	return isControllingPlayerNeutral(obj);
+}
+
+//-------------------------------------------------------------------------------------------------
+Bool ControlBar::isControllingPlayerNeutral(const Object* obj) const
+{
+	const Player* player = ThePlayerList->getLocalPlayer();
+	return player->getRelationship(obj->getTeam()) == NEUTRAL;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -3614,12 +3617,6 @@ Bool ControlBar::isObserverInspectionOn() const
 #else
 	return FALSE;
 #endif
-}
-
-Bool ControlBar::isControllingPlayerNeutral(const Object* obj) const
-{
-	const Player* player = ThePlayerList->getLocalPlayer();
-	return player->getRelationship(obj->getTeam()) == NEUTRAL;
 }
 
 //-------------------------------------------------------------------------------------------------

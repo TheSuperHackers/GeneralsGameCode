@@ -64,13 +64,13 @@ void ControlBar::populateButtonProc( Object *obj, void *userData )
 {
 	PopulateButtonInfo* info = (PopulateButtonInfo*)userData;
 
-	
-	if (info->buttonIndex >= MAX_STRUCTURE_INVENTORY_BUTTONS) {
+	if (info->buttonIndex >= MAX_STRUCTURE_INVENTORY_BUTTONS)
+	{
 		DEBUG_CRASH(("Too many objects inside '%s' for the inventory buttons to hold",
 			info->source->getTemplate()->getName().str()));
 		return;
 	}
-	
+
 	// put object in inventory data
 	info->self->m_containData[ info->buttonIndex ].control = info->inventoryButtons[ info->buttonIndex ];
 	info->self->m_containData[ info->buttonIndex ].objectID = obj->getID();
@@ -187,7 +187,8 @@ void ControlBar::populateStructureInventory( Object *building )
 		m_commandWindows[ EVACUATE_ID ]->winClearStatus(WIN_STATUS_OBSERVER_DISABLED);
 		m_commandWindows[ STOP_ID ]->winClearStatus(WIN_STATUS_OBSERVER_DISABLED);
 	}
-	else {
+	else
+	{
 		m_commandWindows[ EVACUATE_ID ]->winSetStatus(WIN_STATUS_OBSERVER_DISABLED);
 		m_commandWindows[ STOP_ID ]->winSetStatus(WIN_STATUS_OBSERVER_DISABLED);
 	}

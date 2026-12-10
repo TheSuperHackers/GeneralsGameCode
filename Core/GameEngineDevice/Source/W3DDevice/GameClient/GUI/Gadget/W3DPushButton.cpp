@@ -381,7 +381,6 @@ void W3DGadgetPushButtonImageDrawOne( GameWindow *window,
 			{
 				if( !BitIsSet( window->winGetStatus(), WIN_STATUS_NOT_READY ) )
 				{
-					//Adds partially greyscale and darkened look for observer mode disabled buttons.
 					if( BitIsSet( window->winGetStatus(), WIN_STATUS_OBSERVER_DISABLED ) )
 					{
 						drawObserverDisabled = TRUE;
