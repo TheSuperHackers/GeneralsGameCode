@@ -50,6 +50,7 @@
 #include "GameClient/GameWindowManager.h"
 #include "GameClient/GadgetListBox.h"
 #include "GameClient/GadgetCheckBox.h"
+#include "GameClient/ProRulesGUI.h"
 #include "GameClient/GadgetComboBox.h"
 #include "GameClient/GadgetTextEntry.h"
 #include "GameClient/GadgetPushButton.h"
@@ -358,6 +359,8 @@ Bool SkirmishPreferences::write()
 
   setStartingCash( TheSkirmishGameInfo->getStartingCash() );
   setSuperweaponRestricted( TheSkirmishGameInfo->getSuperweaponRestriction() != 0 );
+  setProRules( TheSkirmishGameInfo->getProRules() );
+  setProRulesPreset( TheSkirmishGameInfo->getProRules() );
 
 	setSlotList();
 
@@ -997,6 +1000,24 @@ static void handleStartingCashSelection()
   }
 }
 
+// TheSuperHackers @feature Apply and persist Pro Rules changes in the skirmish lobby.
+static GameInfo *getSkirmishStagingGame()
+{
+	return TheSkirmishGameInfo;
+}
+
+static void onSkirmishProRulesChanged(UnsignedShort newMask)
+{
+	if (!TheSkirmishGameInfo)
+		return;
+
+	TheSkirmishGameInfo->setProRules(newMask);
+	SkirmishPreferences prefs;
+	prefs.setProRules(newMask);
+	prefs.setProRulesPreset(newMask);
+	prefs.write();
+}
+
 static void handleLimitSuperweaponsClick()
 {
   GameInfo *myGame = TheSkirmishGameInfo;
@@ -1234,6 +1255,7 @@ void updateSkirmishGameOptions()
 	}
 
   GadgetCheckBoxSetChecked( checkBoxLimitSuperweapons, TheSkirmishGameInfo->getSuperweaponRestriction() != 0 );
+  ProRulesGUI::syncFromGame( TheSkirmishGameInfo, isSkirmish );
   Int itemCount = GadgetComboBoxGetLength(comboBoxStartingCash);
   Int index = 0;
   for ( ; index < itemCount; index++ )
@@ -1318,6 +1340,18 @@ void SkirmishGameOptionsMenuInit( WindowLayout *layout, void *userData )
 
   TheSkirmishGameInfo->setStartingCash( prefs.getStartingCash() );
   TheSkirmishGameInfo->setSuperweaponRestriction( prefs.getSuperweaponRestricted() ? 1 : 0 );
+  TheSkirmishGameInfo->setProRules( prefs.getProRules() );
+
+  // TheSuperHackers @feature Initialize Pro Rules skirmish lobby controls.
+  ProRulesGUI::initStagingControls(
+    parentSkirmishGameOptions,
+    checkBoxLimitSuperweapons,
+    buttonExit,
+    parentSkirmishGameOptions,
+    getSkirmishStagingGame,
+    onSkirmishProRulesChanged,
+    TRUE,
+    prefs.getProRulesPreset(PRO_RULES_DEFAULT_PRESET));
 
   TheSkirmishGameInfo->setMap(prefs.getPreferredMap());
 	const MapMetaData *md = TheMapCache->findMap(TheSkirmishGameInfo->getMap());
@@ -1411,6 +1445,7 @@ static void shutdownComplete( WindowLayout *layout )
 //-------------------------------------------------------------------------------------------------
 void SkirmishGameOptionsMenuShutdown( WindowLayout *layout, void *userData )
 {
+	ProRulesGUI::shutdownStagingControls();
 	SignalUIInteraction(SHELL_SCRIPT_HOOK_SKIRMISH_CLOSED);
 
 	TheMouse->setCursor(Mouse::ARROW);
@@ -1528,6 +1563,8 @@ WindowMsgHandledType SkirmishGameOptionsMenuSystem( GameWindow *window, Unsigned
 		//-------------------------------------------------------------------------------------------------
 		case GWM_DESTROY:
 			{
+				if (window == parentSkirmishGameOptions)
+					ProRulesGUI::shutdownStagingControls();
 				if (windowMap)
 					windowMap->winSetUserData(nullptr);
 
@@ -1647,6 +1684,9 @@ WindowMsgHandledType SkirmishGameOptionsMenuSystem( GameWindow *window, Unsigned
         else if ( controlID == checkBoxLimitSuperweaponsID )
         {
           handleLimitSuperweaponsClick();
+        }
+        else if ( ProRulesGUI::handleGadgetClicked( control ) )
+        {
         }
 				else
 				{

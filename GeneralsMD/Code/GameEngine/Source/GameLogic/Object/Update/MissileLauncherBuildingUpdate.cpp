@@ -32,6 +32,7 @@
 #include "Common/GameAudio.h"
 #include "Common/GlobalData.h"
 #include "Common/Player.h"
+#include "Common/ProRules.h"
 #include "Common/SpecialPower.h"
 #include "Common/Xfer.h"
 #include "GameLogic/GameLogic.h"
@@ -254,6 +255,10 @@ UpdateSleepTime MissileLauncherBuildingUpdate::update()
 	// Our special power module is randomly going to be initialized or not (which would result
 	// in him reporting a 0 frame ready, which means we will start open).
 	if( getObject()->testStatus(OBJECT_STATUS_UNDER_CONSTRUCTION) )
+		return UPDATE_SLEEP_NONE;
+
+	// TheSuperHackers @feature Prevent superweapon missile silos from arming when banned by Pro Rules.
+	if( ProRules::isSpecialPowerBanned( d->m_specialPowerTemplate ) )
 		return UPDATE_SLEEP_NONE;
 
 #if RETAIL_COMPATIBLE_CRC

@@ -230,6 +230,8 @@ public:
 	Int getRankPointsToAddAtGameStart() const { return m_rankPointsToAddAtGameStart; }
 
   UnsignedShort getSuperweaponRestriction() const; ///< Get any optional limits on superweapons
+  // TheSuperHackers @feature Stub Pro Rules getter for Generals compatibility.
+  UnsignedShort getProRules() const { return 0; }
 
 #ifdef DUMP_PERF_STATS
 	void getAIMetricsStatistics( UnsignedInt *numAI, UnsignedInt *numMoving, UnsignedInt *numAttacking, UnsignedInt *numWaitingForPath, UnsignedInt *overallFailedPathfinds );

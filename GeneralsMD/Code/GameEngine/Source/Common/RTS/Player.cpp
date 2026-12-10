@@ -59,6 +59,7 @@
 #include "Common/PlayerList.h"
 #include "Common/PlayerTemplate.h"
 #include "Common/ProductionPrerequisite.h"
+#include "Common/ProRules.h"
 #include "Common/Radar.h"
 #include "Common/ResourceGatheringManager.h"
 #include "Common/Team.h"
@@ -1678,9 +1679,11 @@ void Player::onStructureConstructionComplete( Object *builder, Object *structure
     }
   }
 
-	if( structure->hasSpecialPower( SPECIAL_NEUTRON_MISSILE ) ||
-			structure->hasSpecialPower( NUKE_SPECIAL_NEUTRON_MISSILE ) ||
-			structure->hasSpecialPower( SUPW_SPECIAL_NEUTRON_MISSILE ) )
+	// TheSuperHackers @feature Suppress Nuclear Silo EVA warning when superweapons are banned by Pro Rules.
+	if( !ProRules::hasRule( PRO_RULE_NO_SUPERWEAPONS ) &&
+			(structure->hasSpecialPower( SPECIAL_NEUTRON_MISSILE ) ||
+			 structure->hasSpecialPower( NUKE_SPECIAL_NEUTRON_MISSILE ) ||
+			 structure->hasSpecialPower( SUPW_SPECIAL_NEUTRON_MISSILE )) )
   {
     if ( localPlayer == structure->getControllingPlayer() )
     {
@@ -2879,6 +2882,8 @@ namespace
     const ThingTemplate *type;
     NameKeyType linkKey;
     Bool        checkProductionInterface;
+    Bool        matchChinaSilosOnly;
+    Bool        ignoreChinaSilos;
   };
 }
 
@@ -2894,8 +2899,14 @@ static void countExisting( Object *obj, void *userData )
   TypeCountData *typeCountData = (TypeCountData *)userData;
 
   // Compare templates
-  if ( ( typeCountData->type && typeCountData->type->isEquivalentTo( obj->getTemplate() ) ) ||
-       ( typeCountData->linkKey != NAMEKEY_INVALID && obj->getTemplate() != nullptr && typeCountData->linkKey == obj->getTemplate()->getMaxSimultaneousLinkKey() ) )
+  // TheSuperHackers @feature Count China Nuclear Silos separately from offensive superweapon limits under Pro Rules.
+  if ( typeCountData->ignoreChinaSilos && ProRules::isChinaNuclearSiloTemplate( obj->getTemplate() ) )
+  {
+    // Tech-only China Nuclear Silos do not count against offensive superweapon limits.
+  }
+  else if ( ( typeCountData->type && typeCountData->type->isEquivalentTo( obj->getTemplate() ) ) ||
+            ( typeCountData->matchChinaSilosOnly && ProRules::isChinaNuclearSiloTemplate( obj->getTemplate() ) ) ||
+            ( typeCountData->linkKey != NAMEKEY_INVALID && obj->getTemplate() != nullptr && typeCountData->linkKey == obj->getTemplate()->getMaxSimultaneousLinkKey() ) )
   {
     typeCountData->count++;
   }
@@ -2918,13 +2929,24 @@ Bool Player::canBuildMoreOfType( const ThingTemplate *whatToBuild ) const
 {
   // make sure we're not maxed out for this type of unit.
   UnsignedInt maxSimultaneousOfType = whatToBuild->getMaxSimultaneousOfType();
+  // TheSuperHackers @feature Apply Pro Rules per-unit simultaneous build limits.
+  const UnsignedInt proRulesMax = ProRules::getThingMaxSimultaneousOverride( this, whatToBuild );
+  if ( proRulesMax != 0 && ( maxSimultaneousOfType == 0 || proRulesMax < maxSimultaneousOfType ) )
+  {
+    maxSimultaneousOfType = proRulesMax;
+  }
   if (maxSimultaneousOfType != 0)
   {
+
+    const Bool techOnlyChinaSilos = ProRules::hasRule( PRO_RULE_NO_SUPERWEAPONS );
+    const Bool isChinaSilo = techOnlyChinaSilos && ProRules::isChinaNuclearSiloTemplate( whatToBuild );
 
     TypeCountData typeCountData;
     typeCountData.count = 0;
     typeCountData.type = whatToBuild;
-    typeCountData.linkKey = whatToBuild->getMaxSimultaneousLinkKey();
+    typeCountData.linkKey = isChinaSilo ? NAMEKEY_INVALID : whatToBuild->getMaxSimultaneousLinkKey();
+    typeCountData.matchChinaSilosOnly = isChinaSilo;
+    typeCountData.ignoreChinaSilos = techOnlyChinaSilos && !isChinaSilo;
     // Assumption: Things with a KINDOF_STRUCTURE flag can never be built from
     // a factory (ProductionUpdateInterface), because the building can't move
     // out of the factory. When we do our Starcraft port and have flying Terran
@@ -2946,6 +2968,10 @@ Bool Player::canBuild(const ThingTemplate *tmplate) const
 		return false;
 
 	if (!allowedToBuild(tmplate))
+		return false;
+
+	// TheSuperHackers @feature Block units and structures banned by Pro Rules.
+	if (ProRules::isThingBannedForPlayer(this, tmplate))
 		return false;
 
 	if (tmplate->getBuildable() == BSTATUS_NO)
@@ -3067,6 +3093,10 @@ Bool Player::hasUpgradeInProduction( const UpgradeTemplate *upgradeTemplate )
 //=================================================================================================
 Upgrade *Player::addUpgrade( const UpgradeTemplate *upgradeTemplate, UpgradeStatusType status )
 {
+	// TheSuperHackers @feature Block granting upgrades disabled by Pro Rules.
+	if( upgradeTemplate == nullptr || (status != UPGRADE_STATUS_INVALID && ProRules::isUpgradeBanned( upgradeTemplate )) )
+		return nullptr;
+
 	Upgrade *u = findUpgrade( upgradeTemplate );
 
 	// if no upgrade instance found, make a new one

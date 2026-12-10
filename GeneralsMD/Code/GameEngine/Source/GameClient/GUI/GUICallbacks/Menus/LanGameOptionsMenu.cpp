@@ -46,6 +46,7 @@
 #include "GameClient/GadgetStaticText.h"
 #include "GameClient/GadgetPushButton.h"
 #include "GameClient/GadgetCheckBox.h"
+#include "GameClient/ProRulesGUI.h"
 #include "GameClient/MapUtil.h"
 #include "GameClient/Mouse.h"
 #include "GameClient/GameWindowTransitions.h"
@@ -630,6 +631,33 @@ static void handleStartingCashSelection()
   }
 }
 
+// TheSuperHackers @feature Propagate LAN host Pro Rules changes to game info and preferences.
+static GameInfo *getLANStagingGame()
+{
+	return TheLAN ? TheLAN->GetMyGame() : nullptr;
+}
+
+static void onLANProRulesChanged(UnsignedShort newMask)
+{
+	LANGameInfo *myGame = TheLAN ? TheLAN->GetMyGame() : nullptr;
+	if (!myGame)
+		return;
+
+	myGame->setProRules(newMask);
+	myGame->resetAccepted();
+
+	if (myGame->amIHost() && !s_isIniting)
+	{
+		LANPreferences pref;
+		pref.setProRules(newMask);
+		pref.setProRulesPreset(newMask);
+		pref.write();
+
+		TheLAN->RequestGameOptions(GenerateGameOptionsString(), true);
+		lanUpdateSlotList();
+	}
+}
+
 static void handleLimitSuperweaponsClick()
 {
   LANGameInfo *myGame = TheLAN->GetMyGame();
@@ -870,6 +898,7 @@ void LanGameOptionsMenuInit( WindowLayout *layout, void *userData )
 		game->setMap(mapName);
     game->setStartingCash( pref.getStartingCash() );
     game->setSuperweaponRestriction( pref.getSuperweaponRestricted() ? 1 : 0 );
+    game->setProRules( pref.getProRules() );
 		if (mapData != nullptr)
 		{
 			TheLAN->GetMyGame()->getSlot(0)->setMapAvailability(true);
@@ -925,6 +954,20 @@ void LanGameOptionsMenuInit( WindowLayout *layout, void *userData )
 	// Set Keyboard to Main Parent
 	TheWindowManager->winSetFocus( parentLanGameOptions );
 
+	// TheSuperHackers @feature Initialize Pro Rules lobby controls.
+	{
+		LANPreferences pref;
+		ProRulesGUI::initStagingControls(
+			parentLanGameOptions,
+			checkboxLimitSuperweapons,
+			buttonBack,
+			parentLanGameOptions,
+			getLANStagingGame,
+			onLANProRulesChanged,
+			TheLAN->AmIHost(),
+			pref.getProRulesPreset(PRO_RULES_DEFAULT_PRESET));
+	}
+
 	s_isIniting = FALSE;
 
 	if (TheLAN->AmIHost())
@@ -966,6 +1009,7 @@ void updateGameOptions()
 		GadgetStaticTextSetText(textEntryMapDisplay, mapDisplayName);
 
     GadgetCheckBoxSetChecked( checkboxLimitSuperweapons, theGame->getSuperweaponRestriction() != 0 );
+    ProRulesGUI::syncFromGame( theGame, theGame->amIHost() );
 		Int itemCount = GadgetComboBoxGetLength(comboBoxStartingCash);
     Int index = 0;
     for ( ; index < itemCount; index++ )
@@ -1036,6 +1080,7 @@ static void shutdownComplete( WindowLayout *layout )
 //-------------------------------------------------------------------------------------------------
 void LanGameOptionsMenuShutdown( WindowLayout *layout, void *userData )
 {
+	ProRulesGUI::shutdownStagingControls();
 	TheMouse->setCursor(Mouse::ARROW);
 	TheMouse->setMouseText(UnicodeString::TheEmptyString,nullptr,nullptr);
 	EnableSlotListUpdates(FALSE);
@@ -1136,6 +1181,8 @@ WindowMsgHandledType LanGameOptionsMenuSystem( GameWindow *window, UnsignedInt m
 		//-------------------------------------------------------------------------------------------------
 		case GWM_DESTROY:
 			{
+				if (window == parentLanGameOptions)
+					ProRulesGUI::shutdownStagingControls();
 				if (windowMap)
 					windowMap->winSetUserData(nullptr);
 
@@ -1283,6 +1330,9 @@ WindowMsgHandledType LanGameOptionsMenuSystem( GameWindow *window, UnsignedInt m
         else if ( controlID == checkboxLimitSuperweaponsID )
         {
           handleLimitSuperweaponsClick();
+        }
+        else if ( ProRulesGUI::handleGadgetClicked( control ) )
+        {
         }
 				else
 				{

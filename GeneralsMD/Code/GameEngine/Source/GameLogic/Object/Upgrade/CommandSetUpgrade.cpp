@@ -30,8 +30,10 @@
 
 #include "Common/Xfer.h"
 #include "Common/Player.h"
+#include "Common/ProRules.h"
 #include "GameClient/ControlBar.h"
 #include "GameLogic/Module/CommandSetUpgrade.h"
+#include "GameLogic/Module/ContainModule.h"
 #include "GameLogic/Object.h"
 
 // ------------------------------------------------------------------------------------------------
@@ -67,6 +69,10 @@ CommandSetUpgrade::~CommandSetUpgrade()
 void CommandSetUpgrade::upgradeImplementation()
 {
 	Object *obj = getObject();
+
+	// TheSuperHackers @feature Prevent GLA Combat Cycles from receiving the Demolitions self-destruct command set when Demo Bikes are banned by Pro Rules.
+	if (ProRules::hasRule(PRO_RULE_NO_DEMO_BIKES) && obj->getContain() != nullptr && obj->getContain()->isRiderChangeContain())
+		return;
 
 	const AsciiString& upgradeAlt = getCommandSetUpgradeModuleData()->m_triggerAlt;
 	const UpgradeTemplate *upgradeTemplate = TheUpgradeCenter->findUpgrade( upgradeAlt );

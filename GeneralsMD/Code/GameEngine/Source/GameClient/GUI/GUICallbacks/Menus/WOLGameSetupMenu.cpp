@@ -51,6 +51,7 @@
 #include "GameClient/GadgetPushButton.h"
 #include "GameClient/GadgetStaticText.h"
 #include "GameClient/GadgetCheckBox.h"
+#include "GameClient/ProRulesGUI.h"
 #include "GameClient/MapUtil.h"
 #include "GameClient/EstablishConnectionsMenu.h"
 #include "GameClient/GameWindowTransitions.h"
@@ -318,6 +319,8 @@ static void savePlayerInfo()
 				{
 					pref.setPreferredMap(TheGameSpyGame->getMap());
           pref.setSuperweaponRestricted( TheGameSpyGame->getSuperweaponRestriction() != 0 );
+          pref.setProRules( TheGameSpyGame->getProRules() );
+          pref.setProRulesPreset( TheGameSpyGame->getProRules() );
           pref.setStartingCash( TheGameSpyGame->getStartingCash() );
         }
 				pref.write();
@@ -772,6 +775,33 @@ static void handleStartingCashSelection()
   }
 }
 
+// TheSuperHackers @feature Propagate online host Pro Rules changes to staging room and preferences.
+static GameInfo *getWOLStagingGame()
+{
+	return TheGameSpyInfo ? TheGameSpyInfo->getCurrentStagingRoom() : nullptr;
+}
+
+static void onWOLProRulesChanged(UnsignedShort newMask)
+{
+	GameInfo *myGame = getWOLStagingGame();
+	if (!myGame)
+		return;
+
+	myGame->setProRules(newMask);
+	myGame->resetAccepted();
+
+	if (myGame->amIHost())
+	{
+		CustomMatchPreferences pref;
+		pref.setProRules(newMask);
+		pref.setProRulesPreset(newMask);
+		pref.write();
+
+		TheGameSpyInfo->setGameOptions();
+		WOLDisplaySlotList();
+	}
+}
+
 static void handleLimitSuperweaponsClick()
 {
   GameInfo *myGame = TheGameSpyInfo->getCurrentStagingRoom();
@@ -1003,6 +1033,8 @@ void WOLDisplayGameOptions()
   Bool limitSuperweapons = (theGame->getSuperweaponRestriction() != 0);
   if ( limitSuperweapons != GadgetCheckBoxIsChecked(checkBoxLimitSuperweapons))
     GadgetCheckBoxSetChecked( checkBoxLimitSuperweapons, limitSuperweapons );
+
+  ProRulesGUI::syncFromGame(theGame, theGame->amIHost() && !isUsingStats);
 
   Int itemCount = GadgetComboBoxGetLength(comboBoxStartingCash);
   Int index = 0;
@@ -1373,6 +1405,7 @@ void WOLGameSetupMenuInit( WindowLayout *layout, void *userData )
 		Int isUsingStats = TheGameSpyGame->getUseStats();
 		game->setStartingCash( isUsingStats? TheMultiplayerSettings->getDefaultStartingMoney() : customPref.getStartingCash() );
 		game->setSuperweaponRestriction( isUsingStats? 0 : customPref.getSuperweaponRestricted() ? 1 : 0 );
+		game->setProRules( isUsingStats? 0 : customPref.getProRules() );
 		if (isUsingStats)
 			game->setOldFactionsOnly( 0 );
 
@@ -1469,6 +1502,21 @@ void WOLGameSetupMenuInit( WindowLayout *layout, void *userData )
 	GadgetListBoxReset( listboxGameSetupChat );
 	GadgetTextEntrySetText(textEntryChat, UnicodeString::TheEmptyString);
 
+	// TheSuperHackers @feature Initialize Pro Rules online staging room controls.
+	{
+		CustomMatchPreferences customPref;
+		const Bool canEditProRules = TheGameSpyInfo->amIHost() && !game->getUseStats();
+		ProRulesGUI::initStagingControls(
+			parentWOLGameSetup,
+			checkBoxLimitSuperweapons,
+			buttonBack,
+			textEntryChat,
+			getWOLStagingGame,
+			onWOLProRulesChanged,
+			canEditProRules,
+			customPref.getProRulesPreset(PRO_RULES_DEFAULT_PRESET));
+	}
+
 	initDone = true;
 	TheGameSpyInfo->setGameOptions();
 	//TheShell->registerWithAnimateManager(parentWOLGameSetup, WIN_ANIMATION_SLIDE_TOP, TRUE);
@@ -1526,6 +1574,7 @@ static void shutdownComplete( WindowLayout *layout )
 //-------------------------------------------------------------------------------------------------
 void WOLGameSetupMenuShutdown( WindowLayout *layout, void *userData )
 {
+	ProRulesGUI::shutdownStagingControls();
 	TheGameSpyInfo->unregisterTextWindow(listboxGameSetupChat);
 
 	if( WOLMapSelectLayout )
@@ -2573,6 +2622,8 @@ WindowMsgHandledType WOLGameSetupMenuSystem( GameWindow *window, UnsignedInt msg
 		//-------------------------------------------------------------------------------------------------
 		case GWM_DESTROY:
 			{
+				if (window == parentWOLGameSetup)
+					ProRulesGUI::shutdownStagingControls();
 				if (windowMap)
 					windowMap->winSetUserData(nullptr);
 
@@ -2747,6 +2798,9 @@ WindowMsgHandledType WOLGameSetupMenuSystem( GameWindow *window, UnsignedInt msg
         else if ( controlID == checkBoxLimitSuperweaponsID )
         {
           handleLimitSuperweaponsClick();
+        }
+        else if ( ProRulesGUI::handleGadgetClicked( control ) )
+        {
         }
 				else
 				{

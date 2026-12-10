@@ -91,6 +91,7 @@ set(GAMEENGINE_SRC
 #    Include/Common/PartitionSolver.h
 #    Include/Common/PerfMetrics.h
     Include/Common/PerfTimer.h
+    Include/Common/ProRules.h
 #    Include/Common/Player.h
 #    Include/Common/PlayerList.h
 #    Include/Common/PlayerTemplate.h
@@ -629,6 +630,7 @@ set(GAMEENGINE_SRC
     Source/Common/OptionPreferences.cpp
 #    Source/Common/PartitionSolver.cpp
     Source/Common/PerfTimer.cpp
+    Source/Common/ProRules.cpp
     Source/Common/RandomValue.cpp
 #    Source/Common/Recorder.cpp
     Source/Common/ReplaySimulation.cpp

@@ -35,6 +35,7 @@
 #include "Common/Money.h"
 #include "Common/Player.h"
 #include "Common/PlayerList.h"
+#include "Common/ProRules.h"
 #include "Common/Science.h"
 #include "Common/SpecialPower.h"
 #include "Common/ThingTemplate.h"
@@ -501,8 +502,8 @@ CBCommandStatus ControlBar::processCommandUI( GameWindow *control,
 			const UpgradeTemplate *upgradeT = commandButton->getUpgradeTemplate();
 			DEBUG_ASSERTCRASH( upgradeT, ("Undefined upgrade '%s' in player upgrade command", "UNKNOWN") );
 
-			// sanity
-			if( obj == nullptr || upgradeT == nullptr )
+			// TheSuperHackers @feature Block upgrades disabled by Pro Rules.
+			if( obj == nullptr || upgradeT == nullptr || ProRules::isUpgradeBanned( upgradeT ) )
 				break;
 
 			// make sure the player can really make this
@@ -536,8 +537,8 @@ CBCommandStatus ControlBar::processCommandUI( GameWindow *control,
 		{
 			const UpgradeTemplate *upgradeT = commandButton->getUpgradeTemplate();
 			DEBUG_ASSERTCRASH( upgradeT, ("Undefined upgrade '%s' in object upgrade command", "UNKNOWN") );
-			// sanity
-			if( upgradeT == nullptr )
+			// TheSuperHackers @feature Block upgrades disabled by Pro Rules.
+			if( upgradeT == nullptr || ProRules::isUpgradeBanned( upgradeT ) )
 				break;
 
 			//Make sure the player can really make this
@@ -867,11 +868,13 @@ CBCommandStatus ControlBar::processCommandUI( GameWindow *control,
 
 			ScienceType	st = SCIENCE_INVALID;
 			Player *player = ThePlayerList->getLocalPlayer();
+			// TheSuperHackers @feature Validate science purchase capability so Pro Rules rank gates are respected.
 			for(size_t i = 0; i < commandButton->getScienceVec().size(); ++i)
 			{
-				st = commandButton->getScienceVec()[ i ];
-				if(!player->hasScience(st) && TheScienceStore->playerHasPrereqsForScience(player, st) && TheScienceStore->getSciencePurchaseCost(st) <= player->getSciencePurchasePoints())
+				ScienceType candidate = commandButton->getScienceVec()[ i ];
+				if(player->isCapableOfPurchasingScience(candidate))
 				{
+					st = candidate;
 					break;
 				}
 			}

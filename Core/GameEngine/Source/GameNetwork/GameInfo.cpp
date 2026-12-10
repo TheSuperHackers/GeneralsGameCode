@@ -32,6 +32,7 @@
 #include "Common/file.h"
 #include "Common/FileSystem.h"
 #include "Common/GameState.h"
+#include "Common/ProRules.h"
 #include "GameClient/GameText.h"
 #include "GameClient/MapUtil.h"
 #include "Common/MultiplayerSettings.h"
@@ -325,6 +326,7 @@ void GameInfo::reset()
 	m_mapCRC = 0;
 	m_mapSize = 0;
   m_superweaponRestriction = 0;
+  m_proRules = 0;
   m_startingCash = TheGlobalData->m_defaultStartingCash;
 
 	for (Int i=0; i<MAX_SLOTS; ++i)
@@ -701,6 +703,12 @@ void GameInfo::setSuperweaponRestriction( UnsignedShort restriction )
   m_superweaponRestriction = restriction;
 }
 
+// TheSuperHackers @feature Store host-enforced Pro Rules bitmask on GameInfo.
+void GameInfo::setProRules( UnsignedShort proRules )
+{
+  m_proRules = (UnsignedShort)(proRules & PRO_RULE_ALL_MASK);
+}
+
 void GameInfo::setStartingCash( const Money & startingCash )
 {
   m_startingCash = startingCash;
@@ -994,6 +1002,15 @@ static AsciiString buildGameInfoAsciiString(const GameInfo& game, const AsciiStr
 	optionsString.format("US=%d;M=%2.2x%s;MC=%X;MS=%d;SD=%d;C=%d;SR=%u;SC=%u;O=%c;", game.getUseStats(), game.getMapContentsMask(), newMapName.str(),
 		game.getMapCRC(), game.getMapSize(), game.getSeed(), game.getCRCInterval(), game.getSuperweaponRestriction(),
 		game.getStartingCash().countMoney(), game.oldFactionsOnly() ? 'Y' : 'N' );
+#if ENABLE_PRO_RULES
+	// TheSuperHackers @feature Omit PR= when 0 so standard matches remain byte-identical to retail 1.04.
+	if (game.getProRules() != 0)
+	{
+		AsciiString proRulesToken;
+		proRulesToken.format("PR=%X;", (UnsignedInt)game.getProRules());
+		optionsString.concat(proRulesToken);
+	}
+#endif
 #endif
 
 	//add player info for each slot
@@ -1120,6 +1137,7 @@ Bool ParseAsciiStringToGameInfo(GameInfo *game, AsciiString options)
 	Int useStats = TRUE;
   Money startingCash = TheGlobalData->m_defaultStartingCash;
   UnsignedShort restriction = 0; // Always the default
+  UnsignedShort proRules = 0;
 
 	Bool sawMap = FALSE;
 	Bool sawMapCRC = FALSE;
@@ -1239,6 +1257,20 @@ Bool ParseAsciiStringToGameInfo(GameInfo *game, AsciiString options)
       oldFactionsOnly = ( val.compareNoCase( "Y" ) == 0 );
       sawOldFactions = TRUE;
     }
+#if ENABLE_PRO_RULES
+    // TheSuperHackers @feature Parse optional Pro Rules bitmask token.
+    else if (key.compare("PR") == 0 )
+    {
+      char *endPtr = nullptr;
+      unsigned long parsed = strtoul( val.str(), &endPtr, 16 );
+      if ( endPtr == val.str() || *endPtr != '\0' || parsed > PRO_RULE_ALL_MASK )
+      {
+        optionsOk = false;
+        break;
+      }
+      proRules = (UnsignedShort)parsed;
+    }
+#endif
 		else if (key.getLength() == 1 && *key.str() == slotListID)
 		{
 			sawSlotlist = true;
@@ -1605,6 +1637,7 @@ Bool ParseAsciiStringToGameInfo(GameInfo *game, AsciiString options)
 		game->setCRCInterval(crc);
 		game->setUseStats(useStats);
 		game->setSuperweaponRestriction(restriction);
+		game->setProRules(proRules);
 		game->setStartingCash(startingCash);
 		game->setOldFactionsOnly(oldFactionsOnly);
 
@@ -1635,8 +1668,10 @@ void SkirmishGameInfo::xfer( Xfer *xfer )
 {
 #if RTS_GENERALS
 	const XferVersion currentVersion = 2;
-#else
+#elif RETAIL_COMPATIBLE_XFER_SAVE
 	const XferVersion currentVersion = 4;
+#else
+	const XferVersion currentVersion = 5;
 #endif
 	XferVersion version = currentVersion;
 	xfer->xferVersion( &version, currentVersion );
@@ -1734,6 +1769,23 @@ void SkirmishGameInfo::xfer( Xfer *xfer )
     m_superweaponRestriction = 0;
     m_startingCash = TheGlobalData->m_defaultStartingCash;
   }
+
+// TheSuperHackers @feature Serialize host Pro Rules bitmask in skirmish game info.
+#if !RETAIL_COMPATIBLE_XFER_SAVE && !RTS_GENERALS
+  if ( version >= 5 )
+  {
+    xfer->xferUnsignedShort( &m_proRules );
+  }
+  else if ( xfer->getXferMode() == XFER_LOAD )
+  {
+    m_proRules = 0;
+  }
+#else
+  if ( xfer->getXferMode() == XFER_LOAD )
+  {
+    m_proRules = 0;
+  }
+#endif
 
 }
 

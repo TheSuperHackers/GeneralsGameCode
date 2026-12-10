@@ -39,6 +39,7 @@
 #include "Common/ModuleFactory.h"
 #include "Common/Player.h"
 #include "Common/PlayerList.h"
+#include "Common/ProRules.h"
 #include "Common/Radar.h"
 #include "Common/SpecialPower.h"
 #include "Common/Team.h"
@@ -4632,7 +4633,8 @@ Bool Object::affectedByUpgrade( const UpgradeTemplate *upgradeT ) const
 //-------------------------------------------------------------------------------------------------
 void Object::giveUpgrade( const UpgradeTemplate *upgradeT )
 {
-	if (upgradeT)
+	// TheSuperHackers @feature Block applying upgrades disabled by Pro Rules.
+	if (upgradeT && !ProRules::isUpgradeBanned(upgradeT))
 	{
 		m_objectUpgradesCompleted.set( upgradeT->getUpgradeMask() );
 
@@ -6316,6 +6318,9 @@ const AsciiString& Object::getCommandSetString() const
 //=============================================================================
 Bool Object::canProduceUpgrade( const UpgradeTemplate *upgrade )
 {
+	// TheSuperHackers @feature Prevent producing upgrades disabled by Pro Rules.
+	if( ProRules::isUpgradeBanned( upgrade ) )
+		return FALSE;
 	// TheSuperHackers @logic-client-separation helmutbuhler 11/04/2025
 	// TheControlBar belongs to the client, we shouldn't depend on that to check this.
 

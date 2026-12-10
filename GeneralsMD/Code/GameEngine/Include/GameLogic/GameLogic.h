@@ -233,6 +233,8 @@ public:
 
   UnsignedShort getSuperweaponRestriction() const; ///< Get any optional limits on superweapons
   void setSuperweaponRestriction();
+  // TheSuperHackers @feature Expose synchronized host Pro Rules bitmask.
+  UnsignedShort getProRules() const; ///< Get host-enforced Pro Rules bitmask
 
 #ifdef DUMP_PERF_STATS
 	void getAIMetricsStatistics( UnsignedInt *numAI, UnsignedInt *numMoving, UnsignedInt *numAttacking, UnsignedInt *numWaitingForPath, UnsignedInt *overallFailedPathfinds );
@@ -436,6 +438,7 @@ private:
 	GameMode m_gameMode;
 	Int m_rankLevelLimit;
   UnsignedShort m_superweaponRestriction;
+  UnsignedShort m_proRules;
 
 	LoadScreen *getLoadScreen( Bool loadSaveGame );
 	LoadScreen *m_loadScreen;
@@ -501,6 +504,7 @@ inline Bool GameLogic::isInShellGame() const { return rts::isShellGame(m_gameMod
 inline Bool GameLogic::isInMultiplayerGame() const { return rts::isMultiplayerGame(m_gameMode); }
 inline Bool GameLogic::isInInteractiveGame() const { return rts::isInteractiveGame(m_gameMode); }
 inline UnsignedShort GameLogic::getSuperweaponRestriction() const { return m_superweaponRestriction; }
+inline UnsignedShort GameLogic::getProRules() const { return m_proRules; }
 
 inline Object* GameLogic::findObjectByID( ObjectID id )
 {

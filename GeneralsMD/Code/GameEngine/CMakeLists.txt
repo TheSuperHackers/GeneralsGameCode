@@ -192,6 +192,7 @@ set(GAMEENGINE_SRC
     Include/GameClient/InGameUI.h
 #    Include/GameClient/Keyboard.h
     Include/GameClient/KeyDefs.h
+    Include/GameClient/ProRulesGUI.h
 #    Include/GameClient/LanguageFilter.h
 #    Include/GameClient/Line2D.h
 #    Include/GameClient/LoadScreen.h
@@ -754,6 +755,7 @@ set(GAMEENGINE_SRC
     Source/GameClient/GUI/GUICallbacks/Menus/PopupPlayerInfo.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/PopupReplay.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/PopupSaveLoad.cpp
+    Source/GameClient/GUI/GUICallbacks/Menus/ProRulesGUI.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/QuitMenu.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/ReplayMenu.cpp
     Source/GameClient/GUI/GUICallbacks/Menus/ScoreScreen.cpp

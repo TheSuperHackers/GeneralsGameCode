@@ -42,6 +42,7 @@
 #include "GameClient/GadgetRadioButton.h"
 #include "GameNetwork/LANAPICallbacks.h"
 #include "GameClient/MapUtil.h"
+#include "GameClient/ProRulesGUI.h"
 #include "GameNetwork/GUIUtil.h"
 
 
@@ -95,6 +96,8 @@ static void showLANGameOptionsUnderlyingGUIElements( Bool show )
 	GameWindow *win	= TheWindowManager->winGetWindowFromId( nullptr, TheNameKeyGenerator->nameToKey("LanGameOptionsMenu.wnd:ButtonBack") );
 	if(win)
 		win->winEnable( show );
+	// TheSuperHackers @feature Hide Pro Rules overlay controls while map selection is open.
+	ProRulesGUI::setMapSelectOpen( !show );
 
 }
 

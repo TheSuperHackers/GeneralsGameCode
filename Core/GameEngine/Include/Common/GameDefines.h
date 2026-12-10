@@ -207,6 +207,11 @@
 #define ENABLE_GUI_HACKS (1)
 #endif
 
+// TheSuperHackers @feature Enable host-configurable Pro Rules option for Zero Hour custom matches.
+#ifndef ENABLE_PRO_RULES
+#define ENABLE_PRO_RULES (!RTS_GENERALS)
+#endif
+
 // Tell our computer identity in the LAN lobby. Disable for privacy.
 // Was enabled in the retail game and exposed the computer login and host names.
 #ifdef RTS_DEBUG

@@ -42,6 +42,7 @@
 #include "GameNetwork/GameSpy/PeerDefs.h"
 #include "GameNetwork/GameSpyOverlay.h"
 #include "GameClient/MapUtil.h"
+#include "GameClient/ProRulesGUI.h"
 #include "GameNetwork/GUIUtil.h"
 
 
@@ -115,6 +116,8 @@ static void showGameSpyGameOptionsUnderlyingGUIElements( Bool show )
 	GameWindow *win	= TheWindowManager->winGetWindowFromId( nullptr, TheNameKeyGenerator->nameToKey("GameSpyGameOptionsMenu.wnd:ButtonBack") );
 	if(win)
 		win->winEnable( show );
+	// TheSuperHackers @feature Hide Pro Rules overlay controls while map selection is open.
+	ProRulesGUI::setMapSelectOpen( !show );
 }
 
 // PUBLIC FUNCTIONS ///////////////////////////////////////////////////////////////////////////////

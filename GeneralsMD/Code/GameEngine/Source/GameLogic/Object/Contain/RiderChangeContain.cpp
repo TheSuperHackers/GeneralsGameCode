@@ -34,6 +34,7 @@
 
 #include "Common/Player.h"
 #include "Common/PlayerList.h"
+#include "Common/ProRules.h"
 #include "Common/ThingTemplate.h"
 #include "Common/ThingFactory.h"
 #include "Common/Xfer.h"
@@ -161,6 +162,12 @@ Bool RiderChangeContain::isValidContainerFor(const Object* rider, Bool checkCapa
 		if( m_scuttledOnFrame != 0 )
 		{
 			//Scuttled... too late!
+			return FALSE;
+		}
+
+		// TheSuperHackers @feature Block GLA Terrorists from mounting Combat Cycles under Pro Rules.
+		if( ProRules::hasRule( PRO_RULE_NO_DEMO_BIKES ) && rider != nullptr && ProRules::isTerroristTemplate( rider->getTemplate() ) )
+		{
 			return FALSE;
 		}
 
@@ -354,6 +361,58 @@ void RiderChangeContain::onRemoving( Object *rider )
 // ------------------------------------------------------------------------------------------------
 void RiderChangeContain::createPayload()
 {
+	// TheSuperHackers @feature Under Pro Rules, GLA Demolition General Combat Cycles spawn with a GLA Rebel instead of a GLA Terrorist.
+	if( ProRules::hasRule( PRO_RULE_NO_DEMO_BIKES ) )
+	{
+		const RiderChangeContainModuleData *data = getRiderChangeContainModuleData();
+		const ThingTemplate *payloadTemplate = TheThingFactory->findTemplate( data->m_initialPayload.name );
+		if( ProRules::isTerroristTemplate( payloadTemplate ) )
+		{
+			const ThingTemplate *replacementTemplate = nullptr;
+			// Prefer Rider2 (GLAInfantryRebel / Demo_GLAInfantryRebel), falling back to any valid non-Terrorist rider slot.
+			for( Int pass = 0; pass < 2 && replacementTemplate == nullptr; ++pass )
+			{
+				for( Int r = 0; r < MAX_RIDERS; ++r )
+				{
+					if( pass == 0 && r != 1 )
+						continue;
+					const ThingTemplate *candidate = TheThingFactory->findTemplate( data->m_riders[ r ].m_templateName );
+					if( candidate != nullptr && !ProRules::isTerroristTemplate( candidate ) )
+					{
+						replacementTemplate = candidate;
+						break;
+					}
+				}
+			}
+
+			if( replacementTemplate != nullptr )
+			{
+				Object *object = getObject();
+				ContainModuleInterface *contain = object->getContain();
+				if( contain != nullptr )
+				{
+					contain->enableLoadSounds( FALSE );
+					const Int count = data->m_initialPayload.count;
+					for( Int i = 0; i < count; ++i )
+					{
+						Object *payload = TheThingFactory->newObject( replacementTemplate, object->getControllingPlayer()->getDefaultTeam() );
+						if( contain->isValidContainerFor( payload, true ) )
+						{
+							contain->addToContain( payload );
+						}
+						else
+						{
+							TheGameLogic->destroyObject( payload );
+						}
+					}
+					contain->enableLoadSounds( TRUE );
+				}
+				m_payloadCreated = TRUE;
+				return;
+			}
+		}
+	}
+
 	// extend base class
 	TransportContain::createPayload();
 }

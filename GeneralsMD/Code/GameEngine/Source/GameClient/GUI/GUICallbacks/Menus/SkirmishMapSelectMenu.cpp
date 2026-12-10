@@ -44,6 +44,7 @@
 #include "GameClient/GadgetStaticText.h"
 #include "GameNetwork/LANAPICallbacks.h"
 #include "GameClient/MapUtil.h"
+#include "GameClient/ProRulesGUI.h"
 
 // PRIVATE DATA ///////////////////////////////////////////////////////////////////////////////////
 static NameKeyType buttonBack = NAMEKEY_INVALID;
@@ -129,6 +130,8 @@ void skirmishPositionStartSpots();
 void skirmishUpdateSlotList();
 void showSkirmishGameOptionsUnderlyingGUIElements( Bool show )
 {
+	// TheSuperHackers @feature Hide Pro Rules overlay controls while map selection is open.
+	ProRulesGUI::setMapSelectOpen( !show );
 	NameKeyType parentID = TheNameKeyGenerator->nameToKey( "SkirmishGameOptionsMenu.wnd:SkirmishGameOptionsMenuParent" );
 	GameWindow *parent = TheWindowManager->winGetWindowFromId( nullptr, parentID );
 	if (!parent)

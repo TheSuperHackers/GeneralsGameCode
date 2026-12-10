@@ -35,6 +35,7 @@
 #include "Common/CRCDebug.h"
 #include "Common/GameState.h"
 #include "Common/Player.h"
+#include "Common/ProRules.h"
 #include "Common/Radar.h"
 #include "Common/ThingFactory.h"
 #include "Common/ThingTemplate.h"
@@ -225,6 +226,10 @@ ProductionUpdate::~ProductionUpdate()
 //-------------------------------------------------------------------------------------------------
 CanMakeType ProductionUpdate::canQueueUpgrade( const UpgradeTemplate *upgrade ) const
 {
+	// TheSuperHackers @feature Block queuing upgrades disabled by Pro Rules.
+	if (upgrade == nullptr || ProRules::isUpgradeBanned(upgrade))
+		return CANMAKE_NO_PREREQ;
+
 	if (m_productionCount >= getProductionUpdateModuleData()->m_maxQueueEntries)
 		return CANMAKE_QUEUE_FULL;
 
@@ -261,8 +266,8 @@ CanMakeType ProductionUpdate::canQueueCreateUnit( const ThingTemplate *unitType 
 Bool ProductionUpdate::queueUpgrade( const UpgradeTemplate *upgrade )
 {
 
-	// sanity
-	if( upgrade == nullptr )
+	// TheSuperHackers @feature Block queuing upgrades disabled by Pro Rules.
+	if( upgrade == nullptr || ProRules::isUpgradeBanned( upgrade ) )
 		return FALSE;
 
 	// get the player

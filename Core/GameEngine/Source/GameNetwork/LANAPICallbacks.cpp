@@ -211,6 +211,9 @@ void LANAPI::OnGameStart()
     {
     	pref["Map"] = AsciiStringToQuotedPrintable(m_currentGame->getMap());
       pref.setSuperweaponRestricted( m_currentGame->getSuperweaponRestriction() > 0 );
+      // TheSuperHackers @feature Persist host Pro Rules settings across LAN sessions.
+      pref.setProRules( m_currentGame->getProRules() );
+      pref.setProRulesPreset( m_currentGame->getProRules() );
       pref.setStartingCash( m_currentGame->getStartingCash() );
     }
 		pref.write();

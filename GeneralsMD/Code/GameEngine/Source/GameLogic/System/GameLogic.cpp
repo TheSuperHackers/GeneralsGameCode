@@ -249,6 +249,8 @@ GameLogic::GameLogic()
 	m_startNewGame = FALSE;
 	m_gameMode = GAME_NONE;
 	m_rankLevelLimit = 1000;
+	m_superweaponRestriction = 0;
+	m_proRules = 0;
 	m_pauseFrame = 0;
 	m_gamePaused = FALSE;
 	m_pauseSound = FALSE;
@@ -483,6 +485,7 @@ void GameLogic::reset()
 	TheWeatherSetting = (WeatherSetting*) ws->deleteOverrides();
 
 	m_rankPointsToAddAtGameStart = 0;
+	m_proRules = 0;
 }
 
 static Object * placeObjectAtPosition(Int slotNum, AsciiString objectTemplateName, Coord3D& pos, Player *pPlayer,
@@ -1266,11 +1269,19 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
     if ( TheGameInfo )
     {
       m_superweaponRestriction = TheGameInfo->getSuperweaponRestriction();
+      // TheSuperHackers @feature Copy synchronized Pro Rules mask for lockstep gameplay and replays.
+      // Note: GameInfo::m_useStats defaults to TRUE in Skirmish and LAN, so only enforce the ranked
+      // stats restriction when running an online internet match.
+      if ( m_gameMode == GAME_INTERNET && TheGameInfo->getUseStats() )
+        m_proRules = 0;
+      else
+        m_proRules = TheGameInfo->getProRules();
     }
     else
     {
       // ??? Apparently this is legit? Oh well, use defaults
       m_superweaponRestriction = 0;
+      m_proRules = 0;
     }
   }
 
@@ -5009,7 +5020,7 @@ void GameLogic::xfer( Xfer *xfer )
 #if RETAIL_COMPATIBLE_XFER_SAVE
 	const XferVersion currentVersion = 10;
 #else
-	const XferVersion currentVersion = 11;
+	const XferVersion currentVersion = 12;
 #endif
 	XferVersion version = currentVersion;
 	xfer->xferVersion( &version, currentVersion );
@@ -5359,6 +5370,23 @@ void GameLogic::xfer( Xfer *xfer )
   {
     m_superweaponRestriction = 0;
   }
+
+// TheSuperHackers @feature Serialize active Pro Rules bitmask in game state.
+#if !RETAIL_COMPATIBLE_XFER_SAVE
+  if ( version >= 12 )
+  {
+    xfer->xferUnsignedShort( &m_proRules );
+  }
+  else if ( xfer->getXferMode() == XFER_LOAD )
+  {
+    m_proRules = 0;
+  }
+#else
+  if ( xfer->getXferMode() == XFER_LOAD )
+  {
+    m_proRules = 0;
+  }
+#endif
 }
 
 // ------------------------------------------------------------------------------------------------

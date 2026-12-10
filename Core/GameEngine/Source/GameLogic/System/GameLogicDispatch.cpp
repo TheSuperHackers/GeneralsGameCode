@@ -40,6 +40,7 @@
 #include "Common/Player.h"
 #include "Common/PlayerList.h"
 #include "Common/PlayerTemplate.h"
+#include "Common/ProRules.h"
 #include "Common/MessageStream.h"
 #include "Common/MultiplayerSettings.h"
 #include "Common/Recorder.h"
@@ -1784,7 +1785,8 @@ bool GameLogic::onDoForceAttackGround(MAYBE_UNUSED GameMessage *msg, AIGroupPtr 
 bool GameLogic::onQueueUpgrade(MAYBE_UNUSED GameMessage *msg, AIGroupPtr &currentlySelectedGroup)
 {
 	const UpgradeTemplate *upgradeT = TheUpgradeCenter->findUpgradeByKey( (NameKeyType)(msg->getArgument( 1 )->integer) );
-	if (!upgradeT)	// sanity
+	// TheSuperHackers @feature Reject queued upgrades disabled by Pro Rules.
+	if (!upgradeT || ProRules::isUpgradeBanned(upgradeT))	// sanity
 		return false;
 
 	if (currentlySelectedGroup)

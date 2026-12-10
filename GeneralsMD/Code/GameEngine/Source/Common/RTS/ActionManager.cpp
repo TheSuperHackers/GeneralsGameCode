@@ -40,6 +40,7 @@
 #include "Common/GlobalData.h"
 #include "Common/Player.h"
 #include "Common/PlayerList.h"
+#include "Common/ProRules.h"
 #include "Common/SpecialPower.h"
 #include "Common/Team.h"
 #include "Common/ThingTemplate.h"
@@ -1473,6 +1474,9 @@ inline Bool isPointOnMap( const Coord3D  *testPos )
 // ------------------------------------------------------------------------------------------------
 Bool ActionManager::canDoSpecialPowerAtLocation( const Object *obj, const Coord3D *loc, CommandSourceType commandSource, const SpecialPowerTemplate *spTemplate, const Object *objectInWay, UnsignedInt commandOptions, Bool checkSourceRequirements )
 {
+	// TheSuperHackers @feature Block special powers disabled by Pro Rules.
+	if (ProRules::isSpecialPowerBanned(spTemplate))
+		return false;
 	if (checkSourceRequirements)
 	{
 		//First check, if our object can do this special power.
@@ -1622,6 +1626,9 @@ Bool ActionManager::canDoSpecialPowerAtLocation( const Object *obj, const Coord3
 // ------------------------------------------------------------------------------------------------
 Bool ActionManager::canDoSpecialPowerAtObject( const Object *obj, const Object *target, CommandSourceType commandSource, const SpecialPowerTemplate *spTemplate, UnsignedInt commandOptions, Bool checkSourceRequirements )
 {
+	// TheSuperHackers @feature Block special powers disabled by Pro Rules.
+	if (ProRules::isSpecialPowerBanned(spTemplate))
+		return false;
 	if (checkSourceRequirements)
 	{
 		//First check, if our object can do this special power.
@@ -1884,6 +1891,9 @@ Bool ActionManager::canDoSpecialPowerAtObject( const Object *obj, const Object *
 // ------------------------------------------------------------------------------------------------
 Bool ActionManager::canDoSpecialPower( const Object *obj, const SpecialPowerTemplate *spTemplate, CommandSourceType commandSource, UnsignedInt commandOptions, Bool checkSourceRequirements )
 {
+	// TheSuperHackers @feature Block special powers disabled by Pro Rules.
+	if (ProRules::isSpecialPowerBanned(spTemplate))
+		return false;
 	if (checkSourceRequirements)
 	{
 		//First check, if our object can do this special power.

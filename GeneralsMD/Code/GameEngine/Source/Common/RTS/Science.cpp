@@ -31,6 +31,7 @@
 
 #include "Common/INI.h"
 #include "Common/Player.h"
+#include "Common/ProRules.h"
 #include "Common/Science.h"
 
 ScienceStore* TheScienceStore = nullptr;
@@ -273,6 +274,10 @@ Bool ScienceStore::getNameAndDescription(ScienceType st, UnicodeString& name, Un
 //-----------------------------------------------------------------------------
 Bool ScienceStore::playerHasPrereqsForScience(const Player* player, ScienceType st) const
 {
+	// TheSuperHackers @feature Enforce Pro Rules rank prerequisites for sciences.
+	if (!ProRules::hasSciencePrereqs(player, st))
+		return false;
+
 	const ScienceInfo* si = findScienceInfo(st);
 	if (si)
 	{

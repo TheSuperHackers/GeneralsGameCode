@@ -45,6 +45,7 @@
 #include "Common/Player.h"
 #include "Common/PlayerList.h"
 #include "Common/ProductionPrerequisite.h"
+#include "Common/ProRules.h"
 #include "Common/SpecialPower.h"
 #include "Common/ThingTemplate.h"
 #include "Common/ThingFactory.h"
@@ -3364,6 +3365,11 @@ void ControlBar::populateSpecialPowerShortcut( Player *player)
 		}
 		else
 		{
+			// TheSuperHackers @feature Hide right-bar shortcut buttons for special powers disabled by Pro Rules.
+			if( ProRules::isSpecialPowerBanned( commandButton->getSpecialPowerTemplate() ) )
+			{
+				continue;
+			}
 
 			if( BitIsSet( commandButton->getOptions(), NEED_UPGRADE ) )
 			{

@@ -36,6 +36,7 @@
 #include "Common/Player.h"
 #include "Common/PlayerList.h"
 #include "Common/PlayerTemplate.h"
+#include "Common/ProRules.h"
 #include "Common/SpecialPower.h"
 #include "Common/Upgrade.h"
 #include "Common/BuildAssistant.h"
@@ -1134,6 +1135,9 @@ CommandAvailability ControlBar::getCommandAvailability( const CommandButton *com
 				BuildableStatus bStatus = whatToBuild->getBuildable();
 				if (bStatus == BSTATUS_NO || (bStatus == BSTATUS_ONLY_BY_AI && obj->getControllingPlayer()->getPlayerType() != PLAYER_COMPUTER))
 					return COMMAND_HIDDEN;
+				// TheSuperHackers @feature Hide superweapons banned by Pro Rules from dozer build menus.
+				if (ProRules::isThingBannedForPlayer(player, whatToBuild))
+					return COMMAND_HIDDEN;
 			}
 
 			// sanity, non dozer object
@@ -1189,6 +1193,9 @@ CommandAvailability ControlBar::getCommandAvailability( const CommandButton *com
 				BuildableStatus bStatus = command->getThingTemplate()->getBuildable();
 				if (bStatus == BSTATUS_NO || (bStatus == BSTATUS_ONLY_BY_AI && obj->getControllingPlayer()->getPlayerType() != PLAYER_COMPUTER))
 					return COMMAND_HIDDEN;
+				// TheSuperHackers @feature Hide units banned by Pro Rules such as USA Aurora bombers from production menus.
+				if (ProRules::isThingBannedForPlayer(player, command->getThingTemplate()))
+					return COMMAND_HIDDEN;
 			}
 
 			if( queueMaxed )
@@ -1217,6 +1224,11 @@ CommandAvailability ControlBar::getCommandAvailability( const CommandButton *com
 
 		case GUI_COMMAND_PLAYER_UPGRADE:
 		{
+			// TheSuperHackers @feature Hide player upgrades banned by Pro Rules from command cards.
+			if( ProRules::isUpgradeBanned( command->getUpgradeTemplate() ) )
+			{
+				return COMMAND_HIDDEN;
+			}
 			if( queueMaxed )
 			{
 				return COMMAND_RESTRICTED;
@@ -1243,6 +1255,11 @@ CommandAvailability ControlBar::getCommandAvailability( const CommandButton *com
 
 		case GUI_COMMAND_OBJECT_UPGRADE:
 		{
+			// TheSuperHackers @feature Hide object upgrades banned by Pro Rules from command cards.
+			if( ProRules::isUpgradeBanned( command->getUpgradeTemplate() ) )
+			{
+				return COMMAND_HIDDEN;
+			}
 			if( queueMaxed )
 			{
 				return COMMAND_RESTRICTED;
@@ -1404,6 +1421,11 @@ CommandAvailability ControlBar::getCommandAvailability( const CommandButton *com
 			DEBUG_ASSERTCRASH( command->getSpecialPowerTemplate() != nullptr,
 												 ("The special power in the command '%s' is null", command->getName().str()) );
 			// get special power module from the object to execute it
+			// TheSuperHackers @feature Hide special powers banned by Pro Rules such as China Nuclear Silo missile launch.
+			if( ProRules::isSpecialPowerBanned( command->getSpecialPowerTemplate() ) )
+			{
+				return COMMAND_HIDDEN;
+			}
 			SpecialPowerModuleInterface *mod = obj->getSpecialPowerModule( command->getSpecialPowerTemplate() );
 
 			if( mod == nullptr )

@@ -66,6 +66,20 @@ public:
 	void setInt(AsciiString key, Int val);
 	void setAsciiString(AsciiString key, AsciiString val);
 
+	// TheSuperHackers @feature Persist host Pro Rules selection and last custom preset across sessions.
+	UnsignedShort getProRules() const { return (UnsignedShort)(getInt("ProRules", 0) & 0x01FF); }
+	void setProRules(UnsignedShort rules) { setInt("ProRules", (Int)(rules & 0x01FF)); }
+	UnsignedShort getProRulesPreset(UnsignedShort fallback) const
+	{
+		Int val = getInt("ProRulesPreset", (Int)fallback);
+		return (val > 0) ? (UnsignedShort)(val & 0x01FF) : fallback;
+	}
+	void setProRulesPreset(UnsignedShort rules)
+	{
+		if (rules != 0)
+			setInt("ProRulesPreset", (Int)(rules & 0x01FF));
+	}
+
 protected:
 	AsciiString m_filename;
 };

@@ -37,11 +37,13 @@
 #include "Common/RandomValue.h"
 #include "Common/Xfer.h"
 #include "Common/Player.h"
+#include "Common/ProRules.h"
 #include "GameClient/Drawable.h"
 #include "GameClient/FXList.h"
 #include "GameClient/InGameUI.h"
 #include "GameLogic/GameLogic.h"
 #include "GameLogic/Module/BodyModule.h"
+#include "GameLogic/Module/ContainModule.h"
 #include "GameLogic/Module/FireWeaponWhenDeadBehavior.h"
 #include "GameLogic/Module/AIUpdate.h"
 #include "GameLogic/Object.h"
@@ -72,6 +74,21 @@ FireWeaponWhenDeadBehavior::~FireWeaponWhenDeadBehavior()
 {
 }
 
+static Bool isCombatBikeOrMountedRider( const Object *obj )
+{
+	if( obj == nullptr )
+		return FALSE;
+
+	if( obj->getContain() != nullptr && obj->getContain()->isRiderChangeContain() )
+		return TRUE;
+
+	const Object *container = obj->getContainedBy();
+	if( container != nullptr && container->getContain() != nullptr && container->getContain()->isRiderChangeContain() )
+		return TRUE;
+
+	return FALSE;
+}
+
 //-------------------------------------------------------------------------------------------------
 /** The die callback. */
 //-------------------------------------------------------------------------------------------------
@@ -79,6 +96,10 @@ void FireWeaponWhenDeadBehavior::onDie( const DamageInfo *damageInfo )
 {
 	const FireWeaponWhenDeadBehaviorModuleData* d = getFireWeaponWhenDeadBehaviorModuleData();
 	Object *obj = getObject();
+
+	// TheSuperHackers @feature Prevent GLA Combat Cycles and their mounted riders from detonating death weapons when Demo Bikes are banned by Pro Rules.
+	if( ProRules::hasRule( PRO_RULE_NO_DEMO_BIKES ) && isCombatBikeOrMountedRider( obj ) )
+		return;
 
 	if (!isUpgradeActive())
 		return;

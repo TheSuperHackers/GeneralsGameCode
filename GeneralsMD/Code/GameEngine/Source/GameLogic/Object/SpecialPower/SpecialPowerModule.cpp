@@ -36,6 +36,7 @@
 #include "Common/INI.h"
 #include "Common/Player.h"
 #include "Common/PlayerList.h"
+#include "Common/ProRules.h"
 #include "Common/Science.h"
 #include "Common/SpecialPower.h"
 #include "Common/ThingFactory.h"
@@ -133,7 +134,9 @@ SpecialPowerModule::SpecialPowerModule( Thing *thing, const ModuleData *moduleDa
 	// but there is already a science granted for our shared superweapon,
 	// lets make sure TheIngameUI knows about our public timer
 	// add this weapon to the UI if it has a public timer for all to see
+	// TheSuperHackers @feature Hide public timers for special powers disabled by Pro Rules.
 	if( m_pausedCount == 0 &&
+			!ProRules::isSpecialPowerBanned( getSpecialPowerTemplate() ) &&
 			getSpecialPowerTemplate()->isSharedNSync() == TRUE &&
 			getSpecialPowerTemplate()->hasPublicTimer() == TRUE &&
 			getObject()->getControllingPlayer() &&
@@ -228,7 +231,9 @@ void SpecialPowerModule::onSpecialPowerCreation()
 		pauseCountdown( TRUE );
 
 	// add this weapon to the UI if it has a public timer for all to see
-	if( getSpecialPowerModuleData()->m_specialPowerTemplate->hasPublicTimer() == TRUE &&
+	// TheSuperHackers @feature Hide public timers for special powers disabled by Pro Rules.
+	if( !ProRules::isSpecialPowerBanned( getSpecialPowerModuleData()->m_specialPowerTemplate ) &&
+			getSpecialPowerModuleData()->m_specialPowerTemplate->hasPublicTimer() == TRUE &&
 			getObject()->getControllingPlayer() &&
 			getObject()->isKindOf( KINDOF_STRUCTURE ) )
 	{
@@ -291,6 +296,10 @@ Bool SpecialPowerModule::isModuleForPower( const SpecialPowerTemplate *specialPo
 //-------------------------------------------------------------------------------------------------
 Bool SpecialPowerModule::isReady() const
 {
+	// TheSuperHackers @feature Block readiness for special powers disabled by Pro Rules.
+	if (ProRules::isSpecialPowerBanned(getSpecialPowerTemplate()))
+		return FALSE;
+
 #if !RETAIL_COMPATIBLE_CRC
 	if (!canDoSpecialPower())
 		return FALSE;
@@ -705,6 +714,10 @@ void SpecialPowerModule::aboutToDoSpecialPower( const Coord3D *location )
 //-------------------------------------------------------------------------------------------------
 Bool SpecialPowerModule::canDoSpecialPower() const
 {
+	// TheSuperHackers @feature Block execution of special powers disabled by Pro Rules.
+	if (ProRules::isSpecialPowerBanned(getSpecialPowerTemplate()))
+		return false;
+
 	if (getObject()->isDisabled())
 		return false;
 
@@ -952,7 +965,9 @@ void SpecialPowerModule::loadPostProcess()
 	// but there is already a science granted for our shared superweapon,
 	// lets make sure TheIngameUI knows about our public timer
 	// add this weapon to the UI if it has a public timer for all to see
+	// TheSuperHackers @feature Hide public timers for special powers disabled by Pro Rules.
 	if( m_pausedCount == 0 &&
+			!ProRules::isSpecialPowerBanned( getSpecialPowerTemplate() ) &&
 			getSpecialPowerTemplate()->isSharedNSync() == TRUE &&
 			getSpecialPowerTemplate()->hasPublicTimer() == TRUE &&
 			getObject()->getControllingPlayer() &&
