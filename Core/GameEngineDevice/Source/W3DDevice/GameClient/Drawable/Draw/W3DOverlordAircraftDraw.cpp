@@ -95,8 +95,9 @@ void W3DOverlordAircraftDraw::doDrawModule(const Matrix3D* transformMtx)
 		)
 	{
 		Drawable *riderDraw = me->getContain()->friend_getRider()->getDrawable();
-		if (const TintEnvelope* tint = getDrawable()->getColorTintEnvelope())
-			riderDraw->setColorTintEnvelope(*tint);
+		riderDraw->setInheritedTintStatus(getDrawable()->getTintStatus());
+		riderDraw->setFlashCount(getDrawable()->getFlashCount());
+		riderDraw->setFlashColor(getDrawable()->getFlashColor());
 
 		riderDraw->notifyDrawableDependencyCleared();
 		riderDraw->draw();
