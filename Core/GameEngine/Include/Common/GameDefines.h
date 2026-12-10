@@ -167,7 +167,7 @@
 // Let observers inspect the command, inventory and construction UI of selected objects.
 // Disable to restore the original observer control bar.
 #ifndef ENABLE_OBSERVER_CONTROL_BAR_INSPECTION
-#define ENABLE_OBSERVER_CONTROL_BAR_INSPECTION (1)
+#define ENABLE_OBSERVER_CONTROL_BAR_INSPECTION (0)
 #endif
 
 // Previously the configurable shroud sat behind #if defined(RTS_DEBUG)
