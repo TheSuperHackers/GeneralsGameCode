@@ -38,6 +38,7 @@
 #include "WWDebug/wwprofile.h"
 #include "WWDebug/wwmemlog.h"
 #include "dx8wrapper.h"
+#include <Utility/algorithm_adapter.h>
 
 
 ////////////////////////////////////////////////////////////////////////////////////
@@ -1455,8 +1456,8 @@ FontCharsClass::Store_GDI_Char (WCHAR ch)
 	//	below must not read beyond it either, whatever extent GDI reports. A malformed font can
 	//	report nothing at all, which leaves a character of zero width that everything skips.
 	//
-	char_size.cx = min (max ((int)char_size.cx, 0), width);
-	char_size.cy = min (max ((int)char_size.cy, 0), height);
+	char_size.cx = std::clamp ((int)char_size.cx, 0, width);
+	char_size.cy = std::clamp ((int)char_size.cy, 0, height);
 
 	//
 	//	Get a pointer to the surface that this character should use
@@ -1692,8 +1693,8 @@ FontCharsClass::Create_GDI_Font (const char *font_name)
 	// font lacks, and those can be wider than anything a narrow font such as Batang reports.
 	const int min_glypth_width = PointSize * 2;
 
-	GlyphBitmapWidth = clamp (min_glypth_width, GlyphBitmapWidth, max_glyph_extent);
-	GlyphBitmapHeight = CharHeight = clamp (1, CharHeight, max_glyph_extent);
+	GlyphBitmapWidth = std::clamp (GlyphBitmapWidth, min_glypth_width, max_glyph_extent);
+	GlyphBitmapHeight = CharHeight = std::clamp (CharHeight, 1, max_glyph_extent);
 
 	//
 	//	TheSuperHackers @tweak Size the glyph cache blocks from the widest glyph this font can produce,
@@ -1702,7 +1703,7 @@ FontCharsClass::Create_GDI_Font (const char *font_name)
 	//
 	GlyphCellBytes = GlyphBitmapWidth * GlyphBitmapHeight;
 	GlyphBlockBytes = GlyphCellBytes * GLYPH_BLOCK_TARGET_CELLS;
-	GlyphBlockBytes = clamp ((int)GLYPH_BLOCK_MIN_BYTES, GlyphBlockBytes, (int)GLYPH_BLOCK_MAX_BYTES);
+	GlyphBlockBytes = std::clamp (GlyphBlockBytes, (int)GLYPH_BLOCK_MIN_BYTES, (int)GLYPH_BLOCK_MAX_BYTES);
 	GlyphBlockBytes = max (GlyphBlockBytes, GlyphCellBytes);
 
 	//

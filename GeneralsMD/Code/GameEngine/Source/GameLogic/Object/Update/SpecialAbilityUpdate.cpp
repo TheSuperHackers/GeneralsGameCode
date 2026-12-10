@@ -64,6 +64,8 @@
 #include "GameLogic/Module/StealthUpdate.h"
 #include "GameLogic/Module/ContainModule.h"
 
+#include <Utility/algorithm_adapter.h>
+
 
 
 //-------------------------------------------------------------------------------------------------
@@ -819,7 +821,7 @@ Bool SpecialAbilityUpdate::isWithinStartAbilityRange() const
   //stopping.
   Real range = data->m_startAbilityRange;
   const Real UNDERSIZE = PATHFIND_CELL_SIZE_F * 0.25f;
-  range = __max( 0.0f, range - UNDERSIZE );
+  range = std::max( range - UNDERSIZE, 0.0f );
 
   if( m_withinStartAbilityRange )
   {
@@ -900,7 +902,7 @@ Bool SpecialAbilityUpdate::isWithinAbilityAbortRange() const
   //stopping.
   Real range = data->m_startAbilityRange;
   const Real UNDERSIZE = PATHFIND_CELL_SIZE_F * 0.25f;
-  range = __max( 0.0f, range - UNDERSIZE );
+  range = std::max( range - UNDERSIZE, 0.0f );
 
   Real fDistSquared = 0.0f;
   Object *target = nullptr;

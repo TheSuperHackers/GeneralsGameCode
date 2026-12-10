@@ -40,6 +40,8 @@
 #include <stdlib.h>
 #include <assert.h>
 
+#include <Utility/algorithm_adapter.h>
+
 // Convert character to lowercase
 template<typename T> T CharToLower(const T ch)
 	{
@@ -1277,7 +1279,7 @@ bool UString::Resize(UInt size)
 	// Copy existing string into new storage buffer
 	if (mData != nullptr)
 		{
-		UInt minSize = __min(Capacity(), size);
+		UInt minSize = std::min(size, Capacity());
 		wcsncpy(data, mData, minSize);
 		data[minSize] = 0;
 		delete mData;

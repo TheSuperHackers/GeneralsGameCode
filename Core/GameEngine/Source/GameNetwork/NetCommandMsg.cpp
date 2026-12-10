@@ -31,6 +31,7 @@
 #include "Common/GameState.h"
 #include "Common/PlayerList.h"
 #include "Common/Player.h"
+#include <Utility/algorithm_adapter.h>
 
 /**
  * Base constructor
@@ -476,7 +477,7 @@ NetCommandMsg::Select NetRunAheadMetricsCommandMsg::getSmallNetPacketSelect() co
 // NetRunAheadCommandMsg
 //-------------------------
 NetRunAheadCommandMsg::NetRunAheadCommandMsg() {
-	m_runAhead = min(max(20, MIN_RUNAHEAD), MAX_FRAMES_AHEAD/2);
+	m_runAhead = std::clamp(20, MIN_RUNAHEAD, MAX_FRAMES_AHEAD/2);
 	m_frameRate = 30;
 	m_commandType = NETCOMMANDTYPE_RUNAHEAD;
 }

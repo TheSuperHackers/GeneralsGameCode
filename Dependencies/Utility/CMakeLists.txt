@@ -1,5 +1,6 @@
 set(UTILITY_SRC
     Allocator/SystemAllocator.h
+    Utility/algorithm_adapter.h
     Utility/aligned_pod.h
     Utility/array_adapter.h
     Utility/atomic_adapter.h

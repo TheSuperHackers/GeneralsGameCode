@@ -77,6 +77,7 @@
 #include "Lib/BaseType.h"
 
 #include <algorithm>
+#include <Utility/algorithm_adapter.h>
 
 
 const char* DAZZLE_INI_FILENAME="DAZZLE.INI";
@@ -488,7 +489,7 @@ void WW3D::_Invalidate_Textures()
 
 void WW3D::Set_Texture_Filter(int texture_filter)
 {
-	TextureFilter = clamp((int)TextureFilterClass::TEXTURE_FILTER_NONE, texture_filter, (int)TextureFilterClass::TEXTURE_FILTER_ANISOTROPIC);
+	TextureFilter = std::clamp(texture_filter, (int)TextureFilterClass::TEXTURE_FILTER_NONE, (int)TextureFilterClass::TEXTURE_FILTER_ANISOTROPIC);
 	TextureFilterClass::_Init_Filters(
 		(TextureFilterClass::TextureFilterMode)TextureFilter,
 		(TextureFilterClass::AnisotropicFilterMode)AnisotropyLevel
@@ -497,7 +498,7 @@ void WW3D::Set_Texture_Filter(int texture_filter)
 
 void WW3D::Set_Anisotropy_Level(int level)
 {
-	level = clamp((int)TextureFilterClass::TEXTURE_FILTER_ANISOTROPIC_2X, level, (int)TextureFilterClass::TEXTURE_FILTER_ANISOTROPIC_16X);
+	level = std::clamp(level, (int)TextureFilterClass::TEXTURE_FILTER_ANISOTROPIC_2X, (int)TextureFilterClass::TEXTURE_FILTER_ANISOTROPIC_16X);
 	level = highestBit(level);
 
 	AnisotropyLevel = level;
@@ -831,8 +832,8 @@ int WW3D::Get_Collision_Box_Display_Mask()
 void WW3D::Normalize_Coordinates(int x, int y, float &fx, float &fy)
 {
 	// clip the coordinates back into the resolution of the screen
-	x = clamp(0, x, Renderer::Get_Device_Resolution_Width());
-	y = clamp(0, y, Renderer::Get_Device_Resolution_Height());
+	x = std::clamp(x, 0, Renderer::Get_Device_Resolution_Width());
+	y = std::clamp(y, 0, Renderer::Get_Device_Resolution_Height());
 
 	// now that the coordinates are clipped convert them to their normalized values.
 	fx = (float)x / Renderer::Get_Device_Resolution_Width();

@@ -50,6 +50,7 @@
 #include "GameLogic/GameLogic.h"
 #include "GameLogic/Object.h"
 #include "GameLogic/TerrainLogic.h"
+#include <Utility/algorithm_adapter.h>
 
 
 //------------------------------------------------------------------------------ Performance Timers
@@ -570,7 +571,7 @@ void Particle::draw(Real timeScale)
 	if (m_system->getShaderType() != ParticleSystemInfo::ADDITIVE)
 	{
 		m_alpha += m_alphaRate * timeScale;
-		m_alpha = clamp(0.0f, m_alpha, 1.0f);
+		m_alpha = std::clamp(m_alpha, 0.0f, 1.0f);
 	}
 
 	//
@@ -581,9 +582,9 @@ void Particle::draw(Real timeScale)
 	/// @todo Rethink this - at least its name
 	m_color += m_colorScale * timeScale;
 
-	m_color.red = clamp(0.0f, m_color.red, 1.0f);
-	m_color.green = clamp(0.0f, m_color.green, 1.0f);
-	m_color.blue = clamp(0.0f, m_color.blue, 1.0f);
+	m_color.red = std::clamp(m_color.red, 0.0f, 1.0f);
+	m_color.green = std::clamp(m_color.green, 0.0f, 1.0f);
+	m_color.blue = std::clamp(m_color.blue, 0.0f, 1.0f);
 }
 
 // ------------------------------------------------------------------------------------------------

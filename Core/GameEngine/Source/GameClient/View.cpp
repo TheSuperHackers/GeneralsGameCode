@@ -33,6 +33,7 @@
 #include "GameClient/Drawable.h"
 #include "GameClient/GameClient.h"
 #include "GameClient/View.h"
+#include <Utility/algorithm_adapter.h>
 
 UnsignedInt View::m_idNext = 1;
 
@@ -166,7 +167,7 @@ void View::setAngle( Real radians )
 void View::setPitch( Real radians )
 {
 #if CLAMP_VIEW_PITCH
-	m_pitch = clamp(DEG_TO_RADF(0.1f), radians, DEG_TO_RADF(89.9f));
+	m_pitch = std::clamp(radians, DEG_TO_RADF(0.1f), DEG_TO_RADF(89.9f));
 #else
 	m_pitch = WWMath::Normalize_Angle(radians);
 #endif
@@ -175,7 +176,7 @@ void View::setPitch( Real radians )
 void View::setDefaultPitch( Real radians )
 {
 #if CLAMP_VIEW_PITCH
-	m_defaultPitch = clamp(DEG_TO_RADF(0.1f), radians, DEG_TO_RADF(89.9f));
+	m_defaultPitch = std::clamp(radians, DEG_TO_RADF(0.1f), DEG_TO_RADF(89.9f));
 #else
 	m_defaultPitch = WWMath::Normalize_Angle(radians);
 #endif
@@ -202,7 +203,7 @@ void View::setHeightAboveGround(Real z)
 	// if our zoom is limited, we will stay within a predefined distance from the terrain
 	if( m_zoomLimited )
 	{
-		m_heightAboveGround = clamp(m_minHeightAboveGround, z, m_maxHeightAboveGround);
+		m_heightAboveGround = std::clamp(z, m_minHeightAboveGround, m_maxHeightAboveGround);
 	}
 	else
 	{

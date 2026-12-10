@@ -35,6 +35,7 @@
 #include "Common/INI.h"
 #include "Common/RandomValue.h"
 #include "Common/Xfer.h"
+#include <Utility/algorithm_adapter.h>
 
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -341,8 +342,8 @@ void GeometryInfo::clipPointToFootprint(const Coord3D& geomCenter, Coord3D& ptTo
 
 		case GEOMETRY_BOX:
 		{
-			ptToClip.x = clamp(geomCenter.x - m_majorRadius, ptToClip.x, geomCenter.x + m_majorRadius);
-			ptToClip.y = clamp(geomCenter.y - m_minorRadius, ptToClip.y, geomCenter.y + m_minorRadius);
+			ptToClip.x = std::clamp(ptToClip.x, geomCenter.x - m_majorRadius, geomCenter.x + m_majorRadius);
+			ptToClip.y = std::clamp(ptToClip.y, geomCenter.y - m_minorRadius, geomCenter.y + m_minorRadius);
 			break;
 		}
 	};
