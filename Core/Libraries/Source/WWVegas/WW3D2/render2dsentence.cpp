@@ -730,6 +730,191 @@ float FindStartingXPos( const WCHAR *text )
 }
 ////////////////////////////////////////////////////////////////////////////////////
 //
+//	Get_Line
+//
+//	TheSuperHackers @refactor Finds where the line that starts at text ends, so drawing and
+//	measuring break lines in one place. Centered text is drawn by its own rules, which wrap a
+//	word earlier and center the line differently because they count each space between two
+//	words twice. Measuring always uses the non-centered rules.
+//
+//	wrapped tells the non-centered rules that the first character wrapped from the line before,
+//	so it is placed as it is: it is not checked again, nor read as a hot key marker.
+//
+////////////////////////////////////////////////////////////////////////////////////
+void	Render2DSentenceClass::Get_Line (const WCHAR *text, bool centered, bool wrapped, LineStruct &line) const
+{
+	line.HasHotKey = false;
+
+	if (!centered)
+	{
+		int line_width = 0;
+		bool check = !wrapped;
+		while (true)
+		{
+			const WCHAR *ch_text = text;
+			WCHAR ch = *text++;
+			if(check && ParseHotKey && (ch == L'&') && (*text != 0) && (*text > L' ') && (*text != L'\n'))
+			{
+				ch_text = text;
+				ch = *text++;
+			}
+
+			if (ch == 0 || ch == L'\n') {
+				line.End = (ch == 0) ? ch_text : text;
+				line.Width = line_width;
+				line.IsLast = (ch == 0);
+				return;
+			}
+
+			int char_spacing = Font->Get_Char_Spacing (ch);
+			if (check) {
+				bool wrap = false;
+				if (ch == L' ') {
+					if (WrapWidth > 0) {
+
+						//
+						//	Find the length of the next word
+						//
+						const WCHAR *word	= text;
+						float word_width	= char_spacing;
+						while ((*word != 0) && (*word > L' ')) {
+							if(ParseHotKey && (*word == L'&') && (*word+1 != 0) && (*word+1 > L' ') && (*word+1 != L'\n'))
+								*word++;
+							word_width += Font->Get_Char_Spacing (*word++);
+						}
+
+						//
+						//	Should we wrap the next word?
+						//
+						wrap = ((line_width + word_width) >= WrapWidth);
+					}
+				} else {
+					wrap = ((useHardWordWrap) && ( WrapWidth != 0 ) &&((line_width + char_spacing) >= WrapWidth));
+				}
+
+				if (wrap) {
+					line.End = ch_text;
+					line.Width = line_width;
+					line.IsLast = false;
+					return;
+				}
+			}
+			check = true;
+			line_width += char_spacing;
+		}
+	}
+
+	//
+	//	The centered rules
+	//
+	bool end = false;
+	const WCHAR *word = text;
+	int word_width	= 0;
+	int line_width	= 0;
+	int charCount = 0;
+	int wordCount = 0;
+	bool calcHotKeyX = false;
+	//
+	//first find the length of the line till we wrap
+	//
+	while ( 1 )
+	{
+		//
+		// read a word
+		//
+		int word_spacing = 0;
+		while ((*word != 0) && (*word > L' ') && (*word != L'\n')) {
+			if( ParseHotKey && (*word == L'&') && (*word+1 != 0) && (*word+1 > L' ') && (*word+1 != L'\n'))
+			{
+				int offset = 0;
+				if (word_width != 0 )
+				{
+					const WCHAR *word_back = word;
+					*word_back--;
+					if (*word_back == L' ')
+					{
+						line_width -= word_width;
+						offset =-1;
+					}
+				}
+				*word++;
+				calcHotKeyX = true;
+			}
+
+			word_spacing = Font->Get_Char_Spacing (*word++);
+			word_width += word_spacing;
+			wordCount++;
+
+			if (WrapWidth > 0 && word_width >= WrapWidth && useHardWordWrap)
+				break;
+		}
+		//
+		// If this word is unworthy to be on the current line, decrement the space and break
+		//
+		if(WrapWidth > 0 && (line_width + word_width >= WrapWidth))
+		{
+			//
+			//Take care of the case that the word is too big for the allocated space...
+			//If that's the case, drop out and process the word anyway
+			//
+			if(charCount == 0)
+			{
+				charCount +=wordCount - 1;
+				line_width += word_width - word_spacing;
+				if(*word == 0)
+					end = true;
+				break;
+			}
+			charCount--;
+			break;
+		}
+		//
+		// if we reached the end of the text, set the values and break, also set the end flag
+		//
+		if( *word == 0 )
+		{
+			charCount +=wordCount;
+			line_width += word_width;
+			end = true;
+			break;
+		}
+		//
+		// otherwise, increment the counts
+		//
+		charCount +=wordCount + 1;
+		line_width += word_width;
+		//
+		// We were some a new line character break and process
+		//
+		if(*word != L' ')
+			break;
+		//
+		// add the space to our width
+		//
+		word_width = Font->Get_Char_Spacing (*word++);
+		wordCount = 0;
+		line_width += word_width;
+	}
+
+	//
+	//	The line holds charCount + 1 characters, or fewer if a line break or the end comes first.
+	//	A hot key marker and the character it marks count as one.
+	//
+	for(int i = 0; i <= charCount; i++) {
+		WCHAR ch = *text++;
+		if(ParseHotKey && (ch == L'&') && (*text != 0) && (*text > L' ') && (*text != L'\n'))
+			ch = *text++;
+		if (ch == 0 || ch == L'\n')
+			break;
+	}
+
+	line.End = text;
+	line.Width = line_width;
+	line.IsLast = end;
+	line.HasHotKey = calcHotKeyX;
+}
+////////////////////////////////////////////////////////////////////////////////////
+//
 //	Build_Sentence_Centered
 //
 ////////////////////////////////////////////////////////////////////////////////////
@@ -758,120 +943,25 @@ void	Render2DSentenceClass::Build_Sentence_Centered (const WCHAR *text, int *hkX
 	//
 	//	Loop over all the characters in the string
 	//
-	bool end = false;
-	const WCHAR *word;
-	int word_width	= 0;
-	int line_width	= 0;
-	int charCount = 0;
-	int wordCount = 0;
+	LineStruct line;
 	int hotKeyPosX = 0;
 	int hotKeyPosY = 0;
-	bool calcHotKeyX = false;
 	bool dontBlit = false;
-	while (!end)
+	do
 	{
-		//
-		// Re-init everything for the next line
-		//
-		word	= text;
-		word_width	= 0;
-		line_width	= 0;
-		charCount = 0;
-		wordCount = 0;
-		//
-		//first find the length of the line till we wrap
-		//
-		while ( 1 )
-		{
-			//
-			// read a word
-			//
-			int word_spacing = 0;
-			while ((*word != 0) && (*word > L' ') && (*word != L'\n')) {
-				if( ParseHotKey && (*word == L'&') && (*word+1 != 0) && (*word+1 > L' ') && (*word+1 != L'\n'))
-				{
-					int offset = 0;
-					if (word_width != 0 )
-					{
-						const WCHAR *word_back = word;
-						*word_back--;
-						if (*word_back == L' ')
-						{
-							line_width -= word_width;
-							offset =-1;
-						}
-					}
-					*word++;
-					calcHotKeyX = true;
-				}
-
-				word_spacing = Font->Get_Char_Spacing (*word++);
-				word_width += word_spacing;
-				wordCount++;
-
-				if (WrapWidth > 0 && word_width >= WrapWidth && useHardWordWrap)
-					break;
-			}
-			//
-			// If this word is unworthy to be on the current line, decrement the space and break
-			//
-			if(WrapWidth > 0 && (line_width + word_width >= WrapWidth))
-			{
-				//
-				//Take care of the case that the word is too big for the allocated space...
-				//If that's the case, drop out and process the word anyway
-				//
-				if(charCount == 0)
-				{
-					charCount +=wordCount - 1;
-					line_width += word_width - word_spacing;
-					if(*word == 0)
-						end = true;
-					break;
-				}
-				charCount--;
-				break;
-			}
-			//
-			// if we reached the end of the text, set the values and break, also set the end flag
-			//
-			if( *word == 0 )
-			{
-				charCount +=wordCount;
-				line_width += word_width;
-				end = true;
-				break;
-			}
-			//
-			// otherwise, increment the counts
-			//
-			charCount +=wordCount + 1;
-			line_width += word_width;
-			//
-			// We were some a new line character break and process
-			//
-			if(*word != L' ')
-				break;
-			//
-			// add the space to our width
-			//
-			word_width = Font->Get_Char_Spacing (*word++);
-			wordCount = 0;
-			line_width += word_width;
-		}
+		Get_Line (text, true, false, line);
 		//
 		// we now hold the length of the line and it's width lets set our cursor position to center it
 		//
-		Cursor.X = (int)((extent.X - line_width) / 2);
+		Cursor.X = (int)((extent.X - line.Width) / 2);
 		if(Cursor.X < 0)
 			Cursor.X = 0;
-		if(calcHotKeyX)
+		if(line.HasHotKey)
 		{
-			calcHotKeyX = false;
 			hotKeyPosX = Cursor.X + notCenteredHotkeyX;
 		}
 
-		for(int i = 0; i <= charCount; i++) {
+		while (text != line.End) {
 			// TheSuperHackers @fix The text still to be placed, starting at ch, so a new surface is sized for ch as well.
 			const WCHAR *remaining_text = text;
 			WCHAR ch = *text++;
@@ -971,8 +1061,7 @@ void	Render2DSentenceClass::Build_Sentence_Centered (const WCHAR *text, int *hkX
 		//
 		Cursor.X = 0;
 		Cursor.Y += char_height;
-		line_width = 0;
-		}
+		} while (!line.IsLast);
 
 		if(hkX)
 			*hkX = hotKeyPosX;
@@ -1019,6 +1108,9 @@ Vector2	Render2DSentenceClass::Build_Sentence_Not_Centered (const WCHAR *text, i
 
 	float char_height = Font->Get_Char_Height ();
 
+	LineStruct line;
+	Get_Line (text, false, false, line);
+
 	//
 	//	Loop over all the characters in the string
 	//
@@ -1047,11 +1139,11 @@ Vector2	Render2DSentenceClass::Build_Sentence_Not_Centered (const WCHAR *text, i
 
 		bool exceeded_texture_width	= ((TextureOffset.I + char_width) >= CurrTextureSize);
 		bool encountered_break_char	= (ch == L' ' || ch == L'\n' || ch == 0);
-		bool wordBiggerThenLine = ((useHardWordWrap) && ( WrapWidth != 0 ) &&((Cursor.X + TextureOffset.I -TextureStartX + char_spacing) >= WrapWidth));
+		bool wraps_to_next_line = (remaining_text == line.End) && !line.IsLast;
 		//
 		//	Do we need to record this portion of the sentence to its own chunk?
 		//
-		if (exceeded_texture_width || encountered_break_char|| wordBiggerThenLine) {
+		if (exceeded_texture_width || encountered_break_char|| wraps_to_next_line) {
 			if (!justCalcExtents)
 			{
 				Record_Sentence_Chunk ();
@@ -1067,45 +1159,21 @@ Vector2	Render2DSentenceClass::Build_Sentence_Not_Centered (const WCHAR *text, i
 			//
 			//	Adjust the output coordinates
 			//
-			if (ch == L' ') {
-				//Cursor.X += char_spacing;
-				//maxX = max(maxX, Cursor.X);
-
-				//
-				// Check to see if we need to wrap on this word-break
-				//
-				if (WrapWidth > 0) {
-
-					//
-					//	Find the length of the next word
-					//
-					const WCHAR *word	= text;
-					float word_width	= char_spacing;
-					while ((*word != 0) && (*word > L' ')) {
-						if(ParseHotKey && (*word == L'&') && (*word+1 != 0) && (*word+1 > L' ') && (*word+1 != L'\n'))
-							*word++;
-						word_width += Font->Get_Char_Spacing (*word++);
-					}
-
-					//
-					//	Should we wrap the next word?
-					//
-					if ((Cursor.X + word_width) >= WrapWidth) {
-						Cursor.X = 0;
-						Cursor.Y += char_height;
-						calcHotKeyX = true;
-					}
+			if (wraps_to_next_line) {
+				// The character starts the next line: a space before a word that does not fit, or with
+				// hard word wrap, the character that does not fit.
+				if (ch == L' ') {
+					calcHotKeyX = true;
 				}
-
+				Cursor.X = 0;
+				Cursor.Y += char_height;
+				Get_Line (remaining_text, false, true, line);
 			} else if (ch == L'\n') {
 				Cursor.X = 0;
 				Cursor.Y += char_height;
+				Get_Line (text, false, false, line);
 			} else if (ch == 0) {
 				break;
-			} else if (wordBiggerThenLine){
-				// we've entered this loop because we're greater then the wordwrap so we need to force a wordwrap
-				Cursor.X = 0;
-				Cursor.Y += char_height;
 			}
 
 
