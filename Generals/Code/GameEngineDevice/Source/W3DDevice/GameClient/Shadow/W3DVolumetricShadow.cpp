@@ -59,6 +59,8 @@
 #include "WW3D2/dx8caps.h"
 #include "GameClient/Drawable.h"
 
+#include <Utility/algorithm_adapter.h>
+
 
 // Global Variables and Functions /////////////////////////////////////////////
 
@@ -2655,7 +2657,7 @@ void W3DVolumetricShadow::constructVolume( Vector3 *lightPosObject,Real shadowEx
 #ifdef RECORD_SHADOW_STRIP_STATS
 		//Continuing strip.
 		stripLength++;
-		maxStripLength=__max(maxStripLength,stripLength);
+		maxStripLength=std::max(stripLength, maxStripLength);
 #endif
 	}
 
@@ -2830,7 +2832,7 @@ void W3DVolumetricShadow::constructVolumeVB( Vector3 *lightPosObject,Real shadow
 	#ifdef RECORD_SHADOW_STRIP_STATS
 			//Continuing strip.
 			stripLength++;
-			maxStripLength=__max(maxStripLength,stripLength);
+			maxStripLength=std::max(stripLength, maxStripLength);
 	#endif
 		}
 	}
