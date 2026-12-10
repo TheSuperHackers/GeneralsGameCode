@@ -3176,6 +3176,18 @@ Bool Object::hasAnySpecialPower() const
 }
 
 //-------------------------------------------------------------------------------------------------
+void Object::doPowerDisable(Bool disabling)
+{
+	if( isKindOf(KINDOF_POWERED) )
+	{
+		if( disabling )
+			setDisabled( DISABLED_UNDERPOWERED ); //set disabled has a pauseAllSpecialPowers that prevents double pausing
+		else
+			clearDisabled( DISABLED_UNDERPOWERED );
+	}
+}
+
+//-------------------------------------------------------------------------------------------------
 void Object::onVeterancyLevelChanged( VeterancyLevel oldLevel, VeterancyLevel newLevel, Bool provideFeedback )
 {
 #if !RETAIL_COMPATIBLE_CRC
