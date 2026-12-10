@@ -153,6 +153,102 @@ static Int scaleY(Int y600)
 	return REAL_TO_INT((Real)y600 * (Real)TheDisplay->getHeight() / (Real)DEFAULT_DISPLAY_HEIGHT);
 }
 
+static void closeRulesModal(Bool restoreFocus = TRUE);
+
+// Moves keyboard focus to the next or previous enabled control inside the modal, wrapping around.
+// The window manager's own tab traversal is disabled while a modal window is active.
+static void focusNextModalControl(GameWindow *current, Int direction)
+{
+	GameWindow *order[PRO_RULE_COUNT + 5];
+	Int count = 0;
+	order[count++] = s_modalPreset3v3Btn;
+	order[count++] = s_modalPresetFFABtn;
+	order[count++] = s_modalClearBtn;
+	for (Int i = 0; i < PRO_RULE_COUNT; ++i)
+		order[count++] = s_modalRuleChecks[i];
+	order[count++] = s_modalApplyBtn;
+	order[count++] = s_modalCancelBtn;
+
+	Int start = -1;
+	for (Int i = 0; i < count; ++i)
+	{
+		if (order[i] == current)
+		{
+			start = i;
+			break;
+		}
+	}
+	if (start < 0)
+		start = (direction > 0) ? count - 1 : 0;
+
+	for (Int step = 1; step <= count; ++step)
+	{
+		const Int index = (start + direction * step + count * 2) % count;
+		GameWindow *candidate = order[index];
+		if (candidate != nullptr && candidate->winGetEnabled())
+		{
+			TheWindowManager->winSetFocus(candidate);
+			return;
+		}
+	}
+}
+
+// Handles Tab, arrow keys and Escape for controls inside the modal. Returns TRUE when the key was consumed.
+static Bool handleModalNavigationKey(GameWindow *window, WindowMsgData mData1, WindowMsgData mData2)
+{
+	if (s_modalPanel == nullptr || window->winGetParent() != s_modalPanel)
+		return FALSE;
+
+	const UnsignedByte key = (UnsignedByte)mData1;
+	const UnsignedByte state = (UnsignedByte)mData2;
+	switch (key)
+	{
+		case KEY_ESC:
+			if (BitIsSet(state, KEY_STATE_UP))
+				closeRulesModal();
+			return TRUE;
+
+		case KEY_TAB:
+		case KEY_DOWN:
+		case KEY_RIGHT:
+			if (BitIsSet(state, KEY_STATE_DOWN))
+				focusNextModalControl(window, 1);
+			return TRUE;
+
+		case KEY_UP:
+		case KEY_LEFT:
+			if (BitIsSet(state, KEY_STATE_DOWN))
+				focusNextModalControl(window, -1);
+			return TRUE;
+
+		default:
+			return FALSE;
+	}
+}
+
+// TheSuperHackers @feature Ignore right clicks on Pro Rules checkboxes, because the default checkbox input
+// clears the box without sending GBM_SELECTED, which would bypass the dependent rule synchronization.
+static WindowMsgHandledType ProRulesCheckBoxInput(GameWindow *window, UnsignedInt msg,
+                                                  WindowMsgData mData1, WindowMsgData mData2)
+{
+	if (msg == GWM_RIGHT_DOWN || msg == GWM_RIGHT_UP)
+		return MSG_HANDLED;
+
+	if (msg == GWM_CHAR && handleModalNavigationKey(window, mData1, mData2))
+		return MSG_HANDLED;
+
+	return GadgetCheckBoxInput(window, msg, mData1, mData2);
+}
+
+static WindowMsgHandledType ProRulesButtonInput(GameWindow *window, UnsignedInt msg,
+                                                WindowMsgData mData1, WindowMsgData mData2)
+{
+	if (msg == GWM_CHAR && handleModalNavigationKey(window, mData1, mData2))
+		return MSG_HANDLED;
+
+	return GadgetPushButtonInput(window, msg, mData1, mData2);
+}
+
 static void copyDrawArrays(WinInstanceData &dst, GameWindow *src)
 {
 	if (src == nullptr)
@@ -193,6 +289,7 @@ static GameWindow *createStyledCheckBox(GameWindow *parent, Int x, Int y, Int w,
 	GameWindow *cb = TheWindowManager->gogoGadgetCheckbox(parent, status, x, y, w, h, &instData, font, FALSE);
 	if (cb != nullptr)
 	{
+		cb->winSetInputFunc(ProRulesCheckBoxInput);
 		GadgetCheckBoxSetText(cb, label);
 		if (!tooltip.isEmpty())
 			cb->winSetTooltip(tooltip);
@@ -221,6 +318,7 @@ static GameWindow *createStyledButton(GameWindow *parent, Int x, Int y, Int w, I
 	GameWindow *btn = TheWindowManager->gogoGadgetPushButton(parent, status, x, y, w, h, &instData, font, FALSE);
 	if (btn != nullptr)
 	{
+		btn->winSetInputFunc(ProRulesButtonInput);
 		GadgetButtonSetText(btn, label);
 		if (!tooltip.isEmpty())
 			btn->winSetTooltip(tooltip);
@@ -338,7 +436,7 @@ static void clearModalPointers()
 	s_modalCancelBtn = nullptr;
 }
 
-static void closeRulesModal(Bool restoreFocus = TRUE)
+static void closeRulesModal(Bool restoreFocus)
 {
 	GameWindow *panel = s_modalPanel;
 	clearModalPointers();
@@ -385,6 +483,14 @@ static WindowMsgHandledType ProRulesModalInput(GameWindow *window, UnsignedInt m
 			if (BitIsSet(state, KEY_STATE_UP))
 				closeRulesModal();
 			return MSG_HANDLED;
+		}
+		// TheSuperHackers @feature Let keyboard users reach the modal controls from the panel with Tab or arrow keys.
+		if (BitIsSet(state, KEY_STATE_DOWN))
+		{
+			if (key == KEY_TAB || key == KEY_DOWN || key == KEY_RIGHT)
+				focusNextModalControl(nullptr, 1);
+			else if (key == KEY_UP || key == KEY_LEFT)
+				focusNextModalControl(nullptr, -1);
 		}
 		return MSG_HANDLED;
 	}

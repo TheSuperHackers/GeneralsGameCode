@@ -1513,6 +1513,10 @@ void GameState::xferSaveData( Xfer *xfer, SnapshotType which )
 		{
 			TheGameLogic->setProRules( PRO_RULE_NONE );
 		}
+		if( TheSkirmishGameInfo != nullptr )
+		{
+			TheSkirmishGameInfo->setProRules( PRO_RULE_NONE );
+		}
 
 		// read all data blocks in the file
 		while( done == FALSE )

@@ -319,8 +319,11 @@ static void savePlayerInfo()
 				{
 					pref.setPreferredMap(TheGameSpyGame->getMap());
           pref.setSuperweaponRestricted( TheGameSpyGame->getSuperweaponRestriction() != 0 );
-          pref.setProRules( TheGameSpyGame->getProRules() );
-          pref.setProRulesPreset( TheGameSpyGame->getProRules() );
+          if ( !TheGameSpyGame->getUseStats() )
+          {
+            pref.setProRules( TheGameSpyGame->getProRules() );
+            pref.setProRulesPreset( TheGameSpyGame->getProRules() );
+          }
           pref.setStartingCash( TheGameSpyGame->getStartingCash() );
         }
 				pref.write();
