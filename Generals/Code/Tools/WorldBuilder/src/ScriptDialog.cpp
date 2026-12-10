@@ -153,6 +153,7 @@ ScriptDialog::ScriptDialog(CWnd* pParent /*=nullptr*/)
 	: CDialog(ScriptDialog::IDD, pParent)
 {
 	m_draggingTreeView = false;
+	m_numReadPlayerNames = 0;
 	//{{AFX_DATA_INIT(ScriptDialog)
 		// NOTE: the ClassWizard will add member initialization here
 	//}}AFX_DATA_INIT
@@ -1337,6 +1338,25 @@ void ScriptDialog::OnSave()
 	theFile.Close();
 }
 
+/// Undoes a failed script import: deletes what was read and removes what was added to the map.
+void ScriptDialog::discardReadData(ScriptList *scripts[], Int count, const SidesList &sidesBeforeImport, Int waypointLinksBeforeImport)
+{
+	for (Int i = 0; i < count; i++) {
+		deleteInstance(scripts[i]);
+	}
+	CWorldBuilderDoc* pDoc = CWorldBuilderDoc::GetActiveDoc();
+	while (pDoc->getNumWaypointLinks() > waypointLinksBeforeImport) {
+		Int waypoint1, waypoint2;
+		pDoc->getWaypointLink(pDoc->getNumWaypointLinks() - 1, &waypoint1, &waypoint2);
+		pDoc->removeWaypointLink(waypoint1, waypoint2);
+	}
+	deleteInstance(m_firstReadObject);
+	m_firstReadObject = nullptr;
+	deleteInstance(m_firstTrigger);
+	m_firstTrigger = nullptr;
+	m_sides = sidesBeforeImport;
+}
+
 void ScriptDialog::OnLoad()
 {
 	CFileDialog fileDlg(true, ".scb", nullptr, 0,
@@ -1368,14 +1388,32 @@ void ScriptDialog::OnLoad()
 		m_firstTrigger = nullptr;
 		m_waypointBase = pDoc->getNextWaypointID();
 		m_maxWaypoint = m_waypointBase;
+		m_numReadPlayerNames = 0;
 		file.registerParser( "PlayerScriptsList", AsciiString::TheEmptyString, ScriptList::ParseScriptsDataChunk );
 		file.registerParser( "ObjectsList", AsciiString::TheEmptyString, ParseObjectsDataChunk );
 		file.registerParser( "PolygonTriggers", AsciiString::TheEmptyString, ParsePolygonTriggersDataChunk );
 		file.registerParser( "WaypointsList", AsciiString::TheEmptyString, ParseWaypointDataChunk );
 		file.registerParser( "ScriptTeams", AsciiString::TheEmptyString, ParseTeamsDataChunk );
 		file.registerParser( "ScriptsPlayers", AsciiString::TheEmptyString, ParsePlayersDataChunk );
-		if (!file.parse(this)) {
-			throw(ERROR_CORRUPT_FILE_FORMAT);
+		SidesList sidesBeforeImport;
+		sidesBeforeImport = m_sides;
+		ScriptList *scripts[MAX_PLAYER_COUNT];
+		Int count = 0;
+		Int waypointLinksBeforeImport = pDoc->getNumWaypointLinks();
+		try {
+			if (!file.parse(this)) {
+				throw(ERROR_CORRUPT_FILE_FORMAT);
+			}
+			count = ScriptList::getReadScripts(scripts);
+			if (count > 1 && m_numReadPlayerNames < count) {
+				throw(ERROR_CORRUPT_FILE_FORMAT);
+			}
+		} catch(...) {
+			if (count == 0) {
+				count = ScriptList::getReadScripts(scripts);
+			}
+			discardReadData(scripts, count, sidesBeforeImport, waypointLinksBeforeImport);
+			throw;
 		}
 		pDoc->setNextWaypointID(m_maxWaypoint);
 
@@ -1399,8 +1437,6 @@ void ScriptDialog::OnLoad()
 			PolygonTrigger::addPolygonTrigger(pTrig);
 		}
 
-		ScriptList *scripts[MAX_PLAYER_COUNT];
-		Int count = ScriptList::getReadScripts(scripts);
 		Int i;
 		for (i=0; i<count; i++) {
 			if (scripts[i]->getScript() == nullptr && scripts[i]->getScriptGroup()==nullptr) continue;
@@ -1463,7 +1499,7 @@ void ScriptDialog::OnLoad()
 		}
 
 	} catch(...) {
-		DEBUG_CRASH(("threw exception in ScriptDialog::OnLoad"));
+		::AfxMessageBox("Unable to import scripts. The file contains invalid data or exceeds the player limit.", MB_OK);
 	}
 }
 
@@ -1633,11 +1669,14 @@ Bool ScriptDialog::ParsePlayersDataChunk(DataChunkInput &file, DataChunkInfo *in
 {
 	ScriptDialog *pThis = (ScriptDialog *)userData;
 	Int numNames = file.readInt();
+	if (numNames < 0 || numNames > MAX_PLAYER_COUNT) {
+		return false;
+	}
 	Int i;
 	for (i=0; i<numNames; i++) {
-		if (i>=MAX_PLAYER_COUNT) break;
 		pThis->m_readPlayerNames[i] = file.readAsciiString();
 	}
+	pThis->m_numReadPlayerNames = numNames;
 	DEBUG_ASSERTCRASH(file.atEndOfChunk(), ("Unexpected data left over."));
 	return true;
 }
