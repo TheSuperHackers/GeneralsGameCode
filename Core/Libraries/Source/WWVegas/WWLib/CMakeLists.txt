@@ -29,8 +29,6 @@ set(WWLIB_SRC
     FastAllocator.h
     ffactory.cpp
     ffactory.h
-    gcd_lcm.cpp
-    gcd_lcm.h
     hash.cpp
     hash.h
     hashcalc.h
