@@ -707,6 +707,7 @@ private:
 
 	// Attack Info --------------------------------------------------------------------------------------------
 	const AttackPriorityInfo*	m_attackInfo;
+	AsciiString								m_pendingAttackInfoName;	///< Deferred AttackPriorityInfo name resolved in loadPostProcess
 
 	// "Planning Mode" -----------------------------------------------------------------------------------------
 	enum { MAX_WAYPOINTS = 16 };
