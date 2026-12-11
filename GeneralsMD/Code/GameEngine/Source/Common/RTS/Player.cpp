@@ -299,7 +299,6 @@ void PlayerRelationMap::loadPostProcess()
 //=============================================================================
 Player::Player( Int playerIndex )
 {
-	m_isPreorder = FALSE;
 	m_isPlayerDead = FALSE;
 
 	m_playerIndex = playerIndex;
@@ -358,7 +357,6 @@ void Player::init(const PlayerTemplate* pt)
 	m_skillPointsModifier = 1.0f;
 	m_attackedFrame = 0;
 
-	m_isPreorder = FALSE;
 	m_isPlayerDead = FALSE;
 
 	m_radarCount = 0;
@@ -824,10 +822,6 @@ void Player::initFromDict(const Dict* d)
 	if (d->getBool(TheKey_playerIsHuman) || forceHuman)
 	{
 		setPlayerType(PLAYER_HUMAN, false);
-		if (d->getBool(TheKey_playerIsPreorder, &exists))
-		{
-			m_isPreorder = TRUE;
-		}
 		if (TheSidesList->getNumSkirmishSides()>0) {
 			// Human player gets scripts from CIVILIAN player.
 			AsciiString  mySide = "Civilian";
@@ -4065,8 +4059,9 @@ void Player::xfer( Xfer *xfer )
 
 	if (version >= 7)
 	{
-		// preorder info
-		xfer->xferBool( & m_isPreorder );
+		// TheSuperHackers @info The preorder flag is no longer used, but remains in the save data for compatibility.
+		Bool obsoleteIsPreorder = FALSE;
+		xfer->xferBool( &obsoleteIsPreorder );
 	}
 
 	if (version >= 8)
