@@ -1220,14 +1220,11 @@ void Drawable::updateDrawable(Real timeScale)
 			RGBColor tmp;
 			tmp.setFromInt(m_flashColor);
 			colorFlash(&tmp);
-
 			--m_flashCount;
-			if (m_flashCount == 0)
-			{
-				// TheSuperHackers @bugfix Reset the previous tint status to restore the original color tint from before the flashing.
-				// After the last flash the color tint may change on the next frame without further delay.
-				m_prevTintStatus = 0;
-			}
+
+			// TheSuperHackers @bugfix Reset the previous tint status to restore the original color tint from before the flashing.
+			// The color tint may change on the next frame after the last flash, without waiting for the flash to finish.
+			m_prevTintStatus = 0;
 		}
 	}
 	else
@@ -1266,8 +1263,6 @@ void Drawable::updateDrawable(Real timeScale)
 			//}
 			else
 			{
-				DEBUG_ASSERTCRASH(testTintStatus(static_cast<TintStatus>(TINT_STATUS_POISONED | TINT_STATUS_IRRADIATED)) ||
-					m_tintStatus == 0, ("Tint status has unexpected value."));
 				m_colorTintEnvelope->release(); // head on back to normal, now
 			}
 

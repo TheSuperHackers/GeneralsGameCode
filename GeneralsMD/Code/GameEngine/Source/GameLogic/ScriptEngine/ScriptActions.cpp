@@ -2678,7 +2678,7 @@ void ScriptActions::doCameoFlash(const AsciiString& name, Int timeInSeconds)
 	}
 
 	Int frames = LOGICFRAMES_PER_SECOND * timeInSeconds;
-	// every time the framecount % X == 0, controlbar:: update will do Cameo Flash
+	// every time the framecount % DRAWABLE_FRAMES_PER_FLASH == 0, ControlBar::update will do a Cameo Flash
 	Int count = frames / DRAWABLE_FRAMES_PER_FLASH;
 	// make sure count is even, so the cameo will return to its original state
 	if( count % 2 == 1 )
@@ -2731,7 +2731,7 @@ void ScriptActions::doNamedFlash(const AsciiString& unitName, Int timeInSeconds,
 		/* The designer specifies how long he wants the unit to flash for.  We will
 		convert this number into a count of how many times to call the doNamedFlash method */
 		Int frames = LOGICFRAMES_PER_SECOND * timeInSeconds;
-		// every time the framecount % X == 0, drawable::update will call doNamedFlash
+		// every time the framecount % DRAWABLE_FRAMES_PER_FLASH == 0, Drawable::updateDrawable will do a Flash
 		Int count = frames / DRAWABLE_FRAMES_PER_FLASH;
 		Color flashy = (color == nullptr) ? obj->getIndicatorColor() : color->getAsInt();
 		drawable->setFlashColor( flashy );
