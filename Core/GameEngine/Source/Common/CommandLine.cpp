@@ -37,7 +37,10 @@
 #include "GameNetwork/NetworkDefs.h"
 #include "GameNetwork/NetworkAutoStart.h"
 
+#if defined(RTS_DEBUG)
 #include <errno.h>
+#include <stdlib.h>
+#endif
 
 
 
