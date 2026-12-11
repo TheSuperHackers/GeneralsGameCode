@@ -2003,7 +2003,7 @@ void Pathfinder::doDebugIcons() {
 				color.red = color.green = color.blue = 0;
 				Bool empty = true;
 
-				const PathfindCell *cell = TheAI->pathfinder()->getCell( LAYER_GROUND, i, j );
+				const PathfindCell *cell = getCell( LAYER_GROUND, i, j );
 				if (cell)
 				{
 					switch (cell->getType())
@@ -2145,7 +2145,7 @@ Path *Pathfinder::getAircraftPath( const Object *obj, const Coord3D *to )
 	}
 	thePath->markOptimized();
 	if (TheGlobalData->m_debugAI==AI_DEBUG_PATHS) {
-		TheAI->pathfinder()->setDebugPath(thePath);
+		setDebugPath(thePath);
 	}
 
 	return thePath;
