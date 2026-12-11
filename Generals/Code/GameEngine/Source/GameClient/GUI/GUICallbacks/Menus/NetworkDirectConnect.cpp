@@ -254,13 +254,6 @@ void NetworkDirectConnectInit( WindowLayout *layout, void *userData )
 	LANbuttonPushed = false;
 	LANisShuttingDown = false;
 
-	if (TheLAN == nullptr)
-	{
-		TheLAN = NEW LANAPI();
-		TheLAN->init();
-	}
-	TheLAN->reset();
-
 	buttonPushed = false;
 	isShuttingDown = false;
 	TheShell->showShellMap(TRUE);
