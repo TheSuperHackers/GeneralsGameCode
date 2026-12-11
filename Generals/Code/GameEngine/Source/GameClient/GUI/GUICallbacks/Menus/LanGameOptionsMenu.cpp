@@ -986,9 +986,8 @@ void LanGameOptionsMenuShutdown( WindowLayout *layout, void *userData )
 void LanGameOptionsMenuUpdate( WindowLayout * layout, void *userData)
 {
 #if defined(RTS_DEBUG)
-	if (NetworkAutoStart::isEnabled() && TheLAN != nullptr)
+	if (NetworkAutoStart::isEnabled())
 	{
-		TheLAN->update();
 		NetworkAutoStart::updateGameOptions();
 	}
 #endif
