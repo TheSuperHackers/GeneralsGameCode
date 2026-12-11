@@ -62,9 +62,6 @@ struct TransportMessageHeader
 
 static constexpr const Int MAX_SLOTS = MAX_PLAYER+1;
 
-// TheSuperHackers @info In the case of an overflow this should become -1 (0xff for UnsignedByte)
-// This should stay compatible with the rest of the codebase where the relays are defined as UnsignedByte,
-// and to expand this we first need to update NetCommandRef.m_relay which may break retail networking compatibility.
 static_assert(MAX_SLOTS > 0 && MAX_SLOTS <= std::numeric_limits<UnsignedByte>::digits, "ALL_SLOTS must fit in an UnsignedByte");
 static constexpr const UnsignedByte ALL_SLOTS = (1 << MAX_SLOTS) - 1;
 
