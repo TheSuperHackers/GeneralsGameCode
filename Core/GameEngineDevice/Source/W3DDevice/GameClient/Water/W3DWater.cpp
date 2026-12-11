@@ -3263,12 +3263,14 @@ void WaterRenderObjClass::drawTrapezoidWater(Vector3 points[4])
 
 	//If video card supports it and it's enabled, feather the water edge using destination alpha
 	if (Renderer::Get_Back_Buffer_Format() == WW3D_FORMAT_A8R8G8B8 && TheGlobalData->m_showSoftWaterEdge && TheWaterTransparency->m_transparentWaterDepth !=0)
-	{		if (!TheWaterTransparency->m_additiveBlend)
+	{
+			if (!TheWaterTransparency->m_additiveBlend)
 			{
 				Renderer::Set_Blend_Factors(RenderBlend_DestAlpha, RenderBlend_InvDestAlpha);
 			}
 			else
 			{
+				// TheSuperHackers @info bobtista 11/12/2026 Destination factor One matches _PresetAdditiveShader set in setupFlatWaterShader.
 				Renderer::Set_Blend_Factors(RenderBlend_DestAlpha, RenderBlend_One);
 			}
 	}
