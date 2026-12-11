@@ -37,6 +37,7 @@
 #include "GameNetwork/NetworkAutoStart.h"
 
 #include <errno.h>
+#include <limits.h>
 
 
 
