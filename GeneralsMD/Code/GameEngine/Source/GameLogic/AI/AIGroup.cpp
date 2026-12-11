@@ -2447,7 +2447,7 @@ void AIGroup::groupEnter( Object *obj, CommandSourceType cmdSource )
 
 namespace
 {
-	const Real SMART_LOAD_DEFAULT_SEARCH_RADIUS = 400.0f;
+	const Real SMART_LOAD_SEARCH_RADIUS = 400.0f;
 	const Real SMART_LOAD_SINGLE_QUERY_SPREAD_LIMIT_SQ = 1000.0f * 1000.0f;
 
 	// TheSuperHackers @feature Exclude supply collectors (e.g. USA Chinook) actively gathering,
@@ -2596,9 +2596,8 @@ namespace
 		PartitionFilterSameMapStatus filterMapStatus( loadableUnits[ 0 ] );
 		PartitionFilter *filters[] = { &filterPlayer, &filterAlive, &filterMapStatus, nullptr };
 
-		// When a transport was explicitly clicked, use it as the sole search origin
+		// When a transport was explicitly clicked, use it as the sole 400-unit search origin
 		// so distant transports near the selected units are not pulled in instead of the clicked cluster.
-		const Real searchRadius = AIGroup::getSmartLoadSearchRadius();
 		if( preferredTransport != nullptr )
 		{
 			if( AIGroup::isValidSmartLoadTransport( preferredTransport, player ) )
@@ -2607,7 +2606,7 @@ namespace
 					outTransports.push_back( preferredTransport );
 
 				appendValidTransportsInRange( preferredTransport->getPosition(),
-																			searchRadius,
+																			SMART_LOAD_SEARCH_RADIUS,
 																			player,
 																			preferredTransport->getTemplate(),
 																			filters,
@@ -2625,7 +2624,7 @@ namespace
 
 		if( maxMemberDistSq <= SMART_LOAD_SINGLE_QUERY_SPREAD_LIMIT_SQ )
 		{
-			Real queryRadius = sqrtf( maxMemberDistSq ) + searchRadius;
+			Real queryRadius = sqrtf( maxMemberDistSq ) + SMART_LOAD_SEARCH_RADIUS;
 			appendValidTransportsInRange( &center, queryRadius, player, nullptr, filters, seenTransportIDs, outTransports );
 		}
 		else
@@ -2633,7 +2632,7 @@ namespace
 			for( size_t u = 0; u < loadableUnits.size(); ++u )
 			{
 				appendValidTransportsInRange( loadableUnits[ u ]->getPosition(),
-																			searchRadius,
+																			SMART_LOAD_SEARCH_RADIUS,
 																			player,
 																			nullptr,
 																			filters,
@@ -2675,8 +2674,7 @@ namespace
 																						CommandSourceType cmdSource,
 																						std::vector<AIGroup::SmartLoadCandidatePair> &outPairs )
 	{
-		const Real searchRadius = AIGroup::getSmartLoadSearchRadius();
-		const Real maxRangeSq = searchRadius * searchRadius;
+		const Real maxRangeSq = SMART_LOAD_SEARCH_RADIUS * SMART_LOAD_SEARCH_RADIUS;
 		const Coord3D *preferredPos = preferredTransport ? preferredTransport->getPosition() : nullptr;
 		outPairs.reserve( loadableUnits.size() * transports.size() );
 
@@ -2715,14 +2713,6 @@ namespace
 			}
 		}
 	}
-}
-
-// TheSuperHackers @feature Read Smart Load search radius from GameData.ini (falling back to the default).
-Real AIGroup::getSmartLoadSearchRadius()
-{
-	if( TheGlobalData != nullptr && TheGlobalData->m_smartLoadSearchRadius > 0.0f )
-		return TheGlobalData->m_smartLoadSearchRadius;
-	return SMART_LOAD_DEFAULT_SEARCH_RADIUS;
 }
 
 Bool AIGroup::isValidSmartLoadTransport( const Object *transport, const Player *player )
@@ -2827,7 +2817,7 @@ Bool AIGroup::canSelectionSmartLoadNearTransport( const std::vector<const Object
 	PartitionFilter *filters[] = { &filterPlayer, &filterAlive, &filterMapStatus, nullptr };
 
 	appendValidTransportsInRange( clickedTransport->getPosition(),
-																getSmartLoadSearchRadius(),
+																SMART_LOAD_SEARCH_RADIUS,
 																player,
 																clickedTransport->getTemplate(),
 																filters,

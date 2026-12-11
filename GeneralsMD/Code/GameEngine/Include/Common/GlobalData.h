@@ -147,7 +147,6 @@ public:
 	Bool m_clientRetaliationModeEnabled;
 	Bool m_doubleClickAttackMove;
 	Bool m_smartLoadEnabled; // TheSuperHackers @feature User option for Smart Load transport assignment.
-	Real m_smartLoadSearchRadius; // TheSuperHackers @feature Configurable Smart Load transport search radius from GameData.ini.
 	Bool m_rightMouseAlwaysScrolls;
 	Int m_jpegQuality; // TheSuperHackers @feature Quality for JPEG screenshots.
 	Bool m_useWaterPlane;

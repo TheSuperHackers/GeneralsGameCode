@@ -20,7 +20,6 @@
 #include <algorithm>
 #include <vector>
 
-#include "Common/GlobalData.h"
 #include "GameLogic/AI.h"
 
 namespace
@@ -271,38 +270,9 @@ TEST(AIGroupSmartLoad, SolverHandlesEmptyInvalidIndicesAndZeroSlotCostsSafely)
 	EXPECT_EQ( singleSlot[ 0 ], 0 );
 }
 
-TEST(AIGroupSmartLoad, SearchRadiusUsesConfiguredGlobalDataOrDefault)
+TEST(AIGroupSmartLoad, RangeCheckRespectsSearchRadiusAndClickedCluster)
 {
-	// Without GlobalData initialized, falls back to the default search radius.
-	EXPECT_GT( AIGroup::getSmartLoadSearchRadius(), 0.0f );
-
-	// Temporarily point TheWritableGlobalData at a local instance to verify INI-configured overrides.
-	GlobalData *previousGlobalData = TheWritableGlobalData;
-	GlobalData testGlobalData;
-	TheWritableGlobalData = &testGlobalData;
-
-	// Default initialized value matches GameData.ini default.
-	EXPECT_FLOAT_EQ( AIGroup::getSmartLoadSearchRadius(), testGlobalData.m_smartLoadSearchRadius );
-
-	// Custom positive value from GameData.ini is respected.
-	testGlobalData.m_smartLoadSearchRadius = 250.0f;
-	EXPECT_FLOAT_EQ( AIGroup::getSmartLoadSearchRadius(), 250.0f );
-
-	testGlobalData.m_smartLoadSearchRadius = 750.0f;
-	EXPECT_FLOAT_EQ( AIGroup::getSmartLoadSearchRadius(), 750.0f );
-
-	// Non-positive values fall back safely to the positive default.
-	testGlobalData.m_smartLoadSearchRadius = 0.0f;
-	EXPECT_GT( AIGroup::getSmartLoadSearchRadius(), 0.0f );
-	testGlobalData.m_smartLoadSearchRadius = -50.0f;
-	EXPECT_GT( AIGroup::getSmartLoadSearchRadius(), 0.0f );
-
-	TheWritableGlobalData = previousGlobalData;
-}
-
-TEST(AIGroupSmartLoad, RangeCheckRespectsConfiguredSearchRadiusAndClickedCluster)
-{
-	const Real radius = 250.0f;
+	const Real radius = 400.0f;
 	const Real maxRangeSq = radius * radius;
 	const Coord3D unitPos = makePos( 0.0f, 0.0f );
 	const Coord3D nearUnitTrans = makePos( 20.0f, 0.0f );
