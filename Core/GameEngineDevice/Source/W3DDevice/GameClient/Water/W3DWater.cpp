@@ -2899,6 +2899,7 @@ void WaterRenderObjClass::drawRiverWater(PolygonTrigger *pTrig)
 
 	//In additive blending we need to use the alpha at the edges of river to darken
 	//rgb instead.
+	// TheSuperHackers @info bobtista 11/12/2026 Destination factor One matches _PresetAdditiveShader set in setupJbaWaterShader.
 	if (TheWaterTransparency->m_additiveBlend)
 		Renderer::Set_Blend_Factors(RenderBlend_SrcAlpha, RenderBlend_One);
 
