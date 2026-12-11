@@ -26,7 +26,7 @@
 //
 // Debug module - Test 4 (Multiple DASSERTs, high-count DCHECKs)
 //////////////////////////////////////////////////////////////////////////////
-#include "debug/debug.h"
+#include "rtsdebug/debug.h"
 
 void main()
 {

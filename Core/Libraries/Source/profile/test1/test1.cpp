@@ -27,7 +27,7 @@
 // Profile module - Test 1 (basic testing)
 //////////////////////////////////////////////////////////////////////////////
 #include "profile/profile.h"
-#include "debug/debug.h"
+#include "rtsdebug/debug.h"
 #include <stdio.h>
 
 const char *DebugGetDefaultCommands()

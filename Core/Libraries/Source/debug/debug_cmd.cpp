@@ -26,8 +26,8 @@
 //
 // Debug command group 'debug'
 //////////////////////////////////////////////////////////////////////////////
-#include "debug/debug.h"
-#include "debug/debug_cmd.h"
+#include "rtsdebug/debug.h"
+#include "rtsdebug/debug_cmd.h"
 #include "internal.h"
 #include <windows.h>
 #include <process.h>

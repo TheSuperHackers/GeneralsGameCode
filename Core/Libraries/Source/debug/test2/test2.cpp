@@ -29,7 +29,7 @@
 
 #include "StdAfx.h"
 #include "resource.h"
-#include "debug/debug.h"
+#include "rtsdebug/debug.h"
 
 #define MAX_LOADSTRING 100
 

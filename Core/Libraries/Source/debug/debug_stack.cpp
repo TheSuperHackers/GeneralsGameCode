@@ -27,8 +27,8 @@
 // Stack walker
 //////////////////////////////////////////////////////////////////////////////
 
-#include "debug/debug.h"
-#include "debug/debug_stack.h"
+#include "rtsdebug/debug.h"
+#include "rtsdebug/debug_stack.h"
 #include <windows.h>
 #include "Utility/stringex.h"
 #include <imagehlp.h>
