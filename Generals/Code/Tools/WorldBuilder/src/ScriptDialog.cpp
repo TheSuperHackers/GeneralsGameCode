@@ -1355,6 +1355,8 @@ void ScriptDialog::discardReadData(ScriptList *scripts[], Int count, const Sides
 	deleteInstance(m_firstTrigger);
 	m_firstTrigger = nullptr;
 	m_sides = sidesBeforeImport;
+	// The restored scripts are copies without warning flags.
+	updateWarnings();
 }
 
 void ScriptDialog::OnLoad()
