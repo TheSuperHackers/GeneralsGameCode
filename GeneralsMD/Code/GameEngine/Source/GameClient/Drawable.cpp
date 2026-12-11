@@ -1213,9 +1213,9 @@ void Drawable::updateDrawable(Real timeScale)
 		}
 	}
 
+	if (m_flashCount > 0)
 	{
-
-		if (m_flashCount > 0  && (TheGameClient->getFrame() % DRAWABLE_FRAMES_PER_FLASH) == 0)
+		if (TheGameClient->getFrame() % DRAWABLE_FRAMES_PER_FLASH == 0)
 		{
 			RGBColor tmp;
 			tmp.setFromInt(m_flashColor);
@@ -1225,11 +1225,14 @@ void Drawable::updateDrawable(Real timeScale)
 			if (m_flashCount == 0)
 			{
 				// TheSuperHackers @bugfix Reset the previous tint status to restore the original color tint from before the flashing.
-				// After the last flash the color tint may change without further delay.
+				// After the last flash the color tint may change on the next frame without further delay.
 				m_prevTintStatus = 0;
 			}
 		}
 	}
+	else
+	{
+		// TheSuperHackers @tweak Don't apply tint status changes while unit is flashing.
 
 	//Lets figure out whether we should be changing colors right about now
 	// we'll use an ifelseif ladder since we are scanning bits
@@ -1280,6 +1283,7 @@ void Drawable::updateDrawable(Real timeScale)
 	}
 
 	m_prevTintStatus = m_tintStatus;//for next frame
+	}
 
 	if ( obj )
 	{
