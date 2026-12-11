@@ -19,6 +19,8 @@
 // This file contains WCHAR and related macros for compatibility with non-windows platforms.
 #pragma once
 
+#include <stdlib.h>
+
 // WCHAR
 typedef wchar_t WCHAR;
 typedef const WCHAR* LPCWSTR;
@@ -29,6 +31,32 @@ typedef WCHAR* LPWSTR;
 
 // MultiByteToWideChar
 #define CP_ACP 0
-#define MultiByteToWideChar(cp, flags, mbstr, cb, wcstr, cch) mbstowcs(wcstr, mbstr, cch)
-#define WideCharToMultiByte(cp, flags, wcstr, cch, mbstr, cb, defchar, used) wcstombs(mbstr, wcstr, cb)
+// Like Win32, the returned count includes the null terminator, a zero output size queries the count and 0 means failure.
+// shortcut: code pages are ignored and the input is always read up to its null terminator, as if its length were -1.
+inline int MultiByteToWideChar(unsigned int /*cp*/, unsigned int /*flags*/, const char* mbstr, int /*cb*/, wchar_t* wcstr, int cch)
+{
+	const size_t len = mbstowcs(nullptr, mbstr, 0);
+	if (len == (size_t)-1 || (cch != 0 && len >= (size_t)cch))
+		return 0;
+
+	if (cch != 0)
+		mbstowcs(wcstr, mbstr, cch);
+
+	return (int)len + 1;
+}
+
+inline int WideCharToMultiByte(unsigned int /*cp*/, unsigned int /*flags*/, const wchar_t* wcstr, int /*cch*/, char* mbstr, int cb, const char* /*defchar*/, int* used)
+{
+	const size_t len = wcstombs(nullptr, wcstr, 0);
+	if (used != nullptr)
+		*used = (len == (size_t)-1);
+
+	if (len == (size_t)-1 || (cb != 0 && len >= (size_t)cb))
+		return 0;
+
+	if (cb != 0)
+		wcstombs(mbstr, wcstr, cb);
+
+	return (int)len + 1;
+}
 
