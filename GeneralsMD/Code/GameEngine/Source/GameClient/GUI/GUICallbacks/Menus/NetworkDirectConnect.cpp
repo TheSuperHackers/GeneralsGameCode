@@ -314,36 +314,33 @@ void NetworkDirectConnectInit( WindowLayout *layout, void *userData )
 			IP = autoLocalIP;
 		}
 
-		if (autoLocalIP == 0)
-		{
-			IPEnumeration IPs;
+		IPEnumeration IPs;
 
-	//		if (!IP)
-	//		{
-				EnumeratedIP *IPlist = IPs.getAddresses();
-				DEBUG_ASSERTCRASH(IPlist, ("No IP addresses found!"));
-				if (!IPlist)
-				{
-					/// @todo: display error and exit lan lobby if no IPs are found
+//		if (!IP)
+//		{
+			EnumeratedIP *IPlist = IPs.getAddresses();
+			DEBUG_ASSERTCRASH(IPlist, ("No IP addresses found!"));
+			if (!IPlist)
+			{
+				/// @todo: display error and exit lan lobby if no IPs are found
+			}
+
+			Bool foundIP = autoLocalIP != 0;
+			EnumeratedIP *tempIP = IPlist;
+			while ((tempIP != nullptr) && (foundIP == FALSE)) {
+				if (IP == tempIP->getIP()) {
+					foundIP = TRUE;
 				}
+				tempIP = tempIP->getNext();
+			}
 
-				Bool foundIP = FALSE;
-				EnumeratedIP *tempIP = IPlist;
-				while ((tempIP != nullptr) && (foundIP == FALSE)) {
-					if (IP == tempIP->getIP()) {
-						foundIP = TRUE;
-					}
-					tempIP = tempIP->getNext();
-				}
+			if (foundIP == FALSE) {
+				// The IP that we had no longer exists, we need to pick a new one.
+				IP = IPlist->getIP();
+			}
 
-				if (foundIP == FALSE) {
-					// The IP that we had no longer exists, we need to pick a new one.
-					IP = IPlist->getIP();
-				}
-
-	//			IP = IPlist->getIP();
-	//		}
-		}
+//			IP = IPlist->getIP();
+//		}
 		if (!TheLAN->init(IP))
 		{
 #if defined(RTS_DEBUG)
