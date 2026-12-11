@@ -309,7 +309,9 @@ void NetworkDirectConnectInit( WindowLayout *layout, void *userData )
 		OptionPreferences prefs;
 		UnsignedInt IP = prefs.getOnlineIPAddress();
 		if (autoLocalIP != 0)
+		{
 			IP = autoLocalIP;
+		}
 
 		IPEnumeration IPs;
 
