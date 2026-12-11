@@ -46,6 +46,25 @@ static unsigned To_D3D_Texcoord_Index(RenderTexcoordSource source)
     return D3DTSS_TCI_PASSTHRU;
 }
 
+static unsigned To_D3D_Texture_Transform_Flags(unsigned coord_count)
+{
+    switch (coord_count)
+    {
+    case 0:
+        return D3DTTFF_DISABLE;
+    case 1:
+        return D3DTTFF_COUNT1;
+    case 2:
+        return D3DTTFF_COUNT2;
+    case 3:
+        return D3DTTFF_COUNT3;
+    case 4:
+        return D3DTTFF_COUNT4;
+    }
+    WWASSERT(0);
+    return D3DTTFF_DISABLE;
+}
+
 static D3DCMPFUNC To_D3D_Compare(RenderCompare compare)
 {
     switch (compare)
@@ -426,8 +445,7 @@ void Renderer::Set_Texture_Coord_Source(unsigned stage, RenderTexcoordSource sou
 void Renderer::Set_Texture_Transform_Count(unsigned stage, unsigned coord_count)
 {
     WWASSERT(stage < MAX_TEXTURE_STAGES);
-    const unsigned flags = coord_count == 0 ? D3DTTFF_DISABLE : coord_count;
-    DX8Wrapper::Set_DX8_Texture_Stage_State(stage, D3DTSS_TEXTURETRANSFORMFLAGS, flags);
+    DX8Wrapper::Set_DX8_Texture_Stage_State(stage, D3DTSS_TEXTURETRANSFORMFLAGS, To_D3D_Texture_Transform_Flags(coord_count));
 }
 
 void Renderer::Get_Transform(RenderTransform transform, Matrix4x4 & m)
