@@ -529,7 +529,7 @@ static Bool parseNonNegativeInt(const char *text, Int &result)
 	char *end;
 	errno = 0;
 	const long value = strtol(text, &end, 10);
-	if (errno == ERANGE || *end != '\0' || value > INT_MAX)
+	if (errno == ERANGE || *end != '\0')
 	{
 		return false;
 	}
