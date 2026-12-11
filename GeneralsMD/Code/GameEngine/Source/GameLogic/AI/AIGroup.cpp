@@ -52,6 +52,7 @@
 #include "GameLogic/Locomotor.h"
 #include "GameLogic/Module/AIUpdate.h"
 #include "GameLogic/Module/BodyModule.h"
+#include "GameLogic/Module/CollideModule.h"
 #include "GameLogic/Module/ContainModule.h"
 #include "GameLogic/Module/OverchargeBehavior.h"
 #include "GameLogic/Module/ProductionUpdate.h"
@@ -2492,6 +2493,22 @@ namespace
 		return unit->getAIUpdateInterface() != nullptr && unit->getControllingPlayer() != nullptr;
 	}
 
+	// Returns true if 'unit' has a CollideModule that wants to collide with 'target'
+	// (e.g. a USA Pilot entering a friendly vehicle to promote it, which bypasses passenger slot capacity).
+	static Bool unitWantsToCollideWith( const Object *unit, const Object *target )
+	{
+		if( unit == nullptr || target == nullptr || unit == target )
+			return FALSE;
+
+		for( BehaviorModule **m = unit->getBehaviorModules(); m && *m; ++m )
+		{
+			CollideModuleInterface *collide = (*m)->getCollide();
+			if( collide && collide->wouldLikeToCollideWith( target ) )
+				return TRUE;
+		}
+		return FALSE;
+	}
+
 	// Returns true if 'target' is present in 'objects'.
 	static Bool isObjectInList( const Object *target, const std::vector<Object *> &objects )
 	{
@@ -2747,6 +2764,17 @@ Bool AIGroup::canSelectionSmartLoadNearTransport( const std::vector<const Object
 			ThePartitionManager == nullptr || TheActionManager == nullptr )
 		return FALSE;
 
+	// Preserve collide-based Enter feedback on the clicked transport (e.g. a USA Pilot promoting a full vehicle).
+	for( size_t i = 0; i < selectedUnits.size(); ++i )
+	{
+		const Object *unit = selectedUnits[ i ];
+		if( unit && unit->isMobile() && unitWantsToCollideWith( unit, clickedTransport ) &&
+				TheActionManager->canEnterObject( unit, clickedTransport, cmdSource, CHECK_CAPACITY ) )
+		{
+			return TRUE;
+		}
+	}
+
 	// Build eligible unit list and sorted exclusion ID list once for the entire selection.
 	std::vector<const Object *> eligibleUnits;
 	std::vector<ObjectID> selectedUnitIDs;
@@ -2904,7 +2932,18 @@ void AIGroup::groupSmartLoad( Object *preferredTransport, CommandSourceType cmdS
 	{
 		Object *unit = *it;
 		if( !isEligibleSmartLoadUnit( unit ) )
+		{
+			// Preserve collide-based Enter orders on the clicked transport even if the unit has 0 transport slots.
+			if( preferredTransport != nullptr && unit != nullptr && unit->isMobile() &&
+					unitWantsToCollideWith( unit, preferredTransport ) &&
+					TheActionManager->canEnterObject( unit, preferredTransport, cmdSource, CHECK_CAPACITY ) )
+			{
+				AIUpdateInterface *ai = unit->getAIUpdateInterface();
+				if( ai )
+					ai->aiEnter( preferredTransport, cmdSource );
+			}
 			continue;
+		}
 
 		loadableUnits.push_back( unit );
 		selectedUnitIDs.push_back( unit->getID() );
@@ -2932,8 +2971,9 @@ void AIGroup::groupSmartLoad( Object *preferredTransport, CommandSourceType cmdS
 
 	std::vector<Int> assignments = solveSmartLoadAssignments( unitSlotCosts, remainingSlots, pairs );
 
-	// 5. Issue enter commands for assigned units, and cancel stale enter orders on unassigned
-	//    units whose previously reserved seats in candidate transports were reassigned.
+	// 5. Issue enter commands for assigned units, preserve collide-based Enter orders on the clicked
+	//    transport (e.g. USA Pilot), and cancel stale enter orders on unassigned units whose
+	//    previously reserved seats in candidate transports were reassigned.
 	for( size_t u = 0; u < loadableUnits.size(); ++u )
 	{
 		AIUpdateInterface *ai = loadableUnits[ u ]->getAIUpdateInterface();
@@ -2944,6 +2984,12 @@ void AIGroup::groupSmartLoad( Object *preferredTransport, CommandSourceType cmdS
 		if( transportIndex >= 0 )
 		{
 			ai->aiEnter( transports[ transportIndex ], cmdSource );
+		}
+		else if( preferredTransport != nullptr &&
+						 unitWantsToCollideWith( loadableUnits[ u ], preferredTransport ) &&
+						 TheActionManager->canEnterObject( loadableUnits[ u ], preferredTransport, cmdSource, CHECK_CAPACITY ) )
+		{
+			ai->aiEnter( preferredTransport, cmdSource );
 		}
 		else if( (ai->getCurrentStateID() == AI_ENTER && isObjectInList( ai->getGoalObject(), transports )) ||
 						 isObjectInList( ai->getPendingEnterTarget(), transports ) )
