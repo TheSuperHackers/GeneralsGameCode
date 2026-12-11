@@ -2483,7 +2483,7 @@ namespace
 				unit->getStatusBits().test( OBJECT_STATUS_SOLD ) )
 			return FALSE;
 
-		if( unit->isDisabledByType( DISABLED_HELD ) )
+		if( unit->isDisabledByType( DISABLED_HELD ) || !unit->isMobile() )
 			return FALSE;
 
 		if( unit->getTransportSlotCount() <= 0 )
@@ -2514,48 +2514,6 @@ namespace
 		if( candidate == nullptr || candidate->getTemplate() == nullptr )
 			return FALSE;
 		return candidate->getTemplate()->isEquivalentTo( requiredTemplate );
-	}
-
-	// Returns true if any valid friendly mobile transport within 'radius' of 'origin' has open capacity
-	// for 'unit', accounting for both current passengers and non-excluded pending entrants.
-	static Bool hasAvailableSmartLoadTransportInRange( const Object *unit,
-																										 const Coord3D *origin,
-																										 Real radius,
-																										 const Player *player,
-																										 const ThingTemplate *requiredTemplate,
-																										 PartitionFilter **filters,
-																										 CommandSourceType cmdSource,
-																										 const ObjectID *excludeIDs,
-																										 Int excludeCount )
-	{
-		Int slotCost = unit->getTransportSlotCount();
-		ObjectIterator *iter = ThePartitionManager->iterateObjectsInRange( origin, radius, FROM_CENTER_2D, filters );
-		MemoryPoolObjectHolder hold( iter );
-		for( Object *candidate = iter->first(); candidate; candidate = iter->next() )
-		{
-			if( candidate == unit )
-				continue;
-
-			if( !isMatchingTransportType( candidate, requiredTemplate ) )
-				continue;
-
-			if( !AIGroup::isValidSmartLoadTransport( candidate, player ) )
-				continue;
-
-			if( !TheActionManager->canEnterObject( unit, candidate, cmdSource, CHECK_CAPACITY ) )
-				continue;
-
-			ContainModuleInterface *contain = candidate->getContain();
-			if( contain == nullptr )
-				continue;
-
-			Int maxSlots = contain->getContainMax();
-			Int usedSlots = (Int)contain->getContainCount() + contain->getExtraSlotsInUse();
-			Int pendingSlots = contain->getPendingEnterSlotCount( excludeIDs, excludeCount );
-			if( maxSlots - usedSlots - pendingSlots >= slotCost )
-				return TRUE;
-		}
-		return FALSE;
 	}
 
 	// Appends any valid, previously unseen friendly mobile transports returned by a partition scan.
@@ -2779,37 +2737,93 @@ Bool AIGroup::isValidSmartLoadTransport( const Object *transport, const Player *
 	return TRUE;
 }
 
-// TheSuperHackers @feature Check whether a unit can Smart Load into a transport within 400 units of the clicked transport.
-Bool AIGroup::canUnitSmartLoadNearTransport( const Object *unit,
-																						 const Object *clickedTransport,
-																						 CommandSourceType cmdSource,
-																						 const ObjectID *excludeIDs,
-																						 Int excludeCount )
+// TheSuperHackers @feature Check in a single partition scan whether any unit in the selection can
+// Smart Load into the clicked transport or a matching-type transport within 400 units (pending-aware).
+Bool AIGroup::canSelectionSmartLoadNearTransport( const std::vector<const Object *> &selectedUnits,
+																									const Object *clickedTransport,
+																									CommandSourceType cmdSource )
 {
-	if( ThePartitionManager == nullptr || TheActionManager == nullptr )
+	if( selectedUnits.empty() || clickedTransport == nullptr ||
+			ThePartitionManager == nullptr || TheActionManager == nullptr )
 		return FALSE;
 
-	if( !isEligibleSmartLoadUnit( unit ) )
+	// Build eligible unit list and sorted exclusion ID list once for the entire selection.
+	std::vector<const Object *> eligibleUnits;
+	std::vector<ObjectID> selectedUnitIDs;
+	eligibleUnits.reserve( selectedUnits.size() );
+	selectedUnitIDs.reserve( selectedUnits.size() );
+
+	for( size_t i = 0; i < selectedUnits.size(); ++i )
+	{
+		const Object *unit = selectedUnits[ i ];
+		if( !isEligibleSmartLoadUnit( unit ) )
+			continue;
+
+		eligibleUnits.push_back( unit );
+		selectedUnitIDs.push_back( unit->getID() );
+	}
+
+	if( eligibleUnits.empty() )
 		return FALSE;
 
-	const Player *player = unit->getControllingPlayer();
+	const Player *player = eligibleUnits[ 0 ]->getControllingPlayer();
 	if( !isValidSmartLoadTransport( clickedTransport, player ) )
 		return FALSE;
 
+	std::sort( selectedUnitIDs.begin(), selectedUnitIDs.end() );
+
+	// Perform one partition scan around the clicked transport to collect matching-type candidates.
+	std::vector<Object *> transports;
+	std::set<ObjectID> seenTransportIDs;
+
+	if( TheGameLogic != nullptr )
+	{
+		Object *mutableClicked = TheGameLogic->findObjectByID( clickedTransport->getID() );
+		if( mutableClicked && seenTransportIDs.insert( mutableClicked->getID() ).second )
+			transports.push_back( mutableClicked );
+	}
+
 	PartitionFilterPlayer filterPlayer( player, TRUE );
 	PartitionFilterAlive filterAlive;
-	PartitionFilterSameMapStatus filterMapStatus( unit );
+	PartitionFilterSameMapStatus filterMapStatus( eligibleUnits[ 0 ] );
 	PartitionFilter *filters[] = { &filterPlayer, &filterAlive, &filterMapStatus, nullptr };
 
-	return hasAvailableSmartLoadTransportInRange( unit,
-																								clickedTransport->getPosition(),
-																								SMART_LOAD_SEARCH_RADIUS,
-																								player,
-																								clickedTransport->getTemplate(),
-																								filters,
-																								cmdSource,
-																								excludeIDs,
-																								excludeCount );
+	appendValidTransportsInRange( clickedTransport->getPosition(),
+																SMART_LOAD_SEARCH_RADIUS,
+																player,
+																clickedTransport->getTemplate(),
+																filters,
+																seenTransportIDs,
+																transports );
+
+	if( transports.empty() )
+		return FALSE;
+
+	std::vector<Int> remainingSlots;
+	computeTransportRemainingSlots( transports, selectedUnitIDs, remainingSlots );
+
+	// Stop at the first eligible (unit, transport) match with enough free (non-pending) slots.
+	for( size_t t = 0; t < transports.size(); ++t )
+	{
+		if( remainingSlots[ t ] <= 0 )
+			continue;
+
+		const Object *transport = transports[ t ];
+		for( size_t u = 0; u < eligibleUnits.size(); ++u )
+		{
+			const Object *unit = eligibleUnits[ u ];
+			if( unit == transport )
+				continue;
+
+			if( unit->getTransportSlotCount() > remainingSlots[ t ] )
+				continue;
+
+			if( TheActionManager->canEnterObject( unit, transport, cmdSource, CHECK_CAPACITY ) )
+				return TRUE;
+		}
+	}
+
+	return FALSE;
 }
 
 Bool AIGroup::isTransportInSmartLoadRange( const Coord3D &unitPos,
@@ -2907,6 +2921,8 @@ void AIGroup::groupSmartLoad( Object *preferredTransport, CommandSourceType cmdS
 		return;
 
 	// 3. Determine remaining free slots on each transport (accounting for passengers + pending walkers).
+	//    Sort selectedUnitIDs once so OpenContain::isObjectIDExcluded can use O(log N) binary search.
+	std::sort( selectedUnitIDs.begin(), selectedUnitIDs.end() );
 	std::vector<Int> remainingSlots;
 	computeTransportRemainingSlots( transports, selectedUnitIDs, remainingSlots );
 

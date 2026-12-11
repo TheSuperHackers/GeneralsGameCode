@@ -4707,6 +4707,25 @@ Bool InGameUI::canSelectedObjectsDoAction( ActionType action, const Object *obje
 	// get selected list of drawables
 	const DrawableList *selected = getAllSelectedDrawables();
 
+	// TheSuperHackers @feature Use pending-aware, single-scan Smart Load eligibility for multi-unit transport hover/click.
+	if( action == ACTIONTYPE_ENTER_OBJECT &&
+			additionalChecking &&
+			rule == SELECTION_ANY &&
+			TheGlobalData->m_smartLoadEnabled &&
+			m_selectCount > 1 &&
+			objectToInteractWith &&
+			AIGroup::isValidSmartLoadTransport( objectToInteractWith, ThePlayerList->getLocalPlayer() ) )
+	{
+		std::vector<const Object *> selectedUnits;
+		selectedUnits.reserve( selected->size() );
+		for( DrawableListCIt selIt = selected->begin(); selIt != selected->end(); ++selIt )
+		{
+			if( *selIt && (*selIt)->getObject() )
+				selectedUnits.push_back( (*selIt)->getObject() );
+		}
+		return AIGroup::canSelectionSmartLoadNearTransport( selectedUnits, objectToInteractWith, CMD_FROM_PLAYER );
+	}
+
 	// set up counters for rule checking
 	Int count = 0;
 	Int qualify = 0;
@@ -4766,22 +4785,6 @@ Bool InGameUI::canSelectedObjectsDoAction( ActionType action, const Object *obje
 			case ACTIONTYPE_ENTER_OBJECT:
 				//additionalChecking is TRUE only if we want to check if transport is full first.
 				success = TheActionManager->canEnterObject( other->getObject(), objectToInteractWith, CMD_FROM_PLAYER, additionalChecking ? CHECK_CAPACITY : DONT_CHECK_CAPACITY );
-				// TheSuperHackers @feature Allow multi-unit Smart Load to trigger on a full friendly mobile transport when a nearby transport has open seats.
-				if( !success && additionalChecking && TheGlobalData->m_smartLoadEnabled && m_selectCount > 1 )
-				{
-					std::vector<ObjectID> selectedIDs;
-					selectedIDs.reserve( m_selectedDrawables.size() );
-					for( DrawableListCIt selIt = m_selectedDrawables.begin(); selIt != m_selectedDrawables.end(); ++selIt )
-					{
-						if( *selIt && (*selIt)->getObject() )
-							selectedIDs.push_back( (*selIt)->getObject()->getID() );
-					}
-					const ObjectID *excludePtr = selectedIDs.empty() ? nullptr : &selectedIDs[ 0 ];
-					if( AIGroup::canUnitSmartLoadNearTransport( other->getObject(), objectToInteractWith, CMD_FROM_PLAYER, excludePtr, (Int)selectedIDs.size() ) )
-					{
-						success = true;
-					}
-				}
 				break;
 			case ACTIONTYPE_ATTACK_OBJECT:
 				DEBUG_CRASH( ("Called InGameUI::canSelectedObjectsDoAction() with ACTIONTYPE_ATTACK_OBJECT. You must use InGameUI::getCanSelectedObjectsAttack() instead.") );

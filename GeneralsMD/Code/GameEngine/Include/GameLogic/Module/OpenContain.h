@@ -227,7 +227,7 @@ public:
 	// Callback used to resolve how many transport slots a pending entrant occupies (0 if dead or already inside).
 	typedef Int (*PendingSlotLookupFunc)( ObjectID id, const Object *container );
 
-	// Returns true if 'id' is present in the optional exclusion array.
+	// Returns true if 'id' is present in the optional sorted exclusion array.
 	static Bool isObjectIDExcluded( ObjectID id, const ObjectID *excludeIDs, Int excludeCount );
 
 	// Sums transport slots for all WANTS_TO_ENTER entries in 'enterExitInfo', skipping excluded IDs.

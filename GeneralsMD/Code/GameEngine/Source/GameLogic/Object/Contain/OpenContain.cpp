@@ -33,6 +33,8 @@
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
 #include "PreRTS.h"	// This must go first in EVERY cpp file in the GameEngine
 
+#include <algorithm>
+
 #include "Common/BitFlagsIO.h"
 #include "Common/GameAudio.h"
 #include "Common/GameState.h"
@@ -1397,19 +1399,13 @@ void OpenContain::onObjectWantsToEnterOrExit(Object* obj, ObjectEnterExitType wa
 }
 
 //-------------------------------------------------------------------------------------------------
-// TheSuperHackers @feature Check whether an object ID is present in an optional exclusion list.
+// TheSuperHackers @feature Check whether an object ID is present in an optional sorted exclusion list.
 Bool OpenContain::isObjectIDExcluded( ObjectID id, const ObjectID *excludeIDs, Int excludeCount )
 {
 	if( excludeIDs == nullptr || excludeCount <= 0 )
 		return FALSE;
 
-	for( Int i = 0; i < excludeCount; ++i )
-	{
-		if( excludeIDs[ i ] == id )
-			return TRUE;
-	}
-
-	return FALSE;
+	return std::binary_search( excludeIDs, excludeIDs + excludeCount, id ) ? TRUE : FALSE;
 }
 
 //-------------------------------------------------------------------------------------------------

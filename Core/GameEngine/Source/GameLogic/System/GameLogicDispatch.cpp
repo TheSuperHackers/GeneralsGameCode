@@ -1575,15 +1575,12 @@ bool GameLogic::onEvacuate(MAYBE_UNUSED GameMessage *msg, AIGroupPtr &currentlyS
 // TheSuperHackers @feature Handle Smart Load network message for the currently selected group.
 bool GameLogic::onSmartLoad(GameMessage *msg, AIGroupPtr &currentlySelectedGroup)
 {
-	if( currentlySelectedGroup )
+	if( currentlySelectedGroup && msg && msg->getArgumentCount() > 0 )
 	{
-		Object *preferredTransport = nullptr;
-		if( msg && msg->getArgumentCount() > 0 )
-		{
-			ObjectID targetID = msg->getArgument( 0 )->objectID;
-			if( targetID != INVALID_ID )
-				preferredTransport = findObjectByID( targetID );
-		}
+		ObjectID targetID = msg->getArgument( 0 )->objectID;
+		Object *preferredTransport = (targetID != INVALID_ID) ? findObjectByID( targetID ) : nullptr;
+		if( preferredTransport == nullptr )
+			return true;
 
 		currentlySelectedGroup->releaseWeaponLockForGroup(LOCKED_TEMPORARILY);
 		currentlySelectedGroup->groupSmartLoad( preferredTransport, CMD_FROM_PLAYER );

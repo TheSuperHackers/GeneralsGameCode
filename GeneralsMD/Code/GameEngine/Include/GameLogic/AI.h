@@ -933,11 +933,9 @@ public:
 	// TheSuperHackers @feature Add Smart Load transport assignment and deterministic nearest-pair solver.
 	void groupSmartLoad( Object *preferredTransport, CommandSourceType cmdSource );	///< smart-load eligible members into nearest available friendly transports
 	static Bool isValidSmartLoadTransport( const Object *transport, const Player *player );
-	static Bool canUnitSmartLoadNearTransport( const Object *unit,
-																						 const Object *clickedTransport,
-																						 CommandSourceType cmdSource,
-																						 const ObjectID *excludeIDs = nullptr,
-																						 Int excludeCount = 0 );
+	static Bool canSelectionSmartLoadNearTransport( const std::vector<const Object *> &selectedUnits,
+																									const Object *clickedTransport,
+																									CommandSourceType cmdSource );
 
 	/// Candidate (unit, transport) assignment pair ordered deterministically by 2D distance ascending.
 	struct SmartLoadCandidatePair
