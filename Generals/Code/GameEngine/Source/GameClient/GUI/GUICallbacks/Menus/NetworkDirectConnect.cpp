@@ -60,6 +60,7 @@
 
 extern Bool LANbuttonPushed;
 extern Bool LANisShuttingDown;
+extern Bool LANSocketErrorDetected;
 
 static Bool isShuttingDown = false;
 static Bool buttonPushed = false;
@@ -253,25 +254,12 @@ void NetworkDirectConnectInit( WindowLayout *layout, void *userData )
 	LANbuttonPushed = false;
 	LANisShuttingDown = false;
 
-	Bool automatedStartup = FALSE;
-	UnsignedInt autoLocalIP = 0;
-#if defined(RTS_DEBUG)
-	if (NetworkAutoStart::isEnabled())
+	if (TheLAN == nullptr)
 	{
-		automatedStartup = TRUE;
-		autoLocalIP = NetworkAutoStart::getLocalAddress();
+		TheLAN = NEW LANAPI();
+		TheLAN->init();
 	}
-#endif
-
-	if (!automatedStartup)
-	{
-		if (TheLAN == nullptr)
-		{
-			TheLAN = NEW LANAPI();
-			TheLAN->init();
-		}
-		TheLAN->reset();
-	}
+	TheLAN->reset();
 
 	buttonPushed = false;
 	isShuttingDown = false;
@@ -309,6 +297,14 @@ void NetworkDirectConnectInit( WindowLayout *layout, void *userData )
 	PopulateRemoteIPComboBox();
 
 	UnicodeString ipstr;
+
+	UnsignedInt autoLocalIP = 0;
+#if defined(RTS_DEBUG)
+	if (NetworkAutoStart::isEnabled() && TheLAN != nullptr)
+	{
+		autoLocalIP = TheLAN->GetLocalIP();
+	}
+#endif
 
 	delete TheLAN;
 	TheLAN = nullptr;
@@ -349,16 +345,12 @@ void NetworkDirectConnectInit( WindowLayout *layout, void *userData )
 
 //			IP = IPlist->getIP();
 //		}
-		if (automatedStartup)
+		if (!TheLAN->init(IP))
 		{
 #if defined(RTS_DEBUG)
-			NetworkAutoStart::onLocalAddressSet(TheLAN->init(IP));
+			NetworkAutoStart::onLocalAddressSet(false);
 #endif
-		}
-		else
-		{
-			TheLAN->init();
-			TheLAN->SetLocalIP(IP);
+			LANSocketErrorDetected = TRUE;
 		}
 	}
 
@@ -419,9 +411,8 @@ void NetworkDirectConnectShutdown( WindowLayout *layout, void *userData )
 void NetworkDirectConnectUpdate( WindowLayout * layout, void *userData)
 {
 #if defined(RTS_DEBUG)
-	if (NetworkAutoStart::isEnabled() && TheLAN != nullptr)
+	if (NetworkAutoStart::isEnabled())
 	{
-		TheLAN->update();
 		NetworkAutoStart::updateDirectConnect();
 	}
 #endif
