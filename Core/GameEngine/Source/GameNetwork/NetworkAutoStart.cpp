@@ -338,7 +338,12 @@ void NetworkAutoStart::updateGameOptions()
 
 	if (s_startRequested)
 	{
-		return;
+		LANGameSlot *requestedHostSlot = game->getLANSlot(0);
+		if (requestedHostSlot != nullptr && requestedHostSlot->isAccepted())
+		{
+			return;
+		}
+		s_startRequested = false;
 	}
 
 	const MapMetaData *mapData = TheMapCache->findMap(game->getMap());
