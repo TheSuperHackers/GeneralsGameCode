@@ -369,11 +369,11 @@ Bool StartLANGame()
 			}
 		}
 		Int seconds = TheMultiplayerSettings->getStartCountdownTimerSeconds();
+		LANEnableStartButton(false);
 		if (seconds)
 			TheLAN->RequestGameStartTimer(seconds);
 		else
 			TheLAN->RequestGameStart();
-		LANEnableStartButton(false);
 		return true;
 	}
 	else
