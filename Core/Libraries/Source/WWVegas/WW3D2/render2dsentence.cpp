@@ -732,81 +732,85 @@ float FindStartingXPos( const WCHAR *text )
 //
 //	Get_Line
 //
-//	TheSuperHackers @refactor Finds where the line that starts at text ends, so drawing and
-//	measuring break lines in one place. Centered text is drawn by its own rules, which wrap a
-//	word earlier and center the line differently because they count each space between two
-//	words twice. Measuring always uses the non-centered rules.
-//
-//	wrapped tells the non-centered rules that the first character wrapped from the line before,
-//	so it is placed as it is: it is not checked again, nor read as a hot key marker.
+//	Finds where the line that starts at text ends and how wide it is. wrapped means that the
+//	first character wrapped from the line before, so it is not checked again nor read as a hot
+//	key marker.
 //
 ////////////////////////////////////////////////////////////////////////////////////
-void	Render2DSentenceClass::Get_Line (const WCHAR *text, bool centered, bool wrapped, LineStruct &line) const
+void	Render2DSentenceClass::Get_Line (const WCHAR *text, bool wrapped, LineStruct &line) const
 {
 	line.HasHotKey = false;
 
-	if (!centered)
+	int line_width = 0;
+	bool check = !wrapped;
+	while (true)
 	{
-		int line_width = 0;
-		bool check = !wrapped;
-		while (true)
+		const WCHAR *ch_text = text;
+		WCHAR ch = *text++;
+		if(check && ParseHotKey && (ch == L'&') && (*text != 0) && (*text > L' ') && (*text != L'\n'))
 		{
-			const WCHAR *ch_text = text;
-			WCHAR ch = *text++;
-			if(check && ParseHotKey && (ch == L'&') && (*text != 0) && (*text > L' ') && (*text != L'\n'))
-			{
-				ch_text = text;
-				ch = *text++;
+			ch_text = text;
+			ch = *text++;
+		}
+
+		if (ch == 0 || ch == L'\n') {
+			line.End = (ch == 0) ? ch_text : text;
+			line.Width = line_width;
+			line.IsLast = (ch == 0);
+			return;
+		}
+
+		int char_spacing = Font->Get_Char_Spacing (ch);
+		if (check) {
+			bool wrap = false;
+			if (ch == L' ') {
+				if (WrapWidth > 0) {
+
+					//
+					//	Find the length of the next word
+					//
+					const WCHAR *word	= text;
+					float word_width	= char_spacing;
+					while ((*word != 0) && (*word > L' ')) {
+						if(ParseHotKey && (*word == L'&') && (*word+1 != 0) && (*word+1 > L' ') && (*word+1 != L'\n'))
+							*word++;
+						word_width += Font->Get_Char_Spacing (*word++);
+					}
+
+					//
+					//	Should we wrap the next word?
+					//
+					wrap = ((line_width + word_width) >= WrapWidth);
+				}
+			} else {
+				wrap = ((useHardWordWrap) && ( WrapWidth != 0 ) &&((line_width + char_spacing) >= WrapWidth));
 			}
 
-			if (ch == 0 || ch == L'\n') {
-				line.End = (ch == 0) ? ch_text : text;
+			if (wrap) {
+				line.End = ch_text;
 				line.Width = line_width;
-				line.IsLast = (ch == 0);
+				line.IsLast = false;
 				return;
 			}
-
-			int char_spacing = Font->Get_Char_Spacing (ch);
-			if (check) {
-				bool wrap = false;
-				if (ch == L' ') {
-					if (WrapWidth > 0) {
-
-						//
-						//	Find the length of the next word
-						//
-						const WCHAR *word	= text;
-						float word_width	= char_spacing;
-						while ((*word != 0) && (*word > L' ')) {
-							if(ParseHotKey && (*word == L'&') && (*word+1 != 0) && (*word+1 > L' ') && (*word+1 != L'\n'))
-								*word++;
-							word_width += Font->Get_Char_Spacing (*word++);
-						}
-
-						//
-						//	Should we wrap the next word?
-						//
-						wrap = ((line_width + word_width) >= WrapWidth);
-					}
-				} else {
-					wrap = ((useHardWordWrap) && ( WrapWidth != 0 ) &&((line_width + char_spacing) >= WrapWidth));
-				}
-
-				if (wrap) {
-					line.End = ch_text;
-					line.Width = line_width;
-					line.IsLast = false;
-					return;
-				}
-			}
-			check = true;
-			line_width += char_spacing;
 		}
+		check = true;
+		line_width += char_spacing;
 	}
+}
 
-	//
-	//	The centered rules
-	//
+////////////////////////////////////////////////////////////////////////////////////
+//
+//	Get_Line_Centered
+//
+//	Finds where the line that starts at text ends when it is drawn centered, and how wide it is.
+//
+//	TheSuperHackers @info The centered rules count each space between two words twice. A centered
+//	line can therefore wrap a word earlier than Get_Line, and sits half a space per space left of
+//	the center. They are kept so that centered text is drawn as before.
+//
+////////////////////////////////////////////////////////////////////////////////////
+void	Render2DSentenceClass::Get_Line_Centered (const WCHAR *text, LineStruct &line) const
+{
 	bool end = false;
 	const WCHAR *word = text;
 	int word_width	= 0;
@@ -949,7 +953,7 @@ void	Render2DSentenceClass::Build_Sentence_Centered (const WCHAR *text, int *hkX
 	bool dontBlit = false;
 	do
 	{
-		Get_Line (text, true, false, line);
+		Get_Line_Centered (text, line);
 		//
 		// we now hold the length of the line and it's width lets set our cursor position to center it
 		//
@@ -1109,7 +1113,7 @@ Vector2	Render2DSentenceClass::Build_Sentence_Not_Centered (const WCHAR *text, i
 	float char_height = Font->Get_Char_Height ();
 
 	LineStruct line;
-	Get_Line (text, false, false, line);
+	Get_Line (text, false, line);
 
 	//
 	//	Loop over all the characters in the string
@@ -1167,11 +1171,11 @@ Vector2	Render2DSentenceClass::Build_Sentence_Not_Centered (const WCHAR *text, i
 				}
 				Cursor.X = 0;
 				Cursor.Y += char_height;
-				Get_Line (remaining_text, false, true, line);
+				Get_Line (remaining_text, true, line);
 			} else if (ch == L'\n') {
 				Cursor.X = 0;
 				Cursor.Y += char_height;
-				Get_Line (text, false, false, line);
+				Get_Line (text, false, line);
 			} else if (ch == 0) {
 				break;
 			}
