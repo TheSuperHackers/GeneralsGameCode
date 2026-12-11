@@ -1269,17 +1269,11 @@ Int ShroudTextureShader::set(Int stage)
 			yoffset = -(float)shroud->getDrawOriginY() + height;
 		}
 
-		offset.Init(	1.0f,	0.0f,	0.0f,	xoffset,
-							0.0f,	1.0f,	0.0f,	yoffset,
-							0.0f,	0.0f,	1.0f,	0.0f,
-							0.0f,	0.0f,	0.0f,	1.0f );
+		offset.Make_Translation(xoffset, yoffset, 0.0f);
 
 		width = 1.0f/(width*shroud->getTextureWidth());
 		height = 1.0f/(height*shroud->getTextureHeight());
-		scale.Init(	width,	0.0f,		0.0f,	0.0f,
-						0.0f,		height,	0.0f,	0.0f,
-						0.0f,		0.0f,		1.0f,	0.0f,
-						0.0f,		0.0f,		0.0f,	1.0f );
+		scale.Make_Scale(width, height, 1.0f);
 		curView = scale * (offset * inv);
 		Renderer::Set_Texture_Transform(stage, curView);
 	}
