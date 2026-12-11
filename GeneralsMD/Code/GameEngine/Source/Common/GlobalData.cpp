@@ -542,6 +542,9 @@ GlobalData* GlobalData::m_theOriginal = nullptr;
 	{ "ExtraLogging",								INI::parseBool,				nullptr,			offsetof( GlobalData, m_extraLogging ) },
 #endif
 
+	// TheSuperHackers @feature Allow configuring Smart Load transport search radius in GameData.ini.
+	{ "SmartLoadSearchRadius",	INI::parseReal,					nullptr,			offsetof( GlobalData, m_smartLoadSearchRadius ) },
+
 	{ nullptr,					nullptr,						nullptr,						0 }
 
 };
@@ -1064,6 +1067,7 @@ GlobalData::GlobalData()
 	m_clientRetaliationModeEnabled = TRUE; //On by default.
 	m_doubleClickAttackMove = FALSE;
 	m_smartLoadEnabled = TRUE; // TheSuperHackers @feature Enable Smart Load by default.
+	m_smartLoadSearchRadius = 400.0f; // TheSuperHackers @feature Default Smart Load search radius (world units).
 
 }
 

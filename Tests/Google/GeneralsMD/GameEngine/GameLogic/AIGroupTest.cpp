@@ -20,6 +20,7 @@
 #include <algorithm>
 #include <vector>
 
+#include "Common/GlobalData.h"
 #include "GameLogic/AI.h"
 
 namespace
@@ -93,6 +94,46 @@ TEST(AIGroupSmartLoad, TwentyUnitsAndThreeHumveesAssignsFifteenClosest)
 	}
 }
 
+TEST(AIGroupSmartLoad, TwentyUnitsAndFiveHumveesAssignsAllToNearestWithinCap)
+{
+	// 20 1-slot units near 5 transports (capacity 5 each = 25 total slots).
+	// All 20 units should be assigned and no transport should exceed 5.
+	std::vector<Int> unitSlotCosts( 20, 1 );
+	std::vector<Int> remainingSlots( 5, 5 );
+	const Real transportX[ 5 ] = { 0.0f, 40.0f, 80.0f, 120.0f, 160.0f };
+
+	std::vector<AIGroup::SmartLoadCandidatePair> pairs;
+	for( Int u = 0; u < 20; ++u )
+	{
+		Real ux = (Real)(u * 8);
+		for( Int t = 0; t < 5; ++t )
+		{
+			Real dx = ux - transportX[ t ];
+			pairs.push_back( makePair( u, t, dx * dx ) );
+		}
+	}
+
+	std::vector<Int> assigned = AIGroup::solveSmartLoadAssignments( unitSlotCosts, remainingSlots, pairs );
+	ASSERT_EQ( assigned.size(), 20u );
+
+	Int perTransport[ 5 ] = { 0, 0, 0, 0, 0 };
+	for( Int u = 0; u < 20; ++u )
+	{
+		ASSERT_GE( assigned[ u ], 0 );
+		ASSERT_LT( assigned[ u ], 5 );
+		++perTransport[ assigned[ u ] ];
+	}
+
+	Int totalRemaining = 0;
+	for( Int t = 0; t < 5; ++t )
+	{
+		EXPECT_LE( perTransport[ t ], 5 );
+		EXPECT_EQ( remainingSlots[ t ], 5 - perTransport[ t ] );
+		totalRemaining += remainingSlots[ t ];
+	}
+	EXPECT_EQ( totalRemaining, 5 );
+}
+
 TEST(AIGroupSmartLoad, RespectsPartiallyFilledTransportsAndOverflowsToNextNearest)
 {
 	// 6 1-slot units all closest to transport 0, which only has 2 slots remaining.
@@ -150,9 +191,9 @@ TEST(AIGroupSmartLoad, MultiSlotUnitsDoNotOverfillTransport)
 	EXPECT_EQ( remainingSlots[ 0 ], 1 );
 }
 
-TEST(AIGroupSmartLoad, TieBreakingIsDeterministicRegardlessOfPairOrder)
+TEST(AIGroupSmartLoad, TieBreakingByUnitIDAndTransportIDIsDeterministic)
 {
-	// Two units at identical distance from a 1-slot transport: lower unitID must always win.
+	// 1) Equal distance between two units for 1-slot transport -> lower unitID wins.
 	std::vector<Int> unitSlotCosts( 2, 1 );
 	std::vector<Int> slotsForward( 1, 1 );
 	std::vector<Int> slotsReverse( 1, 1 );
@@ -171,30 +212,131 @@ TEST(AIGroupSmartLoad, TieBreakingIsDeterministicRegardlessOfPairOrder)
 	EXPECT_EQ( resForward, resReverse );
 	EXPECT_EQ( resForward[ 0 ], 0 );
 	EXPECT_EQ( resForward[ 1 ], -1 );
+
+	// 2) Equal distance and same unitID across two transports -> lower transportID wins.
+	std::vector<Int> oneUnitCost( 1, 1 );
+	std::vector<Int> twoTransSlotsF( 2, 5 );
+	std::vector<Int> twoTransSlotsR( 2, 5 );
+
+	std::vector<AIGroup::SmartLoadCandidatePair> transForward;
+	transForward.push_back( makePair( 0, 0, 250.0f ) );
+	transForward.push_back( makePair( 0, 1, 250.0f ) );
+
+	std::vector<AIGroup::SmartLoadCandidatePair> transReverse;
+	transReverse.push_back( makePair( 0, 1, 250.0f ) );
+	transReverse.push_back( makePair( 0, 0, 250.0f ) );
+
+	std::vector<Int> tResF = AIGroup::solveSmartLoadAssignments( oneUnitCost, twoTransSlotsF, transForward );
+	std::vector<Int> tResR = AIGroup::solveSmartLoadAssignments( oneUnitCost, twoTransSlotsR, transReverse );
+
+	EXPECT_EQ( tResF, tResR );
+	EXPECT_EQ( tResF[ 0 ], 0 );
+	EXPECT_EQ( twoTransSlotsF[ 0 ], 4 );
+	EXPECT_EQ( twoTransSlotsF[ 1 ], 5 );
 }
 
-TEST(AIGroupSmartLoad, RangeCheckRespects400UnitRadiusAndClickedCluster)
+TEST(AIGroupSmartLoad, SolverHandlesEmptyInvalidIndicesAndZeroSlotCostsSafely)
 {
-	const Real maxRangeSq = 400.0f * 400.0f;
+	// Empty pairs returns all -1 without modifying remainingSlots.
+	std::vector<Int> costs( 2, 1 );
+	std::vector<Int> slots( 1, 5 );
+	std::vector<AIGroup::SmartLoadCandidatePair> emptyPairs;
+	std::vector<Int> emptyRes = AIGroup::solveSmartLoadAssignments( costs, slots, emptyPairs );
+	ASSERT_EQ( emptyRes.size(), 2u );
+	EXPECT_EQ( emptyRes[ 0 ], -1 );
+	EXPECT_EQ( emptyRes[ 1 ], -1 );
+	EXPECT_EQ( slots[ 0 ], 5 );
+
+	// Out-of-bounds indices and zero/negative slot costs are safely skipped.
+	std::vector<Int> mixedCosts;
+	mixedCosts.push_back( 0 );   // invalid 0-slot unit
+	mixedCosts.push_back( -1 );  // invalid negative-slot unit
+	mixedCosts.push_back( 1 );   // valid unit
+
+	std::vector<Int> singleSlot( 1, 1 );
+	std::vector<AIGroup::SmartLoadCandidatePair> badAndGoodPairs;
+	badAndGoodPairs.push_back( makePair( -1, 0, 1.0f ) );   // unitIndex < 0
+	badAndGoodPairs.push_back( makePair( 99, 0, 2.0f ) );   // unitIndex >= size
+	badAndGoodPairs.push_back( makePair( 2, -1, 3.0f ) );   // transportIndex < 0
+	badAndGoodPairs.push_back( makePair( 2, 99, 4.0f ) );   // transportIndex >= size
+	badAndGoodPairs.push_back( makePair( 0, 0, 5.0f ) );    // slotCost == 0
+	badAndGoodPairs.push_back( makePair( 1, 0, 6.0f ) );    // slotCost < 0
+	badAndGoodPairs.push_back( makePair( 2, 0, 10.0f ) );   // valid pair
+
+	std::vector<Int> res = AIGroup::solveSmartLoadAssignments( mixedCosts, singleSlot, badAndGoodPairs );
+	ASSERT_EQ( res.size(), 3u );
+	EXPECT_EQ( res[ 0 ], -1 );
+	EXPECT_EQ( res[ 1 ], -1 );
+	EXPECT_EQ( res[ 2 ], 0 );
+	EXPECT_EQ( singleSlot[ 0 ], 0 );
+}
+
+TEST(AIGroupSmartLoad, SearchRadiusUsesConfiguredGlobalDataOrDefault)
+{
+	// Without GlobalData initialized, falls back to the default search radius.
+	EXPECT_GT( AIGroup::getSmartLoadSearchRadius(), 0.0f );
+
+	// Temporarily point TheWritableGlobalData at a local instance to verify INI-configured overrides.
+	GlobalData *previousGlobalData = TheWritableGlobalData;
+	GlobalData testGlobalData;
+	TheWritableGlobalData = &testGlobalData;
+
+	// Default initialized value matches GameData.ini default.
+	EXPECT_FLOAT_EQ( AIGroup::getSmartLoadSearchRadius(), testGlobalData.m_smartLoadSearchRadius );
+
+	// Custom positive value from GameData.ini is respected.
+	testGlobalData.m_smartLoadSearchRadius = 250.0f;
+	EXPECT_FLOAT_EQ( AIGroup::getSmartLoadSearchRadius(), 250.0f );
+
+	testGlobalData.m_smartLoadSearchRadius = 750.0f;
+	EXPECT_FLOAT_EQ( AIGroup::getSmartLoadSearchRadius(), 750.0f );
+
+	// Non-positive values fall back safely to the positive default.
+	testGlobalData.m_smartLoadSearchRadius = 0.0f;
+	EXPECT_GT( AIGroup::getSmartLoadSearchRadius(), 0.0f );
+	testGlobalData.m_smartLoadSearchRadius = -50.0f;
+	EXPECT_GT( AIGroup::getSmartLoadSearchRadius(), 0.0f );
+
+	TheWritableGlobalData = previousGlobalData;
+}
+
+TEST(AIGroupSmartLoad, RangeCheckRespectsConfiguredSearchRadiusAndClickedCluster)
+{
+	const Real radius = 250.0f;
+	const Real maxRangeSq = radius * radius;
 	const Coord3D unitPos = makePos( 0.0f, 0.0f );
 	const Coord3D nearUnitTrans = makePos( 20.0f, 0.0f );
+	const Coord3D exactUnitBoundary = makePos( radius, 0.0f );
+	const Coord3D justOutsideUnit = makePos( radius + 0.5f, 0.0f );
 	const Coord3D clickedFarTrans = makePos( 1000.0f, 0.0f );
-	const Coord3D clusteredNearClicked = makePos( 1150.0f, 0.0f );
-	const Coord3D unrelatedFar = makePos( 1600.0f, 0.0f );
+	const Coord3D clusteredNearClicked = makePos( 1000.0f + radius * 0.5f, 0.0f );
+	const Coord3D exactClickedBoundary = makePos( 1000.0f + radius, 0.0f );
+	const Coord3D justOutsideClicked = makePos( 1000.0f + radius + 0.5f, 0.0f );
 
-	// No preferred target: within 400 units of unit -> allowed; beyond 400 -> rejected.
+	// No preferred target: check relative to unitPos (inclusive at configured radius).
 	EXPECT_TRUE( AIGroup::isTransportInSmartLoadRange( unitPos, nearUnitTrans, nullptr, FALSE, maxRangeSq ) );
-	EXPECT_FALSE( AIGroup::isTransportInSmartLoadRange( unitPos, clickedFarTrans, nullptr, FALSE, maxRangeSq ) );
+	EXPECT_TRUE( AIGroup::isTransportInSmartLoadRange( unitPos, exactUnitBoundary, nullptr, FALSE, maxRangeSq ) );
+	EXPECT_FALSE( AIGroup::isTransportInSmartLoadRange( unitPos, justOutsideUnit, nullptr, FALSE, maxRangeSq ) );
 
-	// Explicitly clicked transport at 1000 units -> allowed.
+	// Explicitly clicked transport at 1000 units -> always allowed.
 	EXPECT_TRUE( AIGroup::isTransportInSmartLoadRange( unitPos, clickedFarTrans, &clickedFarTrans, TRUE, maxRangeSq ) );
 
-	// Secondary transport clustered 150 units from the clicked transport -> allowed.
+	// Secondary transports within configured radius of clicked transport (inclusive) -> allowed.
 	EXPECT_TRUE( AIGroup::isTransportInSmartLoadRange( unitPos, clusteredNearClicked, &clickedFarTrans, FALSE, maxRangeSq ) );
+	EXPECT_TRUE( AIGroup::isTransportInSmartLoadRange( unitPos, exactClickedBoundary, &clickedFarTrans, FALSE, maxRangeSq ) );
+	EXPECT_FALSE( AIGroup::isTransportInSmartLoadRange( unitPos, justOutsideClicked, &clickedFarTrans, FALSE, maxRangeSq ) );
 
 	// Transport right next to the unit (x=20) is NOT eligible when player clicked a transport at x=1000.
 	EXPECT_FALSE( AIGroup::isTransportInSmartLoadRange( unitPos, nearUnitTrans, &clickedFarTrans, FALSE, maxRangeSq ) );
+}
 
-	// Unrelated transport 600 units from clicked transport -> rejected.
-	EXPECT_FALSE( AIGroup::isTransportInSmartLoadRange( unitPos, unrelatedFar, &clickedFarTrans, FALSE, maxRangeSq ) );
+TEST(AIGroupSmartLoad, NullAndEmptyGuardsReturnFalse)
+{
+	EXPECT_FALSE( AIGroup::isValidSmartLoadTransport( nullptr, nullptr ) );
+
+	std::vector<const Object *> emptyUnits;
+	EXPECT_FALSE( AIGroup::canSelectionSmartLoadNearTransport( emptyUnits, nullptr, CMD_FROM_PLAYER ) );
+
+	std::vector<const Object *> nullUnits( 2, nullptr );
+	EXPECT_FALSE( AIGroup::canSelectionSmartLoadNearTransport( nullUnits, nullptr, CMD_FROM_PLAYER ) );
 }

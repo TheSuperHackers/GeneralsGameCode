@@ -956,6 +956,9 @@ public:
 		}
 	};
 
+	/// Returns the configured Smart Load search radius from GameData.ini (falling back to the default).
+	static Real getSmartLoadSearchRadius();
+
 	/// Checks whether a transport lies within the Smart Load range of a unit or the clicked transport.
 	static Bool isTransportInSmartLoadRange( const Coord3D &unitPos,
 																					 const Coord3D &transPos,
