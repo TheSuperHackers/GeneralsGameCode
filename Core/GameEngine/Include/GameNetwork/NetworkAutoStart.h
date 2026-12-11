@@ -43,7 +43,7 @@ public:
 		ROLE_JOIN,
 	};
 
-	static Bool setMode(const AsciiString &mode);
+	static Bool setMode(const AsciiString& mode);
 	static Bool setHost(Int expectedPlayers);
 	static Bool setJoin(AsciiString hostAddress);
 	static Bool setLocalAddress(AsciiString localAddress);
@@ -73,7 +73,7 @@ public:
 private:
 	static Bool validateConfiguration();
 	static Bool checkTimeout();
-	static void fail(const char *message);
+	static void fail(const char* message);
 };
 
 #endif

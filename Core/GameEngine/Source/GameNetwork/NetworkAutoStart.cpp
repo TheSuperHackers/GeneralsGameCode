@@ -31,7 +31,8 @@
 
 namespace
 {
-enum {
+enum
+{
 	DefaultStartupTimeoutMilliseconds = 30000,
 	ActionRetryMilliseconds = 1000,
 	MillisecondsPerSecond = 1000,
@@ -57,7 +58,7 @@ Bool s_failed = false;
 
 } // namespace
 
-Bool NetworkAutoStart::setMode(const AsciiString &mode)
+Bool NetworkAutoStart::setMode(const AsciiString& mode)
 {
 	s_hasArguments = true;
 	if (mode.compareNoCase("direct") == 0)
@@ -265,7 +266,7 @@ Bool NetworkAutoStart::checkTimeout()
 	return false;
 }
 
-void NetworkAutoStart::fail(const char *message)
+void NetworkAutoStart::fail(const char* message)
 {
 	if (s_failed)
 	{
