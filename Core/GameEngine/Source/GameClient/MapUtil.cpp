@@ -724,7 +724,7 @@ Bool WouldMapTransfer( const AsciiString& mapName )
 	return mapName.startsWithNoCase(TheMapCache->getUserMapDir());
 }
 
-Bool CanTransferMap(const AsciiString &mapName)
+Bool CanTransferMap(const AsciiString& mapName)
 {
 	const MapMetaData *mapData = TheMapCache->findMap(mapName);
 	if (mapData != nullptr)

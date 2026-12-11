@@ -522,14 +522,14 @@ Int parseYRes(char *args[], int num)
 }
 
 #if defined(RTS_DEBUG)
-static Bool parseNonNegativeInt(const char *text, Int &result)
+static Bool parseNonNegativeInt(const char* text, Int& result)
 {
 	if (text == nullptr || *text < '0' || *text > '9')
 	{
 		return false;
 	}
 
-	char *end;
+	char* end;
 	errno = 0;
 	const long value = strtol(text, &end, 10);
 	if (errno == ERANGE || *end != '\0')
