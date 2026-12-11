@@ -1234,55 +1234,45 @@ void Drawable::updateDrawable(Real timeScale)
 	{
 		// TheSuperHackers @tweak Don't apply tint status changes while unit is flashing.
 
-		//Lets figure out whether we should be changing colors right about now
-		// we'll use an ifelseif ladder since we are scanning bits
-		if( m_prevTintStatus != m_tintStatus )// edge test
+		// Lets figure out whether we should be changing colors right about now
+		// we'll use an if-else-if ladder since we are scanning bits
+		if (m_prevTintStatus != m_tintStatus) // edge test
 		{
-			if ( testTintStatus( TINT_STATUS_DISABLED ) )
+			if (m_colorTintEnvelope == nullptr)
 			{
-				if (m_colorTintEnvelope == nullptr)
-					m_colorTintEnvelope = newInstance(TintEnvelope);
-				m_colorTintEnvelope->play( &DARK_GRAY_DISABLED_COLOR, 30, 30, SUSTAIN_INDEFINITELY);
+				m_colorTintEnvelope = newInstance(TintEnvelope);
 			}
-			else if( testTintStatus(TINT_STATUS_GAINING_SUBDUAL_DAMAGE) )
-			{
-				// Disabled has precedence, so it goes first
-				if (m_colorTintEnvelope == nullptr)
-					m_colorTintEnvelope = newInstance(TintEnvelope);
-				m_colorTintEnvelope->play( &SUBDUAL_DAMAGE_COLOR, 150, 150, SUSTAIN_INDEFINITELY);
-			}
-			else if( testTintStatus(TINT_STATUS_FRENZY) )
-			{
-				// Disabled has precedence, so it goes first
-				if (m_colorTintEnvelope == nullptr)
-					m_colorTintEnvelope = newInstance(TintEnvelope);
 
-				m_colorTintEnvelope->play( isKindOf( KINDOF_INFANTRY) ? &FRENZY_COLOR_INFANTRY:&FRENZY_COLOR, 30, 30, SUSTAIN_INDEFINITELY);
-
+			// check status in order of priority, starting with disabled
+			if (testTintStatus(TINT_STATUS_DISABLED))
+			{
+				m_colorTintEnvelope->play(&DARK_GRAY_DISABLED_COLOR, 30, 30, SUSTAIN_INDEFINITELY);
 			}
-	//		else if ( testTintStatus( TINT_STATUS_POISONED) )
-	//		{
-	//			if (m_colorTintEnvelope == nullptr)
-	//				m_colorTintEnvelope = newInstance(TintEnvelope);
-	//			m_colorTintEnvelope->play( &SICKLY_GREEN_POISONED_COLOR, 30, 30, SUSTAIN_INDEFINITELY);
-	//		}
-	//		else if ( testTintStatus( TINT_STATUS_IRRADIATED) )
-	//		{
-	//			if (m_colorTintEnvelope == nullptr)
-	//				m_colorTintEnvelope = newInstance(TintEnvelope);
-	//			m_colorTintEnvelope->play( &RED_IRRADIATED_COLOR, 30, 30, SUSTAIN_INDEFINITELY);
-	//		}
+			else if (testTintStatus(TINT_STATUS_GAINING_SUBDUAL_DAMAGE))
+			{
+				m_colorTintEnvelope->play(&SUBDUAL_DAMAGE_COLOR, 150, 150, SUSTAIN_INDEFINITELY);
+			}
+			else if (testTintStatus(TINT_STATUS_FRENZY))
+			{
+				m_colorTintEnvelope->play(isKindOf(KINDOF_INFANTRY) ? &FRENZY_COLOR_INFANTRY : &FRENZY_COLOR, 30, 30, SUSTAIN_INDEFINITELY);
+			}
+			//else if (testTintStatus(TINT_STATUS_POISONED))
+			//{
+			//	m_colorTintEnvelope->play(&SICKLY_GREEN_POISONED_COLOR, 30, 30, SUSTAIN_INDEFINITELY);
+			//}
+			//else if (testTintStatus(TINT_STATUS_IRRADIATED))
+			//{
+			//	m_colorTintEnvelope->play(&RED_IRRADIATED_COLOR, 30, 30, SUSTAIN_INDEFINITELY);
+			//}
 			else
 			{
-				// NO TINTING SHOULD BE PRESENT
-				if (m_colorTintEnvelope == nullptr)
-					m_colorTintEnvelope = newInstance(TintEnvelope);
+				DEBUG_ASSERTCRASH(testTintStatus(static_cast<TintStatus>(TINT_STATUS_POISONED | TINT_STATUS_IRRADIATED)) ||
+					m_tintStatus == 0, ("Tint status has unexpected value."));
 				m_colorTintEnvelope->release(); // head on back to normal, now
 			}
 
+			m_prevTintStatus = m_tintStatus; // for next frame
 		}
-
-		m_prevTintStatus = m_tintStatus;//for next frame
 	}
 
 	if ( obj )
