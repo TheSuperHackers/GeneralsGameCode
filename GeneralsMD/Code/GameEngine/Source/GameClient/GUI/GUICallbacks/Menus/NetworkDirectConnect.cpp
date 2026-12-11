@@ -410,9 +410,8 @@ void NetworkDirectConnectShutdown( WindowLayout *layout, void *userData )
 void NetworkDirectConnectUpdate( WindowLayout * layout, void *userData)
 {
 #if defined(RTS_DEBUG)
-	if (NetworkAutoStart::isEnabled() && TheLAN != nullptr)
+	if (NetworkAutoStart::isEnabled())
 	{
-		TheLAN->update();
 		NetworkAutoStart::updateDirectConnect();
 	}
 #endif
