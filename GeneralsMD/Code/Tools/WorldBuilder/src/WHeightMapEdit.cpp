@@ -1114,10 +1114,12 @@ Bool WorldHeightMapEdit::findOrCreateBlendTiles(TBlendTileInfo *pBlendInfo1, TBl
 		return false;
 	}
 	Int numNewTiles = 0;
-	if (findBlendTile(pBlendInfo1) < 0)
-		numNewTiles++;
-	if (findBlendTile(pBlendInfo2) < 0)
-		numNewTiles++;
+	if (findBlendTile(pBlendInfo1) < 0) {
+		++numNewTiles;
+	}
+	if (findBlendTile(pBlendInfo2) < 0) {
+		++numNewTiles;
+	}
 	if (m_numBlendedTiles + numNewTiles > NUM_BLEND_TILES) {
 		m_warnTooManyBlend = true;
 		return false;  // out of new tiles
@@ -1215,7 +1217,9 @@ void WorldHeightMapEdit::blendSpecificTiles(Int xIndex, Int yIndex, Int srcXInde
 		TBlendTileInfo tempBlendTileInfo=*baseBlendInfo;
 		tempBlendTileInfo.inverted |= FLIPPED_MASK;
 		// TheSuperHackers @bugfix Get both tiles or none, so the base layer never gets an invalid tile when the table is full.
-		findOrCreateBlendTiles(&blendInfo, &tempBlendTileInfo, &newNdx, &newBaseNdx);
+		if (!findOrCreateBlendTiles(&blendInfo, &tempBlendTileInfo, &newNdx, &newBaseNdx)) {
+			return;
+		}
 	}
 	else
 		newNdx = findOrCreateBlendTile(&blendInfo);
