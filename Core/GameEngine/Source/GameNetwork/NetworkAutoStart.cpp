@@ -93,8 +93,8 @@ Bool NetworkAutoStart::setJoin(AsciiString hostAddress)
 		return false;
 	}
 
-	UnsignedInt resolvedAddress = 0;
-	if (!ParseIPv4Address(hostAddress, resolvedAddress))
+	const UnsignedInt resolvedAddress = ResolveIP(hostAddress);
+	if (resolvedAddress == 0 || resolvedAddress == INADDR_NONE)
 	{
 		return false;
 	}
@@ -113,7 +113,14 @@ Bool NetworkAutoStart::setLocalAddress(AsciiString localAddress)
 		return false;
 	}
 
-	return ParseIPv4Address(localAddress, s_localAddress);
+	const UnsignedInt resolvedAddress = ResolveIP(localAddress);
+	if (resolvedAddress == 0 || resolvedAddress == INADDR_NONE)
+	{
+		return false;
+	}
+
+	s_localAddress = resolvedAddress;
+	return true;
 }
 
 Bool NetworkAutoStart::setPlayerName(AsciiString playerName)
