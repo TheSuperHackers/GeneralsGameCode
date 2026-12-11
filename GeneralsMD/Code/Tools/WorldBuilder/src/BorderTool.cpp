@@ -162,6 +162,6 @@ void BorderTool::mouseUp(TTrackingMode m, CPoint viewPt, WbView* pView, CWorldBu
 
 	if (m_addingNewBorder) {
 		m_addingNewBorder = false;
-		m_newBorderCreated = false;
+		// Do the undoable on the last border
 	}
 }
