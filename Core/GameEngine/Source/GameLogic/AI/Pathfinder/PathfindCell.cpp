@@ -23,6 +23,8 @@
 #include "GameLogic/Pathfinder/PathfindConstants.h"
 #include "GameLogic/Module/BodyModule.h"
 
+#include <Utility/algorithm_adapter.h>
+
 /**
  * Constructor
  */
@@ -862,7 +864,7 @@ static UnsignedInt octileDistance(const PathfindCell *start, const PathfindCell 
 	const Int dx = abs(start->getXIndex() - finish->getXIndex());
 	const Int dy = abs(start->getYIndex() - finish->getYIndex());
 
-	return COST_ORTHOGONAL * max(dx, dy) + (COST_DIAGONAL - COST_ORTHOGONAL) * min(dx, dy);
+	return COST_ORTHOGONAL * std::max(dy, dx) + (COST_DIAGONAL - COST_ORTHOGONAL) * std::min(dy, dx);
 }
 
 UnsignedInt PathfindCell::costToGoal( PathfindCell *goal )

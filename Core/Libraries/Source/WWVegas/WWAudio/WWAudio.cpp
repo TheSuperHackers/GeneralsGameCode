@@ -54,6 +54,8 @@
 #include "WWDebug/wwprofile.h"
 #include "MilesLoader.h"
 
+#include <Utility/algorithm_adapter.h>
+
 
 #ifdef G_CODE_BASE
 #include "../WWLib/argv.h"
@@ -1759,8 +1761,8 @@ void
 WWAudioClass::Set_Sound_Effects_Volume (float volume)
 {
 	m_SoundVolume = volume;
-	m_SoundVolume = min (1.0F, m_SoundVolume);
-	m_SoundVolume = max (0.0F, m_SoundVolume);
+	m_SoundVolume = std::min (m_SoundVolume, 1.0F);
+	m_SoundVolume = std::max (m_SoundVolume, 0.0F);
 
 	// Update all the currently playing 'Sound Effects' to
 	// reflect this new volume
@@ -1782,8 +1784,8 @@ void
 WWAudioClass::Set_Music_Volume (float volume)
 {
 	m_MusicVolume = volume;
-	m_MusicVolume = min (1.0F, m_MusicVolume);
-	m_MusicVolume = max (0.0F, m_MusicVolume);
+	m_MusicVolume = std::min (m_MusicVolume, 1.0F);
+	m_MusicVolume = std::max (m_MusicVolume, 0.0F);
 
 	// Update all currently playing music to
 	// reflect this new volume

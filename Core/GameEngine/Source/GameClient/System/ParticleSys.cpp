@@ -51,6 +51,8 @@
 #include "GameLogic/Object.h"
 #include "GameLogic/TerrainLogic.h"
 
+#include <Utility/algorithm_adapter.h>
+
 
 //------------------------------------------------------------------------------ Performance Timers
 //#include "Common/PerfMetrics.h"
@@ -2039,7 +2041,7 @@ const ParticleInfo *ParticleSystem::generateParticleInfo( Int particleNum, Int p
 	info.m_size += m_accumulatedSizeBonus;
 	m_accumulatedSizeBonus += m_startSizeRate.getValue();
 	if( m_accumulatedSizeBonus )
-		m_accumulatedSizeBonus = min( m_accumulatedSizeBonus, (float)MAX_SIZE_BONUS );
+		m_accumulatedSizeBonus = std::min( (float)MAX_SIZE_BONUS, m_accumulatedSizeBonus );
 
 	for( int i=0; i<MAX_KEYFRAMES; i++ )
 	{

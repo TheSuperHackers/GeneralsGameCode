@@ -48,6 +48,8 @@
 #include "GameLogic/Weapon.h"
 #include <Utility/erase_adapter.h>
 
+#include <Utility/algorithm_adapter.h>
+
 const Real BIGNUM = 99999.0f;
 
 

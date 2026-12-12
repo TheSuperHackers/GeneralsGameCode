@@ -48,6 +48,8 @@
 #include "WW3D2/dx8wrapper.h"
 #include "WWMath/matrix3.h"
 
+#include <Utility/algorithm_adapter.h>
+
 #ifdef RTS_DEBUG
 #define new DEBUG_NEW
 #undef THIS_FILE
@@ -250,7 +252,7 @@ CGraphicView::InitializeGraphicView ()
 		// the display (kinda like a game loop iterator)
 		TIMECAPS caps = { 0 };
 		::timeGetDevCaps (&caps, sizeof (TIMECAPS));
-		UINT freq = max (caps.wPeriodMin, 16U);
+		UINT freq = std::max (16U, caps.wPeriodMin);
 		m_TimerID = (UINT)::timeSetEvent (freq,
 													 freq,
 													 fnTimerCallback,
@@ -1134,16 +1136,16 @@ CGraphicView::Reset_Camera_To_Display_Emitter (ParticleEmitterClass &emitter)
 	distance.Z = fabs (distance.Z);
 
 	// Determine what the maximum distance convered in a single direction is
-	float max_dist = max (distance.X, distance.Y);
-	max_dist = max (max_dist, distance.Z);
-	max_dist = max (max_dist, distance_maxima.X);
-	max_dist = max (max_dist, distance_maxima.Y);
-	max_dist = max (max_dist, distance_maxima.Z);
+	float max_dist = std::max (distance.Y, distance.X);
+	max_dist = std::max (distance.Z, max_dist);
+	max_dist = std::max (distance_maxima.X, max_dist);
+	max_dist = std::max (distance_maxima.Y, max_dist);
+	max_dist = std::max (distance_maxima.Z, max_dist);
 
 	Vector3 center = distance / 2.00F;
-	center.X = max (center.X, distance_maxima.X / 2.00F);
-	center.Y = max (center.Y, distance_maxima.Y / 2.00F);
-	center.Z = max (center.Z, distance_maxima.Z / 2.00F);
+	center.X = std::max (distance_maxima.X / 2.00F, center.X);
+	center.Y = std::max (distance_maxima.Y / 2.00F, center.Y);
+	center.Z = std::max (distance_maxima.Z / 2.00F, center.Z);
 
 	if (use_vel_rand) {
 		center.Set (0, 0, 0);
@@ -1153,7 +1155,7 @@ CGraphicView::Reset_Camera_To_Display_Emitter (ParticleEmitterClass &emitter)
 	// that should provide a good viewing distance for the emitter.
 	SphereClass sphere;
 	sphere.Center = center;
-	sphere.Radius = max (emitter.Get_Particle_Size () * 5, (max_dist * 3.0F) / 5.0F);
+	sphere.Radius = std::max ((max_dist * 3.0F) / 5.0F, emitter.Get_Particle_Size () * 5);
 
 	// View this sphere
 	Reset_Camera_To_Display_Sphere (sphere);
@@ -1206,7 +1208,7 @@ CGraphicView::Reset_Camera_To_Display_Sphere (SphereClass &sphere)
 	}
 
 	float max_dist = m_CameraDistance * 60.0F;
-	float min_dist = max (0.2F, minZoomAdjust / 2);
+	float min_dist = std::max (minZoomAdjust / 2, 0.2F);
 
 	// Set the clipping planes so objects are clipped correctly
 	if (doc->Are_Clip_Planes_Manual () == false) {

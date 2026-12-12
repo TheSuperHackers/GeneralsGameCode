@@ -93,6 +93,8 @@
 
 #include "Common/UnitTimings.h" //Contains the DO_UNIT_TIMINGS define jba.
 
+#include <Utility/algorithm_adapter.h>
+
 
 
 // ------------------------------------------------------------------------------------------------
@@ -934,7 +936,7 @@ void InGameUI::validate()
 		m_messageDelayMS = 7500;
 	}
 #endif
-	m_messageDelayMS = max(0, m_messageDelayMS);
+	m_messageDelayMS = std::max(m_messageDelayMS, 0);
 }
 
 //-------------------------------------------------------------------------------------------------

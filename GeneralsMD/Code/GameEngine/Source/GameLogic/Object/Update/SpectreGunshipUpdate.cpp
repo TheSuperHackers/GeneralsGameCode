@@ -63,6 +63,8 @@
 #include "GameLogic/Module/AIUpdate.h"
 #include "GameLogic/Module/ContainModule.h"
 
+#include <Utility/algorithm_adapter.h>
+
 
 
 
@@ -419,7 +421,7 @@ UpdateSleepTime SpectreGunshipUpdate::update()
 
         // declination intersects line [p][a], given an attack slope of n1/n2
         Coord3D declination;
-        Real n1 = min( ORBIT_INSERTION_SLOPE_MAX, max(ORBIT_INSERTION_SLOPE_MIN, data->m_orbitInsertionSlope) );
+        Real n1 = std::min( std::max(data->m_orbitInsertionSlope, ORBIT_INSERTION_SLOPE_MIN), ORBIT_INSERTION_SLOPE_MAX );
         Real n2 = ONE - n1;
         declination.z = zero;
         declination.x = ( perigee.x * n1 ) + ( apogee.x * n2 );

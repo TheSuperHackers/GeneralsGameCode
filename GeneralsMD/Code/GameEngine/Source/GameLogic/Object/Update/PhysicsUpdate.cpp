@@ -69,6 +69,8 @@ const Real STUN_RELIEF_EPSILON = 0.5f;
 
 #include "Common/CRCDebug.h"
 
+#include <Utility/algorithm_adapter.h>
+
 const Int MOTIVE_FRAMES = LOGICFRAMES_PER_SECOND / 3;
 
 #define SLEEPY_PHYSICS
@@ -362,7 +364,7 @@ void PhysicsBehavior::applyForce( const Coord3D *force )
 void PhysicsBehavior::applyShock( const Coord3D *force )
 {
 	Coord3D resistedForce = *force;
-	resistedForce.scale( 1.0f - min( 1.0f, max( 0.0f, getPhysicsBehaviorModuleData()->m_shockResistance ) ) );
+	resistedForce.scale( 1.0f - std::min( std::max( getPhysicsBehaviorModuleData()->m_shockResistance, 0.0f ), 1.0f ) );
 
 	// Apply the processed shock force to the object
 	applyForce(&resistedForce);

@@ -55,6 +55,8 @@
 #include "GameClient/GadgetTabControl.h"
 #include "GameClient/Gadget.h"
 
+#include <Utility/algorithm_adapter.h>
+
 // DEFINES ////////////////////////////////////////////////////////////////////
 
 // PRIVATE TYPES //////////////////////////////////////////////////////////////
@@ -334,8 +336,8 @@ static LRESULT CALLBACK tabControlPropertiesCallback( HWND hWndDialog,
 							tabData->tabEdge = TP_BOTTOM_SIDE;
 
 						//safeties
-						tabData->tabCount = max( tabData->tabCount, 1 );
-						tabData->tabCount = min( tabData->tabCount, (Int)NUM_TAB_PANES );
+						tabData->tabCount = std::max( 1, tabData->tabCount );
+						tabData->tabCount = std::min( (Int)NUM_TAB_PANES, tabData->tabCount );
 
 						GadgetTabControlComputeTabRegion( tabControl );
 						GadgetTabControlResizeSubPanes( tabControl );

@@ -39,6 +39,8 @@
 #include "WWDebug/wwmemlog.h"
 #include "dx8wrapper.h"
 
+#include <Utility/algorithm_adapter.h>
+
 
 ////////////////////////////////////////////////////////////////////////////////////
 //	Local constants
@@ -495,10 +497,10 @@ Render2DSentenceClass::Draw_Sentence (uint32 color)
 				//	Clip the polygons to the specified area
 				//
 				RectClass clipped_rect;
-				clipped_rect.Left		= max (screen_rect.Left, ClipRect.Left);
-				clipped_rect.Right	= min (screen_rect.Right, ClipRect.Right);
-				clipped_rect.Top		= max (screen_rect.Top, ClipRect.Top);
-				clipped_rect.Bottom	= min (screen_rect.Bottom, ClipRect.Bottom);
+				clipped_rect.Left		= std::max (ClipRect.Left, screen_rect.Left);
+				clipped_rect.Right	= std::min (ClipRect.Right, screen_rect.Right);
+				clipped_rect.Top		= std::max (ClipRect.Top, screen_rect.Top);
+				clipped_rect.Bottom	= std::min (ClipRect.Bottom, screen_rect.Bottom);
 
 				//
 				//	Clip the texture to the specified area
@@ -619,7 +621,7 @@ Render2DSentenceClass::Allocate_New_Surface (const WCHAR *text, bool justCalcExt
 	for (int index = 0; text[index] != 0; index ++) {
 		text_width += Font->Get_Char_Spacing (text[index]);
 		const int char_width = Font->Get_Char_Width (text[index]);
-		max_char_width = max (max_char_width, char_width);
+		max_char_width = std::max (char_width, max_char_width);
 	}
 
 	int char_height = Font->Get_Char_Height ();
@@ -635,24 +637,24 @@ Render2DSentenceClass::Allocate_New_Surface (const WCHAR *text, bool justCalcExt
 	constexpr const int TextureSizeSearchMaxPow2 = 8; // 256 px, largest texture searched for fonts that fit
 	constexpr const int TextureSizeMaxPow2 = 11; // 2048 px, largest texture for any font
 
-	const int min_extent = max (char_height + 1, max_char_width + TEXTURE_OFFSET + 1);
+	const int min_extent = std::max (max_char_width + TEXTURE_OFFSET + 1, char_height + 1);
 	int min_pow2 = TextureSizeMinPow2;
 	while (min_pow2 < TextureSizeMaxPow2 && (1 << min_pow2) < min_extent) {
 		min_pow2 ++;
 	}
 
-	int max_pow2 = max (TextureSizeSearchMaxPow2, min_pow2);
+	int max_pow2 = std::max (min_pow2, TextureSizeSearchMaxPow2);
 	if (max_pow2 > TextureSizeSearchMaxPow2) {
 		//
 		//	The font does not fit the search range, so use the smallest texture that fits, limited to
 		//	the largest texture the device supports.
 		//
 		const D3DCAPS8 &dx8caps = DX8Wrapper::Get_Current_Caps ()->Get_DX8_Caps ();
-		const int max_device_size = (int)min (dx8caps.MaxTextureWidth, dx8caps.MaxTextureHeight);
+		const int max_device_size = (int)std::min (dx8caps.MaxTextureHeight, dx8caps.MaxTextureWidth);
 		while (max_pow2 > TextureSizeMinPow2 && (1 << max_pow2) > max_device_size) {
 			max_pow2 --;
 		}
-		min_pow2 = min (min_pow2, max_pow2);
+		min_pow2 = std::min (max_pow2, min_pow2);
 	}
 
 	//
@@ -676,7 +678,7 @@ Render2DSentenceClass::Allocate_New_Surface (const WCHAR *text, bool justCalcExt
 			// the remaining text?
 			//
 			int texture_count	= row_count / rows_per_texture;
-			texture_count		= max (texture_count, 1);
+			texture_count		= std::max (1, texture_count);
 
 			//
 			//	Is this the best usage of texture memory we've found yet?
@@ -692,7 +694,7 @@ Render2DSentenceClass::Allocate_New_Surface (const WCHAR *text, bool justCalcExt
 	//
 	//	Use whichever is larger, the hint or the calculated size
 	//
-	CurrTextureSize = max (TextureSizeHint, CurrTextureSize);
+	CurrTextureSize = std::max (CurrTextureSize, TextureSizeHint);
 
 	if (!justCalcExtents)
 	{
@@ -1061,7 +1063,7 @@ Vector2	Render2DSentenceClass::Build_Sentence_Not_Centered (const WCHAR *text, i
 			//	Adjust the positions
 			//
 			Cursor.X			+= (TextureOffset.I - TextureStartX);
-			maxX = max(maxX, Cursor.X);
+			maxX = std::max(Cursor.X, maxX);
 			TextureStartX	= TextureOffset.I;
 
 			//
@@ -1069,7 +1071,7 @@ Vector2	Render2DSentenceClass::Build_Sentence_Not_Centered (const WCHAR *text, i
 			//
 			if (ch == L' ') {
 				//Cursor.X += char_spacing;
-				//maxX = max(maxX, Cursor.X);
+				//maxX = std::max(Cursor.X, maxX);
 
 				//
 				// Check to see if we need to wrap on this word-break
@@ -1390,7 +1392,7 @@ FontCharsClass::Blit_Char (WCHAR ch, uint16 *dest_ptr, int dest_stride, int x, i
 		//	this one, for example SimSun is 16 px where Arial is 18 px at 12 point. Read only the rows
 		//	the glyph has and clear the remaining rows, instead of reading past the glyph.
 		//
-		const int glyph_rows = min( Get_Char_Font( ch )->CharHeight, CharHeight );
+		const int glyph_rows = std::min( CharHeight, Get_Char_Font( ch )->CharHeight );
 
 		int row;
 
@@ -1455,8 +1457,8 @@ FontCharsClass::Store_GDI_Char (WCHAR ch)
 	//	below must not read beyond it either, whatever extent GDI reports. A malformed font can
 	//	report nothing at all, which leaves a character of zero width that everything skips.
 	//
-	char_size.cx = min (max ((int)char_size.cx, 0), width);
-	char_size.cy = min (max ((int)char_size.cy, 0), height);
+	char_size.cx = std::min (width, std::max (0, (int)char_size.cx));
+	char_size.cy = std::min (height, std::max (0, (int)char_size.cy));
 
 	//
 	//	Get a pointer to the surface that this character should use
@@ -1600,8 +1602,8 @@ FontCharsClass::Update_Current_Buffer (int char_width)
 		//	Halving rather than one small first block is what keeps such a font from being pushed
 		//	into a full sized second block.
 		//
-		const int shift = 2 - min( 2, BufferList.Count() );
-		const int length = max( GlyphBlockBytes >> shift, GlyphCellBytes );
+		const int shift = 2 - std::min( BufferList.Count(), 2 );
+		const int length = std::max( GlyphCellBytes, GlyphBlockBytes >> shift );
 		WWASSERT( char_len <= length );
 
 		BufferList.Add( FontCharsBuffer( length, W3DNEWARRAY uint8[length] ) );
@@ -1682,7 +1684,7 @@ FontCharsClass::Create_GDI_Font (const char *font_name)
 	//	The scratch bitmap must hold the widest glyph, the overlap column that Store_GDI_Char
 	//	appends to it and the one pixel it shifts 'W' by.
 	//
-	GlyphBitmapWidth = (int)text_metric.tmMaxCharWidth + max ((int)text_metric.tmOverhang, 0) + PixelOverlap + 1;
+	GlyphBitmapWidth = (int)text_metric.tmMaxCharWidth + std::max (0, (int)text_metric.tmOverhang) + PixelOverlap + 1;
 
 	// Sanity check. A font reporting absurd metrics renders clipped
 	// rather than allocating an absurd bitmap and absurd glyph buffers.
@@ -1703,7 +1705,7 @@ FontCharsClass::Create_GDI_Font (const char *font_name)
 	GlyphCellBytes = GlyphBitmapWidth * GlyphBitmapHeight;
 	GlyphBlockBytes = GlyphCellBytes * GLYPH_BLOCK_TARGET_CELLS;
 	GlyphBlockBytes = clamp ((int)GLYPH_BLOCK_MIN_BYTES, GlyphBlockBytes, (int)GLYPH_BLOCK_MAX_BYTES);
-	GlyphBlockBytes = max (GlyphBlockBytes, GlyphCellBytes);
+	GlyphBlockBytes = std::max (GlyphCellBytes, GlyphBlockBytes);
 
 	//
 	// Set-up the fields of the BITMAPINFOHEADER
@@ -1859,8 +1861,8 @@ FontCharsClass::Grow_Unicode_Array (WCHAR ch)
 		return ;
 	}
 
-	uint16 first_index	= min( FirstUnicodeChar, static_cast<uint16>(ch) );
-	uint16 last_index		= max( LastUnicodeChar, static_cast<uint16>(ch) );
+	uint16 first_index	= std::min( static_cast<uint16>(ch), FirstUnicodeChar );
+	uint16 last_index		= std::max( static_cast<uint16>(ch), LastUnicodeChar );
 	uint16 count			= (last_index - first_index) + 1;
 
 	//

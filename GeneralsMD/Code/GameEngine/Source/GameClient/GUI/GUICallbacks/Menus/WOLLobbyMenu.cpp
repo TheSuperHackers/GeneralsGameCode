@@ -70,6 +70,8 @@
 #include "GameNetwork/GameSpy/LobbyUtils.h"
 #include "GameNetwork/RankPointValue.h"
 
+#include <Utility/algorithm_adapter.h>
+
 void refreshGameList( Bool forceRefresh = FALSE );
 void refreshPlayerList( Bool forceRefresh = FALSE );
 
@@ -465,7 +467,7 @@ static Int insertPlayerInListbox(const PlayerInfo& info, Color color)
 	const Image *preorderImg = TheMappedImageCollection->findImageByName("OfficersClubsmall");
 	Int w = (preorderImg)?preorderImg->getImageWidth():10;
 	//Int h = (preorderImg)?preorderImg->getImageHeight():10;
-	w = min(GadgetListBoxGetColumnWidth(listboxLobbyPlayers, 0), w);
+	w = std::min(w, GadgetListBoxGetColumnWidth(listboxLobbyPlayers, 0));
 	Int h = w;
 	if (!isPreorder)
 		preorderImg = nullptr;
