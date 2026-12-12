@@ -44,7 +44,7 @@
 static int Truncated_Length(int length, int bufferSize)
 {
 	if (length < 0 || length >= bufferSize)
-		return bufferSize - 1;
+		return bufferSize > 0 ? bufferSize - 1 : 0;
 
 	return length;
 }
