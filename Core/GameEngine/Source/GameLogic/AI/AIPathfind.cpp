@@ -228,8 +228,10 @@ void Pathfinder::reset()
 	s_forceCleanCells = false;
 #endif
 
-#if RTS_ZEROHOUR && RETAIL_COMPATIBLE_CRC
+#if RTS_ZEROHOUR && RETAIL_COMPATIBLE_PATHFINDING
 	m_classifyFenceZeroInit = false;
+	m_tightenPathInitMode = TightenPathInitMode_None;
+	m_tightenPathCoords.zero();
 #endif
 }
 
@@ -367,7 +369,7 @@ void Pathfinder::classifyFence( Object *obj, Bool insert )
 	cellBounds.lo.x = REAL_TO_INT_FLOOR((pos->x + 0.5f)/PATHFIND_CELL_SIZE_F);
 	cellBounds.lo.y = REAL_TO_INT_FLOOR((pos->y + 0.5f)/PATHFIND_CELL_SIZE_F);
 	// TheSuperHackers @fix Mauller 16/06/2025 Fixes uninitialized variables.
-#if RETAIL_COMPATIBLE_CRC
+#if RETAIL_COMPATIBLE_PATHFINDING
 	//CRCDEBUG_LOG(("Pathfinder::classifyFence - (%d,%d)", cellBounds.hi.x, cellBounds.hi.y));
 
 	// For retail the values on the stack are often either 0 or larger than the map size.
@@ -1499,12 +1501,22 @@ Bool Pathfinder::checkForAdjust(Object *obj, const LocomotorSet& locomotorSet, B
 		if (obj->isKindOf(KINDOF_AIRCRAFT)) {
 			adjustedPathExists = true;
 		}	else {
+#if RTS_ZEROHOUR && RETAIL_COMPATIBLE_PATHFINDING
+			// TheSuperHackers @info Caball009 11/11/2026 Set the mode before and after the calls to
+			// Pathfinder::clientSafeQuickDoesPathExist, so that m_tightenPathCoords can be updated appropriately.
+			m_tightenPathInitMode = groupDest ? TightenPathInitMode_BridgeHeight : TightenPathInitMode_None;
+#endif
+
 			Bool pathExists = clientSafeQuickDoesPathExist( locomotorSet, obj->getPosition(), dest);
 			if (!pathExists && clientSafeQuickDoesPathExist( locomotorSet, dest, &adjustDest)) {
 				adjustedPathExists = true;
 			} else {
 				adjustedPathExists = clientSafeQuickDoesPathExist( locomotorSet, obj->getPosition(), &adjustDest);
 			}
+
+#if RTS_ZEROHOUR && RETAIL_COMPATIBLE_PATHFINDING
+			m_tightenPathInitMode = TightenPathInitMode_None;
+#endif
 		}
 		if ( adjustedPathExists	) {
 			if (groupDest) {
@@ -1649,6 +1661,10 @@ Bool Pathfinder::adjustDestination(Object *obj, const LocomotorSet& locomotorSet
 	if (groupDest) {
 		layer = TheTerrainLogic->getLayerForDestination(groupDest);
 	}
+
+#if RTS_ZEROHOUR && RETAIL_COMPATIBLE_PATHFINDING
+	m_tightenPathCoords.zero();
+#endif
 
 	Int i = cell.x;
 	Int j = cell.y;
@@ -4552,10 +4568,10 @@ struct TightenPathStruct
 		return 0; // failure
 	}
 
-#if RETAIL_COMPATIBLE_CRC
+#if RETAIL_COMPATIBLE_PATHFINDING
 	// TheSuperHackers @bugfix Caball009 27/02/2026 This was originally uninitialized.
 	// The uninitialized values that retail uses here are usually close to zero as long as foundNewDest == false, otherwise it uses the new values of newDestPos.
-	// newDestPos is zero initialized by the caller, so there is no need to check foundNewDest here.
+	// newDestPos is initialized by the caller, so there is no need to check foundNewDest here.
 	Coord3D pos = d->newDestPos;
 #else
 	Coord3D pos = d->orgDestPos;
@@ -4578,13 +4594,27 @@ void Pathfinder::tightenPath(Object *obj, const LocomotorSet& locomotorSet, Coor
 	TightenPathStruct info;
 
 	getRadiusAndCenter(obj, info.radius, info.center);
+#if RTS_ZEROHOUR && RETAIL_COMPATIBLE_PATHFINDING
+	// TheSuperHackers @info Caball009 11/11/2026 Set the mode before and after the call to
+	// TerrainLogic::getLayerForDestination, so that m_tightenPathCoords can be updated appropriately.
+	m_tightenPathInitMode = TightenPathInitMode_CalcCoordinates;
+#endif
 	info.layer = TheTerrainLogic->getLayerForDestination(from);
+#if RTS_ZEROHOUR && RETAIL_COMPATIBLE_PATHFINDING
+	m_tightenPathInitMode = TightenPathInitMode_None;
+#endif
 	info.obj = obj;
 	info.locomotorSet = &locomotorSet;
 	info.foundNewDest = false;
 	info.orgDestPos = *to;
-#if RETAIL_COMPATIBLE_CRC
+#if RETAIL_COMPATIBLE_PATHFINDING
+#if RTS_ZEROHOUR
+	// TheSuperHackers @info Caball009 11/11/2026 m_tightenPathCoords may get updated by the
+	// call to TerrainLogic::getLayerForDestination, so this assignment has to happen afterwards.
+	info.newDestPos = m_tightenPathCoords;
+#else
 	info.newDestPos.zero();
+#endif
 #endif
 	iterateCellsAlongLine(*from, *to, info.layer, tightenPathCallback, &info);
 	if (info.foundNewDest) {

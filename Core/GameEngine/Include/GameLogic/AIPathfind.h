@@ -391,9 +391,18 @@ private:
 	Int						m_queuePRTail;
 	Int						m_cumulativeCellsAllocated;
 
-#if RTS_ZEROHOUR && RETAIL_COMPATIBLE_CRC
+#if RTS_ZEROHOUR && RETAIL_COMPATIBLE_PATHFINDING
 public:
-	Bool					m_classifyFenceZeroInit;
+	enum
+	{
+		TightenPathInitMode_None = 0,
+		TightenPathInitMode_BridgeHeight,
+		TightenPathInitMode_CalcCoordinates
+	};
+
+	Bool         m_classifyFenceZeroInit;
+	UnsignedByte m_tightenPathInitMode;   ///< Specifies the way the tightenPathCallback coordinates are updated.
+	Coord3D      m_tightenPathCoords;     ///< Updates in Bridge::isPointOnBridge (via TerrainLogic::getLayerForDestination).
 #endif
 };
 
