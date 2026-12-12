@@ -46,6 +46,8 @@
 
 #include "GameNetwork/IPEnumeration.h"
 
+#include <Utility/bit_adapter.h>
+
 OptionPreferences::OptionPreferences()
 {
 	loadFromIniFile();
@@ -75,7 +77,7 @@ WW3D::MultiSampleModeEnum OptionPreferences::getAntiAliasing() const
 
 	WW3D::MultiSampleModeEnum level = (WW3D::MultiSampleModeEnum)atoi(it->second.str());
 	level = clamp(WW3D::MULTISAMPLE_MODE_NONE, level, WW3D::MULTISAMPLE_MODE_8X);
-	level = highestBit(level);
+	level = (WW3D::MultiSampleModeEnum)std::bit_floor((UnsignedInt)level);
 
 	return level;
 }
@@ -97,7 +99,7 @@ TextureFilterClass::AnisotropicFilterMode OptionPreferences::getTextureAnisotrop
 
 	TextureFilterClass::AnisotropicFilterMode level = (TextureFilterClass::AnisotropicFilterMode)atoi(it->second.str());
 	level = clamp(TextureFilterClass::TEXTURE_FILTER_ANISOTROPIC_2X, level, TextureFilterClass::TEXTURE_FILTER_ANISOTROPIC_16X);
-	level = highestBit(level);
+	level = (TextureFilterClass::AnisotropicFilterMode)std::bit_floor((UnsignedInt)level);
 
 	return level;
 }
