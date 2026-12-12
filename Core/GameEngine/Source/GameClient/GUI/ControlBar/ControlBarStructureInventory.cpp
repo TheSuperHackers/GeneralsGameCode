@@ -64,10 +64,12 @@ void ControlBar::populateButtonProc( Object *obj, void *userData )
 {
 	PopulateButtonInfo* info = (PopulateButtonInfo*)userData;
 
-	// sanity
-	DEBUG_ASSERTCRASH( info->buttonIndex < MAX_STRUCTURE_INVENTORY_BUTTONS,
-										 ("Too many objects inside '%s' for the inventory buttons to hold",
-											info->source->getTemplate()->getName().str()) );
+	if (info->buttonIndex >= MAX_STRUCTURE_INVENTORY_BUTTONS)
+	{
+		DEBUG_CRASH(("Too many objects inside '%s' for the inventory buttons to hold",
+			info->source->getTemplate()->getName().str()));
+		return;
+	}
 
 	// put object in inventory data
 	info->self->m_containData[ info->buttonIndex ].control = info->inventoryButtons[ info->buttonIndex ];
@@ -83,7 +85,10 @@ void ControlBar::populateButtonProc( Object *obj, void *userData )
 	GadgetButtonDrawOverlayImage( info->inventoryButtons[ info->buttonIndex ], image );
 
 	// Enable the button
-	info->inventoryButtons[ info->buttonIndex ]->winEnable( TRUE );
+	info->inventoryButtons[ info->buttonIndex ]->winEnable( info->self->isControlEnabled() );
+
+	if( !info->self->isControlEnabled() )
+		info->inventoryButtons[ info->buttonIndex ]->winSetStatus( WIN_STATUS_OBSERVER_DISABLED );
 
 	// move to the next button index
 	info->buttonIndex++;
@@ -149,6 +154,7 @@ void ControlBar::populateStructureInventory( Object *building )
 		m_commandWindows[ i ]->winEnable( FALSE );
 		m_commandWindows[ i ]->winSetStatus( WIN_STATUS_ALWAYS_COLOR );
 		m_commandWindows[ i ]->winClearStatus( WIN_STATUS_NOT_READY );
+		m_commandWindows[ i ]->winClearStatus( WIN_STATUS_OBSERVER_DISABLED );
 
 		// set an inventory command into the game window UI element
 		setControlCommand( m_commandWindows[ i ], exitCommand );
@@ -170,12 +176,22 @@ void ControlBar::populateStructureInventory( Object *building )
 	m_commandWindows[ STOP_ID ]->winHide( FALSE );
 
 	// if there is at least one item in there enable the evacuate and stop buttons
-	if( contain->getContainCount() != 0 )
+	if( isControlEnabled() && contain->getContainCount() != 0 )
 	{
 		m_commandWindows[ EVACUATE_ID ]->winEnable( TRUE );
 		m_commandWindows[ STOP_ID ]->winEnable( TRUE );
 	}
 
+	if(isControlEnabled())
+	{
+		m_commandWindows[ EVACUATE_ID ]->winClearStatus(WIN_STATUS_OBSERVER_DISABLED);
+		m_commandWindows[ STOP_ID ]->winClearStatus(WIN_STATUS_OBSERVER_DISABLED);
+	}
+	else
+	{
+		m_commandWindows[ EVACUATE_ID ]->winSetStatus(WIN_STATUS_OBSERVER_DISABLED);
+		m_commandWindows[ STOP_ID ]->winSetStatus(WIN_STATUS_OBSERVER_DISABLED);
+	}
 	//
 	// iterate each of the objects inside the container and put them in a button, note
 	// we're iterating in reverse order here
@@ -208,7 +224,7 @@ void ControlBar::updateContextStructureInventory()
 	//
 	Player *localPlayer = ThePlayerList->getLocalPlayer();
 	if( source->isLocallyControlled() == FALSE &&
-			localPlayer->getRelationship( source->getTeam() ) != NEUTRAL )
+		(localPlayer->getRelationship(source->getTeam()) != NEUTRAL && isControlEnabled()) )
 	{
 		Drawable *draw = source->getDrawable();
 
