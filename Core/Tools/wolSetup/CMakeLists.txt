@@ -16,7 +16,12 @@ set(WOLSETUP_SRC
 )
 
 add_executable(core_wolsetup WIN32)
-set_target_properties(core_wolsetup PROPERTIES OUTPUT_NAME wolsetup)
+
+set_target_file_info(core_wolsetup
+    OUTPUT_NAME wolsetup
+    DESCRIPTION "Westwood Online Setup"
+    RC_FILE wolSetup.rc
+)
 
 target_sources(core_wolsetup PRIVATE ${WOLSETUP_SRC})
 

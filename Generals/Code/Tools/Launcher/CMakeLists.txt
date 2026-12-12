@@ -1,7 +1,12 @@
 add_subdirectory(DatGen)
 
 add_executable(g_launcher WIN32)
-set_target_properties(g_launcher PROPERTIES OUTPUT_NAME launcher)
+
+set_target_file_info(g_launcher
+    OUTPUT_NAME launcher
+    DESCRIPTION "Launcher"
+    RC_FILE ${CMAKE_SOURCE_DIR}/Core/Tools/Launcher/launcher1.rc
+)
 
 target_link_libraries(g_launcher PRIVATE
     corei_launcher
