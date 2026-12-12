@@ -77,6 +77,7 @@ class WeaponTemplate;
 class DamageInfo;
 class ParticleSystemTemplate;
 class StealthUpdate;
+class SpyVisionUpdate;
 
 
 //-------------------------------------------------------------------------------------------------
@@ -162,6 +163,7 @@ public:
 	virtual UpdateModuleInterface* getUpdate() override { return nullptr; }
 	virtual UpgradeModuleInterface* getUpgrade() override { return nullptr; }
 	virtual StealthUpdate* getStealth() { return nullptr; }
+	virtual SpyVisionUpdate* getSpyVisionUpdate() { return nullptr; }
 
 	virtual ParkingPlaceBehaviorInterface* getParkingPlaceBehaviorInterface() override { return nullptr; }
 	virtual RebuildHoleBehaviorInterface* getRebuildHoleBehaviorInterface() override { return nullptr; }
