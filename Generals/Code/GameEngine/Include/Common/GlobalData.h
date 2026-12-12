@@ -574,6 +574,7 @@ public:
 
 	// the trailing '\' is included!
 	AsciiString getPath_UserData() const;
+	static AsciiString getDefaultUserDataPath() { return BuildUserDataPath("Command and Conquer Generals Data"); }
 
 private:
 
@@ -588,7 +589,7 @@ private:
 	// just the "leaf name", read from INI. private because no one is ever allowed
 	// to look at it directly; they must go thru getPath_UserData(). (srj)
 	AsciiString m_userDataLeafName;
-	static AsciiString BuildUserDataPathFromIni();
+	static AsciiString BuildUserDataPath(const char* leafName);
 
 	static GlobalData *m_theOriginal;		///< the original global data instance (no overrides)
 	GlobalData *m_next;									///< next instance (for overrides)
