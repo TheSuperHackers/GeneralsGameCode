@@ -72,8 +72,8 @@ jobs:
           echo "CCACHE_COMPILERCHECK=content" >> "$GITHUB_ENV"
           # GCC precompiled headers bypass ccache without this sloppiness.
           echo "CCACHE_SLOPPINESS=pch_defines,time_macros" >> "$GITHUB_ENV"
-          # Bound each game/preset cache to limit storage across the build matrix.
-          echo "CCACHE_MAXSIZE=500M" >> "$GITHUB_ENV"
+          # Leave room for the old and new entries of a full rebuild. The saved cache only keeps the entries the build used.
+          echo "CCACHE_MAXSIZE=1G" >> "$GITHUB_ENV"
           echo "toolchain=$(i686-w64-mingw32-g++ -dumpfullversion)" >> "$GITHUB_OUTPUT"
 
       - name: Restore MinGW-w64 Compilation Cache
@@ -100,7 +100,9 @@ jobs:
             -DRTS_BUILD_ZEROHOUR_EXTRAS=OFF
 
       - name: Reset ccache Statistics
-        run: ccache --zero-stats
+        run: |
+          ccache --zero-stats
+          echo "CCACHE_BUILD_START=$(date +%s)" >> "$GITHUB_ENV"
 
       - name: Build ${{ inputs.game }} (${{ inputs.preset }})
         run: cmake --build build/${{ inputs.preset }} --target ${{ inputs.game == 'Generals' && 'g_generals' || 'z_generals' }} -j$(nproc)
@@ -108,6 +110,15 @@ jobs:
       - name: Show ccache Statistics
         if: ${{ always() }}
         run: ccache --show-stats --verbose
+
+      # Entries from older commits fill the size limit, and ccache then evicts entries the next build needs.
+      - name: Remove ccache Entries Not Used by This Build
+        if: ${{ github.event_name != 'pull_request' && steps.ccache-restore.outputs.cache-hit != 'true' }}
+        run: |
+          # Keep a 60 second margin so entries used right at the build start are not evicted.
+          age=$(( $(date +%s) - CCACHE_BUILD_START + 60 ))
+          ccache --evict-older-than "${age}s"
+          ccache --show-stats
 
       # Pull requests only restore, so caches change only after changes reach main.
       - name: Save MinGW-w64 Compilation Cache
