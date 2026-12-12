@@ -148,8 +148,8 @@ void MatrixMapperClass::Apply(int uv_array_index)
 		** Orthographic projection
 		*/
 		Renderer::Set_Texture_Transform(Stage,ViewToPixel);
-		DX8Wrapper::Set_DX8_Texture_Stage_State(Stage,D3DTSS_TEXCOORDINDEX,D3DTSS_TCI_CAMERASPACEPOSITION);
-		DX8Wrapper::Set_DX8_Texture_Stage_State(Stage,D3DTSS_TEXTURETRANSFORMFLAGS,D3DTTFF_COUNT2);
+		Renderer::Set_Texture_Coord_Source(Stage, RenderTexcoordSource_CameraSpacePosition);
+		Renderer::Set_Texture_Transform_Count(Stage, 2);
 		break;
 	case PERSPECTIVE_PROJECTION:
 		/*
@@ -159,7 +159,7 @@ void MatrixMapperClass::Apply(int uv_array_index)
 		m[1]=ViewToPixel[1];
 		m[2]=ViewToPixel[3];
 		Renderer::Set_Texture_Transform(Stage,m);
-		DX8Wrapper::Set_DX8_Texture_Stage_State(Stage,D3DTSS_TEXCOORDINDEX,D3DTSS_TCI_CAMERASPACEPOSITION);
+		Renderer::Set_Texture_Coord_Source(Stage, RenderTexcoordSource_CameraSpacePosition);
 		DX8Wrapper::Set_DX8_Texture_Stage_State(Stage,D3DTSS_TEXTURETRANSFORMFLAGS,D3DTTFF_PROJECTED|D3DTTFF_COUNT3);
 		break;
 	case DEPTH_GRADIENT:
@@ -172,8 +172,8 @@ void MatrixMapperClass::Apply(int uv_array_index)
 		m[0].Set(0,0,0,GradientUCoord);
 		m[1]=ViewToPixel[2];
 		Renderer::Set_Texture_Transform(Stage,m);
-		DX8Wrapper::Set_DX8_Texture_Stage_State(Stage,D3DTSS_TEXCOORDINDEX,D3DTSS_TCI_CAMERASPACEPOSITION);
-		DX8Wrapper::Set_DX8_Texture_Stage_State(Stage,D3DTSS_TEXTURETRANSFORMFLAGS,D3DTTFF_COUNT2);
+		Renderer::Set_Texture_Coord_Source(Stage, RenderTexcoordSource_CameraSpacePosition);
+		Renderer::Set_Texture_Transform_Count(Stage, 2);
 		break;
 	case NORMAL_GRADIENT:
 		/*
@@ -185,8 +185,8 @@ void MatrixMapperClass::Apply(int uv_array_index)
 		m[0].Set(0,0,0,GradientUCoord);
 		m[1].Set(ViewSpaceProjectionNormal.X,ViewSpaceProjectionNormal.Y,ViewSpaceProjectionNormal.Z, 0);
 		Renderer::Set_Texture_Transform(Stage,m);
-		DX8Wrapper::Set_DX8_Texture_Stage_State(Stage,D3DTSS_TEXCOORDINDEX,D3DTSS_TCI_CAMERASPACENORMAL);
-		DX8Wrapper::Set_DX8_Texture_Stage_State(Stage,D3DTSS_TEXTURETRANSFORMFLAGS,D3DTTFF_COUNT2);
+		Renderer::Set_Texture_Coord_Source(Stage, RenderTexcoordSource_CameraSpaceNormal);
+		Renderer::Set_Texture_Transform_Count(Stage, 2);
 		break;
 	}
 

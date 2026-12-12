@@ -78,6 +78,62 @@ enum RenderColorWriteMask_ CPP_11(: RenderColorWriteMask)
     RenderColorWrite_RGB = RenderColorWrite_Red | RenderColorWrite_Green | RenderColorWrite_Blue
 };
 
+enum RenderBlend
+{
+    RenderBlend_Zero,
+    RenderBlend_One,
+    RenderBlend_SrcColor,
+    RenderBlend_InvSrcColor,
+    RenderBlend_SrcAlpha,
+    RenderBlend_InvSrcAlpha,
+    RenderBlend_DestAlpha,
+    RenderBlend_InvDestAlpha,
+    RenderBlend_DestColor,
+    RenderBlend_InvDestColor,
+    RenderBlend_SrcAlphaSat
+};
+
+enum RenderBlendOp
+{
+    RenderBlendOp_Add,
+    RenderBlendOp_Subtract,
+    RenderBlendOp_RevSubtract,
+    RenderBlendOp_Min,
+    RenderBlendOp_Max
+};
+
+enum RenderTexcoordSource
+{
+    RenderTexcoordSource_MeshUV,
+    RenderTexcoordSource_CameraSpaceNormal,
+    RenderTexcoordSource_CameraSpacePosition,
+    RenderTexcoordSource_CameraSpaceReflection
+};
+
+enum RenderCompare
+{
+    RenderCompare_Never,
+    RenderCompare_Less,
+    RenderCompare_Equal,
+    RenderCompare_LessEqual,
+    RenderCompare_Greater,
+    RenderCompare_NotEqual,
+    RenderCompare_GreaterEqual,
+    RenderCompare_Always
+};
+
+enum RenderStencilOp
+{
+    RenderStencilOp_Keep,
+    RenderStencilOp_Zero,
+    RenderStencilOp_Replace,
+    RenderStencilOp_IncrementSaturate,
+    RenderStencilOp_DecrementSaturate,
+    RenderStencilOp_Invert,
+    RenderStencilOp_Increment,
+    RenderStencilOp_Decrement
+};
+
 // The interface holds only the methods that callers route through. The rest of
 // the DX8Wrapper API is called directly.
 
@@ -130,9 +186,30 @@ public:
     static void Set_Material(const VertexMaterialClass * material);
     static void Set_Texture(unsigned stage, TextureBaseClass * texture);
     static void Apply_Render_State_Changes();
+    // Overrides the depth test of the applied shader. The shader state cache does not
+    // track the override, so the caller restores the previous depth test.
+    static void Set_Depth_Test_Enable(bool enable);
+    static void Set_Depth_Write_Enable(bool enable);
+    static void Set_Depth_Compare(RenderCompare compare);
+
+    static void Set_Stencil_Enable(bool enable);
+    static void Set_Stencil_Compare(RenderCompare compare);
+    static void Set_Stencil_Ref(unsigned ref);
+    static void Set_Stencil_Mask(unsigned mask);
+    static void Set_Stencil_Write_Mask(unsigned mask);
+    static void Set_Stencil_Fail_Op(RenderStencilOp op);
+    static void Set_Stencil_ZFail_Op(RenderStencilOp op);
+    static void Set_Stencil_Pass_Op(RenderStencilOp op);
+
+    static void Set_Alpha_Test_Enable(bool enable);
+    static void Set_Alpha_Test_Compare(RenderCompare compare);
+    static void Set_Alpha_Test_Reference(unsigned ref);
 
     static void Set_Fill_Mode(RenderFillMode mode);
     static void Set_Color_Write_Mask(RenderColorWriteMask mask);
+    static void Set_Alpha_Blend_Enable(bool enable);
+    static void Set_Blend_Factors(RenderBlend src, RenderBlend dest);
+    static void Set_Blend_Op(RenderBlendOp op);
 
     static void Set_Vertex_Buffer(const VertexBufferClass * vb, unsigned stream = 0);
     static void Set_Vertex_Buffer(const DynamicVBAccessClass & vba);
@@ -151,6 +228,9 @@ public:
     static void Set_Transform(RenderTransform transform, const Matrix3D & m);
     static void Get_Transform(RenderTransform transform, Matrix4x4 & m);
     static void Set_Texture_Transform(unsigned stage, const Matrix4x4 & m);
+    static void Set_Texture_Coord_Source(unsigned stage, RenderTexcoordSource source, unsigned uv_array_index = 0);
+    // A coord_count of 0 disables the texture transform of the stage.
+    static void Set_Texture_Transform_Count(unsigned stage, unsigned coord_count);
     static void Set_World_Identity();
     static void Set_View_Identity();
     static void Set_Projection_Transform_With_Z_Bias(const Matrix4x4 & matrix, float znear, float zfar);
