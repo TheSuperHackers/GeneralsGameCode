@@ -47,6 +47,16 @@ enum ObjectEnterExitType CPP_11(: Int)
 	WANTS_NEITHER
 };
 
+
+enum EvacDisposition CPP_11(: Int)
+{
+  EVAC_INVALID = 0,
+  EVAC_TO_LEFT,
+  EVAC_TO_RIGHT,
+  EVAC_BURST_FROM_CENTER,
+
+};
+
 //-------------------------------------------------------------------------------------------------
 
 typedef std::list<Object*> ContainedItemsList;
