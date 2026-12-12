@@ -49,9 +49,8 @@ public:
 	virtual void closeArchiveFile(const Char *filename) override;
 	virtual void closeAllFiles() override;															///< Close all files associated with ArchiveFiles
 
-	virtual Bool loadArchiveFilesFromDirectory(AsciiString dir, AsciiString fileMask, Bool overwrite = FALSE) override;
+	virtual Bool loadArchiveFilesFromDirectory(AsciiString dir, AsciiString fileMask) override;
 
-	virtual void loadMods() override;
-protected:
-
+private:
+	Bool loadArchiveFile(const AsciiString& filename);
 };
