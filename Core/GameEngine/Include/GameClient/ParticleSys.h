@@ -32,7 +32,6 @@
 #include "Common/AsciiString.h"
 #include "Common/GameMemory.h"
 #include "Common/GameType.h"
-#include "Common/INI.h"
 #include "Common/Snapshot.h"
 #include "Common/SubsystemInterface.h"
 #include "GameClient/ClientRandomValue.h"
@@ -556,16 +555,6 @@ static const char *const GroundAlignmentTypeNames[] =
 	nullptr
 };
 static_assert(ARRAY_SIZE(GroundAlignmentTypeNames) == ParticleSystemInfo::PARTICLE_ALIGNMENT_TYPE_COUNT + 1, "Incorrect array size");
-
-static const LookupListRec GroundAlignmentLookup[] =
-{
-	{ "Billboard",	ParticleSystemInfo::PARTICLE_ALIGNMENT_BILLBOARD },
-	{ "Flat",				ParticleSystemInfo::PARTICLE_ALIGNMENT_XYPLANAR },
-	{ "Conforming",	ParticleSystemInfo::PARTICLE_ALIGNMENT_CONFORMING },
-	{ "No",					ParticleSystemInfo::PARTICLE_ALIGNMENT_BILLBOARD },
-	{ "Yes",				ParticleSystemInfo::PARTICLE_ALIGNMENT_XYPLANAR },
-	{ nullptr, 0 }
-};
 
 static const char *const WindMotionNames[] =
 {

@@ -53,7 +53,6 @@
 
 #include <Utility/algorithm_adapter.h>
 
-
 //------------------------------------------------------------------------------ Performance Timers
 //#include "Common/PerfMetrics.h"
 //#include "Common/PerfTimer.h"
@@ -63,6 +62,16 @@
 
 // the singleton
 ParticleSystemManager *TheParticleSystemManager = nullptr;
+
+static const LookupListRec GroundAlignmentLookup[] =
+{
+	{ "Billboard",	ParticleSystemInfo::PARTICLE_ALIGNMENT_BILLBOARD },
+	{ "Flat",				ParticleSystemInfo::PARTICLE_ALIGNMENT_XYPLANAR },
+	{ "Conforming",	ParticleSystemInfo::PARTICLE_ALIGNMENT_CONFORMING },
+	{ "No",					ParticleSystemInfo::PARTICLE_ALIGNMENT_BILLBOARD },
+	{ "Yes",				ParticleSystemInfo::PARTICLE_ALIGNMENT_XYPLANAR },
+	{ nullptr, 0 }
+};
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////////////
