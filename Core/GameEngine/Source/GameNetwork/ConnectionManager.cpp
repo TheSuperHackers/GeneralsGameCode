@@ -1068,6 +1068,11 @@ void ConnectionManager::processAck(NetCommandMsg *msg) {
  */
 PlayerLeaveCode ConnectionManager::processPlayerLeave(NetPlayerLeaveCommandMsg *msg) {
 	UnsignedByte playerID = msg->getLeavingPlayerID();
+	if (playerID >= MAX_SLOTS) {
+		DEBUG_LOG(("ConnectionManager::processPlayerLeave() - ignoring invalid player slot %d", playerID));
+		return PLAYERLEAVECODE_UNKNOWN;
+	}
+
 	if ((playerID != m_localSlot) && (m_connections[playerID] != nullptr)) {
 		DEBUG_LOG(("ConnectionManager::processPlayerLeave() - setQuitting() on player %d on frame %d", playerID, TheGameLogic->getFrame()));
 		m_connections[playerID]->setQuitting();
