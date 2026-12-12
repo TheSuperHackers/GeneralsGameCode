@@ -198,6 +198,7 @@ Object::Object( const ThingTemplate *tt, const ObjectStatusMaskType &objectStatu
 	m_wsHelper(nullptr),
 	m_defectionHelper(nullptr),
 	m_partitionLastLook(nullptr),
+	m_partitionRevealAllLastLook(nullptr),
 	m_partitionLastShroud(nullptr),
 	m_partitionLastThreat(nullptr),
 	m_partitionLastValue(nullptr),
@@ -239,6 +240,8 @@ Object::Object( const ThingTemplate *tt, const ObjectStatusMaskType &objectStatu
 	// Object's set of these persist for the life of the object.
 	m_partitionLastLook = newInstance(SightingInfo);
 	m_partitionLastLook->reset();
+	m_partitionRevealAllLastLook = newInstance(SightingInfo);
+	m_partitionRevealAllLastLook->reset();
 	m_partitionLastShroud = newInstance(SightingInfo);
 	m_partitionLastShroud->reset();
 	m_partitionLastThreat = newInstance(SightingInfo);
@@ -552,6 +555,8 @@ Object::~Object()
 	// Object's set of these persist for the life of the object.
 	deleteInstance(m_partitionLastLook);
 	m_partitionLastLook = nullptr;
+	deleteInstance(m_partitionRevealAllLastLook);
+	m_partitionRevealAllLastLook = nullptr;
 	deleteInstance(m_partitionLastShroud);
 	m_partitionLastShroud = nullptr;
 	deleteInstance(m_partitionLastThreat);
@@ -932,6 +937,18 @@ void Object::setStatus( ObjectStatusMaskType objectStatus, Bool set )
 			// for a short amount of time... use the repulsor helper to turn off repulsion shortly.
 			m_repulsorHelper->sleepUntil(TheGameLogic->getFrame() + 2*LOGICFRAMES_PER_SECOND);
 		}
+
+#if !(RTS_GENERALS && (RETAIL_COMPATIBLE_CRC || RETAIL_COMPATIBLE_XFER_SAVE))
+		if( objectStatus.test( OBJECT_STATUS_STEALTHED ) || objectStatus.test( OBJECT_STATUS_DETECTED ) || objectStatus.test( OBJECT_STATUS_DISGUISED ) )
+		{
+			//Kris: Aug 20, 2003
+			//When any of the three key status bits for stealth go on or off, then handle partition updates for vision.
+			if( getTemplate()->getShroudRevealToAllRange() > 0.0f )
+			{
+				handlePartitionCellMaintenance();
+			}
+		}
+#endif
 
 		// when an object's construction status changes, it needs to have its partition data updated,
 		// in order to maintain the shroud correctly.
@@ -2611,6 +2628,7 @@ void Object::friend_prepareForMapBoundaryAdjust()
 	// The whole PartitionManager and all of the Looker data is about to be blown away,
 	// so forget what I think I have done
 	m_partitionLastLook->reset();
+	m_partitionRevealAllLastLook->reset();
 	m_partitionLastShroud->reset();
 
 	m_partitionLastThreat->reset();
@@ -3623,20 +3641,15 @@ void Object::crc( Xfer *xfer )
 	* 8: Kris: Conversion of object status bits from UnsignedInt to BitFlags<>. Added in Zero Hour
 	*    TheSuperHackers @tweak Serialize all object status types (m_status) and disabled types (m_disabledTillFrame)
 	*    including Zero Hour specific entries.
+	* 9: Extra sighting for reveal to all with different range units (Added in Zero Hour)
 	*/
 //-------------------------------------------------------------------------------------------------
 void Object::xfer( Xfer *xfer )
 {
 
 	// version
-#if RTS_GENERALS
-
-#if RETAIL_COMPATIBLE_XFER_SAVE
+#if RTS_GENERALS && RETAIL_COMPATIBLE_XFER_SAVE
 	const XferVersion currentVersion = 7;
-#else
-	const XferVersion currentVersion = 8;
-#endif
-
 #else
 	const XferVersion currentVersion = 9;
 #endif
@@ -3741,6 +3754,9 @@ void Object::xfer( Xfer *xfer )
 
 	// sighting info, last look - must be saved cause we save PartitionCell::m_shroudLevel
 	xfer->xferSnapshot( m_partitionLastLook );
+
+	if( version >= 9 )
+		xfer->xferSnapshot( m_partitionRevealAllLastLook );
 
 	// sighting info, last shroud - must be saved cause we save PartitionCell::m_shroudLevel
 	xfer->xferSnapshot( m_partitionLastShroud );
@@ -4572,49 +4588,92 @@ void Object::look()
 		// I removed the check for objects under construction by request of designers since
 		// they want constructing objects to have a reduced sight range now. -MW
 		// dead or blind things don't reveal shroud
-		if( ( ! isDestroyed() ) &&// Some things get Destroyed directly without hitting Death.
-				( ! isEffectivelyDead() ) &&
-				( getShroudClearingRange() > 0.0f )
-			)
+
+
+
+		// Some things get Destroyed directly without hitting Death.
+		if( !isDestroyed() && !isEffectivelyDead() )
 		{
-			PlayerMaskType lookingMask = 0;
+#if !RTS_GENERALS
+      ContainModuleInterface * contain = (getContainedBy() ? getContainedBy()->getContain() : nullptr);
+      if ( contain && !contain->isGarrisonable() )
+          return;// dont look, 'cause you are in a tunnel, now
+			// GS 10-20 Need to expand that exception to all transports or else you get a perma reveal where
+			// you entered the transport.  Remember, this hackiness is caused by the fact that we never realized that
+			// garrisoned buildings weren't looking, we were just seeing the leftover last look of the guy inside.
+			// Otherwise we'd just have enclosingContainer control looking which is the 'correct' answer.
+#endif
 
-			for( Int currentIndex = ThePlayerList->getPlayerCount() - 1; currentIndex >=0; currentIndex-- )
+			Real shroudClearingRange = getShroudClearingRange();
+			if( shroudClearingRange > 0.0f )
 			{
-				const Player *currentPlayer = ThePlayerList->getNthPlayer( currentIndex );
+				PlayerMaskType lookingMask = 0;
 
-				// Build mask of of allies who can see me.
-				// This is the Object-centric game level that cares
-				if( getControllingPlayer()->getRelationship( currentPlayer->getDefaultTeam() ) == ALLIES )
+				if ( isKindOf(KINDOF_REVEAL_TO_ALL) )
 				{
-					lookingMask |= currentPlayer->getPlayerMask();
+					lookingMask = PLAYERMASK_ALL;
 				}
+				else
+				{
+					for( Int currentIndex = ThePlayerList->getPlayerCount() - 1; currentIndex >=0; currentIndex-- )
+					{
+						const Player *currentPlayer = ThePlayerList->getNthPlayer( currentIndex );
+
+						// Build mask of of allies who can see me.
+						// This is the Object-centric game level that cares
+						if( getControllingPlayer()->getRelationship( currentPlayer->getDefaultTeam() ) == ALLIES )
+						{
+							lookingMask |= currentPlayer->getPlayerMask();
+						}
+					}
+
+					// Other players can also be looking through our eyes.
+#if RTS_GENERALS
+					lookingMask |= controller->getVisionSpiedMask();
+#else
+					lookingMask |= m_visionSpiedMask;
+#endif
+				}
+
+				Coord3D pos = *getPosition();
+				ThePartitionManager->doShroudReveal( pos.x, pos.y, shroudClearingRange, lookingMask );
+
+				m_partitionLastLook->m_where = pos;
+				m_partitionLastLook->m_forWhom = lookingMask;
+				m_partitionLastLook->m_howFar = getShroudClearingRange();
+
+	//			DEBUG_LOG(( "A %s looks at %f, %f for %x at range %f",
+	//									getTemplate()->getName().str(),
+	//									pos.x,
+	//									pos.y,
+	//									lookingMask,
+	//									getShroudClearingRange()
+	//									));
 			}
 
-			// Other players can also be looking through our eyes.
-			lookingMask |= controller->getVisionSpiedMask();
-
-			if ( isKindOf(KINDOF_REVEAL_TO_ALL) )
-				lookingMask = PLAYERMASK_ALL;
-
-			Coord3D pos = *getPosition();
-			ThePartitionManager->doShroudReveal(pos.x,
-																					pos.y,
-																					getShroudClearingRange(),
-																					lookingMask
-																					);
-
-			m_partitionLastLook->m_where = pos;
-			m_partitionLastLook->m_forWhom = lookingMask;
-			m_partitionLastLook->m_howFar = getShroudClearingRange();
-
-//			DEBUG_LOG(( "A %s looks at %f, %f for %x at range %f",
-//									getTemplate()->getName().str(),
-//									pos.x,
-//									pos.y,
-//									lookingMask,
-//									getShroudClearingRange()
-//									));
+#if !(RTS_GENERALS && (RETAIL_COMPATIBLE_CRC || RETAIL_COMPATIBLE_XFER_SAVE))
+			//Now reveal to everyone if we're special. Note this works differently than KINDOF_REVEAL_TO_ALL because
+			//the kindof uses the same range as allies, spies, and owners would see. This template based shroud
+			//reveal to all range can specify a different value so we can get a much smaller reveal distance.
+			// And don't reveal while under construction.  When finished, a refresh occurs, so don't worry.
+			Real shroudRevealToAllRange = getTemplate()->getShroudRevealToAllRange();
+			if( shroudRevealToAllRange > 0.0f && !testStatus( OBJECT_STATUS_UNDER_CONSTRUCTION ) )
+			{
+				//Kris: August 20, 2003
+				//Seeing I added this concept, I'm changing it now to only reveal to all when the unit is visible. If it's stealthed,
+				//we won't reveal it anymore (stealth general scudstorm).
+				Bool stealthedAndNotDetected = testStatus( OBJECT_STATUS_STEALTHED ) && !testStatus( OBJECT_STATUS_DETECTED ) && !testStatus( OBJECT_STATUS_DISGUISED );
+				if( !stealthedAndNotDetected )
+				{
+					Coord3D pos = *getPosition();
+					PlayerMaskType thePlayersMask = ThePlayerList->getPlayersWithRelationship( getControllingPlayer()->getPlayerIndex(), ALLOW_ENEMIES | ALLOW_NEUTRAL );
+					ThePartitionManager->doShroudReveal( pos.x, pos.y, shroudRevealToAllRange, thePlayersMask );
+					m_partitionRevealAllLastLook->m_where = pos;
+					m_partitionRevealAllLastLook->m_forWhom = thePlayersMask;
+					m_partitionRevealAllLastLook->m_howFar = shroudRevealToAllRange;
+				}
+			}
+#endif
 		}
 	}
 }
@@ -4644,6 +4703,17 @@ void Object::unlook()
 //									));
 
 	m_partitionLastLook->reset();
+
+	if( !m_partitionRevealAllLastLook->isInvalid() )
+	{
+		ThePartitionManager->queueUndoShroudReveal(m_partitionRevealAllLastLook->m_where.x,
+																				m_partitionRevealAllLastLook->m_where.y,
+																				m_partitionRevealAllLastLook->m_howFar,
+																				m_partitionRevealAllLastLook->m_forWhom
+																				);
+
+		m_partitionRevealAllLastLook->reset();
+	}
 }
 
 //-------------------------------------------------------------------------------------------------
