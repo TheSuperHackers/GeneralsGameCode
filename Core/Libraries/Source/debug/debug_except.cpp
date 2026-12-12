@@ -26,7 +26,7 @@
 //
 // Unhandled exception handler
 //////////////////////////////////////////////////////////////////////////////
-#include "debug/debug.h"
+#include "rtsdebug/debug.h"
 #include "internal_except.h"
 #include <windows.h>
 #include <commctrl.h>

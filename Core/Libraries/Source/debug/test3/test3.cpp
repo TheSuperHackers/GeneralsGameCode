@@ -27,7 +27,7 @@
 // Debug module - Test 3 (Checking FLAT I/O, logging)
 //////////////////////////////////////////////////////////////////////////////
 
-#include "debug/debug.h"
+#include "rtsdebug/debug.h"
 
 unsigned divByNull;
 

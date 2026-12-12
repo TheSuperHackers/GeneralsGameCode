@@ -1,11 +1,11 @@
 set(DEBUG_SRC
-    "Include/debug/debug_cmd.h"
-    "Include/debug/debug_debug.h"
-    "Include/debug/debug_doc.h"
-    "Include/debug/debug_io.h"
-    "Include/debug/debug_macro.h"
-    "Include/debug/debug_stack.h"
-    "Include/debug/debug.h"
+    "Include/rtsdebug/debug_cmd.h"
+    "Include/rtsdebug/debug_debug.h"
+    "Include/rtsdebug/debug_doc.h"
+    "Include/rtsdebug/debug_io.h"
+    "Include/rtsdebug/debug_macro.h"
+    "Include/rtsdebug/debug_stack.h"
+    "Include/rtsdebug/debug.h"
     "debug_cmd.cpp"
     "debug_debug.cpp"
     "debug_except.cpp"
@@ -31,7 +31,7 @@ target_include_directories(core_debug PUBLIC
 
 target_precompile_headers(core_debug PRIVATE
     [["Precompiled/precompiled.h"]] # Must be first
-    "Include/debug/debug.h"
+    "Include/rtsdebug/debug.h"
     "internal.h"
     "internal_except.h"
     "internal_io.h"

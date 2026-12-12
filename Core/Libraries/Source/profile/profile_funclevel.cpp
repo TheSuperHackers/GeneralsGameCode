@@ -29,7 +29,7 @@
 
 #include "profile/profile.h"
 #include "internal.h"
-#include "debug/debug.h"
+#include "rtsdebug/debug.h"
 #include <new>
 
 #ifdef HAS_PROFILE

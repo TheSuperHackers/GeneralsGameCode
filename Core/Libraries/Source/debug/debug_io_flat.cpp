@@ -27,8 +27,8 @@
 // Debug I/O class flat (flat or split log file)
 //////////////////////////////////////////////////////////////////////////////
 
-#include "debug/debug.h"
-#include "debug/debug_io.h"
+#include "rtsdebug/debug.h"
+#include "rtsdebug/debug_io.h"
 #include "internal.h"
 #include "internal_io.h"
 #include <stdlib.h>
