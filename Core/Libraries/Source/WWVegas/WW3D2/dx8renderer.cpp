@@ -1717,7 +1717,8 @@ void DX8TextureCategoryClass::Render()
 		//DX8Wrapper::Set_Material(material);
 		//REF_PTR_RELEASE(material);
 		Renderer::Apply_Render_State_Changes();
-		DX8Wrapper::Set_DX8_Render_State(D3DRS_SRCBLEND,D3DBLEND_DESTCOLOR);
+		// TheSuperHackers @info bobtista 11/12/2026 Destination factor SrcColor matches the DSTBLEND_SRC_COLOR set on theShader above.
+		Renderer::Set_Blend_Factors(RenderBlend_DestColor, RenderBlend_SrcColor);
 	}
 
 
