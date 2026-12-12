@@ -29,6 +29,67 @@
 #include "WWDebug/wwdebug.h"
 #include "Lib/BaseType.h"
 
+static unsigned To_D3D_Texcoord_Index(RenderTexcoordSource source)
+{
+    switch (source)
+    {
+    case RenderTexcoordSource_MeshUV:
+        return D3DTSS_TCI_PASSTHRU;
+    case RenderTexcoordSource_CameraSpaceNormal:
+        return D3DTSS_TCI_CAMERASPACENORMAL;
+    case RenderTexcoordSource_CameraSpacePosition:
+        return D3DTSS_TCI_CAMERASPACEPOSITION;
+    case RenderTexcoordSource_CameraSpaceReflection:
+        return D3DTSS_TCI_CAMERASPACEREFLECTIONVECTOR;
+    }
+    WWASSERT(0);
+    return D3DTSS_TCI_PASSTHRU;
+}
+
+static unsigned To_D3D_Texture_Transform_Flags(unsigned coord_count)
+{
+    switch (coord_count)
+    {
+    case 0:
+        return D3DTTFF_DISABLE;
+    case 1:
+        return D3DTTFF_COUNT1;
+    case 2:
+        return D3DTTFF_COUNT2;
+    case 3:
+        return D3DTTFF_COUNT3;
+    case 4:
+        return D3DTTFF_COUNT4;
+    }
+    WWASSERT(0);
+    return D3DTTFF_DISABLE;
+}
+
+static D3DCMPFUNC To_D3D_Compare(RenderCompare compare)
+{
+    switch (compare)
+    {
+    case RenderCompare_Never:
+        return D3DCMP_NEVER;
+    case RenderCompare_Less:
+        return D3DCMP_LESS;
+    case RenderCompare_Equal:
+        return D3DCMP_EQUAL;
+    case RenderCompare_LessEqual:
+        return D3DCMP_LESSEQUAL;
+    case RenderCompare_Greater:
+        return D3DCMP_GREATER;
+    case RenderCompare_NotEqual:
+        return D3DCMP_NOTEQUAL;
+    case RenderCompare_GreaterEqual:
+        return D3DCMP_GREATEREQUAL;
+    case RenderCompare_Always:
+        return D3DCMP_ALWAYS;
+    }
+    WWASSERT(0);
+    return D3DCMP_LESSEQUAL;
+}
+
 static D3DTRANSFORMSTATETYPE To_D3D_Transform(RenderTransform transform)
 {
     switch (transform)
@@ -298,6 +359,11 @@ void Renderer::Apply_Render_State_Changes()
     DX8Wrapper::Apply_Render_State_Changes();
 }
 
+void Renderer::Set_Depth_Compare(RenderCompare compare)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_ZFUNC, To_D3D_Compare(compare));
+}
+
 void Renderer::Set_Fill_Mode(RenderFillMode mode)
 {
     DX8Wrapper::Set_DX8_Render_State(D3DRS_FILLMODE, To_D3D_Fill_Mode(mode));
@@ -368,6 +434,18 @@ void Renderer::Set_Texture_Transform(unsigned stage, const Matrix4x4 & m)
 {
     WWASSERT(stage < MAX_TEXTURE_STAGES);
     DX8Wrapper::Set_Transform(static_cast<D3DTRANSFORMSTATETYPE>(D3DTS_TEXTURE0 + stage), m);
+}
+
+void Renderer::Set_Texture_Coord_Source(unsigned stage, RenderTexcoordSource source, unsigned uv_array_index)
+{
+    WWASSERT(stage < MAX_TEXTURE_STAGES);
+    DX8Wrapper::Set_DX8_Texture_Stage_State(stage, D3DTSS_TEXCOORDINDEX, To_D3D_Texcoord_Index(source) | uv_array_index);
+}
+
+void Renderer::Set_Texture_Transform_Count(unsigned stage, unsigned coord_count)
+{
+    WWASSERT(stage < MAX_TEXTURE_STAGES);
+    DX8Wrapper::Set_DX8_Texture_Stage_State(stage, D3DTSS_TEXTURETRANSFORMFLAGS, To_D3D_Texture_Transform_Flags(coord_count));
 }
 
 void Renderer::Get_Transform(RenderTransform transform, Matrix4x4 & m)
