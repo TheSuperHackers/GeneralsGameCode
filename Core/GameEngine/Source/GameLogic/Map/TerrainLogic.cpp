@@ -437,6 +437,15 @@ Bool Bridge::isPointOnBridge(const Coord3D *pLoc)
 	if (pLoc->y < m_bounds.lo.y) return(false);
 	if (pLoc->y > m_bounds.hi.y) return(false);
 
+#if RTS_ZEROHOUR && RETAIL_COMPATIBLE_PATHFINDING
+	Pathfinder& pathfinder = *TheAI->pathfinder();
+	if (pathfinder.m_tightenPathInitMode != Pathfinder::TightenPathInitMode_None)
+	{
+		return isPointOnBridgeRetailInit(*pLoc,
+			pathfinder.m_tightenPathInitMode == Pathfinder::TightenPathInitMode_CalcCoordinates, pathfinder.m_tightenPathCoords);
+	}
+#endif
+
 	Vector3 testPt(pLoc->x, pLoc->y, pLoc->z);
 	Vector3 left1(m_bridgeInfo.fromLeft.x, m_bridgeInfo.fromLeft.y, m_bridgeInfo.fromLeft.z);
 	Vector3 right1(m_bridgeInfo.fromRight.x, m_bridgeInfo.fromRight.y, m_bridgeInfo.fromRight.z);
@@ -453,6 +462,68 @@ Bool Bridge::isPointOnBridge(const Coord3D *pLoc)
 	}
 	return(false);
 }
+
+#if RTS_ZEROHOUR && RETAIL_COMPATIBLE_PATHFINDING
+static Coord3D calcBridgeCoordinates(const Vector3& tri_point0, const Vector3& tri_point1, const Vector3& tri_point2)
+{
+	const Vector2 p0p1(tri_point1[0] - tri_point0[0], tri_point1[1] - tri_point0[1]);
+	const Vector2 p0p2(tri_point2[0] - tri_point0[0], tri_point2[1] - tri_point0[1]);
+	const Real z = Vector2::Perp_Dot_Product(p0p1, p0p2);
+
+	Coord3D result;
+	result.set(p0p1.X, p0p1.Y, z);
+
+	return result;
+}
+
+// TheSuperHackers @info Caball009 11/11/2026 Special version of function Bridge::isPointOnBridge for retail compatibility.
+// The purpose of this function is to get the values for the originally uninitialized variable in Pathfinder::tightenPathCallback.
+Bool Bridge::isPointOnBridgeRetailInit(const Coord3D& pos, Bool calcCoordinates, Coord3D& out) const
+{
+	const Vector3 testPt(pos.x, pos.y, pos.z);
+	const Vector3  left1(m_bridgeInfo.fromLeft.x,  m_bridgeInfo.fromLeft.y,  m_bridgeInfo.fromLeft.z);
+	const Vector3 right1(m_bridgeInfo.fromRight.x, m_bridgeInfo.fromRight.y, m_bridgeInfo.fromRight.z);
+	const Vector3  left2(m_bridgeInfo.toLeft.x,    m_bridgeInfo.toLeft.y,    m_bridgeInfo.toLeft.z);
+	const Vector3 right2(m_bridgeInfo.toRight.x,   m_bridgeInfo.toRight.y,   m_bridgeInfo.toRight.z);
+
+	unsigned char flags;
+
+	if (Point_In_Triangle_2D(left1, right1, left2, testPt, 0, 1, flags))
+	{
+		if (calcCoordinates)
+		{
+			out = calcBridgeCoordinates(left1, right1, testPt);
+		}
+		else
+		{
+			// these coordinate values are set in Bridge::getBridgeHeight originally
+			out.set(0.0f, 1000000000.0f, 0.0f);
+		}
+
+		return true;
+	}
+	else
+	{
+		const Bool inTriangle = Point_In_Triangle_2D(right1, left2, right2, testPt, 0, 1, flags);
+
+		if (calcCoordinates)
+		{
+			out = calcBridgeCoordinates(right1, left2, testPt);
+		}
+		else if (inTriangle)
+		{
+			// these coordinate values are set in Bridge::getBridgeHeight originally
+			out.set(0.0f, 1000000000.0f, 0.0f);
+		}
+		else
+		{
+			out.set(0.0f, 0.0f, 0.0f);
+		}
+
+		return inTriangle;
+	}
+}
+#endif // RTS_ZEROHOUR && RETAIL_COMPATIBLE_PATHFINDING
 
 /*-------------------------------------------------------------------------------------------------
 /** Clip a floating point line to the region provided.  The source line runs from p1 to p2, and is clipped
