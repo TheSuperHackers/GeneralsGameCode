@@ -42,6 +42,8 @@
 #include "GameLogic/Object.h"
 #include "GameLogic/GameLogic.h" // For frame number
 #include "GameLogic/Module/LaserUpdate.h"
+
+#include "Common/FramePacer.h"
 #include "WWMath/vector3.h"
 
 
@@ -88,6 +90,8 @@ LaserUpdate::LaserUpdate( Thing *thing, const ModuleData* moduleData ) : ClientU
 	m_dirty = FALSE;
 	m_endPos.zero();
 	m_startPos.zero();
+	m_previousStartPos.zero();
+	m_previousEndPos.zero();
 	m_currentStartPos.zero();
 	m_currentEndPos.zero();
 	m_particleSystemID = INVALID_PARTICLE_SYSTEM_ID;
@@ -129,7 +133,7 @@ void LaserUpdate::updateCurrentStartPos()
 	const Drawable* parentDrawable = getTrackedDrawable(m_parentID);
 	if(parentDrawable == nullptr)
 	{
-		m_currentStartPos = m_startPos;
+		m_currentStartPos = Coord3D::lerp(m_previousStartPos, m_startPos, TheFramePacer->getLogicFramePhase());
 		if( !(m_currentStartPos == oldCurrentStartPos) )
 			m_dirty = TRUE;
 		return;
@@ -176,7 +180,7 @@ void LaserUpdate::updateCurrentEndPos()
 	const Drawable* targetDrawable = getTrackedDrawable(m_targetID);
 	if(targetDrawable == nullptr)
 	{
-		m_currentEndPos = m_endPos;
+		m_currentEndPos = Coord3D::lerp(m_previousEndPos, m_endPos, TheFramePacer->getLogicFramePhase());
 		if( !(m_currentEndPos == oldEndPos) )
 			m_dirty = TRUE;
 		return;
@@ -310,7 +314,7 @@ void LaserRadiusUpdate::xfer( Xfer *xfer )
 }
 
 //-------------------------------------------------------------------------------------------------
-void LaserUpdate::initLaser( const Object *parent, const Object *target, const Coord3D *startPos, const Coord3D *endPos, AsciiString parentBoneName, Int sizeDeltaFrames )
+void LaserUpdate::initLaser( const Object *parent, const Object *target, const Coord3D *startPos, const Coord3D *endPos, const Coord3D *previousStartPos, const Coord3D *previousEndPos, AsciiString parentBoneName, Int sizeDeltaFrames )
 {
 	const LaserUpdateModuleData *data = getLaserUpdateModuleData();
 	ParticleSystem *system;
@@ -341,6 +345,8 @@ void LaserUpdate::initLaser( const Object *parent, const Object *target, const C
 		return;
 	}
 
+	m_previousStartPos = previousStartPos ? *previousStartPos : m_startPos;
+
 	if( target && !endPos )
 	{
 		// If a target object, use it (unless we override it!)
@@ -360,6 +366,8 @@ void LaserUpdate::initLaser( const Object *parent, const Object *target, const C
 		TheGameClient->destroyDrawable( getDrawable() );
 		return;
 	}
+
+	m_previousEndPos = previousEndPos ? *previousEndPos : m_endPos;
 
 	updateCurrentStartPos();
 	updateCurrentEndPos();
@@ -515,6 +523,11 @@ void LaserUpdate::xfer( Xfer *xfer )
 
 	xfer->xferAsciiString(&m_parentBoneName);
 
+	if( xfer->getXferMode() == XFER_LOAD )
+	{
+		m_previousStartPos = m_startPos;
+		m_previousEndPos = m_endPos;
+	}
 }
 
 // ------------------------------------------------------------------------------------------------

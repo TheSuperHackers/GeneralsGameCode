@@ -94,7 +94,7 @@ public:
 	// virtual destructor prototype provided by memory pool declaration
 
 	//Actually puts the laser in the world.
-	void initLaser( const Object *parent, const Object *target, const Coord3D *startPos, const Coord3D *endPos, AsciiString parentBoneName, Int sizeDeltaFrames = 0 );
+	void initLaser(const Object* parent, const Object* target, const Coord3D* startPos, const Coord3D* endPos, const Coord3D* previousStartPos, const Coord3D* previousEndPos, AsciiString parentBoneName, Int sizeDeltaFrames = 0);
 
 	const LaserRadiusUpdate& getLaserRadiusUpdate() const { return m_laserRadius; }
 	void setDecayFrames( UnsignedInt decayFrames ) { m_laserRadius.setDecayFrames(decayFrames); }
@@ -117,6 +117,8 @@ protected:
 	void updateCurrentEndPos(); ///< figures out and sets endPos
 
 	//If the master dies, so will this laser (although if it has a fade delay, it'll just skip to the fade)
+	Coord3D m_previousStartPos;
+	Coord3D m_previousEndPos;
 	Coord3D m_startPos;
 	Coord3D m_endPos;
 	Coord3D m_currentStartPos;

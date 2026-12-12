@@ -2570,7 +2570,7 @@ void Weapon::createLaser( const Object *sourceObj, const Object *victimObj, cons
 				//Projectiles are a different story, target their exact position.
 				pos.z += 10.0f;
 			}
-			update->initLaser( sourceObj, victimObj, sourceObj->getPosition(), &pos, m_template->getLaserBoneName() );
+			update->initLaser(sourceObj, victimObj, sourceObj->getPosition(), &pos, nullptr, nullptr, m_template->getLaserBoneName());
 		}
 	}
 }
