@@ -423,6 +423,10 @@ Int LocalFile::writeFormat( const Char* format, ... )
 	Int length = vsnprintf(buffer, sizeof(buffer), format, args);
 	va_end(args);
 
+	// TheSuperHackers @bugfix CryoTheRenegade 11/12/2026 Write only the text in the buffer when it was truncated.
+	if (length < 0 || length >= (Int)ARRAY_SIZE(buffer))
+		length = ARRAY_SIZE(buffer) - 1;
+
 	return write( buffer, length );
 }
 
@@ -438,6 +442,10 @@ Int LocalFile::writeFormat( const WideChar* format, ... )
 	va_start(args, format);
 	Int length = vswprintf(buffer, sizeof(buffer) / sizeof(WideChar), format, args);
 	va_end(args);
+
+	// TheSuperHackers @bugfix CryoTheRenegade 11/12/2026 Write only the text in the buffer when it was truncated.
+	if (length < 0 || length >= (Int)ARRAY_SIZE(buffer))
+		length = ARRAY_SIZE(buffer) - 1;
 
 	return write( buffer, length * sizeof(WideChar) );
 }

@@ -39,6 +39,16 @@
 
 #pragma warning(disable : 4514)
 
+// TheSuperHackers @bugfix CryoTheRenegade 11/12/2026 Truncated text returns -1 on VC6 and the full length elsewhere.
+// Return the length of the text that is in the buffer.
+static int Truncated_Length(int length, int bufferSize)
+{
+	if (length < 0 || length >= bufferSize)
+		return bufferSize > 0 ? bufferSize - 1 : 0;
+
+	return length;
+}
+
 int FileClass::Printf(char *str, ...)
 {
 	char text[PRINTF_BUFFER_SIZE];
@@ -46,7 +56,7 @@ int FileClass::Printf(char *str, ...)
 	va_start(args, str);
 	int length = vsnprintf(text, PRINTF_BUFFER_SIZE, str, args);
 	va_end(args);
-	return Write(text, length);
+	return Write(text, Truncated_Length(length, PRINTF_BUFFER_SIZE));
 }
 
 int FileClass::Printf(char *buffer, int bufferSize, char *str, ...)
@@ -55,7 +65,7 @@ int FileClass::Printf(char *buffer, int bufferSize, char *str, ...)
 	va_start(args, str);
 	int length = vsnprintf(buffer, bufferSize, str, args);
 	va_end(args);
-	return Write(buffer, length);
+	return Write(buffer, Truncated_Length(length, bufferSize));
 }
 
 int FileClass::Printf_Indented(unsigned depth, char *str, ...)
@@ -71,9 +81,9 @@ int FileClass::Printf_Indented(unsigned depth, char *str, ...)
 
 	int length;
 	if(depth < PRINTF_BUFFER_SIZE)
-		length = vsnprintf(text + depth, PRINTF_BUFFER_SIZE - depth, str, args);
+		length = Truncated_Length(vsnprintf(text + depth, PRINTF_BUFFER_SIZE - depth, str, args), PRINTF_BUFFER_SIZE - depth);
 	else
-		length = PRINTF_BUFFER_SIZE;
+		length = 0; // TheSuperHackers @bugfix CryoTheRenegade 11/12/2026 Write only the tabs when they fill the buffer.
 
 	va_end(args);
 
