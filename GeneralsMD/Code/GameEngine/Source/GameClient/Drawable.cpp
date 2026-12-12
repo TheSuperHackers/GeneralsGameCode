@@ -1220,7 +1220,11 @@ void Drawable::updateDrawable(Real timeScale)
 			RGBColor tmp;
 			tmp.setFromInt(m_flashColor);
 			colorFlash(&tmp);
-			m_flashCount--;
+			--m_flashCount;
+
+			// TheSuperHackers @bugfix Reset the previous tint status to restore the original color tint from before the flashing.
+			// The color tint may change after the last flash, without waiting for the flash to finish.
+			m_prevTintStatus = 0;
 		}
 	}
 
