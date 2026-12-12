@@ -90,15 +90,19 @@ void BIGFileSystem::init() {
 
 	if (TheGlobalData != nullptr)
 	{
-		if (TheGlobalData->m_modDir.isNotEmpty())
+		const std::vector<AsciiString>& modPaths = TheGlobalData->m_modPaths;
+		for (std::vector<AsciiString>::const_iterator it = modPaths.begin(); it != modPaths.end(); ++it)
 		{
-			if (!loadArchiveFilesFromDirectory(TheGlobalData->m_modDir, "*.big"))
+			if (isPathSeparator(it->back()))
 			{
-				DEBUG_LOG(("Mod dir '%s' has no .big files.", TheGlobalData->m_modDir.str()));
+				if (!loadArchiveFilesFromDirectory(*it, "*.big"))
+				{
+					DEBUG_LOG(("Mod dir '%s' has no .big files.", it->str()));
+				}
 			}
+			else
+				loadArchiveFile(*it);
 		}
-		if (TheGlobalData->m_modBIG.isNotEmpty())
-			loadArchiveFile(TheGlobalData->m_modBIG);
 	}
 
 	loadArchiveFilesFromDirectory("", "*.big");
