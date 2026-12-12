@@ -35,6 +35,7 @@
 #include	"always.h"
 #include "XSTRAW.h"
 #include	<stddef.h>
+#include <Utility/algorithm_adapter.h>
 
 //---------------------------------------------------------------------------------------------------------
 // BufferStraw
@@ -51,7 +52,7 @@ int BufferStraw::Get(void * source, int slen)
 		int len = slen;
 		if (BufferPtr.Get_Size() != 0) {
 			int theoretical_max = BufferPtr.Get_Size() - Index;
-			len = (slen < theoretical_max) ? slen : theoretical_max;
+			len = std::min(theoretical_max, slen);
 		}
 
 		if (len > 0) {

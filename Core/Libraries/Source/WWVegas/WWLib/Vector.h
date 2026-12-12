@@ -38,6 +38,7 @@
 #include	<assert.h>
 #include	<stdlib.h>
 #include <new>
+#include <Utility/algorithm_adapter.h>
 
 #ifdef _MSC_VER
 #pragma warning (disable : 4702) // unreachable code, happens with some uses of these templates
@@ -273,7 +274,7 @@ bool VectorClass<T>::Resize(int newsize, T const * array)
 			**	presumes that there is a functional assignment operator for each
 			**	of the objects in the vector.
 			*/
-			int copycount = (newsize < VectorMax) ? newsize : VectorMax;
+			int copycount = std::min(VectorMax, newsize);
 			for (int index = 0; index < copycount; index++) {
 				newptr[index] = Vector[index];
 			}

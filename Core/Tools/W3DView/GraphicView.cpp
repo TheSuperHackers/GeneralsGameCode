@@ -1172,7 +1172,7 @@ CGraphicView::Reset_Camera_To_Display_Sphere (SphereClass &sphere)
 {
 	// Calculate a default camera distance to view this sphere
 	m_CameraDistance = sphere.Radius * 3.00F;
-	m_CameraDistance = (m_CameraDistance < 1.0F) ? 1.0F : m_CameraDistance;
+	m_CameraDistance = std::max (m_CameraDistance, 1.0F);
 
 	// Calculate a transform that is the appropriate distance
 	// from the sphere center and is looking at the center
@@ -1450,8 +1450,8 @@ CGraphicView::SetCameraPos (CAMERA_POS cameraPos)
         SphereClass sphere = m_ViewedSphere;
 
         m_CameraDistance = sphere.Radius * 3.00F;
-        m_CameraDistance = (m_CameraDistance < 1.0F) ? 1.0F : m_CameraDistance;
-        m_CameraDistance = (m_CameraDistance > 400.0F) ? 400.0F : m_CameraDistance;
+        m_CameraDistance = std::max (m_CameraDistance, 1.0F);
+        m_CameraDistance = std::min (m_CameraDistance, 400.0F);
 
         Matrix3D transform (1);
 

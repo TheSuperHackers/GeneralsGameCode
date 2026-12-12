@@ -45,6 +45,7 @@
 #include "GameNetwork/GameSpyOverlay.h"
 #include "GameNetwork/RankPointValue.h"
 #include "GameLogic/GameLogic.h"
+#include <Utility/algorithm_adapter.h>
 
 
 GameSpyInfoInterface *TheGameSpyInfo = nullptr;
@@ -781,7 +782,7 @@ Int GameSpyInfo::getPingValue( const AsciiString& otherPing )
 		Int myVal = grabHexInt(myStr);
 		Int otherVal = grabHexInt(otherStr);
 		Int val = myVal + otherVal;
-		best = (val < best) ? val : best;
+		best = std::min(best, val);
 		myStr += 2;
 		otherStr += 2;
 	}

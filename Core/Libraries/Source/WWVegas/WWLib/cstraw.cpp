@@ -34,6 +34,7 @@
 
 #include	"always.h"
 #include	"cstraw.h"
+#include <Utility/algorithm_adapter.h>
 
 
 // The data is requested from the next straw in the chain such that the data stream is requested in
@@ -54,7 +55,7 @@ int CacheStraw::Get(void * source, int slen)
 			**	First try to fetch the data from data previously loaded into the buffer.
 			*/
 			if (Length > 0) {
-				int tocopy = (Length < slen) ? Length : slen;
+				int tocopy = std::min(slen, Length);
 				memmove(source, ((char *)BufferPtr.Get_Buffer()) + Index, tocopy);
 				slen -= tocopy;
 				Index += tocopy;

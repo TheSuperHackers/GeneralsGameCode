@@ -41,6 +41,7 @@
 #include "mutex.h"
 #include <malloc.h>
 #include <stddef.h> //size_t & ptrdiff_t definition
+#include <Utility/algorithm_adapter.h>
 
 ///////////////////////////////////////////////////////////////////////////////
 // Forward Declarations
@@ -322,7 +323,7 @@ WWINLINE FastFixedAllocator::~FastFixedAllocator()
 
 WWINLINE void FastFixedAllocator::Init(unsigned int n)
 {
-   esize = (n<sizeof(Link*) ? sizeof(Link*) : n);
+   esize = std::max<size_t>(n, sizeof(Link*));
 }
 
 // ----------------------------------------------------------------------------

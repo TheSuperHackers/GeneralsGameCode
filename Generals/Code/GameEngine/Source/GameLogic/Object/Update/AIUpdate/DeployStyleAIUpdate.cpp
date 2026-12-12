@@ -45,6 +45,7 @@
 #include "GameLogic/Module/ContainModule.h"
 #include "GameLogic/Module/DeployStyleAIUpdate.h"
 #include "GameLogic/Module/PhysicsUpdate.h"
+#include <Utility/algorithm_adapter.h>
 
 
 //-------------------------------------------------------------------------------------------------
@@ -337,7 +338,7 @@ UpdateSleepTime DeployStyleAIUpdate::update()
 			break;
 	}
 	UpdateSleepTime ret = AIUpdateInterface::update();
-	return (mine < ret) ? mine : ret;
+	return std::min(ret, mine);
 }
 
 //-------------------------------------------------------------------------------------------------

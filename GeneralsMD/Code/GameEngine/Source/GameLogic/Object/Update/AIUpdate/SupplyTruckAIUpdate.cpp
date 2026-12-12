@@ -40,6 +40,7 @@
 
 #include "GameClient/Drawable.h"
 #include "GameClient/InGameUI.h"
+#include <Utility/algorithm_adapter.h>
 
 
 #if defined(RTS_DEBUG)
@@ -104,7 +105,7 @@ UpdateSleepTime SupplyTruckAIUpdate::update()
 
 	// extend
 	UpdateSleepTime ret = AIUpdateInterface::update();
-	return (mine < ret) ? mine : ret;
+	return std::min(ret, mine);
 }
 
 //-------------------------------------------------------------------------------------------------

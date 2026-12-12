@@ -103,6 +103,8 @@ struct DrawableIsNotLocallyControlled
 
 #include <Utility/algorithm_adapter.h>
 
+#include <Utility/algorithm_adapter.h>
+
 #if defined(RTS_DEBUG)
 /*non-static*/ Real TheSkateDistOverride = 0.0f;
 
