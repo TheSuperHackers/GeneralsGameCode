@@ -1215,66 +1215,62 @@ void Drawable::updateDrawable(Real timeScale)
 		}
 	}
 
+	if (m_flashCount > 0)
 	{
-
-		if (m_flashCount > 0  && (TheGameClient->getFrame() % DRAWABLE_FRAMES_PER_FLASH) == 0)
+		if (TheGameClient->getFrame() % DRAWABLE_FRAMES_PER_FLASH == 0)
 		{
 			RGBColor tmp;
 			tmp.setFromInt(m_flashColor);
 			colorFlash(&tmp);
-			m_flashCount--;
+			--m_flashCount;
+
+			// TheSuperHackers @bugfix Reset the previous tint status to restore the original color tint from before the flashing.
+			// The color tint may change on the next frame after the last flash, without waiting for the flash to finish.
+			m_prevTintStatus = 0;
 		}
 	}
-
-	//Lets figure out whether we should be changing colors right about now
-	// we'll use an ifelseif ladder since we are scanning bits
-	if( m_prevTintStatus != m_tintStatus )// edge test
+	else
 	{
-		if ( testTintStatus( TINT_STATUS_DISABLED ) )
-		{
-			if (m_colorTintEnvelope == nullptr)
-				m_colorTintEnvelope = newInstance(TintEnvelope);
-			m_colorTintEnvelope->play( &DARK_GRAY_DISABLED_COLOR, 30, 30, SUSTAIN_INDEFINITELY);
-		}
-		else if( testTintStatus(TINT_STATUS_GAINING_SUBDUAL_DAMAGE) )
-		{
-			// Disabled has precedence, so it goes first
-			if (m_colorTintEnvelope == nullptr)
-				m_colorTintEnvelope = newInstance(TintEnvelope);
-			m_colorTintEnvelope->play( &SUBDUAL_DAMAGE_COLOR, 150, 150, SUSTAIN_INDEFINITELY);
-		}
-		else if( testTintStatus(TINT_STATUS_FRENZY) )
-		{
-			// Disabled has precedence, so it goes first
-			if (m_colorTintEnvelope == nullptr)
-				m_colorTintEnvelope = newInstance(TintEnvelope);
+		// TheSuperHackers @tweak Don't apply tint status changes while unit is flashing.
 
-      m_colorTintEnvelope->play( isKindOf( KINDOF_INFANTRY) ? &FRENZY_COLOR_INFANTRY:&FRENZY_COLOR, 30, 30, SUSTAIN_INDEFINITELY);
-
-    }
-//		else if ( testTintStatus( TINT_STATUS_POISONED) )
-//		{
-//			if (m_colorTintEnvelope == nullptr)
-//				m_colorTintEnvelope = newInstance(TintEnvelope);
-//			m_colorTintEnvelope->play( &SICKLY_GREEN_POISONED_COLOR, 30, 30, SUSTAIN_INDEFINITELY);
-//		}
-//		else if ( testTintStatus( TINT_STATUS_IRRADIATED) )
-//		{
-//			if (m_colorTintEnvelope == nullptr)
-//				m_colorTintEnvelope = newInstance(TintEnvelope);
-//			m_colorTintEnvelope->play( &RED_IRRADIATED_COLOR, 30, 30, SUSTAIN_INDEFINITELY);
-//		}
-		else
+		// Lets figure out whether we should be changing colors right about now
+		// we'll use an if-else-if ladder since we are scanning bits
+		if (m_prevTintStatus != m_tintStatus) // edge test
 		{
-			// NO TINTING SHOULD BE PRESENT
 			if (m_colorTintEnvelope == nullptr)
+			{
 				m_colorTintEnvelope = newInstance(TintEnvelope);
-			m_colorTintEnvelope->release(); // head on back to normal, now
-		}
+			}
 
+			// check status in order of priority, starting with disabled
+			if (testTintStatus(TINT_STATUS_DISABLED))
+			{
+				m_colorTintEnvelope->play(&DARK_GRAY_DISABLED_COLOR, 30, 30, SUSTAIN_INDEFINITELY);
+			}
+			else if (testTintStatus(TINT_STATUS_GAINING_SUBDUAL_DAMAGE))
+			{
+				m_colorTintEnvelope->play(&SUBDUAL_DAMAGE_COLOR, 150, 150, SUSTAIN_INDEFINITELY);
+			}
+			else if (testTintStatus(TINT_STATUS_FRENZY))
+			{
+				m_colorTintEnvelope->play(isKindOf(KINDOF_INFANTRY) ? &FRENZY_COLOR_INFANTRY : &FRENZY_COLOR, 30, 30, SUSTAIN_INDEFINITELY);
+			}
+			//else if (testTintStatus(TINT_STATUS_POISONED))
+			//{
+			//	m_colorTintEnvelope->play(&SICKLY_GREEN_POISONED_COLOR, 30, 30, SUSTAIN_INDEFINITELY);
+			//}
+			//else if (testTintStatus(TINT_STATUS_IRRADIATED))
+			//{
+			//	m_colorTintEnvelope->play(&RED_IRRADIATED_COLOR, 30, 30, SUSTAIN_INDEFINITELY);
+			//}
+			else
+			{
+				m_colorTintEnvelope->release(); // head on back to normal, now
+			}
+
+			m_prevTintStatus = m_tintStatus; // for next frame
+		}
 	}
-
-	m_prevTintStatus = m_tintStatus;//for next frame
 
 	if ( obj )
 	{
