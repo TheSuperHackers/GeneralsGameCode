@@ -736,6 +736,8 @@ protected:
 	DrawableList								m_selectedDrawables;													///< A list of all selected drawables.
 	DrawableList								m_selectedLocalDrawables;											///< A list of all selected drawables owned by the local player
 	Bool												m_isDragSelecting;														///< If TRUE, an area selection is in progress
+	// TheSuperHackers @feature Track whether to render the Smart Load lightbulb overlay on the Enter Friendly cursor.
+	Bool												m_showSmartLoadCursorOverlay;								///< If TRUE, draw lightbulb overlay on ENTER_FRIENDLY cursor
 	IRegion2D										m_dragSelectRegion;														///< if isDragSelecting is TRUE, this contains select region
 	Bool												m_displayedMaxWarning;                        ///< keeps the warning from being shown over and over
 	MoveHintStruct							m_moveHint[ MAX_MOVE_HINTS ];

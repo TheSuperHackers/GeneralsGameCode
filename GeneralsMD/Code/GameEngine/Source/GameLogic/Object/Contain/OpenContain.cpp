@@ -33,6 +33,8 @@
 // INCLUDES ///////////////////////////////////////////////////////////////////////////////////////
 #include "PreRTS.h"	// This must go first in EVERY cpp file in the GameEngine
 
+#include <algorithm>
+
 #include "Common/BitFlagsIO.h"
 #include "Common/GameAudio.h"
 #include "Common/GameState.h"
@@ -1394,6 +1396,63 @@ void OpenContain::onObjectWantsToEnterOrExit(Object* obj, ObjectEnterExitType wa
 	{
 		m_objectEnterExitInfo[id] = wants;
 	}
+}
+
+//-------------------------------------------------------------------------------------------------
+// TheSuperHackers @feature Check whether an object ID is present in an optional sorted exclusion list.
+Bool OpenContain::isObjectIDExcluded( ObjectID id, const ObjectID *excludeIDs, Int excludeCount )
+{
+	if( excludeIDs == nullptr || excludeCount <= 0 )
+		return FALSE;
+
+	return std::binary_search( excludeIDs, excludeIDs + excludeCount, id ) ? TRUE : FALSE;
+}
+
+//-------------------------------------------------------------------------------------------------
+static Int lookupLiveExternalObjectSlots( ObjectID id, const Object *container )
+{
+	if( TheGameLogic == nullptr )
+		return 0;
+
+	const Object *obj = TheGameLogic->findObjectByID( id );
+	if( obj == nullptr || obj->isEffectivelyDead() || obj->getContainedBy() == container )
+		return 0;
+
+	return obj->getTransportSlotCount();
+}
+
+//-------------------------------------------------------------------------------------------------
+Int OpenContain::sumPendingEnterSlots( const ObjectEnterExitMap &enterExitInfo,
+																			 const Object *container,
+																			 const ObjectID *excludeIDs,
+																			 Int excludeCount,
+																			 PendingSlotLookupFunc slotLookup )
+{
+	if( slotLookup == nullptr )
+		return 0;
+
+	Int pendingSlots = 0;
+
+	for( ObjectEnterExitMap::const_iterator it = enterExitInfo.begin();
+			 it != enterExitInfo.end(); ++it )
+	{
+		if( it->second != WANTS_TO_ENTER )
+			continue;
+
+		if( isObjectIDExcluded( it->first, excludeIDs, excludeCount ) )
+			continue;
+
+		pendingSlots += slotLookup( it->first, container );
+	}
+
+	return pendingSlots;
+}
+
+//-------------------------------------------------------------------------------------------------
+Int OpenContain::getPendingEnterSlotCount( const ObjectID *excludeIDs, Int excludeCount ) const
+{
+	// Sum transport slots of all living external units currently walking to enter this container.
+	return sumPendingEnterSlots( m_objectEnterExitInfo, getObject(), excludeIDs, excludeCount, lookupLiveExternalObjectSlots );
 }
 
 //-------------------------------------------------------------------------------------------------

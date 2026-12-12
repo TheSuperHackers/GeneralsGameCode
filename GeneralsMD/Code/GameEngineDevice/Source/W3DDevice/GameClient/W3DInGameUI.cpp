@@ -437,6 +437,42 @@ void W3DInGameUI::draw()
 
 	postWindowDraw();
 
+	// TheSuperHackers @feature Draw glowing lightbulb overlay in the top-right of the Enter Friendly cursor when Smart Load is active.
+	if( TheGlobalData->m_smartLoadEnabled && m_showSmartLoadCursorOverlay && !m_isDragSelecting &&
+			TheMouse && TheMouse->getVisibility() && TheMouse->getMouseCursor() == Mouse::ENTER_FRIENDLY )
+	{
+		const MouseIO *mouseStatus = TheMouse->getMouseStatus();
+		if( mouseStatus )
+		{
+			const Int bx = mouseStatus->pos.x + 14;
+			const Int by = mouseStatus->pos.y - 13;
+
+			// Soft warm halo
+			TheDisplay->drawFillRect( bx - 6, by - 6, 13, 12, GameMakeColor( 255, 230, 80, 90 ) );
+
+			// Dark outline for contrast
+			TheDisplay->drawFillRect( bx - 5, by - 5, 11, 10, GameMakeColor( 30, 25, 10, 230 ) );
+			TheDisplay->drawFillRect( bx - 3, by + 5, 7, 4, GameMakeColor( 30, 25, 10, 230 ) );
+
+			// Bright yellow bulb glass
+			TheDisplay->drawFillRect( bx - 4, by - 4, 9, 8, GameMakeColor( 255, 235, 70, 255 ) );
+			TheDisplay->drawFillRect( bx - 3, by + 4, 7, 2, GameMakeColor( 255, 220, 50, 255 ) );
+
+			// Specular highlight
+			TheDisplay->drawFillRect( bx - 2, by - 3, 3, 3, GameMakeColor( 255, 255, 225, 255 ) );
+
+			// Metallic screw base
+			TheDisplay->drawFillRect( bx - 2, by + 6, 5, 2, GameMakeColor( 175, 180, 190, 255 ) );
+			TheDisplay->drawFillRect( bx - 1, by + 8, 3, 1, GameMakeColor( 120, 125, 135, 255 ) );
+
+			// Tiny radiant light rays
+			const Color rayColor = GameMakeColor( 255, 245, 130, 225 );
+			TheDisplay->drawLine( bx, by - 7, bx, by - 10, 1.5f, rayColor );
+			TheDisplay->drawLine( bx - 5, by - 5, bx - 8, by - 8, 1.5f, rayColor );
+			TheDisplay->drawLine( bx + 5, by - 5, bx + 8, by - 8, 1.5f, rayColor );
+		}
+	}
+
 #ifdef EXTENDED_STATS
 	}
 #endif
