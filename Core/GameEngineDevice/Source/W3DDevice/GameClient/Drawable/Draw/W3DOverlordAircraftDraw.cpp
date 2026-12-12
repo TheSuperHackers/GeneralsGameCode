@@ -95,17 +95,12 @@ void W3DOverlordAircraftDraw::doDrawModule(const Matrix3D* transformMtx)
 		)
 	{
 		Drawable *riderDraw = me->getContain()->friend_getRider()->getDrawable();
-    if ( riderDraw )
-    {
-      TintEnvelope *env = getDrawable()->getColorTintEnvelope();
-      if ( env )
-        riderDraw->setColorTintEnvelope( *env );
+		riderDraw->setInheritedTintStatus(getDrawable()->getTintStatus());
+		riderDraw->setFlashCount(getDrawable()->getFlashCount());
+		riderDraw->setFlashColor(getDrawable()->getFlashColor());
 
-      riderDraw->notifyDrawableDependencyCleared();
-      riderDraw->draw();
-    }
-    DEBUG_ASSERTCRASH( riderDraw, ("OverlordAircraftDraw finds no rider's drawable") );
-
+		riderDraw->notifyDrawableDependencyCleared();
+		riderDraw->draw();
 	}
 }
 
