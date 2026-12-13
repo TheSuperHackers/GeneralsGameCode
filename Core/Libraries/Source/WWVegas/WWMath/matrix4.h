@@ -64,6 +64,8 @@ public:
 										float m41,float m42,float m43,float m44 );
 
 	WWINLINE void		Make_Identity();
+	WWINLINE void		Make_Translation(float x,float y,float z);
+	WWINLINE void		Make_Scale(float x,float y,float z);
 	WWINLINE void		Init(const Matrix3D & m);
 	WWINLINE void		Init(const Matrix3x3 & m);
 	WWINLINE void		Init(const Vector4 & v0, const Vector4 & v1, const Vector4 & v2, const Vector4 & v3);
@@ -203,6 +205,22 @@ WWINLINE void Matrix4x4::Make_Identity()
 	Row[1].Set(0.0,1.0,0.0,0.0);
 	Row[2].Set(0.0,0.0,1.0,0.0);
 	Row[3].Set(0.0,0.0,0.0,1.0);
+}
+
+WWINLINE void Matrix4x4::Make_Translation(float x,float y,float z)
+{
+	Row[0].Set(1.0f,0.0f,0.0f,x);
+	Row[1].Set(0.0f,1.0f,0.0f,y);
+	Row[2].Set(0.0f,0.0f,1.0f,z);
+	Row[3].Set(0.0f,0.0f,0.0f,1.0f);
+}
+
+WWINLINE void Matrix4x4::Make_Scale(float x,float y,float z)
+{
+	Row[0].Set(x,0.0f,0.0f,0.0f);
+	Row[1].Set(0.0f,y,0.0f,0.0f);
+	Row[2].Set(0.0f,0.0f,z,0.0f);
+	Row[3].Set(0.0f,0.0f,0.0f,1.0f);
 }
 
 
