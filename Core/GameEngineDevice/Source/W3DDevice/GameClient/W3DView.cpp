@@ -3304,11 +3304,7 @@ void W3DView::rotateCameraOneFrame(Real milliseconds)
 			{
 				Real factor = m_rcInfo.ease(m_rcInfo.curFrame/m_rcInfo.numFrames);
 				// TheSuperHackers @tweak bobtista 04/12/2026 Scale the blend by the elapsed frames so tracked turns do not speed up with render rate.
-				Real blend = factor;
-				if (factor < 1.0f)
-				{
-					blend = 1.0f - WWMath::Powf(1.0f - factor, milliseconds / TheW3DFrameLengthInMsec);
-				}
+				const Real blend = (factor < 1.0f) ? 1.0f - WWMath::Powf(1.0f - factor, milliseconds / TheW3DFrameLengthInMsec) : factor;
 				Real angleDiff = angle - m_angle;
 				normAngle(angleDiff);
 				angleDiff *= blend;
