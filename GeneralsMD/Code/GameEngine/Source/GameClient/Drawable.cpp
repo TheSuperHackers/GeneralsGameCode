@@ -5520,18 +5520,18 @@ void TintEnvelope::update()
 		}
 		case ( ENVELOPE_STATE_DECAY ) : // much more likely than attack
 		{
-			const Vector3 decayRate = m_decayRate * timeScale;
+			const Real decayStep = (m_decayRate * timeScale).Length();
+			const Real curLength = m_currentColor.Length();
 
-			if (decayRate.Length() > m_currentColor.Length() || m_currentColor.Length() <= FADE_RATE_EPSILON)
+			if (decayStep >= curLength || curLength <= FADE_RATE_EPSILON)
 			{
-				// We are at rest
 				m_envState = ENVELOPE_STATE_REST;
+				m_currentColor.Set(0, 0, 0);
 				m_affect = FALSE;
 			}
 			else
 			{
-				// Add the decayRate to the current color
-				Vector3::Add( decayRate, m_currentColor, &m_currentColor );
+				m_currentColor *= (curLength - decayStep) / curLength;
 				m_affect = TRUE;
 			}
 			break;
