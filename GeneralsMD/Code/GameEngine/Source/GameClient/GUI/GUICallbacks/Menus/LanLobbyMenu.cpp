@@ -461,8 +461,7 @@ void LanLobbyMenuInit( WindowLayout *layout, void *userData )
 #endif
 
 	// TheLAN->init() sets us to be in a LAN menu screen automatically.
-	TheLAN->init();
-	if (TheLAN->SetLocalIP(IP) == FALSE) {
+	if (TheLAN->init(IP) == FALSE) {
 #if defined(RTS_DEBUG)
 		if (NetworkAutoStart::isEnabled())
 		{
