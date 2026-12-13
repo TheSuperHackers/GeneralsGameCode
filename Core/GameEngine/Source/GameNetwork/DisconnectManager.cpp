@@ -360,8 +360,7 @@ void DisconnectManager::processDisconnectVote(NetCommandMsg *msg, ConnectionMana
 	NetDisconnectVoteCommandMsg *cmdMsg = (NetDisconnectVoteCommandMsg *)msg;
 	DEBUG_LOG(("DisconnectManager::processDisconnectVote - Got a disconnect vote for player %d command from player %d", cmdMsg->getSlot(), cmdMsg->getPlayerID()));
 
-	// TheSuperHackers @bugfix lucasduffey 06/12/2026 Ignore disconnect votes with an invalid slot.
-	if (cmdMsg->getSlot() >= MAX_SLOTS || cmdMsg->getPlayerID() >= MAX_SLOTS) {
+	if (cmdMsg->getSlot() >= MAX_SLOTS) {
 		return;
 	}
 
