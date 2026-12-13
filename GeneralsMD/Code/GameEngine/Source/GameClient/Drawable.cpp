@@ -391,6 +391,7 @@ Drawable::Drawable( const ThingTemplate *thingTemplate, DrawableStatusBits statu
 	m_stealthLook = STEALTHLOOK_NONE;
 
 	m_flashCount = 0;
+	m_lastFlashFrame = 0;
 
 	m_locoInfo = nullptr;
 	m_physicsXform = nullptr;
@@ -1217,8 +1218,11 @@ void Drawable::updateDrawable(Real timeScale)
 
 	if (m_flashCount > 0)
 	{
-		if (TheGameClient->getFrame() % DRAWABLE_FRAMES_PER_FLASH == 0)
+		// TheSuperHackers @tweak bobtista 12/12/2026 Flash at most once per logic frame so the flash duration is independent of the render frame rate.
+		const UnsignedInt frame = TheGameClient->getFrame();
+		if (frame % DRAWABLE_FRAMES_PER_FLASH == 0 && frame != m_lastFlashFrame)
 		{
+			m_lastFlashFrame = frame;
 			RGBColor tmp;
 			tmp.setFromInt(m_flashColor);
 			colorFlash(&tmp);
