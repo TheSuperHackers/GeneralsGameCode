@@ -391,7 +391,7 @@ Drawable::Drawable( const ThingTemplate *thingTemplate, DrawableStatusBits statu
 	m_stealthLook = STEALTHLOOK_NONE;
 
 	m_flashCount = 0;
-	m_lastFlashFrame = 0;
+	m_lastFlashFrame = ~0u;
 
 	m_locoInfo = nullptr;
 	m_physicsXform = nullptr;
