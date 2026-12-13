@@ -1282,9 +1282,9 @@ static void renderAIDebug()
 // ------------------------------------------------------------------------------------------------
 Bool W3DView::updateCameraMovements()
 {
-	Bool didUpdate = false;
 	// TheSuperHackers @tweak bobtista 14/08/2026 Advance scripted camera movements by elapsed logic time.
 	const Real milliseconds = TheFramePacer->getLogicTimeStepMilliseconds(FramePacer::IgnoreFrozenTime);
+	Bool didUpdate = false;
 
 	if (hasScriptedState(Scripted_Zoom))
 	{
