@@ -441,11 +441,6 @@ void DisconnectManager::processDisconnectScreenOff(NetCommandMsg *msg, Connectio
 }
 
 void DisconnectManager::applyDisconnectVote(Int slot, UnsignedInt frame, Int fromSlot, ConnectionManager *conMgr) {
-	if ((slot < 0) || (slot >= MAX_SLOTS) || (fromSlot < 0) || (fromSlot >= MAX_SLOTS)) {
-		DEBUG_CRASH(("DisconnectManager::applyDisconnectVote - invalid slot %d or fromSlot %d", slot, fromSlot));
-		return;
-	}
-
 	m_playerVotes[slot][fromSlot].vote = TRUE;
 	m_playerVotes[slot][fromSlot].frame = frame;
 	Int numVotes = countVotesForPlayer(slot);
