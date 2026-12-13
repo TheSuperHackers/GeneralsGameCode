@@ -5539,10 +5539,10 @@ void TintEnvelope::update()
 		case ( ENVELOPE_STATE_ATTACK ) :
 		{
 			const Vector3 attackRate = m_attackRate * timeScale;
-			Vector3 delta;
-			Vector3::Subtract(m_currentColor, m_peakColor, &delta);
+			const Vector3 delta = m_currentColor - m_peakColor;
+			const Real deltaLength = delta.Length();
 
-			if (attackRate.Length() > delta.Length() || delta.Length() <= FADE_RATE_EPSILON)
+			if (attackRate.Length() > deltaLength || deltaLength <= FADE_RATE_EPSILON)
 			{
 				// We are at the peak
 				if ( m_sustainCounter )
@@ -5556,11 +5556,9 @@ void TintEnvelope::update()
 			}
 			else
 			{
-				// Add the attackRate to the current color
-				Vector3::Add( attackRate, m_currentColor, &m_currentColor );
+				m_currentColor += attackRate;
 				m_affect = TRUE;
 			}
-
 			break;
 		}
 		case ( ENVELOPE_STATE_SUSTAIN ) :
