@@ -68,8 +68,8 @@ static const LookupListRec GroundAlignmentLookup[] =
 	{ "Billboard",	ParticleSystemInfo::PARTICLE_ALIGNMENT_BILLBOARD },
 	{ "Flat",				ParticleSystemInfo::PARTICLE_ALIGNMENT_XYPLANAR },
 	{ "Conforming",	ParticleSystemInfo::PARTICLE_ALIGNMENT_CONFORMING },
-	{ "No",					ParticleSystemInfo::PARTICLE_ALIGNMENT_BILLBOARD },
-	{ "Yes",				ParticleSystemInfo::PARTICLE_ALIGNMENT_XYPLANAR },
+	{ "No",					ParticleSystemInfo::PARTICLE_ALIGNMENT_BILLBOARD }, // TheSuperHackers @info Legacy value
+	{ "Yes",				ParticleSystemInfo::PARTICLE_ALIGNMENT_XYPLANAR }, // TheSuperHackers @info Legacy value
 	{ nullptr, 0 }
 };
 
