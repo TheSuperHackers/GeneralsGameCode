@@ -28,6 +28,7 @@
 #include "GameNetwork/LANAPICallbacks.h"
 #include "GameNetwork/NetworkAutoStart.h"
 #include "GameNetwork/networkutil.h"
+#include "GameNetwork/udp.h"
 
 namespace
 {
