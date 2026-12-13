@@ -318,7 +318,7 @@ void NetworkAutoStart::updateGameOptions()
 		return;
 	}
 
-	LANGameInfo *game = TheLAN->GetMyGame();
+	LANGameInfo* game =TheLAN->GetMyGame();
 	if (s_role == ROLE_JOIN)
 	{
 		const Int localSlot = game->getLocalSlotNum();
@@ -327,7 +327,7 @@ void NetworkAutoStart::updateGameOptions()
 			return;
 		}
 
-		LANGameSlot *slot = game->getLANSlot(localSlot);
+		LANGameSlot* slot = game->getLANSlot(localSlot);
 		const UnsignedInt now = timeGetTime();
 		if (slot != nullptr && !slot->isAccepted() &&
 				(s_lastActionTime == 0 || now - s_lastActionTime >= ActionRetryMilliseconds))
@@ -347,7 +347,7 @@ void NetworkAutoStart::updateGameOptions()
 
 	if (s_startRequested)
 	{
-		LANGameSlot *requestedHostSlot = game->getLANSlot(0);
+		LANGameSlot* requestedHostSlot = game->getLANSlot(0);
 		if (requestedHostSlot != nullptr && requestedHostSlot->isAccepted())
 		{
 			return;
@@ -355,7 +355,7 @@ void NetworkAutoStart::updateGameOptions()
 		s_startRequested = false;
 	}
 
-	const MapMetaData *mapData = TheMapCache->findMap(game->getMap());
+	const MapMetaData* mapData = TheMapCache->findMap(game->getMap());
 	if (mapData == nullptr)
 	{
 		fail("selected map was not found");
@@ -370,7 +370,7 @@ void NetworkAutoStart::updateGameOptions()
 	Int humanPlayers = 0;
 	for (Int humanIndex = 0; humanIndex < MAX_SLOTS; ++humanIndex)
 	{
-		LANGameSlot *slot = game->getLANSlot(humanIndex);
+		LANGameSlot* slot = game->getLANSlot(humanIndex);
 		if (slot != nullptr && slot->isHuman())
 		{
 			++humanPlayers;
@@ -387,7 +387,7 @@ void NetworkAutoStart::updateGameOptions()
 		return;
 	}
 
-	LANGameSlot *hostSlot = game->getLANSlot(0);
+	LANGameSlot* hostSlot = game->getLANSlot(0);
 	if (hostSlot == nullptr)
 	{
 		fail("host slot is unavailable");
@@ -396,7 +396,7 @@ void NetworkAutoStart::updateGameOptions()
 	hostSlot->setAccept();
 	for (Int acceptedIndex = 0; acceptedIndex < MAX_SLOTS; ++acceptedIndex)
 	{
-		LANGameSlot *slot = game->getLANSlot(acceptedIndex);
+		LANGameSlot* slot = game->getLANSlot(acceptedIndex);
 		if (slot != nullptr && slot->isHuman() && !slot->isAccepted())
 		{
 			return;
