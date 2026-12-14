@@ -77,6 +77,8 @@
 #include "WW3D2/ww3d.h"
 #include "WW3D2/texturefilter.h"
 
+#include <Utility/algorithm_adapter.h>
+
 // This is for non-RC builds only!!!
 #define VERBOSE_VERSION L"Release"
 
@@ -269,7 +271,7 @@ static void setDefaults()
 	//-------------------------------------------------------------------------------------------------
 	// slider SFX volume
 	GadgetSliderGetMinMax(sliderSFXVolume,&valMin, &valMax);
-	Real maxVolume = MAX( TheAudio->getAudioSettings()->m_defaultSoundVolume, TheAudio->getAudioSettings()->m_default3DSoundVolume );
+	Real maxVolume = std::max(TheAudio->getAudioSettings()->m_default3DSoundVolume, TheAudio->getAudioSettings()->m_defaultSoundVolume);
 	GadgetSliderSetPosition( sliderSFXVolume, REAL_TO_INT( maxVolume * 100.0f ) );
 
 	//-------------------------------------------------------------------------------------------------
@@ -638,7 +640,7 @@ static void saveOptions()
 		Real sound2DVolume = val / 100.0f;
 		Real sound3DVolume = val / 100.0f;
 		Real relative2DVolume = TheAudio->getAudioSettings()->m_relative2DVolume;
-		relative2DVolume = MIN( 1.0f, MAX( -1.0, relative2DVolume ) );
+		relative2DVolume = std::min(std::max(relative2DVolume, -1.0f), 1.0f);
 		if( relative2DVolume < 0.0f )
 		{
 			//Lower the 2D volume
@@ -1352,7 +1354,7 @@ void OptionsMenuInit( WindowLayout *layout, void *userData )
 	GadgetSliderSetPosition( sliderMusicVolume, REAL_TO_INT(pref->getMusicVolume()) );
 
 	//set SFX volume slider
-	Real maxVolume = MAX( pref->getSoundVolume(), pref->get3DSoundVolume() );
+	Real maxVolume = std::max(pref->get3DSoundVolume(), pref->getSoundVolume());
 	GadgetSliderSetPosition( sliderSFXVolume, REAL_TO_INT( maxVolume ) );
 
 	//set voice volume slider

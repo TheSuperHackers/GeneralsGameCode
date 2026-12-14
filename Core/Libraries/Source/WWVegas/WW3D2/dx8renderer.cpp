@@ -60,6 +60,8 @@
 #include "stripoptimizer.h"
 #include "meshgeometry.h"
 
+#include <Utility/algorithm_adapter.h>
+
 /*
 ** Global Instance of the DX8MeshRender
 */
@@ -1595,8 +1597,8 @@ unsigned DX8TextureCategoryClass::Add_Mesh(
 						unsigned short idx;
 
 						idx=(unsigned short)(strip[i+1]);
-						vmin=MIN(vmin,idx);
-						vmax=MAX(vmax,idx);
+						vmin=std::min(idx, vmin);
+						vmax=std::max(idx, vmax);
 						*dst_indices++=idx;
 					}
 
@@ -1642,20 +1644,20 @@ unsigned DX8TextureCategoryClass::Add_Mesh(
 					unsigned short idx;
 
 					idx=(unsigned short)(src_indices[i][0]+vertex_offset);
-					vmin=MIN(vmin,idx);
-					vmax=MAX(vmax,idx);
+					vmin=std::min(idx, vmin);
+					vmax=std::max(idx, vmax);
 					*dst_indices++=idx;
 //					WWDEBUG_SAY(("%d, ",idx));
 
 					idx=(unsigned short)(src_indices[i][1]+vertex_offset);
-					vmin=MIN(vmin,idx);
-					vmax=MAX(vmax,idx);
+					vmin=std::min(idx, vmin);
+					vmax=std::max(idx, vmax);
 					*dst_indices++=idx;
 //					WWDEBUG_SAY(("%d, ",idx));
 
 					idx=(unsigned short)(src_indices[i][2]+vertex_offset);
-					vmin=MIN(vmin,idx);
-					vmax=MAX(vmax,idx);
+					vmin=std::min(idx, vmin);
+					vmax=std::max(idx, vmax);
 					*dst_indices++=idx;
 //					WWDEBUG_SAY(("%d",idx));
 				}

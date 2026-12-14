@@ -47,6 +47,8 @@
 #include "WWMath/v3_rnd.h"
 #include "meshgeometry.h"
 
+#include <Utility/algorithm_adapter.h>
+
 
 /* We have chunking logic which handles N segments at a time. To simplify the subdivision logic,
 ** we will ensure that N is a power of two and that N >= 2^MAX_SEGLINE_SUBDIV_LEVELS, so that the
@@ -193,7 +195,7 @@ void SegLineRendererClass::Set_Texture_Tile_Factor(float factor)
 		WWDEBUG_SAY(("Texture (%s) Tile Factor (%.2f) too large in SegLineRendererClass!", Peek_Texture()->Get_Texture_Name().str(), TextureTileFactor));
 		factor = MAX_LINE_TILING_FACTOR;
 	} else {
-		factor = MAX(factor, 0.0f);
+		factor = std::max(0.0f, factor);
 	}
 	TextureTileFactor = factor;
 }
@@ -261,7 +263,7 @@ void SegLineRendererClass::Render
 	// iteration so we don't need another one).
 	for (unsigned int chidx = 0; chidx < num_points - 1; chidx += (chunk_size - 1)) {
 		unsigned int point_cnt = num_points - chidx;
-		point_cnt = MIN(point_cnt, chunk_size);
+		point_cnt = std::min(chunk_size, point_cnt);
 
 		// We use these different loop indices (which loop INSIDE a chunk) to improve readability:
 		unsigned int pidx;	// Point index
@@ -965,7 +967,7 @@ void SegLineRendererClass::Render
 		unsigned int residual_bottom_points = intersection[1][BOTTOM_EDGE].PointCount;
 
 		// Reduce both pointcounts by the same amount so the smaller one is 1 (skip points)
-		unsigned int delta = MIN(residual_top_points, residual_bottom_points) - 1;
+		unsigned int delta = std::min(residual_bottom_points, residual_top_points) - 1;
 		residual_top_points -= delta;
 		residual_bottom_points -= delta;
 		pidx += delta;
@@ -1076,7 +1078,7 @@ void SegLineRendererClass::Render
 			}
 
 			// Reduce both pointcounts by the same amount so the smaller one is 1 (skip points)
-			delta = MIN(residual_top_points, residual_bottom_points) - 1;
+			delta = std::min(residual_bottom_points, residual_top_points) - 1;
 			residual_top_points -= delta;
 			residual_bottom_points -= delta;
 			pidx += delta;

@@ -45,6 +45,8 @@
 #include "GameClient/TerrainVisual.h"
 #include "GameClient/Drawable.h"
 
+#include <Utility/algorithm_adapter.h>
+
 
 
 
@@ -319,7 +321,7 @@ UpdateSleepTime TensileFormationUpdate::update()
 
 			newPos.x = newPos.x*0.93f + desiredPos.x*0.07f;
 			newPos.y = newPos.y*0.93f + desiredPos.y*0.07f;
-			newPos.z = MIN( m_lowestSlideElevation, TheTerrainLogic->getGroundHeight(newPos.x, newPos.y) );//rest on surface here
+			newPos.z = std::min(TheTerrainLogic->getGroundHeight(newPos.x, newPos.y), m_lowestSlideElevation);//rest on surface here
 
 			tensor.normalize();
 			tensorSum.add( tensor );

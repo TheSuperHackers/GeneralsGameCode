@@ -1102,10 +1102,10 @@ void Drawable::setEffectiveOpacity( Real pulseFactor, Real explicitOpacity /* = 
 {
 	if( explicitOpacity != -1.0f )
 	{
-		m_stealthOpacity = MIN( 1.0f, MAX( 0.0f, explicitOpacity ) );
+		m_stealthOpacity = std::min(std::max(explicitOpacity, 0.0f), 1.0f);
 	}
 
-	Real pf = MIN(1.0f, MAX(0.0f, pulseFactor));
+	Real pf = std::min(std::max(pulseFactor, 0.0f), 1.0f);
 
 	Real pulseMargin = (1.0f - m_stealthOpacity);
 	Real pulseAmount = pulseMargin * pf;
@@ -5492,7 +5492,7 @@ void TintEnvelope::play(const RGBColor *peak, UnsignedInt attackFrames, Unsigned
 //-------------------------------------------------------------------------------------------------
 void TintEnvelope::setAttackFrames(UnsignedInt frames)
 {
-	Real recipFrames = 1.0f / (Real)MAX(1,frames);
+	Real recipFrames = 1.0f / (Real)std::max(frames, 1U);
 	m_attackRate.Set( m_currentColor );
 	Vector3::Subtract( m_peakColor, m_attackRate, &m_attackRate);
 	m_attackRate.Scale( Vector3(recipFrames, recipFrames, recipFrames) );
@@ -5501,7 +5501,7 @@ void TintEnvelope::setAttackFrames(UnsignedInt frames)
 //-------------------------------------------------------------------------------------------------
 void TintEnvelope::setDecayFrames( UnsignedInt frames )
 {
-	Real recipFrames = ( -1.0f ) / (Real)MAX(1,frames);
+	Real recipFrames = ( -1.0f ) / (Real)std::max(frames, 1U);
 	m_decayRate.Set( m_peakColor );
 	m_decayRate.Scale( Vector3(recipFrames, recipFrames, recipFrames) );
 }

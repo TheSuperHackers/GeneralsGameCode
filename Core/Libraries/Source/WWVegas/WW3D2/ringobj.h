@@ -45,6 +45,8 @@
 #include "WWMath/vector2.h"
 #include "prim_anim.h"
 
+#include <Utility/algorithm_adapter.h>
+
 class VertexMaterialClass;
 
 typedef LERPAnimationChannelClass<Vector3>	RingColorChannelClass;
@@ -132,7 +134,7 @@ public:
 	virtual void					Set_LOD_Level(int lod) override;
 	virtual int						Get_LOD_Level() const override;
 	virtual int						Get_LOD_Count() const override;
-	virtual void					Set_LOD_Bias(float bias) override	{ LODBias = MAX(bias, 0.0f); }
+	virtual void					Set_LOD_Bias(float bias) override	{ LODBias = std::max(0.0f, bias); }
 	virtual int						Calculate_Cost_Value_Arrays(float screen_area, float *values, float *costs) const override;
 
 	virtual void					Scale(float scale) override;

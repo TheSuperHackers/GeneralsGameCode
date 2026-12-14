@@ -38,14 +38,6 @@ template <typename Type, size_t Size> char (*ArraySizeHelper(Type(&)[Size]))[Siz
 //#define abs(x) (((x) < 0) ? -(x) : (x))
 //#endif
 
-#ifndef MIN
-#define MIN(x,y) (((x)<(y)) ? (x) : (y))
-#endif
-
-#ifndef MAX
-#define MAX(x,y) (((x)>(y)) ? (x) : (y))
-#endif
-
 #ifndef TRUE
 #define TRUE 1
 #endif

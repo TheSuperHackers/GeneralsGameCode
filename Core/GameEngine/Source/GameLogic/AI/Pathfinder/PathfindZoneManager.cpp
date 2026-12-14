@@ -24,6 +24,8 @@
 #include "GameLogic/Pathfinder/ZoneBlock.h"
 #include "GameLogic/TerrainLogic.h"
 
+#include <Utility/algorithm_adapter.h>
+
 PathfindZoneManager::PathfindZoneManager() : m_maxZone(0),
 m_nextFrameToCalculateZones(0),
 m_groundCliffZones(nullptr),
@@ -138,7 +140,7 @@ void PathfindZoneManager::markZonesDirty()  ///< Called when the zones need to b
 		m_nextFrameToCalculateZones = 2;
 		return;
 	}
-	m_nextFrameToCalculateZones = MIN( m_nextFrameToCalculateZones, TheGameLogic->getFrame() + ZONE_UPDATE_FREQUENCY );
+	m_nextFrameToCalculateZones = std::min(TheGameLogic->getFrame() + ZONE_UPDATE_FREQUENCY, m_nextFrameToCalculateZones);
 #endif
 }
 

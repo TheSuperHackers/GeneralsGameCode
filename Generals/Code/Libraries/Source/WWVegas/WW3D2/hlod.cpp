@@ -45,6 +45,8 @@
 #include "WWMath/sphere.h"
 #include "boxrobj.h"
 
+#include <Utility/algorithm_adapter.h>
+
 
 /*
 ** Loader Instance
@@ -1189,7 +1191,7 @@ int HLodClass::Get_Lod_Count() const
 void HLodClass::Set_LOD_Bias(float bias)
 {
 	assert(bias > 0.0f);
-	bias = MAX(bias, 0.0f);
+	bias = std::max(0.0f, bias);
 	LODBias = bias;
 
 	int additional_count = AdditionalModels.Count();
@@ -2087,8 +2089,8 @@ float HLodClass::Get_Post_Increment_Value() const
 
 void HLodClass::Set_LOD_Level(int lod)
 {
-	lod = MAX(0, lod);
-	lod = MIN(lod, (LodCount - 1));
+	lod = std::max(lod, 0);
+	lod = std::min((LodCount - 1), lod);
 
 	if (lod == CurLod) return;
 

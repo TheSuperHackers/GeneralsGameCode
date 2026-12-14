@@ -56,6 +56,8 @@
 #include "GameLogic/ScriptEngine.h"
 #include "GameLogic/Module/DozerAIUpdate.h"
 
+#include <Utility/algorithm_adapter.h>
+
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
@@ -187,7 +189,7 @@ Bool ConvertToHijackedVehicleCrateCollide::executeCrateBehavior( Object *other )
 	ExperienceTracker *jackerExp = obj->getExperienceTracker();
 	if ( targetExp && jackerExp )
 	{
-		VeterancyLevel highestLevel = MAX(targetExp->getVeterancyLevel(),jackerExp->getVeterancyLevel());
+		VeterancyLevel highestLevel = std::max(jackerExp->getVeterancyLevel(), targetExp->getVeterancyLevel());
 		jackerExp->setVeterancyLevel( highestLevel, FALSE );
 		targetExp->setVeterancyLevel( highestLevel, FALSE );
 	}
