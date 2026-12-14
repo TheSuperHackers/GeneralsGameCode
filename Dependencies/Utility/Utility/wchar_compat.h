@@ -19,6 +19,7 @@
 // This file contains WCHAR and related macros for compatibility with non-windows platforms.
 #pragma once
 
+#include <assert.h>
 #include <stdlib.h>
 
 // WCHAR
@@ -32,9 +33,10 @@ typedef WCHAR* LPWSTR;
 // MultiByteToWideChar
 #define CP_ACP 0
 // Like Win32, the returned count includes the null terminator, a zero output size queries the count and 0 means failure.
-// shortcut: code pages are ignored and the input is always read up to its null terminator, as if its length were -1.
-inline int MultiByteToWideChar(unsigned int /*cp*/, unsigned int /*flags*/, const char* mbstr, int /*cb*/, wchar_t* wcstr, int cch)
+// Code pages are ignored and the input is always read up to its null terminator, so the input length must be -1.
+inline int MultiByteToWideChar(unsigned int /*cp*/, unsigned int /*flags*/, const char* mbstr, [[maybe_unused]] int cb, wchar_t* wcstr, int cch)
 {
+	assert(cb == -1);
 	const size_t len = mbstowcs(nullptr, mbstr, 0);
 	if (len == (size_t)-1 || (cch != 0 && len >= (size_t)cch))
 		return 0;
@@ -45,8 +47,9 @@ inline int MultiByteToWideChar(unsigned int /*cp*/, unsigned int /*flags*/, cons
 	return (int)len + 1;
 }
 
-inline int WideCharToMultiByte(unsigned int /*cp*/, unsigned int /*flags*/, const wchar_t* wcstr, int /*cch*/, char* mbstr, int cb, const char* /*defchar*/, int* used)
+inline int WideCharToMultiByte(unsigned int /*cp*/, unsigned int /*flags*/, const wchar_t* wcstr, [[maybe_unused]] int cch, char* mbstr, int cb, const char* /*defchar*/, int* used)
 {
+	assert(cch == -1);
 	const size_t len = wcstombs(nullptr, wcstr, 0);
 	if (used != nullptr)
 		*used = (len == (size_t)-1);
