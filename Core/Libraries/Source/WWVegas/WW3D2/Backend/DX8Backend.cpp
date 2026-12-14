@@ -662,16 +662,19 @@ void Renderer::Set_Texture_Min_Mag_Filter(unsigned stage,
                                             RenderTextureFilter min_filter,
                                             RenderTextureFilter mag_filter)
 {
+    WWASSERT(stage < MAX_TEXTURE_STAGES);
     DX8Wrapper::Set_DX8_Texture_Stage_State(stage, D3DTSS_MINFILTER, To_D3D_Texture_Filter(min_filter));
     DX8Wrapper::Set_DX8_Texture_Stage_State(stage, D3DTSS_MAGFILTER, To_D3D_Texture_Filter(mag_filter));
 }
 
 void Renderer::Set_Texture_Mip_Filter(unsigned stage, RenderTextureFilter mip_filter)
 {
+    WWASSERT(stage < MAX_TEXTURE_STAGES);
     DX8Wrapper::Set_DX8_Texture_Stage_State(stage, D3DTSS_MIPFILTER, To_D3D_Texture_Filter(mip_filter));
 }
 
 void Renderer::Set_Texture_Max_Anisotropy(unsigned stage, unsigned max_anisotropy)
 {
+    WWASSERT(stage < MAX_TEXTURE_STAGES);
     DX8Wrapper::Set_DX8_Texture_Stage_State(stage, D3DTSS_MAXANISOTROPY, max_anisotropy);
 }
