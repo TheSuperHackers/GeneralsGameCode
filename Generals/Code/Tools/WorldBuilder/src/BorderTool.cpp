@@ -25,6 +25,8 @@
 #include "wbview3d.h"
 #include "WorldBuilderDoc.h"
 
+#include <Utility/algorithm_adapter.h>
+
 const long BOUNDARY_PICK_DISTANCE = 5.0f;
 
 BorderTool::BorderTool() : Tool(ID_BORDERTOOL, IDC_POINTER),
@@ -69,8 +71,8 @@ void BorderTool::mouseMoved(TTrackingMode m, CPoint viewPt, WbView* pView, CWorl
 		Coord3D new3DPoint;
 		pView->viewToDocCoords(viewPt, &new3DPoint, false);
 		ICoord2D current;
-		current.x = max(0, REAL_TO_INT((new3DPoint.x / MAP_XY_FACTOR) + 0.5f));
-		current.y = max(0, REAL_TO_INT((new3DPoint.y / MAP_XY_FACTOR) + 0.5f));
+		current.x = std::max(REAL_TO_INT((new3DPoint.x / MAP_XY_FACTOR) + 0.5f), 0);
+		current.y = std::max(REAL_TO_INT((new3DPoint.y / MAP_XY_FACTOR) + 0.5f), 0);
 		if (m_newBorderCreated) {
 			pDoc->changeBoundary(pDoc->getNumBoundaries() - 1, &current);
 		} else {
