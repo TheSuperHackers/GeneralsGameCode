@@ -483,7 +483,7 @@ set(GAMEENGINE_SRC
     Include/GameLogic/ScriptActions.h
     Include/GameLogic/ScriptConditions.h
     Include/GameLogic/ScriptEngine.h
-    Include/GameLogic/Scripts.h
+#    Include/GameLogic/Scripts.h
 #    Include/GameLogic/SidesList.h
     Include/GameLogic/Squad.h
 #    Include/GameLogic/TerrainLogic.h
@@ -1069,7 +1069,7 @@ set(GAMEENGINE_SRC
     Source/GameLogic/ScriptEngine/ScriptActions.cpp
     Source/GameLogic/ScriptEngine/ScriptConditions.cpp
     Source/GameLogic/ScriptEngine/ScriptEngine.cpp
-    Source/GameLogic/ScriptEngine/Scripts.cpp
+#    Source/GameLogic/ScriptEngine/Scripts.cpp
     Source/GameLogic/ScriptEngine/VictoryConditions.cpp
 #    Source/GameLogic/System/CaveSystem.cpp
 #    Source/GameLogic/System/CrateSystem.cpp
