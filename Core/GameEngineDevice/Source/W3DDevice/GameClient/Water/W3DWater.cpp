@@ -75,11 +75,6 @@
 #define SKYBODY_X	150.0f	//location of skybody
 #define SKYBODY_Y	550.0f	//location of skybody
 
-/* in the bay
-#define SKYBODY_X	120.0f			//location of skybody
-#define SKYBODY_Y	75.0f			//location of skybody
-*/
-
 #define SKYBODY_HEIGHT	SKYPLANE_HEIGHT	//altitude of sky body (z-buffer disabled, so can equal sky height).
 
 //GeForce3 water system defines
@@ -575,8 +570,6 @@ HRESULT WaterRenderObjClass::generateIndexBuffer(Int sizeX, Int sizeY)
 	//Total index buffer size = (SizeY-1)*(SizeX*2+2) - 2 (drop the extra 2 indices from last strip)
 
 	m_numIndices=(sizeY-1)*(sizeX*2+2) - 2;
-
-	//old way
 
 	// Create index buffer
 	WORD* pIndices;
