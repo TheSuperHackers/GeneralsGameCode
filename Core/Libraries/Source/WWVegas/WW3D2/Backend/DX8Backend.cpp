@@ -662,7 +662,7 @@ bool Renderer::Supports_Texture_Filter(RenderTextureFilterCapability capability)
 void Renderer::Bind_Texture_Raw(unsigned int stage, TextureBaseClass * texture)
 {
     IDirect3DBaseTexture8 * raw = (texture != nullptr) ? texture->Peek_D3D_Base_Texture() : nullptr;
-    DX8Wrapper::_Get_D3D_Device8()->SetTexture(stage, raw);
+    DX8CALL(SetTexture(stage, raw));
 }
 
 void Renderer::Set_Texture_Min_Mag_Filter(unsigned stage,
