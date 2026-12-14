@@ -228,8 +228,10 @@ void Pathfinder::reset()
 	s_forceCleanCells = false;
 #endif
 
-#if RTS_ZEROHOUR && RETAIL_COMPATIBLE_CRC
+#if RTS_ZEROHOUR && RETAIL_COMPATIBLE_PATHFINDING
 	m_classifyFenceZeroInit = false;
+	m_tightenPathInitMode = TightenPathInitMode_None;
+	m_tightenPathCoords.zero();
 #endif
 }
 
@@ -367,7 +369,7 @@ void Pathfinder::classifyFence( Object *obj, Bool insert )
 	cellBounds.lo.x = REAL_TO_INT_FLOOR((pos->x + 0.5f)/PATHFIND_CELL_SIZE_F);
 	cellBounds.lo.y = REAL_TO_INT_FLOOR((pos->y + 0.5f)/PATHFIND_CELL_SIZE_F);
 	// TheSuperHackers @fix Mauller 16/06/2025 Fixes uninitialized variables.
-#if RETAIL_COMPATIBLE_CRC
+#if RETAIL_COMPATIBLE_PATHFINDING
 	//CRCDEBUG_LOG(("Pathfinder::classifyFence - (%d,%d)", cellBounds.hi.x, cellBounds.hi.y));
 
 	// For retail the values on the stack are often either 0 or larger than the map size.
@@ -1499,12 +1501,22 @@ Bool Pathfinder::checkForAdjust(Object *obj, const LocomotorSet& locomotorSet, B
 		if (obj->isKindOf(KINDOF_AIRCRAFT)) {
 			adjustedPathExists = true;
 		}	else {
+#if RTS_ZEROHOUR && RETAIL_COMPATIBLE_PATHFINDING
+			// TheSuperHackers @info Caball009 11/11/2026 Set the mode before and after the calls to
+			// Pathfinder::clientSafeQuickDoesPathExist, so that m_tightenPathCoords can be updated appropriately.
+			m_tightenPathInitMode = groupDest ? TightenPathInitMode_BridgeHeight : TightenPathInitMode_None;
+#endif
+
 			Bool pathExists = clientSafeQuickDoesPathExist( locomotorSet, obj->getPosition(), dest);
 			if (!pathExists && clientSafeQuickDoesPathExist( locomotorSet, dest, &adjustDest)) {
 				adjustedPathExists = true;
 			} else {
 				adjustedPathExists = clientSafeQuickDoesPathExist( locomotorSet, obj->getPosition(), &adjustDest);
 			}
+
+#if RTS_ZEROHOUR && RETAIL_COMPATIBLE_PATHFINDING
+			m_tightenPathInitMode = TightenPathInitMode_None;
+#endif
 		}
 		if ( adjustedPathExists	) {
 			if (groupDest) {
@@ -1649,6 +1661,10 @@ Bool Pathfinder::adjustDestination(Object *obj, const LocomotorSet& locomotorSet
 	if (groupDest) {
 		layer = TheTerrainLogic->getLayerForDestination(groupDest);
 	}
+
+#if RTS_ZEROHOUR && RETAIL_COMPATIBLE_PATHFINDING
+	m_tightenPathCoords.zero();
+#endif
 
 	Int i = cell.x;
 	Int j = cell.y;
@@ -2003,7 +2019,7 @@ void Pathfinder::doDebugIcons() {
 				color.red = color.green = color.blue = 0;
 				Bool empty = true;
 
-				const PathfindCell *cell = TheAI->pathfinder()->getCell( LAYER_GROUND, i, j );
+				const PathfindCell *cell = getCell( LAYER_GROUND, i, j );
 				if (cell)
 				{
 					switch (cell->getType())
@@ -2145,7 +2161,7 @@ Path *Pathfinder::getAircraftPath( const Object *obj, const Coord3D *to )
 	}
 	thePath->markOptimized();
 	if (TheGlobalData->m_debugAI==AI_DEBUG_PATHS) {
-		TheAI->pathfinder()->setDebugPath(thePath);
+		setDebugPath(thePath);
 	}
 
 	return thePath;
@@ -2274,7 +2290,6 @@ bool Pathfinder::checkCellOutsideExtents(ICoord2D& cell) {
 
 struct ExamineCellsStruct
 {
-	Pathfinder					*thePathfinder;
 	const LocomotorSet	*theLoco;
 	Bool								centerInCell;
 	Bool								isHuman;
@@ -2287,12 +2302,12 @@ struct ExamineCellsStruct
 /*static*/ Int Pathfinder::examineCellsCallback(Pathfinder* pathfinder, PathfindCell* from, PathfindCell* to, Int to_x, Int to_y, void* userData)
 {
 	ExamineCellsStruct* d = (ExamineCellsStruct*)userData;
-	DEBUG_ASSERTCRASH(!d->thePathfinder->m_isTunneling, ("Line-of-sight expansion must not run while tunneling."));
+	DEBUG_ASSERTCRASH(!pathfinder->m_isTunneling, ("Line-of-sight expansion must not run while tunneling."));
 	if (from && to) {
-			if (!d->thePathfinder->validMovementPosition( d->isCrusher, d->theLoco->getValidSurfaces(), to, from )) {
+			if (!pathfinder->validMovementPosition( d->isCrusher, d->theLoco->getValidSurfaces(), to, from )) {
 				return 1;
 			}
-			if ( (to->getLayer() == LAYER_GROUND) && !d->thePathfinder->m_zoneManager.isPassable(to_x, to_y) ) {
+			if ( (to->getLayer() == LAYER_GROUND) && !pathfinder->m_zoneManager.isPassable(to_x, to_y) ) {
 				return 1;
 			}
 
@@ -2301,10 +2316,10 @@ struct ExamineCellsStruct
 			}
 			if (d->isHuman) {
 				// check if new cell is in logical map.	(computer can move off logical map)
-				if (to_x < d->thePathfinder->m_logicalExtent.lo.x) return 1; // abort
-				if (to_y < d->thePathfinder->m_logicalExtent.lo.y) return 1; // abort
-				if (to_x > d->thePathfinder->m_logicalExtent.hi.x) return 1; // abort
-				if (to_y > d->thePathfinder->m_logicalExtent.hi.y) return 1; // abort
+				if (to_x < pathfinder->m_logicalExtent.lo.x) return 1; // abort
+				if (to_y < pathfinder->m_logicalExtent.lo.y) return 1; // abort
+				if (to_x > pathfinder->m_logicalExtent.hi.x) return 1; // abort
+				if (to_y > pathfinder->m_logicalExtent.hi.y) return 1; // abort
 			}
 			TCheckMovementInfo info;
 			info.cell.x = to_x;
@@ -2314,7 +2329,7 @@ struct ExamineCellsStruct
 			info.radius = d->radius;
 			info.considerTransient = false;
 			info.acceptableSurfaces = d->theLoco->getValidSurfaces();
-			if (!d->thePathfinder->checkForMovement(d->obj, info)) {
+			if (!pathfinder->checkForMovement(d->obj, info)) {
 				return 1; //abort.
 			}
 
@@ -2359,14 +2374,14 @@ struct ExamineCellsStruct
 
 			// if to was on closed list, remove it from the list
 			if (to->getClosed())
-				to->removeFromClosedList( d->thePathfinder->m_closedList );
+				to->removeFromClosedList( pathfinder->m_closedList );
 
 			// if the to was already on the open list, remove it so it can be re-inserted in order
 			if (to->getOpen())
-				to->removeFromOpenList( d->thePathfinder->m_openList );
+				to->removeFromOpenList( pathfinder->m_openList );
 
 			// insert to in open list such that open list is sorted, smallest total path cost first
-			to->putOnSortedOpenList( d->thePathfinder->m_openList );
+			to->putOnSortedOpenList( pathfinder->m_openList );
 	}
 
 	return 0;	// keep going
@@ -2384,7 +2399,6 @@ Int Pathfinder::examineNeighboringCells(PathfindCell *parentCell, PathfindCell *
 		Bool isCrusher = obj ? obj->getCrusherLevel() > 0 : false;
 		if (attackDistance==NO_ATTACK && !m_isTunneling && !locomotorSet.isDownhillOnly() && goalCell) {
 			ExamineCellsStruct info;
-			info.thePathfinder = this;
 			info.theLoco = &locomotorSet;
 			info.centerInCell = centerInCell;
 			info.radius = radius;
@@ -3124,7 +3138,6 @@ Path *Pathfinder::buildHierarchicalPath( const Coord3D *fromPos, PathfindCell *g
 
 struct MADStruct
 {
-	Pathfinder					*thePathfinder;
 	Object							*obj;
 	ObjectID						ignoreID;
 };
@@ -3169,7 +3182,6 @@ void Pathfinder::moveAlliesAwayFromDestination(Object *obj,const Coord3D& destin
 	MADStruct info;
 	info.obj = obj;
 	info.ignoreID = obj->getAI()->getIgnoredObstacleID();
-	info.thePathfinder = this;
 	PathfindLayerEnum layer = obj->getLayer();
 	if (layer==LAYER_GROUND) {
 		layer = TheTerrainLogic->getLayerForDestination(&destination);
@@ -3181,7 +3193,6 @@ void Pathfinder::moveAlliesAwayFromDestination(Object *obj,const Coord3D& destin
 
 struct GroundCellsStruct
 {
-	Pathfinder					*thePathfinder;
 	Bool								centerInCell;
 	Int									pathDiameter;
 	PathfindCell				*goalCell;
@@ -3200,7 +3211,7 @@ struct GroundCellsStruct
 				}
 			}
 			// See how wide the cell is.
-			Int clearDiameter = d->thePathfinder->clearCellForDiameter(d->crusher, to_x, to_y, to->getLayer(), d->pathDiameter);
+			Int clearDiameter = pathfinder->clearCellForDiameter(d->crusher, to_x, to_y, to->getLayer(), d->pathDiameter);
 			if (clearDiameter != d->pathDiameter) {
 				return 1;
 			}
@@ -3223,7 +3234,7 @@ struct GroundCellsStruct
 			to->setTotalCost(to->getCostSoFar() + costRemaining) ;
 
 			// insert to in open list such that open list is sorted, smallest total path cost first
-			to->putOnSortedOpenList( d->thePathfinder->m_openList );
+			to->putOnSortedOpenList( pathfinder->m_openList );
 	}
 
 	return 0;	// keep going
@@ -3419,7 +3430,6 @@ Path *Pathfinder::findGroundPath( const Coord3D *from,
 		checkChangeLayers(parentCell);
 
 		GroundCellsStruct info;
-		info.thePathfinder = this;
 		info.centerInCell = centerInCell;
 		info.pathDiameter = pathDiameter;
 		info.goalCell = goalCell;
@@ -4558,16 +4568,16 @@ struct TightenPathStruct
 		return 0; // failure
 	}
 
-#if RETAIL_COMPATIBLE_CRC
+#if RETAIL_COMPATIBLE_PATHFINDING
 	// TheSuperHackers @bugfix Caball009 27/02/2026 This was originally uninitialized.
 	// The uninitialized values that retail uses here are usually close to zero as long as foundNewDest == false, otherwise it uses the new values of newDestPos.
-	// newDestPos is zero initialized by the caller, so there is no need to check foundNewDest here.
+	// newDestPos is initialized by the caller, so there is no need to check foundNewDest here.
 	Coord3D pos = d->newDestPos;
 #else
 	Coord3D pos = d->orgDestPos;
 #endif
 
-	if (!TheAI->pathfinder()->checkForAdjust(d->obj, *d->locomotorSet, true, to_x, to_y, to->getLayer(), d->radius, d->center, &pos, nullptr))
+	if (!pathfinder->checkForAdjust(d->obj, *d->locomotorSet, true, to_x, to_y, to->getLayer(), d->radius, d->center, &pos, nullptr))
 	{
 		return 0; // failure
 	}
@@ -4584,13 +4594,27 @@ void Pathfinder::tightenPath(Object *obj, const LocomotorSet& locomotorSet, Coor
 	TightenPathStruct info;
 
 	getRadiusAndCenter(obj, info.radius, info.center);
+#if RTS_ZEROHOUR && RETAIL_COMPATIBLE_PATHFINDING
+	// TheSuperHackers @info Caball009 11/11/2026 Set the mode before and after the call to
+	// TerrainLogic::getLayerForDestination, so that m_tightenPathCoords can be updated appropriately.
+	m_tightenPathInitMode = TightenPathInitMode_CalcCoordinates;
+#endif
 	info.layer = TheTerrainLogic->getLayerForDestination(from);
+#if RTS_ZEROHOUR && RETAIL_COMPATIBLE_PATHFINDING
+	m_tightenPathInitMode = TightenPathInitMode_None;
+#endif
 	info.obj = obj;
 	info.locomotorSet = &locomotorSet;
 	info.foundNewDest = false;
 	info.orgDestPos = *to;
-#if RETAIL_COMPATIBLE_CRC
+#if RETAIL_COMPATIBLE_PATHFINDING
+#if RTS_ZEROHOUR
+	// TheSuperHackers @info Caball009 11/11/2026 m_tightenPathCoords may get updated by the
+	// call to TerrainLogic::getLayerForDestination, so this assignment has to happen afterwards.
+	info.newDestPos = m_tightenPathCoords;
+#else
 	info.newDestPos.zero();
+#endif
 #endif
 	iterateCellsAlongLine(*from, *to, info.layer, tightenPathCallback, &info);
 	if (info.foundNewDest) {
@@ -5860,13 +5884,13 @@ struct LinePassableStruct
 	Bool centerInCell;
 	Bool blocked;
 	Bool allowPinched;
+	Bool isCrusher;
 };
 
 /*static*/ Int Pathfinder::linePassableCallback(Pathfinder* pathfinder, PathfindCell* from, PathfindCell* to, Int to_x, Int to_y, void* userData)
 {
 	const LinePassableStruct* d = (const LinePassableStruct*)userData;
 
-	Bool isCrusher = d->obj ? d->obj->getCrusherLevel() > 0 : false;
 	TCheckMovementInfo info;
 	info.cell.x = to_x;
 	info.cell.y = to_y;
@@ -5895,7 +5919,7 @@ struct LinePassableStruct
 		}
 	}
 
-	if (pathfinder->validMovementPosition( isCrusher, d->acceptableSurfaces, to, from ) == false)
+	if (pathfinder->validMovementPosition( d->isCrusher, d->acceptableSurfaces, to, from ) == false)
 	{
 		return 1;	// bail out
 	}
@@ -5943,6 +5967,7 @@ Bool Pathfinder::isLinePassable( const Object *obj, LocomotorSurfaceTypeMask acc
 	getRadiusAndCenter(obj, info.radius, info.centerInCell);
 	info.blocked = blocked;
 	info.allowPinched = allowPinched;
+	info.isCrusher = obj ? obj->getCrusherLevel() > 0 : false;
 
 	Int ret = iterateCellsAlongLine(startWorld, endWorld, layer, linePassableCallback, (void*)&info);
 	return ret == 0;

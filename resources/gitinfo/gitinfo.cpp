@@ -16,13 +16,14 @@
 **	along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 #include "gitinfo.h"
+#include "gitinfo_values.h"
 
-const char GitSHA1[] = "@GIT_HEAD_SHA1@";
-const char GitShortSHA1[] = "@GIT_HEAD_SHORT_SHA1@";
-const char GitCommitDate[] = "@GIT_COMMIT_DATE_ISO8601@";
-const char GitCommitAuthorName[] = "@GIT_AUTHOR_NAME@";
-const char GitTag[] = "@GIT_TAG@";
-time_t GitCommitTimeStamp = @GIT_COMMIT_TSTAMP@;
-bool GitUncommittedChanges = @GIT_IS_DIRTY@;
-bool GitHaveInfo = @GIT_RETRIEVED_STATE@;
-int GitRevision = @GIT_REV_LIST_COUNT@;
+const char GitSHA1[] = GITINFO_SHA1;
+const char GitShortSHA1[] = GITINFO_SHORT_SHA1;
+const char GitCommitDate[] = GITINFO_COMMIT_DATE;
+const char GitCommitAuthorName[] = GITINFO_AUTHOR_NAME;
+const char GitTag[] = GITINFO_TAG;
+time_t GitCommitTimeStamp = GITINFO_COMMIT_TSTAMP;
+bool GitUncommittedChanges = GITINFO_IS_DIRTY;
+bool GitHaveInfo = GITINFO_HAVE_INFO;
+int GitRevision = GITINFO_REVISION;

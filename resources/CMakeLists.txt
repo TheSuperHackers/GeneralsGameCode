@@ -1,6 +1,6 @@
-# Create gitinfo.cpp
-set(GIT_PRE_CONFIGURE_FILE "${CMAKE_CURRENT_SOURCE_DIR}/gitinfo/gitinfo.cpp.in")
-set(GIT_POST_CONFIGURE_FILE "${CMAKE_CURRENT_BINARY_DIR}/gitinfo.cpp")
+# Create gitinfo_values.h. The check_git target rewrites it at build time whenever the git state changes.
+set(GIT_PRE_CONFIGURE_FILE "${CMAKE_CURRENT_SOURCE_DIR}/gitinfo/gitinfo_values.h.in")
+set(GIT_POST_CONFIGURE_FILE "${CMAKE_CURRENT_BINARY_DIR}/gitinfo/gitinfo_values.h")
 
 include(gitinfo/git_watcher.cmake)
 
@@ -8,13 +8,26 @@ include(gitinfo/git_watcher.cmake)
 add_library(resources STATIC)
 
 target_sources(resources PRIVATE
-    "${CMAKE_CURRENT_BINARY_DIR}/gitinfo.cpp"
+    gitinfo/gitinfo.cpp
     gitinfo/gitinfo.h
+    "${GIT_POST_CONFIGURE_FILE}"
 )
 
 target_include_directories(resources PUBLIC
     gitinfo
 )
+
+target_include_directories(resources PRIVATE
+    "${CMAKE_CURRENT_BINARY_DIR}/gitinfo"
+)
+
+add_dependencies(resources check_git)
+
+# Ninja gets no include dependencies from the VC6 compiler, so name the generated header here.
+set_property(SOURCE gitinfo/gitinfo.cpp APPEND PROPERTY OBJECT_DEPENDS "${GIT_POST_CONFIGURE_FILE}")
+
+# Resource scripts include gitinfo_values.h as well, see cmake/fileinfo.cmake.
+set_target_properties(resources PROPERTIES GITINFO_VALUES_FILE "${GIT_POST_CONFIGURE_FILE}")
 
 # Add resources (optional)
 if (MSVC_IDE)

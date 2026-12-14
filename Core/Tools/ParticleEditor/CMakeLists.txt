@@ -27,7 +27,13 @@ set(PARTICLEED_SRC
 )
 
 add_library(core_particleeditor SHARED)
-set_target_properties(core_particleeditor PROPERTIES OUTPUT_NAME particleeditor PREFIX "")
+set_target_properties(core_particleeditor PROPERTIES PREFIX "")
+
+set_target_file_info(core_particleeditor
+    OUTPUT_NAME ParticleEditor
+    DESCRIPTION "Particle Editor"
+    RC_FILE ParticleEditor.rc
+)
 
 target_sources(core_particleeditor PRIVATE ${PARTICLEED_SRC})
 
@@ -47,7 +53,4 @@ if(WIN32 OR "${CMAKE_SYSTEM}" MATCHES "Windows")
     target_link_options(core_particleeditor PRIVATE /NODEFAULTLIB:libci.lib /NODEFAULTLIB:libc.lib)
     target_compile_definitions(core_particleeditor PRIVATE _AFXDLL)
     target_sources(core_particleeditor PRIVATE ParticleEditor.rc)
-    set_target_properties(core_particleeditor PROPERTIES OUTPUT_NAME "ParticleEditor${RTS_BUILD_OUTPUT_SUFFIX}")
-else()
-    set_target_properties(core_particleeditor PROPERTIES OUTPUT_NAME "particleeditor${RTS_BUILD_OUTPUT_SUFFIX}")
 endif()

@@ -10,7 +10,11 @@ set(CRCDIFF_SRC
 )
 
 add_executable(core_crcdiff WIN32)
-set_target_properties(core_crcdiff PROPERTIES OUTPUT_NAME crcdiff)
+
+set_target_file_info(core_crcdiff
+    OUTPUT_NAME crcdiff
+    DESCRIPTION "CRC Diff Tool"
+)
 
 target_sources(core_crcdiff PRIVATE ${CRCDIFF_SRC})
 

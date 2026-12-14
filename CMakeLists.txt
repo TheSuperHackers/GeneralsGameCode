@@ -62,6 +62,7 @@ else()
 endif()
 
 include(cmake/config.cmake)
+include(cmake/fileinfo.cmake)
 include(cmake/icu.cmake)
 include(cmake/gamespy.cmake)
 if (IS_VS6_BUILD)
