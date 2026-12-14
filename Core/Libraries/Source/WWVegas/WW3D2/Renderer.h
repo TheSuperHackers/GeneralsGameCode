@@ -209,7 +209,6 @@ public:
     static void Apply_Material_State(const RenderMaterialState & material);
     static void Set_Material_Color_Source(RenderMaterialColorSource ambient_source, RenderMaterialColorSource diffuse_source, RenderMaterialColorSource emissive_source);
     static void Set_Texture(unsigned stage, TextureBaseClass * texture);
-    static void Bind_Texture_Immediate(unsigned int stage, TextureBaseClass * texture);
     static void Bind_Texture_Raw(unsigned int stage, TextureBaseClass * texture);
     static void Apply_Render_State_Changes();
     static void Set_Lighting_Enable(bool enable);
