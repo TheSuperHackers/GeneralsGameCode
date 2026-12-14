@@ -1781,7 +1781,6 @@ void WaterRenderObjClass::renderSky()
 ///	@todo: Add code to render properly sorted sun sky body.
 void WaterRenderObjClass::renderSkyBody(Matrix3D *mat)
 {
-	Matrix3D tm(1);
 	Vector3 cPos;
 
 	Vector3 pView,pRight,pUp,pPos(SKYBODY_X,SKYBODY_Y,SKYBODY_HEIGHT);
@@ -1806,6 +1805,7 @@ void WaterRenderObjClass::renderSkyBody(Matrix3D *mat)
 	angle = acos(angle);
 
 
+	Matrix3D tm(1);
 	tm.Set(rotAxis,angle);
 	tm.Adjust_Translation(Vector3(SKYBODY_X,SKYBODY_Y,SKYBODY_HEIGHT));
 
