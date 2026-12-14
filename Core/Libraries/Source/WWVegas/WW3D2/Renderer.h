@@ -243,7 +243,6 @@ public:
     static void Set_Texture_Coord_Source(unsigned stage, RenderTexcoordSource source, unsigned uv_array_index = 0);
     // A coord_count of 0 disables the texture transform of the stage.
     static void Set_Texture_Transform_Count(unsigned stage, unsigned coord_count);
-    static void Set_Texture_Sample_Filter(unsigned stage, RenderTextureFilter min_filter, RenderTextureFilter mag_filter, RenderTextureFilter mip_filter);
     static void Set_Texture_Min_Mag_Filter(unsigned stage, RenderTextureFilter min_filter, RenderTextureFilter mag_filter);
     static void Set_Texture_Mip_Filter(unsigned stage, RenderTextureFilter mip_filter);
     static void Set_Texture_Max_Anisotropy(unsigned stage, unsigned max_anisotropy);

@@ -658,16 +658,6 @@ bool Renderer::Supports_Texture_Filter(RenderTextureFilterCapability capability)
     }
 }
 
-void Renderer::Set_Texture_Sample_Filter(unsigned stage,
-                                           RenderTextureFilter min_filter,
-                                           RenderTextureFilter mag_filter,
-                                           RenderTextureFilter mip_filter)
-{
-    DX8Wrapper::Set_DX8_Texture_Stage_State(stage, D3DTSS_MINFILTER, To_D3D_Texture_Filter(min_filter));
-    DX8Wrapper::Set_DX8_Texture_Stage_State(stage, D3DTSS_MAGFILTER, To_D3D_Texture_Filter(mag_filter));
-    DX8Wrapper::Set_DX8_Texture_Stage_State(stage, D3DTSS_MIPFILTER, To_D3D_Texture_Filter(mip_filter));
-}
-
 void Renderer::Set_Texture_Min_Mag_Filter(unsigned stage,
                                             RenderTextureFilter min_filter,
                                             RenderTextureFilter mag_filter)

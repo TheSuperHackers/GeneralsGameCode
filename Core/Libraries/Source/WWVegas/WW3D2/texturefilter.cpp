@@ -87,7 +87,8 @@ TextureFilterClass::TextureFilterClass(MipCountType mip_level_count)
 */
 void TextureFilterClass::Apply(unsigned int stage)
 {
-	Renderer::Set_Texture_Sample_Filter(stage,_MinTextureFilters[stage][TextureMinFilter],_MagTextureFilters[stage][TextureMagFilter],_MipMapFilters[stage][MipMapFilter]);
+	Renderer::Set_Texture_Min_Mag_Filter(stage,_MinTextureFilters[stage][TextureMinFilter],_MagTextureFilters[stage][TextureMagFilter]);
+	Renderer::Set_Texture_Mip_Filter(stage,_MipMapFilters[stage][MipMapFilter]);
 
 	switch (Get_U_Addr_Mode())
 	{
