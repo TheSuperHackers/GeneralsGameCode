@@ -417,6 +417,7 @@ Drawable::Drawable( const ThingTemplate *thingTemplate, DrawableStatusBits statu
 	// tintStatusTracking
 	m_tintStatus = 0;
 	m_prevTintStatus = 0;
+	m_inheritedTintStatus = 0;
 
 #ifdef DIRTY_CONDITION_FLAGS
 	m_isModelDirty = true;
@@ -1222,28 +1223,35 @@ void Drawable::updateDrawable(Real timeScale)
 			RGBColor tmp;
 			tmp.setFromInt(m_flashColor);
 			colorFlash(&tmp);
+
 			m_flashCount--;
+			if (m_flashCount == 0)
+			{
+				// TheSuperHackers @bugfix Reset the previous tint status to restore the original color tint from before the flashing.
+				m_prevTintStatus = 0;
+			}
 		}
 	}
 
 	//Lets figure out whether we should be changing colors right about now
 	// we'll use an ifelseif ladder since we are scanning bits
-	if( m_prevTintStatus != m_tintStatus )// edge test
+	const UnsignedInt tintStatus = m_tintStatus | m_inheritedTintStatus;
+	if( m_prevTintStatus != tintStatus )// edge test
 	{
-		if ( testTintStatus( TINT_STATUS_DISABLED ) )
+		if ( BitIsSet( tintStatus, TINT_STATUS_DISABLED ) )
 		{
 			if (m_colorTintEnvelope == nullptr)
 				m_colorTintEnvelope = newInstance(TintEnvelope);
 			m_colorTintEnvelope->play( &DARK_GRAY_DISABLED_COLOR, 30, 30, SUSTAIN_INDEFINITELY);
 		}
-		else if( testTintStatus(TINT_STATUS_GAINING_SUBDUAL_DAMAGE) )
+		else if( BitIsSet( tintStatus, TINT_STATUS_GAINING_SUBDUAL_DAMAGE ) )
 		{
 			// Disabled has precedence, so it goes first
 			if (m_colorTintEnvelope == nullptr)
 				m_colorTintEnvelope = newInstance(TintEnvelope);
 			m_colorTintEnvelope->play( &SUBDUAL_DAMAGE_COLOR, 150, 150, SUSTAIN_INDEFINITELY);
 		}
-		else if( testTintStatus(TINT_STATUS_FRENZY) )
+		else if( BitIsSet( tintStatus, TINT_STATUS_FRENZY ) )
 		{
 			// Disabled has precedence, so it goes first
 			if (m_colorTintEnvelope == nullptr)
@@ -1252,13 +1260,13 @@ void Drawable::updateDrawable(Real timeScale)
       m_colorTintEnvelope->play( isKindOf( KINDOF_INFANTRY) ? &FRENZY_COLOR_INFANTRY:&FRENZY_COLOR, 30, 30, SUSTAIN_INDEFINITELY);
 
     }
-//		else if ( testTintStatus( TINT_STATUS_POISONED) )
+//		else if ( BitIsSet( tintStatus, TINT_STATUS_POISONED) )
 //		{
 //			if (m_colorTintEnvelope == nullptr)
 //				m_colorTintEnvelope = newInstance(TintEnvelope);
 //			m_colorTintEnvelope->play( &SICKLY_GREEN_POISONED_COLOR, 30, 30, SUSTAIN_INDEFINITELY);
 //		}
-//		else if ( testTintStatus( TINT_STATUS_IRRADIATED) )
+//		else if ( BitIsSet( tintStatus, TINT_STATUS_IRRADIATED) )
 //		{
 //			if (m_colorTintEnvelope == nullptr)
 //				m_colorTintEnvelope = newInstance(TintEnvelope);
@@ -1274,7 +1282,7 @@ void Drawable::updateDrawable(Real timeScale)
 
 	}
 
-	m_prevTintStatus = m_tintStatus;//for next frame
+	m_prevTintStatus = tintStatus;//for next frame
 
 	if ( obj )
 	{
@@ -4098,6 +4106,12 @@ void Drawable::friend_bindToObject( Object *obj ) ///< bind this drawable to an 
 	m_object = obj;
 	if (getObject())
 	{
+		// TheSuperHackers @bugfix Set tint status here because the object may get disabled before the drawable is attached.
+		if (getObject()->isDisabledByType(DISABLED_UNDERPOWERED))
+		{
+			setTintStatus(TINT_STATUS_DISABLED);
+		}
+
 		if (TheGlobalData->m_timeOfDay == TIME_OF_DAY_NIGHT)
 			setIndicatorColor(getObject()->getNightIndicatorColor());
 		else

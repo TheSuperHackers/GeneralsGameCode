@@ -314,8 +314,8 @@ public:
 	void setTintStatus( TintStatus statusBits ) { BitSet( m_tintStatus, statusBits ); };
 	void clearTintStatus( TintStatus statusBits ) { BitClear( m_tintStatus, statusBits ); };
 	Bool testTintStatus( TintStatus statusBits ) const { return BitIsSet( m_tintStatus, statusBits ); };
-	TintEnvelope *getColorTintEnvelope() { return m_colorTintEnvelope; }
-	void setColorTintEnvelope( TintEnvelope &source ) { if (m_colorTintEnvelope) *m_colorTintEnvelope = source; }
+	UnsignedInt getTintStatus() const { return m_tintStatus; }
+	void setInheritedTintStatus( UnsignedInt statusBits ) { m_inheritedTintStatus = statusBits; }
 
   void imitateStealthLook( Drawable& otherDraw );
 
@@ -552,8 +552,9 @@ public:
 	Bool getShouldAnimate( Bool considerPower ) const;
 
 	// flash drawable methods ---------------------------------------------------------
-  Int getFlashCount() { return m_flashCount; }
+  Int getFlashCount() const { return m_flashCount; }
 	void setFlashCount( Int count ) { m_flashCount = count; }
+	Color getFlashColor() const { return m_flashColor; }
 	void setFlashColor( Color color ) { m_flashColor = color; }
   void saturateRGB(RGBColor& color, Real factor);// not strictly for flash color, but it is the only practical use for this
 	//---------------------------------------------------------------------------------
@@ -695,6 +696,7 @@ private:
 	DrawableStatusBits m_status;		///< status bits (see DrawableStatus enum)
 	UnsignedInt m_tintStatus;				///< tint color status bits (see TintStatus enum)
 	UnsignedInt m_prevTintStatus;///< for edge testing with m_tintStatus
+	UnsignedInt m_inheritedTintStatus;	///< tint status bits of the object containing this rider, refreshed every draw
 
 	enum FadingMode
 	{
