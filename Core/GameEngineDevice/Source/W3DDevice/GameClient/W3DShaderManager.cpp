@@ -2211,11 +2211,11 @@ Int RoadShaderPixelShader::set(Int pass)
 	D3DXMatrixInverse(&inv, &det, &curView);
 
 	if (TheGlobalData && TheGlobalData->m_trilinearTerrainTex)
-	{	DX8Wrapper::Set_DX8_Texture_Stage_State(0, D3DTSS_MIPFILTER, D3DTEXF_LINEAR);
+	{	Renderer::Set_Texture_Mip_Filter(0, RenderTextureFilter_Linear);
 		Renderer::Set_Texture_Mip_Filter(1, RenderTextureFilter_Linear);
 	}
 	else
-	{	DX8Wrapper::Set_DX8_Texture_Stage_State(0, D3DTSS_MIPFILTER, D3DTEXF_POINT);
+	{	Renderer::Set_Texture_Mip_Filter(0, RenderTextureFilter_Point);
 		Renderer::Set_Texture_Mip_Filter(1, RenderTextureFilter_Point);
 	}
 
