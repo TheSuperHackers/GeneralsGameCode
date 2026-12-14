@@ -92,11 +92,6 @@ void WOLMessageWindowShutdown( WindowLayout *layout, void *userData )
 //-------------------------------------------------------------------------------------------------
 void WOLMessageWindowUpdate( WindowLayout * layout, void *userData)
 {
-	/*
-	if (WOL::TheWOL)
-		WOL::TheWOL->update();
-	*/
-
 }
 
 //-------------------------------------------------------------------------------------------------
