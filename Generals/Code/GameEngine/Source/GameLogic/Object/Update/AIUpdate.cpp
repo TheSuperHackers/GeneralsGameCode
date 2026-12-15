@@ -4912,7 +4912,6 @@ void AIUpdateInterface::xfer( Xfer *xfer )
 		// TheSuperHackers @bugfix elephancy 10/12/2026 Defer AttackPriorityInfo lookup to loadPostProcess
 		// because CHUNK_GameLogic loads before CHUNK_ScriptEngine.
 		m_pendingAttackInfoName = attackName;
-		m_attackInfo = nullptr;
 	}
 
 	xfer->xferInt(&m_waypointCount);
@@ -5094,7 +5093,7 @@ void AIUpdateInterface::loadPostProcess()
 {
 	UpdateModule::loadPostProcess();
 
-	// TheSuperHackers @bugfix elephancy 10/12/2026 Resolve saved AttackPriorityInfo after CHUNK_ScriptEngine has loaded.
+	// Resolve saved AttackPriorityInfo after CHUNK_ScriptEngine has loaded.
 	if (m_pendingAttackInfoName.isNotEmpty())
 	{
 		m_attackInfo = TheScriptEngine->getAttackInfo(m_pendingAttackInfoName);
