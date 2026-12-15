@@ -203,7 +203,7 @@ void View::setHeightAboveGround(Real z)
 	// if our zoom is limited, we will stay within a predefined distance from the terrain
 	if( m_zoomLimited )
 	{
-		m_heightAboveGround = std::clamp(z, m_minHeightAboveGround, m_maxHeightAboveGround);
+		m_heightAboveGround = clampLowFirst(z, m_minHeightAboveGround, m_maxHeightAboveGround);
 	}
 	else
 	{

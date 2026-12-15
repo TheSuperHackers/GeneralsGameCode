@@ -614,8 +614,8 @@ void W3DView::clipCameraIntoAreaConstraints()
 {
 	constexpr const Real eps = 0.1f;
 	Coord2D pos = getPosition2D();
-	pos.x = clamp(m_cameraAreaConstraints.lo.x + eps, pos.x, m_cameraAreaConstraints.hi.x - eps);
-	pos.y = clamp(m_cameraAreaConstraints.lo.y + eps, pos.y, m_cameraAreaConstraints.hi.y - eps);
+	pos.x = clampLowFirst(pos.x, m_cameraAreaConstraints.lo.x + eps, m_cameraAreaConstraints.hi.x - eps);
+	pos.y = clampLowFirst(pos.y, m_cameraAreaConstraints.lo.y + eps, m_cameraAreaConstraints.hi.y - eps);
 	setPosition2D(pos);
 }
 

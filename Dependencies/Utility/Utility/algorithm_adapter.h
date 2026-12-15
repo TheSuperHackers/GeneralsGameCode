@@ -45,7 +45,7 @@ namespace std
 
 // The VC6 standard library and STLport 4.5 have no std::clamp. Unlike the standard function, this one
 // takes the values by copy and tests value > high, because taking them by reference or testing
-// high < value makes VC6 generate different float code. The result is undefined when high < low.
+// high < value makes VC6 generate different floating-point code. The result is undefined when high < low.
 namespace std
 {
 	template <typename T>
