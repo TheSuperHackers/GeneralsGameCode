@@ -44,6 +44,8 @@
 #include "W3DDevice/GameClient/W3DScene.h"
 #include "Common/GameState.h"
 
+#include <Utility/algorithm_adapter.h>
+
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 // PUBLIC FUNCTIONS ///////////////////////////////////////////////////////////////////////////////
@@ -139,11 +141,11 @@ void W3DRopeDraw::tossSegments()
 //-------------------------------------------------------------------------------------------------
 void W3DRopeDraw::initRopeParms(Real length, Real width, const RGBColor& color, Real wobbleLen, Real wobbleAmp, Real wobbleRate)
 {
-	m_maxLen = max(1.0f, length);
+	m_maxLen = std::max(length, 1.0f);
 	m_curLen = 0.0f;
 	m_width = width;
 	m_color = color;
-	m_wobbleLen = min(m_maxLen, wobbleLen);
+	m_wobbleLen = std::min(wobbleLen, m_maxLen);
 	m_wobbleAmp = wobbleAmp;
 	m_wobbleRate = wobbleRate;
 	m_curZOffset = 0.0f;

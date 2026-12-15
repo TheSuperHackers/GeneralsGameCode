@@ -47,6 +47,8 @@
 #include "GameLogic/Object.h"
 #include "GameLogic/PartitionManager.h"
 
+#include <Utility/algorithm_adapter.h>
+
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
@@ -159,7 +161,7 @@ ObjectID CountermeasuresBehavior::calculateCountermeasureToDivertTo( const Objec
 	Real closestFlareDist = 1e15f;
 	Object *closestFlare = nullptr;
 
-	const UnsignedInt volleySize = max(data->m_volleySize, 1u);
+	const UnsignedInt volleySize = std::max(1u, data->m_volleySize);
 	UnsignedInt volleyFlaresCounted = 0;
 
 	//Flares are pushed to the front of the list, but we only want to acquire the "newest" of the flares, therefore

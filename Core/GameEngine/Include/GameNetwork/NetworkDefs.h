@@ -24,6 +24,8 @@
 
 #pragma once
 
+#include <limits>
+
 #include "Common/MessageStream.h"
 
 static constexpr const Int WOL_NAME_LEN = 64;
@@ -59,6 +61,9 @@ struct TransportMessageHeader
 #pragma pack(pop)
 
 static constexpr const Int MAX_SLOTS = MAX_PLAYER+1;
+
+static_assert(MAX_SLOTS <= std::numeric_limits<UnsignedByte>::digits, "ALL_SLOTS must fit in an UnsignedByte");
+static constexpr const UnsignedByte ALL_SLOTS = (1 << MAX_SLOTS) - 1;
 
 // TheSuperHackers @info As we are not detecting for network fragmentation and dynamically adjusting payload sizes, we set an 1100 bytes UDP payload as a safe upper limit for various networks
 // We chose 1100 bytes as when taking mobile networks into account, maximum transmission unit sizes can vary from 1340 - 1500 bytes

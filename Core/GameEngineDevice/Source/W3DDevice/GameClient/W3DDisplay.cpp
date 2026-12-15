@@ -113,6 +113,8 @@ static void drawFramerateBar();
 
 #include "WinMain.h"
 
+#include <Utility/algorithm_adapter.h>
+
 
 // DEFINE AND ENUMS ///////////////////////////////////////////////////////////
 
@@ -253,20 +255,6 @@ void StatDumpClass::dumpStats( Bool brief, Bool flagSpikes )
   if ( flagSpikes && overallFailedPathfinds > 0 )
   	fprintf( m_fp, "                                                                      FAILEDPATHFINDS OUT OF TOLERANCE(0)\n" );
 	fprintf( m_fp, "\n" );
-
-	// Script stats
-	Real timeLastFrame, slowScript1, slowScript2;
-	AsciiString slowScripts = TheScriptEngine->getStats(&timeLastFrame, &slowScript1, &slowScript2);
-	fprintf( m_fp, "\n" );
-	fprintf( m_fp, "Script Engine Statistics:\n" );
-	fprintf( m_fp, "  Total time last frame: %.5f msec\n", timeLastFrame*1000 );
-	fprintf( m_fp, "    -Slowest 2 scripts      %s\n", slowScripts.str() );
-	fprintf( m_fp, "    -Slowest 2 script times %.5f msec, %.5f msec \n", slowScript1*1000, slowScript2*1000 );
-  if ( flagSpikes && slowScript1*1000 > 0.2f || slowScript2*1000 > 0.2f )
-  	fprintf( m_fp, "                                                                      SLOW SCRIPT OUT OF TOLERANCE(0.2)\n" );
-	fprintf( m_fp, "\n" );
-
-
 
 	//PartitionMgr stats
 	double gcoTimeThisFrameTotal, gcoTimeThisFrameAvg;
@@ -2912,10 +2900,10 @@ void W3DDisplay::drawImage( const Image *image, Int startX, Int startY,
 				//	Clip the polygons to the specified area
 				//
 
-				clipped_rect.Left		= __max (screen_rect.Left, m_clipRegion.lo.x);
-				clipped_rect.Right	= __min (screen_rect.Right, m_clipRegion.hi.x);
-				clipped_rect.Top		= __max (screen_rect.Top, m_clipRegion.lo.y);
-				clipped_rect.Bottom	= __min (screen_rect.Bottom, m_clipRegion.hi.y);
+				clipped_rect.Left		= std::max<float> (m_clipRegion.lo.x, screen_rect.Left);
+				clipped_rect.Right	= std::min<float> (m_clipRegion.hi.x, screen_rect.Right);
+				clipped_rect.Top		= std::max<float> (m_clipRegion.lo.y, screen_rect.Top);
+				clipped_rect.Bottom	= std::min<float> (m_clipRegion.hi.y, screen_rect.Bottom);
 
 				//
 				//	Clip the texture to the specified area
@@ -2941,10 +2929,10 @@ void W3DDisplay::drawImage( const Image *image, Int startX, Int startY,
 				//	Clip the polygons to the specified area
 				//
 
-				clipped_rect.Left		= __max (screen_rect.Left, m_clipRegion.lo.x);
-				clipped_rect.Right	= __min (screen_rect.Right, m_clipRegion.hi.x);
-				clipped_rect.Top		= __max (screen_rect.Top, m_clipRegion.lo.y);
-				clipped_rect.Bottom	= __min (screen_rect.Bottom, m_clipRegion.hi.y);
+				clipped_rect.Left		= std::max<float> (m_clipRegion.lo.x, screen_rect.Left);
+				clipped_rect.Right	= std::min<float> (m_clipRegion.hi.x, screen_rect.Right);
+				clipped_rect.Top		= std::max<float> (m_clipRegion.lo.y, screen_rect.Top);
+				clipped_rect.Bottom	= std::min<float> (m_clipRegion.hi.y, screen_rect.Bottom);
 
 				//
 				//	Clip the texture to the specified area

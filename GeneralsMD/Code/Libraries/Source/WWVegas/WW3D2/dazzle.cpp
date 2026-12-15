@@ -65,6 +65,8 @@
 #include <limits.h>
 #include <WWDebug/wwprofile.h>
 
+#include <Utility/algorithm_adapter.h>
+
 
 // All dazzle types appear under Dazzles_List in the dazzle.ini file.
 const char* DAZZLE_LIST_STRING="Dazzles_List";
@@ -642,7 +644,7 @@ void DazzleRenderObjClass::Init_Type(const DazzleInitClass& i)
 		unsigned new_count=i.type+1;
 		DazzleTypeClass** new_types=W3DNEWARRAY DazzleTypeClass*[new_count];
 		unsigned a=0;
-		unsigned copy_count = min(type_count, new_count);
+		unsigned copy_count = std::min(new_count, type_count);
 		for (;a<copy_count;++a) {
 			new_types[a]=types[a];
 		}
@@ -667,7 +669,7 @@ void DazzleRenderObjClass::Init_Lensflare(const LensflareInitClass& i)
 		unsigned new_count=i.type+1;
 		LensflareTypeClass** new_lensflares=W3DNEWARRAY LensflareTypeClass*[new_count];
 		unsigned a=0;
-		unsigned copy_count = min(lensflare_count, new_count);
+		unsigned copy_count = std::min(new_count, lensflare_count);
 		for (;a<copy_count;++a) {
 			new_lensflares[a]=lensflares[a];
 		}

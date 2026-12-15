@@ -30,6 +30,8 @@
 #include "GameNetwork/NetCommandWrapperList.h"
 #include "GameNetwork/NetPacket.h"
 
+#include <Utility/algorithm_adapter.h>
+
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 ////// NetCommandWrapperListNode ///////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -67,7 +69,7 @@ Int NetCommandWrapperListNode::getPercentComplete() {
 	if (isComplete())
 		return 100;
 	else
-		return min(99, REAL_TO_INT( ((Real)m_numChunksPresent)/((Real)m_numChunks)*100.0f ));
+		return std::min(REAL_TO_INT( ((Real)m_numChunksPresent)/((Real)m_numChunks)*100.0f ), 99);
 }
 
 UnsignedShort NetCommandWrapperListNode::getCommandID() {

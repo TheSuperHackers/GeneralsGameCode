@@ -73,7 +73,11 @@ target_link_libraries(core_manglerlib PUBLIC
 # mangler app
 
 add_executable(core_mangler WIN32)
-set_target_properties(core_mangler PROPERTIES OUTPUT_NAME mangler)
+
+set_target_file_info(core_mangler
+    OUTPUT_NAME mangler
+    DESCRIPTION "Mangler Server"
+)
 
 target_sources(core_mangler PRIVATE ${MANGLER_SRC})
 target_include_directories(core_mangler PRIVATE
@@ -91,7 +95,11 @@ endif()
 # manglertest app
 
 add_executable(core_manglertest WIN32)
-set_target_properties(core_manglertest PROPERTIES OUTPUT_NAME manglertest)
+
+set_target_file_info(core_manglertest
+    OUTPUT_NAME manglertest
+    DESCRIPTION "Mangler Test"
+)
 
 target_sources(core_manglertest PRIVATE ${MANGLERTEST_SRC})
 target_include_directories(core_manglertest PRIVATE

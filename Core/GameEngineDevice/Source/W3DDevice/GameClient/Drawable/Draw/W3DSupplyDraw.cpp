@@ -31,6 +31,8 @@
 #include "GameClient/Drawable.h"
 #include "W3DDevice/GameClient/Module/W3DSupplyDraw.h"
 
+#include <Utility/algorithm_adapter.h>
+
 //-------------------------------------------------------------------------------------------------
 W3DSupplyDrawModuleData::W3DSupplyDrawModuleData()
 {
@@ -82,13 +84,13 @@ void W3DSupplyDraw::updateDrawModuleSupplyStatus( Int maxSupply, Int currentSupp
 	// Figure the % of our bones we should show, and if it is a different % than last time
 	// start showing and hiding them.
 	Int bonesToShow = ceil(m_totalBones * ( currentSupply / (float)maxSupply ));
-	bonesToShow = min( bonesToShow, m_totalBones );
+	bonesToShow = std::min( m_totalBones, bonesToShow );
 
 	if( bonesToShow != m_lastNumberShown )
 	{
 		// Show/hide the bones that are now different, the indices between last and now (low, high].
-		Int lowIndex = min( m_lastNumberShown, bonesToShow );
-		Int highIndex = max( m_lastNumberShown, bonesToShow );
+		Int lowIndex = std::min( bonesToShow, m_lastNumberShown );
+		Int highIndex = std::max( bonesToShow, m_lastNumberShown );
 		Bool hide = bonesToShow < m_lastNumberShown;
 		Int currentIndex = lowIndex + 1;
 

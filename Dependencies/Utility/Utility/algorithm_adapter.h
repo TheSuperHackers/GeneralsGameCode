@@ -1,6 +1,6 @@
 /*
 **	Command & Conquer Generals Zero Hour(tm)
-**	Copyright 2025 TheSuperHackers
+**	Copyright 2026 TheSuperHackers
 **
 **	This program is free software: you can redistribute it and/or modify
 **	it under the terms of the GNU General Public License as published by
@@ -15,14 +15,28 @@
 **	You should have received a copy of the GNU General Public License
 **	along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
-#include "gitinfo.h"
 
-const char GitSHA1[] = "@GIT_HEAD_SHA1@";
-const char GitShortSHA1[] = "@GIT_HEAD_SHORT_SHA1@";
-const char GitCommitDate[] = "@GIT_COMMIT_DATE_ISO8601@";
-const char GitCommitAuthorName[] = "@GIT_AUTHOR_NAME@";
-const char GitTag[] = "@GIT_TAG@";
-time_t GitCommitTimeStamp = @GIT_COMMIT_TSTAMP@;
-bool GitUncommittedChanges = @GIT_IS_DIRTY@;
-bool GitHaveInfo = @GIT_RETRIEVED_STATE@;
-int GitRevision = @GIT_REV_LIST_COUNT@;
+#pragma once
+
+#include <algorithm>
+
+#if defined(_MSC_VER) && _MSC_VER < 1300 && !defined(USING_STLPORT)
+
+// The VC6 standard library names std::min and std::max _cpp_min and _cpp_max,
+// because the Windows headers define min and max macros.
+namespace std
+{
+	template <typename T>
+	inline const T& min(const T& a, const T& b)
+	{
+		return _cpp_min(a, b);
+	}
+
+	template <typename T>
+	inline const T& max(const T& a, const T& b)
+	{
+		return _cpp_max(a, b);
+	}
+}
+
+#endif

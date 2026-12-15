@@ -30,6 +30,8 @@
 #include "WWMath/euler.h"
 #include "WWMath/matrix3.h"
 
+#include <Utility/algorithm_adapter.h>
+
 #ifdef RTS_DEBUG
 #define new DEBUG_NEW
 #undef THIS_FILE
@@ -220,8 +222,8 @@ OpacityVectorDialogClass::Update_Value ()
 	value.angle = ::Build_Quaternion (rot_mat);
 
 	float percent = ::tan ((m_OpacityBar->Get_Selection_Pos () / 10.0F) * DEG_TO_RAD (84.5)) / 11.0F;
-	percent = min (1.0F, percent);
-	percent = max (0.0F, percent);
+	percent = std::min (percent, 1.0F);
+	percent = std::max (percent, 0.0F);
 
 	value.intensity = 10.0F * percent;
 	return value;

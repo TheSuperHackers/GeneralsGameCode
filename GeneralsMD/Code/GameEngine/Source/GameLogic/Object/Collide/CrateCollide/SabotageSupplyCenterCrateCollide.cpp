@@ -60,6 +60,8 @@
 #include "GameLogic/Module/OCLUpdate.h"
 #include "GameLogic/Module/SabotageSupplyCenterCrateCollide.h"
 
+#include <Utility/algorithm_adapter.h>
+
 
 
 //-------------------------------------------------------------------------------------------------
@@ -141,7 +143,7 @@ Bool SabotageSupplyCenterCrateCollide::executeCrateBehavior( Object *other )
 		UnsignedInt cash = targetMoney->countMoney();
 		UnsignedInt desiredAmount = getSabotageSupplyCenterCrateCollideModuleData()->m_stealCashAmount;
 		//Check to see if they have the cash, otherwise, take the remainder!
-		cash = min( desiredAmount, cash );
+		cash = std::min( cash, desiredAmount );
 		if( cash > 0 )
 		{
 			//Steal the cash

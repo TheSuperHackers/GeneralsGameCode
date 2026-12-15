@@ -173,7 +173,7 @@ UpdateSleepTime FirestormDynamicGeometryInfoUpdate::update()
 	for( Int i = 0; i < MAX_FIRESTORM_SYSTEMS; i++ )
 	{
 
-		if( m_myParticleSystemID[ i ] )
+		if( m_myParticleSystemID[ i ] != INVALID_PARTICLE_SYSTEM_ID )
 		{
 			ParticleSystem *sys = TheParticleSystemManager->findParticleSystem( m_myParticleSystemID[ i ] );
 

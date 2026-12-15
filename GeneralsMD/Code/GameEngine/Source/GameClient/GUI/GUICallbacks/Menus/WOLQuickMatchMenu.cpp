@@ -68,6 +68,8 @@
 #include "GameNetwork/RankPointValue.h"
 #include "GameNetwork/GameSpy/LadderDefs.h"
 
+#include <Utility/algorithm_adapter.h>
+
 #ifdef DEBUG_LOGGING
 #include "Common/MiniLog.h"
 //#define PERF_TEST
@@ -602,7 +604,7 @@ static void populateQuickMatchMapSelectListbox( QuickMatchPreferences& pref )
 			const Image *img = (isSelected)?selectedImage:unselectedImage;
 			if ( img )
 			{
-				width = min(GadgetListBoxGetColumnWidth(listboxMapSelect, 0), img->getImageWidth());
+				width = std::min(img->getImageWidth(), GadgetListBoxGetColumnWidth(listboxMapSelect, 0));
 				height = width;
 			}
 			Int index = GadgetListBoxAddEntryImage(listboxMapSelect, img, -1, 0, height, width);
@@ -665,10 +667,10 @@ static void saveQuickMatchOptions()
 //	pref.setMaxDisconnects(atoi(a.str()));
 //	u = GadgetTextEntryGetText(textEntryMaxPoints);
 //	a.translate(u);
-//	pref.setMaxPoints(max(100, atoi(a.str())));
+//	pref.setMaxPoints(std::max(atoi(a.str()), 100));
 //	u = GadgetTextEntryGetText(textEntryMinPoints);
 //	a.translate(u);
-//	pref.setMinPoints(min(100, atoi(a.str())));
+//	pref.setMinPoints(std::min(atoi(a.str()), 100));
 	//u = GadgetTextEntryGetText(textEntryWaitTime);
 	//a.translate(u);
 	//pref.setWaitTime(atoi(a.str()));
@@ -681,9 +683,9 @@ static void saveQuickMatchOptions()
 	Int item;
 	GadgetComboBoxGetSelectedPos(comboBoxSide, &selected);
 	item = (Int)(intptr_t)GadgetComboBoxGetItemData(comboBoxSide, selected);
-	pref.setSide(max(0, item));
+	pref.setSide(std::max(item, 0));
 	GadgetComboBoxGetSelectedPos(comboBoxColor, &selected);
-	pref.setColor(max(0, selected));
+	pref.setColor(std::max(selected, 0));
 
 	GadgetComboBoxGetSelectedPos(comboBoxMaxDisconnects, &selected);
 	pref.setMaxDisconnects(selected);
@@ -856,7 +858,7 @@ void WOLQuickMatchMenuInit( WindowLayout *layout, void *userData )
 		s.format(TheGameText->fetch("GUI:PlayersVersusPlayers"), i, i);
 		GadgetComboBoxAddEntry( comboBoxNumPlayers, s, c );
 	}
-	GadgetComboBoxSetSelectedPos( comboBoxNumPlayers, max(0, pref.getNumPlayers()) );
+	GadgetComboBoxSetSelectedPos( comboBoxNumPlayers, std::max(pref.getNumPlayers(), 0) );
 
 	GadgetComboBoxReset(comboBoxMaxDisconnects);
 	GadgetComboBoxAddEntry( comboBoxMaxDisconnects, TheGameText->fetch("GUI:Any"), c);
@@ -865,7 +867,7 @@ void WOLQuickMatchMenuInit( WindowLayout *layout, void *userData )
 		s.format(L"%d", MAX_DISCONNECTS[i]);
 		GadgetComboBoxAddEntry( comboBoxMaxDisconnects, s, c );
 	}
-	Int maxDisconIndex = max(0, pref.getMaxDisconnects());
+	Int maxDisconIndex = std::max(pref.getMaxDisconnects(), 0);
 	GadgetComboBoxSetSelectedPos(comboBoxMaxDisconnects, maxDisconIndex);
 
 	GadgetComboBoxReset( comboBoxMaxPing );
@@ -1565,7 +1567,7 @@ WindowMsgHandledType WOLQuickMatchMenuSystem( GameWindow *window, UnsignedInt ms
 						if (ladderID == 0)
 						{
 							// no ladder selected - enable buttons
-							GadgetComboBoxSetSelectedPos(comboBoxNumPlayers, max(0, pref.getNumPlayers()/2-1));
+							GadgetComboBoxSetSelectedPos(comboBoxNumPlayers, std::max(pref.getNumPlayers()/2-1, 0));
 							comboBoxNumPlayers->winEnable( TRUE );
 							populateQMSideComboBox(pref.getSide()); // this will set side to random and disable if necessary
 						}
@@ -1657,10 +1659,10 @@ WindowMsgHandledType WOLQuickMatchMenuSystem( GameWindow *window, UnsignedInt ms
 //					req.QM.maxDiscons = atoi(a.str());
 //					u = GadgetTextEntryGetText(textEntryMaxPoints);
 //					a.translate(u);
-					req.QM.maxPointPercentage = max(100, maxPoints);
+					req.QM.maxPointPercentage = std::max(maxPoints, 100);
 //					u = GadgetTextEntryGetText(textEntryMinPoints);
 //					a.translate(u);
-					req.QM.minPointPercentage = min(100, minPoints);
+					req.QM.minPointPercentage = std::min(minPoints, 100);
 					//u = GadgetTextEntryGetText(textEntryWaitTime);
 					//a.translate(u);
 					//req.QM.widenTime = atoi(a.str());
@@ -1868,7 +1870,7 @@ WindowMsgHandledType WOLQuickMatchMenuSystem( GameWindow *window, UnsignedInt ms
 						const Image *img = (!wasSelected)?selectedImage:unselectedImage;
 						if ( img )
 						{
-							width = min(GadgetListBoxGetColumnWidth(control, 0), img->getImageWidth());
+							width = std::min(img->getImageWidth(), GadgetListBoxGetColumnWidth(control, 0));
 							height = width;
 						}
 						GadgetListBoxAddEntryImage(control, img, selected, 0, height, width);

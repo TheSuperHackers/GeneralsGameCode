@@ -90,6 +90,18 @@
 #include "GameNetwork/GameSpy/BuddyThread.h"
 
 #include "WW3D2/ww3d.h"
+#include <Utility/erase_adapter.h>
+
+//-------------------------------------------------------------------------------------------------
+struct DrawableIsNotLocallyControlled
+{
+	Bool operator()(const Drawable* draw) const
+	{
+		return !(draw->getObject() && draw->getObject()->isLocallyControlled());
+	}
+};
+
+#include <Utility/algorithm_adapter.h>
 
 #if defined(RTS_DEBUG)
 /*non-static*/ Real TheSkateDistOverride = 0.0f;
@@ -225,7 +237,7 @@ bool changeLogicTimeScale(FpsValueChange change)
 	// Ceil the value at the max render fps value plus a bit so that the next fps
 	// value decrease would undercut the max render fps at the correct step value.
 	// Example: render fps 72 -> logic value ceiled to 75 -> decreased to 70.
-	logicTimeScaleFps = min(logicTimeScaleFps, maxRenderFps + maxRenderRemainder);
+	logicTimeScaleFps = std::min(maxRenderFps + maxRenderRemainder, logicTimeScaleFps);
 	logicTimeScaleFps = LogicTimeScaleFpsPreset::changeFpsValue(logicTimeScaleFps, change);
 
 	// Set value before potentially disabling it.
@@ -2541,7 +2553,6 @@ GameMessage::Type CommandTranslator::evaluateContextCommand( Drawable *draw,
 	}
 }
 
-
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
 //====================================================================================
@@ -3859,17 +3870,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 		{
 			// weed out unit responses for things we don't own.
 			DrawableList listOfUnits = *TheInGameUI->getAllSelectedDrawables();
-			for (DrawableListIt it = listOfUnits.begin(); it != listOfUnits.end(); /* empty */) {
-				Drawable *draw = *it;
-				if (draw->getObject() && draw->getObject()->isLocallyControlled()) {
-					// This thing can emit a unit response.
-					++it;
-					continue;
-				} else {
-					// remove it.
-					it = listOfUnits.erase(it);
-				}
-			}
+			std::erase_if(listOfUnits, DrawableIsNotLocallyControlled());
 			if (!listOfUnits.empty()) {
 				pickAndPlayUnitVoiceResponse( &listOfUnits, GameMessage::MSG_CREATE_SELECTED_GROUP );
 			}

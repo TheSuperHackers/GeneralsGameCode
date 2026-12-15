@@ -76,6 +76,9 @@
 #include "GameLogic/Module/PhysicsUpdate.h"
 #include "GameLogic/Module/SpawnBehavior.h"
 #include "GameLogic/TerrainLogic.h"
+#include <Utility/erase_adapter.h>
+
+#include <Utility/algorithm_adapter.h>
 
 #define RATIONALIZE_ATTACK_RANGE
 #define ATTACK_RANGE_IS_2D
@@ -1166,17 +1169,22 @@ void WeaponTemplate::trimOldHistoricDamage() const
 #endif
 
 //-------------------------------------------------------------------------------------------------
+struct HistoricDamageHasTriggerId
+{
+	explicit HistoricDamageHasTriggerId(UnsignedInt triggerId) : m_triggerId(triggerId) {}
+
+	Bool operator()(const HistoricWeaponDamageInfo& info) const
+	{
+		return info.triggerId == m_triggerId;
+	}
+
+	UnsignedInt m_triggerId;
+};
+
+//-------------------------------------------------------------------------------------------------
 void WeaponTemplate::trimTriggeredHistoricDamage() const
 {
-	HistoricWeaponDamageList::iterator it = m_historicDamage.begin();
-
-	while (it != m_historicDamage.end())
-	{
-		if (it->triggerId == m_historicDamageTriggerId)
-			it = m_historicDamage.erase(it);
-		else
-			++it;
-	}
+	std::erase_if(m_historicDamage, HistoricDamageHasTriggerId(m_historicDamageTriggerId));
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1314,7 +1322,7 @@ void WeaponTemplate::dealDamageInternal(ObjectID sourceID, ObjectID victimID, co
 		DEBUG_ASSERTCRASH(secondaryRadius >= primaryRadius || secondaryRadius == 0.0f, ("secondary radius should be >= primary radius (or zero)"));
 
 		Real primaryRadiusSqr = sqr(primaryRadius);
-		Real radius = max(primaryRadius, secondaryRadius);
+		Real radius = std::max(secondaryRadius, primaryRadius);
 		if (radius > 0.0f)
 		{
 			iter = ThePartitionManager->iterateObjectsInRange(pos, radius, DAMAGE_RANGE_CALC_TYPE);
@@ -1418,7 +1426,7 @@ void WeaponTemplate::dealDamageInternal(ObjectID sourceID, ObjectID victimID, co
 				//if( body )
 				//{
 				//	Real curVictimHealth = curVictim->getBodyModule()->getHealth();
-				//	damageInfo.in.m_amount = __max( damageInfo.in.m_amount, curVictimHealth );
+				//	damageInfo.in.m_amount = std::max( curVictimHealth, damageInfo.in.m_amount );
 				//}
 			}
 

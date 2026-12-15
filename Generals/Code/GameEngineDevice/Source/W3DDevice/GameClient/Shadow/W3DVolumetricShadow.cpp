@@ -59,6 +59,8 @@
 #include "WW3D2/dx8caps.h"
 #include "GameClient/Drawable.h"
 
+#include <Utility/algorithm_adapter.h>
+
 
 // Global Variables and Functions /////////////////////////////////////////////
 
@@ -2655,7 +2657,7 @@ void W3DVolumetricShadow::constructVolume( Vector3 *lightPosObject,Real shadowEx
 #ifdef RECORD_SHADOW_STRIP_STATS
 		//Continuing strip.
 		stripLength++;
-		maxStripLength=__max(maxStripLength,stripLength);
+		maxStripLength=std::max(stripLength, maxStripLength);
 #endif
 	}
 
@@ -2830,7 +2832,7 @@ void W3DVolumetricShadow::constructVolumeVB( Vector3 *lightPosObject,Real shadow
 	#ifdef RECORD_SHADOW_STRIP_STATS
 			//Continuing strip.
 			stripLength++;
-			maxStripLength=__max(maxStripLength,stripLength);
+			maxStripLength=std::max(stripLength, maxStripLength);
 	#endif
 		}
 	}
@@ -3715,7 +3717,7 @@ void W3DVolumetricShadowManager::reset()
 // ============================================================================
 W3DVolumetricShadow* W3DVolumetricShadowManager::addShadow(RenderObjClass *robj, Shadow::ShadowTypeInfo *shadowInfo, Drawable *draw)
 {
-	if (!DX8Wrapper::Has_Stencil() || !robj || !TheGlobalData->m_useShadowVolumes)
+	if (!Renderer::Has_Stencil() || !robj || !TheGlobalData->m_useShadowVolumes)
 		return nullptr;	//right now we require a stencil buffer
 
 	W3DShadowGeometry *sg=nullptr;

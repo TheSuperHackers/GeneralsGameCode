@@ -5,7 +5,11 @@ set(TIMINGTEST_SRC
 )
 
 add_executable(core_timingtest WIN32)
-set_target_properties(core_timingtest PROPERTIES OUTPUT_NAME timingtest)
+
+set_target_file_info(core_timingtest
+    OUTPUT_NAME timingtest
+    DESCRIPTION "Timing Test"
+)
 
 target_sources(core_timingtest PRIVATE ${TIMINGTEST_SRC})
 

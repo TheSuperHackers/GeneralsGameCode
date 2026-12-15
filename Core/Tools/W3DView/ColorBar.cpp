@@ -28,6 +28,8 @@
 #include "resource.h"
 #include <math.h>
 
+#include <Utility/algorithm_adapter.h>
+
 
 #ifdef RTS_DEBUG
 #define new DEBUG_NEW
@@ -1437,8 +1439,8 @@ ColorBarClass::OnMouseMove
 			//
 			//	Ensure the marker is in bounds
 			//
-			new_percent = max (min_percent, new_percent);
-			new_percent = min (max_percent, new_percent);
+			new_percent = std::max (new_percent, min_percent);
+			new_percent = std::min (new_percent, max_percent);
 
 			//
 			//	Move the marker
@@ -1623,8 +1625,8 @@ void
 ColorBarClass::Set_Selection_Pos (float pos)
 {
 	// Ensure the new position is in bounds
-	pos = max (pos, m_MinPos);
-	pos = min (pos, m_MaxPos);
+	pos = std::max (m_MinPos, pos);
+	pos = std::min (m_MaxPos, pos);
 
 	// Move the selection
 	Move_Selection (pos, false);
@@ -1649,8 +1651,8 @@ ColorBarClass::Move_Selection (CPoint point, bool send_notify)
 		percent = (((float)(point.y - m_ColorArea.top)) / ((float)m_ColorArea.Height ()));
 	}
 	float new_pos = m_MinPos + (percent * (m_MaxPos - m_MinPos));
-	new_pos = max (new_pos, m_MinPos);
-	new_pos = min (new_pos, m_MaxPos);
+	new_pos = std::max (m_MinPos, new_pos);
+	new_pos = std::min (m_MaxPos, new_pos);
 
 	// Do the actual move
 	Move_Selection (new_pos, send_notify);

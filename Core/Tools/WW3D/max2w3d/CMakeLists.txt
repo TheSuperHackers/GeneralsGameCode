@@ -108,7 +108,13 @@ set(MAX2W3D_SRC
 )
 
 add_library(core_max2w3d SHARED)
-set_target_properties(core_max2w3d PROPERTIES OUTPUT_NAME max2w3d SUFFIX ".dle")
+set_target_properties(core_max2w3d PROPERTIES SUFFIX ".dle")
+
+set_target_file_info(core_max2w3d
+    OUTPUT_NAME max2w3d
+    DESCRIPTION "W3D Exporter for 3ds Max"
+    RC_FILE max2w3d.rc
+)
 
 target_sources(core_max2w3d PRIVATE ${MAX2W3D_SRC})
 

@@ -100,9 +100,9 @@ LaserUpdate::LaserUpdate( Thing *thing, const ModuleData* moduleData ) : ClientU
 LaserUpdate::~LaserUpdate()
 {
 
-	if( m_particleSystemID )
+	if( m_particleSystemID != INVALID_PARTICLE_SYSTEM_ID )
 		TheParticleSystemManager->destroyParticleSystemByID( m_particleSystemID );
-	if( m_targetParticleSystemID )
+	if( m_targetParticleSystemID != INVALID_PARTICLE_SYSTEM_ID )
 		TheParticleSystemManager->destroyParticleSystemByID( m_targetParticleSystemID );
 
 }
@@ -344,8 +344,7 @@ void LaserUpdate::initLaser( const Object *parent, const Object *target, const C
 	}
 
 	// Create special particle systems
-	//PLEASE NOTE You cannot check an ID for nullptr.  This should be a check against INVALID_PARTICLE_SYSTEM_ID.  Can't change it on the last day without a bug though.
-	if( !m_particleSystemID )
+	if( m_particleSystemID == INVALID_PARTICLE_SYSTEM_ID )
 	{
 		const Player *localPlayer = rts::getObservedOrLocalPlayer();
 
@@ -378,8 +377,7 @@ void LaserUpdate::initLaser( const Object *parent, const Object *target, const C
 	}
 
 	//Adjust the position of any existing particle system.
-	//PLEASE NOTE You cannot check an ID for nullptr.  This should be a check against INVALID_PARTICLE_SYSTEM_ID.  Can't change it on the last day without a bug though.
-	if( m_particleSystemID )
+	if( m_particleSystemID != INVALID_PARTICLE_SYSTEM_ID )
 	{
 		system = TheParticleSystemManager->findParticleSystem( m_particleSystemID );
 		if( system )
@@ -388,8 +386,7 @@ void LaserUpdate::initLaser( const Object *parent, const Object *target, const C
 		}
 	}
 
-	//PLEASE NOTE You cannot check an ID for nullptr.  This should be a check against INVALID_PARTICLE_SYSTEM_ID.  Can't change it on the last day without a bug though.
-	if( m_targetParticleSystemID )
+	if( m_targetParticleSystemID != INVALID_PARTICLE_SYSTEM_ID )
 	{
 		system = TheParticleSystemManager->findParticleSystem( m_targetParticleSystemID );
 		if( system )

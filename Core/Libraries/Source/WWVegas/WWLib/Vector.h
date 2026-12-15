@@ -43,8 +43,6 @@
 #pragma warning (disable : 4702) // unreachable code, happens with some uses of these templates
 #endif
 
-class	NoInitClass;
-
 /**************************************************************************
 **	This is a general purpose vector class. A vector is defined by this
 **	class, as an array of arbitrary objects where the array can be dynamically
@@ -64,7 +62,6 @@ template<class T>
 class VectorClass
 {
 	public:
-		WWINLINE VectorClass(NoInitClass const &) {};
 		VectorClass(int size=0, T const * array=0);
 		VectorClass(VectorClass<T> const &);		// Copy constructor.
 		virtual ~VectorClass();

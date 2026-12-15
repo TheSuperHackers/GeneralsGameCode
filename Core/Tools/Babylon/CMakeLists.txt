@@ -52,7 +52,12 @@ set(BABYLON_SRC
 )
 
 add_executable(core_babylon WIN32)
-set_target_properties(core_babylon PROPERTIES OUTPUT_NAME babylon)
+
+set_target_file_info(core_babylon
+    OUTPUT_NAME babylon
+    DESCRIPTION "Babylon Translation Tool"
+    RC_FILE Babylon.rc
+)
 
 target_sources(core_babylon PRIVATE ${BABYLON_SRC})
 

@@ -55,6 +55,8 @@
 #include "GameLogic/Module/DozerAIUpdate.h"
 #include "GameClient/InGameUI.h"
 
+#include <Utility/algorithm_adapter.h>
+
 
 // FORWARD DECLARATIONS ///////////////////////////////////////////////////////////////////////////
 class DozerPrimaryStateMachine;
@@ -338,7 +340,7 @@ StateReturnType DozerActionMoveToActionPosState::update()
 	const Coord3D *goalPos = getMachine()->getGoalPosition();
 	Real distSqr = ThePartitionManager->getDistanceSquared( dozer, goalPos, FROM_BOUNDINGSPHERE_2D );
 	const Real SLOP = 15.0f;
-	Real allowableDistanceSqr = sqr(max( MIN_ACTION_TOLERANCE, dozer->getGeometryInfo().getBoundingSphereRadius() + SLOP ));
+	Real allowableDistanceSqr = sqr(std::max( dozer->getGeometryInfo().getBoundingSphereRadius() + SLOP, MIN_ACTION_TOLERANCE ));
 
 
 	if( distSqr <= allowableDistanceSqr )

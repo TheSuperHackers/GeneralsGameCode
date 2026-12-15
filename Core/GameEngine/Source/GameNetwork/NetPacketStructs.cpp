@@ -22,6 +22,8 @@
 #include "GameNetwork/GameMessageParser.h"
 #include "GameNetwork/NetCommandRef.h"
 
+#include <Utility/algorithm_adapter.h>
+
 ////////////////////////////////////////////////////////////////////////////////
 
 size_t SmallNetPacketCommandBase::getSize(const SmallNetPacketCommandBaseSelect *select)

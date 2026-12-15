@@ -47,6 +47,8 @@
 #include "JSUPPORT.h"		// [OYO]
 #include "Locale_API.h"
 
+#include <Utility/algorithm_adapter.h>
+
 
 #define FONTINFOMAXHEIGHT		4
 #define FONTINFOMAXWIDTH		5
@@ -373,7 +375,7 @@ void TTFontClass::String_Pixel_Bounds( HDC hdc, const char* string, Rect& bounds
 
 			string++;
 			height += Get_Height();
-			bounds.Width = max( bounds.Width, width );
+			bounds.Width = std::max( width, bounds.Width );
 			width = 0;
 
 		} else if( IsFontDBCS()){
@@ -404,7 +406,7 @@ void TTFontClass::String_Pixel_Bounds( HDC hdc, const char* string, Rect& bounds
 		}
 	}
 
-	bounds.Width	= max( bounds.Width, width );
+	bounds.Width	= std::max( width, bounds.Width );
 	bounds.Height	= height;
 }
 
