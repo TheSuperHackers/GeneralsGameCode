@@ -54,6 +54,8 @@
 #include "GameClient/InGameUI.h"
 #include "GameClient/View.h"
 
+#include <Utility/algorithm_adapter.h>
+
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 enum { MUZZLE_FLASH_LIFETIME = LOGICFRAMES_PER_SECOND / 7 };
@@ -2019,7 +2021,7 @@ void GarrisonContain::loadStationGarrisonPoints()
 		  tempBuffer[ t ] = *(structure->getPosition());
 
 		// TheSuperHackers @bugfix CryoTheRenegade 05/11/2026 Never collect more station bones than tempBuffer holds.
-		const Int maxStations = min<Int>(modData->m_containMax, MAX_GARRISON_POINTS);
+		const Int maxStations = std::min<Int>(modData->m_containMax, MAX_GARRISON_POINTS);
 		count = structure->getMultiLogicalBonePosition("STATION", maxStations, tempBuffer, nullptr);
 		if ( count > 0) stationBonesFound = TRUE;
 

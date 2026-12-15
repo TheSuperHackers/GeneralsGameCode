@@ -59,6 +59,8 @@
 #include "GameLogic/ScriptEngine.h"
 #include "GameLogic/Weapon.h"
 
+#include <Utility/algorithm_adapter.h>
+
 #if __cplusplus >= 201611L
 #define USE_STD_FROM_CHARS_PARSING 1
 #else
@@ -607,7 +609,7 @@ void INI::parseUnsignedIntClamped( INI* ini, void* /*instance*/, void* store, co
 {
 	const UnsignedInt maxValue = (UnsignedInt)(uintptr_t)userData;
 	const UnsignedInt value = scanUnsignedInt(ini->getNextToken());
-	const UnsignedInt clampedValue = min<UnsignedInt>(value, maxValue);
+	const UnsignedInt clampedValue = std::min(value, maxValue);
 
 	if( clampedValue != value )
 		DEBUG_LOG(( "INI::parseUnsignedIntClamped - Clamping %u to %u in '%s' line %d", value, clampedValue, ini->getFilename().str(), ini->getLineNum() ));
