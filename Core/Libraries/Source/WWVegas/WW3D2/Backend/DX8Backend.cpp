@@ -575,6 +575,16 @@ void Renderer::Set_Fog(bool enable, const Vector3 & color, float start, float en
     DX8Wrapper::Set_Fog(enable, color, start, end);
 }
 
+void Renderer::Set_Fog_Enable(bool enable)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_FOGENABLE, enable ? TRUE : FALSE);
+}
+
+void Renderer::Set_Fog_Color(unsigned argb)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_FOGCOLOR, argb);
+}
+
 void Renderer::Apply_Material_State(const RenderMaterialState & material)
 {
     D3DMATERIAL8 dx_material;
@@ -598,16 +608,6 @@ void Renderer::Set_Material_Color_Source(RenderMaterialColorSource ambient_sourc
 void Renderer::Set_Lighting_Enable(bool enable)
 {
     DX8Wrapper::Set_DX8_Render_State(D3DRS_LIGHTING, enable ? TRUE : FALSE);
-}
-
-void Renderer::Set_Fog_Enable(bool enable)
-{
-    DX8Wrapper::Set_DX8_Render_State(D3DRS_FOGENABLE, enable ? TRUE : FALSE);
-}
-
-void Renderer::Set_Fog_Color(unsigned argb)
-{
-    DX8Wrapper::Set_DX8_Render_State(D3DRS_FOGCOLOR, argb);
 }
 
 void Renderer::Set_Specular_Enable(bool enable)
