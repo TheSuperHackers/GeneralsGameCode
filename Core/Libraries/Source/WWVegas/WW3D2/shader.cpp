@@ -958,7 +958,7 @@ void ShaderClass::Apply()
 	if(!diff)
 		return;
 
-	Renderer::Set_Specular_Enable(Get_Secondary_Gradient());
+	Renderer::Set_Specular_Enable(Get_Secondary_Gradient() == SECONDARY_GRADIENT_ENABLE);
 
 	// DEPTH COMPARE FUNCTION
 	DX8Wrapper::Set_DX8_Render_State(D3DRS_ZFUNC,D3DCMPFUNC(int(Get_Depth_Compare())+1));
