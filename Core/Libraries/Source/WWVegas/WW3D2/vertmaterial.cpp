@@ -77,11 +77,14 @@ static RenderMaterialColorSource To_Render_Color_Source(unsigned int source)
 {
 	switch (source)
 	{
+	case D3DMCS_MATERIAL:
+		return RenderMaterialColorSource_Material;
 	case D3DMCS_COLOR1:
 		return RenderMaterialColorSource_Color1;
 	case D3DMCS_COLOR2:
 		return RenderMaterialColorSource_Color2;
 	default:
+		WWASSERT(0);
 		return RenderMaterialColorSource_Material;
 	}
 }
