@@ -65,22 +65,10 @@ public:
 static RenderMaterialState Make_Render_Material_State(const D3DMATERIAL8 & mat)
 {
 	RenderMaterialState state;
-	state.diffuse[0] = mat.Diffuse.r;
-	state.diffuse[1] = mat.Diffuse.g;
-	state.diffuse[2] = mat.Diffuse.b;
-	state.diffuse[3] = mat.Diffuse.a;
-	state.ambient[0] = mat.Ambient.r;
-	state.ambient[1] = mat.Ambient.g;
-	state.ambient[2] = mat.Ambient.b;
-	state.ambient[3] = mat.Ambient.a;
-	state.specular[0] = mat.Specular.r;
-	state.specular[1] = mat.Specular.g;
-	state.specular[2] = mat.Specular.b;
-	state.specular[3] = mat.Specular.a;
-	state.emissive[0] = mat.Emissive.r;
-	state.emissive[1] = mat.Emissive.g;
-	state.emissive[2] = mat.Emissive.b;
-	state.emissive[3] = mat.Emissive.a;
+	memcpy(state.diffuse, &mat.Diffuse, sizeof(state.diffuse));
+	memcpy(state.ambient, &mat.Ambient, sizeof(state.ambient));
+	memcpy(state.specular, &mat.Specular, sizeof(state.specular));
+	memcpy(state.emissive, &mat.Emissive, sizeof(state.emissive));
 	state.power = mat.Power;
 	return state;
 }
