@@ -55,6 +55,7 @@
 #include "GameClient/GameWindow.h"
 #include "GameClient/GameWindowManager.h"
 #include "GameClient/Keyboard.h"
+#include "GameClient/MetaEvent.h"
 #include "GameClient/GameText.h"
 #include "Common/AudioEventRTS.h"
 #include "Common/GlobalData.h"
@@ -73,10 +74,20 @@ GameMessageDisposition HotKeyTranslator::translateGameMessage(const GameMessage 
 	GameMessage::Type t = msg->getType();
 
 	// TheSuperHackers @fix CryoTheRenegade 17/10/2026 Optionally run hotkeys on press instead of release, consistent with typical meta event mappings.
-	// Releasing a modifier first can then no longer trigger a plain hotkey. A meta event on the same key consumes the press first.
-	const GameMessage::Type hotKeyType = TheGlobalData->m_triggerHotKeyOnDown ? GameMessage::MSG_RAW_KEY_DOWN : GameMessage::MSG_RAW_KEY_UP;
+	// For keys that trigger on press, releasing a modifier first can no longer trigger a plain hotkey. A plain key down meta event
+	// consumes the press, so a key mapped to one keeps triggering its hotkey on release.
+	Bool isHotKeyMessage = FALSE;
+	if ( t == GameMessage::MSG_RAW_KEY_DOWN )
+	{
+		isHotKeyMessage = TheGlobalData->m_triggerHotKeyOnDown;
+	}
+	else if ( t == GameMessage::MSG_RAW_KEY_UP )
+	{
+		isHotKeyMessage = !TheGlobalData->m_triggerHotKeyOnDown ||
+			(TheMetaMap && TheMetaMap->isPlainKeyDownMapped((MappableKeyType)msg->getArgument(0)->integer));
+	}
 
-	if ( t == hotKeyType )
+	if ( isHotKeyMessage )
 	{
 		const KeyDefType key = (KeyDefType)msg->getArgument(0)->integer;
 		const KeyState keyState = (KeyState)msg->getArgument(1)->integer;

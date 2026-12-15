@@ -783,6 +783,19 @@ MetaMapRec *MetaMap::getMetaMapRec(GameMessage::Type t)
 }
 
 //-------------------------------------------------------------------------------------------------
+Bool MetaMap::isPlainKeyDownMapped(MappableKeyType key) const
+{
+	for (const MetaMapRec* map = m_metaMaps; map; map = map->m_next)
+	{
+		// Same first match as MetaEventTranslator::onKeyPressed, where the fast forward replay toggle keeps its key down message.
+		if (map->m_key == key && map->m_modState == NONE && map->m_transition == DOWN && isMessageUsable(map->m_usableIn))
+			return map->m_meta != GameMessage::MSG_META_TOGGLE_FAST_FORWARD_REPLAY;
+	}
+
+	return FALSE;
+}
+
+//-------------------------------------------------------------------------------------------------
 /*static */ void MetaMap::parseMetaMap(INI* ini)
 {
 	// read and ignore the meta-map name
