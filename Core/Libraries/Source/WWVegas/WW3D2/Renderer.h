@@ -225,11 +225,12 @@ public:
     static void Set_Lighting_Enable(bool enable);
     static void Set_Specular_Enable(bool enable);
 
-    // Overrides the depth test of the applied shader. The shader state cache does not
-    // track the override, so the caller restores the previous depth test.
+    // Set_Depth_Compare, Set_Depth_Test_Enable and Set_Depth_Write_Enable override the depth state
+    // of the applied shader. The shader state cache does not track the override, so the caller
+    // restores the previous depth state.
+    static void Set_Depth_Compare(RenderCompare compare);
     static void Set_Depth_Test_Enable(bool enable);
     static void Set_Depth_Write_Enable(bool enable);
-    static void Set_Depth_Compare(RenderCompare compare);
 
     static void Set_Fill_Mode(RenderFillMode mode);
     static void Set_Color_Write_Mask(RenderColorWriteMask mask);
