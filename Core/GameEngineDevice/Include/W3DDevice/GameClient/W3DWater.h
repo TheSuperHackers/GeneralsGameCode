@@ -33,7 +33,6 @@
 #include "WW3D2/dx8indexbuffer.h"
 #include "WW3D2/shader.h"
 #include "WW3D2/vertmaterial.h"
-#include "WW3D2/light.h"
 #include "Common/GameType.h"
 #include "Common/Snapshot.h"
 
@@ -66,9 +65,9 @@ public:
 	enum WaterType
 	{
 		WATER_TYPE_0_TRANSLUCENT = 0,	//translucent water, no reflection
-		WATER_TYPE_1_FB_REFLECTION,		//legacy frame buffer reflection (non translucent)
-		WATER_TYPE_2_PVSHADER,		//pixel/vertex shader, texture reflection
-		WATER_TYPE_3_GRIDMESH,		//3D Mesh based water
+		WATER_TYPE_1_FB_REFLECTION = 1,	//legacy frame buffer reflection (non translucent)
+		WATER_TYPE_2_PVSHADER = 2,		//pixel/vertex shader, texture reflection
+		WATER_TYPE_3_GRIDMESH = 3,		//3D Mesh based water
 	};
 
 	WaterRenderObjClass();
@@ -129,7 +128,6 @@ protected:
 	ShaderClass m_shaderClass; ///<shader or rendering state for heightmap
 	VertexMaterialClass	  		*m_vertexMaterialClass;	///<vertex lighting material
 	VertexMaterialClass			*m_meshVertexMaterialClass; ///<vertex lighting marial for 3D water.
-	LightClass					*m_meshLight;				///<light used for 3D Mesh Water.
 	TextureClass *m_alphaClippingTexture;	///<used for faked clipping using alpha
 	Real	m_dx;	///<x extent of water surface (offset from local center)
 	Real	m_dy;	///<y extent of water surface (offset from local center)
