@@ -476,8 +476,7 @@ void AITNGuardOuterState::loadPostProcess()
 	// TheSuperHackers @bugfix Cryo 16/12/2026 Recreate the attack state after loading a save, and keep it only when it starts.
 	if (onEnter() != STATE_CONTINUE)
 	{
-		deleteInstance(m_attackState);
-		m_attackState = nullptr;
+		onExit(EXIT_NORMAL);
 	}
 }
 
