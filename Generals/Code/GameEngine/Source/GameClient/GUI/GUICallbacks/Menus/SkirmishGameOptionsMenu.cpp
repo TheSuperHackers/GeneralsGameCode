@@ -146,35 +146,6 @@ static void populateSkirmishBattleHonors();
 enum{ GREATER_NO_FPS_LIMIT = 60};
 Bool doUpdateSlotList = TRUE;
 
-static Int getNextSelectablePlayer(Int start)
-{
-	if (!TheSkirmishGameInfo->amIHost())
-		return -1;
-
-	Int firstPlayer = -1;
-	for (Int j = start; j < MAX_SLOTS; ++j)
-	{
-		const GameSlot* slot = TheSkirmishGameInfo->getConstSlot(j);
-		if (!slot || !slot->isOccupied() || slot->getPlayerTemplate() == PLAYERTEMPLATE_OBSERVER)
-		{
-			continue;
-		}
-
-		if (firstPlayer < 0)
-		{
-			firstPlayer = j;
-		}
-
-		if (slot->getStartPos() == -1)
-		{
-			return j;
-		}
-	}
-
-	// Clicking an empty spot moves the first player if everyone already has a start.
-	return start == 0 ? firstPlayer : -1;
-}
-
 SkirmishPreferences::SkirmishPreferences()
 {
 	loadFromIniFile();
@@ -1593,7 +1564,7 @@ WindowMsgHandledType SkirmishGameOptionsMenuSystem( GameWindow *window, Unsigned
 								if (playerIdxInPos == TheSkirmishGameInfo->getLocalSlotNum() || (TheSkirmishGameInfo->amIHost() && slot && slot->isAI()))
 								{
 									// it's one of my type.  Try to change it.
-									Int nextPlayer = getNextSelectablePlayer(playerIdxInPos+1);
+									Int nextPlayer = TheSkirmishGameInfo->getNextSelectablePlayer(playerIdxInPos + 1);
 									handleStartPositionSelection(playerIdxInPos, -1);
 									if (nextPlayer >= 0)
 									{
@@ -1603,7 +1574,7 @@ WindowMsgHandledType SkirmishGameOptionsMenuSystem( GameWindow *window, Unsigned
 							}
 							else
 							{
-								Int nextPlayer = getNextSelectablePlayer(0);
+								Int nextPlayer = TheSkirmishGameInfo->getNextSelectablePlayer(0);
 								if (nextPlayer >= 0)
 								{
 									handleStartPositionSelection(nextPlayer, i);

@@ -303,6 +303,8 @@ public:
 			setSlotPointer(i, &m_skirmishSlot[i]);
 	}
 	virtual ~SkirmishGameInfo() override {}
+
+	Int getNextSelectablePlayer(Int start) const;
 };
 
 extern SkirmishGameInfo *TheSkirmishGameInfo;
