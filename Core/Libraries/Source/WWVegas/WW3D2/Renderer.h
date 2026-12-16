@@ -60,6 +60,22 @@ enum RenderTransform
     RenderTransform_Projection
 };
 
+struct RenderMaterialState
+{
+    float diffuse[4];
+    float ambient[4];
+    float specular[4];
+    float emissive[4];
+    float power;
+};
+
+enum RenderMaterialColorSource
+{
+    RenderMaterialColorSource_Material,
+    RenderMaterialColorSource_Color1,
+    RenderMaterialColorSource_Color2
+};
+
 enum RenderFillMode
 {
     RenderFillMode_Point,
@@ -172,8 +188,13 @@ public:
 
     static void Set_Shader(const ShaderClass & shader);
     static void Set_Material(const VertexMaterialClass * material);
+    static void Apply_Material_State(const RenderMaterialState & material);
+    static void Set_Material_Color_Source(RenderMaterialColorSource ambient_source, RenderMaterialColorSource diffuse_source, RenderMaterialColorSource emissive_source);
     static void Set_Texture(unsigned stage, TextureBaseClass * texture);
     static void Apply_Render_State_Changes();
+    static void Set_Lighting_Enable(bool enable);
+    static void Set_Specular_Enable(bool enable);
+
     // Overrides the depth test of the applied shader. The shader state cache does not
     // track the override, so the caller restores the previous depth test.
     static void Set_Depth_Compare(RenderCompare compare);
@@ -213,4 +234,6 @@ public:
     static void Set_Light(unsigned index, const LightClass & light);
     static void Clear_Light(unsigned index);
     static void Set_Fog(bool enable, const Vector3 & color, float start, float end);
+    static void Set_Fog_Enable(bool enable);
+    static void Set_Fog_Color(unsigned argb);
 };
