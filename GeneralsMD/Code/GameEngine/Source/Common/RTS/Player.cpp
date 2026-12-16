@@ -1017,7 +1017,7 @@ void Player::initFromDict(const Dict* d)
 }
 
 //=============================================================================
-void Player::becomingTeamMember(Object *obj, Bool yes)
+void Player::becomingTeamMember(Object *obj, Bool yes, Bool restoring)
 {
 	if (!obj)
 		return;
@@ -1028,6 +1028,10 @@ void Player::becomingTeamMember(Object *obj, Bool yes)
 		obj->friend_adjustPowerForPlayer(yes);
 	}
 
+	// TheSuperHackers @bugfix Caball009 16/12/2026 Avoid overwriting the object data,
+	// e.g. the vision range, that may have been loaded during the xfer process.
+	if (!restoring)
+	{
 	// when we capture a building, we need to see if there's an AutoDepositUpdate hooked to it,
 	// if so, award the cash bonus
 	if(this != ThePlayerList->getNeutralPlayer() && yes)
@@ -1052,7 +1056,7 @@ void Player::becomingTeamMember(Object *obj, Bool yes)
 			removeBattlePlanBonusesForObject( obj );
 		}
 	}
-
+	}
 
 	if (obj->isKindOf(KINDOF_DOZER) &&
 			obj->getAIUpdateInterface() &&
