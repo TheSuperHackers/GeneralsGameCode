@@ -158,15 +158,29 @@ static Int getNextSelectablePlayer(Int start)
 {
 	if (!TheSkirmishGameInfo->amIHost())
 		return -1;
-	for (Int j=start; j<MAX_SLOTS; ++j)
+
+	Int firstPlayer = -1;
+	for (Int j = start; j < MAX_SLOTS; ++j)
 	{
-		GameSlot *slot = TheSkirmishGameInfo->getSlot(j);
-		if (slot && slot->getStartPos() == -1 && (j==TheSkirmishGameInfo->getLocalSlotNum() || slot->isAI()))
+		const GameSlot* slot = TheSkirmishGameInfo->getConstSlot(j);
+		if (!slot || !slot->isOccupied() || slot->getPlayerTemplate() == PLAYERTEMPLATE_OBSERVER)
+		{
+			continue;
+		}
+
+		if (firstPlayer < 0)
+		{
+			firstPlayer = j;
+		}
+
+		if (slot->getStartPos() == -1)
 		{
 			return j;
 		}
 	}
-	return -1;
+
+	// Clicking an empty spot moves the first player if everyone already has a start.
+	return start == 0 ? firstPlayer : -1;
 }
 
 SkirmishPreferences::SkirmishPreferences()
@@ -468,7 +482,7 @@ static void startPressed()
 {
 
 	BOOL isReady = FALSE;
-	Int playerCount = TheSkirmishGameInfo->getNumPlayers();
+	Int playerCount = TheSkirmishGameInfo->getNumNonObserverPlayers();
 	AsciiString lowerMap = TheSkirmishGameInfo->getMap();
 	lowerMap.toLower();
 	std::map<AsciiString, MapMetaData>::iterator it = TheMapCache->find(lowerMap);
@@ -927,6 +941,11 @@ static void handlePlayerTemplateSelection(int index)
 			return;
 
 		slot->setPlayerTemplate(playerTemplate);
+		if (playerTemplate == PLAYERTEMPLATE_OBSERVER)
+		{
+			slot->setColor(-1);
+			slot->setTeamNumber(-1);
+		}
 	}
   //skirmishUpdateSlotList();
 }
@@ -1137,7 +1156,7 @@ void InitSkirmishGameGadgets()
 	{
 		PopulateColorComboBox(i, comboBoxColor, TheSkirmishGameInfo );
 		GadgetComboBoxSetSelectedPos(comboBoxColor[i], 0);
-		PopulatePlayerTemplateComboBox(i, comboBoxPlayerTemplate, TheSkirmishGameInfo, FALSE );
+		PopulatePlayerTemplateComboBox(i, comboBoxPlayerTemplate, TheSkirmishGameInfo, i == 0);
 		PopulateTeamComboBox(i, comboBoxTeam, TheSkirmishGameInfo );
 
 //		if (buttonStartPosition[i])
@@ -1159,6 +1178,7 @@ void skirmishUpdateSlotList()
 	  if (it != TheMapCache->end())
 	  {
       GadgetStaticTextSetText(textEntryMapDisplay, it->second.m_displayName);
+      buttonStart->winEnable(!it->second.m_isMultiplayer || TheSkirmishGameInfo->getNumNonObserverPlayers() > 0);
     }
     GadgetTextEntrySetText( textEntryPlayerName, TheSkirmishGameInfo->getSlot(0)->getName() );
     UpdateSlotList( TheSkirmishGameInfo, comboBoxPlayer,
@@ -1682,11 +1702,11 @@ WindowMsgHandledType SkirmishGameOptionsMenuSystem( GameWindow *window, Unsigned
 							}
 							else
 							{
-								// nobody in the slot - put us in
 								Int nextPlayer = getNextSelectablePlayer(0);
-								if (nextPlayer < 0)
-									nextPlayer = TheSkirmishGameInfo->getLocalSlotNum();
-								handleStartPositionSelection(nextPlayer, i);
+								if (nextPlayer >= 0)
+								{
+									handleStartPositionSelection(nextPlayer, i);
+								}
 							}
 							skirmishUpdateSlotList();
 							sandboxOk = FALSE;
