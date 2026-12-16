@@ -65,14 +65,17 @@ W3DRiver::W3DRiver() :
 
 W3DRiver::~W3DRiver()
 {
+	DEBUG_ASSERTCRASH(m_pixelShader == 0, ("Release river device resources before destruction."));
 	REF_PTR_RELEASE(m_texture);
 	REF_PTR_RELEASE(m_alphaEdge);
 }
 
 void W3DRiver::init()
 {
-	m_texture = WW3DAssetManager::Get_Instance()->Get_Texture(TheWaterTransparency->m_standingWaterTexture.str());
-	m_alphaEdge = WW3DAssetManager::Get_Instance()->Get_Texture("TWAlphaEdge.tga");
+	if (!m_texture)
+		m_texture = WW3DAssetManager::Get_Instance()->Get_Texture(TheWaterTransparency->m_standingWaterTexture.str());
+	if (!m_alphaEdge)
+		m_alphaEdge = WW3DAssetManager::Get_Instance()->Get_Texture("TWAlphaEdge.tga");
 }
 
 void W3DRiver::updateMapOverrides()
@@ -94,6 +97,7 @@ void W3DRiver::ReleaseResources()
 
 void W3DRiver::ReAcquireResources()
 {
+	ReleaseResources();
 	if (W3DShaderManager::getChipset() >= DC_GENERIC_PIXEL_SHADER_1_1)
 		createPixelShader();
 
