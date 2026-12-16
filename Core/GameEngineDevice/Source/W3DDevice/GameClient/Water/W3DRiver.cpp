@@ -35,7 +35,6 @@
 #include "d3dx8math.h"
 
 #define NOISE_REPEAT_FACTOR ((float)(1.0f/(16.0f)))
-#define BUMP_SIZE (50.f)
 #define REFLECTION_FACTOR 0.1f
 
 static Bool wireframeForDebug = 0;
@@ -155,9 +154,7 @@ void W3DRiver::setupShader(const RenderSettings& settings) const
 	Renderer::Set_Texture_Coord_Source(1, RenderTexcoordSource_MeshUV, 0);
 	Renderer::Set_Texture_Coord_Source(3, RenderTexcoordSource_MeshUV, 1);
 
-	Bool doSparkles = true;
-
-	if (m_pixelShader && doSparkles)
+	if (m_pixelShader)
 	{
 		if (!settings.sparkles->Is_Initialized())
 			settings.sparkles->Init();
@@ -208,9 +205,6 @@ Bool W3DRiver::draw(PolygonTrigger* pTrig, const RenderSettings& settings) const
 	IDirect3DDevice8 *device = DX8Wrapper::_Get_D3D_Device8();
 	Int rectangleCount = pTrig->getNumPoints() / 2;
 	rectangleCount--;
-
-	Real bumpFactor = 5;
-	static Bool doWobble = true;
 
 	//allocate 2 triangles per side with 3 indices per triangle
 	const Int indexCount = (rectangleCount + 1) * 2 * 3;
@@ -306,7 +300,6 @@ Bool W3DRiver::draw(PolygonTrigger* pTrig, const RenderSettings& settings) const
 		totalLen += curLen;
 		if (i == innerNdx) { endLen = curLen; }
 	}
-	bumpFactor = endLen / BUMP_SIZE;
 
 	Real lengthOfRiver = (totalLen / 2) - endLen;
 	Real repeatCount = lengthOfRiver / (endLen);
@@ -348,12 +341,8 @@ Bool W3DRiver::draw(PolygonTrigger* pTrig, const RenderSettings& settings) const
 			vb->diffuse = getRiverVertexDiffuse(shroud, x, y, shadeR, shadeG, shadeB, diffuse);
 
 			Real wobbleConst = -settings.phase + vScale * (Real)i + WWMath::Fast_Sin(2 * PI * (vScale * (Real)i) - constA) / 22.0f;
-			//old slower version
-			//vb->v1=-settings.phase+vScale*(Real)i + wobble(vScale*i, settings.phase, doWobble);
 			vb->v1 = wobbleConst;
 			vb->u1 = HEIGHT_TO_USE;
-			//old slower version
-			//vb->v2 = -settings.phase+vScale*(Real)i + wobble(vScale*i, settings.phase, doWobble);
 			vb->v2 = wobbleConst;
 			vb->u2 = 1.0f;
 			vb->nx = 0;
@@ -369,12 +358,8 @@ Bool W3DRiver::draw(PolygonTrigger* pTrig, const RenderSettings& settings) const
 			vb->z = outerPt.z;
 
 			vb->diffuse = getRiverVertexDiffuse(shroud, x, y, shadeR, shadeG, shadeB, diffuse);
-			//old slower version
-			//vb->v1=-settings.phase+vScale*(Real)i + wobble(vScale*i, settings.phase, doWobble);
 			vb->v1 = wobbleConst;
 			vb->u1 = 0;
-			//old slower version
-			//vb->v2 = -settings.phase+vScale*(Real)i + wobble(vScale*i, settings.phase, doWobble);
 			vb->v2 = wobbleConst;
 			vb->u2 = 0;
 			vb->nx = 0;
