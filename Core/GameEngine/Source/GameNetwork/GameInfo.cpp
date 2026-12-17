@@ -381,35 +381,31 @@ Int GameInfo::getNumNonObserverPlayers() const
 	return numPlayers;
 }
 
-Int SkirmishGameInfo::getNextSelectablePlayer(Int start) const
+Int SkirmishGameInfo::getNextNonObserverPlayer(Int start) const
 {
-	if (!amIHost())
-	{
-		return -1;
-	}
-
-	Int firstPlayer = -1;
 	for (Int i = start; i < MAX_SLOTS; ++i)
 	{
 		const GameSlot* slot = getConstSlot(i);
-		if (!slot || !slot->isOccupied() || slot->getPlayerTemplate() == PLAYERTEMPLATE_OBSERVER)
-		{
-			continue;
-		}
-
-		if (firstPlayer < 0)
-		{
-			firstPlayer = i;
-		}
-
-		if (slot->getStartPos() == -1)
+		if (slot && slot->isOccupied() && slot->getPlayerTemplate() != PLAYERTEMPLATE_OBSERVER)
 		{
 			return i;
 		}
 	}
 
-	// Clicking an empty spot moves the first player if everyone already has a start.
-	return start == 0 ? firstPlayer : -1;
+	return -1;
+}
+
+Int SkirmishGameInfo::getNextSelectablePlayer(Int start) const
+{
+	for (Int i = getNextNonObserverPlayer(start); i >= 0; i = getNextNonObserverPlayer(i + 1))
+	{
+		if (getConstSlot(i)->getStartPos() == -1)
+		{
+			return i;
+		}
+	}
+
+	return -1;
 }
 
 Int GameInfo::getMaxPlayers() const

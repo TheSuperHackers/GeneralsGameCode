@@ -304,6 +304,7 @@ public:
 	}
 	virtual ~SkirmishGameInfo() override {}
 
+	Int getNextNonObserverPlayer(Int start) const;
 	Int getNextSelectablePlayer(Int start) const;
 };
 

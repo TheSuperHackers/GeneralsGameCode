@@ -1575,6 +1575,12 @@ WindowMsgHandledType SkirmishGameOptionsMenuSystem( GameWindow *window, Unsigned
 							else
 							{
 								Int nextPlayer = TheSkirmishGameInfo->getNextSelectablePlayer(0);
+								if (nextPlayer < 0)
+								{
+									// Everyone has a start. Move the first non-observer to the empty spot.
+									nextPlayer = TheSkirmishGameInfo->getNextNonObserverPlayer(0);
+								}
+
 								if (nextPlayer >= 0)
 								{
 									handleStartPositionSelection(nextPlayer, i);
