@@ -278,7 +278,7 @@ void LANAPI::checkMOTD()
 		Int len;
 		if (fp)
 		{
-			while( (len = fread(buf, 1, 4096, fp)) > 0 )
+			while( (len = fread(buf, 1, sizeof(buf) - 1, fp)) > 0 )
 			{
 				buf[len] = 0;
 				asciiMOTD.concat(buf);
