@@ -948,6 +948,7 @@ Bool WorldHeightMap::ParseHeightMapData(DataChunkInput &file, DataChunkInfo *inf
 
 	m_data = MSGNEW("WorldHeightMap_ParseHeightMapData") UnsignedByte[m_dataSize];
 
+#ifdef DO_SEISMIC_SIMULATIONS
 	Int numBytesX = (m_width+7)/8;	//how many bytes to fit all bitflags
 	Int numBytesY = m_height;
 	m_seismicUpdateWidth=numBytesX;
@@ -955,6 +956,7 @@ Bool WorldHeightMap::ParseHeightMapData(DataChunkInput &file, DataChunkInfo *inf
   clearSeismicUpdateFlags();
   m_seismicZVelocities = MSGNEW("WorldHeightMap_ParseHeightMapData _ zvelocities allocated") Real[m_dataSize];
   fillSeismicZVelocities( 0 );
+#endif
 
 
 	file.readArrayOfBytes((char *)m_data, m_dataSize);
