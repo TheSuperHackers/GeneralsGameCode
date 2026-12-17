@@ -55,8 +55,8 @@ public:
 	AsciiString getPreferredMap();	// convenience function
 	Bool usesSystemMapDir();		// convenience function
 
-  Bool getSuperweaponRestricted() const;
-  void setSuperweaponRestricted( Bool superweaponRestricted);
+  UnsignedShort getSuperweaponRestriction() const;
+  void setSuperweaponRestriction( UnsignedShort superweaponRestriction );
 
   Money getStartingCash() const;
   void setStartingCash( const Money &startingCash );

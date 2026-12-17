@@ -38,6 +38,10 @@ void PopulatePlayerTemplateComboBox(Int comboBox, GameWindow *comboArray[], Game
 void PopulateTeamComboBox(Int comboBox, GameWindow *comboArray[], GameInfo *myGame, Bool isObserver = FALSE);
 void PopulateStartingCashComboBox(GameWindow *comboBox, GameInfo *myGame);
 
+GameWindow *CreateSuperweaponRestrictionTextEntry(GameWindow *checkBoxLimitSuperweapons, GameWindow *comboBoxTemplate, Int windowId);
+void SetSuperweaponRestrictionControls(GameWindow *checkBoxLimitSuperweapons, GameWindow *textEntry, UnsignedShort restriction);
+UnsignedShort GetSuperweaponRestrictionFromControls(GameWindow *checkBoxLimitSuperweapons, GameWindow *textEntry, UnsignedShort currentRestriction);
+
 void EnableSlotListUpdates( Bool val );
 Bool AreSlotListUpdatesEnabled();
 

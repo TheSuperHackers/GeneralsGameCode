@@ -116,6 +116,7 @@ static NameKeyType windowMapID = NAMEKEY_INVALID;
 static NameKeyType sliderGameSpeedID = NAMEKEY_INVALID;
 static NameKeyType staticTextGameSpeedID = NAMEKEY_INVALID;
 static NameKeyType checkBoxLimitSuperweaponsID = NAMEKEY_INVALID;
+static NameKeyType textEntrySuperweaponRestrictionID = NAMEKEY_INVALID;
 static NameKeyType comboBoxStartingCashID = NAMEKEY_INVALID;
 
 // Window Pointers ------------------------------------------------------------------------
@@ -129,6 +130,7 @@ static GameWindow *buttonReset = nullptr;
 static GameWindow *windowMap = nullptr;
 static GameWindow *textEntryPlayerName = nullptr;
 static GameWindow *checkBoxLimitSuperweapons = nullptr;
+static GameWindow *textEntrySuperweaponRestriction = nullptr;
 static GameWindow *comboBoxStartingCash = nullptr;
 static GameWindow *comboBoxPlayer[MAX_SLOTS] = {0};
 
@@ -299,20 +301,32 @@ AsciiString SkirmishPreferences::getPreferredMap()
 
 static const char superweaponRestrictionKey[] = "SuperweaponRestrict";
 
-Bool SkirmishPreferences::getSuperweaponRestricted() const
+UnsignedShort SkirmishPreferences::getSuperweaponRestriction() const
 {
-  const_iterator it = find(superweaponRestrictionKey);
-  if (it == end())
+  // TheSuperHackers @feature The superweapon restriction is stored as the number of superweapons allowed per player,
+  // with 0 meaning no restriction. The original game stored "Yes" for a restriction of one and "No" for no restriction.
+  const AsciiString value = getAsciiString( superweaponRestrictionKey, AsciiString::TheEmptyString );
+  if ( value.compareNoCase( "yes" ) == 0 )
   {
-    return false;
+    return 1;
   }
 
-  return ( it->second.compareNoCase( "yes" ) == 0 );
+  const Int restriction = atoi( value.str() );
+  if ( restriction < 0 )
+  {
+    return 0;
+  }
+  if ( restriction > 0xFFFF )
+  {
+    return 0xFFFF;
+  }
+
+  return (UnsignedShort)restriction;
 }
 
-void SkirmishPreferences::setSuperweaponRestricted( Bool superweaponRestricted )
+void SkirmishPreferences::setSuperweaponRestriction( UnsignedShort superweaponRestriction )
 {
-  (*this)[superweaponRestrictionKey] = superweaponRestricted ? "Yes" : "No";
+  setInt( superweaponRestrictionKey, superweaponRestriction );
 }
 
 static const char startingCashKey[] = "StartingCash";
@@ -359,7 +373,7 @@ Bool SkirmishPreferences::write()
 	(*this)["UserName"] = UnicodeStringToQuotedPrintable(TheSkirmishGameInfo->getConstSlot(0)->getName());
 
   setStartingCash( TheSkirmishGameInfo->getStartingCash() );
-  setSuperweaponRestricted( TheSkirmishGameInfo->getSuperweaponRestriction() != 0 );
+  setSuperweaponRestriction( TheSkirmishGameInfo->getSuperweaponRestriction() );
 
 	setSlotList();
 
@@ -999,22 +1013,15 @@ static void handleStartingCashSelection()
   }
 }
 
-static void handleLimitSuperweaponsClick()
+static void handleSuperweaponRestrictionChange()
 {
   GameInfo *myGame = TheSkirmishGameInfo;
 
   if (myGame)
   {
-    // At the moment, 1 and 0 are the only choices supported in the GUI, though the system could
-    // support more.
-    if ( GadgetCheckBoxIsChecked( checkBoxLimitSuperweapons ) )
-    {
-      myGame->setSuperweaponRestriction( 1 );
-    }
-    else
-    {
-      myGame->setSuperweaponRestriction( 0 );
-    }
+    const UnsignedShort restriction = GetSuperweaponRestrictionFromControls( checkBoxLimitSuperweapons, textEntrySuperweaponRestriction, myGame->getSuperweaponRestriction() );
+    myGame->setSuperweaponRestriction( restriction );
+    SetSuperweaponRestrictionControls( checkBoxLimitSuperweapons, textEntrySuperweaponRestriction, restriction );
   }
 }
 
@@ -1034,6 +1041,7 @@ void InitSkirmishGameGadgets()
 	windowMapID = TheNameKeyGenerator->nameToKey( "SkirmishGameOptionsMenu.wnd:MapWindow" );
 	staticTextGameSpeedID = TheNameKeyGenerator->nameToKey( "SkirmishGameOptionsMenu.wnd:StaticTextGameSpeed" );
   checkBoxLimitSuperweaponsID = TheNameKeyGenerator->nameToKey( "SkirmishGameOptionsMenu.wnd:CheckboxLimitSuperweapons" );
+  textEntrySuperweaponRestrictionID = TheNameKeyGenerator->nameToKey( "SkirmishGameOptionsMenu.wnd:TextEntrySuperweaponRestriction" );
   comboBoxStartingCashID = TheNameKeyGenerator->nameToKey( "SkirmishGameOptionsMenu.wnd:ComboBoxStartingCash" );
 
 	// Initialize the pointers to our gadgets
@@ -1056,6 +1064,7 @@ void InitSkirmishGameGadgets()
   comboBoxStartingCash = TheWindowManager->winGetWindowFromId( parentSkirmishGameOptions, comboBoxStartingCashID );
   DEBUG_ASSERTCRASH(comboBoxStartingCash, ("Could not find the comboBoxStartingCash"));
   PopulateStartingCashComboBox(comboBoxStartingCash, TheSkirmishGameInfo );
+  textEntrySuperweaponRestriction = CreateSuperweaponRestrictionTextEntry( checkBoxLimitSuperweapons, comboBoxStartingCash, textEntrySuperweaponRestrictionID );
 
 	textEntryPlayerNameID = TheNameKeyGenerator->nameToKey( "SkirmishGameOptionsMenu.wnd:TextEntryPlayerName" );
   textEntryPlayerName = TheWindowManager->winGetWindowFromId( nullptr, textEntryPlayerNameID );
@@ -1235,7 +1244,7 @@ void updateSkirmishGameOptions()
 		}
 	}
 
-  GadgetCheckBoxSetChecked( checkBoxLimitSuperweapons, TheSkirmishGameInfo->getSuperweaponRestriction() != 0 );
+  SetSuperweaponRestrictionControls( checkBoxLimitSuperweapons, textEntrySuperweaponRestriction, TheSkirmishGameInfo->getSuperweaponRestriction() );
   Int itemCount = GadgetComboBoxGetLength(comboBoxStartingCash);
   Int index = 0;
   for ( ; index < itemCount; index++ )
@@ -1319,7 +1328,7 @@ void SkirmishGameOptionsMenuInit( WindowLayout *layout, void *userData )
 	}
 
   TheSkirmishGameInfo->setStartingCash( prefs.getStartingCash() );
-  TheSkirmishGameInfo->setSuperweaponRestriction( prefs.getSuperweaponRestricted() ? 1 : 0 );
+  TheSkirmishGameInfo->setSuperweaponRestriction( prefs.getSuperweaponRestriction() );
 
   TheSkirmishGameInfo->setMap(prefs.getPreferredMap());
 	const MapMetaData *md = TheMapCache->findMap(TheSkirmishGameInfo->getMap());
@@ -1648,7 +1657,7 @@ WindowMsgHandledType SkirmishGameOptionsMenuSystem( GameWindow *window, Unsigned
 				}
         else if ( controlID == checkBoxLimitSuperweaponsID )
         {
-          handleLimitSuperweaponsClick();
+          handleSuperweaponRestrictionChange();
         }
 				else
 				{
@@ -1740,8 +1749,25 @@ WindowMsgHandledType SkirmishGameOptionsMenuSystem( GameWindow *window, Unsigned
           TheSkirmishGameInfo->getSlot(0)->setName(GadgetTextEntryGetText(textEntryPlayerName));
           //GadgetTextEntrySetText( textEntryPlayerName, TheSkirmishGameInfo->getSlot(0)->getName() );
         }
+        else if ( controlID == textEntrySuperweaponRestrictionID )
+        {
+          // Leaving the text entry shows the superweapon restriction that applies.
+          if ( msg == GEM_EDIT_DONE )
+            TheWindowManager->winSetFocus( parentSkirmishGameOptions );
+          else
+            handleSuperweaponRestrictionChange();
+        }
         break;
       }
+
+		//-------------------------------------------------------------------------------------------------
+		case GGM_FOCUS_CHANGE:
+		{
+			// TheSuperHackers @feature Show the superweapon restriction that applies after leaving its text entry.
+			if ( !mData1 && (Int)mData2 == textEntrySuperweaponRestrictionID )
+				handleSuperweaponRestrictionChange();
+			break;
+		}
 
 		//-------------------------------------------------------------------------------------------------
 		default:

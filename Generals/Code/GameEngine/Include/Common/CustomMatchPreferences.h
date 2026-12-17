@@ -75,8 +75,8 @@ public:
 	Bool getDisallowNonAsianText();
 	void setDisallowNonAsianText( Bool val );
 
-  Bool getSuperweaponRestricted() const;
-  void setSuperweaponRestricted( Bool superweaponRestricted);
+  UnsignedShort getSuperweaponRestriction() const;
+  void setSuperweaponRestriction( UnsignedShort superweaponRestriction );
 
   Money getStartingCash() const;
   void setStartingCash( const Money &startingCash );

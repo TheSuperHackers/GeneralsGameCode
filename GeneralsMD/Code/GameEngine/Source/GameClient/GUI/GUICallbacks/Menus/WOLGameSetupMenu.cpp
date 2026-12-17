@@ -196,6 +196,7 @@ static NameKeyType windowMapID = NAMEKEY_INVALID;
 static NameKeyType windowMapSelectMapID = NAMEKEY_INVALID;
 static NameKeyType checkBoxUseStatsID = NAMEKEY_INVALID;
 static NameKeyType checkBoxLimitSuperweaponsID = NAMEKEY_INVALID;
+static NameKeyType textEntrySuperweaponRestrictionID = NAMEKEY_INVALID;
 static NameKeyType comboBoxStartingCashID = NAMEKEY_INVALID;
 static NameKeyType checkBoxLimitArmiesID = NAMEKEY_INVALID;
 
@@ -210,6 +211,7 @@ static GameWindow *textEntryMapDisplay = nullptr;
 static GameWindow *windowMap = nullptr;
 static GameWindow *checkBoxUseStats = nullptr;
 static GameWindow *checkBoxLimitSuperweapons = nullptr;
+static GameWindow *textEntrySuperweaponRestriction = nullptr;
 static GameWindow *comboBoxStartingCash = nullptr;
 static GameWindow *checkBoxLimitArmies = nullptr;
 
@@ -317,7 +319,7 @@ static void savePlayerInfo()
 				if (TheGameSpyGame->amIHost())
 				{
 					pref.setPreferredMap(TheGameSpyGame->getMap());
-          pref.setSuperweaponRestricted( TheGameSpyGame->getSuperweaponRestriction() != 0 );
+          pref.setSuperweaponRestriction( TheGameSpyGame->getSuperweaponRestriction() );
           pref.setStartingCash( TheGameSpyGame->getStartingCash() );
         }
 				pref.write();
@@ -772,30 +774,27 @@ static void handleStartingCashSelection()
   }
 }
 
-static void handleLimitSuperweaponsClick()
+static void handleSuperweaponRestrictionChange()
 {
   GameInfo *myGame = TheGameSpyInfo->getCurrentStagingRoom();
 
   if (myGame)
   {
-    // At the moment, 1 and 0 are the only choices supported in the GUI, though the system could
-    // support more.
-    if ( GadgetCheckBoxIsChecked( checkBoxLimitSuperweapons ) )
+    const UnsignedShort restriction = GetSuperweaponRestrictionFromControls( checkBoxLimitSuperweapons, textEntrySuperweaponRestriction, myGame->getSuperweaponRestriction() );
+    if ( restriction != myGame->getSuperweaponRestriction() )
     {
-      myGame->setSuperweaponRestriction( 1 );
-    }
-    else
-    {
-      myGame->setSuperweaponRestriction( 0 );
-    }
-    myGame->resetAccepted();
+      myGame->setSuperweaponRestriction( restriction );
+      myGame->resetAccepted();
 
-    if (myGame->amIHost())
-    {
-      // send around a new slotlist
-      TheGameSpyInfo->setGameOptions();
-      WOLDisplaySlotList();// Update the accepted button UI
+      if (myGame->amIHost())
+      {
+        // send around the new data
+        TheGameSpyInfo->setGameOptions();
+        WOLDisplaySlotList();// Update the accepted button UI
+      }
     }
+
+    SetSuperweaponRestrictionControls( checkBoxLimitSuperweapons, textEntrySuperweaponRestriction, restriction );
   }
 }
 
@@ -999,10 +998,8 @@ void WOLDisplayGameOptions()
     }
   }
 
-  // Note: must check if checkbox is already correct to avoid infinite recursion
-  Bool limitSuperweapons = (theGame->getSuperweaponRestriction() != 0);
-  if ( limitSuperweapons != GadgetCheckBoxIsChecked(checkBoxLimitSuperweapons))
-    GadgetCheckBoxSetChecked( checkBoxLimitSuperweapons, limitSuperweapons );
+  // Note: only changes the check box if it is not correct already, to avoid infinite recursion
+  SetSuperweaponRestrictionControls( checkBoxLimitSuperweapons, textEntrySuperweaponRestriction, theGame->getSuperweaponRestriction() );
 
   Int itemCount = GadgetComboBoxGetLength(comboBoxStartingCash);
   Int index = 0;
@@ -1106,6 +1103,7 @@ void InitWOLGameGadgets()
 	checkBoxUseStatsID = TheNameKeyGenerator->nameToKey( "GameSpyGameOptionsMenu.wnd:CheckBoxUseStats" );
 	windowMapID = TheNameKeyGenerator->nameToKey( "GameSpyGameOptionsMenu.wnd:MapWindow" );
   checkBoxLimitSuperweaponsID = TheNameKeyGenerator->nameToKey("GameSpyGameOptionsMenu.wnd:CheckboxLimitSuperweapons");
+  textEntrySuperweaponRestrictionID = TheNameKeyGenerator->nameToKey("GameSpyGameOptionsMenu.wnd:TextEntrySuperweaponRestriction");
   comboBoxStartingCashID = TheNameKeyGenerator->nameToKey("GameSpyGameOptionsMenu.wnd:ComboBoxStartingCash");
   checkBoxLimitArmiesID = TheNameKeyGenerator->nameToKey("GameSpyGameOptionsMenu.wnd:CheckBoxLimitArmies");
 	windowMapSelectMapID = TheNameKeyGenerator->nameToKey("WOLMapSelectMenu.wnd:WinMapPreview");
@@ -1130,6 +1128,7 @@ void InitWOLGameGadgets()
   comboBoxStartingCash = TheWindowManager->winGetWindowFromId( parentWOLGameSetup, comboBoxStartingCashID );
   DEBUG_ASSERTCRASH(windowMap, ("Could not find the GameSpyGameOptionsMenu.wnd:ComboBoxStartingCash" ));
   PopulateStartingCashComboBox( comboBoxStartingCash, TheGameSpyGame );
+  textEntrySuperweaponRestriction = CreateSuperweaponRestrictionTextEntry( checkBoxLimitSuperweapons, comboBoxStartingCash, textEntrySuperweaponRestrictionID );
   checkBoxLimitArmies = TheWindowManager->winGetWindowFromId( parentWOLGameSetup, checkBoxLimitArmiesID );
   DEBUG_ASSERTCRASH(windowMap, ("Could not find the GameSpyGameOptionsMenu.wnd:CheckBoxLimitArmies" ));
 
@@ -1144,6 +1143,8 @@ void InitWOLGameGadgets()
   if ( !TheGameSpyGame->amIHost() )
   {
     checkBoxLimitSuperweapons->winEnable( false );
+    if ( textEntrySuperweaponRestriction )
+      textEntrySuperweaponRestriction->winEnable( false );
     comboBoxStartingCash->winEnable( false );
 		NameKeyType labelID = TheNameKeyGenerator->nameToKey("GameSpyGameOptionsMenu.wnd:StartingCashLabel");
 		TheWindowManager->winGetWindowFromId(parentWOLGameSetup, labelID)->winEnable( FALSE );
@@ -1154,6 +1155,8 @@ void InitWOLGameGadgets()
 		// Recorded stats games can never limit superweapons, limit armies, or have inflated starting cash.
 		// This should probably be enforced at the gamespy level as well, to prevent exploits.
 		checkBoxLimitSuperweapons->winEnable( FALSE );
+		if ( textEntrySuperweaponRestriction )
+			textEntrySuperweaponRestriction->winEnable( FALSE );
 		comboBoxStartingCash->winEnable( FALSE );
 		checkBoxLimitArmies->winEnable( FALSE );
 		NameKeyType labelID = TheNameKeyGenerator->nameToKey("GameSpyGameOptionsMenu.wnd:StartingCashLabel");
@@ -1279,6 +1282,7 @@ void DeinitWOLGameGadgets()
 	}
 	checkBoxUseStats = nullptr;
   checkBoxLimitSuperweapons = nullptr;
+  textEntrySuperweaponRestriction = nullptr;
   comboBoxStartingCash = nullptr;
 
 //	GameWindow *staticTextTitle = nullptr;
@@ -1372,7 +1376,7 @@ void WOLGameSetupMenuInit( WindowLayout *layout, void *userData )
 		// This should probably be enforced at the gamespy level as well, to prevent exploits.
 		Int isUsingStats = TheGameSpyGame->getUseStats();
 		game->setStartingCash( isUsingStats? TheMultiplayerSettings->getDefaultStartingMoney() : customPref.getStartingCash() );
-		game->setSuperweaponRestriction( isUsingStats? 0 : customPref.getSuperweaponRestricted() ? 1 : 0 );
+		game->setSuperweaponRestriction( isUsingStats? 0 : customPref.getSuperweaponRestriction() );
 		if (isUsingStats)
 			game->setOldFactionsOnly( 0 );
 
@@ -1458,6 +1462,8 @@ void WOLGameSetupMenuInit( WindowLayout *layout, void *userData )
 		buttonStart->winEnable( FALSE );
 		buttonSelectMap->winEnable( FALSE );
     checkBoxLimitSuperweapons->winEnable( FALSE ); // Can look but only host can touch
+    if ( textEntrySuperweaponRestriction )
+      textEntrySuperweaponRestriction->winEnable( FALSE ); // Ditto
     comboBoxStartingCash->winEnable( FALSE );      // Ditto
 		initialAcceptEnable = FALSE;
 	}
@@ -2746,7 +2752,7 @@ WindowMsgHandledType WOLGameSetupMenuSystem( GameWindow *window, UnsignedInt msg
 				}
         else if ( controlID == checkBoxLimitSuperweaponsID )
         {
-          handleLimitSuperweaponsClick();
+          handleSuperweaponRestrictionChange();
         }
 				else
 				{
@@ -2857,6 +2863,27 @@ WindowMsgHandledType WOLGameSetupMenuSystem( GameWindow *window, UnsignedInt msg
 					}
 
 				}
+				else if ( controlID == textEntrySuperweaponRestrictionID )
+				{
+					// Leaving the text entry shows the superweapon restriction that applies.
+					TheWindowManager->winSetFocus( textEntryChat );
+				}
+				break;
+			}
+		//-------------------------------------------------------------------------------------------------
+		case GEM_UPDATE_TEXT:
+			{
+				GameWindow *control = (GameWindow *)mData1;
+				if ( control->winGetWindowId() == textEntrySuperweaponRestrictionID )
+					handleSuperweaponRestrictionChange();
+				break;
+			}
+		//-------------------------------------------------------------------------------------------------
+		case GGM_FOCUS_CHANGE:
+			{
+				// TheSuperHackers @feature Show the superweapon restriction that applies after leaving its text entry.
+				if ( !mData1 && (Int)mData2 == textEntrySuperweaponRestrictionID )
+					handleSuperweaponRestrictionChange();
 				break;
 			}
 		//-------------------------------------------------------------------------------------------------
