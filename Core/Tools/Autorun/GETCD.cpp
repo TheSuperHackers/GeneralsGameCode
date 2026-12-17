@@ -197,7 +197,6 @@ const char *GetCDClass::Get_Volume_For_This_CD_Drive ( const char *path, char *v
 		return( nullptr );
 	}
 
-	memset( volume_name, '\0', sizeof( volume_name ));
 	wsprintf( buffer, "%c:\\", path[0] );
 
 	if ( GetVolumeInformation(
