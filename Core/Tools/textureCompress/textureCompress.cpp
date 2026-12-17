@@ -164,7 +164,7 @@ static void TimetToFileTime( time_t t, FILETIME& ft )
 
 static time_t FileTimeToTimet( const FILETIME& ft )
 {
-	LONGLONG ll = (ft.dwHighDateTime << 32) + ft.dwLowDateTime - 116444736000000000;
+	LONGLONG ll = ((LONGLONG)ft.dwHighDateTime << 32) + ft.dwLowDateTime - 116444736000000000;
 	ll /= 10000000;
 	return (time_t)ll;
 }
