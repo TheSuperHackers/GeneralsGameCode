@@ -942,7 +942,7 @@ ControlBar::ControlBar()
 	m_rightHUDWindow = nullptr;
 	m_rightHUDCameoWindow = nullptr;
 	for( i = 0; i < MAX_RIGHT_HUD_UPGRADE_CAMEOS; i++ )
-		m_rightHUDUpgradeCameos[i];
+		m_rightHUDUpgradeCameos[i] = nullptr;
 	m_rightHUDUnitSelectParent = nullptr;
 	m_communicatorButton = nullptr;
 	m_currentSelectedDrawable = nullptr;
