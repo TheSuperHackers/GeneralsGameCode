@@ -285,7 +285,7 @@ void GameLogic::clearGameData( Bool showScoreScreen )
 	}
 
 #if defined(RTS_DEBUG)
-	const Bool commandLineSavePending = TheGlobalData->m_saveAtFrame > 0 && isInInteractiveGame();
+	const Bool commandLineSavePending = showScoreScreen && TheGlobalData->m_saveAtFrame > 0 && isInInteractiveGame();
 #endif
 
 	TheGameEngine->reset();
