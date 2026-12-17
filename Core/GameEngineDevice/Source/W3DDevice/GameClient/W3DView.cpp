@@ -1296,7 +1296,7 @@ Bool W3DView::updateCameraMovements()
 	// TheSuperHackers @tweak bobtista 14/08/2026 Advance scripted camera movements by elapsed logic time.
 	Real milliseconds = TheFramePacer->getLogicTimeStepMilliseconds(FramePacer::IgnoreFrozenTime);
 
-	// TheSuperHackers @fix bobtista 17/12/2026 Fast forward updates logic on every render update, so advance one whole frame per update.
+	// TheSuperHackers @info bobtista 17/12/2026 Fast forward updates logic on every render update, so advance one whole frame per update.
 	if (milliseconds > 0.0f && isLogicFastForwarding())
 	{
 		milliseconds = TheW3DFrameLengthInMsec;
