@@ -782,7 +782,10 @@ Bool GUIEdit::readConfigFile( const char *filename )
 	Int version;
 	fscanf( fp, "GUIEdit Config file version '%d'\n", &version );
 	if( version != GUIEDIT_CONFIG_VERSION )
+	{
+		fclose( fp );
 		return FALSE;  // version has changed, use defaults again
+	}
 
 	// edit window background color
 	RGBColorReal backColor;

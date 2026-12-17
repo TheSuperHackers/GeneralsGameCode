@@ -57,7 +57,10 @@ static bool filesEqual(const char *fn1, const char *fn2)
     return false;
   FILE *f2=fopen(fn2,"rb");
   if (!f2)
+  {
+    fclose(f1);
     return false;
+  }
 
   static char buf1[16384],buf2[16384];
   unsigned k=0;

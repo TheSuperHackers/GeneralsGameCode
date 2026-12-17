@@ -72,6 +72,7 @@ Bool DecompressFile		(char *infile, char *outfile)
 		{
 			if (inBlock) DbgFree(inBlock);
 			if (outBlock) DbgFree(outBlock);
+			fclose(inFilePtr);
 			return FALSE;
 		}
 
@@ -153,6 +154,7 @@ Bool CompressFile			(char *infile, char *outfile)
 		{
 			DbgFree(inBlock);
 			DbgFree(outBlock);
+			fclose(inFilePtr);
 			return FALSE;
 		}
 

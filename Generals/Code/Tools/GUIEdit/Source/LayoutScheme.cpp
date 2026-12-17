@@ -2358,6 +2358,7 @@ Bool LayoutScheme::loadScheme( char *filename )
 			DEBUG_LOG(( "loadScheme: Old layout file version '%d'", version ));
 			MessageBox( TheEditor->getWindowHandle(),
 									"Old layout version, cannot open.", "Old File", MB_OK );
+			fclose( fp );
 			return FALSE;
 
 		}
