@@ -318,7 +318,7 @@ void NetworkAutoStart::updateGameOptions()
 		return;
 	}
 
-	LANGameInfo* game =TheLAN->GetMyGame();
+	LANGameInfo* game = TheLAN->GetMyGame();
 	if (s_role == ROLE_JOIN)
 	{
 		const Int localSlot = game->getLocalSlotNum();
