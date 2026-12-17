@@ -1077,7 +1077,7 @@ const unichar * GameTextManager::fetch( const Char *label )
 		while ( noString )
 		{
 			if (noString->text == missingString)
-				return missingString.c_str();
+				return noString->text.c_str();
 
 			noString = noString->next;
 		}
