@@ -76,8 +76,8 @@ void CardinalSpline3DClass::Update_Tangents()
 {
 	if (Keys.Count() < 2) {
 		for (int i=0; i<Keys.Count(); i++) {
-			Tangents[0].InTangent.Set(0,0,0);
-			Tangents[0].OutTangent.Set(0,0,0);
+			Tangents[i].InTangent.Set(0,0,0);
+			Tangents[i].OutTangent.Set(0,0,0);
 		}
 		return;
 	}
@@ -171,9 +171,10 @@ void CardinalSpline1DClass::Update_Tangents()
 {
 	if (Keys.Count() < 2) {
 		for (int i=0; i<Keys.Count(); i++) {
-			Tangents[0].InTangent = 0;
-			Tangents[0].OutTangent = 0;
+			Tangents[i].InTangent = 0;
+			Tangents[i].OutTangent = 0;
 		}
+		return;
 	}
 
 	// First and Last Key:
