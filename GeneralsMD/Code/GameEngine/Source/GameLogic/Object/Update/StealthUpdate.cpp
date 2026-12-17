@@ -626,6 +626,13 @@ UpdateSleepTime StealthUpdate::update()
 		{
 			stealthDelay = stealthUpdate->getStealthDelay();
 		}
+#if !RETAIL_COMPATIBLE_CRC
+		else
+		{
+			// The rider has no StealthUpdate, so use our own rules, as allowedToStealth() does.
+			stealthDelay = getStealthUpdateModuleData()->m_stealthDelay;
+		}
+#endif
 	}
 
 	UnsignedInt now = TheGameLogic->getFrame();
@@ -889,6 +896,15 @@ void StealthUpdate::markAsDetected(UnsignedInt numFrames)
 			stealthDelay = stealthUpdate->getStealthDelay();
 			orderIdlesToAttack = stealthUpdate->getOrderIdleEnemiesToAttackMeUponReveal();
 		}
+#if !RETAIL_COMPATIBLE_CRC
+		else
+		{
+			// The rider has no StealthUpdate, so use our own rules, as allowedToStealth() does.
+			const StealthUpdateModuleData* data = getStealthUpdateModuleData();
+			stealthDelay = data->m_stealthDelay;
+			orderIdlesToAttack = data->m_orderIdleEnemiesToAttackMeUponReveal;
+		}
+#endif
 	}
 
 
