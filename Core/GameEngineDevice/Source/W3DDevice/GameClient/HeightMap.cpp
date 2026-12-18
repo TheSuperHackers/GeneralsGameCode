@@ -1888,6 +1888,8 @@ void HeightMapRenderObjClass::Render(RenderInfoClass & rinfo)
 		W3DShaderManager::updateCloud();
 	}
 
+	m_visibleBlocks = calcVisibleBlocks(rinfo.Camera);
+
 #if 0 // There is some weirdness sometimes with the dx8 static buffers.
 			// This usually fixes terrain flashing.  jba.
 	static Int delay = 1;
@@ -1950,7 +1952,7 @@ void HeightMapRenderObjClass::Render(RenderInfoClass & rinfo)
 				if (rinfo.Additional_Pass_Count())
 				{
 					rinfo.Peek_Additional_Pass(0)->Install_Materials();
-					renderTerrainPass(&rinfo.Camera);
+					renderTerrainPass();
 					rinfo.Peek_Additional_Pass(0)->UnInstall_Materials();
 					return;
 				}
@@ -1967,7 +1969,7 @@ void HeightMapRenderObjClass::Render(RenderInfoClass & rinfo)
 				DX8Wrapper::Set_DX8_Texture_Stage_State( 0, D3DTSS_COLORARG2, D3DTA_TFACTOR );
 				DX8Wrapper::Set_DX8_Render_State(D3DRS_TEXTUREFACTOR,0xff808080);
 				doMultiPassWireFrame=TRUE;
-				renderTerrainPass(&rinfo.Camera);
+				renderTerrainPass();
 				DX8Wrapper::Set_DX8_Render_State(D3DRS_TEXTUREFACTOR,0xff008000);
 				return;
 			}
@@ -2035,7 +2037,7 @@ void HeightMapRenderObjClass::Render(RenderInfoClass & rinfo)
 			}
 		}
 
-		renderTerrainPass(&rinfo.Camera);
+		renderTerrainPass();
 	}
 
 	if (!doMultiPassWireFrame)
@@ -2093,7 +2095,7 @@ void HeightMapRenderObjClass::Render(RenderInfoClass & rinfo)
 		if (m_shroud && rinfo.Additional_Pass_Count())
 		{
 			rinfo.Peek_Additional_Pass(0)->Install_Materials();
-			renderTerrainPass(&rinfo.Camera);
+			renderTerrainPass();
 			rinfo.Peek_Additional_Pass(0)->UnInstall_Materials();
 		}
 
@@ -2120,7 +2122,7 @@ void HeightMapRenderObjClass::Render(RenderInfoClass & rinfo)
 
 
 ///Performs additional terrain rendering pass, blending in the black shroud texture.
-void HeightMapRenderObjClass::renderTerrainPass(CameraClass *pCamera)
+void HeightMapRenderObjClass::renderTerrainPass()
 {
 	Renderer::Set_Transform(RenderTransform_World,Transform);
 
@@ -2128,10 +2130,10 @@ void HeightMapRenderObjClass::renderTerrainPass(CameraClass *pCamera)
 
 	Renderer::Set_Index_Buffer(m_indexBuffer,0);
 
-	for (Int j=0; j<m_numVBTilesY; j++)
-		for (Int i=0; i<m_numVBTilesX; i++)
+	for (Int j=m_visibleBlocks.lo.y; j<=m_visibleBlocks.hi.y; j++)
+		for (Int i=m_visibleBlocks.lo.x; i<=m_visibleBlocks.hi.x; i++)
 		{
-			Renderer::Set_Vertex_Buffer(getVertexBufferTile(i, j));
+			Renderer::Set_Vertex_Buffer(getVertexBufferTile(i % m_numVBTilesX, j % m_numVBTilesY));
 #ifdef PRE_TRANSFORM_VERTEX
 			if (m_xformedVertexBuffer && pass==0) {
 				// Note - m_xformedVertexBuffer should only be used for non T&L hardware.  jba.
@@ -2153,6 +2155,44 @@ void HeightMapRenderObjClass::renderTerrainPass(CameraClass *pCamera)
 				Renderer::Draw_Triangles(0, HEIGHTMAP_POLYGON_NUM, 0, HEIGHTMAP_VERTEX_NUM);
 			}
 		}
+}
+
+IRegion2D HeightMapRenderObjClass::calcVisibleBlocks(const CameraClass &camera)
+{
+	AABoxClass box;
+	getMaximumVisibleBox(camera.Get_Frustum(), &box, FALSE);
+
+	// Convert box from world coordinates to draw window cell coordinates.
+	const Int offsetX = m_map->getBorderSizeInline() - m_map->getDrawOrgX();
+	const Int offsetY = m_map->getBorderSizeInline() - m_map->getDrawOrgY();
+	IRegion2D cells;
+	cells.lo.x = REAL_TO_INT_FLOOR((box.Center.X - box.Extent.X) / MAP_XY_FACTOR) + offsetX;
+	cells.lo.y = REAL_TO_INT_FLOOR((box.Center.Y - box.Extent.Y) / MAP_XY_FACTOR) + offsetY;
+	cells.hi.x = REAL_TO_INT_FLOOR((box.Center.X + box.Extent.X) / MAP_XY_FACTOR) + offsetX;
+	cells.hi.y = REAL_TO_INT_FLOOR((box.Center.Y + box.Extent.Y) / MAP_XY_FACTOR) + offsetY;
+
+	// Crop to the draw window.
+	IRegion2D bufferCells;
+	bufferCells.lo.zero();
+	bufferCells.hi.x = m_x-2;
+	bufferCells.hi.y = m_y-2;
+	cells.intersectWith(bufferCells);
+
+	if (cells.empty())
+	{
+		IRegion2D blocks;
+		blocks.lo.zero();
+		blocks.hi.x = blocks.hi.y = -1;
+		return blocks;
+	}
+
+	// Convert to blocks, shifted by the ring buffer origin. Blocks past the last one wrap around via the modulo in the draw loops.
+	IRegion2D blocks;
+	blocks.lo.x = (cells.lo.x + m_originX) / VERTEX_BUFFER_TILE_LENGTH;
+	blocks.lo.y = (cells.lo.y + m_originY) / VERTEX_BUFFER_TILE_LENGTH;
+	blocks.hi.x = std::min((cells.hi.x + m_originX) / VERTEX_BUFFER_TILE_LENGTH, blocks.lo.x + m_numVBTilesX - 1);
+	blocks.hi.y = std::min((cells.hi.y + m_originY) / VERTEX_BUFFER_TILE_LENGTH, blocks.lo.y + m_numVBTilesY - 1);
+	return blocks;
 }
 
 //=============================================================================

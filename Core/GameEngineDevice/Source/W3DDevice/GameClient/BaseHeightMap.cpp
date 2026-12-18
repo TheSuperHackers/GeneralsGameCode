@@ -1408,13 +1408,19 @@ Bool BaseHeightMapRenderObjClass::getMaximumVisibleBox(const FrustumClass &frust
 {
 	//create a plane from the lowest point on the terrain
 	PlaneClass	groundPlane(Vector3(0,0,1), m_minHeight);
+	//and one from the highest point, for when nothing above the terrain is wanted
+	PlaneClass	topPlane(Vector3(0,0,1), m_maxHeight);
 
 	//clip each side of the view frustum to ground plane
 	float clipFraction;
 	Vector3 ClippedCorners[8];
-	ClippedCorners[0]=frustum.Corners[0];
 	for (Int i=0; i<4; i++)
 	{	ClippedCorners[i]=frustum.Corners[i];
+		if (!ignoreMaxHeight && topPlane.Compute_Intersection(frustum.Corners[i],frustum.Corners[i+4],&clipFraction) == PlaneClass::INSIDE_SEGMENT)
+		{
+			//edge enters the terrain height range below the camera
+			ClippedCorners[i]=frustum.Corners[i]+(frustum.Corners[i+4]-frustum.Corners[i])*clipFraction;
+		}
 		if (groundPlane.Compute_Intersection(frustum.Corners[i],frustum.Corners[i+4],&clipFraction) == PlaneClass::INSIDE_SEGMENT)
 		{
 			//edge intersects the terrain
