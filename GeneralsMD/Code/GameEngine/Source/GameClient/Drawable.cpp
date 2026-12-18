@@ -324,7 +324,7 @@ void Drawable::saturateRGB(RGBColor& color, Real factor)
 
 //--- A MACRO TO APPLY TO TheTacticalView->getZoom() ------ To Clamp the return to a visually pleasing size
 //--- so that icons, emoticons, health bars, pips, etc, look reasonably solid and don't shimmer or tweed
-//#define CLAMP_ICON_ZOOM_FACTOR(n) (MAX(0.80f, MIN(1.00f, n)))
+//#define CLAMP_ICON_ZOOM_FACTOR(n) (std::max(std::min(n, 1.00f), 0.80f))
 #define CLAMP_ICON_ZOOM_FACTOR(n) (n)//nothing
 
 

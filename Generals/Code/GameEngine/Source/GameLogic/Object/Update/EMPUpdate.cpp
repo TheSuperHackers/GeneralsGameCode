@@ -270,6 +270,7 @@ void EMPUpdate::doDisableAttack()
 
 							sys->attachToObject(curVictim);
 							sys->setPosition( &offs );
+							// TheSuperHackers @todo The unsigned compare never clamps to zero, so a duration below 30 frames wraps around.
 							sys->setSystemLifetime(std::max(data->m_disabledDuration - 30, 0U));
 							sys->setInitialDelay(GameClientRandomValue(1,100));
 						}

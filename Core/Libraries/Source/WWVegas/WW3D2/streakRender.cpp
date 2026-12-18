@@ -179,7 +179,7 @@ TextureClass * StreakRendererClass::Get_Texture() const
 //		factor = 8.0f;
 //		WWDEBUG_SAY(("Texture Tile Factor too large in StreakRendererClass!"));
 //	} else {
-//		factor = MAX(factor, 0.0f);
+//		factor = std::max(0.0f, factor);
 //	}
 //	TextureTileFactor = factor;
 //}
@@ -1289,7 +1289,7 @@ void StreakRendererClass::RenderStreak
 //		{
 //			//vertexArray[vertexIndex].diffuse = rgba;/// OLD WAY COLORS THEM ALL TO THE COLOR,OPACITY MEMBERS /////////////////
 //			unsigned int perPointARGB;
-//			colorIndex = MIN(vertexIndex / 2, point_cnt);
+//			colorIndex = std::min(point_cnt, vertexIndex / 2);
 //			perPointARGB = DX8Wrapper::Convert_Color( colors[colorIndex] );// twice as many verts as points? or so?
 //			vertexArray[vertexIndex].diffuse = perPointARGB;
 //			vertexArray[vertexIndex].u1 = (float)((vertexIndex&2) == 2);
