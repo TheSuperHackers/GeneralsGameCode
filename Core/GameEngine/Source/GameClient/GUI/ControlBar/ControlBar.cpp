@@ -3322,6 +3322,62 @@ void ControlBar::initSpecialPowershortcutBar( Player *player)
 
 }
 
+//-------------------------------------------------------------------------------------------------
+static Bool hasShortcutButtonForSpecialPowerType( const std::vector<const CommandButton *> &commandButtons, SpecialPowerType type )
+{
+	for( size_t i = 0; i < commandButtons.size(); ++i )
+	{
+		const SpecialPowerTemplate *power = commandButtons[ i ] ? commandButtons[ i ]->getSpecialPowerTemplate() : nullptr;
+		if( power && power->getSpecialPowerType() == type )
+			return TRUE;
+	}
+	return FALSE;
+}
+
+//-------------------------------------------------------------------------------------------------
+// TheSuperHackers @feature Adds the shortcut buttons of other player templates for the special powers
+// that the player owns but cannot reach with its own shortcut command set, for example the powers of
+// captured buildings of another faction.
+//-------------------------------------------------------------------------------------------------
+static void addOtherSpecialPowerShortcutButtons( Player *player, const CommandSet *ownCommandSet, std::vector<const CommandButton *> &commandButtons )
+{
+	for( Int templateIndex = 0; templateIndex < ThePlayerTemplateStore->getPlayerTemplateCount(); ++templateIndex )
+	{
+		const PlayerTemplate *playerTemplate = ThePlayerTemplateStore->getNthPlayerTemplate( templateIndex );
+		if( !playerTemplate || playerTemplate->getSpecialPowerShortcutCommandSet().isEmpty() )
+			continue;
+
+		const CommandSet *commandSet = TheControlBar->findCommandSet( playerTemplate->getSpecialPowerShortcutCommandSet() );
+		if( !commandSet || commandSet == ownCommandSet )
+			continue;
+
+		const Int buttonCount = MIN( playerTemplate->getSpecialPowerShortcutButtonCount(), (Int)MAX_COMMANDS_PER_SET );
+		for( Int buttonIndex = 0; buttonIndex < buttonCount; ++buttonIndex )
+		{
+			const CommandButton *commandButton = commandSet->getCommandButton( buttonIndex );
+			if( !commandButton )
+				continue;
+
+			if( commandButton->getCommandType() != GUI_COMMAND_SPECIAL_POWER_FROM_SHORTCUT &&
+					commandButton->getCommandType() != GUI_COMMAND_SPECIAL_POWER_CONSTRUCT_FROM_SHORTCUT )
+				continue;
+
+			const SpecialPowerTemplate *power = commandButton->getSpecialPowerTemplate();
+			if( !power || hasShortcutButtonForSpecialPowerType( commandButtons, power->getSpecialPowerType() ) )
+				continue;
+
+			// The shortcut uses the most ready object with this type of special power,
+			// so the button must be the one made for the special power of that object.
+			Object *obj = player->findMostReadyShortcutSpecialPowerOfType( power->getSpecialPowerType() );
+			if( !obj || !obj->getSpecialPowerModule( power ) )
+				continue;
+
+			commandButtons.push_back( commandButton );
+		}
+	}
+}
+
+//-------------------------------------------------------------------------------------------------
 void ControlBar::populateSpecialPowerShortcut( Player *player)
 {
 	const CommandSet *commandSet;
@@ -3345,14 +3401,23 @@ void ControlBar::populateSpecialPowerShortcut( Player *player)
 	commandSet = findCommandSet(player->getPlayerTemplate()->getSpecialPowerShortcutCommandSet()); // TEMP WILL CHANGE TO PROPER WAY ONCE WORKING
 	if(!commandSet)
 		return;
+
+	std::vector<const CommandButton *> commandButtons;
+	for( i = 0; i < m_currentlyUsedSpecialPowersButtons; i++ )
+		commandButtons.push_back( commandSet->getCommandButton(i) );
+
+	// TheSuperHackers @feature The buttons of the own command set come first. The buttons for special powers
+	// of other factions fill the slots that the own command set leaves free.
+	addOtherSpecialPowerShortcutButtons( player, commandSet, commandButtons );
+
 	// populate the button with commands defined
 	Int currentButton = 0;
 	const CommandButton *commandButton;
-	for( i = 0; i < m_currentlyUsedSpecialPowersButtons; i++ )
+	for( i = 0; i < (Int)commandButtons.size() && currentButton < m_currentlyUsedSpecialPowersButtons; i++ )
 	{
 
 		// get command button
-		commandButton = commandSet->getCommandButton(i);
+		commandButton = commandButtons[i];
 
 		// if button is not present, just hide the window
 		if( commandButton == nullptr )
