@@ -464,14 +464,27 @@ void SetSuperweaponRestrictionControls( GameWindow *checkBoxLimitSuperweapons, G
   // Update the text entry first, because checking the check box makes the menu read the text entry.
   if ( textEntry != nullptr )
   {
-    // Do not change the text while the player types it. The text entry is selected while it has the input focus.
-    // The text keeps the last number while the text entry is hidden.
+    const UnicodeString text = GadgetTextEntryGetText( textEntry );
+
+    // The text entry is selected while it has the input focus.
     const Bool isTyping = BitIsSet( textEntry->winGetInstanceData()->getState(), WIN_STATE_SELECTED );
-    if ( restriction != 0 && !isTyping && parseSuperweaponRestriction( GadgetTextEntryGetText( textEntry ) ) != restriction )
+    if ( isTyping )
     {
-      UnicodeString text;
-      text.format( L"%u", (UnsignedInt)restriction );
-      GadgetTextEntrySetText( textEntry, text );
+      // Do not change the number while the player types it, but do not take a leading zero, so that the text entry
+      // never shows a zero. A restriction of zero means no restriction, which is what the unchecked check box is for.
+      const WideChar *digits = text.str();
+      while ( *digits == L'0' )
+        ++digits;
+
+      if ( digits != text.str() )
+        GadgetTextEntrySetText( textEntry, UnicodeString( digits ) );
+    }
+    else if ( restriction != 0 && parseSuperweaponRestriction( text ) != restriction )
+    {
+      // The text keeps the last number while the text entry is hidden.
+      UnicodeString number;
+      number.format( L"%u", (UnsignedInt)restriction );
+      GadgetTextEntrySetText( textEntry, number );
     }
 
     textEntry->winHide( restriction == 0 );
