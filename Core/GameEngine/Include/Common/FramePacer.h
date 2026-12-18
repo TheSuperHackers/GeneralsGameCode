@@ -56,6 +56,7 @@ public:
 	void setGameHalted(Bool halted); ///< Set game halted. Does not allow scripted camera movement.
 	Bool isTimeFrozen() const;
 	Bool isGameHalted() const;
+	Bool isLogicFastForwarding() const; ///< Returns whether the fast forward mode is active. Does not consider whether the game is paused.
 
 	void setLogicTimeScaleFps( Int fps ); ///< Set the logic time scale fps and therefore scale the simulation time. Is capped by the max render fps and does not apply to network matches.
 	Int  getLogicTimeScaleFps() const; ///< Get the raw logic time scale fps value.

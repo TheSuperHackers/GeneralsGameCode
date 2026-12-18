@@ -1280,24 +1280,13 @@ static void renderAIDebug()
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
-static Bool isLogicFastForwarding()
-{
-#if defined(_ALLOW_DEBUG_CHEATS_IN_RELEASE)
-	return TheGlobalData->m_TiVOFastMode;
-#else
-	return TheGlobalData->m_TiVOFastMode && TheGameLogic->isInReplayGame();
-#endif
-}
-
-// ------------------------------------------------------------------------------------------------
-// ------------------------------------------------------------------------------------------------
 Bool W3DView::updateCameraMovements()
 {
 	// TheSuperHackers @tweak bobtista 14/08/2026 Advance scripted camera movements by elapsed logic time.
 	Real milliseconds = TheFramePacer->getLogicTimeStepMilliseconds(FramePacer::IgnoreFrozenTime);
 
 	// TheSuperHackers @info bobtista 17/12/2026 Fast forward updates logic on every render update, so advance one whole frame per update.
-	if (milliseconds > 0.0f && isLogicFastForwarding())
+	if (milliseconds > 0.0f && TheFramePacer->isLogicFastForwarding())
 	{
 		milliseconds = TheW3DFrameLengthInMsec;
 	}
