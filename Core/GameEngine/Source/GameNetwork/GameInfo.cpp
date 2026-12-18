@@ -1028,23 +1028,34 @@ static AsciiString buildGameInfoAsciiString(const GameInfo& game, const AsciiStr
 	optionsString.concat('=');
 	for (Int i=0; i<MAX_SLOTS; ++i)
 	{
-		const GameSlot *slot = game.getConstSlot(i);
+		const GameSlot* slot = game.getConstSlot(i);
+		if (!slot)
+		{
+			DEBUG_CRASH(("Missing game slot"));
+			optionsString.concat("X:");
+			continue;
+		}
+
+		// The recorder writes the header before a skirmish restart restores the original slot choices.
+		const Bool useOriginalSetup = &game == TheSkirmishGameInfo && slot->hasSavedOriginalSetup();
+		const Int color = useOriginalSetup ? slot->getOriginalColor() : slot->getColor();
+		const Int playerTemplate = useOriginalSetup ? slot->getOriginalPlayerTemplate() : slot->getPlayerTemplate();
+		const Int startPos = useOriginalSetup ? slot->getOriginalStartPos() : slot->getStartPos();
 
 		AsciiString str;
-		if (slot && slot->isHuman())
+		if (slot->isHuman())
 		{
 			AsciiString tmp;  //all this data goes after name
 			tmp.format( ",%X,%d,%c%c,%d,%d,%d,%d,%d:",
 				slot->getIP(), slot->getPort(),
 				(slot->isAccepted()?'T':'F'),
 				(slot->hasMap()?'T':'F'),
-				slot->getColor(), slot->getPlayerTemplate(),
-				slot->getStartPos(), slot->getTeamNumber(),
+				color, playerTemplate, startPos, slot->getTeamNumber(),
 				slot->getNATBehavior() );
 
 			str.format( "H%s%s", playerNames[i].str(), tmp.str() );
 		}
-		else if (slot && slot->isAI())
+		else if (slot->isAI())
 		{
 			Char c;
 			if (slot->getState() == SLOT_EASY_AI)
@@ -1054,14 +1065,13 @@ static AsciiString buildGameInfoAsciiString(const GameInfo& game, const AsciiStr
 			else
 				c = 'H';
 			str.format("C%c,%d,%d,%d,%d:", c,
-				slot->getColor(), slot->getPlayerTemplate(),
-				slot->getStartPos(), slot->getTeamNumber());
+				color, playerTemplate, startPos, slot->getTeamNumber());
 		}
-		else if (slot && slot->getState() == SLOT_OPEN)
+		else if (slot->getState() == SLOT_OPEN)
 		{
 			str = "O:";
 		}
-		else if (slot && slot->getState() == SLOT_CLOSED)
+		else if (slot->getState() == SLOT_CLOSED)
 		{
 			str = "X:";
 		}
