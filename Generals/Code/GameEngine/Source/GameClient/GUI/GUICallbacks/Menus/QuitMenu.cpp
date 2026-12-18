@@ -207,6 +207,12 @@ static void restartMissionMenu()
 	}
 	else
 	{
+		// The recorder writes the replay header when it sees MSG_NEW_GAME.
+		if (TheSkirmishGameInfo)
+		{
+			TheSkirmishGameInfo->restoreOriginalSetup();
+		}
+
 		// send a message to the logic for a new game
 		TheWritableGlobalData->m_pendingFile = mapName;
 		GameMessage *msg = TheMessageStream->appendMessage( GameMessage::MSG_NEW_GAME );

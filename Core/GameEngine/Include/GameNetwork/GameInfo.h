@@ -293,6 +293,8 @@ protected:
 	virtual void loadPostProcess() override;
 
 public:
+	void restoreOriginalSetup();
+
 	SkirmishGameInfo()
 	{
 		for (Int i = 0; i< MAX_SLOTS; ++i)
