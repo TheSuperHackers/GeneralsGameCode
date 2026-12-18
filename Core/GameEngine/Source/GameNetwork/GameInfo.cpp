@@ -1731,7 +1731,10 @@ void SkirmishGameInfo::xfer( Xfer *xfer )
 			m_slot[slot]->setTeamNumber(teamNumber);
 			m_slot[slot]->setColor(color);
 			m_slot[slot]->setStartPos(startPos);
-			m_slot[slot]->setPlayerTemplate(playerTemplate);
+
+			// Restore the observer marker so startup excludes observers when counting teams.
+			m_slot[slot]->setPlayerTemplate(
+				origPlayerTemplate == PLAYERTEMPLATE_OBSERVER ? origPlayerTemplate : playerTemplate);
 		}
 	}
 
