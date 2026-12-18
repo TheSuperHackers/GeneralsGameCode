@@ -34,7 +34,7 @@ typedef WCHAR* LPWSTR;
 #define CP_ACP 0
 // Like Win32, the returned count includes the null terminator, a zero output size queries the count and 0 means failure.
 // Code pages are ignored and the input is always read up to its null terminator, so the input length must be -1.
-inline int MultiByteToWideChar(unsigned int /*cp*/, unsigned int /*flags*/, const char* mbstr, [[maybe_unused]] int cb, wchar_t* wcstr, int cch)
+inline int MultiByteToWideChar(unsigned int /*cp*/, unsigned int /*flags*/, const char* mbstr, MAYBE_UNUSED int cb, wchar_t* wcstr, int cch)
 {
 	assert(cb == -1);
 	const size_t len = mbstowcs(nullptr, mbstr, 0);
@@ -47,7 +47,7 @@ inline int MultiByteToWideChar(unsigned int /*cp*/, unsigned int /*flags*/, cons
 	return (int)len + 1;
 }
 
-inline int WideCharToMultiByte(unsigned int /*cp*/, unsigned int /*flags*/, const wchar_t* wcstr, [[maybe_unused]] int cch, char* mbstr, int cb, const char* /*defchar*/, int* used)
+inline int WideCharToMultiByte(unsigned int /*cp*/, unsigned int /*flags*/, const wchar_t* wcstr, MAYBE_UNUSED int cch, char* mbstr, int cb, const char* /*defchar*/, int* used)
 {
 	assert(cch == -1);
 	const size_t len = wcstombs(nullptr, wcstr, 0);
