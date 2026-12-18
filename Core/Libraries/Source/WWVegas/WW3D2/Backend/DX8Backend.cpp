@@ -29,7 +29,7 @@
 #include "WWDebug/wwdebug.h"
 #include "Lib/BaseType.h"
 #include <cstring>
-#include "texture.h"
+#include "WW3D2/texture.h"
 
 static unsigned To_D3D_Texcoord_Index(RenderTexcoordSource source)
 {
