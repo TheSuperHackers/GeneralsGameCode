@@ -39,7 +39,7 @@
 
 #pragma warning(disable : 4514)
 
-// TheSuperHackers @bugfix CryoTheRenegade 11/12/2026 Truncated text returns -1 on VC6 and the full length elsewhere.
+// TheSuperHackers @fix CryoTheRenegade 11/12/2026 Truncated text returns -1 on VC6 and the full length elsewhere.
 // Return the length of the text that is in the buffer.
 static int Truncated_Length(int length, int bufferSize)
 {
@@ -81,9 +81,12 @@ int FileClass::Printf_Indented(unsigned depth, char *str, ...)
 
 	int length;
 	if(depth < PRINTF_BUFFER_SIZE)
-		length = Truncated_Length(vsnprintf(text + depth, PRINTF_BUFFER_SIZE - depth, str, args), PRINTF_BUFFER_SIZE - depth);
+	{
+		length = vsnprintf(text + depth, PRINTF_BUFFER_SIZE - depth, str, args);
+		length = Truncated_Length(length, PRINTF_BUFFER_SIZE - depth);
+	}
 	else
-		length = 0; // TheSuperHackers @bugfix CryoTheRenegade 11/12/2026 Write only the tabs when they fill the buffer.
+		length = 0; // TheSuperHackers @fix CryoTheRenegade 11/12/2026 Write only the tabs when they fill the buffer.
 
 	va_end(args);
 
