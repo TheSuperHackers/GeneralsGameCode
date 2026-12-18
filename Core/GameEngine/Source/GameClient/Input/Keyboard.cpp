@@ -187,6 +187,7 @@ void Keyboard::updateKeys()
 
 		}
 
+		// TheSuperHackers @bugfix CryoTheRenegade 18/12/2026 Apply the modifiers that are held when each key event is processed, not the modifiers at the end of the frame.
 		BitSet( m_keys[ index ].state, m_modifiers );
 
 		index++;
