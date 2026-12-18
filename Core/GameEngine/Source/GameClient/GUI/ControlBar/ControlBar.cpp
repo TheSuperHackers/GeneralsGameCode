@@ -1914,8 +1914,8 @@ void ControlBar::evaluateContextUI()
 			}
 			else if( obj->getCommandSetString().isEmpty() == FALSE )
 			{
-				if (obj->isLocallyControlled() == TRUE || isObserverInspectionOn() || isControllingPlayerNeutral(obj))
-					switchToContext( CB_CONTEXT_COMMAND, drawToEvaluateFor );
+
+				switchToContext( CB_CONTEXT_COMMAND, drawToEvaluateFor );
 
 			}
 			else if (obj->getControllingPlayer()->getPlayerTemplate()->getBeaconTemplate().compare(obj->getTemplate()->getName()) == 0)
