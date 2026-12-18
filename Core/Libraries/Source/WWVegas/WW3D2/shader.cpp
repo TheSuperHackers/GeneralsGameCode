@@ -38,7 +38,6 @@
 #include "dx8wrapper.h"
 #include "Renderer.h"
 #include "dx8caps.h"
-#include "Renderer.h"
 #include <Utility/bit_adapter.h>
 
 
