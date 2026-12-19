@@ -951,8 +951,8 @@ void ShaderClass::Apply()
 			DX8CALL(SetTextureStageState(2,D3DTSS_COLOROP,D3DTOP_DISABLE));
 			DX8CALL(SetTextureStageState(2,D3DTSS_ALPHAOP,D3DTOP_DISABLE));
 		}
-		DX8CALL(SetTextureStageState(2,D3DTSS_TEXCOORDINDEX,D3DTSS_TCI_PASSTHRU));
-		DX8CALL(SetTexture(2,nullptr));
+		Renderer::Set_Texture_Coord_Source(2, RenderTexcoordSource_MeshUV);
+		Renderer::Bind_Texture_Raw(2,nullptr);
 	}
 
 	if(!diff)
