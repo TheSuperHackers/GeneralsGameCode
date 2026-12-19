@@ -240,6 +240,21 @@ Bool OptionPreferences::getDoubleClickAttackMoveEnabled()
 	return FALSE;
 }
 
+#if RTS_ZEROHOUR
+// TheSuperHackers @feature Read Smart Load user preference from Options.ini.
+Bool OptionPreferences::getSmartLoadEnabled() const
+{
+	OptionPreferences::const_iterator it = find("SmartLoad");
+	if( it == end() )
+		return TheGlobalData->m_smartLoadEnabled;
+
+	if( stricmp( it->second.str(), "yes" ) == 0 )
+		return TRUE;
+
+	return FALSE;
+}
+#endif
+
 Int OptionPreferences::getJpegQuality() const
 {
 	OptionPreferences::const_iterator it = find("JpegQuality");

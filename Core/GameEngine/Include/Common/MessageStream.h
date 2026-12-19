@@ -606,6 +606,8 @@ public:
 		MSG_LOGIC_CRC,															///< CRC from the logic passed around in a network game
 		MSG_SET_MINE_CLEARING_DETAIL,								///< Order selected unit(s) to clear mines
 		MSG_ENABLE_RETALIATION_MODE,								///< Turn retaliation mode on or off. Added in Zero Hour
+		// TheSuperHackers @feature Add network message for Smart Load transport assignment.
+		MSG_SMART_LOAD,															///< Automatically load selected units into nearest available friendly transports
 
 		MSG_BEGIN_DEBUG_NETWORK_MESSAGES = 1900,		///< network messages that exist only in debug/internal builds. all grouped separately.
 

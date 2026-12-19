@@ -219,6 +219,24 @@ public:
 	// returns true iff there are objects currently waiting to enter.
 	virtual Bool hasObjectsWantingToEnterOrExit() const override;
 
+	// TheSuperHackers @feature Track pending entrant slot counts for Smart Load capacity checks.
+	virtual Int getPendingEnterSlotCount( const ObjectID *excludeIDs = nullptr, Int excludeCount = 0 ) const override;
+
+	typedef std::map< ObjectID, ObjectEnterExitType, std::less<ObjectID>/**/> ObjectEnterExitMap;
+
+	// Callback used to resolve how many transport slots a pending entrant occupies (0 if dead or already inside).
+	typedef Int (*PendingSlotLookupFunc)( ObjectID id, const Object *container );
+
+	// Returns true if 'id' is present in the optional sorted exclusion array.
+	static Bool isObjectIDExcluded( ObjectID id, const ObjectID *excludeIDs, Int excludeCount );
+
+	// Sums transport slots for all WANTS_TO_ENTER entries in 'enterExitInfo', skipping excluded IDs.
+	static Int sumPendingEnterSlots( const ObjectEnterExitMap &enterExitInfo,
+																	 const Object *container,
+																	 const ObjectID *excludeIDs,
+																	 Int excludeCount,
+																	 PendingSlotLookupFunc slotLookup );
+
 	virtual void processDamageToContained(Real percentDamage) override; ///< Do our % damage to units now.
 #if RETAIL_COMPATIBLE_CRC
 	void processDamageToContainedInternal(Object* const* objects, size_t size, Real percentDamage);
@@ -259,8 +277,6 @@ protected:
 	ContainedItemsList	m_containList;						///< the list of contained objects
 	UnsignedInt					m_containListSize;							///< size of contained list
 private:
-
-	typedef std::map< ObjectID, ObjectEnterExitType, std::less<ObjectID>/**/> ObjectEnterExitMap;
 
 	ObjectEnterExitMap	m_objectEnterExitInfo;
 	UnsignedInt					m_stealthUnitsContained;				///< number of stealth units that can't be seen by enemy players.

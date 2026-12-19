@@ -1013,6 +1013,18 @@ Bool ChinookAIUpdate::isCurrentlyFerryingSupplies() const
 }
 
 //-------------------------------------------------------------------------------------------------
+// TheSuperHackers @feature Report queued supply-dock commands stored during USA Chinook takeoff/landing.
+Bool ChinookAIUpdate::hasQueuedSupplyCommand() const
+{
+	if( !m_hasPendingCommand )
+		return FALSE;
+
+	AICommandParms parms( AICMD_NO_COMMAND, CMD_FROM_AI );
+	m_pendingCommand.reconstitute( parms );
+	return parms.m_cmd == AICMD_DOCK;
+}
+
+//-------------------------------------------------------------------------------------------------
 Bool ChinookAIUpdate::isAvailableForSupplying() const
 {
 	if (!SupplyTruckAIUpdate::isAvailableForSupplying())
