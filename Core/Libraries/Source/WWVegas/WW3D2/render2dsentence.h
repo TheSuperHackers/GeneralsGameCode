@@ -248,6 +248,13 @@ private:
 		bool operator!= (const RendererDataStruct &src)	{ return true; }
 	};
 
+	struct LineStruct {
+		const WCHAR *		End;			// where the next line starts
+		int					Width;		// width of the line as its rules count it
+		bool					IsLast;		// no line follows
+		bool					HasHotKey;	// the line has a hot key marker, set by Get_Line_Centered only
+	};
+
 	//
 	//	Private methods
 	//
@@ -256,6 +263,8 @@ private:
 	void	Record_Sentence_Chunk ();
 	void	Allocate_New_Surface (const WCHAR *text, bool justCalcExtents = false);
 	void	Release_Pending_Surfaces ();
+	void	Get_Line (const WCHAR *text, bool wrapped, LineStruct &line) const;
+	void	Get_Line_Centered (const WCHAR *text, LineStruct &line) const;
 	void	Build_Sentence_Centered (const WCHAR *text, int *hkX, int *hkY);
 	Vector2	Build_Sentence_Not_Centered (const WCHAR *text, int *hkX, int *hkY,bool justCalcExtents = false );
 	//
