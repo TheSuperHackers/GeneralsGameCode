@@ -48,6 +48,8 @@
 #include "GameLogic/Module/ContainModule.h"
 #include "GameLogic/ExperienceTracker.h"
 
+#include <Utility/algorithm_adapter.h>
+
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 HijackerUpdate::HijackerUpdate( Thing *thing, const ModuleData *moduleData ) : UpdateModule( thing, moduleData )
@@ -96,7 +98,7 @@ UpdateSleepTime HijackerUpdate::update()
 			ExperienceTracker *jackerExp = obj->getExperienceTracker();
 			if ( targetExp && jackerExp )
 			{
-				VeterancyLevel highestLevel = MAX(targetExp->getVeterancyLevel(),jackerExp->getVeterancyLevel());
+				VeterancyLevel highestLevel = std::max(jackerExp->getVeterancyLevel(), targetExp->getVeterancyLevel());
 				jackerExp->setVeterancyLevel( highestLevel );
 				targetExp->setVeterancyLevel( highestLevel );
 			}

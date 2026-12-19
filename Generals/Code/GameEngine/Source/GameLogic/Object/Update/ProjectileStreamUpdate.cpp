@@ -36,6 +36,8 @@
 #include "GameLogic/Module/ProjectileStreamUpdate.h"
 #include "WWMath/vector3.h"
 
+#include <Utility/algorithm_adapter.h>
+
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
@@ -135,7 +137,7 @@ void ProjectileStreamUpdate::getAllPoints( Vector3 *points, Int *count )
 				delta.y = pos->y - points[pointCount].Y;
 				delta.z = 0.0f;
 				if( delta.length() <= obj->getGeometryInfo().getMajorRadius() * 1.5f )
-					points[pointCount].Z = MAX( points[pointCount].Z, myTop );
+					points[pointCount].Z = std::max(myTop, points[pointCount].Z);
 			}
 
 

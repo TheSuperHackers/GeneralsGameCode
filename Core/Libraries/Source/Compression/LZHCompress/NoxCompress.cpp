@@ -24,6 +24,8 @@
 #include "NoxCompress.h"
 #include "CompLibHeader/lzhl.h"
 
+#include <Utility/algorithm_adapter.h>
+
 
 #define BLOCKSIZE 500000
 #define NoxRead fread
@@ -163,7 +165,7 @@ Bool CompressFile			(char *infile, char *outfile)
 		compressor = LZHLCreateCompressor();
 		for ( i = 0; i < rawSize; i += BLOCKSIZE )
 		{
-			blocklen = MIN((UnsignedInt)BLOCKSIZE, rawSize - i);
+			blocklen = std::min(rawSize - i, (UnsignedInt)BLOCKSIZE);
 			compressed = LZHLCompress(compressor, outBlock + compressedSize, inBlock + i, blocklen);
 			compressedSize += compressed;
 		}
@@ -281,7 +283,7 @@ Bool CompressMemory			(void *inBufferVoid, Int inSize, void *outBufferVoid, Int&
 	compressor = LZHLCreateCompressor();
 	for ( i = 0; i < rawSize; i += BLOCKSIZE )
 	{
-		blocklen = MIN((UnsignedInt)BLOCKSIZE, rawSize - i);
+		blocklen = std::min(rawSize - i, (UnsignedInt)BLOCKSIZE);
 		compressed = LZHLCompress(compressor, outBuffer + compressedSize, inBuffer + i, blocklen);
 		compressedSize += compressed;
 	}

@@ -42,6 +42,8 @@
 #include "matrixmapper.h"
 #include "texture.h"
 
+#include <Utility/algorithm_adapter.h>
+
 
 uint32 DecalSystemClass::DecalIDGenerator = 0;
 
@@ -260,10 +262,10 @@ void MultiFixedPoolDecalSystemClass::Clear_All_Decals()
 MultiFixedPoolDecalSystemClass::LogicalDecalClass & MultiFixedPoolDecalSystemClass::find_logical_decal(uint32 pool_id, uint32 slot_id)
 {
 	assert(pool_id < PoolCount);
-	pool_id = MIN(pool_id, PoolCount);
+	pool_id = std::min(PoolCount, pool_id);
 	LogicalDecalPoolClass & pool = Pools[pool_id];
 	assert(slot_id < pool.Size);
-	slot_id = MIN(slot_id, pool.Size);
+	slot_id = std::min(pool.Size, slot_id);
 	return pool.Array[slot_id];
 }
 

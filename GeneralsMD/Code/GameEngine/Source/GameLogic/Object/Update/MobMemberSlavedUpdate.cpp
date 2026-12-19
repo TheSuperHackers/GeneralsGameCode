@@ -50,6 +50,8 @@
 #include "Common/ThingFactory.h"
 #include "Common/ThingTemplate.h"
 
+#include <Utility/algorithm_adapter.h>
+
 
 
 
@@ -96,7 +98,7 @@ void MobMemberSlavedUpdate::onObjectCreated()
 {
 
 	const MobMemberSlavedUpdateModuleData* data = getMobMemberSlavedUpdateModuleData();
-	m_squirrellinessRatio = MIN(MAX_SQUIRRELLINESS, MAX(0, data->m_squirrellinessRatio));
+	m_squirrellinessRatio = std::min(std::max(data->m_squirrellinessRatio, 0.0f), MAX_SQUIRRELLINESS);
 
 }
 

@@ -31,6 +31,8 @@
 #include "Common/Xfer.h"
 #include "GameClient/TerrainVisual.h"
 
+#include <Utility/algorithm_adapter.h>
+
 
 
 
@@ -190,7 +192,7 @@ SeismicSimulationFilterBase::SeismicSimStatusCode DomeStyleSeismicFilter::filter
     // stuff the values from the workspace into the heightmap's velocities
     for (x = 0; x < workspaceWidth; ++x)
       for (y = 0; y < workspaceWidth; ++y)
-    		heightMap->setSeismicZVelocity( centerX - radius + x, centerY - radius + y,  MIN( 9.0f, workspace[  x + workspaceWidth * y ])  );
+    		heightMap->setSeismicZVelocity( centerX - radius + x, centerY - radius + y,  std::min(workspace[  x + workspaceWidth * y ], 9.0f)  );
 
     delete [] workspace;
 
