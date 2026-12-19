@@ -403,6 +403,12 @@ StateReturnType AITNGuardInnerState::update()
 			}
 		}
 
+		// TheSuperHackers @bugfix Cryo 16/12/2026 Do not use the attack state when onEnter did not create one.
+		if (m_attackState == nullptr)
+		{
+			return STATE_SUCCESS;
+		}
+
 		if (m_scanForEnemy) {
 			m_scanForEnemy = false; // we just do 1 scan.
 			nemesis = TunnelNetworkScan(owner);
@@ -422,6 +428,12 @@ StateReturnType AITNGuardInnerState::update()
 			getGuardMachine()->setNemesisID(teamVictim->getID());
 		}
 	}
+
+	if (m_attackState == nullptr)
+	{
+		return STATE_SUCCESS;
+	}
+
 	return m_attackState->update();
 }
 
@@ -460,8 +472,12 @@ void AITNGuardOuterState::xfer( Xfer *xfer )
 /** Load post process */
 // ------------------------------------------------------------------------------------------------
 void AITNGuardOuterState::loadPostProcess()
-{						 AITNGuardOuterState
-	onEnter();
+{
+	// TheSuperHackers @bugfix Cryo 16/12/2026 Recreate the attack state after loading a save, and keep it only when it starts.
+	if (onEnter() != STATE_CONTINUE)
+	{
+		onExit(EXIT_NORMAL);
+	}
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -502,6 +518,12 @@ StateReturnType AITNGuardOuterState::onEnter()
 //--------------------------------------------------------------------------------------
 StateReturnType AITNGuardOuterState::update()
 {
+	// TheSuperHackers @bugfix Cryo 16/12/2026 Do not use the attack state when onEnter did not create one.
+	if (m_attackState == nullptr)
+	{
+		return STATE_SUCCESS;
+	}
+
 	Object *owner = getMachineOwner();
 	Object* goalObj = m_attackState->getMachineGoalObject();
 	if (goalObj)
@@ -827,6 +849,12 @@ StateReturnType AITNGuardAttackAggressorState::onEnter()
 //-------------------------------------------------------------------------------------------------
 StateReturnType AITNGuardAttackAggressorState::update()
 {
+	// TheSuperHackers @bugfix Cryo 16/12/2026 Do not use the attack state when onEnter did not create one.
+	if (m_attackState == nullptr)
+	{
+		return STATE_SUCCESS;
+	}
+
 	if (m_attackState->getMachine()->getCurrentStateID() == AttackStateMachine::FIRE_WEAPON) {
 		Object *nemesis = TheGameLogic->findObjectByID(getGuardMachine()->getNemesisID());
 		Player *ownerPlayer = getMachineOwner()->getControllingPlayer();
