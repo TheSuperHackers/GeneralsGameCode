@@ -1396,6 +1396,16 @@ static CommandLineParam paramsForEngineInit[] =
 
 };
 
+static const CommandLineParam* findCommandLineParam(const char* name, const CommandLineParam* params, int numParams)
+{
+	for (int param = 0; param < numParams; ++param)
+	{
+		if (stricmp(name, params[param].name) == 0)
+			return &params[param];
+	}
+	return nullptr;
+}
+
 static void parseCommandLine(const CommandLineParam* params, int numParams, BoolVector &parsedArguments)
 {
 	// Startup parsing can run from static constructors, before WinMain.
@@ -1431,16 +1441,29 @@ static void parseCommandLine(const CommandLineParam* params, int numParams, Bool
 		if (parsedArguments[arg])
 			continue;
 
-		for (int param = 0; param < numParams; ++param)
-		{
-			if (stricmp(argv[arg], params[param].name) != 0)
-				continue;
+		const CommandLineParam* param = findCommandLineParam(argv[arg], params, numParams);
+		if (!param)
+			continue;
 
-			parsedArgCount = params[param].func(argv + arg, argc - arg);
-			for (int i = 0; i < parsedArgCount && arg + i < argc; ++i)
-				parsedArguments[arg + i] = TRUE;
-			break;
+		// TheSuperHackers @bugfix An option with a missing value must leave the next
+		// option for its own parsing pass, even if it is registered in the other table.
+		int availableArgs = argc - arg;
+		if (availableArgs > 1)
+		{
+			const char* nextArg = argv[arg + 1];
+			if (findCommandLineParam(nextArg, paramsForStartup, ARRAY_SIZE(paramsForStartup)) ||
+				findCommandLineParam(nextArg, paramsForEngineInit, ARRAY_SIZE(paramsForEngineInit)))
+			{
+				availableArgs = 1;
+			}
 		}
+
+		// Some handlers report their usual count even when the value is missing.
+		parsedArgCount = param->func(argv + arg, availableArgs);
+		if (parsedArgCount > availableArgs)
+			parsedArgCount = availableArgs;
+		for (int i = 0; i < parsedArgCount; ++i)
+			parsedArguments[arg + i] = TRUE;
 	}
 }
 
