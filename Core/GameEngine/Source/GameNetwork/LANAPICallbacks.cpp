@@ -320,6 +320,7 @@ void LANAPI::OnGameOptions( UnsignedInt playerIP, Int playerSlot, AsciiString op
 			AsciiString key;
 			AsciiString munkee = options;
 			munkee.nextToken(&key, "=");
+			const char* value = munkee.isEmpty() ? "" : munkee.str() + 1;
 			//DEBUG_LOG(("GameOpt request: key=%s, val=%s from player %d", key.str(), munkee.str(), playerSlot));
 
 			LANGameSlot *slot = m_currentGame->getLANSlot(playerSlot);
@@ -328,12 +329,12 @@ void LANAPI::OnGameOptions( UnsignedInt playerIP, Int playerSlot, AsciiString op
 
 			if (key == "User")
 			{
-				slot->setLogin(munkee.str()+1);
+				slot->setLogin(value);
 				return;
 			}
 			else if (key == "Host")
 			{
-				slot->setHost(munkee.str()+1);
+				slot->setHost(value);
 				return;
 			}
 		}
@@ -352,7 +353,7 @@ void LANAPI::OnGameOptions( UnsignedInt playerIP, Int playerSlot, AsciiString op
 				Bool shouldUnaccept = false;
 				AsciiString key;
 				options.nextToken(&key, "=");
-				Int val = atoi(options.str()+1);
+				Int val = atoi(options.isEmpty() ? "" : options.str() + 1);
 				DEBUG_LOG(("GameOpt request: key=%s, val=%s from player %d", key.str(), options.str(), playerSlot));
 
 				LANGameSlot *slot = m_currentGame->getLANSlot(playerSlot);

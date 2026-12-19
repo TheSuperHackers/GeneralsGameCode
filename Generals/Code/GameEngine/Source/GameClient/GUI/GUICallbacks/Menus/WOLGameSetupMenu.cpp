@@ -2071,9 +2071,10 @@ void WOLGameSetupMenuUpdate( WindowLayout * layout, void *userData)
 								Bool shouldUnaccept = false;
 								AsciiString key;
 								options.nextToken(&key, "=");
-								Int val = atoi(options.str()+1);
-								UnsignedInt uVal = atoi(options.str()+1);
-								DEBUG_LOG(("GameOpt request: key=%s, val=%s from player %d", key.str(), options.str()+1, slotNum));
+								const char* value = options.isEmpty() ? "" : options.str() + 1;
+								Int val = atoi(value);
+								UnsignedInt uVal = atoi(value);
+								DEBUG_LOG(("GameOpt request: key=%s, val=%s from player %d", key.str(), value, slotNum));
 
 								GameSpyGameSlot *slot = game->getGameSpySlot(slotNum);
 								if (!slot)
@@ -2194,9 +2195,9 @@ void WOLGameSetupMenuUpdate( WindowLayout * layout, void *userData)
 								}
 								else if (key == "Ping")
 								{
-									slot->setPingString(options.str()+1);
+									slot->setPingString(value);
 									TheGameSpyInfo->setGameOptions();
-									DEBUG_LOG(("Setting ping string to %s for player %d", options.str()+1, slotNum));
+									DEBUG_LOG(("Setting ping string to %s for player %d", value, slotNum));
 								}
 
 								if (change)

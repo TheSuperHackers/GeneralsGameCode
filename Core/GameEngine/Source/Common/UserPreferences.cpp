@@ -135,7 +135,7 @@ Bool UserPreferences::load(AsciiString fname)
 
 			AsciiString key, val;
 			line.nextToken(&key, "=");
-			val = line.str() + 1;
+			val = line.isEmpty() ? "" : line.str() + 1;
 
 			key.trim();
 			val.trim();
