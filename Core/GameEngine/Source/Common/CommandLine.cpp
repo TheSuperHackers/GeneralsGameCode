@@ -25,10 +25,9 @@
 
 #include "PreRTS.h"	// This must go first in EVERY cpp file in the GameEngine
 
-#include "Common/ArchiveFileSystem.h"
 #include "Common/CommandLine.h"
 #include "Common/CRCDebug.h"
-#include "Common/LocalFileSystem.h"
+#include "Common/FileSystem.h"
 #include "Common/version.h"
 #include "Common/WorkingDirectory.h"
 #include "GameClient/ClientInstance.h"
@@ -1114,15 +1113,14 @@ Int parseMod(char *args[], Int num)
 		}
 		else
 		{
+#if RTS_GENERALS
+			// TheSuperHackers @info L3-M 12/12/2026 GameData.ini has not set the user data folder yet.
+			modPath.format("%s%s", GlobalData::getDefaultUserDataPath().str(), args[1]);
+#else
 			modPath.format("%s%s", TheGlobalData->getPath_UserData().str(), args[1]);
+#endif
 		}
 		DEBUG_LOG(("Looking for mod '%s'", modPath.str()));
-
-		if (!TheLocalFileSystem->doesFileExist(modPath.str()))
-		{
-			DEBUG_LOG(("Mod does not exist."));
-			return 2; // no such file/dir.
-		}
 
 		// now check for dir-ness
 		struct _stat statBuf;
@@ -1134,17 +1132,16 @@ Int parseMod(char *args[], Int num)
 
 		if (statBuf.st_mode & _S_IFDIR)
 		{
-			if (!modPath.endsWith("\\") && !modPath.endsWith("/"))
-				modPath.concat('\\');
+			FileSystem::ensureTrailingPathSeparatorInPath(modPath);
 			DEBUG_LOG(("Mod dir is '%s'.", modPath.str()));
-			TheWritableGlobalData->m_modDir = modPath;
+			TheWritableGlobalData->m_modDirs.push_back(modPath);
 		}
 		else
 		{
 			DEBUG_LOG(("Mod file is '%s'.", modPath.str()));
-			TheWritableGlobalData->m_modBIG = modPath;
 		}
 
+		TheWritableGlobalData->m_modPaths.push_back(modPath);
 		return 2;
 	}
 	return 1;
@@ -1219,6 +1216,10 @@ static CommandLineParam paramsForStartup[] =
 	// Load .big files from this folder after the game folder. Repeat it for more folders. Earlier folders take priority.
 	// In Zero Hour, the Generals InstallPath registry folder loads after them. Relative paths are resolved from the working directory.
 	{ "-dataDir", parseDataDir },
+
+	// TheSuperHackers @bugfix L3-M 12/12/2026 Load mod BIG files before game BIG files.
+	// TheSuperHackers @feature L3-M 12/12/2026 Repeat -mod for each BIG file or folder. Earlier mods take priority.
+	{ "-mod", parseMod },
 };
 
 // These Params are parsed during Engine Init before INI data is loaded
@@ -1233,7 +1234,6 @@ static CommandLineParam paramsForEngineInit[] =
 	{ "-particleEdit", parseParticleEdit },
 	{ "-scriptDebug", parseScriptDebug },
 	{ "-playStats", parsePlayStats },
-	{ "-mod", parseMod },
 	{ "-noshaders", parseNoShaders },
 	{ "-quickstart", parseQuickStart },
 	{ "-useWaveEditor", parseUseWaveEditor },
