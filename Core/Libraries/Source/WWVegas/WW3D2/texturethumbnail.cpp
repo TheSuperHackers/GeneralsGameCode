@@ -27,6 +27,7 @@
 #include "WWLib/ffactory.h"
 #include "WWLib/RAWFILE.h"
 #include "WWDebug/wwprofile.h"
+#include <Utility/bit_adapter.h>
 #include <windows.h>
 
 static DLListClass<ThumbnailManagerClass> ThumbnailManagerList;
@@ -188,18 +189,8 @@ ThumbnailClass::ThumbnailClass(ThumbnailManagerClass* manager, const StringClass
 			Height>>=2;
 		}
 
-		unsigned poweroftwowidth = 1;
-		while (poweroftwowidth < Width) {
-			poweroftwowidth <<= 1;
-		}
-
-		unsigned poweroftwoheight = 1;
-		while (poweroftwoheight < Height) {
-			poweroftwoheight <<= 1;
-		}
-
-		Width=poweroftwowidth;
-		Height=poweroftwoheight;
+		Width=std::bit_ceil(Width);
+		Height=std::bit_ceil(Height);
 
 		unsigned src_width=targa.Header.Width;
 		unsigned src_height=targa.Header.Height;
