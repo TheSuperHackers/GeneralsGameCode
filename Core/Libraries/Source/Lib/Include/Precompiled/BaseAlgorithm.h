@@ -61,19 +61,3 @@ inline Int IABS(Int x)
   
 	return -x;
 }
-
-template <typename NUM>
-inline NUM highestBit(NUM x)
-{
-	static_assert(sizeof(NUM) <= 8, "NUM must be 8 bytes or less");
-	UnsignedInt64 y = static_cast<UnsignedInt64>(x);
-
-	y |= (y >> 1);
-	y |= (y >> 2);
-	y |= (y >> 4);
-	y |= (y >> 8);
-	y |= (y >> 16);
-	y |= (y >> 32);
-
-	return static_cast<NUM>(y & ~(y >> 1));
-}
