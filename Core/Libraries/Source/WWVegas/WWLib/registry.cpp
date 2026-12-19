@@ -40,6 +40,8 @@
 #include <assert.h>
 #include <windows.h>
 
+#include <Utility/stringex.h>
+
 //#include "wwdebug.h"
 
 bool RegistryClass::IsLocked = false;
@@ -512,15 +514,15 @@ void RegistryClass::Load_Registry(const char *filename, char *old_path, char *ne
 					entry = (char*)ini.Get_Entry(section_name, index++);
 					if (entry) {
 
-						if (strncmp(entry, "BIN_", 4) == 0) {
+						if (startsWith(entry, "BIN_")) {
 							int len = ini.Get_UUBlock(section_name, entry, buffer, sizeof(buffer));
 							reg.Set_Bin(entry+4, buffer, len);
 						} else {
-							if (strncmp(entry, "DWORD_", 6) == 0) {
+							if (startsWith(entry, "DWORD_")) {
 								int temp = ini.Get_Int(section_name, entry, 0);
 								reg.Set_Int(entry+6, temp);
 							} else {
-					 			if (strncmp(entry, "STRING_", 7) == 0) {
+								if (startsWith(entry, "STRING_")) {
 									ini.Get_String(section_name, entry, "", string, sizeof(string));
 									reg.Set_String(entry+7, string);
 								} else {
