@@ -394,7 +394,7 @@ set(GAMEENGINE_SRC
     Include/GameLogic/Module/SpecialPowerModule.h
     Include/GameLogic/Module/SpecialPowerUpdateModule.h
     Include/GameLogic/Module/SpyVisionSpecialPower.h
-    Include/GameLogic/Module/SpyVisionUpdate.h
+#    Include/GameLogic/Module/SpyVisionUpdate.h
     Include/GameLogic/Module/SquishCollide.h
     Include/GameLogic/Module/StatusBitsUpgrade.h
     Include/GameLogic/Module/StealthDetectorUpdate.h
@@ -958,7 +958,7 @@ set(GAMEENGINE_SRC
     Source/GameLogic/Object/Update/RadiusDecalUpdate.cpp
     Source/GameLogic/Object/Update/SlavedUpdate.cpp
     Source/GameLogic/Object/Update/SpecialAbilityUpdate.cpp
-    Source/GameLogic/Object/Update/SpyVisionUpdate.cpp
+#    Source/GameLogic/Object/Update/SpyVisionUpdate.cpp
     Source/GameLogic/Object/Update/StealthDetectorUpdate.cpp
     Source/GameLogic/Object/Update/StealthUpdate.cpp
     Source/GameLogic/Object/Update/StickyBombUpdate.cpp
