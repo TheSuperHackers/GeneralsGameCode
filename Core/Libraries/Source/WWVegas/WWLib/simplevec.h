@@ -38,6 +38,7 @@
 
 #include "always.h"
 #include <assert.h>
+#include <Utility/algorithm_adapter.h>
 
 
 #if (_MSC_VER >= 1200)
@@ -115,7 +116,7 @@ inline bool SimpleVecClass<T>::Resize(int newsize)
 			/*
 			**	Mem copy as much of the old vector into the new vector as possible.
 			*/
-			int copycount = (newsize < VectorMax) ? newsize : VectorMax;
+			int copycount = std::min(VectorMax, newsize);
 			memcpy(newptr,Vector,copycount * sizeof(T));
 
 			/*

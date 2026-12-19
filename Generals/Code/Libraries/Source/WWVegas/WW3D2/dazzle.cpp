@@ -1126,7 +1126,7 @@ void DazzleRenderObjClass::Render_Dazzle(CameraClass* camera)
 	int dazzle_poly_count=dazzle_vertex_count>>1;
 	int halo_poly_count=halo_vertex_count>>1;
 	int lensflare_poly_count=lensflare_vertex_count>>1;
-	int poly_count=halo_poly_count>dazzle_poly_count ? halo_poly_count : dazzle_poly_count;
+	int poly_count=std::max(dazzle_poly_count, halo_poly_count);
 	if (lensflare_poly_count>poly_count) poly_count=lensflare_poly_count;
 	if (!poly_count) {
 		return;

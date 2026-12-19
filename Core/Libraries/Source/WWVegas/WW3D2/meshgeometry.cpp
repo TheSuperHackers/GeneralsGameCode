@@ -47,6 +47,7 @@
 #include "w3d_file.h"
 #include "WWMath/vp.h"
 #include "htree.h"
+#include <Utility/algorithm_adapter.h>
 
 
 #if (OPTIMIZE_PLANEEQ_RAM)
@@ -1375,8 +1376,8 @@ void MeshGeometryClass::Scale(const Vector3 &sc)
 	BoundSphereCenter.Scale(sc);
 
 	float max;
-	max = (sc.X > sc.Y)	? sc.X	: sc.Y;
-	max = (max > sc.Z)	? max		: sc.Z;
+	max = std::max(sc.Y, sc.X);
+	max = std::max(sc.Z, max);
 	BoundSphereRadius *= max;
 
 	// If scaling uniformly normals are OK:

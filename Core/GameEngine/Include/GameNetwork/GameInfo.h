@@ -32,6 +32,7 @@
 #include "Common/Money.h"
 #include "GameNetwork/NetworkDefs.h"
 #include "GameNetwork/FirewallHelper.h"
+#include <Utility/algorithm_adapter.h>
 
 enum SlotState CPP_11(: Int)
 {
@@ -217,7 +218,7 @@ public:
 	virtual void closeOpenSlots();						///< close all slots that are currently unoccupied.
 
 	// CRC checking hack
-	void setCRCInterval( Int val ) { m_crcInterval = (val<100)?val:100; }
+	void setCRCInterval( Int val ) { m_crcInterval = std::min(100, val); }
 	Int getCRCInterval() const { return m_crcInterval; }
 
 	Bool haveWeSurrendered() { return m_surrendered; }

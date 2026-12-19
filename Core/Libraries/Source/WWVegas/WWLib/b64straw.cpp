@@ -35,6 +35,7 @@
 #include	"always.h"
 #include	"b64straw.h"
 #include	"base64.h"
+#include <Utility/algorithm_adapter.h>
 
 
 // The nature of Base 64 encoding means that the data will increase in size by 30% when encoding and
@@ -70,7 +71,7 @@ int Base64Straw::Get(void * source, int slen)
 		**	Transfer any processed bytes available to the request buffer.
 		*/
 		if (Counter > 0) {
-			int len = (slen < Counter) ? slen : Counter;
+			int len = std::min(Counter, slen);
 			memmove(source, &to[tosize-Counter], len);
 			Counter -= len;
 			slen -= len;

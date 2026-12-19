@@ -57,6 +57,7 @@
 #include "WW3D2/Renderer.h"
 #include "WW3D2/dx8renderer.h"
 #include "WW3D2/camera.h"
+#include <Utility/algorithm_adapter.h>
 
 
 //-----------------------------------------------------------------------------
@@ -293,9 +294,9 @@ void W3DTerrainBackground::fillVBRecursive(UnsignedShort *ib, Int xOffset, Int y
 	for (i=0; i<=width; i++) {
 		for (j=0; j<=width; j++) {
 			Int k = minX+i;
-			k = k<limitX?k:limitX;
+			k = std::min(limitX, k);
 			Int l = minY+j;
-			l = l<limitY?l:limitY;
+			l = std::min(limitY, l);
 			if (cornerHeight!=m_map->getHeight(k, l)) {
 				match = false;
 				break;
@@ -426,9 +427,9 @@ void W3DTerrainBackground::setFlipRecursive(Int xOffset, Int yOffset, Int width)
 	for (i=0; i<=width; i++) {
 		for (j=0; j<=width; j++) {
 			Int k = minX+i;
-			k = k<limitX?k:limitX;
+			k = std::min(limitX, k);
 			Int l = minY+j;
-			l = l<limitY?l:limitY;
+			l = std::min(limitY, l);
 			if (cornerHeight!=m_map->getHeight(k, l)) {
 				match = false;
 				break;
@@ -521,8 +522,8 @@ void W3DTerrainBackground::doTesselatedUpdate(const IRegion2D &partialRange, Wor
 			if (m_map->getFlipState(i, j)) {
 				curVb->diffuse = (0<<24)|TheTerrainRenderObject->getStaticDiffuse(i,j);
 				Vector3 pos;
-				Int k = i<limitX?i:limitX;
-				Int l = j<limitY?j:limitY;
+				Int k = std::min(limitX, i);
+				Int l = std::min(limitY, j);
 				pos.Z = ((float)m_map->getHeight(k,l)*MAP_HEIGHT_SCALE);
 				pos.X = (i)*MAP_XY_FACTOR - m_map->getBorderSizeInline()*MAP_XY_FACTOR;
 				pos.Y = (j)*MAP_XY_FACTOR - m_map->getBorderSizeInline()*MAP_XY_FACTOR;
@@ -565,8 +566,8 @@ void W3DTerrainBackground::doTesselatedUpdate(const IRegion2D &partialRange, Wor
 	for (j=minY; j<=maxY; j+=1) {
 		for (i=minX; i<=maxX; i+=1) {
 			Vector3 pos;
-			Int k = i<limitX?i:limitX;
-			Int l = j<limitY?j:limitY;
+			Int k = std::min(limitX, i);
+			Int l = std::min(limitY, j);
 			pos.Z = ((float)m_map->getHeight(k,l)*MAP_HEIGHT_SCALE);
 			pos.X = (i)*MAP_XY_FACTOR - m_map->getBorderSizeInline()*MAP_XY_FACTOR;
 			pos.Y = (j)*MAP_XY_FACTOR - m_map->getBorderSizeInline()*MAP_XY_FACTOR;

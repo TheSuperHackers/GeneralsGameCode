@@ -37,6 +37,7 @@
 #include "WWLib/always.h"
 #include "vector3.h"
 #include "matrix3d.h"
+#include <Utility/algorithm_adapter.h>
 
 
 /////////////////////////////////////////////////////////////////////
@@ -232,7 +233,7 @@ inline void SphereClass::Add_Sphere(const SphereClass & s)
 
 	float dist = (s.Center - Center).Length();
 	if (dist == 0.0f) {
-		Radius = (Radius > s.Radius) ? Radius : s.Radius;
+		Radius = std::max(s.Radius, Radius);
 		return;
 	}
 

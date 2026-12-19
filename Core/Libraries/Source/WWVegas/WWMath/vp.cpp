@@ -44,6 +44,7 @@
 #include "WWDebug/wwdebug.h"
 #include "WWLib/cpudetect.h"
 #include <memory.h>
+#include <Utility/algorithm_adapter.h>
 
 #define SHUFFLE(x, y, z, w)	(((x)&3)<< 6|((y)&3)<<4|((z)&3)<< 2|((w)&3))
 #define	BROADCAST(XMM, INDEX)	__asm	shufps	XMM,XMM,(((INDEX)&3)<< 6|((INDEX)&3)<<4|((INDEX)&3)<< 2|((INDEX)&3))
@@ -463,17 +464,17 @@ void VectorProcessorClass::Clamp(Vector4 *dst,const Vector4 *src, const float mi
 
 	for (i=0; i<count; i++)
 	{
-		dst[i].X=(src[i].X<min)?min:src[i].X;
-		dst[i].X=(src[i].X>max)?max:src[i].X;
+		dst[i].X=std::max(src[i].X, min);
+		dst[i].X=std::min(src[i].X, max);
 
-		dst[i].Y=(src[i].Y<min)?min:src[i].Y;
-		dst[i].Y=(src[i].Y>max)?max:src[i].Y;
+		dst[i].Y=std::max(src[i].Y, min);
+		dst[i].Y=std::min(src[i].Y, max);
 
-		dst[i].Z=(src[i].Z<min)?min:src[i].Z;
-		dst[i].Z=(src[i].Z>max)?max:src[i].Z;
+		dst[i].Z=std::max(src[i].Z, min);
+		dst[i].Z=std::min(src[i].Z, max);
 
-		dst[i].W=(src[i].W<min)?min:src[i].W;
-		dst[i].W=(src[i].W>max)?max:src[i].W;
+		dst[i].W=std::max(src[i].W, min);
+		dst[i].W=std::min(src[i].W, max);
 	}
 }
 
@@ -529,7 +530,7 @@ void VectorProcessorClass::DotProduct(float *dst, const Vector3 &a, const Vector
 void VectorProcessorClass::ClampMin(float *dst, float *src, const float min, const int count)
 {
 	for (int i=0; i<count; i++)
-		dst[i]=(src[i]>min?src[i]:min);
+		dst[i]=std::max(min, src[i]);
 }
 
 void VectorProcessorClass::Power(float *dst, float *src, const float pow, const int count)
