@@ -69,15 +69,6 @@ void WOLCustomScoreScreenInit( WindowLayout *layout, void *userData )
 	buttonDisconnect = TheWindowManager->winGetWindowFromId( nullptr,  buttonDisconnectID);
 	buttonLobby = TheWindowManager->winGetWindowFromId( nullptr,  buttonLobbyID);
 
-	/*
-	if (WOL::TheWOL->getState() == WOL::WOLAPI_FATAL_ERROR)
-	{
-		// We can get to the score screen even though we've been disconnected.  Just hide
-		// any buttons that lead back into WOL.
-		buttonLobby->winHide( TRUE );
-	}
-	*/
-
 	// Show Menu
 	layout->hide( FALSE );
 
@@ -103,10 +94,6 @@ void WOLCustomScoreScreenShutdown( WindowLayout *layout, void *userData )
 //-------------------------------------------------------------------------------------------------
 void WOLCustomScoreScreenUpdate( WindowLayout * layout, void *userData)
 {
-	/*
-	if (WOL::TheWOL)
-		WOL::TheWOL->update();
-	*/
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -189,32 +176,6 @@ WindowMsgHandledType WOLCustomScoreScreenSystem( GameWindow *window, UnsignedInt
 
 		case GBM_SELECTED:
 			{
-				/*
-				GameWindow *control = (GameWindow *)mData1;
-				Int controlID = control->winGetWindowId();
-
-				if ( controlID == buttonDisconnectID )
-				{
-					if (WOL::TheWOL->setState( WOL::WOLAPI_FATAL_ERROR ))
-					{
-						WOL::TheWOL->addCommand( WOL::WOLCOMMAND_RESET );  // don't display an error, log out, or anything
-					}
-
-				}
-				else if ( controlID == buttonLobbyID )
-				{
-					if (WOL::TheWOL->getState() != WOL::WOLAPI_FATAL_ERROR)
-					{
-						WOL::TheWOL->setScreen(WOL::WOLAPI_MENU_CUSTOMLOBBY);
-						WOL::TheWOL->setGameMode(WOL::WOLTYPE_CUSTOM);
-						WOL::TheWOL->setState( WOL::WOLAPI_LOBBY );
-						WOL::TheWOL->addCommand( WOL::WOLCOMMAND_REFRESH_CHANNELS );
-					}
-					else
-					{
-					}
-				}
-				*/
 				break;
 			}
 
