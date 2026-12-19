@@ -3566,7 +3566,7 @@ void ParticleSystemManager::removeParticle( Particle *particleToRemove)
 void ParticleSystemManager::friend_addParticleSystem( ParticleSystem *particleSystemToAdd )
 {
 	DEBUG_ASSERTCRASH(particleSystemToAdd != nullptr, ("ParticleSystemManager::friend_addParticleSystem: ParticleSystem is null"));
-	m_allParticleSystemList.push_back(particleSystemToAdd);
+	particleSystemToAdd->m_listPosition = m_allParticleSystemList.insert(m_allParticleSystemList.end(), particleSystemToAdd);
 	m_systemMap[particleSystemToAdd->getSystemID()] = particleSystemToAdd;
 	++m_particleSystemCount;
 }
@@ -3576,14 +3576,11 @@ void ParticleSystemManager::friend_addParticleSystem( ParticleSystem *particleSy
 // ------------------------------------------------------------------------------------------------
 void ParticleSystemManager::friend_removeParticleSystem( ParticleSystem *particleSystemToRemove )
 {
-	ParticleSystemListIt it = std::find(m_allParticleSystemList.begin(), m_allParticleSystemList.end(), particleSystemToRemove);
-	if (it != m_allParticleSystemList.end()) {
-		m_systemMap.erase((*it)->getSystemID());
-		m_allParticleSystemList.erase(it);
-		--m_particleSystemCount;
-	} else {
-		DEBUG_CRASH(("ParticleSystemManager::friend_removeParticleSystem: ParticleSystem to remove was not recognized"));
-	}
+	const ParticleSystemListIt it = particleSystemToRemove->m_listPosition;
+	DEBUG_ASSERTCRASH(*it == particleSystemToRemove, ("ParticleSystemManager::friend_removeParticleSystem: Particle system list position mismatch"));
+	m_systemMap.erase(particleSystemToRemove->getSystemID());
+	m_allParticleSystemList.erase(it);
+	--m_particleSystemCount;
 }
 
 // ------------------------------------------------------------------------------------------------

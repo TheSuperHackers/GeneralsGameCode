@@ -810,9 +810,11 @@ protected:
 	Bool							m_isSaveable;													///< true if this system should be saved/loaded
 	Bool							m_skipParentXfrm;											///< true if this system is already in world space.
 
-
 	// the actual particle system data is inherited from ParticleSystemInfo
 
+private:
+	friend class ParticleSystemManager;
+	std::list<ParticleSystem*>::iterator m_listPosition;
 };
 
 
