@@ -154,21 +154,6 @@ static void populateSkirmishBattleHonors();
 enum{ GREATER_NO_FPS_LIMIT = 60};
 Bool doUpdateSlotList = TRUE;
 
-static Int getNextSelectablePlayer(Int start)
-{
-	if (!TheSkirmishGameInfo->amIHost())
-		return -1;
-	for (Int j=start; j<MAX_SLOTS; ++j)
-	{
-		GameSlot *slot = TheSkirmishGameInfo->getSlot(j);
-		if (slot && slot->getStartPos() == -1 && (j==TheSkirmishGameInfo->getLocalSlotNum() || slot->isAI()))
-		{
-			return j;
-		}
-	}
-	return -1;
-}
-
 SkirmishPreferences::SkirmishPreferences()
 {
 	loadFromIniFile();
@@ -468,7 +453,7 @@ static void startPressed()
 {
 
 	BOOL isReady = FALSE;
-	Int playerCount = TheSkirmishGameInfo->getNumPlayers();
+	Int playerCount = TheSkirmishGameInfo->getNumNonObserverPlayers();
 	AsciiString lowerMap = TheSkirmishGameInfo->getMap();
 	lowerMap.toLower();
 	std::map<AsciiString, MapMetaData>::iterator it = TheMapCache->find(lowerMap);
@@ -927,6 +912,11 @@ static void handlePlayerTemplateSelection(int index)
 			return;
 
 		slot->setPlayerTemplate(playerTemplate);
+		if (playerTemplate == PLAYERTEMPLATE_OBSERVER)
+		{
+			slot->setColor(-1);
+			slot->setTeamNumber(-1);
+		}
 	}
   //skirmishUpdateSlotList();
 }
@@ -1137,7 +1127,7 @@ void InitSkirmishGameGadgets()
 	{
 		PopulateColorComboBox(i, comboBoxColor, TheSkirmishGameInfo );
 		GadgetComboBoxSetSelectedPos(comboBoxColor[i], 0);
-		PopulatePlayerTemplateComboBox(i, comboBoxPlayerTemplate, TheSkirmishGameInfo, FALSE );
+		PopulatePlayerTemplateComboBox(i, comboBoxPlayerTemplate, TheSkirmishGameInfo, i == 0);
 		PopulateTeamComboBox(i, comboBoxTeam, TheSkirmishGameInfo );
 
 //		if (buttonStartPosition[i])
@@ -1159,6 +1149,7 @@ void skirmishUpdateSlotList()
 	  if (it != TheMapCache->end())
 	  {
       GadgetStaticTextSetText(textEntryMapDisplay, it->second.m_displayName);
+      buttonStart->winEnable(!it->second.m_isMultiplayer || TheSkirmishGameInfo->getNumNonObserverPlayers() > 0);
     }
     GadgetTextEntrySetText( textEntryPlayerName, TheSkirmishGameInfo->getSlot(0)->getName() );
     UpdateSlotList( TheSkirmishGameInfo, comboBoxPlayer,
@@ -1665,7 +1656,7 @@ WindowMsgHandledType SkirmishGameOptionsMenuSystem( GameWindow *window, Unsigned
 								if (playerIdxInPos == TheSkirmishGameInfo->getLocalSlotNum() || (TheSkirmishGameInfo->amIHost() && slot && slot->isAI()))
 								{
 									// it's one of my type.  Try to change it.
-									Int nextPlayer = getNextSelectablePlayer(playerIdxInPos+1);
+									Int nextPlayer = TheSkirmishGameInfo->getNextSelectablePlayer(playerIdxInPos + 1);
 									handleStartPositionSelection(playerIdxInPos, -1);
 									if (nextPlayer >= 0)
 									{
@@ -1675,11 +1666,17 @@ WindowMsgHandledType SkirmishGameOptionsMenuSystem( GameWindow *window, Unsigned
 							}
 							else
 							{
-								// nobody in the slot - put us in
-								Int nextPlayer = getNextSelectablePlayer(0);
+								Int nextPlayer = TheSkirmishGameInfo->getNextSelectablePlayer(0);
 								if (nextPlayer < 0)
-									nextPlayer = TheSkirmishGameInfo->getLocalSlotNum();
-								handleStartPositionSelection(nextPlayer, i);
+								{
+									// Everyone has a start. Move the first non-observer to the empty spot.
+									nextPlayer = TheSkirmishGameInfo->getNextNonObserverPlayer(0);
+								}
+
+								if (nextPlayer >= 0)
+								{
+									handleStartPositionSelection(nextPlayer, i);
+								}
 							}
 							skirmishUpdateSlotList();
 							sandboxOk = FALSE;

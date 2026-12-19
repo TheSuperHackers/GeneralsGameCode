@@ -1310,7 +1310,7 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 			}
 */
 
-			if (isSkirmishOrSkirmishReplay)
+			if (isSkirmishOrSkirmishReplay && slot->getPlayerTemplate() != PLAYERTEMPLATE_OBSERVER)
 			{
 				d.setBool(TheKey_playerIsSkirmish, true);
 				switch (slot->getState()) {
