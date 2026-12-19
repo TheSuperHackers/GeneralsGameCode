@@ -1137,7 +1137,7 @@ Bool SpecialAbilityUpdate::initLaser(Object* specialObject, Object* target )
   {
     endPos = startPos;
   }
-  update->initLaser( getObject(), target, &startPos, &endPos, data->m_specialObjectAttachToBoneName );
+  update->initLaser(getObject(), target, &startPos, &endPos, nullptr, nullptr, data->m_specialObjectAttachToBoneName);
   return true;
 }
 
