@@ -34,6 +34,8 @@
 #include "Common/NameKeyGenerator.h"
 
 #include "Common/MultiplayerSettings.h"
+#include "GameClient/DisplayStringManager.h"
+#include "GameClient/GadgetCheckBox.h"
 #include "GameClient/GadgetListBox.h"
 #include "GameClient/GadgetComboBox.h"
 #include "GameClient/GadgetTextEntry.h"
@@ -355,6 +357,161 @@ void PopulateStartingCashComboBox(GameWindow *comboBox, GameInfo *myGame)
   }
 
   GadgetComboBoxSetSelectedPos(comboBox, currentSelectionIndex);
+}
+
+// -----------------------------------------------------------------------------
+// TheSuperHackers @feature The superweapon restriction can be set to a number of superweapons per player,
+// instead of only being switched between no restriction and a restriction of one superweapon.
+// The restriction applies to all superweapons together, because they share the same MaxSimultaneousLinkKey.
+static const Int SuperweaponRestrictionMaxDigits = 3;
+
+static UnsignedShort parseSuperweaponRestriction( const UnicodeString& text )
+{
+  Int restriction = 0;
+  for ( const WideChar *c = text.str(); *c != 0; ++c )
+  {
+    if ( *c < L'0' || *c > L'9' )
+      return 0;
+
+    restriction = restriction * 10 + ( *c - L'0' );
+    if ( restriction > 0xFFFF )
+      return 0xFFFF;
+  }
+
+  return (UnsignedShort)restriction;
+}
+
+GameWindow *CreateSuperweaponRestrictionTextEntry( GameWindow *checkBoxLimitSuperweapons, GameWindow *comboBoxTemplate, Int windowId )
+{
+#if ENABLE_GUI_HACKS
+  // TheSuperHackers @feature The original window layouts only have a check box that limits superweapons to one per player.
+  // A text entry after the text of the check box sets the number of superweapons per player. The layouts have no data
+  // for it, so it takes the font, height and text colors of the given template combo box.
+  if ( checkBoxLimitSuperweapons == nullptr || comboBoxTemplate == nullptr )
+    return nullptr;
+
+  GameWindow *parent = checkBoxLimitSuperweapons->winGetParent();
+
+  // The menu can be initialized again without reloading its layout.
+  GameWindow *existingTextEntry = TheWindowManager->winGetWindowFromId( parent, windowId );
+  if ( existingTextEntry != nullptr )
+    return existingTextEntry;
+
+  Int x, y, width, height, templateWidth, templateHeight;
+  checkBoxLimitSuperweapons->winGetPosition( &x, &y );
+  checkBoxLimitSuperweapons->winGetSize( &width, &height );
+  comboBoxTemplate->winGetSize( &templateWidth, &templateHeight );
+  GameFont *font = comboBoxTemplate->winGetFont();
+
+  // The check box draws its box as wide as it is high, followed by its text.
+  Int checkBoxTextWidth = 0;
+  DisplayString *checkBoxText = checkBoxLimitSuperweapons->winGetInstanceData()->getTextDisplayString();
+  if ( checkBoxText != nullptr && checkBoxText->getTextLength() > 0 )
+  {
+    checkBoxText->setFont( checkBoxLimitSuperweapons->winGetFont() );
+    checkBoxTextWidth = checkBoxText->getWidth();
+  }
+
+  // The text entry draws its text 7 pixels into the entry and needs some room for the cursor.
+  DisplayString *digitsText = TheDisplayStringManager->newDisplayString();
+  digitsText->setFont( font );
+  digitsText->setText( UnicodeString( L"000" ) );
+  const Int textEntryWidth = digitsText->getWidth() + 16;
+  TheDisplayStringManager->freeDisplayString( digitsText );
+
+  const Int checkBoxWidth = height + checkBoxTextWidth + height / 4;
+  const UnicodeString tooltip = TheGameText->FETCH_OR_SUBSTITUTE( "TOOLTIP:SuperweaponLimit", L"Limit the number of Particle Cannons, Scud Storms, etc. per player" );
+
+  WinInstanceData instData;
+  instData.init();
+  instData.m_id = windowId;
+  instData.m_owner = parent;
+  instData.m_style = GWS_ENTRY_FIELD | GWS_MOUSE_TRACK;
+  instData.m_font = font;
+  instData.m_tooltipDelay = comboBoxTemplate->getTooltipDelay();
+  instData.setTooltipText( tooltip );
+
+  EntryData entryData;
+  memset( &entryData, 0, sizeof( entryData ) );
+  entryData.numericalOnly = TRUE;
+  entryData.maxTextLen = SuperweaponRestrictionMaxDigits + 1; // The text entry takes one character less than its maximum length.
+
+  GameWindow *textEntry = TheWindowManager->gogoGadgetTextEntry( parent, WIN_STATUS_ENABLED | WIN_STATUS_IMAGE,
+                                                                 x + checkBoxWidth, y + ( height - templateHeight ) / 2,
+                                                                 textEntryWidth, templateHeight,
+                                                                 &instData, &entryData, font, TRUE );
+  if ( textEntry == nullptr )
+    return nullptr;
+
+  textEntry->winSetWindowId( windowId );
+  textEntry->winSetEnabledTextColors( comboBoxTemplate->winGetEnabledTextColor(), comboBoxTemplate->winGetEnabledTextBorderColor() );
+  textEntry->winSetDisabledTextColors( comboBoxTemplate->winGetDisabledTextColor(), comboBoxTemplate->winGetDisabledTextBorderColor() );
+  textEntry->winSetHiliteTextColors( comboBoxTemplate->winGetHiliteTextColor(), comboBoxTemplate->winGetHiliteTextBorderColor() );
+
+  // The check box ends where the text entry begins, so that it does not take the clicks on the text entry.
+  // Its original tooltip says that superweapons are limited to one per player.
+  checkBoxLimitSuperweapons->winSetSize( checkBoxWidth, height );
+  checkBoxLimitSuperweapons->winSetTooltip( tooltip );
+
+  return textEntry;
+#else
+  return nullptr;
+#endif
+}
+
+void SetSuperweaponRestrictionControls( GameWindow *checkBoxLimitSuperweapons, GameWindow *textEntry, UnsignedShort restriction )
+{
+  // Update the text entry first, because checking the check box makes the menu read the text entry.
+  if ( textEntry != nullptr )
+  {
+    const UnicodeString text = GadgetTextEntryGetText( textEntry );
+
+    // The player types while the text entry has the input focus and is selected. Hiding the text entry removes its
+    // focus but keeps it selected. Leaving the text entry unselects it before the focus moves on.
+    const Bool isTyping = TheWindowManager->winGetFocus() == textEntry
+      && BitIsSet( textEntry->winGetInstanceData()->getState(), WIN_STATE_SELECTED );
+    if ( isTyping )
+    {
+      // Do not change the number while the player types it, but do not take a leading zero, so that the text entry
+      // never shows a zero. A restriction of zero means no restriction, which is what the unchecked check box is for.
+      const WideChar *digits = text.str();
+      while ( *digits == L'0' )
+        ++digits;
+
+      if ( digits != text.str() )
+        GadgetTextEntrySetText( textEntry, UnicodeString( digits ) );
+    }
+    else if ( restriction != 0 && parseSuperweaponRestriction( text ) != restriction )
+    {
+      // The text keeps the last number while the text entry is hidden.
+      UnicodeString number;
+      number.format( L"%u", (UnsignedInt)restriction );
+      GadgetTextEntrySetText( textEntry, number );
+    }
+
+    textEntry->winHide( restriction == 0 );
+  }
+
+  const Bool limited = ( restriction != 0 );
+  if ( GadgetCheckBoxIsChecked( checkBoxLimitSuperweapons ) != limited )
+    GadgetCheckBoxSetChecked( checkBoxLimitSuperweapons, limited );
+}
+
+UnsignedShort GetSuperweaponRestrictionFromControls( GameWindow *checkBoxLimitSuperweapons, GameWindow *textEntry, UnsignedShort currentRestriction )
+{
+  if ( !GadgetCheckBoxIsChecked( checkBoxLimitSuperweapons ) )
+    return 0;
+
+  if ( textEntry != nullptr )
+  {
+    const UnsignedShort restriction = parseSuperweaponRestriction( GadgetTextEntryGetText( textEntry ) );
+    if ( restriction != 0 )
+      return restriction;
+  }
+
+  // Keep the current restriction while the text entry has no number. Otherwise limit superweapons to one per player,
+  // like the original game does.
+  return ( currentRestriction != 0 ) ? currentRestriction : 1;
 }
 
 // -----------------------------------------------------------------------------

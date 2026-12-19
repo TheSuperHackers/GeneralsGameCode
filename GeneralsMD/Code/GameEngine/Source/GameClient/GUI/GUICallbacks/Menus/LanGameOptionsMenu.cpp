@@ -113,6 +113,7 @@ static NameKeyType buttonStartID = NAMEKEY_INVALID;
 static NameKeyType buttonChatID = NAMEKEY_INVALID;
 static NameKeyType buttonSelectMapID = NAMEKEY_INVALID;
 static NameKeyType checkboxLimitSuperweaponsID = NAMEKEY_INVALID;
+static NameKeyType textEntrySuperweaponRestrictionID = NAMEKEY_INVALID;
 static NameKeyType comboBoxStartingCashID = NAMEKEY_INVALID;
 static NameKeyType windowMapID = NAMEKEY_INVALID;
 // Window Pointers ------------------------------------------------------------------------
@@ -124,6 +125,7 @@ static GameWindow *buttonChat = nullptr;
 static GameWindow *textEntryChat = nullptr;
 static GameWindow *textEntryMapDisplay = nullptr;
 static GameWindow *checkboxLimitSuperweapons = nullptr;
+static GameWindow *textEntrySuperweaponRestriction = nullptr;
 static GameWindow *comboBoxStartingCash = nullptr;
 static GameWindow *windowMap = nullptr;
 
@@ -630,33 +632,30 @@ static void handleStartingCashSelection()
   }
 }
 
-static void handleLimitSuperweaponsClick()
+static void handleSuperweaponRestrictionChange()
 {
   LANGameInfo *myGame = TheLAN->GetMyGame();
 
   if (myGame)
   {
-    // At the moment, 1 and 0 are the only choices supported in the GUI, though the system could
-    // support more.
-    if ( GadgetCheckBoxIsChecked( checkboxLimitSuperweapons ) )
+    const UnsignedShort restriction = GetSuperweaponRestrictionFromControls( checkboxLimitSuperweapons, textEntrySuperweaponRestriction, myGame->getSuperweaponRestriction() );
+    if ( restriction != myGame->getSuperweaponRestriction() )
     {
-      myGame->setSuperweaponRestriction( 1 );
-    }
-    else
-    {
-      myGame->setSuperweaponRestriction( 0 );
-    }
-    myGame->resetAccepted();
+      myGame->setSuperweaponRestriction( restriction );
+      myGame->resetAccepted();
 
-    if (myGame->amIHost())
-    {
-      if (!s_isIniting)
+      if (myGame->amIHost())
       {
-        // send around a new slotlist
-        TheLAN->RequestGameOptions(GenerateGameOptionsString(), true);
-        lanUpdateSlotList(); // Update the accepted button UI
+        if (!s_isIniting)
+        {
+          // send around the new data
+          TheLAN->RequestGameOptions(GenerateGameOptionsString(), true);
+          lanUpdateSlotList(); // Update the accepted button UI
+        }
       }
     }
+
+    SetSuperweaponRestrictionControls( checkboxLimitSuperweapons, textEntrySuperweaponRestriction, restriction );
   }
 }
 
@@ -685,6 +684,7 @@ void InitLanGameGadgets()
 	buttonChatID = TheNameKeyGenerator->nameToKey( "LanGameOptionsMenu.wnd:ButtonEmote" ); // TODO Rename ButtonEmote to ButtonChat in .wnd file
 	buttonSelectMapID = TheNameKeyGenerator->nameToKey( "LanGameOptionsMenu.wnd:ButtonSelectMap" );
   checkboxLimitSuperweaponsID = TheNameKeyGenerator->nameToKey( "LanGameOptionsMenu.wnd:CheckboxLimitSuperweapons" );
+  textEntrySuperweaponRestrictionID = TheNameKeyGenerator->nameToKey( "LanGameOptionsMenu.wnd:TextEntrySuperweaponRestriction" );
   comboBoxStartingCashID = TheNameKeyGenerator->nameToKey( "LanGameOptionsMenu.wnd:ComboBoxStartingCash" );
 	windowMapID = TheNameKeyGenerator->nameToKey( "LanGameOptionsMenu.wnd:MapWindow" );
 
@@ -710,6 +710,7 @@ void InitLanGameGadgets()
   comboBoxStartingCash = TheWindowManager->winGetWindowFromId( parentLanGameOptions, comboBoxStartingCashID );
   DEBUG_ASSERTCRASH(comboBoxStartingCash, ("Could not find the comboBoxStartingCash"));
 	PopulateStartingCashComboBox(comboBoxStartingCash, TheLAN->GetMyGame());
+  textEntrySuperweaponRestriction = CreateSuperweaponRestrictionTextEntry( checkboxLimitSuperweapons, comboBoxStartingCash, textEntrySuperweaponRestrictionID );
 
 	windowMap = TheWindowManager->winGetWindowFromId( parentLanGameOptions,windowMapID  );
 	DEBUG_ASSERTCRASH(windowMap, ("Could not find the LanGameOptionsMenu.wnd:MapWindow" ));
@@ -804,6 +805,7 @@ void DeinitLanGameGadgets()
 	textEntryChat = nullptr;
 	textEntryMapDisplay = nullptr;
   checkboxLimitSuperweapons = nullptr;
+  textEntrySuperweaponRestriction = nullptr;
   comboBoxStartingCash = nullptr;
 	if (windowMap)
 	{
@@ -869,7 +871,7 @@ void LanGameOptionsMenuInit( WindowLayout *layout, void *userData )
 		}
 		game->setMap(mapName);
     game->setStartingCash( pref.getStartingCash() );
-    game->setSuperweaponRestriction( pref.getSuperweaponRestricted() ? 1 : 0 );
+    game->setSuperweaponRestriction( pref.getSuperweaponRestriction() );
 		if (mapData != nullptr)
 		{
 			TheLAN->GetMyGame()->getSlot(0)->setMapAvailability(true);
@@ -894,6 +896,8 @@ void LanGameOptionsMenuInit( WindowLayout *layout, void *userData )
 		buttonStart->winSetText(TheGameText->fetch("GUI:Accept"));
 		buttonSelectMap->winEnable( FALSE );
     checkboxLimitSuperweapons->winEnable( FALSE ); // Can look but only host can touch
+    if ( textEntrySuperweaponRestriction )
+      textEntrySuperweaponRestriction->winEnable( FALSE ); // Ditto
     comboBoxStartingCash->winEnable( FALSE );      // Ditto
 		TheLAN->GetMyGame()->setMapCRC( TheLAN->GetMyGame()->getMapCRC() );		// force a recheck
 		TheLAN->GetMyGame()->setMapSize( TheLAN->GetMyGame()->getMapSize() ); // of if we have the map
@@ -965,7 +969,7 @@ void updateGameOptions()
 			LanPositionStartSpots();
 		GadgetStaticTextSetText(textEntryMapDisplay, mapDisplayName);
 
-    GadgetCheckBoxSetChecked( checkboxLimitSuperweapons, theGame->getSuperweaponRestriction() != 0 );
+    SetSuperweaponRestrictionControls( checkboxLimitSuperweapons, textEntrySuperweaponRestriction, theGame->getSuperweaponRestriction() );
 		Int itemCount = GadgetComboBoxGetLength(comboBoxStartingCash);
     Int index = 0;
     for ( ; index < itemCount; index++ )
@@ -1282,7 +1286,7 @@ WindowMsgHandledType LanGameOptionsMenuSystem( GameWindow *window, UnsignedInt m
 				}
         else if ( controlID == checkboxLimitSuperweaponsID )
         {
-          handleLimitSuperweaponsClick();
+          handleSuperweaponRestrictionChange();
         }
 				else
 				{
@@ -1391,6 +1395,27 @@ WindowMsgHandledType LanGameOptionsMenuSystem( GameWindow *window, UnsignedInt m
 					}
 
 				}
+				else if ( controlID == textEntrySuperweaponRestrictionID )
+				{
+					// Leaving the text entry shows the superweapon restriction that applies.
+					TheWindowManager->winSetFocus( parentLanGameOptions );
+				}
+				break;
+			}
+		//-------------------------------------------------------------------------------------------------
+		case GEM_UPDATE_TEXT:
+			{
+				GameWindow *control = (GameWindow *)mData1;
+				if ( control->winGetWindowId() == textEntrySuperweaponRestrictionID )
+					handleSuperweaponRestrictionChange();
+				break;
+			}
+		//-------------------------------------------------------------------------------------------------
+		case GGM_FOCUS_CHANGE:
+			{
+				// TheSuperHackers @feature Show the superweapon restriction that applies after leaving its text entry.
+				if ( !mData1 && (Int)mData2 == textEntrySuperweaponRestrictionID )
+					handleSuperweaponRestrictionChange();
 				break;
 			}
 		//-------------------------------------------------------------------------------------------------

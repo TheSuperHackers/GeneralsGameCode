@@ -2909,6 +2909,25 @@ static void countExisting( Object *obj, void *userData )
 }
 
 //=============================================================================
+// Count the objects that count towards MaxSimultaneousOfType() of this unit/structure/object
+UnsignedInt Player::countObjectsOfMaxSimultaneousType( const ThingTemplate *whatToBuild ) const
+{
+  TypeCountData typeCountData;
+  typeCountData.count = 0;
+  typeCountData.type = whatToBuild;
+  typeCountData.linkKey = whatToBuild->getMaxSimultaneousLinkKey();
+  // Assumption: Things with a KINDOF_STRUCTURE flag can never be built from
+  // a factory (ProductionUpdateInterface), because the building can't move
+  // out of the factory. When we do our Starcraft port and have flying Terran
+  // buildings, we'll have to change this ;-)
+  // Remember: To ASSUME makes an ASS out of U and ME.
+  typeCountData.checkProductionInterface = !whatToBuild->isKindOf( KINDOF_STRUCTURE );
+
+  iterateObjects( countExisting, &typeCountData );
+  return typeCountData.count;
+}
+
+//=============================================================================
 // Make sure that building another of this unit/structure/object won't exceed MaxSimultaneousOfType()
 Bool Player::canBuildMoreOfType( const ThingTemplate *whatToBuild ) const
 {
@@ -2916,20 +2935,7 @@ Bool Player::canBuildMoreOfType( const ThingTemplate *whatToBuild ) const
   UnsignedInt maxSimultaneousOfType = whatToBuild->getMaxSimultaneousOfType();
   if (maxSimultaneousOfType != 0)
   {
-
-    TypeCountData typeCountData;
-    typeCountData.count = 0;
-    typeCountData.type = whatToBuild;
-    typeCountData.linkKey = whatToBuild->getMaxSimultaneousLinkKey();
-    // Assumption: Things with a KINDOF_STRUCTURE flag can never be built from
-    // a factory (ProductionUpdateInterface), because the building can't move
-    // out of the factory. When we do our Starcraft port and have flying Terran
-    // buildings, we'll have to change this ;-)
-    // Remember: To ASSUME makes an ASS out of U and ME.
-    typeCountData.checkProductionInterface = !whatToBuild->isKindOf( KINDOF_STRUCTURE );
-
-    iterateObjects( countExisting, &typeCountData );
-    if( typeCountData.count >= maxSimultaneousOfType )
+    if( countObjectsOfMaxSimultaneousType( whatToBuild ) >= maxSimultaneousOfType )
       return false;
   }
   return true;

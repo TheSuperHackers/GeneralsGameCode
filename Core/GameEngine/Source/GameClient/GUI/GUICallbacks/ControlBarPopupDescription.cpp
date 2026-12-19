@@ -337,6 +337,16 @@ void ControlBar::populateBuildTooltipLayout( const CommandButton *commandButton,
 				//Special case: When building units & buildings, the CanMakeType determines reasons for not being able to buy stuff.
 				else if( thingTemplate )
 				{
+					// TheSuperHackers @feature Show how many superweapons the player has of the number that the superweapon restriction allows.
+					// All superweapons count together, because they share the same MaxSimultaneousLinkKey.
+					const UnsignedInt maxSimultaneousOfType = thingTemplate->getMaxSimultaneousOfType();
+					if( thingTemplate->isMaxSimultaneousDeterminedBySuperweaponRestriction() && maxSimultaneousOfType != 0 )
+					{
+						descrip.concat( L"\n\n" );
+						descrip.concat( TheGameText->FETCH_OR_SUBSTITUTE_FORMAT( "TOOLTIP:SuperweaponCount", L"Superweapons built: %u of %u",
+							player->countObjectsOfMaxSimultaneousType( thingTemplate ), maxSimultaneousOfType ) );
+					}
+
 					CanMakeType makeType = TheBuildAssistant->canMakeUnit( selectedObject, commandButton->getThingTemplate() );
 					switch( makeType )
 					{

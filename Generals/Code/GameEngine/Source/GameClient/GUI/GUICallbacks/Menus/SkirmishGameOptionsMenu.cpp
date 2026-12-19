@@ -291,20 +291,32 @@ AsciiString SkirmishPreferences::getPreferredMap()
 
 static const char superweaponRestrictionKey[] = "SuperweaponRestrict";
 
-Bool SkirmishPreferences::getSuperweaponRestricted() const
+UnsignedShort SkirmishPreferences::getSuperweaponRestriction() const
 {
-  const_iterator it = find(superweaponRestrictionKey);
-  if (it == end())
+  // TheSuperHackers @feature The superweapon restriction is stored as the number of superweapons allowed per player,
+  // with 0 meaning no restriction. The original game stored "Yes" for a restriction of one and "No" for no restriction.
+  const AsciiString value = getAsciiString( superweaponRestrictionKey, AsciiString::TheEmptyString );
+  if ( value.compareNoCase( "yes" ) == 0 )
   {
-    return false;
+    return 1;
   }
 
-  return ( it->second.compareNoCase( "yes" ) == 0 );
+  const Int restriction = atoi( value.str() );
+  if ( restriction < 0 )
+  {
+    return 0;
+  }
+  if ( restriction > 0xFFFF )
+  {
+    return 0xFFFF;
+  }
+
+  return (UnsignedShort)restriction;
 }
 
-void SkirmishPreferences::setSuperweaponRestricted( Bool superweaponRestricted )
+void SkirmishPreferences::setSuperweaponRestriction( UnsignedShort superweaponRestriction )
 {
-  (*this)[superweaponRestrictionKey] = superweaponRestricted ? "Yes" : "No";
+  setInt( superweaponRestrictionKey, superweaponRestriction );
 }
 
 static const char startingCashKey[] = "StartingCash";

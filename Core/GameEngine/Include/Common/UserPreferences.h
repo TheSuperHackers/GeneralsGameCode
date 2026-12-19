@@ -89,8 +89,8 @@ public:
 	Int getNumRemoteIPs();					// convenience function
 	UnicodeString getRemoteIPEntry(Int i);	// convenience function
 
-  Bool getSuperweaponRestricted() const;
+  UnsignedShort getSuperweaponRestriction() const;
   Money getStartingCash() const;
-  void setSuperweaponRestricted( Bool superweaponRestricted);
+  void setSuperweaponRestriction( UnsignedShort superweaponRestriction );
   void setStartingCash( const Money & startingCash );
 };

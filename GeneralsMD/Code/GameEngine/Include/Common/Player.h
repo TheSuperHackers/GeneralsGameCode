@@ -271,6 +271,7 @@ public:
 
   // Check MaxSimultaneousOfType
   Bool canBuildMoreOfType( const ThingTemplate *whatToBuild ) const;
+  UnsignedInt countObjectsOfMaxSimultaneousType( const ThingTemplate *whatToBuild ) const; ///< Count the objects that count towards MaxSimultaneousOfType
 
 	/// Difficulty level for this player.
 	GameDifficulty getPlayerDifficulty() const;
