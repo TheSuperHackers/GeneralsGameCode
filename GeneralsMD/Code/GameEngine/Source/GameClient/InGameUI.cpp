@@ -4170,11 +4170,12 @@ void InGameUI::postDraw()
 								groupInfo = info;
 
 							++groupCount;
-							// A superweapon that was ready and then lost its power is not ready and has no time left.
-							// Show the time of a superweapon that still counts down instead, if there is one.
+							// A superweapon that was ready and then lost its power is not ready, but its ready frame has passed.
+							// Its time does not count down, so show the time of a superweapon that does, if there is one.
+							const Bool isStopped = !isReady && module->getReadyFrame() < TheGameLogic->getFrame();
 							if (isReady)
 								++groupReadyCount;
-							else if (groupReadySecs <= 0 || (readySecs > 0 && readySecs < groupReadySecs))
+							else if (!isStopped && (groupReadySecs < 0 || readySecs < groupReadySecs))
 								groupReadySecs = readySecs;
 
 							if (flash)
