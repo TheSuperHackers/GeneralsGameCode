@@ -274,6 +274,9 @@ SuperweaponInfo::SuperweaponInfo(
 	m_ready(ready),
   m_evaReadyPlayed( evaReadyPlayed ),
 	m_forceUpdateText(false),
+	m_shownCount(1),
+	m_shownReadyCount(0),
+	m_readyFrame(0),
 	m_nameDisplayString(nullptr),
 	m_timeDisplayString(nullptr),
 	m_color(c),
@@ -341,6 +344,12 @@ void SuperweaponInfo::drawTime(Int x, Int y, Color color, Color dropColor)
 Real SuperweaponInfo::getHeight() const
 {
 	return m_nameDisplayString->getFont()->height;
+}
+
+// ------------------------------------------------------------------------------------------------
+Int SuperweaponInfo::getTimeWidth() const
+{
+	return m_timeDisplayString->getWidth();
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -727,6 +736,161 @@ Bool InGameUI::getSuperweaponDisplayEnabledByScript() const
 }
 
 // ------------------------------------------------------------------------------------------------
+/** Returns the special power module of the superweapon whose timer is shown, or null if its timer is not shown */
+// ------------------------------------------------------------------------------------------------
+static const SpecialPowerModuleInterface *getShownSuperweaponModule( const SuperweaponInfo *info, Object **owningObject )
+{
+	if ( info == nullptr || info->m_hiddenByScript || info->m_hiddenByScience )
+		return nullptr;
+
+	Object *obj = TheGameLogic->findObjectByID( info->m_id );
+	if ( obj == nullptr )
+		return nullptr;
+
+	// We don't draw our timers until we are finished with construction.
+	// It is important that let the SpecialPowerUpdate is add its timer in its constructor,,
+	// since the science for it could be added before construction is finished,
+	// And thus the timer set to READY before the timer is first drawn, here
+	if ( obj->testStatus( OBJECT_STATUS_UNDER_CONSTRUCTION ) )
+		return nullptr;
+
+	if ( owningObject != nullptr )
+		*owningObject = obj;
+
+	return obj->getSpecialPowerModule( info->getSpecialPowerTemplate() );
+}
+
+// ------------------------------------------------------------------------------------------------
+// ------------------------------------------------------------------------------------------------
+static Int getSuperweaponReadySeconds( const SpecialPowerModuleInterface *module )
+{
+	// IsReady includes disabledness, so if you have a 0 timer disabled super, you don't want
+	// the UnsignedInt to wrap around to hundreds of millions of seconds.
+	if ( module->getReadyFrame() < TheGameLogic->getFrame() )
+		return 0;
+
+	// Yes, integer math.  We can't have float imprecision display 4:01 on a disabled superweapon.
+	return ( module->getReadyFrame() - TheGameLogic->getFrame() ) / LOGICFRAMES_PER_SECOND;
+}
+
+// ------------------------------------------------------------------------------------------------
+// ------------------------------------------------------------------------------------------------
+Bool InGameUI::isSuperweaponTimerFlashing( const SuperweaponInfo *info ) const
+{
+	// TheSuperHackers @feature A ready timer flashes only for a while after its superweapon became ready,
+	// so that many ready timers do not keep flashing.
+	if ( m_superweaponReadyFlashTime == 0 )
+		return TRUE;
+
+	return TheGameLogic->getFrame() < info->m_readyFrame + m_superweaponReadyFlashTime;
+}
+
+// ------------------------------------------------------------------------------------------------
+/** Sets the text of a line of superweapon timers of one type, which shows one timer, or several
+	* when the timers are collapsed. */
+// ------------------------------------------------------------------------------------------------
+void InGameUI::updateSuperweaponTimerText( SuperweaponInfo *info, const AsciiString& powerName, Int count, Int readyCount, Int readySecs )
+{
+	// Similarly, only checking timers is not truly indicative of readiness.
+	const Bool isReady = ( readyCount > 0 );
+	if ( info->m_forceUpdateText || (UnsignedInt)readySecs != info->m_timestamp || isReady != info->m_ready
+		|| count != info->m_shownCount || readyCount != info->m_shownReadyCount )
+	{
+		if ( isReady )
+		{
+			// go bold - we're good to go
+			info->setFont( m_superweaponReadyFont, m_superweaponReadyPointSize, m_superweaponReadyBold );
+		}
+		else
+		{
+			info->setFont( m_superweaponNormalFont, m_superweaponNormalPointSize, m_superweaponNormalBold );
+		}
+
+		info->m_forceUpdateText = false;
+		info->m_ready = isReady;
+		info->m_timestamp = readySecs;
+		info->m_shownCount = count;
+		info->m_shownReadyCount = readyCount;
+
+		AsciiString strIndex;
+		strIndex.format("GUI:%s", powerName.str());
+		const UnicodeString powerText = TheGameText->fetch(strIndex.str());
+		const Int min = readySecs/60;
+		const Int sec = readySecs - min*60;
+		UnicodeString name, time;
+		if ( count == 1 )
+		{
+			name.format(L"%ls: ", powerText.str());
+			time.format(L"%d:%2.2d", min, sec);
+		}
+		else
+		{
+			name = TheGameText->FETCH_OR_SUBSTITUTE_FORMAT("GUI:SuperweaponCountdownGroupName", L"%ls x%d: ", powerText.str(), count);
+
+			if ( readyCount == 0 )
+				time.format(L"%d:%2.2d", min, sec);
+			else if ( readyCount == count )
+				time = TheGameText->FETCH_OR_SUBSTITUTE_FORMAT("GUI:SuperweaponCountdownGroupReady", L"%d ready", readyCount);
+			else
+				time = TheGameText->FETCH_OR_SUBSTITUTE_FORMAT("GUI:SuperweaponCountdownGroupReadyNext", L"%d ready, next %d:%2.2d", readyCount, min, sec);
+		}
+		info->setText(name, time);
+	}
+}
+
+// ------------------------------------------------------------------------------------------------
+/** Draws a line of superweapon timers with the text that updateSuperweaponTimerText set. Moves y
+	* to the next line, or draws an ellipsis and returns false if y is past the bottom margin. */
+// ------------------------------------------------------------------------------------------------
+Bool InGameUI::drawSuperweaponTimer( SuperweaponInfo *info, Bool flash, Int x, Int &y, Int bottomMargin )
+{
+	const Color bgColor = GameMakeColor( 0, 0, 0, 255 );
+
+	//enforce bottom margin of tactical view
+	if ( y >= bottomMargin )
+	{
+		UnicodeString ellipsis;
+		ellipsis.format(L"...");
+		info->setText( ellipsis, ellipsis );
+		info->setFont( m_superweaponReadyFont, m_superweaponNormalPointSize, m_superweaponNormalBold );
+		info->drawTime( x, y, m_superweaponFlashColor, bgColor );
+
+		// The ellipsis replaced the text of the timer.
+		info->m_forceUpdateText = true;
+		return FALSE;
+	}
+
+	Color color = 0; // the player color
+	if ( flash && m_superweaponFlashDuration != 0.0f )
+	{
+		if ( TheGameLogic->getFrame() >= m_superweaponLastFlashFrame + (Int)(m_superweaponFlashDuration) )
+		{
+			m_superweaponUsedFlashColor = !m_superweaponUsedFlashColor;
+			m_superweaponLastFlashFrame = TheGameLogic->getFrame();
+		}
+
+		if ( !m_superweaponUsedFlashColor )
+			color = m_superweaponFlashColor;
+	}
+
+	info->drawName( x, y, color, bgColor );
+	info->drawTime( x, y, color, bgColor );
+
+	// increment text spot to next location
+	y += (Int)info->getHeight();
+	return TRUE;
+}
+
+// ------------------------------------------------------------------------------------------------
+/** A line of superweapon timers, drawn once the text of all lines is known. */
+// ------------------------------------------------------------------------------------------------
+struct SuperweaponTimerLine
+{
+	SuperweaponInfo *info;
+	Bool flash;
+};
+
+// ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
 void InGameUI::addNamedTimer( const AsciiString& timerName, const UnicodeString& text, Bool isCountdown )
 {
@@ -802,6 +966,8 @@ const FieldParse InGameUI::s_fieldParseTable[] =
 	{ "SuperweaponCountdownPosition",					INI::parseCoord2D,			nullptr,		offsetof( InGameUI, m_superweaponPosition ) },
 	{ "SuperweaponCountdownFlashDuration",		INI::parseDurationReal,	nullptr,		offsetof( InGameUI, m_superweaponFlashDuration ) },
 	{ "SuperweaponCountdownFlashColor",				INI::parseColorInt,			nullptr,		offsetof( InGameUI, m_superweaponFlashColor ) },
+	{ "SuperweaponCountdownReadyFlashTime",		INI::parseDurationUnsignedInt,	nullptr,	offsetof( InGameUI, m_superweaponReadyFlashTime ) },
+	{ "SuperweaponCountdownCollapseMargin",		INI::parseReal,					nullptr,		offsetof( InGameUI, m_superweaponCollapseMargin ) },
 
 	{ "SuperweaponCountdownNormalFont",				INI::parseAsciiString,	nullptr,		offsetof( InGameUI, m_superweaponNormalFont ) },
 	{ "SuperweaponCountdownNormalPointSize",	INI::parseInt,					nullptr,		offsetof( InGameUI, m_superweaponNormalPointSize ) },
@@ -1207,6 +1373,10 @@ InGameUI::InGameUI()
 	m_superweaponFlashColor = GameMakeColor(255, 255, 255, 255);
 	m_superweaponLastFlashFrame = 0;
 	m_superweaponUsedFlashColor = TRUE; // so next one is false
+	// TheSuperHackers @feature A timer flashes for a few seconds after its superweapon became ready, instead of for as long as it is ready.
+	m_superweaponReadyFlashTime = 3 * LOGICFRAMES_PER_SECOND;
+	// TheSuperHackers @feature The timers are collapsed into one line per superweapon type before they fill the side of the screen.
+	m_superweaponCollapseMargin = 0.5f;
 	m_superweaponHiddenByScript = FALSE;
 
 	m_namedTimerPosition.x = 0.05f;
@@ -3859,208 +4029,201 @@ void InGameUI::postDraw()
   //  want to display the timers -- Eva still needs to be checked
 	if (TheGameLogic->getFrame() > 0 )
 	{
-//	Int superweaponCount = 0;
 		Int startX = (Int)(m_superweaponPosition.x * TheDisplay->getWidth());
 		Int startY = (Int)(m_superweaponPosition.y * TheDisplay->getHeight());
 
 		Int bottomMargin = (Int)( (Real)TheTacticalView->getHeight() * 0.82f );
 
-
-
-		Bool marginExceeded = FALSE;
+		// First pass: play Eva for the superweapons that became ready and measure the height of all timers.
+		Int timersHeight = 0;
 
 		for (Int i=0; i<MAX_PLAYER_COUNT; ++i)
 		{
-			Color bgColor = GameMakeColor( 0, 0, 0, 255 );
 			for (SuperweaponMap::iterator mapIt = m_superweapons[i].begin(); mapIt != m_superweapons[i].end(); ++mapIt)
 			{
-				AsciiString templateName = mapIt->first;
 				for (SuperweaponList::iterator listIt = mapIt->second.begin(); listIt != mapIt->second.end(); ++listIt)
 				{
 					SuperweaponInfo *info = *listIt;
 					DEBUG_ASSERTCRASH(info, ("No superweapon info!"));
-					if (info && !info->m_hiddenByScript && !info->m_hiddenByScience)
+
+					Object *owningObject = nullptr;
+					const SpecialPowerModuleInterface *module = getShownSuperweaponModule(info, &owningObject);
+					if (module == nullptr)
+						continue;
+
+					Bool isReady = module->isReady();
+
+					// Only if we actually changed the ready status do we want to play an Eva event.
+					if ( isReady && !info->m_evaReadyPlayed )
 					{
-						//enforce bottom margin of tactical view
-						if ( startY >= bottomMargin)
+						if ( TheGameLogic->getFrame() > 0 )
 						{
-							UnicodeString ellipsis;
-							ellipsis.format(L"...");
-							info->setText( ellipsis, ellipsis );
-							info->setFont( m_superweaponReadyFont, m_superweaponNormalPointSize, m_superweaponNormalBold );
-							info->drawTime( startX,	startY, m_superweaponFlashColor, bgColor );
+							SpecialPowerType type = module->getSpecialPowerTemplate()->getSpecialPowerType();
 
-							marginExceeded = TRUE;
-						}
+							Player *localPlayer = ThePlayerList->getLocalPlayer();
 
-						Object * owningObject = TheGameLogic->findObjectByID(info->m_id);
-						if (owningObject)
-						{
-
-							// We don't draw our timers until we are finished with construction.
-							// It is important that let the SpecialPowerUpdate is add its timer in its constructor,,
-							// since the science for it could be added before construction is finished,
-							// And thus the timer set to READY before the timer is first drawn, here
-							if ( owningObject->testStatus( OBJECT_STATUS_UNDER_CONSTRUCTION ))
-								continue;
-
-							SpecialPowerModuleInterface *module = owningObject->getSpecialPowerModule(info->getSpecialPowerTemplate());
-							if (module)
+							if( type == SPECIAL_PARTICLE_UPLINK_CANNON || type == SUPW_SPECIAL_PARTICLE_UPLINK_CANNON || type == LAZR_SPECIAL_PARTICLE_UPLINK_CANNON )
 							{
-								// found one - draw it
- 								Bool isReady = module->isReady();
- 								Int readySecs;
-
-								// IsReady includes disabledness, so if you have a 0 timer disabled super, you don't want
- 								// the UnsignedInt to wrap around to hundreds of millions of seconds.
- 								if( module->getReadyFrame() < TheGameLogic->getFrame() )
-									readySecs = 0;
- 								else
- 									readySecs = (module->getReadyFrame() - TheGameLogic->getFrame()) / LOGICFRAMES_PER_SECOND;
-								// Yes, integer math.  We can't have float imprecision display 4:01 on a disabled superweapon.
-
-                // Only if we actually changed the ready status do we want to play an Eva event.
-                if ( isReady && !info->m_evaReadyPlayed )
-                {
-                  if ( TheGameLogic->getFrame() > 0 )
-                  {
-                    SpecialPowerType type = module->getSpecialPowerTemplate()->getSpecialPowerType();
-
-                    Player *localPlayer = ThePlayerList->getLocalPlayer();
-
-                    if( type == SPECIAL_PARTICLE_UPLINK_CANNON || type == SUPW_SPECIAL_PARTICLE_UPLINK_CANNON || type == LAZR_SPECIAL_PARTICLE_UPLINK_CANNON )
-                    {
-                      if ( localPlayer == owningObject->getControllingPlayer() )
-                      {
-                        TheEva->setShouldPlay(EVA_SuperweaponReady_Own_ParticleCannon);
-                      }
-                      else if ( localPlayer->getRelationship(owningObject->getTeam()) != ENEMIES )
-                      {
-                        // Note: counting relationship NEUTRAL as ally. Not sure if this makes a difference???
-                        TheEva->setShouldPlay(EVA_SuperweaponReady_Ally_ParticleCannon);
-                      }
-                      else
-                      {
-                        TheEva->setShouldPlay(EVA_SuperweaponReady_Enemy_ParticleCannon);
-                      }
-                    }
-                    else if( type == SPECIAL_NEUTRON_MISSILE || type == NUKE_SPECIAL_NEUTRON_MISSILE || type == SUPW_SPECIAL_NEUTRON_MISSILE )
-                    {
-                      if ( localPlayer == owningObject->getControllingPlayer() )
-                      {
-                        TheEva->setShouldPlay(EVA_SuperweaponReady_Own_Nuke);
-                      }
-                      else if ( localPlayer->getRelationship(owningObject->getTeam()) != ENEMIES )
-                      {
-                        // Note: counting relationship NEUTRAL as ally. Not sure if this makes a difference???
-                        TheEva->setShouldPlay(EVA_SuperweaponReady_Ally_Nuke);
-                      }
-                      else
-                      {
-                        TheEva->setShouldPlay(EVA_SuperweaponReady_Enemy_Nuke);
-                      }
-                    }
-                    else if (type == SPECIAL_SCUD_STORM)
-                    {
-                      if ( localPlayer == owningObject->getControllingPlayer() )
-                      {
-                        TheEva->setShouldPlay(EVA_SuperweaponReady_Own_ScudStorm);
-                      }
-                      else if ( localPlayer->getRelationship(owningObject->getTeam()) != ENEMIES )
-                      {
-                        // Note: counting relationship NEUTRAL as ally. Not sure if this makes a difference???
-                        TheEva->setShouldPlay(EVA_SuperweaponReady_Ally_ScudStorm);
-                      }
-                      else
-                      {
-                        TheEva->setShouldPlay(EVA_SuperweaponReady_Enemy_ScudStorm);
-                      }
-                    }
-                  }
-                  info->m_evaReadyPlayed = true;
-                }
-                else
-                {
-                  if ( !isReady )
-                    info->m_evaReadyPlayed = false; // Reset Eva for next time
-                }
-
-                // draw the text
-                if ( !m_superweaponHiddenByScript && !marginExceeded )
-                {
-                  // Similarly, only checking timers is not truly indicative of readiness.
- 								  Bool changeBolding = (readySecs != info->m_timestamp) || (isReady != info->m_ready) || info->m_forceUpdateText;
- 								  if (changeBolding)
- 								  {
- 									  if (isReady)
-									  {
-										  // go bold - we're good to go
-										  info->setFont( m_superweaponReadyFont, m_superweaponReadyPointSize, m_superweaponReadyBold );
-									  }
-									  else
-									  {
-										  // if we were at 0, we've just fired - kill the bold
-										  if (info->m_timestamp == 0)
-										  {
-											  info->setFont( m_superweaponNormalFont, m_superweaponNormalPointSize, m_superweaponNormalBold );
-										  }
-									  }
-
-
-									  info->m_forceUpdateText = false;
- 									  info->m_ready = isReady;
-									  info->m_timestamp = readySecs;
-                    Int min = readySecs/60;
-                    Int sec = readySecs - min*60;
-                    AsciiString strIndex;
-                    strIndex.format("GUI:%s", templateName.str());
-                    UnicodeString name, time;
-                    name.format(L"%ls: ", TheGameText->fetch(strIndex.str()).str());
-                    time.format(L"%d:%2.2d", min, sec);
-                    info->setText(name, time);
-                  }
-
-                  if (isReady)
-								  {
-									  if ( m_superweaponFlashDuration != 0.0f )
-									  {
-										  if ( TheGameLogic->getFrame() >= m_superweaponLastFlashFrame + (Int)(m_superweaponFlashDuration) )
-										  {
-											  m_superweaponUsedFlashColor = !m_superweaponUsedFlashColor;
-											  m_superweaponLastFlashFrame = TheGameLogic->getFrame();
-										  }
-										  info->drawName( startX,
-											  startY, (m_superweaponUsedFlashColor)?0:m_superweaponFlashColor, bgColor );
-										  info->drawTime( startX,
-											  startY, (m_superweaponUsedFlashColor)?0:m_superweaponFlashColor, bgColor );
-									  }
-									  else
-									  {
-										  info->drawName( startX, startY, 0, bgColor );
-										  info->drawTime( startX, startY, 0, bgColor );
-									  }
-								  }
-								  else
-								  {
-									  info->drawName( startX,	startY, 0, bgColor );
-									  info->drawTime( startX, startY, 0, bgColor );
-								  }
-
-								  // increment text spot to next location
-								  startY += info->getHeight();
-
-                }
-                if (info->getSpecialPowerTemplate()->isSharedNSync())
-                  break; // Wow, it is almost too easy!
-                // This prevents redundant timers for shared powers/superweapons
-                // No matter how many specialpowermodules register their timers with me,
-                // I will only draw the timer of the first valid one in my list,
-                // since they all have the same template, ans they all
-                // use the Player::getReadyFrame() functions to stay in sync.
-              }
+								if ( localPlayer == owningObject->getControllingPlayer() )
+								{
+									TheEva->setShouldPlay(EVA_SuperweaponReady_Own_ParticleCannon);
+								}
+								else if ( localPlayer->getRelationship(owningObject->getTeam()) != ENEMIES )
+								{
+									// Note: counting relationship NEUTRAL as ally. Not sure if this makes a difference???
+									TheEva->setShouldPlay(EVA_SuperweaponReady_Ally_ParticleCannon);
+								}
+								else
+								{
+									TheEva->setShouldPlay(EVA_SuperweaponReady_Enemy_ParticleCannon);
+								}
+							}
+							else if( type == SPECIAL_NEUTRON_MISSILE || type == NUKE_SPECIAL_NEUTRON_MISSILE || type == SUPW_SPECIAL_NEUTRON_MISSILE )
+							{
+								if ( localPlayer == owningObject->getControllingPlayer() )
+								{
+									TheEva->setShouldPlay(EVA_SuperweaponReady_Own_Nuke);
+								}
+								else if ( localPlayer->getRelationship(owningObject->getTeam()) != ENEMIES )
+								{
+									// Note: counting relationship NEUTRAL as ally. Not sure if this makes a difference???
+									TheEva->setShouldPlay(EVA_SuperweaponReady_Ally_Nuke);
+								}
+								else
+								{
+									TheEva->setShouldPlay(EVA_SuperweaponReady_Enemy_Nuke);
+								}
+							}
+							else if (type == SPECIAL_SCUD_STORM)
+							{
+								if ( localPlayer == owningObject->getControllingPlayer() )
+								{
+									TheEva->setShouldPlay(EVA_SuperweaponReady_Own_ScudStorm);
+								}
+								else if ( localPlayer->getRelationship(owningObject->getTeam()) != ENEMIES )
+								{
+									// Note: counting relationship NEUTRAL as ally. Not sure if this makes a difference???
+									TheEva->setShouldPlay(EVA_SuperweaponReady_Ally_ScudStorm);
+								}
+								else
+								{
+									TheEva->setShouldPlay(EVA_SuperweaponReady_Enemy_ScudStorm);
+								}
+							}
 						}
+						info->m_evaReadyPlayed = true;
+						info->m_readyFrame = TheGameLogic->getFrame();
+					}
+					else
+					{
+						if ( !isReady )
+							info->m_evaReadyPlayed = false; // Reset Eva for next time
+					}
+
+					timersHeight += (Int)info->getHeight();
+
+					if (info->getSpecialPowerTemplate()->isSharedNSync())
+						break; // Wow, it is almost too easy!
+					// This prevents redundant timers for shared powers/superweapons
+					// No matter how many specialpowermodules register their timers with me,
+					// I will only draw the timer of the first valid one in my list,
+					// since they all have the same template, ans they all
+					// use the Player::getReadyFrame() functions to stay in sync.
+				}
+			}
+		}
+
+		// Second pass: draw the timers.
+		if ( !m_superweaponHiddenByScript )
+		{
+			// TheSuperHackers @feature When the timers would reach below the collapse margin, the timers of each player
+			// are collapsed into one line per superweapon type, for example "Particle Cannon x10: 3 ready, next 1:23".
+			const Int collapseMargin = std::min( (Int)( (Real)TheDisplay->getHeight() * m_superweaponCollapseMargin ), bottomMargin );
+			const Bool collapseTimers = ( startY + timersHeight > collapseMargin );
+			std::vector<SuperweaponTimerLine> lines;
+
+			for (Int i=0; i<MAX_PLAYER_COUNT; ++i)
+			{
+				for (SuperweaponMap::iterator mapIt = m_superweapons[i].begin(); mapIt != m_superweapons[i].end(); ++mapIt)
+				{
+					const AsciiString& powerName = mapIt->first;
+					SuperweaponInfo *groupInfo = nullptr;
+					Int groupCount = 0;
+					Int groupReadyCount = 0;
+					Int groupReadySecs = -1; // of the timer that gets ready next
+					Bool groupFlash = FALSE;
+
+					for (SuperweaponList::iterator listIt = mapIt->second.begin(); listIt != mapIt->second.end(); ++listIt)
+					{
+						SuperweaponInfo *info = *listIt;
+						const SpecialPowerModuleInterface *module = getShownSuperweaponModule(info, nullptr);
+						if (module == nullptr)
+							continue;
+
+						const Bool isReady = module->isReady();
+						const Int readySecs = getSuperweaponReadySeconds(module);
+						const Bool flash = isReady && isSuperweaponTimerFlashing(info);
+
+						if (collapseTimers)
+						{
+							if (groupInfo == nullptr)
+								groupInfo = info;
+
+							++groupCount;
+							// A superweapon that was ready and then lost its power is not ready, but its ready frame has passed.
+							// Its time does not count down, so show the time of a superweapon that does, if there is one.
+							const Bool isStopped = !isReady && module->getReadyFrame() < TheGameLogic->getFrame();
+							if (isReady)
+								++groupReadyCount;
+							else if (!isStopped && (groupReadySecs < 0 || readySecs < groupReadySecs))
+								groupReadySecs = readySecs;
+
+							if (flash)
+								groupFlash = TRUE;
+						}
+						else
+						{
+							updateSuperweaponTimerText(info, powerName, 1, isReady ? 1 : 0, readySecs);
+							SuperweaponTimerLine line;
+							line.info = info;
+							line.flash = flash;
+							lines.push_back(line);
+						}
+
+						if (info->getSpecialPowerTemplate()->isSharedNSync())
+							break; // See above
+					}
+
+					if (groupInfo != nullptr)
+					{
+						updateSuperweaponTimerText(groupInfo, powerName, groupCount, groupReadyCount, std::max(groupReadySecs, 0));
+						SuperweaponTimerLine line;
+						line.info = groupInfo;
+						line.flash = groupFlash;
+						lines.push_back(line);
 					}
 				}
+			}
+
+			// TheSuperHackers @feature The timers move left together when the longest time, for example
+			// "3 ready, next 1:23", would reach past the right edge of the screen. The colons stay in one column.
+			// The lines below the bottom margin are not drawn, so they do not count.
+			Int timeWidth = 0;
+			Int lineY = startY;
+			for (size_t measuredIndex = 0; measuredIndex < lines.size() && lineY < bottomMargin; ++measuredIndex)
+			{
+				timeWidth = std::max(timeWidth, lines[measuredIndex].info->getTimeWidth());
+				lineY += (Int)lines[measuredIndex].info->getHeight();
+			}
+
+			const Int displayWidth = (Int)TheDisplay->getWidth();
+			const Int rightMargin = (Int)( 0.01f * displayWidth );
+			const Int x = std::min( startX, displayWidth - rightMargin - timeWidth );
+
+			for (size_t lineIndex = 0; lineIndex < lines.size(); ++lineIndex)
+			{
+				if ( !drawSuperweaponTimer(lines[lineIndex].info, lines[lineIndex].flash, x, startY, bottomMargin) )
+					break;
 			}
 		}
 	}

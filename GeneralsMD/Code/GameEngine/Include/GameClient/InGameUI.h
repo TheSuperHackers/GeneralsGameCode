@@ -200,6 +200,7 @@ public:
 	void drawName(Int x, Int y, Color color, Color dropColor);
 	void drawTime(Int x, Int y, Color color, Color dropColor);
 	Real getHeight() const;
+	Int getTimeWidth() const;
 
 // saved & public
 	AsciiString									m_powerName;
@@ -211,6 +212,9 @@ public:
   Bool                        m_evaReadyPlayed;             ///< Stores if Eva announced superweapon is ready
 // not saved, but public
  	Bool												m_forceUpdateText;
+	Int													m_shownCount;									///< number of timers shown in the line, more than one when the timers are collapsed
+	Int													m_shownReadyCount;						///< number of ready timers shown in the line
+	UnsignedInt									m_readyFrame;									///< frame on which the superweapon became ready, for flashing
 
 };
 
@@ -719,6 +723,9 @@ protected:
 	void updateAndDrawWorldAnimations();	///< update and draw visible world animations
 
 	SuperweaponInfo* findSWInfo(Int playerIndex, const AsciiString& powerName, ObjectID id, const SpecialPowerTemplate *powerTemplate);
+	void updateSuperweaponTimerText(SuperweaponInfo *info, const AsciiString& powerName, Int count, Int readyCount, Int readySecs); ///< Sets the text of a line of superweapon timers
+	Bool drawSuperweaponTimer(SuperweaponInfo *info, Bool flash, Int x, Int &y, Int bottomMargin); ///< Draws a line of superweapon timers and moves y to the next line, or draws an ellipsis and returns false if y is past the bottom margin
+	Bool isSuperweaponTimerFlashing(const SuperweaponInfo *info) const;
 
 	// ----------------------------------------------------------------------------------------------
 	// Protected Data THAT IS SAVED/LOADED ----------------------------------------------------------
@@ -882,6 +889,8 @@ protected:
 	Int													m_superweaponLastFlashFrame;										///< for flashing the text when the weapon is ready
 	Color												m_superweaponFlashColor;
 	Bool												m_superweaponUsedFlashColor;
+	UnsignedInt									m_superweaponReadyFlashTime;										///< how long a timer flashes after it became ready, 0 to flash for as long as it is ready
+	Real												m_superweaponCollapseMargin;										///< the timers are collapsed when they reach below this part of the screen height
 
 	NamedTimerMap								m_namedTimers;
 	Coord2D											m_namedTimerPosition;
