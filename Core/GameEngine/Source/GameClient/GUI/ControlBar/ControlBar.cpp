@@ -3405,16 +3405,20 @@ void ControlBar::populateSpecialPowerShortcut( Player *player)
 	std::vector<const CommandButton *> commandButtons;
 	for( i = 0; i < m_currentlyUsedSpecialPowersButtons; i++ )
 		commandButtons.push_back( commandSet->getCommandButton(i) );
-
-	// TheSuperHackers @feature The buttons of the own command set come first. The buttons for special powers
-	// of other factions fill the slots that the own command set leaves free.
-	addOtherSpecialPowerShortcutButtons( player, commandSet, commandButtons );
+	const Int ownButtonCount = (Int)commandButtons.size();
 
 	// populate the button with commands defined
 	Int currentButton = 0;
 	const CommandButton *commandButton;
-	for( i = 0; i < (Int)commandButtons.size() && currentButton < m_currentlyUsedSpecialPowersButtons; i++ )
+	for( i = 0; currentButton < m_currentlyUsedSpecialPowersButtons; i++ )
 	{
+		// TheSuperHackers @feature The buttons of the own command set come first. When they leave slots free,
+		// the buttons for special powers of other factions fill them.
+		if( i == ownButtonCount )
+			addOtherSpecialPowerShortcutButtons( player, commandSet, commandButtons );
+
+		if( i >= (Int)commandButtons.size() )
+			break;
 
 		// get command button
 		commandButton = commandButtons[i];
