@@ -166,7 +166,7 @@ static Real tryToRotateVector3D(
 	// dot of two unit vectors is cos of angle between them.
 	Real cosine = Vector3::Dot_Product(curDir, goalDir);
 	// bound it in case of numerical error
-	Real angleBetween = (Real)ACos(clamp(-1.0f, cosine, 1.0f));
+	Real angleBetween = (Real)ACos(std::clamp(cosine, -1.0f, 1.0f));
 
 	if (maxAngle < 0)
 	{
@@ -2012,7 +2012,7 @@ void Locomotor::moveTowardsPositionThrust(Object* obj, PhysicsBehavior *physics,
 	BodyDamageType bdt = obj->getBodyModule()->getDamageState();
 
 	Real maxForwardSpeed = getMaxSpeedForCondition(bdt);
-	desiredSpeed = clamp(getMinSpeed(), desiredSpeed, maxForwardSpeed);
+	desiredSpeed = clampLowFirst(desiredSpeed, getMinSpeed(), maxForwardSpeed);
 	Real actualForwardSpeed = physics->getForwardSpeed3D();
 
 	if (getBraking() > 0)
@@ -2104,7 +2104,7 @@ void Locomotor::moveTowardsPositionThrust(Object* obj, PhysicsBehavior *physics,
 		{
 			maxForwardSpeed = 0.01f; // In some cases, this is 0, hack for now.  jba.
 		}
-		Real damping = clamp(0.0f, maxAccel / maxForwardSpeed, 1.0f);
+		Real damping = std::clamp(maxAccel / maxForwardSpeed, 0.0f, 1.0f);
 		Vector3 curVel(physics->getVelocity()->x, physics->getVelocity()->y, physics->getVelocity()->z);
 
 		Vector3 accelVec = thrustDir * maxAccel - curVel * damping;

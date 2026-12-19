@@ -53,6 +53,7 @@
 #include "GameClient/Eva.h"
 #include "GameClient/InGameUI.h"
 #include "GameClient/ControlBar.h"
+#include <Utility/algorithm_adapter.h>
 
 
 
@@ -368,7 +369,7 @@ Real SpecialPowerModule::getPercentReady() const
 		percent = (readyFrame > now) ? 1.0f - (readyFrame - now) / (Real)getSpecialPowerTemplate()->getReloadTime() : 1.0f;
 	}
 
-	return clamp(0.0f, percent, 0.99999f);
+	return std::clamp(percent, 0.0f, 0.99999f);
 #endif
 }
 

@@ -58,6 +58,7 @@
 #include "dx8indexbuffer.h"
 #include "sortingrenderer.h"
 #include "visrasterizer.h"
+#include <Utility/algorithm_adapter.h>
 
 static bool Sphere_Array_Valid = false;
 
@@ -552,7 +553,7 @@ float SphereRenderObjClass::Get_Post_Increment_Value() const
 
 void SphereRenderObjClass::Set_LOD_Level(int lod)
 {
-	CurrentLOD = clamp(0, lod, SPHERE_NUM_LOD);	// SPHERE_NUM_LOD doesn't include the null LOD
+	CurrentLOD = std::clamp(lod, 0, SPHERE_NUM_LOD);	// SPHERE_NUM_LOD doesn't include the null LOD
 }
 
 int SphereRenderObjClass::Get_LOD_Level() const
