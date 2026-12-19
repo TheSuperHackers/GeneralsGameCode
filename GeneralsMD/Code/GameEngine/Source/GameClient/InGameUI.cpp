@@ -4138,10 +4138,9 @@ void InGameUI::postDraw()
 		{
 			// TheSuperHackers @feature When the timers would reach below the collapse margin, the timers of each player
 			// are collapsed into one line per superweapon type, for example "Particle Cannon x10: 3 ready, next 1:23".
-			const Int collapseMargin = std::min( (Int)( (Real)TheTacticalView->getHeight() * m_superweaponCollapseMargin ), bottomMargin );
+			const Int collapseMargin = std::min( (Int)( (Real)TheDisplay->getHeight() * m_superweaponCollapseMargin ), bottomMargin );
 			const Bool collapseTimers = ( startY + timersHeight > collapseMargin );
 			std::vector<SuperweaponTimerLine> lines;
-			Int timeWidth = 0;
 
 			for (Int i=0; i<MAX_PLAYER_COUNT; ++i)
 			{
@@ -4171,9 +4170,11 @@ void InGameUI::postDraw()
 								groupInfo = info;
 
 							++groupCount;
+							// A superweapon that was ready and then lost its power is not ready and has no time left.
+							// Show the time of a superweapon that still counts down instead, if there is one.
 							if (isReady)
 								++groupReadyCount;
-							else if (groupReadySecs < 0 || readySecs < groupReadySecs)
+							else if (groupReadySecs <= 0 || (readySecs > 0 && readySecs < groupReadySecs))
 								groupReadySecs = readySecs;
 
 							if (flash)
@@ -4186,7 +4187,6 @@ void InGameUI::postDraw()
 							line.info = info;
 							line.flash = flash;
 							lines.push_back(line);
-							timeWidth = std::max(timeWidth, info->getTimeWidth());
 						}
 
 						if (info->getSpecialPowerTemplate()->isSharedNSync())
@@ -4200,13 +4200,21 @@ void InGameUI::postDraw()
 						line.info = groupInfo;
 						line.flash = groupFlash;
 						lines.push_back(line);
-						timeWidth = std::max(timeWidth, groupInfo->getTimeWidth());
 					}
 				}
 			}
 
 			// TheSuperHackers @feature The timers move left together when the longest time, for example
 			// "3 ready, next 1:23", would reach past the right edge of the screen. The colons stay in one column.
+			// The lines below the bottom margin are not drawn, so they do not count.
+			Int timeWidth = 0;
+			Int lineY = startY;
+			for (size_t measuredIndex = 0; measuredIndex < lines.size() && lineY < bottomMargin; ++measuredIndex)
+			{
+				timeWidth = std::max(timeWidth, lines[measuredIndex].info->getTimeWidth());
+				lineY += (Int)lines[measuredIndex].info->getHeight();
+			}
+
 			const Int displayWidth = (Int)TheDisplay->getWidth();
 			const Int rightMargin = (Int)( 0.01f * displayWidth );
 			const Int x = std::min( startX, displayWidth - rightMargin - timeWidth );
