@@ -466,8 +466,9 @@ void SetSuperweaponRestrictionControls( GameWindow *checkBoxLimitSuperweapons, G
   {
     const UnicodeString text = GadgetTextEntryGetText( textEntry );
 
-    // The text entry is selected while it has the input focus.
-    const Bool isTyping = BitIsSet( textEntry->winGetInstanceData()->getState(), WIN_STATE_SELECTED );
+    // The player types while the text entry has the input focus. Its selected state is not used, because hiding
+    // the text entry removes its focus but keeps it selected.
+    const Bool isTyping = ( TheWindowManager->winGetFocus() == textEntry );
     if ( isTyping )
     {
       // Do not change the number while the player types it, but do not take a leading zero, so that the text entry
