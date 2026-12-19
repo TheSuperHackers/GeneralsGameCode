@@ -208,7 +208,7 @@ UpdateSleepTime MobMemberSlavedUpdate::update()
 	// I'm too far from the nexus... I need to catch up now!
 	if( catchUpRadiusSquared > sqr( data->m_mustCatchUpRadius ) )
 	{
-
+#if RETAIL_COMPATIBLE_CRC
 		if ( masterAI->isMoving() )// master is on the move
 		{
 			if ( masterPathDistToGoal > myPathDistToGoal ) // I'm getting ahead of master, need to slow down
@@ -269,7 +269,79 @@ UpdateSleepTime MobMemberSlavedUpdate::update()
 				myAI->aiMoveToPosition( master->getPosition(), CMD_FROM_AI ); // NASTY BEEHIVE EFFECT
 			}
 		}
+#else // RETAIL_COMPATIBLE_CRC
+		// TheSuperHackers @bugfix Alan0v 12/12/2026 Fix mob catch-up speed selection, stopped-member re-tasking, and crisis timer handling.
+		const Bool wasMoving = myAI->isMoving();
+		const Bool hasActivePath = wasMoving && ( myAI->getPath() != nullptr || myAI->isWaitingForPath() );
+		const Bool wasImmobile = !wasMoving || myAI->isBlockedAndStuck();
 
+		Bool chaseMasterDirectly = !masterAI->isMoving();
+		if ( catchUpRadiusSquared > sqr( data->m_mustCatchUpRadius * 3 ) ) // I am critically far, now!
+		{
+			++m_catchUpCrisisTimer;
+
+			// Give actively moving members extra time before bailing out on them.
+			if ( m_catchUpCrisisTimer > data->m_catchUpCrisisBailTime &&
+					 ( wasImmobile || m_catchUpCrisisTimer / 3 > data->m_catchUpCrisisBailTime ) )
+			{
+				me->kill();
+				return UPDATE_SLEEP_NONE;
+			}
+
+			if ( m_catchUpCrisisTimer > data->m_catchUpCrisisBailTime / 3 )
+			{
+				chaseMasterDirectly = TRUE;
+			}
+		}
+		else
+		{
+			m_catchUpCrisisTimer = 0;
+		}
+
+		const Real goalToleranceSqr = sqr( 5.0f * PATHFIND_CELL_SIZE_F );
+		Coord3D nuPos = *masterAI->getGoalPosition();
+		if ( !chaseMasterDirectly && nuPos.lengthSqr() < 1.0f ) // invalid/origin goal
+		{
+			chaseMasterDirectly = TRUE;
+		}
+
+		if ( chaseMasterDirectly )
+		{
+			myAI->chooseLocomotorSet( LOCOMOTORSET_PANIC );
+
+			const Coord3D *masterPos = master->getPosition();
+			Coord3D goalDelta = *myAI->getGoalPosition();
+			goalDelta.sub( *masterPos );
+			// Skip re-issuing if we're already heading to the nexus, otherwise every 16 frames resets the stuck detector.
+			if ( !hasActivePath || goalDelta.lengthSqr() > goalToleranceSqr )
+			{
+				myAI->aiMoveToPosition( masterPos, CMD_FROM_AI ); // NASTY BEEHIVE EFFECT
+			}
+		}
+		else
+		{
+			Coord3D goalDelta = *myAI->getGoalPosition();
+			goalDelta.sub( nuPos );
+			const Bool headedToMasterGoal = goalDelta.lengthSqr() <= goalToleranceSqr;
+
+			// Only slow down when actively moving ahead along a path to the same destination.
+			if ( wasMoving && !myAI->isWaitingForPath() && myAI->getPath() != nullptr &&
+					 headedToMasterGoal && masterPathDistToGoal > myPathDistToGoal )
+			{
+				myAI->chooseLocomotorSet( LOCOMOTORSET_WANDER );
+			}
+			else
+			{
+				myAI->chooseLocomotorSet( LOCOMOTORSET_PANIC );
+			}
+
+			// Re-task if we're heading elsewhere, or stopped/turning in place before reaching the goal.
+			if ( !headedToMasterGoal || ( !hasActivePath && ThePartitionManager->getDistanceSquared( me, &nuPos, FROM_CENTER_2D ) > goalToleranceSqr ) )
+			{
+				myAI->aiMoveToPosition( &nuPos, CMD_FROM_AI ); // Whither thou goest... THis causes the mob to reconverge on the fly
+			}
+		}
+#endif // RETAIL_COMPATIBLE_CRC
 
 	}
 	else if ( myAI->isMoving() ) // we're all on a trip, together
@@ -278,12 +350,22 @@ UpdateSleepTime MobMemberSlavedUpdate::update()
 		m_catchUpCrisisTimer = 0; // I'm not too far from the nexus this frame
 
 		Int seed = GameLogicRandomValue( 0, 10 );
+#if RETAIL_COMPATIBLE_CRC
 		if ( seed == 1 )
 			myAI->chooseLocomotorSet(LOCOMOTORSET_WANDER);
 		else if ( seed == 2 )
 			myAI->chooseLocomotorSet(LOCOMOTORSET_PANIC);
 		else if ( seed == 3 )
 			myAI->chooseLocomotorSet(LOCOMOTORSET_NORMAL);
+#else // RETAIL_COMPATIBLE_CRC
+		// TheSuperHackers @bugfix Alan0v 12/12/2026 Prevent mob members from randomly dropping to wander speed while the nexus is marching.
+		if ( seed == 1 )
+			myAI->chooseLocomotorSet( masterAI->isMoving() ? LOCOMOTORSET_NORMAL : LOCOMOTORSET_WANDER );
+		else if ( seed == 2 )
+			myAI->chooseLocomotorSet( LOCOMOTORSET_PANIC );
+		else if ( seed == 3 )
+			myAI->chooseLocomotorSet( LOCOMOTORSET_NORMAL );
+#endif // RETAIL_COMPATIBLE_CRC
 	//	else if ( seed >= 5 ) // go towards mommy's goal
 	//	{
 	//		Coord3D destination = *me->getPosition();
