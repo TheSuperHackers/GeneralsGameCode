@@ -28,6 +28,7 @@
 #include "WW3D2/lightenvironment.h"
 #include "WWDebug/wwdebug.h"
 #include "Lib/BaseType.h"
+#include <cstring>
 
 static unsigned To_D3D_Texcoord_Index(RenderTexcoordSource source)
 {
@@ -90,6 +91,31 @@ static D3DCMPFUNC To_D3D_Compare(RenderCompare compare)
     return D3DCMP_LESSEQUAL;
 }
 
+static D3DSTENCILOP To_D3D_Stencil_Op(RenderStencilOp op)
+{
+    switch (op)
+    {
+    case RenderStencilOp_Keep:
+        return D3DSTENCILOP_KEEP;
+    case RenderStencilOp_Zero:
+        return D3DSTENCILOP_ZERO;
+    case RenderStencilOp_Replace:
+        return D3DSTENCILOP_REPLACE;
+    case RenderStencilOp_IncrementSaturate:
+        return D3DSTENCILOP_INCRSAT;
+    case RenderStencilOp_DecrementSaturate:
+        return D3DSTENCILOP_DECRSAT;
+    case RenderStencilOp_Invert:
+        return D3DSTENCILOP_INVERT;
+    case RenderStencilOp_Increment:
+        return D3DSTENCILOP_INCR;
+    case RenderStencilOp_Decrement:
+        return D3DSTENCILOP_DECR;
+    }
+    WWASSERT(0);
+    return D3DSTENCILOP_KEEP;
+}
+
 static D3DTRANSFORMSTATETYPE To_D3D_Transform(RenderTransform transform)
 {
     switch (transform)
@@ -103,6 +129,21 @@ static D3DTRANSFORMSTATETYPE To_D3D_Transform(RenderTransform transform)
     }
     WWASSERT(0);
     return D3DTS_WORLD;
+}
+
+static D3DMATERIALCOLORSOURCE To_D3D_Material_Color_Source(RenderMaterialColorSource source)
+{
+    switch (source)
+    {
+    case RenderMaterialColorSource_Material:
+        return D3DMCS_MATERIAL;
+    case RenderMaterialColorSource_Color1:
+        return D3DMCS_COLOR1;
+    case RenderMaterialColorSource_Color2:
+        return D3DMCS_COLOR2;
+    }
+    WWASSERT(0);
+    return D3DMCS_MATERIAL;
 }
 
 static D3DFILLMODE To_D3D_Fill_Mode(RenderFillMode mode)
@@ -191,6 +232,23 @@ static D3DBLENDOP To_D3D_Blend_Op(RenderBlendOp op)
     }
     WWASSERT(0);
     return D3DBLENDOP_ADD;
+}
+
+static D3DTEXTUREFILTERTYPE To_D3D_Texture_Filter(RenderTextureFilter filter)
+{
+    switch (filter)
+    {
+    case RenderTextureFilter_None:
+        return D3DTEXF_NONE;
+    case RenderTextureFilter_Point:
+        return D3DTEXF_POINT;
+    case RenderTextureFilter_Linear:
+        return D3DTEXF_LINEAR;
+    case RenderTextureFilter_Anisotropic:
+        return D3DTEXF_ANISOTROPIC;
+    }
+    WWASSERT(0);
+    return D3DTEXF_LINEAR;
 }
 
 static bool Initialized = false;
@@ -440,6 +498,71 @@ void Renderer::Set_Blend_Op(RenderBlendOp op)
     DX8Wrapper::Set_DX8_Render_State(D3DRS_BLENDOP, To_D3D_Blend_Op(op));
 }
 
+void Renderer::Set_Depth_Test_Enable(bool enable)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_ZENABLE, enable ? TRUE : FALSE);
+}
+
+void Renderer::Set_Depth_Write_Enable(bool enable)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_ZWRITEENABLE, enable ? TRUE : FALSE);
+}
+
+void Renderer::Set_Stencil_Enable(bool enable)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILENABLE, enable ? TRUE : FALSE);
+}
+
+void Renderer::Set_Stencil_Compare(RenderCompare compare)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILFUNC, To_D3D_Compare(compare));
+}
+
+void Renderer::Set_Stencil_Ref(unsigned ref)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILREF, ref);
+}
+
+void Renderer::Set_Stencil_Mask(unsigned mask)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILMASK, mask);
+}
+
+void Renderer::Set_Stencil_Write_Mask(unsigned mask)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILWRITEMASK, mask);
+}
+
+void Renderer::Set_Stencil_Fail_Op(RenderStencilOp op)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILFAIL, To_D3D_Stencil_Op(op));
+}
+
+void Renderer::Set_Stencil_ZFail_Op(RenderStencilOp op)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILZFAIL, To_D3D_Stencil_Op(op));
+}
+
+void Renderer::Set_Stencil_Pass_Op(RenderStencilOp op)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_STENCILPASS, To_D3D_Stencil_Op(op));
+}
+
+void Renderer::Set_Alpha_Test_Enable(bool enable)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_ALPHATESTENABLE, enable ? TRUE : FALSE);
+}
+
+void Renderer::Set_Alpha_Test_Compare(RenderCompare compare)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_ALPHAFUNC, To_D3D_Compare(compare));
+}
+
+void Renderer::Set_Alpha_Test_Reference(unsigned ref)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_ALPHAREF, ref);
+}
+
 void Renderer::Set_Vertex_Buffer(const VertexBufferClass * vb, unsigned stream)
 {
     DX8Wrapper::Set_Vertex_Buffer(vb, stream);
@@ -557,4 +680,91 @@ void Renderer::Clear_Light(unsigned index)
 void Renderer::Set_Fog(bool enable, const Vector3 & color, float start, float end)
 {
     DX8Wrapper::Set_Fog(enable, color, start, end);
+}
+
+void Renderer::Set_Fog_Enable(bool enable)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_FOGENABLE, enable ? TRUE : FALSE);
+}
+
+void Renderer::Set_Fog_Color(unsigned argb)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_FOGCOLOR, argb);
+}
+
+void Renderer::Apply_Material_State(const RenderMaterialState & material)
+{
+    D3DMATERIAL8 dx_material;
+    memcpy(&dx_material.Diffuse, material.diffuse, sizeof(dx_material.Diffuse));
+    memcpy(&dx_material.Ambient, material.ambient, sizeof(dx_material.Ambient));
+    memcpy(&dx_material.Specular, material.specular, sizeof(dx_material.Specular));
+    memcpy(&dx_material.Emissive, material.emissive, sizeof(dx_material.Emissive));
+    dx_material.Power = material.power;
+    DX8Wrapper::Set_DX8_Material(&dx_material);
+}
+
+void Renderer::Set_Material_Color_Source(RenderMaterialColorSource ambient_source,
+                                           RenderMaterialColorSource diffuse_source,
+                                           RenderMaterialColorSource emissive_source)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_AMBIENTMATERIALSOURCE, To_D3D_Material_Color_Source(ambient_source));
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_DIFFUSEMATERIALSOURCE, To_D3D_Material_Color_Source(diffuse_source));
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_EMISSIVEMATERIALSOURCE, To_D3D_Material_Color_Source(emissive_source));
+}
+
+void Renderer::Set_Lighting_Enable(bool enable)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_LIGHTING, enable ? TRUE : FALSE);
+}
+
+void Renderer::Set_Specular_Enable(bool enable)
+{
+    DX8Wrapper::Set_DX8_Render_State(D3DRS_SPECULARENABLE, enable ? TRUE : FALSE);
+}
+
+bool Renderer::Supports_Texture_Filter(RenderTextureFilterCapability capability)
+{
+    const DX8Caps * caps = DX8Wrapper::Get_Current_Caps();
+    if (caps == nullptr)
+    {
+        return false;
+    }
+
+    const DWORD filter_caps = caps->Get_DX8_Caps().TextureFilterCaps;
+    switch (capability)
+    {
+        case RenderTextureFilterCapability_MinLinear:
+            return (filter_caps & D3DPTFILTERCAPS_MINFLINEAR) != 0;
+        case RenderTextureFilterCapability_MagLinear:
+            return (filter_caps & D3DPTFILTERCAPS_MAGFLINEAR) != 0;
+        case RenderTextureFilterCapability_MipLinear:
+            return (filter_caps & D3DPTFILTERCAPS_MIPFLINEAR) != 0;
+        case RenderTextureFilterCapability_MinAnisotropic:
+            return (filter_caps & D3DPTFILTERCAPS_MINFANISOTROPIC) != 0;
+        case RenderTextureFilterCapability_MagAnisotropic:
+            return (filter_caps & D3DPTFILTERCAPS_MAGFANISOTROPIC) != 0;
+        default:
+            return false;
+    }
+}
+
+void Renderer::Set_Texture_Min_Mag_Filter(unsigned stage,
+                                            RenderTextureFilter min_filter,
+                                            RenderTextureFilter mag_filter)
+{
+    WWASSERT(stage < MAX_TEXTURE_STAGES);
+    DX8Wrapper::Set_DX8_Texture_Stage_State(stage, D3DTSS_MINFILTER, To_D3D_Texture_Filter(min_filter));
+    DX8Wrapper::Set_DX8_Texture_Stage_State(stage, D3DTSS_MAGFILTER, To_D3D_Texture_Filter(mag_filter));
+}
+
+void Renderer::Set_Texture_Mip_Filter(unsigned stage, RenderTextureFilter mip_filter)
+{
+    WWASSERT(stage < MAX_TEXTURE_STAGES);
+    DX8Wrapper::Set_DX8_Texture_Stage_State(stage, D3DTSS_MIPFILTER, To_D3D_Texture_Filter(mip_filter));
+}
+
+void Renderer::Set_Texture_Max_Anisotropy(unsigned stage, unsigned max_anisotropy)
+{
+    WWASSERT(stage < MAX_TEXTURE_STAGES);
+    DX8Wrapper::Set_DX8_Texture_Stage_State(stage, D3DTSS_MAXANISOTROPY, max_anisotropy);
 }

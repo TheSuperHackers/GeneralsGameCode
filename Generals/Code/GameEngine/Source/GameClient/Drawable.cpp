@@ -1215,7 +1215,8 @@ void Drawable::updateDrawable(Real timeScale)
 
 	if (m_flashCount > 0)
 	{
-		if (TheGameClient->getFrame() % DRAWABLE_FRAMES_PER_FLASH == 0)
+		// TheSuperHackers @tweak bobtista 12/12/2026 Flash at most once per logic frame so the flash duration is independent of the render frame rate.
+		if (TheGameLogic->hasUpdated() && TheGameClient->getFrame() % DRAWABLE_FRAMES_PER_FLASH == 0)
 		{
 			RGBColor tmp;
 			tmp.setFromInt(m_flashColor);
