@@ -200,6 +200,7 @@ public:
 	void drawName(Int x, Int y, Color color, Color dropColor);
 	void drawTime(Int x, Int y, Color color, Color dropColor);
 	Real getHeight() const;
+	Int getTimeWidth() const;
 
 // saved & public
 	AsciiString									m_powerName;
@@ -722,7 +723,8 @@ protected:
 	void updateAndDrawWorldAnimations();	///< update and draw visible world animations
 
 	SuperweaponInfo* findSWInfo(Int playerIndex, const AsciiString& powerName, ObjectID id, const SpecialPowerTemplate *powerTemplate);
-	Bool drawSuperweaponTimer(SuperweaponInfo *info, const AsciiString& powerName, Int count, Int readyCount, Int readySecs, Bool flash, Int x, Int &y, Int bottomMargin); ///< Draws a line of superweapon timers and moves y to the next line, or draws an ellipsis and returns false if y is past the bottom margin
+	void updateSuperweaponTimerText(SuperweaponInfo *info, const AsciiString& powerName, Int count, Int readyCount, Int readySecs); ///< Sets the text of a line of superweapon timers
+	Bool drawSuperweaponTimer(SuperweaponInfo *info, Bool flash, Int x, Int &y, Int bottomMargin); ///< Draws a line of superweapon timers and moves y to the next line, or draws an ellipsis and returns false if y is past the bottom margin
 	Bool isSuperweaponTimerFlashing(const SuperweaponInfo *info) const;
 
 	// ----------------------------------------------------------------------------------------------

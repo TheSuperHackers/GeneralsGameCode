@@ -347,6 +347,12 @@ Real SuperweaponInfo::getHeight() const
 }
 
 // ------------------------------------------------------------------------------------------------
+Int SuperweaponInfo::getTimeWidth() const
+{
+	return m_timeDisplayString->getWidth();
+}
+
+// ------------------------------------------------------------------------------------------------
 /** CRC */
 // ------------------------------------------------------------------------------------------------
 void InGameUI::crc( Xfer *xfer )
@@ -780,28 +786,11 @@ Bool InGameUI::isSuperweaponTimerFlashing( const SuperweaponInfo *info ) const
 }
 
 // ------------------------------------------------------------------------------------------------
-/** Draws a line of superweapon timers of one type, which shows one timer, or several when the timers
-	* are collapsed. Moves y to the next line, or draws an ellipsis and returns false if y is past the
-	* bottom margin. */
+/** Sets the text of a line of superweapon timers of one type, which shows one timer, or several
+	* when the timers are collapsed. */
 // ------------------------------------------------------------------------------------------------
-Bool InGameUI::drawSuperweaponTimer( SuperweaponInfo *info, const AsciiString& powerName, Int count, Int readyCount, Int readySecs, Bool flash, Int x, Int &y, Int bottomMargin )
+void InGameUI::updateSuperweaponTimerText( SuperweaponInfo *info, const AsciiString& powerName, Int count, Int readyCount, Int readySecs )
 {
-	const Color bgColor = GameMakeColor( 0, 0, 0, 255 );
-
-	//enforce bottom margin of tactical view
-	if ( y >= bottomMargin )
-	{
-		UnicodeString ellipsis;
-		ellipsis.format(L"...");
-		info->setText( ellipsis, ellipsis );
-		info->setFont( m_superweaponReadyFont, m_superweaponNormalPointSize, m_superweaponNormalBold );
-		info->drawTime( x, y, m_superweaponFlashColor, bgColor );
-
-		// The ellipsis replaced the text of the timer.
-		info->m_forceUpdateText = true;
-		return FALSE;
-	}
-
 	// Similarly, only checking timers is not truly indicative of readiness.
 	const Bool isReady = ( readyCount > 0 );
 	if ( info->m_forceUpdateText || (UnsignedInt)readySecs != info->m_timestamp || isReady != info->m_ready
@@ -847,6 +836,29 @@ Bool InGameUI::drawSuperweaponTimer( SuperweaponInfo *info, const AsciiString& p
 		}
 		info->setText(name, time);
 	}
+}
+
+// ------------------------------------------------------------------------------------------------
+/** Draws a line of superweapon timers with the text that updateSuperweaponTimerText set. Moves y
+	* to the next line, or draws an ellipsis and returns false if y is past the bottom margin. */
+// ------------------------------------------------------------------------------------------------
+Bool InGameUI::drawSuperweaponTimer( SuperweaponInfo *info, Bool flash, Int x, Int &y, Int bottomMargin )
+{
+	const Color bgColor = GameMakeColor( 0, 0, 0, 255 );
+
+	//enforce bottom margin of tactical view
+	if ( y >= bottomMargin )
+	{
+		UnicodeString ellipsis;
+		ellipsis.format(L"...");
+		info->setText( ellipsis, ellipsis );
+		info->setFont( m_superweaponReadyFont, m_superweaponNormalPointSize, m_superweaponNormalBold );
+		info->drawTime( x, y, m_superweaponFlashColor, bgColor );
+
+		// The ellipsis replaced the text of the timer.
+		info->m_forceUpdateText = true;
+		return FALSE;
+	}
 
 	Color color = 0; // the player color
 	if ( flash && m_superweaponFlashDuration != 0.0f )
@@ -868,6 +880,15 @@ Bool InGameUI::drawSuperweaponTimer( SuperweaponInfo *info, const AsciiString& p
 	y += (Int)info->getHeight();
 	return TRUE;
 }
+
+// ------------------------------------------------------------------------------------------------
+/** A line of superweapon timers, drawn once the text of all lines is known. */
+// ------------------------------------------------------------------------------------------------
+struct SuperweaponTimerLine
+{
+	SuperweaponInfo *info;
+	Bool flash;
+};
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
@@ -4119,11 +4140,12 @@ void InGameUI::postDraw()
 			// are collapsed into one line per superweapon type, for example "Particle Cannon x10: 3 ready, next 1:23".
 			const Int collapseMargin = std::min( (Int)( (Real)TheTacticalView->getHeight() * m_superweaponCollapseMargin ), bottomMargin );
 			const Bool collapseTimers = ( startY + timersHeight > collapseMargin );
-			Bool marginExceeded = FALSE;
+			std::vector<SuperweaponTimerLine> lines;
+			Int timeWidth = 0;
 
-			for (Int i=0; i<MAX_PLAYER_COUNT && !marginExceeded; ++i)
+			for (Int i=0; i<MAX_PLAYER_COUNT; ++i)
 			{
-				for (SuperweaponMap::iterator mapIt = m_superweapons[i].begin(); mapIt != m_superweapons[i].end() && !marginExceeded; ++mapIt)
+				for (SuperweaponMap::iterator mapIt = m_superweapons[i].begin(); mapIt != m_superweapons[i].end(); ++mapIt)
 				{
 					const AsciiString& powerName = mapIt->first;
 					SuperweaponInfo *groupInfo = nullptr;
@@ -4132,7 +4154,7 @@ void InGameUI::postDraw()
 					Int groupReadySecs = -1; // of the timer that gets ready next
 					Bool groupFlash = FALSE;
 
-					for (SuperweaponList::iterator listIt = mapIt->second.begin(); listIt != mapIt->second.end() && !marginExceeded; ++listIt)
+					for (SuperweaponList::iterator listIt = mapIt->second.begin(); listIt != mapIt->second.end(); ++listIt)
 					{
 						SuperweaponInfo *info = *listIt;
 						const SpecialPowerModuleInterface *module = getShownSuperweaponModule(info, nullptr);
@@ -4159,18 +4181,40 @@ void InGameUI::postDraw()
 						}
 						else
 						{
-							marginExceeded = !drawSuperweaponTimer(info, powerName, 1, isReady ? 1 : 0, readySecs, flash, startX, startY, bottomMargin);
+							updateSuperweaponTimerText(info, powerName, 1, isReady ? 1 : 0, readySecs);
+							SuperweaponTimerLine line;
+							line.info = info;
+							line.flash = flash;
+							lines.push_back(line);
+							timeWidth = std::max(timeWidth, info->getTimeWidth());
 						}
 
 						if (info->getSpecialPowerTemplate()->isSharedNSync())
 							break; // See above
 					}
 
-					if (groupInfo != nullptr && !marginExceeded)
+					if (groupInfo != nullptr)
 					{
-						marginExceeded = !drawSuperweaponTimer(groupInfo, powerName, groupCount, groupReadyCount, std::max(groupReadySecs, 0), groupFlash, startX, startY, bottomMargin);
+						updateSuperweaponTimerText(groupInfo, powerName, groupCount, groupReadyCount, std::max(groupReadySecs, 0));
+						SuperweaponTimerLine line;
+						line.info = groupInfo;
+						line.flash = groupFlash;
+						lines.push_back(line);
+						timeWidth = std::max(timeWidth, groupInfo->getTimeWidth());
 					}
 				}
+			}
+
+			// TheSuperHackers @feature The timers move left together when the longest time, for example
+			// "3 ready, next 1:23", would reach past the right edge of the screen. The colons stay in one column.
+			const Int displayWidth = (Int)TheDisplay->getWidth();
+			const Int rightMargin = (Int)( 0.01f * displayWidth );
+			const Int x = std::min( startX, displayWidth - rightMargin - timeWidth );
+
+			for (size_t lineIndex = 0; lineIndex < lines.size(); ++lineIndex)
+			{
+				if ( !drawSuperweaponTimer(lines[lineIndex].info, lines[lineIndex].flash, x, startY, bottomMargin) )
+					break;
 			}
 		}
 	}
