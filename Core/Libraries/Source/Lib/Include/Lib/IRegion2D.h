@@ -60,6 +60,7 @@ struct IRegion2D
 
 	Int width() const { return hi.x - lo.x; }
 	Int height() const { return hi.y - lo.y; }
+	Bool empty() const { return width() < 0 || height() < 0; }
 
 	Bool contains( Int x, Int y ) const { return (lo.x <= x) && (x <= hi.x) && (lo.y <= y) && (y <= hi.y); }
 	Bool containsWithin( Int x, Int y ) const { return (lo.x < x) && (x < hi.x) && (lo.y < y) && (y < hi.y); }
