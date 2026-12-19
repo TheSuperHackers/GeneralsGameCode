@@ -1606,6 +1606,21 @@ Bool ParseAsciiStringToGameInfo(GameInfo *game, AsciiString options)
 
 //------------------------- SkirmishGameInfo ---------------------------------------------------------------
 
+void SkirmishGameInfo::restoreOriginalSetup()
+{
+	// TheSuperHackers @fix Caball009 19/03/2026 Restore random choices so the restart consumes the same logical seed values.
+	for (Int i = 0; i < MAX_SLOTS; ++i)
+	{
+		GameSlot* slot = getSlot(i);
+		if (slot->hasSavedOriginalSetup())
+		{
+			slot->setColor(slot->getOriginalColor());
+			slot->setStartPos(slot->getOriginalStartPos());
+			slot->setPlayerTemplate(slot->getOriginalPlayerTemplate());
+		}
+	}
+}
+
 // ------------------------------------------------------------------------------------------------
 /** CRC */
 // ------------------------------------------------------------------------------------------------
