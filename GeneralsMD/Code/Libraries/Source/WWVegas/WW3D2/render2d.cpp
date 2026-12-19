@@ -370,8 +370,22 @@ void	Render2DClass::Internal_Add_Quad_HColors( unsigned long color1, unsigned lo
 }
 
 
-void	Render2DClass::Internal_Add_Quad_Indicies( int start_vert_index, bool backfaced )
+// TheSuperHackers @fix arcticdolphin 12/10/2026 Render and reset before the next primitive would exceed the dynamic buffer capacity.
+void	Render2DClass::Internal_Flush_If_Full( int vertex_count, int index_count )
 {
+	if ( Vertices.Count() + vertex_count > DynamicVBAccessClass::MAX_VERTEX_COUNT
+		|| Indices.Count() + index_count > DynamicIBAccessClass::MAX_INDEX_COUNT ) {
+		Render();
+		Render2DClass::Reset();
+	}
+}
+
+void	Render2DClass::Internal_Add_Quad_Indices( bool backfaced )
+{
+	Internal_Flush_If_Full( 4, 6 );
+
+	int start_vert_index = Vertices.Count();
+
 	unsigned short * indices;
 
 	if (backfaced ^ (CoordinateScale.X * CoordinateScale.Y > 0)) {
@@ -409,7 +423,7 @@ void	Render2DClass::Internal_Add_Quad_Indicies( int start_vert_index, bool backf
 
 void	Render2DClass::Add_Quad( const Vector2 & v0, const Vector2 & v1, const Vector2 & v2, const Vector2 & v3, const RectClass & uv, unsigned long color )
 {
-	Internal_Add_Quad_Indicies( Vertices.Count() );
+	Internal_Add_Quad_Indices();
 	Internal_Add_Quad_Vertices( v0, v1, v2, v3 );
 	Internal_Add_Quad_UVs( uv );
 	Internal_Add_Quad_Colors( color );
@@ -417,7 +431,7 @@ void	Render2DClass::Add_Quad( const Vector2 & v0, const Vector2 & v1, const Vect
 
 void	Render2DClass::Add_Quad_Backfaced( const Vector2 & v0, const Vector2 & v1, const Vector2 & v2, const Vector2 & v3, const RectClass & uv, unsigned long color )
 {
-	Internal_Add_Quad_Indicies( Vertices.Count(), true );
+	Internal_Add_Quad_Indices( true );
 	Internal_Add_Quad_Vertices( v0, v1, v2, v3 );
 	Internal_Add_Quad_UVs( uv );
 	Internal_Add_Quad_Colors( color );
@@ -425,7 +439,7 @@ void	Render2DClass::Add_Quad_Backfaced( const Vector2 & v0, const Vector2 & v1, 
 
 void	Render2DClass::Add_Quad_VGradient( const Vector2 & v0, const Vector2 & v1, const Vector2 & v2, const Vector2 & v3, const RectClass & uv, unsigned long top_color, unsigned long bottom_color )
 {
-	Internal_Add_Quad_Indicies( Vertices.Count() );
+	Internal_Add_Quad_Indices();
 	Internal_Add_Quad_Vertices( v0, v1, v2, v3 );
 	Internal_Add_Quad_UVs( uv );
 	Internal_Add_Quad_VColors( top_color, bottom_color );
@@ -433,7 +447,7 @@ void	Render2DClass::Add_Quad_VGradient( const Vector2 & v0, const Vector2 & v1, 
 
 void	Render2DClass::Add_Quad_HGradient( const Vector2 & v0, const Vector2 & v1, const Vector2 & v2, const Vector2 & v3, const RectClass & uv, unsigned long left_color, unsigned long right_color )
 {
-	Internal_Add_Quad_Indicies( Vertices.Count() );
+	Internal_Add_Quad_Indices();
 	Internal_Add_Quad_Vertices( v0, v1, v2, v3 );
 	Internal_Add_Quad_UVs( uv );
 	Internal_Add_Quad_HColors( left_color, right_color );
@@ -442,7 +456,7 @@ void	Render2DClass::Add_Quad_HGradient( const Vector2 & v0, const Vector2 & v1, 
 
 void	Render2DClass::Add_Quad_VGradient( const RectClass & screen, unsigned long top_color, unsigned long bottom_color )
 {
-	Internal_Add_Quad_Indicies( Vertices.Count() );
+	Internal_Add_Quad_Indices();
 	Internal_Add_Quad_Vertices( screen );
 	Internal_Add_Quad_UVs( RectClass( 0,0,1,1 ) );
 	Internal_Add_Quad_VColors( top_color, bottom_color );
@@ -450,7 +464,7 @@ void	Render2DClass::Add_Quad_VGradient( const RectClass & screen, unsigned long 
 
 void	Render2DClass::Add_Quad_HGradient( const RectClass & screen, unsigned long left_color, unsigned long right_color )
 {
-	Internal_Add_Quad_Indicies( Vertices.Count() );
+	Internal_Add_Quad_Indices();
 	Internal_Add_Quad_Vertices( screen );
 	Internal_Add_Quad_UVs( RectClass( 0,0,1,1 ) );
 	Internal_Add_Quad_HColors( left_color, right_color );
@@ -459,7 +473,7 @@ void	Render2DClass::Add_Quad_HGradient( const RectClass & screen, unsigned long 
 
 void	Render2DClass::Add_Quad( const RectClass & screen, const RectClass & uv, unsigned long color )
 {
-	Internal_Add_Quad_Indicies( Vertices.Count() );
+	Internal_Add_Quad_Indices();
 	Internal_Add_Quad_Vertices( screen );
 	Internal_Add_Quad_UVs( uv );
 	Internal_Add_Quad_Colors( color );
@@ -467,7 +481,7 @@ void	Render2DClass::Add_Quad( const RectClass & screen, const RectClass & uv, un
 
 void	Render2DClass::Add_Quad( const Vector2 & v0, const Vector2 & v1, const Vector2 & v2, const Vector2 & v3, unsigned long color )
 {
-	Internal_Add_Quad_Indicies( Vertices.Count() );
+	Internal_Add_Quad_Indices();
 	Internal_Add_Quad_Vertices( v0, v1, v2, v3 );
 	Internal_Add_Quad_UVs( RectClass( 0,0,1,1 ) );
 	Internal_Add_Quad_Colors( color );
@@ -475,7 +489,7 @@ void	Render2DClass::Add_Quad( const Vector2 & v0, const Vector2 & v1, const Vect
 
 void	Render2DClass::Add_Quad( const RectClass & screen, unsigned long color )
 {
-	Internal_Add_Quad_Indicies( Vertices.Count() );
+	Internal_Add_Quad_Indices();
 	Internal_Add_Quad_Vertices( screen );
 	Internal_Add_Quad_UVs( RectClass( 0,0,1,1 ) );
 	Internal_Add_Quad_Colors( color );
@@ -486,7 +500,9 @@ void	Render2DClass::Add_Quad( const RectClass & screen, unsigned long color )
 */
 void	Render2DClass::Add_Tri( const Vector2 & v0, const Vector2 & v1, const Vector2 & v2, const Vector2 & uv0, const Vector2 & uv1, const Vector2 & uv2, unsigned long color )
 {
-	int old_vert_count = Vertices.Count();
+	Internal_Flush_If_Full( 3, 3 );
+
+	int start_vert_index = Vertices.Count();
 
 	// Add the vertices (translated to new coordinates)
 #if 0
@@ -512,9 +528,9 @@ void	Render2DClass::Add_Tri( const Vector2 & v0, const Vector2 & v1, const Vecto
 	*Colors.Uninitialized_Add()=color;
 
 	// Add the faces
-	*Indices.Uninitialized_Add()=old_vert_count + 0;
-	*Indices.Uninitialized_Add()=old_vert_count + 1;
-	*Indices.Uninitialized_Add()=old_vert_count + 2;
+	*Indices.Uninitialized_Add()=start_vert_index + 0;
+	*Indices.Uninitialized_Add()=start_vert_index + 1;
+	*Indices.Uninitialized_Add()=start_vert_index + 2;
 
 }
 
@@ -776,7 +792,7 @@ void	Render2DTextClass::Draw_Char( WCHAR ch, unsigned long color )
 	if ( ch != (WCHAR)' ' && !is_clipped ) {
 		RectClass screen( Cursor.X, Cursor.Y, Cursor.X + Font->Char_Width(ch), Cursor.Y + char_height );
 
-		Internal_Add_Quad_Indicies( Vertices.Count() );
+		Internal_Add_Quad_Indices();
 		Internal_Add_Quad_Vertices( screen );
 		Internal_Add_Quad_UVs( Font->Char_UV( ch ) );
 		Internal_Add_Quad_Colors( color );
@@ -834,7 +850,7 @@ void	Render2DTextClass::Draw_Text( const WCHAR * text, unsigned long color )
 
 void	Render2DTextClass::Draw_Block( const RectClass & screen, unsigned long color )
 {
-	Internal_Add_Quad_Indicies( Vertices.Count() );
+	Internal_Add_Quad_Indices();
 	Internal_Add_Quad_Vertices( screen );
 	Internal_Add_Quad_UVs( BlockUV );
 	Internal_Add_Quad_Colors( color );
