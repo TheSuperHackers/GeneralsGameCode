@@ -1255,10 +1255,6 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 		else if(isChallengeCampaign)
 		{
 			TheGameInfo = TheChallengeGameInfo;
-			if (!loadingSaveGame && TheChallengeGameInfo)
-			{
-				TheChallengeGameInfo->restoreOriginalSetup();
-			}
 		}
 	}
 

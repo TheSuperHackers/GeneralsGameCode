@@ -179,6 +179,7 @@ static void restartMissionMenu()
 	// Campaign, challenge, and skirmish single-player scenarios all use GAME_SINGLE_PLAYER and are expected to use 0 as seed value.
 	DEBUG_ASSERTCRASH((TheSkirmishGameInfo != nullptr) == (gameMode == GAME_SKIRMISH), ("Unexpected game mode on map / mission restart"));
 	const Int seed = TheSkirmishGameInfo ? TheSkirmishGameInfo->getSeed() : 0;
+	const Bool isChallenge = TheGameInfo != nullptr && TheGameInfo == TheChallengeGameInfo;
 
 	//
 	// if the map name was from a save game it will have "Save/" at the front of it,
@@ -211,6 +212,10 @@ static void restartMissionMenu()
 		if (TheSkirmishGameInfo)
 		{
 			TheSkirmishGameInfo->restoreOriginalSetup();
+		}
+		else if (isChallenge && TheChallengeGameInfo)
+		{
+			TheChallengeGameInfo->restoreOriginalSetup();
 		}
 
 		// send a message to the logic for a new game
