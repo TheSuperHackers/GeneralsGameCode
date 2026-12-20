@@ -124,6 +124,7 @@ struct FindPositionOptions
 	FindPositionOptions()
 	{
 		flags									= FPF_NONE;
+		ignoreKindOfMask      = KINDOFMASK_NONE;
 		minRadius							= 0.0f;
 		maxRadius							= 0.0f;
 		startAngle						= RANDOM_START_ANGLE;
@@ -133,6 +134,7 @@ struct FindPositionOptions
 		relationshipObject		= nullptr;
 	};
 	FindPositionFlags flags;					///< flags for finding the legal position
+	KindOfMaskType ignoreKindOfMask;  ///< types of objects to ignore
 	Real minRadius;										///< min radius to search around
 	Real maxRadius;										///< max radius to search around
 	Real startAngle;									///< use this angle to start the search at
