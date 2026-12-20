@@ -177,9 +177,10 @@ static void restartMissionMenu()
 
 	// TheSuperHackers @bugfix Caball009 07/02/2026 Reuse the previous seed value for the new skirmish match to prevent mismatches.
 	// Campaign, challenge, and skirmish single-player scenarios all use GAME_SINGLE_PLAYER and are expected to use 0 as seed value.
-	DEBUG_ASSERTCRASH((TheSkirmishGameInfo != nullptr) == (gameMode == GAME_SKIRMISH), ("Unexpected game mode on map / mission restart"));
-	const Int seed = TheSkirmishGameInfo ? TheSkirmishGameInfo->getSeed() : 0;
-	const Bool isChallenge = TheGameInfo != nullptr && TheGameInfo == TheChallengeGameInfo;
+	const Bool isSkirmish = gameMode == GAME_SKIRMISH;
+	const Bool isChallenge = gameMode == GAME_SINGLE_PLAYER && TheGameInfo != nullptr && TheGameInfo == TheChallengeGameInfo;
+	DEBUG_ASSERTCRASH(!isSkirmish || TheSkirmishGameInfo, ("Missing game info on skirmish restart"));
+	const Int seed = isSkirmish && TheSkirmishGameInfo ? TheSkirmishGameInfo->getSeed() : 0;
 
 	//
 	// if the map name was from a save game it will have "Save/" at the front of it,
@@ -209,7 +210,7 @@ static void restartMissionMenu()
 	else
 	{
 		// The recorder writes the replay header when it sees MSG_NEW_GAME.
-		if (TheSkirmishGameInfo)
+		if (isSkirmish && TheSkirmishGameInfo)
 		{
 			TheSkirmishGameInfo->restoreOriginalSetup();
 		}
