@@ -121,7 +121,6 @@ void updateServerDisplay(UnicodeString serverName)
 	gServerName = serverName;
 }
 
-
 static void enableControls( Bool state )
 {
 	if (buttonQuickMatch)
