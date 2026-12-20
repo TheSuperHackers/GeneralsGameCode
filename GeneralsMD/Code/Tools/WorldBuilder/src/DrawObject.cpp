@@ -2138,29 +2138,39 @@ if (pMapObj->isSelected()) {
 					continue;
 				}
 			}	else {
+				Bool addedLines = false;
 				// MLL C&C3
 				if (pMapObj->isSelected()) {
 					if (doArrow && m_drawBoundingBoxes) {
-						linesToRender = true;
+						addedLines = true;
 						updateVBWithBoundingBox(pMapObj, &rinfo.Camera);
 					}
 					if (doArrow && m_drawSightRanges) {
-						linesToRender = true;
+						addedLines = true;
 						updateVBWithSightRange(pMapObj, &rinfo.Camera);
 					}
 					if (doArrow && m_drawWeaponRanges) {
-						linesToRender = true;
+						addedLines = true;
 						updateVBWithWeaponRange(pMapObj, &rinfo.Camera);
 					}
           if (doArrow && m_drawSoundRanges) {
-            linesToRender = true;
+            addedLines = true;
             updateVBWithSoundRanges(pMapObj, &rinfo.Camera);
           }
 				}
 
 				if (doArrow && m_drawTestArtHighlight) {
-					linesToRender = true;
+					addedLines = true;
 					updateVBWithTestArtHighlight(pMapObj, &rinfo.Camera);
+				}
+
+				if (addedLines) {
+					linesToRender = true;
+					// TheSuperHackers @fix arcticdolphin 20/12/2026 Restore the marker state, since adding lines can flush the line renderer.
+					Renderer::Set_Material(m_vertexMaterialClass);
+					Renderer::Set_Shader(m_shaderClass);
+					Renderer::Set_Texture(0, nullptr);
+					Renderer::Set_Index_Buffer(m_indexBuffer,0);
 				}
 
 				if (!m_drawObjects) {
