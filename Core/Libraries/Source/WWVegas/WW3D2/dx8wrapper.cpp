@@ -277,6 +277,8 @@ static bool Get_Supported_Texture_Format(WW3DFormat& format, DWORD usage, D3DRES
 		case WW3D_FORMAT_X8L8V8U8:
 			format=WW3D_FORMAT_L6V5U5;
 			break;
+		case WW3D_FORMAT_A1R5G5B5:
+		case WW3D_FORMAT_A4R4G4B4:
 		case WW3D_FORMAT_A8:
 		case WW3D_FORMAT_A8R3G3B2:
 		case WW3D_FORMAT_A8P8:
@@ -353,11 +355,11 @@ static HRESULT Create_D3D_Texture(unsigned width, unsigned height, unsigned mip_
 	}
 	if (caps.MaxTextureAspectRatio!=0 && width!=0 && height!=0)
 	{
-		while (width/height>caps.MaxTextureAspectRatio)
+		while (width>height*caps.MaxTextureAspectRatio)
 		{
 			height*=2;
 		}
-		while (height/width>caps.MaxTextureAspectRatio)
+		while (height>width*caps.MaxTextureAspectRatio)
 		{
 			width*=2;
 		}
