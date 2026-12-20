@@ -241,10 +241,25 @@ void Non_Fatal_Log_DX8_ErrorCode(unsigned res,const char * file,int line)
 	WWDEBUG_SAY(("DX8 Error: %s (0x%08X), File: %s, Line: %d",Get_DX8_Error_Code_Name(res),res,file,line));
 }
 
-static bool Get_Supported_Texture_Format(WW3DFormat& format, bool rendertarget)
+static bool Is_Texture_Format_Supported(WW3DFormat format, DWORD usage, D3DRESOURCETYPE type)
 {
-	const DX8Caps* caps=DX8Wrapper::Get_Current_Caps();
-	while (!(rendertarget ? caps->Support_Render_To_Texture_Format(format) : caps->Support_Texture_Format(format)))
+	if (type==D3DRTYPE_TEXTURE)
+	{
+		const DX8Caps* caps=DX8Wrapper::Get_Current_Caps();
+		return usage==D3DUSAGE_RENDERTARGET ? caps->Support_Render_To_Texture_Format(format) : caps->Support_Texture_Format(format);
+	}
+	const D3DCAPS8& caps=DX8Wrapper::Get_Current_Caps()->Get_DX8_Caps();
+	D3DDISPLAYMODE mode;
+	if (FAILED(DX8Wrapper::_Get_D3D_Device8()->GetDisplayMode(&mode)))
+	{
+		return false;
+	}
+	return SUCCEEDED(DX8Wrapper::_Get_D3D8()->CheckDeviceFormat(caps.AdapterOrdinal,caps.DeviceType,mode.Format,usage,type,WW3DFormat_To_D3DFormat(format)));
+}
+
+static bool Get_Supported_Texture_Format(WW3DFormat& format, DWORD usage, D3DRESOURCETYPE type)
+{
+	while (!Is_Texture_Format_Supported(format,usage,type))
 	{
 		switch (format)
 		{
@@ -303,8 +318,12 @@ static void Get_Supported_Texture_Size(unsigned& size, unsigned max_size, bool p
 	}
 }
 
-static unsigned Get_Supported_Mip_Level_Count(unsigned mip_level_count, unsigned size)
+static unsigned Get_Supported_Mip_Level_Count(unsigned mip_level_count, unsigned size, bool mipmap)
 {
+	if (!mipmap)
+	{
+		return 1;
+	}
 	unsigned max_level_count=1;
 	while (size>1)
 	{
@@ -321,7 +340,7 @@ static unsigned Get_Supported_Mip_Level_Count(unsigned mip_level_count, unsigned
 static HRESULT Create_D3D_Texture(unsigned width, unsigned height, unsigned mip_level_count, DWORD usage, WW3DFormat format, D3DPOOL pool, IDirect3DTexture8** texture)
 {
 	const D3DCAPS8& caps=DX8Wrapper::Get_Current_Caps()->Get_DX8_Caps();
-	if (!Get_Supported_Texture_Format(format,usage==D3DUSAGE_RENDERTARGET))
+	if (!Get_Supported_Texture_Format(format,usage,D3DRTYPE_TEXTURE))
 	{
 		return D3DERR_NOTAVAILABLE;
 	}
@@ -332,26 +351,37 @@ static HRESULT Create_D3D_Texture(unsigned width, unsigned height, unsigned mip_
 	{
 		width=height=MAX(width,height);
 	}
-	mip_level_count=Get_Supported_Mip_Level_Count(mip_level_count,MAX(width,height));
+	if (caps.MaxTextureAspectRatio!=0 && width!=0 && height!=0)
+	{
+		while (width/height>caps.MaxTextureAspectRatio)
+		{
+			height*=2;
+		}
+		while (height/width>caps.MaxTextureAspectRatio)
+		{
+			width*=2;
+		}
+	}
+	mip_level_count=Get_Supported_Mip_Level_Count(mip_level_count,MAX(width,height),(caps.TextureCaps&D3DPTEXTURECAPS_MIPMAP)!=0);
 	return DX8Wrapper::_Get_D3D_Device8()->CreateTexture(width,height,mip_level_count,usage,WW3DFormat_To_D3DFormat(format),pool,texture);
 }
 
 static HRESULT Create_D3D_Cube_Texture(unsigned size, unsigned mip_level_count, DWORD usage, WW3DFormat format, D3DPOOL pool, IDirect3DCubeTexture8** texture)
 {
 	const D3DCAPS8& caps=DX8Wrapper::Get_Current_Caps()->Get_DX8_Caps();
-	if (!Get_Supported_Texture_Format(format,usage==D3DUSAGE_RENDERTARGET))
+	if (!Get_Supported_Texture_Format(format,usage,D3DRTYPE_CUBETEXTURE))
 	{
 		return D3DERR_NOTAVAILABLE;
 	}
 	Get_Supported_Texture_Size(size,caps.MaxTextureWidth,(caps.TextureCaps&D3DPTEXTURECAPS_CUBEMAP_POW2)!=0,format);
-	mip_level_count=Get_Supported_Mip_Level_Count(mip_level_count,size);
+	mip_level_count=Get_Supported_Mip_Level_Count(mip_level_count,size,(caps.TextureCaps&D3DPTEXTURECAPS_MIPCUBEMAP)!=0);
 	return DX8Wrapper::_Get_D3D_Device8()->CreateCubeTexture(size,mip_level_count,usage,WW3DFormat_To_D3DFormat(format),pool,texture);
 }
 
 static HRESULT Create_D3D_Volume_Texture(unsigned width, unsigned height, unsigned depth, unsigned mip_level_count, WW3DFormat format, D3DPOOL pool, IDirect3DVolumeTexture8** texture)
 {
 	const D3DCAPS8& caps=DX8Wrapper::Get_Current_Caps()->Get_DX8_Caps();
-	if (!Get_Supported_Texture_Format(format,false))
+	if (!Get_Supported_Texture_Format(format,0,D3DRTYPE_VOLUMETEXTURE))
 	{
 		return D3DERR_NOTAVAILABLE;
 	}
@@ -359,7 +389,7 @@ static HRESULT Create_D3D_Volume_Texture(unsigned width, unsigned height, unsign
 	Get_Supported_Texture_Size(width,caps.MaxVolumeExtent,pow2,format);
 	Get_Supported_Texture_Size(height,caps.MaxVolumeExtent,pow2,format);
 	Get_Supported_Texture_Size(depth,caps.MaxVolumeExtent,pow2,WW3D_FORMAT_UNKNOWN);
-	mip_level_count=Get_Supported_Mip_Level_Count(mip_level_count,MAX(MAX(width,height),depth));
+	mip_level_count=Get_Supported_Mip_Level_Count(mip_level_count,MAX(MAX(width,height),depth),(caps.TextureCaps&D3DPTEXTURECAPS_MIPVOLUMEMAP)!=0);
 	return DX8Wrapper::_Get_D3D_Device8()->CreateVolumeTexture(width,height,depth,mip_level_count,0,WW3DFormat_To_D3DFormat(format),pool,texture);
 }
 
@@ -2547,6 +2577,10 @@ IDirect3DTexture8 * DX8Wrapper::_Create_DX8_Texture
 	// not in a supported texture format.
 	WW3DFormat format=D3DFormat_To_WW3DFormat(surface_desc.Format);
 	texture = _Create_DX8_Texture(surface_desc.Width, surface_desc.Height, format, mip_level_count);
+	if (texture == nullptr)
+	{
+		return nullptr;
+	}
 
 	// Copy the surface to the texture
 	IDirect3DSurface8 *tex_surface = nullptr;
