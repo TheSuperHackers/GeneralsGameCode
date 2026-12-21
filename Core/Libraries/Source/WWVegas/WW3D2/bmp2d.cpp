@@ -44,6 +44,8 @@
 #include "textureloader.h"
 #include "ww3dformat.h"
 
+#include <Utility/algorithm_adapter.h>
+
 Bitmap2DObjClass::Bitmap2DObjClass
 (
 	const char *filename,
@@ -103,8 +105,8 @@ Bitmap2DObjClass::Bitmap2DObjClass
 	// support textures larger than that.
 	int surf_w = usable_width;
 	int surf_h = usable_height;
-	int piece = std::bit_ceil(static_cast<unsigned int>(MIN(surf_w, surf_h)));
-	piece = MIN(piece, 256);
+	int piece = std::bit_ceil(static_cast<unsigned int>(std::min(surf_h, surf_w)));
+	piece = std::min(256, piece);
 
 	// now take the image in question and break it down into
 	// "piece"x"piece"-pixel polygons and calculate the number of textures
@@ -159,9 +161,9 @@ Bitmap2DObjClass::Bitmap2DObjClass
 		for (int lpx = 0, tlpx = 0; lpx < mw; lpx++, tlpx += piece) {
 
 			// figure the desired width and height of the texture (max "piece")
-			int iw				= MIN(piece, usable_width - (tlpx));
-			int ih				= MIN(piece, usable_height - (tlpy));
-			int pot				= std::bit_ceil(static_cast<unsigned int>(MAX(iw, ih)));
+			int iw				= std::min(usable_width - (tlpx), piece);
+			int ih				= std::min(usable_height - (tlpy), piece);
+			int pot				= std::bit_ceil(static_cast<unsigned int>(std::max(ih, iw)));
 
 			// create the texture and turn MIP-mapping off.
 			SurfaceClass *piece_surface=NEW_REF(SurfaceClass,(pot,pot,sd.Format));

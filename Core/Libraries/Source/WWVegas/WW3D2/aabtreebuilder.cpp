@@ -40,6 +40,8 @@
 #include <stdlib.h>
 #include <assert.h>
 
+#include <Utility/algorithm_adapter.h>
+
 #undef WWASSERT
 #define WWASSERT	assert					// can't use WWASSERT because we use this module in the MAX plugin...
 const float COINCIDENCE_EPSILON = 0.001f;
@@ -271,7 +273,7 @@ AABTreeBuilderClass::Select_Splitting_Plane(int polycount,int * polyindices)
 	/*
 	** Try putting axis-aligned planes through some random vertices
 	*/
-	for (int tries = 0; tries < MIN(NUM_TRIES,polycount); tries++) {
+	for (int tries = 0; tries < std::min(polycount, NUM_TRIES); tries++) {
 
 		AAPlaneClass plane;
 

@@ -42,6 +42,8 @@
 #include "camera.h"
 #include "dx8fvf.h"
 
+#include <Utility/algorithm_adapter.h>
+
 
 
 /*
@@ -342,10 +344,10 @@ void DynamicMeshModel::Render(RenderInfoClass & rinfo)
 
 			// Add vertex indices of tri[cur_tri_idx] to min_vert_idx, max_vert_idx
 			const TriIndex &tri = tris[cur_tri_idx];
-			unsigned short min_idx = (unsigned short)MIN(MIN(tri.I, tri.J), tri.K);
-			unsigned short max_idx = (unsigned short)MAX(MAX(tri.I, tri.J), tri.K);
-			min_vert_idx = MIN(min_vert_idx, min_idx);
-			max_vert_idx = MAX(max_vert_idx, max_idx);
+			unsigned short min_idx = (unsigned short)std::min(tri.K, std::min(tri.J, tri.I));
+			unsigned short max_idx = (unsigned short)std::max(tri.K, std::max(tri.J, tri.I));
+			min_vert_idx = std::min(min_idx, min_vert_idx);
+			max_vert_idx = std::max(max_idx, max_vert_idx);
 
 			// Check the next triangle to see if the current run has ended.
 			unsigned short next_tri_idx = cur_tri_idx + 1;

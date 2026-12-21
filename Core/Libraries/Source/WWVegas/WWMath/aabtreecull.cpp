@@ -38,6 +38,7 @@
 #include "colmath.h"
 #include "colmathinlines.h"
 #include <algorithm>
+#include <Utility/algorithm_adapter.h>
 
 
 
@@ -1094,7 +1095,7 @@ void AABTreeNodeClass::Select_Splitting_Plane
 	*/
 	int objcount = boxes.Count();
 	int tries = 0;
-	for (tries = 0; tries < MIN(NUM_TRIES,objcount); tries++) {
+	for (tries = 0; tries < std::min(objcount, NUM_TRIES); tries++) {
 
 		int obj_index;
 		SplitChoiceStruct test;
@@ -1131,7 +1132,7 @@ void AABTreeNodeClass::Select_Splitting_Plane
 	/*
 	** Still haven't found a valid splitting plane, uh-oh.
 	*/
-	if ((tries >= MIN(NUM_TRIES,objcount)) && (sc->Cost == FLT_MAX)) {
+	if ((tries >= std::min(objcount, NUM_TRIES)) && (sc->Cost == FLT_MAX)) {
 		Select_Splitting_Plane_Brute_Force(sc,boxes);
 		return;
 	}

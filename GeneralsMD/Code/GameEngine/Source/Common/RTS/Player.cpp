@@ -3670,11 +3670,11 @@ void Player::applyBattlePlanBonusesForPlayerObjects( const BattlePlanBonusesData
 		m_battlePlanBonuses->m_armorScalar					*= bonus->m_armorScalar;
 		m_battlePlanBonuses->m_sightRangeScalar			*= bonus->m_sightRangeScalar;
 		m_battlePlanBonuses->m_bombardment					+= bonus->m_bombardment;
-		m_battlePlanBonuses->m_bombardment					=	 MAX( 0, m_battlePlanBonuses->m_bombardment );
+		m_battlePlanBonuses->m_bombardment					=	 std::max(m_battlePlanBonuses->m_bombardment, 0);
 		m_battlePlanBonuses->m_holdTheLine					+= bonus->m_holdTheLine;
-		m_battlePlanBonuses->m_holdTheLine					=	 MAX( 0, m_battlePlanBonuses->m_holdTheLine );
+		m_battlePlanBonuses->m_holdTheLine					=	 std::max(m_battlePlanBonuses->m_holdTheLine, 0);
 		m_battlePlanBonuses->m_searchAndDestroy			+= bonus->m_searchAndDestroy;
-		m_battlePlanBonuses->m_searchAndDestroy			=	 MAX( 0, m_battlePlanBonuses->m_searchAndDestroy );
+		m_battlePlanBonuses->m_searchAndDestroy			=	 std::max(m_battlePlanBonuses->m_searchAndDestroy, 0);
 	}
 
 	DUMPBATTLEPLANBONUSES(m_battlePlanBonuses, this, nullptr);

@@ -3529,9 +3529,9 @@ Bool Object::getHealthBoxDimensions(Real &healthBoxHeight, Real &healthBoxWidth)
 	}
 
 	//just add the major and minor axes
-	Real size = MAX(20.0f, MIN(150.0f, (getGeometryInfo().getMajorRadius() + getGeometryInfo().getMinorRadius())) );
+	Real size = std::max(std::min((getGeometryInfo().getMajorRadius() + getGeometryInfo().getMinorRadius()), 150.0f), 20.0f);
 	healthBoxHeight = 3.0f;
-	healthBoxWidth = MAX(20.0f, size * 2.0f);
+	healthBoxWidth = std::max(size * 2.0f, 20.0f);
 	return TRUE;
 
 #endif

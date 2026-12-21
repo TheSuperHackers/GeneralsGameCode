@@ -46,6 +46,8 @@
 #include "dazzlesave.h"
 #include <bitarray.h>
 
+#include <Utility/algorithm_adapter.h>
+
 
 const int		OPTIMIZATION_FACECOUNT_LIMIT	= 256;			// TODO: what should this number be...
 const float		OPTIMIZATION_COMBINING_DISTANCE = 20.0f;		// TODO: need a smarter method for combining...
@@ -684,13 +686,13 @@ void	MeshGeometryExportTaskClass::Update_Cached_Data()
 		boxmin = MeshData.verts[1];
 		boxmax = MeshData.verts[0];
 		for (int i=0; i<MeshData.numVerts; i++) {
-			boxmin.x = MIN(MeshData.verts[i].x,boxmin.x);
-			boxmin.y = MIN(MeshData.verts[i].y,boxmin.y);
-			boxmin.z = MIN(MeshData.verts[i].z,boxmin.z);
+			boxmin.x = std::min(boxmin.x, MeshData.verts[i].x);
+			boxmin.y = std::min(boxmin.y, MeshData.verts[i].y);
+			boxmin.z = std::min(boxmin.z, MeshData.verts[i].z);
 
-			boxmax.x = MAX(MeshData.verts[i].x,boxmax.x);
-			boxmax.y = MAX(MeshData.verts[i].y,boxmax.y);
-			boxmax.z = MAX(MeshData.verts[i].z,boxmax.z);
+			boxmax.x = std::max(boxmax.x, MeshData.verts[i].x);
+			boxmax.y = std::max(boxmax.y, MeshData.verts[i].y);
+			boxmax.z = std::max(boxmax.z, MeshData.verts[i].z);
 		}
 	}
 

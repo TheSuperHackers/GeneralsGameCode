@@ -42,6 +42,8 @@
 
 #include "packet.h"
 
+#include <Utility/algorithm_adapter.h>
+
 
 PacketClass::~PacketClass()
 {
@@ -339,7 +341,7 @@ bit8 PacketClass::Get_Field(char *id, void *data, int &length)
 {
    FieldClass *field = Find_Field(id);
    if (field) {
-     memcpy (data, field->Data, MIN(field->Size, length));
+     memcpy (data, field->Data, std::min<int>(length, field->Size));
      length = (int) field->Size;
    }
    return((field) ? true : false);
