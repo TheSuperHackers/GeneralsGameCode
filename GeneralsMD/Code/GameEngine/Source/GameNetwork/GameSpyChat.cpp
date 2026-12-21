@@ -37,20 +37,6 @@
 
 typedef set<AsciiString>::const_iterator AsciiSetIter;
 
-/**
-	* handleSlashCommands looks for slash ccommands and handles them,
-	* returning true if it found one, false otherwise.
-	*   /i,/ignore									list ignored players
-	*   /i,/ignore +name1 -name2		ignore name1, stop ignoring name2
-	*   /m,/me:											shorthand for an action
-	*   /o,/on:											find command to look up a user's location
-	*   /f,/find:										find command to look up a user's location
-	*   /p,/page:										page user(s)
-	*   /r,/reply:									reply to last page
-	*   /raw:												raw IRC command (only in debug & internal)
-	*   /oper:											become an IRC op (only in debug & internal)
-	*   /quit:											send the IRC quit command to exit WOL
-	*/
 static Bool handleSlashCommands( UnicodeString message, Bool isAction, GameWindow *playerListbox )
 {
 	return false;
