@@ -36,6 +36,8 @@
 
 #include "vector2.h"
 
+#include <Utility/algorithm_adapter.h>
+
 class RectClass
 {
 public:
@@ -82,7 +84,7 @@ public:
 	void	Inflate( const Vector2 & o ) { Left-=o.X; Top-=o.Y; Right+=o.X; Bottom+=o.Y; }
 
 	// Union
-	RectClass & operator += ( const RectClass & r ) { Left=MIN(Left,r.Left); Top=MIN(Top,r.Top); Right=MAX(Right,r.Right); Bottom=MAX(Bottom,r.Bottom); return *this; }
+	RectClass & operator += ( const RectClass & r ) { Left=std::min(r.Left, Left); Top=std::min(r.Top, Top); Right=std::max(r.Right, Right); Bottom=std::max(r.Bottom, Bottom); return *this; }
 
 	// Equality
 	bool operator == ( const RectClass &rval ) const { return (rval.Left == Left) && (rval.Right == Right) && (rval.Top == Top) && (rval.Bottom == Bottom); }

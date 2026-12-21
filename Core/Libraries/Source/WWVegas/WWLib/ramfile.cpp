@@ -34,6 +34,7 @@
 
 #include	"always.h"
 #include "RAMFILE.h"
+
 #include <Utility/algorithm_adapter.h>
 
 
@@ -267,8 +268,8 @@ void RAMFileClass::Close()
 void RAMFileClass::Bias (int start, int length)
 {
 	Buffer	 = Buffer + start;
-	Length	 = MIN (Length, start + length) - start;
-	MaxLength =	MIN (MaxLength, start + length) - start;
+	Length	 = std::min(start + length, Length) - start;
+	MaxLength =	std::min(start + length, MaxLength) - start;
 
 	if (Is_Open()) {
 		Seek (0, SEEK_SET);

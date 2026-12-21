@@ -39,6 +39,7 @@
 #include "wwdebug.h"
 #include "WWLib/Vector.h"
 #include "WWLib/FastAllocator.h"
+#include <Utility/algorithm_adapter.h>
 
 #define USE_FAST_ALLOCATOR
 
@@ -123,7 +124,7 @@ class MemoryCounterClass
 public:
 	MemoryCounterClass() : CurrentAllocation(0), PeakAllocation(0) { }
 
-	void		Memory_Allocated(int size)						{ CurrentAllocation+=size; PeakAllocation = MAX(PeakAllocation,CurrentAllocation); }
+	void		Memory_Allocated(int size)						{ CurrentAllocation+=size; PeakAllocation = std::max(CurrentAllocation, PeakAllocation); }
 	void		Memory_Released(int size)						{ CurrentAllocation-=size; }
 
 	int		Get_Current_Allocated_Memory()			{ return CurrentAllocation; }

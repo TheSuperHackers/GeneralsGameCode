@@ -171,6 +171,15 @@ Bool FramePacer::isGameHalted() const
 	return m_isGameHalted;
 }
 
+Bool FramePacer::isLogicFastForwarding() const
+{
+#if defined(_ALLOW_DEBUG_CHEATS_IN_RELEASE)
+	return TheGlobalData->m_TiVOFastMode;
+#else
+	return TheGlobalData->m_TiVOFastMode && TheGameLogic->isInReplayGame();
+#endif
+}
+
 void FramePacer::setLogicTimeScaleFps( Int fps )
 {
 	m_logicTimeScaleFPS = fps;

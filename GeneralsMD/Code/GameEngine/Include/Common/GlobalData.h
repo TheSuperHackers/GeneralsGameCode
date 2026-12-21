@@ -524,6 +524,8 @@ public:
 	Bool m_disableScriptedInputDisabling;		///< if true, script commands can't disable input
 	Bool m_disableMilitaryCaption;					///< if true, military briefings go fast
 	Int m_benchmarkTimer;										///< how long to play the game in benchmark mode?
+	Int m_saveAtFrame;						///< If greater than zero, write a save when this logic frame is reached
+	AsciiString m_saveToFile;				///< Filename written to by m_saveAtFrame
   Bool m_checkForLeaks;
 	Bool m_vTune;
 	Bool m_debugCamera;						///< Used to display Camera debug information
@@ -569,8 +571,8 @@ public:
 
 	Bool				m_isBreakableMovie;							///< if we enter a breakable movie, set this flag
 	Bool				m_breakTheMovie;								///< The user has hit escape!
-	AsciiString m_modDir;
-	AsciiString m_modBIG;
+	std::vector<AsciiString> m_modPaths;	///< Folder paths end with a separator.
+	std::vector<AsciiString> m_modDirs;		///< Folders from m_modPaths used to load loose files.
 	std::vector<AsciiString> m_dataDirs;	///< Folders with lower priority .big files, one per -dataDir.
 
 	//-allAdvice feature

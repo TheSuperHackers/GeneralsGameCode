@@ -925,7 +925,7 @@ Try improving the fit to vertical surfaces like cliffs.
 
 		//Shroud shader uses z-compare of EQUAL which wouldn't work on water because it doesn't
 		//write to the zbuffer.  Change to LESSEQUAL.
-		DX8Wrapper::Set_DX8_Render_State(D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
+		Renderer::Set_Depth_Compare(RenderCompare_LessEqual);
 	}
 
 	Int LastTextureType=-1;
@@ -949,7 +949,7 @@ Try improving the fit to vertical surfaces like cliffs.
 	if (TheTerrainRenderObject->getShroud())
 	{
 		//we used the shroud shader, so reset it.
-		DX8Wrapper::Set_DX8_Render_State(D3DRS_ZFUNC, D3DCMP_EQUAL);
+		Renderer::Set_Depth_Compare(RenderCompare_Equal);
 		W3DShaderManager::resetShader(W3DShaderManager::ST_SHROUD_TEXTURE);
 	}
 }

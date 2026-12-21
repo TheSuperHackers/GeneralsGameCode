@@ -36,6 +36,7 @@
 #include "w3d_file.h"
 #include "WWDebug/wwdebug.h"
 #include "dx8wrapper.h"
+#include "Renderer.h"
 #include "dx8caps.h"
 #include <Utility/bit_adapter.h>
 
@@ -319,35 +320,44 @@ class Blend
 {
 public:
 
-	Blend(D3DBLEND f, bool ab)
+	Blend(RenderBlend f, bool ab)
 	{
 		func = f;
 		useAlpha = ab;
 	}
 
-	D3DBLEND	func;
+	RenderBlend	func;
 	bool		useAlpha;
 };
 
 const Blend srcBlendLUT[] =
 {
-	Blend(D3DBLEND_ZERO, false),
-	Blend(D3DBLEND_ONE, false),
-	Blend(D3DBLEND_SRCALPHA, true),
- 	Blend(D3DBLEND_DESTCOLOR, true)
+	Blend(RenderBlend_Zero, false),
+	Blend(RenderBlend_One, false),
+	Blend(RenderBlend_SrcAlpha, true),
+ 	Blend(RenderBlend_DestColor, true)
 };
 static_assert(ARRAY_SIZE(srcBlendLUT) == ShaderClass::SRCBLEND_MAX, "Incorrect array size");
 
 const Blend dstBlendLUT[] =
 {
-	Blend(D3DBLEND_ZERO, false),
-	Blend(D3DBLEND_ONE, false),
- 	Blend(D3DBLEND_SRCCOLOR, false),
- 	Blend(D3DBLEND_INVSRCCOLOR, false),
- 	Blend(D3DBLEND_SRCALPHA, true),
- 	Blend(D3DBLEND_INVSRCALPHA, true)
+	Blend(RenderBlend_Zero, false),
+	Blend(RenderBlend_One, false),
+ 	Blend(RenderBlend_SrcColor, false),
+ 	Blend(RenderBlend_InvSrcColor, false),
+ 	Blend(RenderBlend_SrcAlpha, true),
+ 	Blend(RenderBlend_InvSrcAlpha, true)
 };
 static_assert(ARRAY_SIZE(dstBlendLUT) == ShaderClass::DSTBLEND_MAX, "Incorrect array size");
+
+static_assert(int(ShaderClass::PASS_NEVER) == int(RenderCompare_Never), "Depth compare mismatch");
+static_assert(int(ShaderClass::PASS_LESS) == int(RenderCompare_Less), "Depth compare mismatch");
+static_assert(int(ShaderClass::PASS_EQUAL) == int(RenderCompare_Equal), "Depth compare mismatch");
+static_assert(int(ShaderClass::PASS_LEQUAL) == int(RenderCompare_LessEqual), "Depth compare mismatch");
+static_assert(int(ShaderClass::PASS_GREATER) == int(RenderCompare_Greater), "Depth compare mismatch");
+static_assert(int(ShaderClass::PASS_NOTEQUAL) == int(RenderCompare_NotEqual), "Depth compare mismatch");
+static_assert(int(ShaderClass::PASS_GEQUAL) == int(RenderCompare_GreaterEqual), "Depth compare mismatch");
+static_assert(int(ShaderClass::PASS_ALWAYS) == int(RenderCompare_Always), "Depth compare mismatch");
 
 
 void ShaderClass::Apply()
@@ -379,14 +389,14 @@ void ShaderClass::Apply()
 		if(Get_Color_Mask() != ShaderClass::COLOR_WRITE_ENABLE)
 			planeMask = 0;
 
-		D3DBLEND	sf;
-		D3DBLEND	df;
+		RenderBlend	sf;
+		RenderBlend	df;
 		bool	blendAlpha = false;
 
 		if(!planeMask)
 		{
-			sf = D3DBLEND_ZERO;
-			df = D3DBLEND_ONE;
+			sf = RenderBlend_Zero;
+			df = RenderBlend_One;
 		}
 		else
 		{
@@ -396,36 +406,35 @@ void ShaderClass::Apply()
 			blendAlpha |= dstBlendLUT[ int(Get_Dst_Blend_Func()) ].useAlpha;
 		}
 
-		BOOL blendOn = FALSE;
+		bool blendOn = false;
 
-		if(sf != D3DBLEND_ONE || df != D3DBLEND_ZERO)
+		if(sf != RenderBlend_One || df != RenderBlend_Zero)
 		{
-			DX8Wrapper::Set_DX8_Render_State(D3DRS_SRCBLEND,sf);
-			DX8Wrapper::Set_DX8_Render_State(D3DRS_DESTBLEND,df);
-			blendOn = TRUE;
+			Renderer::Set_Blend_Factors(sf, df);
+			blendOn = true;
 		}
-		DX8Wrapper::Set_DX8_Render_State(D3DRS_ALPHABLENDENABLE,blendOn);
+		Renderer::Set_Alpha_Blend_Enable(blendOn);
 
-		BOOL alphaTest = FALSE;
+		bool alphaTest = false;
 
 		if(Get_Alpha_Test() == ShaderClass::ALPHATEST_ENABLE)
 		{
 			unsigned char alphareference = 0x60;	// Alpha reference value that produces best results with mip-mapped textures.
 
-			if(sf == D3DBLEND_INVSRCALPHA)
+			if(sf == RenderBlend_InvSrcAlpha)
 			{
-				DX8Wrapper::Set_DX8_Render_State(D3DRS_ALPHAREF,0xff - alphareference);
-				DX8Wrapper::Set_DX8_Render_State(D3DRS_ALPHAFUNC,D3DCMP_LESSEQUAL);
+				Renderer::Set_Alpha_Test_Reference(0xff - alphareference);
+				Renderer::Set_Alpha_Test_Compare(RenderCompare_LessEqual);
 			}
 			else
 			{
-				DX8Wrapper::Set_DX8_Render_State(D3DRS_ALPHAREF,alphareference);
-				DX8Wrapper::Set_DX8_Render_State(D3DRS_ALPHAFUNC,D3DCMP_GREATEREQUAL);
+				Renderer::Set_Alpha_Test_Reference(alphareference);
+				Renderer::Set_Alpha_Test_Compare(RenderCompare_GreaterEqual);
 			}
 			blendAlpha = true;
-			alphaTest = TRUE;
+			alphaTest = true;
 		}
-		DX8Wrapper::Set_DX8_Render_State(D3DRS_ALPHATESTENABLE,alphaTest);
+		Renderer::Set_Alpha_Test_Enable(alphaTest);
 
 		diff &= ~(ShaderClass::MASK_COLORMASK | ShaderClass::MASK_SRCBLEND | ShaderClass::MASK_DSTBLEND | ShaderClass::MASK_ALPHATEST);
 		if(!diff)
@@ -438,36 +447,36 @@ void ShaderClass::Apply()
 		// can defer the "fog enabled" check inside the "fog settings changed" check.
 		if (DX8Wrapper::Get_Current_Caps()->Is_Fog_Allowed() && DX8Wrapper::Get_Fog_Enable()) {
 
-			BOOL fm = FALSE;
+			bool fm = false;
 			D3DCOLOR fogColor = DX8Wrapper::Get_Fog_Color();
 
 			switch(Get_Fog_Func())
 			{
 			case ShaderClass::FOG_ENABLE:
-				fm = TRUE;
+				fm = true;
 				break;
 			case ShaderClass::FOG_SCALE_FRAGMENT:
 				fogColor = 0;
-				fm = TRUE;
+				fm = true;
 				break;
 			case ShaderClass::FOG_WHITE:
 				fogColor = 0xffffff;
-				fm = TRUE;
+				fm = true;
 				break;
 			case ShaderClass::FOG_DISABLE:
-				fm = FALSE;
+				fm = false;
 				break;
 			}
 
-			DX8Wrapper::Set_DX8_Render_State(D3DRS_FOGENABLE,fm);
+			Renderer::Set_Fog_Enable(fm);
 
 			if(fm)
 			{
-				DX8Wrapper::Set_DX8_Render_State(D3DRS_FOGCOLOR,fogColor);
+				Renderer::Set_Fog_Color(fogColor);
 			}
 
 		} else {
-			DX8Wrapper::Set_DX8_Render_State(D3DRS_FOGENABLE,FALSE);
+			Renderer::Set_Fog_Enable(false);
 		}
 
 		diff &= ~(ShaderClass::MASK_FOG);
@@ -950,20 +959,20 @@ void ShaderClass::Apply()
 			DX8CALL(SetTextureStageState(2,D3DTSS_COLOROP,D3DTOP_DISABLE));
 			DX8CALL(SetTextureStageState(2,D3DTSS_ALPHAOP,D3DTOP_DISABLE));
 		}
-		DX8CALL(SetTextureStageState(2,D3DTSS_TEXCOORDINDEX,D3DTSS_TCI_PASSTHRU));
-		DX8CALL(SetTexture(2,nullptr));
+		Renderer::Set_Texture_Coord_Source(2, RenderTexcoordSource_MeshUV);
+		Renderer::Bind_Texture_Raw(2,nullptr);
 	}
 
 	if(!diff)
 		return;
 
-	DX8Wrapper::Set_DX8_Render_State(D3DRS_SPECULARENABLE,BOOL(Get_Secondary_Gradient()));
+	Renderer::Set_Specular_Enable(Get_Secondary_Gradient() == SECONDARY_GRADIENT_ENABLE);
 
 	// DEPTH COMPARE FUNCTION
-	DX8Wrapper::Set_DX8_Render_State(D3DRS_ZFUNC,D3DCMPFUNC(int(Get_Depth_Compare())+1));
+	Renderer::Set_Depth_Compare(static_cast<RenderCompare>(Get_Depth_Compare()));
 
 	// DEPTH MASK
-	DX8Wrapper::Set_DX8_Render_State(D3DRS_ZWRITEENABLE,BOOL(Get_Depth_Mask()));
+	Renderer::Set_Depth_Write_Enable(Get_Depth_Mask());
 
 	// DITHERING
 //	DX8Wrapper::Set_DX8_Render_State(D3DRS_DITHERENABLE,BOOL(Get_Dither_Mask()));
@@ -979,7 +988,7 @@ void ShaderClass::Apply()
 	}
 
 	// Enable/disable alpha test
-	DX8Wrapper::Set_DX8_Render_State(D3DRS_ALPHATESTENABLE,BOOL(Get_Alpha_Test()));
+	Renderer::Set_Alpha_Test_Enable(Get_Alpha_Test() == ShaderClass::ALPHATEST_ENABLE);
 
 	// Enable/disable stencil test
 	// Not supported yet

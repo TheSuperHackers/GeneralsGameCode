@@ -88,6 +88,23 @@ void BIGFileSystem::init() {
 		return;
 	}
 
+	if (TheGlobalData != nullptr)
+	{
+		const std::vector<AsciiString>& modPaths = TheGlobalData->m_modPaths;
+		for (std::vector<AsciiString>::const_iterator it = modPaths.begin(); it != modPaths.end(); ++it)
+		{
+			if (isPathSeparator(it->back()))
+			{
+				if (!loadArchiveFilesFromDirectory(*it, "*.big"))
+				{
+					DEBUG_LOG(("Mod dir '%s' has no .big files.", it->str()));
+				}
+			}
+			else
+				loadArchiveFile(*it);
+		}
+	}
+
 	loadArchiveFilesFromDirectory("", "*.big");
 
 	// TheSuperHackers @feature CryoTheRenegade 17/10/2026 Load the -dataDir folders in the listed order.
@@ -243,7 +260,29 @@ void BIGFileSystem::closeAllArchiveFiles() {
 void BIGFileSystem::closeAllFiles() {
 }
 
-Bool BIGFileSystem::loadArchiveFilesFromDirectory(AsciiString dir, AsciiString fileMask, Bool overwrite) {
+Bool BIGFileSystem::loadArchiveFile(const AsciiString& filename)
+{
+	// An archive that is already loaded is not opened again, which would replace and leak the loaded one.
+	if (m_archiveFileMap.find(filename) != m_archiveFileMap.end())
+		return FALSE;
+
+	ArchiveFile* archiveFile = openArchiveFile(filename.str());
+
+	if (archiveFile != nullptr)
+	{
+		DEBUG_LOG(("BIGFileSystem::loadArchiveFile - loading %s into the directory tree.", filename.str()));
+		loadIntoDirectoryTree(archiveFile);
+		m_archiveFileMap[filename] = archiveFile;
+		DEBUG_LOG(("BIGFileSystem::loadArchiveFile - %s inserted into the archive file map.", filename.str()));
+		return TRUE;
+	}
+
+	DEBUG_LOG(("BIGFileSystem::loadArchiveFile - could not openArchiveFile(%s)", filename.str()));
+	return FALSE;
+}
+
+Bool BIGFileSystem::loadArchiveFilesFromDirectory(AsciiString dir, AsciiString fileMask)
+{
 
 	FilenameList filenameList;
 	TheLocalFileSystem->getFileListInDirectory(dir, "", fileMask, filenameList, TRUE);
@@ -261,56 +300,11 @@ Bool BIGFileSystem::loadArchiveFilesFromDirectory(AsciiString dir, AsciiString f
 		}
 #endif
 
-		// An archive that is already loaded is not opened again, which would replace and leak the loaded one.
-		// An overwrite still puts its files ahead of the files of the other archives.
-		ArchiveFileMap::iterator loaded = m_archiveFileMap.find(*it);
-		if (loaded != m_archiveFileMap.end()) {
-			if (overwrite) {
-				loadIntoDirectoryTree(loaded->second, TRUE);
-				actuallyAdded = TRUE;
-			}
-			it++;
-			continue;
-		}
-
-		ArchiveFile *archiveFile = openArchiveFile((*it).str());
-
-		if (archiveFile != nullptr) {
-			DEBUG_LOG(("BIGFileSystem::loadArchiveFilesFromDirectory - loading %s into the directory tree.", (*it).str()));
-			loadIntoDirectoryTree(archiveFile, overwrite);
-			m_archiveFileMap[(*it)] = archiveFile;
-			DEBUG_LOG(("BIGFileSystem::loadArchiveFilesFromDirectory - %s inserted into the archive file map.", (*it).str()));
+		if (loadArchiveFile(*it))
 			actuallyAdded = TRUE;
-		}
 
 		it++;
 	}
 
 	return actuallyAdded;
-}
-
-void BIGFileSystem::loadMods()
-{
-	if (TheGlobalData->m_modBIG.isNotEmpty())
-	{
-		ArchiveFile *archiveFile = openArchiveFile(TheGlobalData->m_modBIG.str());
-
-		if (archiveFile != nullptr) {
-			DEBUG_LOG(("BIGFileSystem::loadMods - loading %s into the directory tree.", TheGlobalData->m_modBIG.str()));
-			loadIntoDirectoryTree(archiveFile, TRUE);
-			m_archiveFileMap[TheGlobalData->m_modBIG] = archiveFile;
-			DEBUG_LOG(("BIGFileSystem::loadMods - %s inserted into the archive file map.", TheGlobalData->m_modBIG.str()));
-		}
-		else
-		{
-			DEBUG_LOG(("BIGFileSystem::loadMods - could not openArchiveFile(%s)", TheGlobalData->m_modBIG.str()));
-		}
-	}
-
-	if (TheGlobalData->m_modDir.isNotEmpty())
-	{
-		MAYBE_UNUSED Bool ret = loadArchiveFilesFromDirectory(TheGlobalData->m_modDir, "*.big", TRUE);
-		(void)ret;
-		DEBUG_ASSERTLOG(ret, ("loadArchiveFilesFromDirectory(%s) returned FALSE!", TheGlobalData->m_modDir.str()));
-	}
 }

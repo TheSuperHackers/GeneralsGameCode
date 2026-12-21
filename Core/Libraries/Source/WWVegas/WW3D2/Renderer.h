@@ -60,6 +60,22 @@ enum RenderTransform
     RenderTransform_Projection
 };
 
+struct RenderMaterialState
+{
+    float diffuse[4];
+    float ambient[4];
+    float specular[4];
+    float emissive[4];
+    float power;
+};
+
+enum RenderMaterialColorSource
+{
+    RenderMaterialColorSource_Material,
+    RenderMaterialColorSource_Color1,
+    RenderMaterialColorSource_Color2
+};
+
 enum RenderFillMode
 {
     RenderFillMode_Point,
@@ -122,6 +138,35 @@ enum RenderBlendOp
     RenderBlendOp_Max
 };
 
+enum RenderTextureFilterCapability
+{
+    RenderTextureFilterCapability_MinLinear,
+    RenderTextureFilterCapability_MagLinear,
+    RenderTextureFilterCapability_MipLinear,
+    RenderTextureFilterCapability_MinAnisotropic,
+    RenderTextureFilterCapability_MagAnisotropic
+};
+
+enum RenderTextureFilter
+{
+    RenderTextureFilter_None,
+    RenderTextureFilter_Point,
+    RenderTextureFilter_Linear,
+    RenderTextureFilter_Anisotropic
+};
+
+enum RenderStencilOp
+{
+    RenderStencilOp_Keep,
+    RenderStencilOp_Zero,
+    RenderStencilOp_Replace,
+    RenderStencilOp_IncrementSaturate,
+    RenderStencilOp_DecrementSaturate,
+    RenderStencilOp_Invert,
+    RenderStencilOp_Increment,
+    RenderStencilOp_Decrement
+};
+
 // The interface holds only the methods that callers route through. The rest of
 // the DX8Wrapper API is called directly.
 
@@ -154,6 +199,7 @@ public:
     static bool Supports_Bump_Envmap_Luminance();
     static bool Supports_ZBias();
     static int Get_Max_Textures_Per_Pass();
+    static bool Supports_Texture_Filter(RenderTextureFilterCapability capability);
 
     static void Set_Gamma(float gamma, float bright, float contrast, bool calibrate = true, bool uselimit = true);
 
@@ -172,17 +218,39 @@ public:
 
     static void Set_Shader(const ShaderClass & shader);
     static void Set_Material(const VertexMaterialClass * material);
+    static void Apply_Material_State(const RenderMaterialState & material);
+    static void Set_Material_Color_Source(RenderMaterialColorSource ambient_source, RenderMaterialColorSource diffuse_source, RenderMaterialColorSource emissive_source);
     static void Set_Texture(unsigned stage, TextureBaseClass * texture);
+    static void Bind_Texture_Raw(unsigned int stage, TextureBaseClass * texture);
     static void Apply_Render_State_Changes();
-    // Overrides the depth test of the applied shader. The shader state cache does not
-    // track the override, so the caller restores the previous depth test.
+    static void Set_Lighting_Enable(bool enable);
+    static void Set_Specular_Enable(bool enable);
+
+    // Set_Depth_Compare, Set_Depth_Test_Enable and Set_Depth_Write_Enable override the depth state
+    // of the applied shader. The shader state cache does not track the override, so the caller
+    // restores the previous depth state.
     static void Set_Depth_Compare(RenderCompare compare);
+    static void Set_Depth_Test_Enable(bool enable);
+    static void Set_Depth_Write_Enable(bool enable);
 
     static void Set_Fill_Mode(RenderFillMode mode);
     static void Set_Color_Write_Mask(RenderColorWriteMask mask);
     static void Set_Alpha_Blend_Enable(bool enable);
     static void Set_Blend_Factors(RenderBlend src, RenderBlend dest);
     static void Set_Blend_Op(RenderBlendOp op);
+
+    static void Set_Stencil_Enable(bool enable);
+    static void Set_Stencil_Compare(RenderCompare compare);
+    static void Set_Stencil_Ref(unsigned ref);
+    static void Set_Stencil_Mask(unsigned mask);
+    static void Set_Stencil_Write_Mask(unsigned mask);
+    static void Set_Stencil_Fail_Op(RenderStencilOp op);
+    static void Set_Stencil_ZFail_Op(RenderStencilOp op);
+    static void Set_Stencil_Pass_Op(RenderStencilOp op);
+
+    static void Set_Alpha_Test_Enable(bool enable);
+    static void Set_Alpha_Test_Compare(RenderCompare compare);
+    static void Set_Alpha_Test_Reference(unsigned ref);
 
     static void Set_Vertex_Buffer(const VertexBufferClass * vb, unsigned stream = 0);
     static void Set_Vertex_Buffer(const DynamicVBAccessClass & vba);
@@ -204,6 +272,9 @@ public:
     static void Set_Texture_Coord_Source(unsigned stage, RenderTexcoordSource source, unsigned uv_array_index = 0);
     // A coord_count of 0 disables the texture transform of the stage.
     static void Set_Texture_Transform_Count(unsigned stage, unsigned coord_count);
+    static void Set_Texture_Min_Mag_Filter(unsigned stage, RenderTextureFilter min_filter, RenderTextureFilter mag_filter);
+    static void Set_Texture_Mip_Filter(unsigned stage, RenderTextureFilter mip_filter);
+    static void Set_Texture_Max_Anisotropy(unsigned stage, unsigned max_anisotropy);
     static void Set_World_Identity();
     static void Set_View_Identity();
     static void Set_Projection_Transform_With_Z_Bias(const Matrix4x4 & matrix, float znear, float zfar);
@@ -213,4 +284,6 @@ public:
     static void Set_Light(unsigned index, const LightClass & light);
     static void Clear_Light(unsigned index);
     static void Set_Fog(bool enable, const Vector3 & color, float start, float end);
+    static void Set_Fog_Enable(bool enable);
+    static void Set_Fog_Color(unsigned argb);
 };

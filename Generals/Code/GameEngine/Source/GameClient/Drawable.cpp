@@ -324,7 +324,7 @@ void Drawable::saturateRGB(RGBColor& color, Real factor)
 
 //--- A MACRO TO APPLY TO TheTacticalView->getZoom() ------ To Clamp the return to a visually pleasing size
 //--- so that icons, emoticons, health bars, pips, etc, look reasonably solid and don't shimmer or tweed
-//#define CLAMP_ICON_ZOOM_FACTOR(n) (MAX(0.80f, MIN(1.00f, n)))
+//#define CLAMP_ICON_ZOOM_FACTOR(n) (std::max(std::min(n, 1.00f), 0.80f))
 #define CLAMP_ICON_ZOOM_FACTOR(n) (n)//nothing
 
 
@@ -1102,10 +1102,10 @@ void Drawable::setEffectiveOpacity( Real pulseFactor, Real explicitOpacity /* = 
 {
 	if( explicitOpacity != -1.0f )
 	{
-		m_stealthOpacity = MIN( 1.0f, MAX( 0.0f, explicitOpacity ) );
+		m_stealthOpacity = std::min(std::max(explicitOpacity, 0.0f), 1.0f);
 	}
 
-	Real pf = MIN(1.0f, MAX(0.0f, pulseFactor));
+	Real pf = std::min(std::max(pulseFactor, 0.0f), 1.0f);
 
 	Real pulseMargin = (1.0f - m_stealthOpacity);
 	Real pulseAmount = pulseMargin * pf;
@@ -1213,66 +1213,63 @@ void Drawable::updateDrawable(Real timeScale)
 		}
 	}
 
+	if (m_flashCount > 0)
 	{
-
-		if (m_flashCount > 0  && (TheGameClient->getFrame() % DRAWABLE_FRAMES_PER_FLASH) == 0)
+		// TheSuperHackers @tweak bobtista 12/12/2026 Flash at most once per logic frame so the flash duration is independent of the render frame rate.
+		if (TheGameLogic->hasUpdated() && TheGameClient->getFrame() % DRAWABLE_FRAMES_PER_FLASH == 0)
 		{
 			RGBColor tmp;
 			tmp.setFromInt(m_flashColor);
 			colorFlash(&tmp);
-			m_flashCount--;
+			--m_flashCount;
+
+			// TheSuperHackers @bugfix Reset the previous tint status to restore the original color tint from before the flashing.
+			// The color tint may change on the next frame after the last flash, without waiting for the flash to finish.
+			m_prevTintStatus = 0;
 		}
 	}
-
-	//Lets figure out whether we should be changing colors right about now
-	// we'll use an ifelseif ladder since we are scanning bits
-	if( m_prevTintStatus != m_tintStatus )// edge test
+	else
 	{
-		if ( testTintStatus( TINT_STATUS_DISABLED ) )
-		{
-			if (m_colorTintEnvelope == nullptr)
-				m_colorTintEnvelope = newInstance(TintEnvelope);
-			m_colorTintEnvelope->play( &DARK_GRAY_DISABLED_COLOR, 30, 30, SUSTAIN_INDEFINITELY);
-		}
-		else if( testTintStatus(TINT_STATUS_GAINING_SUBDUAL_DAMAGE) )
-		{
-			// Disabled has precedence, so it goes first
-			if (m_colorTintEnvelope == nullptr)
-				m_colorTintEnvelope = newInstance(TintEnvelope);
-			m_colorTintEnvelope->play( &SUBDUAL_DAMAGE_COLOR, 150, 150, SUSTAIN_INDEFINITELY);
-		}
-		else if( testTintStatus(TINT_STATUS_FRENZY) )
-		{
-			// Disabled has precedence, so it goes first
-			if (m_colorTintEnvelope == nullptr)
-				m_colorTintEnvelope = newInstance(TintEnvelope);
+		// TheSuperHackers @tweak Don't apply tint status changes while unit is flashing.
 
-      m_colorTintEnvelope->play( isKindOf( KINDOF_INFANTRY) ? &FRENZY_COLOR_INFANTRY:&FRENZY_COLOR, 30, 30, SUSTAIN_INDEFINITELY);
-
-    }
-//		else if ( testTintStatus( TINT_STATUS_POISONED) )
-//		{
-//			if (m_colorTintEnvelope == nullptr)
-//				m_colorTintEnvelope = newInstance(TintEnvelope);
-//			m_colorTintEnvelope->play( &SICKLY_GREEN_POISONED_COLOR, 30, 30, SUSTAIN_INDEFINITELY);
-//		}
-//		else if ( testTintStatus( TINT_STATUS_IRRADIATED) )
-//		{
-//			if (m_colorTintEnvelope == nullptr)
-//				m_colorTintEnvelope = newInstance(TintEnvelope);
-//			m_colorTintEnvelope->play( &RED_IRRADIATED_COLOR, 30, 30, SUSTAIN_INDEFINITELY);
-//		}
-		else
+		// Lets figure out whether we should be changing colors right about now
+		// we'll use an if-else-if ladder since we are scanning bits
+		if (m_prevTintStatus != m_tintStatus) // edge test
 		{
-			// NO TINTING SHOULD BE PRESENT
 			if (m_colorTintEnvelope == nullptr)
+			{
 				m_colorTintEnvelope = newInstance(TintEnvelope);
-			m_colorTintEnvelope->release(); // head on back to normal, now
-		}
+			}
 
+			// check status in order of priority, starting with disabled
+			if (testTintStatus(TINT_STATUS_DISABLED))
+			{
+				m_colorTintEnvelope->play(&DARK_GRAY_DISABLED_COLOR, 30, 30, SUSTAIN_INDEFINITELY);
+			}
+			else if (testTintStatus(TINT_STATUS_GAINING_SUBDUAL_DAMAGE))
+			{
+				m_colorTintEnvelope->play(&SUBDUAL_DAMAGE_COLOR, 150, 150, SUSTAIN_INDEFINITELY);
+			}
+			else if (testTintStatus(TINT_STATUS_FRENZY))
+			{
+				m_colorTintEnvelope->play(isKindOf(KINDOF_INFANTRY) ? &FRENZY_COLOR_INFANTRY : &FRENZY_COLOR, 30, 30, SUSTAIN_INDEFINITELY);
+			}
+			//else if (testTintStatus(TINT_STATUS_POISONED))
+			//{
+			//	m_colorTintEnvelope->play(&SICKLY_GREEN_POISONED_COLOR, 30, 30, SUSTAIN_INDEFINITELY);
+			//}
+			//else if (testTintStatus(TINT_STATUS_IRRADIATED))
+			//{
+			//	m_colorTintEnvelope->play(&RED_IRRADIATED_COLOR, 30, 30, SUSTAIN_INDEFINITELY);
+			//}
+			else
+			{
+				m_colorTintEnvelope->release(); // head on back to normal, now
+			}
+
+			m_prevTintStatus = m_tintStatus; // for next frame
+		}
 	}
-
-	m_prevTintStatus = m_tintStatus;//for next frame
 
 	if ( obj )
 	{
@@ -5487,7 +5484,7 @@ void TintEnvelope::play(const RGBColor *peak, UnsignedInt attackFrames, Unsigned
 //-------------------------------------------------------------------------------------------------
 void TintEnvelope::setAttackFrames(UnsignedInt frames)
 {
-	Real recipFrames = 1.0f / (Real)MAX(1,frames);
+	Real recipFrames = 1.0f / (Real)std::max(frames, 1U);
 	m_attackRate.Set( m_currentColor );
 	Vector3::Subtract( m_peakColor, m_attackRate, &m_attackRate);
 	m_attackRate.Scale( Vector3(recipFrames, recipFrames, recipFrames) );
@@ -5496,7 +5493,7 @@ void TintEnvelope::setAttackFrames(UnsignedInt frames)
 //-------------------------------------------------------------------------------------------------
 void TintEnvelope::setDecayFrames( UnsignedInt frames )
 {
-	Real recipFrames = ( -1.0f ) / (Real)MAX(1,frames);
+	Real recipFrames = ( -1.0f ) / (Real)std::max(frames, 1U);
 	m_decayRate.Set( m_peakColor );
 	m_decayRate.Scale( Vector3(recipFrames, recipFrames, recipFrames) );
 }
