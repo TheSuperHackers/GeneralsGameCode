@@ -208,7 +208,7 @@ static void restartMissionMenu()
 	}
 	else
 	{
-		// The recorder writes the replay header when it sees MSG_NEW_GAME.
+		// Restore the original setup before the recorder writes the replay header in response to MSG_NEW_GAME.
 		if (isSkirmish && TheSkirmishGameInfo)
 		{
 			TheSkirmishGameInfo->restoreOriginalSetup();

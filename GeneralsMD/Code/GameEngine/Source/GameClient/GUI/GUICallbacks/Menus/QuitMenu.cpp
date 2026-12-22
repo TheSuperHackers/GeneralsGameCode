@@ -177,10 +177,18 @@ static void restartMissionMenu()
 
 	// TheSuperHackers @bugfix Caball009 07/02/2026 Reuse the previous seed value for the new skirmish match to prevent mismatches.
 	// Campaign, challenge, and skirmish single-player scenarios all use GAME_SINGLE_PLAYER and are expected to use 0 as seed value.
-	const Bool isSkirmish = gameMode == GAME_SKIRMISH;
-	const Bool isChallenge = gameMode == GAME_SINGLE_PLAYER && TheGameInfo != nullptr && TheGameInfo == TheChallengeGameInfo;
-	DEBUG_ASSERTCRASH(!isSkirmish || TheSkirmishGameInfo, ("Missing game info on skirmish restart"));
-	const Int seed = isSkirmish && TheSkirmishGameInfo ? TheSkirmishGameInfo->getSeed() : 0;
+	SkirmishGameInfo* restartInfo = nullptr;
+	Int seed = 0;
+	if (gameMode == GAME_SKIRMISH)
+	{
+		restartInfo = TheSkirmishGameInfo;
+		DEBUG_ASSERTCRASH(restartInfo != nullptr, ("Missing game info on skirmish restart"));
+		seed = restartInfo ? restartInfo->getSeed() : 0;
+	}
+	else if (gameMode == GAME_SINGLE_PLAYER && TheGameInfo == TheChallengeGameInfo)
+	{
+		restartInfo = TheChallengeGameInfo;
+	}
 
 	//
 	// if the map name was from a save game it will have "Save/" at the front of it,
@@ -209,14 +217,10 @@ static void restartMissionMenu()
 	}
 	else
 	{
-		// The recorder writes the replay header when it sees MSG_NEW_GAME.
-		if (isSkirmish && TheSkirmishGameInfo)
+		// Restore the original setup before the recorder writes the replay header in response to MSG_NEW_GAME.
+		if (restartInfo)
 		{
-			TheSkirmishGameInfo->restoreOriginalSetup();
-		}
-		else if (isChallenge && TheChallengeGameInfo)
-		{
-			TheChallengeGameInfo->restoreOriginalSetup();
+			restartInfo->restoreOriginalSetup();
 		}
 
 		// send a message to the logic for a new game
