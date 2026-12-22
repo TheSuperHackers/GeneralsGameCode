@@ -417,6 +417,7 @@ Drawable::Drawable( const ThingTemplate *thingTemplate, DrawableStatusBits statu
 	// tintStatusTracking
 	m_tintStatus = 0;
 	m_prevTintStatus = 0;
+	m_inheritedTintStatus = 0;
 
 #ifdef DIRTY_CONDITION_FLAGS
 	m_isModelDirty = true;
@@ -1236,7 +1237,8 @@ void Drawable::updateDrawable(Real timeScale)
 
 		// Lets figure out whether we should be changing colors right about now
 		// we'll use an if-else-if ladder since we are scanning bits
-		if (m_prevTintStatus != m_tintStatus) // edge test
+		const UnsignedInt tintStatus = m_tintStatus | m_inheritedTintStatus;
+		if (m_prevTintStatus != tintStatus) // edge test
 		{
 			if (m_colorTintEnvelope == nullptr)
 			{
@@ -1244,23 +1246,23 @@ void Drawable::updateDrawable(Real timeScale)
 			}
 
 			// check status in order of priority, starting with disabled
-			if (testTintStatus(TINT_STATUS_DISABLED))
+			if (BitIsSet(tintStatus, TINT_STATUS_DISABLED))
 			{
 				m_colorTintEnvelope->play(&DARK_GRAY_DISABLED_COLOR, 30, 30, SUSTAIN_INDEFINITELY);
 			}
-			else if (testTintStatus(TINT_STATUS_GAINING_SUBDUAL_DAMAGE))
+			else if (BitIsSet(tintStatus, TINT_STATUS_GAINING_SUBDUAL_DAMAGE))
 			{
 				m_colorTintEnvelope->play(&SUBDUAL_DAMAGE_COLOR, 150, 150, SUSTAIN_INDEFINITELY);
 			}
-			else if (testTintStatus(TINT_STATUS_FRENZY))
+			else if (BitIsSet(tintStatus, TINT_STATUS_FRENZY))
 			{
 				m_colorTintEnvelope->play(isKindOf(KINDOF_INFANTRY) ? &FRENZY_COLOR_INFANTRY : &FRENZY_COLOR, 30, 30, SUSTAIN_INDEFINITELY);
 			}
-			//else if (testTintStatus(TINT_STATUS_POISONED))
+			//else if (BitIsSet(tintStatus, TINT_STATUS_POISONED))
 			//{
 			//	m_colorTintEnvelope->play(&SICKLY_GREEN_POISONED_COLOR, 30, 30, SUSTAIN_INDEFINITELY);
 			//}
-			//else if (testTintStatus(TINT_STATUS_IRRADIATED))
+			//else if (BitIsSet(tintStatus, TINT_STATUS_IRRADIATED))
 			//{
 			//	m_colorTintEnvelope->play(&RED_IRRADIATED_COLOR, 30, 30, SUSTAIN_INDEFINITELY);
 			//}
@@ -1269,7 +1271,7 @@ void Drawable::updateDrawable(Real timeScale)
 				m_colorTintEnvelope->release(); // head on back to normal, now
 			}
 
-			m_prevTintStatus = m_tintStatus; // for next frame
+			m_prevTintStatus = tintStatus; // for next frame
 		}
 	}
 
