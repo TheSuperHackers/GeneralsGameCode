@@ -5464,9 +5464,6 @@ TintEnvelope::TintEnvelope()
 }
 
 //-------------------------------------------------------------------------------------------------
-const Real FADE_RATE_EPSILON = (0.001f);
-
-//-------------------------------------------------------------------------------------------------
 void TintEnvelope::play(const RGBColor *peak, UnsignedInt attackFrames, UnsignedInt decayFrames, UnsignedInt sustainAtPeak )
 {
 	setPeakColor( peak );
@@ -5478,29 +5475,27 @@ void TintEnvelope::play(const RGBColor *peak, UnsignedInt attackFrames, Unsigned
 	m_sustainCounter = sustainAtPeak;
 	m_affect = TRUE;
 
-	Vector3 delta;
-	Vector3::Subtract(m_currentColor, m_peakColor, &delta);
+	const Vector3 delta = m_currentColor - m_peakColor;
 
-	if ( delta.Length() <= FADE_RATE_EPSILON ) // we are practically already at this color
+	if (delta.Length() <= 0.001f) // we are practically already at this color
+	{
+		m_currentColor = m_peakColor;
 		m_envState = ENVELOPE_STATE_SUSTAIN;
-
+	}
 }
 
 //-------------------------------------------------------------------------------------------------
 void TintEnvelope::setAttackFrames(UnsignedInt frames)
 {
 	Real recipFrames = 1.0f / (Real)std::max(frames, 1U);
-	m_attackRate.Set( m_currentColor );
-	Vector3::Subtract( m_peakColor, m_attackRate, &m_attackRate);
-	m_attackRate.Scale( Vector3(recipFrames, recipFrames, recipFrames) );
+	m_attackRate = (m_peakColor - m_currentColor) * recipFrames;
 }
 
 //-------------------------------------------------------------------------------------------------
 void TintEnvelope::setDecayFrames( UnsignedInt frames )
 {
 	Real recipFrames = ( -1.0f ) / (Real)std::max(frames, 1U);
-	m_decayRate.Set( m_peakColor );
-	m_decayRate.Scale( Vector3(recipFrames, recipFrames, recipFrames) );
+	m_decayRate = m_peakColor * recipFrames;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -5540,12 +5535,13 @@ void TintEnvelope::update()
 		case ( ENVELOPE_STATE_ATTACK ) :
 		{
 			const Vector3 attackRate = m_attackRate * timeScale;
-			Vector3 delta;
-			Vector3::Subtract(m_currentColor, m_peakColor, &delta);
+			const Vector3 delta = m_currentColor - m_peakColor;
 
-			if (attackRate.Length() > delta.Length() || delta.Length() <= FADE_RATE_EPSILON)
+			if (attackRate.Length() >= delta.Length())
 			{
-				// We are at the peak
+				// The peak is within this step: land on it
+				m_currentColor = m_peakColor;
+
 				if ( m_sustainCounter )
 				{
 					m_envState = ENVELOPE_STATE_SUSTAIN;
@@ -5557,11 +5553,9 @@ void TintEnvelope::update()
 			}
 			else
 			{
-				// Add the attackRate to the current color
-				Vector3::Add( attackRate, m_currentColor, &m_currentColor );
+				m_currentColor += attackRate;
 				m_affect = TRUE;
 			}
-
 			break;
 		}
 		case ( ENVELOPE_STATE_SUSTAIN ) :
@@ -5579,8 +5573,6 @@ void TintEnvelope::update()
 			break;
 		}
 	}
-	// here we transition the color from current to peak to release, according to
-
 }
 
 // ------------------------------------------------------------------------------------------------
