@@ -94,17 +94,17 @@ static inline Bool IS_IMPASSABLE(PathfindCell::CellType type) {
 struct TCheckMovementInfo
 {
 	// Input
-	ICoord2D					cell;
-	PathfindLayerEnum layer;
-	Int								radius;
-	Bool							centerInCell;
-	Bool							considerTransient;
+	ICoord2D                 cell;
+	PathfindLayerEnum        layer;
+	Int                      radius;
+	Bool                     centerInCell;
+	Bool                     considerTransient;
 	LocomotorSurfaceTypeMask acceptableSurfaces;
 	// Output
-	Int								allyFixedCount;
-	Bool							enemyFixed;
-	Bool							allyMoving;
-	Bool							allyGoal;
+	mutable Int         allyFixedCount;
+	mutable Bool        enemyFixed;
+	mutable Bool        allyMoving;
+	mutable Bool        allyGoal;
 };
 
 //-----------------------------------------------------------------------------------
@@ -1261,7 +1261,7 @@ Bool Pathfinder::checkDestination(const Object *obj, Int cellX, Int cellY, Pathf
  * Returns false if there are other units already there.
  * Assumes your locomotor already said you can go there.
  */
-Bool Pathfinder::checkForMovement(const Object *obj, TCheckMovementInfo &info)
+Bool Pathfinder::checkForMovement(const Object *obj, const TCheckMovementInfo &info)
 {
 	info.allyFixedCount = 0;
 	info.allyMoving = false;
