@@ -1284,6 +1284,10 @@ Bool Pathfinder::checkForMovement(const Object *obj, const TCheckMovementInfo &i
 	const ObjectID ignoreId = objAI ? objAI->getIgnoredObstacleID() : INVALID_ID;
 	const Int numCellsAbove = info.radius + (info.centerInCell ? 1 : 0);
 
+#ifdef INFANTRY_MOVES_THROUGH_INFANTRY
+	const Bool isInfantry = obj->isKindOf(KINDOF_INFANTRY);
+#endif
+
 #if RTS_GENERALS && RETAIL_COMPATIBLE_PATHFINDING
 	constexpr const UnsignedInt maxAlly = 5;
 	ObjectID allies[maxAlly];
@@ -1291,7 +1295,6 @@ Bool Pathfinder::checkForMovement(const Object *obj, const TCheckMovementInfo &i
 #endif
 
 	Int i, j;
-//	Bool isInfantry = obj->isKindOf(KINDOF_INFANTRY);
 	for (i=info.cell.x-info.radius; i<info.cell.x+numCellsAbove; i++) {
 		for (j=info.cell.y-info.radius; j<info.cell.y+numCellsAbove; j++) {
 			PathfindCell	*cell = getCell(info.layer,i, j);
@@ -1342,9 +1345,9 @@ Bool Pathfinder::checkForMovement(const Object *obj, const TCheckMovementInfo &i
 			}
 
 #ifdef INFANTRY_MOVES_THROUGH_INFANTRY
-			if (obj->isKindOf(KINDOF_INFANTRY) && unit->isKindOf(KINDOF_INFANTRY)) {
+			if (isInfantry && unit->isKindOf(KINDOF_INFANTRY)) {
 				// Infantry can run through infantry.
-				continue; //
+				continue;
 			}
 #endif
 			// See if it is an ally.
