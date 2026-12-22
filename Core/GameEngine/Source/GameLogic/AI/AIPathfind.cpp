@@ -1272,9 +1272,17 @@ Bool Pathfinder::checkForMovement(const Object *obj, const TCheckMovementInfo &i
 #else
 	info.allyFixedCount = false;
 #endif
+	info.enemyFixed = false;
 	info.allyMoving = false;
 	info.allyGoal = false;
-	info.enemyFixed = false;
+
+	if (!obj) {
+		return true;
+	}
+
+	const AIUpdateInterface* objAI = obj->getAIUpdateInterface();
+	const ObjectID ignoreId = objAI ? objAI->getIgnoredObstacleID() : INVALID_ID;
+	const Int numCellsAbove = info.radius + (info.centerInCell ? 1 : 0);
 
 #if RTS_GENERALS && RETAIL_COMPATIBLE_PATHFINDING
 	constexpr const UnsignedInt maxAlly = 5;
@@ -1282,17 +1290,6 @@ Bool Pathfinder::checkForMovement(const Object *obj, const TCheckMovementInfo &i
 	UnsignedInt numAlly = 0;
 #endif
 
-	if (!obj) {
-		return true; // not object can move there.
-	}
-
-	ObjectID ignoreId = INVALID_ID;
-	if (obj->getAIUpdateInterface()) {
-		ignoreId =  obj->getAIUpdateInterface()->getIgnoredObstacleID();
-	}
-
-	Int numCellsAbove = info.radius;
-	if (info.centerInCell) numCellsAbove++;
 	Int i, j;
 //	Bool isInfantry = obj->isKindOf(KINDOF_INFANTRY);
 	for (i=info.cell.x-info.radius; i<info.cell.x+numCellsAbove; i++) {
