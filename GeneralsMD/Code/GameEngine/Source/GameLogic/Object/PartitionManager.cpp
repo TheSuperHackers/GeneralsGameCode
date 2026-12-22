@@ -3872,6 +3872,12 @@ Bool PartitionManager::tryPosition( const Coord3D *center,
 			if( them == options->ignoreObject )
 				continue;  // continue in the object iterator for loop
 
+#if !RETAIL_COMPATIBLE_CRC
+			// TheSuperHackers @bugfix Stubbjax 20/12/2026 Prevent mines from interfering with docking.
+			if (them->isAnyKindOf(options->ignoreKindOfMask))
+				continue;
+#endif
+
 			// relationship checks
 			if( options->relationshipObject )
 			{
