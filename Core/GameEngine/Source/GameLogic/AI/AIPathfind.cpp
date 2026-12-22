@@ -1282,6 +1282,7 @@ Bool Pathfinder::checkForMovement(const Object *obj, const TCheckMovementInfo &i
 
 	const AIUpdateInterface* objAI = obj->getAIUpdateInterface();
 	const ObjectID ignoreId = objAI ? objAI->getIgnoredObstacleID() : INVALID_ID;
+	const ObjectID objID = obj->getID();
 	const Int numCellsAbove = info.radius + (info.centerInCell ? 1 : 0);
 
 #ifdef INFANTRY_MOVES_THROUGH_INFANTRY
@@ -1308,13 +1309,9 @@ Bool Pathfinder::checkForMovement(const Object *obj, const TCheckMovementInfo &i
 				continue;  // Nobody is here, so it's ok.
 			}
 
-			ObjectID unitID = cell->getPosUnit();
-			if (unitID == obj->getID()) {
-				continue; // we got it.
-			}
-
-			if (unitID == ignoreId) {
-				continue; // we are ignoring this one.
+			const ObjectID unitID = cell->getPosUnit();
+			if (unitID == objID || unitID == ignoreId) {
+				continue;
 			}
 
 			Bool check = false;
