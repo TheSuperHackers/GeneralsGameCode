@@ -48,6 +48,7 @@
 #include "texture.h"
 #include "dx8wrapper.h"
 #include "WWMath/vector3.h"
+#include <Utility/algorithm_adapter.h>
 
 #include <Utility/algorithm_adapter.h>
 
@@ -1058,7 +1059,7 @@ float ParticleBufferClass::Get_Post_Increment_Value() const
 
 void ParticleBufferClass::Set_LOD_Level(int lod)
 {
-	lod = clamp(0, lod, (int)LodCount);
+	lod = std::clamp(lod, 0, (int)LodCount);
 	DecimationThreshold = (LodCount - 1) - lod;
 }
 

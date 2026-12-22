@@ -28,6 +28,7 @@
 #include "GameClient/GameWindowManager.h"
 #include "GameClient/GlobalLanguage.h"
 #include "GameClient/Image.h"
+#include <Utility/algorithm_adapter.h>
 
 
 Intro::DisplayEntity::~DisplayEntity()
@@ -262,7 +263,7 @@ void Intro::doAsyncWait(UnsignedInt milliseconds)
 
 void Intro::drawDisplayEntities()
 {
-	const Real alpha = 255.0f * clamp(0.0f, m_fadeValue, 1.0f);
+	const Real alpha = 255.0f * std::clamp(m_fadeValue, 0.0f, 1.0f);
 	const Color color = GameMakeColor(255, 255, 255, (Int)alpha);
 	const Color dropColor = GameMakeColor(255, 255, 255, 0);
 	const Int screenWidth = TheDisplay->getWidth();
