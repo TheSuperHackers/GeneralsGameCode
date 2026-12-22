@@ -1382,11 +1382,9 @@ Bool Pathfinder::checkForMovement(const Object *obj, const TCheckMovementInfo &i
 #else
 				info.allyFixedCount = true;
 #endif
-			} else {
-				Bool canCrush = obj->canCrushOrSquish( unit, TEST_CRUSH_OR_SQUISH );
-				if (!canCrush) {
-					info.enemyFixed = true;
-				}
+			}
+			else if (!obj->canCrushOrSquish(unit, TEST_CRUSH_OR_SQUISH)) {
+				info.enemyFixed = true;
 			}
 		}
 	}
