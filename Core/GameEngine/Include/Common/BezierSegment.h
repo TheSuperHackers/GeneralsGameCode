@@ -29,42 +29,31 @@
 
 #pragma once
 
-#include <d3dx8math.h>
 #include "Common/STLTypedefs.h"
-#include "Lib/BaseDefines.h"
+#include "WWMath/matrix4.h"
+#include "WWMath/vector4.h"
 
 #define USUAL_TOLERANCE 1.0f
 
 class BezierMath
 {
 public:
-	static void D3DXVec4Transform(D3DXVECTOR4* out, const D3DXVECTOR4* v, const D3DXMATRIX* m)
+	// The order of additions matches D3DXVec4Transform and must not change, because it affects the retail CRC.
+	static Vector4 transform(const Matrix4x4& m, const Vector4& v)
 	{
-#if USE_DETERMINISTIC_MATH
-		const float x = v->x, y = v->y, z = v->z, w = v->w;
-		out->x = ((x * m->m[0][0] + y * m->m[1][0]) + z * m->m[2][0]) + w * m->m[3][0];
-		out->y = ((x * m->m[0][1] + y * m->m[1][1]) + z * m->m[2][1]) + w * m->m[3][1];
-		out->z = ((x * m->m[0][2] + y * m->m[1][2]) + z * m->m[2][2]) + w * m->m[3][2];
-		out->w = ((x * m->m[0][3] + y * m->m[1][3]) + z * m->m[2][3]) + w * m->m[3][3];
-#else
-		::D3DXVec4Transform(out, v, m);
-#endif
-	}
-
-	static float D3DXVec4Dot(const D3DXVECTOR4* a, const D3DXVECTOR4* b)
-	{
-#if USE_DETERMINISTIC_MATH
-		return ((a->x * b->x + a->y * b->y) + a->z * b->z) + a->w * b->w;
-#else
-		return ::D3DXVec4Dot(a, b);
-#endif
+		return Vector4(
+			(m[0].X * v.X + m[0].Y * v.Y) + (m[0].Z * v.Z + m[0].W * v.W),
+			(m[1].X * v.X + m[1].Y * v.Y) + (m[1].Z * v.Z + m[1].W * v.W),
+			(m[2].X * v.X + m[2].Y * v.Y) + (m[2].Z * v.Z + m[2].W * v.W),
+			(m[3].X * v.X + m[3].Y * v.Y) + (m[3].Z * v.Z + m[3].W * v.W)
+		);
 	}
 };
 
 class BezierSegment
 {
 	protected:
-		static const D3DXMATRIX s_bezBasisMatrix;
+		static const Matrix4x4 s_bezBasisMatrix;
 		Coord3D m_controlPoints[4];
 
 	public:	// Constructors
