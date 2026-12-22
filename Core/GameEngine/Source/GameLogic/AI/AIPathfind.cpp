@@ -101,7 +101,11 @@ struct TCheckMovementInfo
 	Bool                     considerTransient;
 	LocomotorSurfaceTypeMask acceptableSurfaces;
 	// Output
-	mutable Int         allyFixedCount;
+#if RTS_GENERALS && RETAIL_COMPATIBLE_PATHFINDING
+	mutable UnsignedInt allyFixedCount;
+#else
+	mutable Bool        allyFixedCount; // TheSuperHackers @todo Rename variable as it's no longer a count.
+#endif
 	mutable Bool        enemyFixed;
 	mutable Bool        allyMoving;
 	mutable Bool        allyGoal;
@@ -1263,14 +1267,20 @@ Bool Pathfinder::checkDestination(const Object *obj, Int cellX, Int cellY, Pathf
  */
 Bool Pathfinder::checkForMovement(const Object *obj, const TCheckMovementInfo &info)
 {
+#if RTS_GENERALS && RETAIL_COMPATIBLE_PATHFINDING
 	info.allyFixedCount = 0;
+#else
+	info.allyFixedCount = false;
+#endif
 	info.allyMoving = false;
 	info.allyGoal = false;
 	info.enemyFixed = false;
 
-	const Int		maxAlly = 5;
-	ObjectID		allies[maxAlly];
-	Int					numAlly = 0;
+#if RTS_GENERALS && RETAIL_COMPATIBLE_PATHFINDING
+	const Int maxAlly = 5;
+	ObjectID allies[maxAlly];
+	Int numAlly = 0;
+#endif
 
 	if (!obj) {
 		return true; // not object can move there.
@@ -1346,11 +1356,12 @@ Bool Pathfinder::checkForMovement(const Object *obj, const TCheckMovementInfo &i
 				if (!unit->getAIUpdateInterface()) {
 					return false; // can't path through not-idle units.
 				}
+
 #if RTS_GENERALS && RETAIL_COMPATIBLE_PATHFINDING
 				if (!unit->getAIUpdateInterface()->isIdle()) {
 					return false; // can't path through not-idle units.
 				}
-#endif
+
 				Bool found = false;
 				Int k;
 				for (k=0; k<numAlly; k++) {
@@ -1365,6 +1376,9 @@ Bool Pathfinder::checkForMovement(const Object *obj, const TCheckMovementInfo &i
 						numAlly++;
 					}
 				}
+#else
+				info.allyFixedCount = true;
+#endif
 			} else {
 				Bool canCrush = obj->canCrushOrSquish( unit, TEST_CRUSH_OR_SQUISH );
 				if (!canCrush) {
@@ -2563,7 +2577,7 @@ Int Pathfinder::examineNeighboringCells(PathfindCell *parentCell, PathfindCell *
 			}
 
 			newCell->setBlockedByAlly(false);
-			if (info.allyFixedCount>0) {
+			if (info.allyFixedCount) {
 #if RTS_GENERALS && RETAIL_COMPATIBLE_PATHFINDING
 				newCostSoFar += 3*COST_DIAGONAL*info.allyFixedCount;
 #else
