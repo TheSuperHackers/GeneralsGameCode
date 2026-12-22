@@ -74,8 +74,6 @@ void WOLStatusMenuInit( WindowLayout *layout, void *userData )
 	TheWindowManager->winSetFocus( parentWOLStatus );
 
 	//progressLayout = TheShell->top();
-
-	//WOL::raiseWOLMessageBox();
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -91,8 +89,6 @@ void WOLStatusMenuShutdown( WindowLayout *layout, void *userData )
 	TheShell->shutdownComplete( layout );
 
 	//progressLayout = nullptr;
-
-	//WOL::raiseWOLMessageBox();
 }
 
 
@@ -101,8 +97,6 @@ void WOLStatusMenuShutdown( WindowLayout *layout, void *userData )
 //-------------------------------------------------------------------------------------------------
 void WOLStatusMenuUpdate( WindowLayout * layout, void *userData)
 {
-	//if (WOL::TheWOL)
-		//WOL::TheWOL->update();
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -186,20 +180,6 @@ WindowMsgHandledType WOLStatusMenuSystem( GameWindow *window, UnsignedInt msg,
 
 		case GBM_SELECTED:
 			{
-				/*
-				GameWindow *control = (GameWindow *)mData1;
-				Int controlID = control->winGetWindowId();
-
-				if ( controlID == buttonDisconnectID )
-				{
-					//TheShell->pop();
-					if (WOL::TheWOL->setState( WOL::WOLAPI_FATAL_ERROR ))
-					{
-						WOL::TheWOL->addCommand( WOL::WOLCOMMAND_RESET );  // don't display an error, log out, or anything
-					}
-
-				}
-				*/
 				break;
 			}
 

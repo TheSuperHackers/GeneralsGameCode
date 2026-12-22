@@ -67,16 +67,6 @@ void WOLQMScoreScreenInit( WindowLayout *layout, void *userData )
 	buttonDisconnect = TheWindowManager->winGetWindowFromId( nullptr,  buttonDisconnectID);
 	buttonQuickmatch = TheWindowManager->winGetWindowFromId( nullptr,  buttonQuickmatchID);
 
-	/*
-	if (WOL::TheWOL->getState() == WOL::WOLAPI_FATAL_ERROR)
-	{
-		// We can get to the score screen even though we've been disconnected.  Just hide
-		// any buttons that lead back into WOL.
-
-		buttonQuickmatch->winHide( TRUE );
-	}
-	*/
-
 	// Show Menu
 	layout->hide( FALSE );
 
@@ -109,10 +99,6 @@ void WOLQMScoreScreenShutdown( WindowLayout *layout, void *userData )
 //-------------------------------------------------------------------------------------------------
 void WOLQMScoreScreenUpdate( WindowLayout * layout, void *userData)
 {
-	/*
-	if (WOL::TheWOL)
-		WOL::TheWOL->update();
-	*/
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -196,33 +182,6 @@ WindowMsgHandledType WOLQMScoreScreenSystem( GameWindow *window, UnsignedInt msg
 
 		case GBM_SELECTED:
 			{
-				/*
-				GameWindow *control = (GameWindow *)mData1;
-				Int controlID = control->winGetWindowId();
-
-				if ( controlID == buttonDisconnectID )
-				{
-					//TheShell->pop();
-					if (WOL::TheWOL->setState( WOL::WOLAPI_FATAL_ERROR ))
-					{
-						WOL::TheWOL->addCommand( WOL::WOLCOMMAND_RESET );  // don't display an error, log out, or anything
-					}
-
-				}
-				else if ( controlID == buttonQuickmatchID )
-				{
-					//TheShell->pop();
-					if (WOL::TheWOL->getState() != WOL::WOLAPI_FATAL_ERROR)
-					{
-						if (WOL::TheWOL->setState( WOL::WOLAPI_TOURNAMENT ))
-						{
-							WOL::TheWOL->setScreen( WOL::WOLAPI_MENU_QUICKMATCH );
-							WOL::TheWOL->addCommand( WOL::WOLCOMMAND_FIND_MATCH_CHANNEL );
-						}
-					}
-
-				}
-				*/
 				break;
 			}
 
