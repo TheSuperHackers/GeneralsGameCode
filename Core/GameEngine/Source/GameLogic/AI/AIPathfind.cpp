@@ -1277,9 +1277,9 @@ Bool Pathfinder::checkForMovement(const Object *obj, const TCheckMovementInfo &i
 	info.enemyFixed = false;
 
 #if RTS_GENERALS && RETAIL_COMPATIBLE_PATHFINDING
-	const Int maxAlly = 5;
+	constexpr const UnsignedInt maxAlly = 5;
 	ObjectID allies[maxAlly];
-	Int numAlly = 0;
+	UnsignedInt numAlly = 0;
 #endif
 
 	if (!obj) {
@@ -1353,27 +1353,30 @@ Bool Pathfinder::checkForMovement(const Object *obj, const TCheckMovementInfo &i
 			// See if it is an ally.
 			// order matters: we want to know if I consider it to be an ally, not vice versa
 			if (obj->getRelationship(unit) == ALLIES) {
-				if (!unit->getAIUpdateInterface()) {
+				const AIUpdateInterface *unitAI = unit->getAIUpdateInterface();
+				if (!unitAI) {
 					return false; // can't path through not-idle units.
 				}
 
 #if RTS_GENERALS && RETAIL_COMPATIBLE_PATHFINDING
-				if (!unit->getAIUpdateInterface()->isIdle()) {
+				if (!unitAI->isIdle()) {
 					return false; // can't path through not-idle units.
 				}
 
 				Bool found = false;
-				Int k;
-				for (k=0; k<numAlly; k++) {
-					if (allies[k] == unit->getID()) {
+
+				for (UnsignedInt k = 0; k < numAlly; ++k) {
+					if (allies[k] == posUnitID) {
 						found = true;
+						break;
 					}
 				}
+
 				if (!found) {
-					info.allyFixedCount++;
+					++info.allyFixedCount;
+
 					if (numAlly < maxAlly) {
-						allies[numAlly] = unit->getID();
-						numAlly++;
+						allies[numAlly++] = posUnitID;
 					}
 				}
 #else
