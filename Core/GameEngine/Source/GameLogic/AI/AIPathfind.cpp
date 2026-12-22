@@ -1294,10 +1294,9 @@ Bool Pathfinder::checkForMovement(const Object *obj, const TCheckMovementInfo &i
 	UnsignedInt numAlly = 0;
 #endif
 
-	Int i, j;
-	for (i=info.cell.x-info.radius; i<info.cell.x+numCellsAbove; i++) {
-		for (j=info.cell.y-info.radius; j<info.cell.y+numCellsAbove; j++) {
-			PathfindCell	*cell = getCell(info.layer,i, j);
+	for (Int i = info.cell.x - info.radius; i < info.cell.x + numCellsAbove; ++i) {
+		for (Int j = info.cell.y - info.radius; j < info.cell.y + numCellsAbove; ++j) {
+			const PathfindCell* cell = getCell(info.layer, i, j);
 			if (!cell) {
 				return false; // off the map, so can't move here.
 			}
