@@ -441,7 +441,7 @@ set(GAMEENGINE_SRC
 #    Include/GameLogic/Module/SpectreGunshipDeploymentUpdate.h
 #    Include/GameLogic/Module/SpectreGunshipUpdate.h
 #    Include/GameLogic/Module/SpyVisionSpecialPower.h
-#    Include/GameLogic/Module/SpyVisionUpdate.h
+    Include/GameLogic/Module/SpyVisionUpdate.h
 #    Include/GameLogic/Module/SquishCollide.h
 #    Include/GameLogic/Module/StatusBitsUpgrade.h
 #    Include/GameLogic/Module/StatusDamageHelper.h
@@ -1079,7 +1079,7 @@ set(GAMEENGINE_SRC
 #    Source/GameLogic/Object/Update/SpecialPowerUpdateModule.cpp
 #    Source/GameLogic/Object/Update/SpectreGunshipDeploymentUpdate.cpp
 #    Source/GameLogic/Object/Update/SpectreGunshipUpdate.cpp
-#    Source/GameLogic/Object/Update/SpyVisionUpdate.cpp
+    Source/GameLogic/Object/Update/SpyVisionUpdate.cpp
 #    Source/GameLogic/Object/Update/StealthDetectorUpdate.cpp
 #    Source/GameLogic/Object/Update/StealthUpdate.cpp
 #    Source/GameLogic/Object/Update/StickyBombUpdate.cpp
