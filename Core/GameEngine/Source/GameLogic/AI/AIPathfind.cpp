@@ -1295,6 +1295,8 @@ Bool Pathfinder::checkForMovement(const Object *obj, const TCheckMovementInfo &i
 	UnsignedInt numAlly = 0;
 #endif
 
+	Bool foundAllyMoving = false;
+
 	for (Int i = info.cell.x - info.radius; i < info.cell.x + numCellsAbove; ++i) {
 		for (Int j = info.cell.y - info.radius; j < info.cell.y + numCellsAbove; ++j) {
 			const PathfindCell* cell = getCell(info.layer, i, j);
@@ -1315,6 +1317,11 @@ Bool Pathfinder::checkForMovement(const Object *obj, const TCheckMovementInfo &i
 				info.allyGoal = true;
 				FALLTHROUGH;
 			case PathfindCell::UNIT_PRESENT_MOVING:
+				if (foundAllyMoving) {
+					// minor optimization; equivalent to !info.considerTransient && info.allyMoving
+					continue;
+				}
+
 				moving = true;
 				break;
 			case PathfindCell::UNIT_PRESENT_FIXED:
@@ -1343,6 +1350,7 @@ Bool Pathfinder::checkForMovement(const Object *obj, const TCheckMovementInfo &i
 				}
 
 				if (!info.considerTransient) {
+					foundAllyMoving = info.allyMoving;
 					continue;
 				}
 			}
