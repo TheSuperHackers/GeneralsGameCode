@@ -1314,12 +1314,15 @@ Bool Pathfinder::checkForMovement(const Object *obj, const TCheckMovementInfo &i
 				continue;
 			}
 
+			const Object* unit = TheGameLogic->findObjectByID(unitID);
+			if (!unit) {
+				continue;
+			}
+
 			Bool check = false;
-			Object *unit = nullptr;
 			if (flags == PathfindCell::UNIT_PRESENT_MOVING || flags == PathfindCell::UNIT_GOAL_OTHER_MOVING) {
-				unit = TheGameLogic->findObjectByID(unitID);
 				// order matters: we want to know if I consider it to be an ally, not vice versa
-				if (unit && obj->getRelationship(unit) == ALLIES) {
+				if (obj->getRelationship(unit) == ALLIES) {
 					info.allyMoving = true;
 				}
 				if (info.considerTransient) {
@@ -1328,15 +1331,14 @@ Bool Pathfinder::checkForMovement(const Object *obj, const TCheckMovementInfo &i
 			}
 			if (flags == PathfindCell::UNIT_PRESENT_FIXED) {
 				check = true;
-				unit = TheGameLogic->findObjectByID(unitID);
 			}
-			if (check && unit!=nullptr) {
+			if (check) {
 				if (obj->getAIUpdateInterface() && obj->getAIUpdateInterface()->getIgnoredObstacleID()==unit->getID()) {
 					// Don't check if it's the ignored obstacle.
 					check = false;
 				}
 			}
-			if (!check || !unit) {
+			if (!check) {
 				continue;
 			}
 
