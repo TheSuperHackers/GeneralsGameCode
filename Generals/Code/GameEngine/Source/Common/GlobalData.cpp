@@ -1334,6 +1334,23 @@ UnsignedInt GlobalData::generateExeCRC()
 	return exeCRC.get();
 }
 
+// TheSuperHackers @info Converts to the ANSI code page. Returns false if the result does not name the same path.
+static Bool convertPathToAnsi(const UnicodeString& widePath, AsciiString& ansiPath)
+{
+	const Int ansiSize = WideCharToMultiByte(CP_ACP, 0, widePath.str(), -1, nullptr, 0, nullptr, nullptr);
+	if (ansiSize <= 0)
+		return false;
+	WideCharToMultiByte(CP_ACP, 0, widePath.str(), -1, ansiPath.getBufferForRead(ansiSize - 1), ansiSize, nullptr, nullptr);
+
+	// Converting back also detects characters that were replaced with a similar looking one instead of '?'.
+	const Int wideSize = MultiByteToWideChar(CP_ACP, 0, ansiPath.str(), -1, nullptr, 0);
+	if (wideSize <= 0)
+		return false;
+	UnicodeString roundTrip;
+	MultiByteToWideChar(CP_ACP, 0, ansiPath.str(), -1, roundTrip.getBufferForRead(wideSize - 1), wideSize);
+	return roundTrip.compare(widePath) == 0;
+}
+
 AsciiString GlobalData::BuildUserDataPath(const char* leafName)
 {
 #if defined(_MSC_VER) && (_MSC_VER < 1300)
@@ -1368,9 +1385,16 @@ AsciiString GlobalData::BuildUserDataPath(const char* leafName)
 			if (!widePath.endsWith(L"\\"))
 				widePath.concat(L'\\');
 
-			const Int size = WideCharToMultiByte(CP_ACP, 0, widePath.str(), -1, nullptr, 0, nullptr, nullptr);
-			if (size > 0) {
-				WideCharToMultiByte(CP_ACP, 0, widePath.str(), -1, myDocumentsDirectory.getBufferForRead(size - 1), size, nullptr, nullptr);
+			if (!convertPathToAnsi(widePath, myDocumentsDirectory)) {
+				// The path has characters that do not exist in the ANSI code page. Try the short path, which is usually plain ASCII.
+				UnicodeString shortPath;
+				const DWORD shortSize = GetShortPathNameW(widePath.str(), nullptr, 0);
+				if (shortSize > 0) {
+					GetShortPathNameW(widePath.str(), shortPath.getBufferForRead(shortSize - 1), shortSize);
+				}
+				if (shortPath.isEmpty() || !convertPathToAnsi(shortPath, myDocumentsDirectory)) {
+					DEBUG_LOG(("The Documents path '%ls' cannot be represented in the ANSI code page; user data will not be available", widePath.str()));
+				}
 			}
 		}
 	}
