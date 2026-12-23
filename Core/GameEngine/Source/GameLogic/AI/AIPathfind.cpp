@@ -1302,11 +1302,25 @@ Bool Pathfinder::checkForMovement(const Object *obj, const TCheckMovementInfo &i
 				return false; // off the map, so can't move here.
 			}
 
-			PathfindCell::CellFlags flags = cell->getFlags();
-			if ((flags == PathfindCell::UNIT_GOAL) || (flags == PathfindCell::UNIT_GOAL_OTHER_MOVING)) {
+			Bool moving = false;
+
+			const PathfindCell::CellFlags flags = cell->getFlags();
+			switch (flags) {
+			case PathfindCell::NO_UNITS:
+				continue;
+			case PathfindCell::UNIT_GOAL:
 				info.allyGoal = true;
-			} else if (flags == PathfindCell::NO_UNITS) {
-				continue;  // Nobody is here, so it's ok.
+				continue;
+			case PathfindCell::UNIT_GOAL_OTHER_MOVING:
+				info.allyGoal = true;
+				FALLTHROUGH;
+			case PathfindCell::UNIT_PRESENT_MOVING:
+				moving = true;
+				break;
+			case PathfindCell::UNIT_PRESENT_FIXED:
+				break;
+			default:
+				continue;
 			}
 
 			const ObjectID unitID = cell->getPosUnit();
@@ -1323,26 +1337,14 @@ Bool Pathfinder::checkForMovement(const Object *obj, const TCheckMovementInfo &i
 			// order matters: we want to know if I consider it to be an ally, not vice versa
 			const Bool isAlly = obj->getRelationship(unit) == ALLIES;
 
-			Bool check = false;
-			if (flags == PathfindCell::UNIT_PRESENT_MOVING || flags == PathfindCell::UNIT_GOAL_OTHER_MOVING) {
+			if (moving) {
 				if (isAlly) {
 					info.allyMoving = true;
 				}
-				if (info.considerTransient) {
-					check = true;
+
+				if (!info.considerTransient) {
+					continue;
 				}
-			}
-			if (flags == PathfindCell::UNIT_PRESENT_FIXED) {
-				check = true;
-			}
-			if (check) {
-				if (obj->getAIUpdateInterface() && obj->getAIUpdateInterface()->getIgnoredObstacleID()==unit->getID()) {
-					// Don't check if it's the ignored obstacle.
-					check = false;
-				}
-			}
-			if (!check) {
-				continue;
 			}
 
 #ifdef INFANTRY_MOVES_THROUGH_INFANTRY
@@ -1388,6 +1390,7 @@ Bool Pathfinder::checkForMovement(const Object *obj, const TCheckMovementInfo &i
 			}
 		}
 	}
+
 	return true;
 }
 
