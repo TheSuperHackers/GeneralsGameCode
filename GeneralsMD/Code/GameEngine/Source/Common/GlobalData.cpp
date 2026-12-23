@@ -1367,11 +1367,16 @@ AsciiString GlobalData::BuildUserDataPathFromRegistry()
 		if (SUCCEEDED(hr) && pszPath) {
 			// TheSuperHackers @bugfix 23/12/2026 Convert the path to the ANSI code page instead of UTF-8,
 			// because it is used with ANSI file functions. Fixes missing user data with non ASCII folder names.
-			char temp[_MAX_PATH + 1];
-			if (WideCharToMultiByte(CP_ACP, 0, pszPath, -1, temp, ARRAY_SIZE(temp), nullptr, nullptr) != 0) {
-				myDocumentsDirectory = temp;
-			}
+			// The separator is appended before the conversion, because a multibyte character can end with byte 0x5C.
+			UnicodeString widePath = pszPath;
 			CoTaskMemFree(pszPath);
+			if (!widePath.endsWith(L"\\"))
+				widePath.concat(L'\\');
+
+			const Int size = WideCharToMultiByte(CP_ACP, 0, widePath.str(), -1, nullptr, 0, nullptr, nullptr);
+			if (size > 0) {
+				WideCharToMultiByte(CP_ACP, 0, widePath.str(), -1, myDocumentsDirectory.getBufferForRead(size - 1), size, nullptr, nullptr);
+			}
 		}
 	}
 	else {
