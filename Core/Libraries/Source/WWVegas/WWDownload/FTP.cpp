@@ -40,6 +40,8 @@
 
 #include "DownloadDebug.h"
 
+#include <Utility/stringex.h>
+
 // umm... what?? BGC 3/27/03
 //#ifndef RTS_DEBUG
 //#define RTS_DEBUG
@@ -963,7 +965,7 @@ HRESULT  Cftp::RecvReply( LPCSTR pReplyBuffer, int iSize, int * piRetCode )
 		// If we got this for some other reason then this FTP server doesn't support our required command set.
 		// If this were a general purpose FTP library we probably couldn't get away with this because it's pretty lame.
 		const char *BOGUS_RESPONSE="500";
-		if (_strnicmp(pc, BOGUS_RESPONSE, strlen(BOGUS_RESPONSE))==0)
+		if (startsWithNoCase(pc, BOGUS_RESPONSE))
 			continue;
 
 		// If the line starts with a non-digit then we ignore it...

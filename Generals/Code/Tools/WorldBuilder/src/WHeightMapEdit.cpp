@@ -43,6 +43,8 @@
 
 #include "Common/DataChunk.h"
 
+#include <Utility/stringex.h>
+
 
 int WorldHeightMapEdit::m_numGlobalTextureClasses=0;
 TGlobalTextureClass WorldHeightMapEdit::m_globalTextureClasses[NUM_TEXTURE_CLASSES];
@@ -378,7 +380,7 @@ void WorldHeightMapEdit::loadBitmap(char *path, const char *uiName)
 	m_globalTextureClasses[texToUse].width = width;
 	m_globalTextureClasses[texToUse].name = path;
 	m_globalTextureClasses[texToUse].uiName = uiName;
-	Bool isBlend = (0==strncmp(BLEND_TILE_PREFIX, uiName, strlen(BLEND_TILE_PREFIX)));
+	Bool isBlend = startsWith(uiName, BLEND_TILE_PREFIX);
 	m_globalTextureClasses[texToUse].isBlendEdgeTile = isBlend;
 	m_globalTextureClasses[texToUse].filePath = path;
 	m_numGlobalTextureClasses++;

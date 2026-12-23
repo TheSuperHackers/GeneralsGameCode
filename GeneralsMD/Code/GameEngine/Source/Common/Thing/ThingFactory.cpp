@@ -280,7 +280,7 @@ ThingTemplate *ThingFactory::findTemplateInternal( const AsciiString& name, Bool
 	}
 
 #ifdef LOAD_TEST_ASSETS
-	if (!strncmp(name.str(), TEST_STRING, strlen(TEST_STRING)))
+	if (name.startsWith(TEST_STRING))
 	{
 		ThingTemplate *tmplate = newTemplate( "Un-namedTemplate" );
 
