@@ -1334,21 +1334,22 @@ UnsignedInt GlobalData::generateExeCRC()
 	return exeCRC.get();
 }
 
-// TheSuperHackers @info Converts to the ANSI code page. Returns false if the result does not name the same path.
+// TheSuperHackers @info Converts to the ANSI code page. Returns false if the path has characters that do not exist in it.
 static Bool convertPathToAnsi(const UnicodeString& widePath, AsciiString& ansiPath)
 {
-	const Int ansiSize = WideCharToMultiByte(CP_ACP, 0, widePath.str(), -1, nullptr, 0, nullptr, nullptr);
-	if (ansiSize <= 0)
-		return false;
-	WideCharToMultiByte(CP_ACP, 0, widePath.str(), -1, ansiPath.getBufferForRead(ansiSize - 1), ansiSize, nullptr, nullptr);
+#if defined(_MSC_VER) && (_MSC_VER < 1300)
+	// VC6 defines WC_NO_BEST_FIT_CHARS only for newer Windows targets
+	const DWORD WC_NO_BEST_FIT_CHARS = 0x00000400;
+#endif
 
-	// Converting back also detects characters that were replaced with a similar looking one instead of '?'.
-	const Int wideSize = MultiByteToWideChar(CP_ACP, 0, ansiPath.str(), -1, nullptr, 0);
-	if (wideSize <= 0)
+	// Without WC_NO_BEST_FIT_CHARS, characters replaced with a similar looking one are not reported in usedDefaultChar.
+	const Int size = WideCharToMultiByte(CP_ACP, WC_NO_BEST_FIT_CHARS, widePath.str(), -1, nullptr, 0, nullptr, nullptr);
+	if (size <= 0)
 		return false;
-	UnicodeString roundTrip;
-	MultiByteToWideChar(CP_ACP, 0, ansiPath.str(), -1, roundTrip.getBufferForRead(wideSize - 1), wideSize);
-	return roundTrip.compare(widePath) == 0;
+
+	BOOL usedDefaultChar = FALSE;
+	WideCharToMultiByte(CP_ACP, WC_NO_BEST_FIT_CHARS, widePath.str(), -1, ansiPath.getBufferForRead(size - 1), size, nullptr, &usedDefaultChar);
+	return !usedDefaultChar;
 }
 
 AsciiString GlobalData::BuildUserDataPath(const char* leafName)
