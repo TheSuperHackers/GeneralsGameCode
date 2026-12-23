@@ -1309,19 +1309,19 @@ Bool Pathfinder::checkForMovement(const Object *obj, const TCheckMovementInfo &i
 				continue;  // Nobody is here, so it's ok.
 			}
 
-			ObjectID posUnit = cell->getPosUnit();
-			if (posUnit == obj->getID()) {
+			ObjectID unitID = cell->getPosUnit();
+			if (unitID == obj->getID()) {
 				continue; // we got it.
 			}
 
-			if (posUnit == ignoreId) {
+			if (unitID == ignoreId) {
 				continue; // we are ignoring this one.
 			}
 
 			Bool check = false;
 			Object *unit = nullptr;
 			if (flags == PathfindCell::UNIT_PRESENT_MOVING || flags == PathfindCell::UNIT_GOAL_OTHER_MOVING) {
-				unit = TheGameLogic->findObjectByID(posUnit);
+				unit = TheGameLogic->findObjectByID(unitID);
 				// order matters: we want to know if I consider it to be an ally, not vice versa
 				if (unit && obj->getRelationship(unit) == ALLIES) {
 					info.allyMoving = true;
@@ -1332,7 +1332,7 @@ Bool Pathfinder::checkForMovement(const Object *obj, const TCheckMovementInfo &i
 			}
 			if (flags == PathfindCell::UNIT_PRESENT_FIXED) {
 				check = true;
-				unit = TheGameLogic->findObjectByID(posUnit);
+				unit = TheGameLogic->findObjectByID(unitID);
 			}
 			if (check && unit!=nullptr) {
 				if (obj->getAIUpdateInterface() && obj->getAIUpdateInterface()->getIgnoredObstacleID()==unit->getID()) {
@@ -1366,7 +1366,7 @@ Bool Pathfinder::checkForMovement(const Object *obj, const TCheckMovementInfo &i
 				Bool found = false;
 
 				for (UnsignedInt k = 0; k < numAlly; ++k) {
-					if (allies[k] == posUnitID) {
+					if (allies[k] == unitID) {
 						found = true;
 						break;
 					}
@@ -1376,7 +1376,7 @@ Bool Pathfinder::checkForMovement(const Object *obj, const TCheckMovementInfo &i
 					++info.allyFixedCount;
 
 					if (numAlly < maxAlly) {
-						allies[numAlly++] = posUnitID;
+						allies[numAlly++] = unitID;
 					}
 				}
 #else
