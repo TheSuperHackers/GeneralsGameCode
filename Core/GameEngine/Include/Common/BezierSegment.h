@@ -35,21 +35,6 @@
 
 #define USUAL_TOLERANCE 1.0f
 
-class BezierMath
-{
-public:
-	// The order of additions matches D3DXVec4Transform and must not change, because it affects the retail CRC.
-	static Vector4 transform(const Matrix4x4& m, const Vector4& v)
-	{
-		return Vector4(
-			(m[0].X * v.X + m[0].Y * v.Y) + (m[0].Z * v.Z + m[0].W * v.W),
-			(m[1].X * v.X + m[1].Y * v.Y) + (m[1].Z * v.Z + m[1].W * v.W),
-			(m[2].X * v.X + m[2].Y * v.Y) + (m[2].Z * v.Z + m[2].W * v.W),
-			(m[3].X * v.X + m[3].Y * v.Y) + (m[3].Z * v.Z + m[3].W * v.W)
-		);
-	}
-};
-
 class BezierSegment
 {
 	protected:
