@@ -651,7 +651,7 @@ void LanLobbyMenuUpdate( WindowLayout * layout, void *userData)
 	}
 #endif
 
-	if (LANSocketErrorDetected == TRUE) {
+	if (LANSocketErrorDetected == TRUE && !LANbuttonPushed) {
 		LANSocketErrorDetected = FALSE;
 		DEBUG_LOG(("SOCKET ERROR!  BAILING!"));
 		MessageBoxOk(TheGameText->fetch("GUI:NetworkError"), TheGameText->fetch("GUI:SocketError"), nullptr);

@@ -415,6 +415,20 @@ void NetworkDirectConnectUpdate( WindowLayout * layout, void *userData)
 	// We'll only be successful if we've requested to
 	if(isShuttingDown && TheShell->isAnimFinished() && TheTransitionHandler->isFinished())
 		shutdownComplete(layout);
+
+#if defined(RTS_DEBUG)
+	if (NetworkAutoStart::isEnabled())
+	{
+		return;
+	}
+#endif
+
+	// Leave the error set so that the LAN lobby reports it and returns to the main menu.
+	if (LANSocketErrorDetected && !buttonPushed)
+	{
+		TheWindowManager->winSendSystemMsg(buttonBack->winGetParent(), GBM_SELECTED,
+			(WindowMsgData)buttonBack, buttonBackID);
+	}
 }
 
 //-------------------------------------------------------------------------------------------------
