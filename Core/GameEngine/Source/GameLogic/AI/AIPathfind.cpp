@@ -1319,10 +1319,13 @@ Bool Pathfinder::checkForMovement(const Object *obj, const TCheckMovementInfo &i
 				continue;
 			}
 
+			// See if it is an ally.
+			// order matters: we want to know if I consider it to be an ally, not vice versa
+			const Bool isAlly = obj->getRelationship(unit) == ALLIES;
+
 			Bool check = false;
 			if (flags == PathfindCell::UNIT_PRESENT_MOVING || flags == PathfindCell::UNIT_GOAL_OTHER_MOVING) {
-				// order matters: we want to know if I consider it to be an ally, not vice versa
-				if (obj->getRelationship(unit) == ALLIES) {
+				if (isAlly) {
 					info.allyMoving = true;
 				}
 				if (info.considerTransient) {
@@ -1348,9 +1351,8 @@ Bool Pathfinder::checkForMovement(const Object *obj, const TCheckMovementInfo &i
 				continue;
 			}
 #endif
-			// See if it is an ally.
-			// order matters: we want to know if I consider it to be an ally, not vice versa
-			if (obj->getRelationship(unit) == ALLIES) {
+
+			if (isAlly) {
 				const AIUpdateInterface *unitAI = unit->getAIUpdateInterface();
 				if (!unitAI) {
 					return false; // can't path through not-idle units.
