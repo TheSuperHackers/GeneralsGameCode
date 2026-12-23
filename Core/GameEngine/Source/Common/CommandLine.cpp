@@ -595,7 +595,7 @@ Int parseAutoNetworkName(char *args[], int num)
 		return 2;
 	}
 
-	printf("Invalid -autoNetworkName. Pass a non-empty player name.\n");
+	printf("Invalid -autoNetworkName. Pass a non-empty player name without commas, colons, semicolons or control characters.\n");
 	exit(1);
 	return 1;
 }

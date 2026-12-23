@@ -129,7 +129,10 @@ Bool NetworkAutoStart::setPlayerName(AsciiString playerName)
 {
 	s_hasArguments = true;
 	playerName.trim();
-	if (playerName.isEmpty())
+
+	UnicodeString name;
+	name.translate(playerName);
+	if (!IsValidLANPlayerName(name.str()))
 	{
 		return false;
 	}
