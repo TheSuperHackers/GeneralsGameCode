@@ -1360,7 +1360,12 @@ AsciiString GlobalData::BuildUserDataPath(const char* leafName)
 		HRESULT hr = pSHGetKnownFolderPath(FOLDERID_Documents, KF_FLAG_DEFAULT, nullptr, &pszPath);
 
 		if (SUCCEEDED(hr) && pszPath) {
-			myDocumentsDirectory.translate(pszPath);
+			// TheSuperHackers @bugfix 23/12/2026 Convert the path to the ANSI code page instead of UTF-8,
+			// because it is used with ANSI file functions. Fixes missing user data with non ASCII folder names.
+			char temp[_MAX_PATH + 1];
+			if (WideCharToMultiByte(CP_ACP, 0, pszPath, -1, temp, ARRAY_SIZE(temp), nullptr, nullptr) != 0) {
+				myDocumentsDirectory = temp;
+			}
 			CoTaskMemFree(pszPath);
 		}
 	}
