@@ -94,17 +94,21 @@ static inline Bool IS_IMPASSABLE(PathfindCell::CellType type) {
 struct TCheckMovementInfo
 {
 	// Input
-	ICoord2D					cell;
-	PathfindLayerEnum layer;
-	Int								radius;
-	Bool							centerInCell;
-	Bool							considerTransient;
+	ICoord2D                 cell;
+	PathfindLayerEnum        layer;
+	Int                      radius;
+	Bool                     centerInCell;
+	Bool                     considerTransient;
 	LocomotorSurfaceTypeMask acceptableSurfaces;
 	// Output
-	Int								allyFixedCount;
-	Bool							enemyFixed;
-	Bool							allyMoving;
-	Bool							allyGoal;
+#if RTS_GENERALS && RETAIL_COMPATIBLE_PATHFINDING
+	mutable UnsignedInt allyFixedCount;
+#else
+	mutable Bool        allyFixedCount; // TheSuperHackers @todo Rename variable as it's no longer a count.
+#endif
+	mutable Bool        enemyFixed;
+	mutable Bool        allyMoving;
+	mutable Bool        allyGoal;
 };
 
 //-----------------------------------------------------------------------------------
@@ -1261,118 +1265,140 @@ Bool Pathfinder::checkDestination(const Object *obj, Int cellX, Int cellY, Pathf
  * Returns false if there are other units already there.
  * Assumes your locomotor already said you can go there.
  */
-Bool Pathfinder::checkForMovement(const Object *obj, TCheckMovementInfo &info)
+Bool Pathfinder::checkForMovement(const Object *obj, const TCheckMovementInfo &info)
 {
+#if RTS_GENERALS && RETAIL_COMPATIBLE_PATHFINDING
 	info.allyFixedCount = 0;
+#else
+	info.allyFixedCount = false;
+#endif
+	info.enemyFixed = false;
 	info.allyMoving = false;
 	info.allyGoal = false;
-	info.enemyFixed = false;
-
-	const Int		maxAlly = 5;
-	ObjectID		allies[maxAlly];
-	Int					numAlly = 0;
 
 	if (!obj) {
-		return true; // not object can move there.
+		return true;
 	}
 
-	ObjectID ignoreId = INVALID_ID;
-	if (obj->getAIUpdateInterface()) {
-		ignoreId =  obj->getAIUpdateInterface()->getIgnoredObstacleID();
-	}
+	const AIUpdateInterface* objAI = obj->getAIUpdateInterface();
+	const ObjectID ignoreId = objAI ? objAI->getIgnoredObstacleID() : INVALID_ID;
+	const ObjectID objID = obj->getID();
+	const Int numCellsAbove = info.radius + (info.centerInCell ? 1 : 0);
 
-	Int numCellsAbove = info.radius;
-	if (info.centerInCell) numCellsAbove++;
-	Int i, j;
-//	Bool isInfantry = obj->isKindOf(KINDOF_INFANTRY);
-	for (i=info.cell.x-info.radius; i<info.cell.x+numCellsAbove; i++) {
-		for (j=info.cell.y-info.radius; j<info.cell.y+numCellsAbove; j++) {
-			PathfindCell	*cell = getCell(info.layer,i, j);
+#ifdef INFANTRY_MOVES_THROUGH_INFANTRY
+	const Bool isInfantry = obj->isKindOf(KINDOF_INFANTRY);
+#endif
+
+#if RTS_GENERALS && RETAIL_COMPATIBLE_PATHFINDING
+	constexpr const UnsignedInt maxAlly = 5;
+	ObjectID allies[maxAlly];
+	UnsignedInt numAlly = 0;
+#endif
+
+	Bool foundAllyMoving = false;
+
+	for (Int i = info.cell.x - info.radius; i < info.cell.x + numCellsAbove; ++i) {
+		for (Int j = info.cell.y - info.radius; j < info.cell.y + numCellsAbove; ++j) {
+			const PathfindCell* cell = getCell(info.layer, i, j);
 			if (!cell) {
 				return false; // off the map, so can't move here.
 			}
 
-			PathfindCell::CellFlags flags = cell->getFlags();
-			if ((flags == PathfindCell::UNIT_GOAL) || (flags == PathfindCell::UNIT_GOAL_OTHER_MOVING)) {
+			Bool moving = false;
+
+			const PathfindCell::CellFlags flags = cell->getFlags();
+			switch (flags) {
+			case PathfindCell::NO_UNITS:
+				continue;
+			case PathfindCell::UNIT_GOAL:
 				info.allyGoal = true;
-			} else if (flags == PathfindCell::NO_UNITS) {
-				continue;  // Nobody is here, so it's ok.
-			}
-
-			ObjectID posUnit = cell->getPosUnit();
-			if (posUnit == obj->getID()) {
-				continue; // we got it.
-			}
-
-			if (posUnit == ignoreId) {
-				continue; // we are ignoring this one.
-			}
-
-			Bool check = false;
-			Object *unit = nullptr;
-			if (flags == PathfindCell::UNIT_PRESENT_MOVING || flags == PathfindCell::UNIT_GOAL_OTHER_MOVING) {
-				unit = TheGameLogic->findObjectByID(posUnit);
-				// order matters: we want to know if I consider it to be an ally, not vice versa
-				if (unit && obj->getRelationship(unit) == ALLIES) {
-					info.allyMoving = true;
+				continue;
+			case PathfindCell::UNIT_GOAL_OTHER_MOVING:
+				info.allyGoal = true;
+				FALLTHROUGH;
+			case PathfindCell::UNIT_PRESENT_MOVING:
+				if (foundAllyMoving) {
+					// minor optimization; equivalent to !info.considerTransient && info.allyMoving
+					continue;
 				}
-				if (info.considerTransient) {
-					check = true;
-				}
-			}
-			if (flags == PathfindCell::UNIT_PRESENT_FIXED) {
-				check = true;
-				unit = TheGameLogic->findObjectByID(posUnit);
-			}
-			if (check && unit!=nullptr) {
-				if (obj->getAIUpdateInterface() && obj->getAIUpdateInterface()->getIgnoredObstacleID()==unit->getID()) {
-					// Don't check if it's the ignored obstacle.
-					check = false;
-				}
-			}
-			if (!check || !unit) {
+
+				moving = true;
+				break;
+			case PathfindCell::UNIT_PRESENT_FIXED:
+				break;
+			default:
 				continue;
 			}
 
-#ifdef INFANTRY_MOVES_THROUGH_INFANTRY
-			if (obj->isKindOf(KINDOF_INFANTRY) && unit->isKindOf(KINDOF_INFANTRY)) {
-				// Infantry can run through infantry.
-				continue; //
+			const ObjectID unitID = cell->getPosUnit();
+			if (unitID == objID || unitID == ignoreId) {
+				continue;
 			}
-#endif
+
+			const Object* unit = TheGameLogic->findObjectByID(unitID);
+			if (!unit) {
+				continue;
+			}
+
 			// See if it is an ally.
 			// order matters: we want to know if I consider it to be an ally, not vice versa
-			if (obj->getRelationship(unit) == ALLIES) {
-				if (!unit->getAIUpdateInterface()) {
-					return false; // can't path through not-idle units.
+			const Bool isAlly = obj->getRelationship(unit) == ALLIES;
+
+			if (moving) {
+				if (isAlly) {
+					info.allyMoving = true;
 				}
-#if RTS_GENERALS && RETAIL_COMPATIBLE_PATHFINDING
-				if (!unit->getAIUpdateInterface()->isIdle()) {
-					return false; // can't path through not-idle units.
+
+				if (!info.considerTransient) {
+					foundAllyMoving = info.allyMoving;
+					continue;
 				}
+			}
+
+#ifdef INFANTRY_MOVES_THROUGH_INFANTRY
+			if (isInfantry && unit->isKindOf(KINDOF_INFANTRY)) {
+				// Infantry can run through infantry.
+				continue;
+			}
 #endif
+
+			if (isAlly) {
+				const AIUpdateInterface *unitAI = unit->getAIUpdateInterface();
+				if (!unitAI) {
+					return false; // can't path through not-idle units.
+				}
+
+#if RTS_GENERALS && RETAIL_COMPATIBLE_PATHFINDING
+				if (!unitAI->isIdle()) {
+					return false; // can't path through not-idle units.
+				}
+
 				Bool found = false;
-				Int k;
-				for (k=0; k<numAlly; k++) {
-					if (allies[k] == unit->getID()) {
+
+				for (UnsignedInt k = 0; k < numAlly; ++k) {
+					if (allies[k] == unitID) {
 						found = true;
+						break;
 					}
 				}
+
 				if (!found) {
-					info.allyFixedCount++;
+					++info.allyFixedCount;
+
 					if (numAlly < maxAlly) {
-						allies[numAlly] = unit->getID();
-						numAlly++;
+						allies[numAlly++] = unitID;
 					}
 				}
-			} else {
-				Bool canCrush = obj->canCrushOrSquish( unit, TEST_CRUSH_OR_SQUISH );
-				if (!canCrush) {
-					info.enemyFixed = true;
-				}
+#else
+				info.allyFixedCount = true;
+#endif
+			}
+			else if (!obj->canCrushOrSquish(unit, TEST_CRUSH_OR_SQUISH)) {
+				info.enemyFixed = true;
 			}
 		}
 	}
+
 	return true;
 }
 
@@ -2563,7 +2589,7 @@ Int Pathfinder::examineNeighboringCells(PathfindCell *parentCell, PathfindCell *
 			}
 
 			newCell->setBlockedByAlly(false);
-			if (info.allyFixedCount>0) {
+			if (info.allyFixedCount) {
 #if RTS_GENERALS && RETAIL_COMPATIBLE_PATHFINDING
 				newCostSoFar += 3*COST_DIAGONAL*info.allyFixedCount;
 #else
