@@ -26,7 +26,7 @@
 // GameSpy chat handlers
 // Author: Matthew D. Campbell, February 2002
 
-#include "PreRTS.h"	// This must go first in EVERY cpp file in the GameEngine
+#include "PreRTS.h"    // This must go first in EVERY cpp file in the GameEngine
 
 #include "GameClient/GameText.h"
 #include "GameClient/GadgetListBox.h"
@@ -37,14 +37,14 @@
 
 typedef set<AsciiString>::const_iterator AsciiSetIter;
 
-static Bool handleSlashCommands( UnicodeString message, Bool isAction, GameWindow *playerListbox )
+static Bool handleSlashCommands(UnicodeString message, Bool isAction, GameWindow* playerListbox)
 {
 	return false;
 }
 
-static handleUnicodeMessage( const char *nick, UnicodeString msg, Bool isPublic, Bool isAction );
+static handleUnicodeMessage(const char* nick, UnicodeString msg, Bool isPublic, Bool isAction);
 
-Bool GameSpySendChat( UnicodeString message, Bool isAction, GameWindow *playerListbox )
+Bool GameSpySendChat(UnicodeString message, Bool isAction, GameWindow* playerListbox)
 {
 	RoomType roomType = StagingRoom;
 	if (TheGameSpyChat->getCurrentGroupRoomID())
@@ -57,7 +57,7 @@ Bool GameSpySendChat( UnicodeString message, Bool isAction, GameWindow *playerLi
 		// Check for slash commands
 		if (handleSlashCommands(message, isAction, playerListbox))
 		{
-			return false; // already handled
+			return false;    // already handled
 		}
 
 		if (!playerListbox)
@@ -66,22 +66,22 @@ Bool GameSpySendChat( UnicodeString message, Bool isAction, GameWindow *playerLi
 			if (isAction)
 			{
 				peerMessageRoom(TheGameSpyChat->getPeer(), roomType, UnicodeStringToQuotedPrintable(message).str(), ActionMessage);
-				//if (roomType == StagingRoom)
-					//handleUnicodeMessage(TheGameSpyChat->getloginName().str(), message, true, true);
+				// if (roomType == StagingRoom)
+				// handleUnicodeMessage(TheGameSpyChat->getloginName().str(), message, true, true);
 			}
 			else
 			{
 				peerMessageRoom(TheGameSpyChat->getPeer(), roomType, UnicodeStringToQuotedPrintable(message).str(), NormalMessage);
-				//if (roomType == StagingRoom)
-					//handleUnicodeMessage(TheGameSpyChat->getloginName().str(), message, true, false);
+				// if (roomType == StagingRoom)
+				// handleUnicodeMessage(TheGameSpyChat->getloginName().str(), message, true, false);
 			}
 			return false;
 		}
 
 		// Get the selections (is this a private message?)
 		Int maxSel = GadgetListBoxGetListLength(playerListbox);
-		Int *selections;
-		GadgetListBoxGetSelected(playerListbox, (Int *)&selections);
+		Int* selections;
+		GadgetListBoxGetSelected(playerListbox, (Int*)&selections);
 
 		if (selections[0] == -1)
 		{
@@ -89,14 +89,14 @@ Bool GameSpySendChat( UnicodeString message, Bool isAction, GameWindow *playerLi
 			if (isAction)
 			{
 				peerMessageRoom(TheGameSpyChat->getPeer(), roomType, UnicodeStringToQuotedPrintable(message).str(), ActionMessage);
-				//if (roomType == StagingRoom)
-					//handleUnicodeMessage(TheGameSpyChat->getloginName().str(), message, true, true);
+				// if (roomType == StagingRoom)
+				// handleUnicodeMessage(TheGameSpyChat->getloginName().str(), message, true, true);
 			}
 			else
 			{
 				peerMessageRoom(TheGameSpyChat->getPeer(), roomType, UnicodeStringToQuotedPrintable(message).str(), NormalMessage);
-				//if (roomType == StagingRoom)
-					//handleUnicodeMessage(TheGameSpyChat->getloginName().str(), message, true, false);
+				// if (roomType == StagingRoom)
+				// handleUnicodeMessage(TheGameSpyChat->getloginName().str(), message, true, false);
 			}
 			return false;
 		}
@@ -107,9 +107,9 @@ Bool GameSpySendChat( UnicodeString message, Bool isAction, GameWindow *playerLi
 			// Construct a list
 			AsciiString names = AsciiString::TheEmptyString;
 			AsciiString tmp = AsciiString::TheEmptyString;
-			AsciiString aStr; // AsciiString buf for translating Unicode entries
+			AsciiString aStr;    // AsciiString buf for translating Unicode entries
 			names.format("%s", TheGameSpyChat->getLoginName().str());
-			for (int i=0; i<maxSel; i++)
+			for (int i = 0; i < maxSel; i++)
 			{
 				if (selections[i] != -1)
 				{
@@ -145,22 +145,22 @@ Bool GameSpySendChat( UnicodeString message, Bool isAction, GameWindow *playerLi
 }
 
 void RoomMessageCallback(PEER peer, RoomType roomType,
-												 const char * nick, const char * message,
-												 MessageType messageType, void * param)
+                         const char* nick, const char* message,
+                         MessageType messageType, void* param)
 {
 	DEBUG_LOG(("RoomMessageCallback"));
 	handleUnicodeMessage(nick, QuotedPrintableToUnicodeString(message), true, (messageType == ActionMessage));
 }
 
 void PlayerMessageCallback(PEER peer,
-												 const char * nick, const char * message,
-												 MessageType messageType, void * param)
+                           const char* nick, const char* message,
+                           MessageType messageType, void* param)
 {
 	DEBUG_LOG(("PlayerMessageCallback"));
 	handleUnicodeMessage(nick, QuotedPrintableToUnicodeString(message), false, (messageType == ActionMessage));
 }
 
-static handleUnicodeMessage( const char *nick, UnicodeString msg, Bool isPublic, Bool isAction )
+static handleUnicodeMessage(const char* nick, UnicodeString msg, Bool isPublic, Bool isAction)
 {
 	GameSpyColors style;
 
@@ -174,45 +174,45 @@ static handleUnicodeMessage( const char *nick, UnicodeString msg, Bool isPublic,
 
 	if (isPublic && isAction)
 	{
-		style = (isOwner)?GSCOLOR_CHAT_OWNER_EMOTE:GSCOLOR_CHAT_EMOTE;
+		style = (isOwner) ? GSCOLOR_CHAT_OWNER_EMOTE : GSCOLOR_CHAT_EMOTE;
 	}
 	else if (isPublic)
 	{
-		style = (isOwner)?GSCOLOR_CHAT_OWNER:GSCOLOR_CHAT_NORMAL;
+		style = (isOwner) ? GSCOLOR_CHAT_OWNER : GSCOLOR_CHAT_NORMAL;
 	}
 	else if (isAction)
 	{
-		style = (isOwner)?GSCOLOR_CHAT_PRIVATE_OWNER_EMOTE:GSCOLOR_CHAT_PRIVATE_EMOTE;
+		style = (isOwner) ? GSCOLOR_CHAT_PRIVATE_OWNER_EMOTE : GSCOLOR_CHAT_PRIVATE_EMOTE;
 	}
 	else
 	{
-		style = (isOwner)?GSCOLOR_CHAT_PRIVATE_OWNER:GSCOLOR_CHAT_PRIVATE;
+		style = (isOwner) ? GSCOLOR_CHAT_PRIVATE_OWNER : GSCOLOR_CHAT_PRIVATE;
 	}
 
 	UnicodeString name;
 	name.translate(nick);
 
 	// filters language
-//  if( TheGlobalData->m_languageFilterPref )
-//  {
-    TheLanguageFilter->filterLine(msg);
-//	}
+	//  if( TheGlobalData->m_languageFilterPref )
+	//  {
+	TheLanguageFilter->filterLine(msg);
+	//	}
 
 	UnicodeString fullMsg;
 	if (isAction)
 	{
-		fullMsg.format( L"%ls %ls", name.str(), msg.str() );
+		fullMsg.format(L"%ls %ls", name.str(), msg.str());
 	}
 	else
 	{
-		fullMsg.format( L"[%ls] %ls", name.str(), msg.str() );
+		fullMsg.format(L"[%ls] %ls", name.str(), msg.str());
 	}
 	GameSpyAddText(fullMsg, style);
 }
 
-void GameSpyAddText( UnicodeString message, GameSpyColors color )
+void GameSpyAddText(UnicodeString message, GameSpyColors color)
 {
-	GameWindow *textWindow = nullptr;
+	GameWindow* textWindow = nullptr;
 
 	if (!textWindow)
 		textWindow = listboxLobbyChat;
@@ -223,6 +223,4 @@ void GameSpyAddText( UnicodeString message, GameSpyColors color )
 		return;
 
 	GadgetListBoxAddEntryText(textWindow, message, GameSpyColor[color], -1, -1);
-
 }
-

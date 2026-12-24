@@ -32,7 +32,7 @@
  *                                                                                             *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
-#pragma message ("(gth) disabling TGAtoDXTClass temporarily so I can test the WW libs merge...")
+#pragma message("(gth) disabling TGAtoDXTClass temporarily so I can test the WW libs merge...")
 #if 0
 
 #include "always.h"
@@ -41,7 +41,7 @@
 #include "tgatodxt.h"
 #include "WWDebug/wwdebug.h"
 #include <io.h>
-#include	<stdlib.h>
+#include <stdlib.h>
 
 #include <Utility/algorithm_adapter.h>
 
@@ -264,6 +264,5 @@ void WriteDTXnFile (DWORD datacount, void *data)
 	memcpy (_TGAToDXTConverter.Buffer + _TGAToDXTConverter.BufferCount, data, datacount);
 	_TGAToDXTConverter.BufferCount += datacount;
 }
-
 
 #endif

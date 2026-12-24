@@ -26,14 +26,14 @@
 // GameSpy thread utils
 // Author: Matthew D. Campbell, July 2002
 
-#include "PreRTS.h"	// This must go first in EVERY cpp file in the GameEngine
+#include "PreRTS.h"    // This must go first in EVERY cpp file in the GameEngine
 
 #include "ICU/utf8.h"
 
 //-------------------------------------------------------------------------
 
 // TheSuperHackers @refactor bobtista 02/04/2026 Use WWLib UTF-8 functions instead of raw Win32 API calls
-stl::wstring MultiByteToWideCharSingleLine( const char *orig )
+stl::wstring MultiByteToWideCharSingleLine(const char* orig)
 {
 	const size_t srcLen = strlen(orig);
 	const size_t dstLen = Utf8_To_Wide_Len(orig, srcLen);
@@ -55,7 +55,7 @@ stl::wstring MultiByteToWideCharSingleLine( const char *orig )
 		ret.resize(dstLen);
 		Utf8_To_Wide(&ret[0], dstLen, orig, srcLen);
 	}
-	WideChar *c = nullptr;
+	WideChar* c = nullptr;
 	do
 	{
 		c = wcschr(&ret[0], L'\n');
@@ -64,7 +64,7 @@ stl::wstring MultiByteToWideCharSingleLine( const char *orig )
 			*c = L' ';
 		}
 	}
-	while ( c != nullptr );
+	while (c != nullptr);
 	do
 	{
 		c = wcschr(&ret[0], L'\r');
@@ -73,12 +73,12 @@ stl::wstring MultiByteToWideCharSingleLine( const char *orig )
 			*c = L' ';
 		}
 	}
-	while ( c != nullptr );
+	while (c != nullptr);
 
 	return ret;
 }
 
-std::string WideCharStringToMultiByte( const WideChar *orig )
+std::string WideCharStringToMultiByte(const WideChar* orig)
 {
 	const size_t srcLen = wcslen(orig);
 	const size_t dstLen = Wide_To_Utf8_Len(orig, srcLen);
@@ -91,4 +91,3 @@ std::string WideCharStringToMultiByte( const WideChar *orig )
 }
 
 //-------------------------------------------------------------------------
-

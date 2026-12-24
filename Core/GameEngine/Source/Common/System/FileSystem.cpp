@@ -56,33 +56,23 @@
 
 #include <Utility/algorithm_adapter.h>
 
-
-
 DECLARE_PERF_TIMER(FileSystem)
 
 //----------------------------------------------------------------------------
 //         Externals
 //----------------------------------------------------------------------------
 
-
-
 //----------------------------------------------------------------------------
 //         Defines
 //----------------------------------------------------------------------------
-
-
 
 //----------------------------------------------------------------------------
 //         Private Types
 //----------------------------------------------------------------------------
 
-
-
 //----------------------------------------------------------------------------
 //         Private Data
 //----------------------------------------------------------------------------
-
-
 
 //----------------------------------------------------------------------------
 //         Public Data
@@ -92,18 +82,18 @@ DECLARE_PERF_TIMER(FileSystem)
 // TheFileSystem
 //===============================
 /**
-  *	This is the FileSystem's singleton class. All file access
-	* should be through TheFileSystem, unless code needs to use an explicit
-	* File or FileSystem derivative.
-	*
-	* Using TheFileSystem->open and File exclusively for file access, particularly
-	* in library or modular code, allows applications to transparently implement
-	* file access as they see fit. This is particularly important for code that
-	* needs to be shared between applications, such as games and tools.
-	*/
+ *	This is the FileSystem's singleton class. All file access
+ * should be through TheFileSystem, unless code needs to use an explicit
+ * File or FileSystem derivative.
+ *
+ * Using TheFileSystem->open and File exclusively for file access, particularly
+ * in library or modular code, allows applications to transparently implement
+ * file access as they see fit. This is particularly important for code that
+ * needs to be shared between applications, such as games and tools.
+ */
 //===============================
 
-FileSystem	*TheFileSystem = nullptr;
+FileSystem* TheFileSystem = nullptr;
 
 //----------------------------------------------------------------------------
 //         Private Prototypes
@@ -146,11 +136,9 @@ static const Char* getFileExistKey(Char* keyBuffer, size_t keyBufferSize, const 
 }
 #endif
 
-
 //----------------------------------------------------------------------------
 //         Public Functions
 //----------------------------------------------------------------------------
-
 
 //============================================================================
 // FileSystem::FileSystem
@@ -158,7 +146,6 @@ static const Char* getFileExistKey(Char* keyBuffer, size_t keyBufferSize, const 
 
 FileSystem::FileSystem()
 {
-
 }
 
 //============================================================================
@@ -167,14 +154,13 @@ FileSystem::FileSystem()
 
 FileSystem::~FileSystem()
 {
-
 }
 
 //============================================================================
 // FileSystem::init
 //============================================================================
 
-void		FileSystem::init()
+void FileSystem::init()
 {
 	TheLocalFileSystem->init();
 	TheArchiveFileSystem->init();
@@ -184,7 +170,7 @@ void		FileSystem::init()
 // FileSystem::update
 //============================================================================
 
-void		FileSystem::update()
+void FileSystem::update()
 {
 	USE_PERF_TIMER(FileSystem)
 	TheLocalFileSystem->update();
@@ -195,7 +181,7 @@ void		FileSystem::update()
 // FileSystem::reset
 //============================================================================
 
-void		FileSystem::reset()
+void FileSystem::reset()
 {
 	USE_PERF_TIMER(FileSystem)
 	TheLocalFileSystem->reset();
@@ -206,17 +192,17 @@ void		FileSystem::reset()
 // FileSystem::open
 //============================================================================
 
-File*		FileSystem::openFile( const Char *filename, Int access, size_t bufferSize, FileInstance instance )
+File* FileSystem::openFile(const Char* filename, Int access, size_t bufferSize, FileInstance instance)
 {
 	USE_PERF_TIMER(FileSystem)
-	File *file = nullptr;
+	File* file = nullptr;
 
 #if ENABLE_FILESYSTEM_EXISTENCE_CACHE
 	Char keyBuffer[_MAX_PATH];
 	const Char* key = getFileExistKey(keyBuffer, ARRAY_SIZE(keyBuffer), filename);
 #endif
 
-	if ( TheLocalFileSystem != nullptr )
+	if (TheLocalFileSystem != nullptr)
 	{
 		if (instance != 0)
 		{
@@ -227,7 +213,7 @@ File*		FileSystem::openFile( const Char *filename, Int access, size_t bufferSize
 		}
 		else
 		{
-			file = TheLocalFileSystem->openFile( filename, access, bufferSize );
+			file = TheLocalFileSystem->openFile(filename, access, bufferSize);
 
 #if ENABLE_FILESYSTEM_EXISTENCE_CACHE
 			if (file != nullptr && (file->getAccess() & File::CREATE))
@@ -249,10 +235,10 @@ File*		FileSystem::openFile( const Char *filename, Int access, size_t bufferSize
 		}
 	}
 
-	if ( (TheArchiveFileSystem != nullptr) && (file == nullptr) )
+	if ((TheArchiveFileSystem != nullptr) && (file == nullptr))
 	{
 		// TheSuperHackers @todo Pass 'access' here?
-		file = TheArchiveFileSystem->openFile( filename, 0, instance );
+		file = TheArchiveFileSystem->openFile(filename, 0, instance);
 	}
 
 	return file;
@@ -262,7 +248,7 @@ File*		FileSystem::openFile( const Char *filename, Int access, size_t bufferSize
 // FileSystem::doesFileExist
 //============================================================================
 
-Bool FileSystem::doesFileExist(const Char *filename, FileInstance instance) const
+Bool FileSystem::doesFileExist(const Char* filename, FileInstance instance) const
 {
 	USE_PERF_TIMER(FileSystem)
 
@@ -325,7 +311,7 @@ Bool FileSystem::doesFileExist(const Char *filename, FileInstance instance) cons
 //============================================================================
 // FileSystem::getFileListInDirectory
 //============================================================================
-void FileSystem::getFileListInDirectory(const AsciiString& directory, const AsciiString& searchName, FilenameList &filenameList, Bool searchSubdirectories) const
+void FileSystem::getFileListInDirectory(const AsciiString& directory, const AsciiString& searchName, FilenameList& filenameList, Bool searchSubdirectories) const
 {
 	USE_PERF_TIMER(FileSystem)
 	TheLocalFileSystem->getFileListInDirectory(AsciiString::TheEmptyString, directory, searchName, filenameList, searchSubdirectories);
@@ -335,26 +321,30 @@ void FileSystem::getFileListInDirectory(const AsciiString& directory, const Asci
 //============================================================================
 // FileSystem::getFileInfo
 //============================================================================
-Bool FileSystem::getFileInfo(const AsciiString& filename, FileInfo *fileInfo, FileInstance instance) const
+Bool FileSystem::getFileInfo(const AsciiString& filename, FileInfo* fileInfo, FileInstance instance) const
 {
 	USE_PERF_TIMER(FileSystem)
 
 	// TheSuperHackers @todo Add file info cache?
 
-	if (fileInfo == nullptr) {
+	if (fileInfo == nullptr)
+	{
 		return FALSE;
 	}
 	memset(fileInfo, 0, sizeof(*fileInfo));
 
-	if (TheLocalFileSystem->getFileInfo(filename, fileInfo)) {
-		if (instance == 0) {
+	if (TheLocalFileSystem->getFileInfo(filename, fileInfo))
+	{
+		if (instance == 0)
+		{
 			return TRUE;
 		}
 
 		--instance;
 	}
 
-	if (TheArchiveFileSystem->getFileInfo(filename, fileInfo, instance)) {
+	if (TheArchiveFileSystem->getFileInfo(filename, fileInfo, instance))
+	{
 		return TRUE;
 	}
 
@@ -367,7 +357,8 @@ Bool FileSystem::getFileInfo(const AsciiString& filename, FileInfo *fileInfo, Fi
 Bool FileSystem::createDirectory(AsciiString directory)
 {
 	USE_PERF_TIMER(FileSystem)
-	if (TheLocalFileSystem != nullptr) {
+	if (TheLocalFileSystem != nullptr)
+	{
 		return TheLocalFileSystem->createDirectory(directory);
 	}
 	return FALSE;

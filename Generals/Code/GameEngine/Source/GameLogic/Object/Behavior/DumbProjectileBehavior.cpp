@@ -26,7 +26,7 @@
 // Author: Steven Johnson, July 2002
 // Desc:
 
-#include "PreRTS.h"	// This must go first in EVERY cpp file in the GameEngine
+#include "PreRTS.h"    // This must go first in EVERY cpp file in the GameEngine
 
 #include "Common/BezierSegment.h"
 #include "Common/GameCommon.h"
@@ -47,7 +47,6 @@
 
 #include <Utility/algorithm_adapter.h>
 
-
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
 //-----------------------------------------------------------------------------
@@ -56,50 +55,48 @@
 const Int DEFAULT_MAX_LIFESPAN = 10 * LOGICFRAMES_PER_SECOND;
 
 //-----------------------------------------------------------------------------
-DumbProjectileBehaviorModuleData::DumbProjectileBehaviorModuleData() :
-	m_maxLifespan(DEFAULT_MAX_LIFESPAN),
-	m_detonateCallsKill(FALSE),
-	m_orientToFlightPath(TRUE),
-	m_tumbleRandomly(FALSE),
-	m_firstHeight(0.0f),
-	m_secondHeight(0.0f),
-	m_firstPercentIndent(0.0f),
-	m_secondPercentIndent(0.0f),
-	m_garrisonHitKillCount(0),
-	m_garrisonHitKillFX(nullptr),
-	m_flightPathAdjustDistPerFrame(0.0f)
+DumbProjectileBehaviorModuleData::DumbProjectileBehaviorModuleData()
+	: m_maxLifespan(DEFAULT_MAX_LIFESPAN)
+	, m_detonateCallsKill(FALSE)
+	, m_orientToFlightPath(TRUE)
+	, m_tumbleRandomly(FALSE)
+	, m_firstHeight(0.0f)
+	, m_secondHeight(0.0f)
+	, m_firstPercentIndent(0.0f)
+	, m_secondPercentIndent(0.0f)
+	, m_garrisonHitKillCount(0)
+	, m_garrisonHitKillFX(nullptr)
+	, m_flightPathAdjustDistPerFrame(0.0f)
 {
 }
 
 //-----------------------------------------------------------------------------
 void DumbProjectileBehaviorModuleData::buildFieldParse(MultiIniFieldParse& p)
 {
-  UpdateModuleData::buildFieldParse(p);
+	UpdateModuleData::buildFieldParse(p);
 
-	static const FieldParse dataFieldParse[] =
-	{
-		{ "MaxLifespan", INI::parseDurationUnsignedInt, nullptr, offsetof( DumbProjectileBehaviorModuleData, m_maxLifespan ) },
-		{ "TumbleRandomly", INI::parseBool, nullptr, offsetof( DumbProjectileBehaviorModuleData, m_tumbleRandomly ) },
-		{ "DetonateCallsKill", INI::parseBool, nullptr, offsetof( DumbProjectileBehaviorModuleData, m_detonateCallsKill ) },
-		{ "OrientToFlightPath", INI::parseBool, nullptr, offsetof( DumbProjectileBehaviorModuleData, m_orientToFlightPath ) },
+	static const FieldParse dataFieldParse[] = {
+		{ "MaxLifespan", INI::parseDurationUnsignedInt, nullptr, offsetof(DumbProjectileBehaviorModuleData, m_maxLifespan) },
+		{ "TumbleRandomly", INI::parseBool, nullptr, offsetof(DumbProjectileBehaviorModuleData, m_tumbleRandomly) },
+		{ "DetonateCallsKill", INI::parseBool, nullptr, offsetof(DumbProjectileBehaviorModuleData, m_detonateCallsKill) },
+		{ "OrientToFlightPath", INI::parseBool, nullptr, offsetof(DumbProjectileBehaviorModuleData, m_orientToFlightPath) },
 
-		{ "FirstHeight",					INI::parseReal,						nullptr, offsetof( DumbProjectileBehaviorModuleData, m_firstHeight ) },
-		{ "SecondHeight",					INI::parseReal,						nullptr, offsetof( DumbProjectileBehaviorModuleData, m_secondHeight ) },
-		{ "FirstPercentIndent",		INI::parsePercentToReal,	nullptr, offsetof( DumbProjectileBehaviorModuleData, m_firstPercentIndent ) },
-		{ "SecondPercentIndent",	INI::parsePercentToReal,	nullptr, offsetof( DumbProjectileBehaviorModuleData, m_secondPercentIndent ) },
+		{ "FirstHeight", INI::parseReal, nullptr, offsetof(DumbProjectileBehaviorModuleData, m_firstHeight) },
+		{ "SecondHeight", INI::parseReal, nullptr, offsetof(DumbProjectileBehaviorModuleData, m_secondHeight) },
+		{ "FirstPercentIndent", INI::parsePercentToReal, nullptr, offsetof(DumbProjectileBehaviorModuleData, m_firstPercentIndent) },
+		{ "SecondPercentIndent", INI::parsePercentToReal, nullptr, offsetof(DumbProjectileBehaviorModuleData, m_secondPercentIndent) },
 
-		{ "GarrisonHitKillRequiredKindOf", KindOfMaskType::parseFromINI, nullptr, offsetof( DumbProjectileBehaviorModuleData, m_garrisonHitKillKindof ) },
-		{ "GarrisonHitKillForbiddenKindOf", KindOfMaskType::parseFromINI, nullptr, offsetof( DumbProjectileBehaviorModuleData, m_garrisonHitKillKindofNot ) },
-		{ "GarrisonHitKillCount", INI::parseUnsignedInt, nullptr, offsetof( DumbProjectileBehaviorModuleData, m_garrisonHitKillCount ) },
-		{ "GarrisonHitKillFX", INI::parseFXList, nullptr, offsetof( DumbProjectileBehaviorModuleData, m_garrisonHitKillFX ) },
+		{ "GarrisonHitKillRequiredKindOf", KindOfMaskType::parseFromINI, nullptr, offsetof(DumbProjectileBehaviorModuleData, m_garrisonHitKillKindof) },
+		{ "GarrisonHitKillForbiddenKindOf", KindOfMaskType::parseFromINI, nullptr, offsetof(DumbProjectileBehaviorModuleData, m_garrisonHitKillKindofNot) },
+		{ "GarrisonHitKillCount", INI::parseUnsignedInt, nullptr, offsetof(DumbProjectileBehaviorModuleData, m_garrisonHitKillCount) },
+		{ "GarrisonHitKillFX", INI::parseFXList, nullptr, offsetof(DumbProjectileBehaviorModuleData, m_garrisonHitKillFX) },
 
-		{ "FlightPathAdjustDistPerSecond", INI::parseVelocityReal, nullptr, offsetof( DumbProjectileBehaviorModuleData, m_flightPathAdjustDistPerFrame ) },
-
+		{ "FlightPathAdjustDistPerSecond", INI::parseVelocityReal, nullptr, offsetof(DumbProjectileBehaviorModuleData, m_flightPathAdjustDistPerFrame) },
 
 		{ nullptr, nullptr, nullptr, 0 }
 	};
 
-  p.add(dataFieldParse);
+	p.add(dataFieldParse);
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -107,7 +104,8 @@ void DumbProjectileBehaviorModuleData::buildFieldParse(MultiIniFieldParse& p)
 //-------------------------------------------------------------------------------------------------
 
 //-------------------------------------------------------------------------------------------------
-DumbProjectileBehavior::DumbProjectileBehavior( Thing *thing, const ModuleData* moduleData ) : UpdateModule( thing, moduleData )
+DumbProjectileBehavior::DumbProjectileBehavior(Thing* thing, const ModuleData* moduleData)
+	: UpdateModule(thing, moduleData)
 {
 	m_launcherID = INVALID_ID;
 	m_victimID = INVALID_ID;
@@ -145,14 +143,14 @@ inline Bool notWithin(Real min, Real val, Real max)
 
 //-------------------------------------------------------------------------------------------------
 static Bool calcTrajectory(
-	const Coord3D& start,		// in: where the projectile starts
-	const Coord3D& end,			// in: where the projectile wants to end up
-	Real velocity,					// in: the initial speed of the projectile
-	Real minPitch,					// in: min pitch (-PI/2)
-	Real maxPitch,					// in: max pitch (-PI/2)
-	Bool preferShortPitch,	// in: prefer the shorter or longer path?
-	Real& angle,						// out: the angle to aim
-	Real& pitch							// out: the pitch to aim for
+	const Coord3D& start,    // in: where the projectile starts
+	const Coord3D& end,    // in: where the projectile wants to end up
+	Real velocity,    // in: the initial speed of the projectile
+	Real minPitch,    // in: min pitch (-PI/2)
+	Real maxPitch,    // in: max pitch (-PI/2)
+	Bool preferShortPitch,    // in: prefer the shorter or longer path?
+	Real& angle,    // out: the angle to aim
+	Real& pitch    // out: the pitch to aim for
 )
 {
 	Bool exactTarget = false;
@@ -191,38 +189,38 @@ static Bool calcTrajectory(
 	if (WWMath::Fabs(theta) > SHALLOW_ANGLE)
 	{
 		Real t = horizDist / velocity;
-		Real vz = (dz/t + 0.5f*gravity*t);
+		Real vz = (dz / t + 0.5f * gravity * t);
 		Real sineOfAngle = std::clamp(vz / velocity, -1.0f, 1.0f);
-		theta = ASin(sineOfAngle)*0.5f;
+		theta = ASin(sineOfAngle) * 0.5f;
 	}
 
-/*
-	this is, in theory, the "right" formula for dz==0, but I
-	get better results with the stuff above:
+	/*
+	  this is, in theory, the "right" formula for dz==0, but I
+	  get better results with the stuff above:
 
-	Real sineOfAngle = (gravity * horizDist) / sqr(velocity);
-	if (sineOfAngle > 1.0f)
-	{
-		return false;
-	}
-	Real theta = ASin(sineOfAngle)*0.5f;
-*/
+	  Real sineOfAngle = (gravity * horizDist) / sqr(velocity);
+	  if (sineOfAngle > 1.0f)
+	  {
+	    return false;
+	  }
+	  Real theta = ASin(sineOfAngle)*0.5f;
+	*/
 
 	Real pitches[2];
 	Real cosPitches[2];
 	Real sinPitches[2];
-	Real theta_min = std::max(-PI/2, minPitch);
-	Real theta_max = std::min(PI/2, maxPitch);
-	const Real MIN_ANGLE_DIFF = (PI/(180.0f*16.0f));	// 1/16th of a degree. yes, we need that accuracy.
-//Int numLoops = 0;
+	Real theta_min = std::max(-PI / 2, minPitch);
+	Real theta_max = std::min(PI / 2, maxPitch);
+	const Real MIN_ANGLE_DIFF = (PI / (180.0f * 16.0f));    // 1/16th of a degree. yes, we need that accuracy.
+	// Int numLoops = 0;
 	while (theta_max > theta_min + MIN_ANGLE_DIFF)
 	{
-//++numLoops;
-		pitches[0] = theta;	// shallower angle
-		pitches[1] = (theta >= 0.0) ? (PI/2 - theta) : (-PI/2 - theta);	// steeper angle
+		//++numLoops;
+		pitches[0] = theta;    // shallower angle
+		pitches[1] = (theta >= 0.0) ? (PI / 2 - theta) : (-PI / 2 - theta);    // steeper angle
 
-		DEBUG_ASSERTCRASH(pitches[0]<=PI/2&&pitches[0]>=-PI/2,("bad pitches[0] %f",rad2deg(pitches[0])));
-		DEBUG_ASSERTCRASH(pitches[1]<=PI/2&&pitches[1]>=-PI/2,("bad pitches[1] %f",rad2deg(pitches[1])));
+		DEBUG_ASSERTCRASH(pitches[0] <= PI / 2 && pitches[0] >= -PI / 2, ("bad pitches[0] %f", rad2deg(pitches[0])));
+		DEBUG_ASSERTCRASH(pitches[1] <= PI / 2 && pitches[1] >= -PI / 2, ("bad pitches[1] %f", rad2deg(pitches[1])));
 
 		// calc the horiz-speed & time for each.
 		// note that time can only be negative for 90<angle<270, and since we
@@ -237,8 +235,7 @@ static Bool calcTrajectory(
 		t0 = std::max(t0, 0.0f);
 		t1 = std::max(t1, 0.0f);
 
-
-		DEBUG_ASSERTCRASH(t0>=0&&t1>=0,("neg time"));
+		DEBUG_ASSERTCRASH(t0 >= 0 && t1 >= 0, ("neg time"));
 
 		Int preferred = ((t0 < t1) == (preferShortPitch)) ? 0 : 1;
 
@@ -248,16 +245,16 @@ static Bool calcTrajectory(
 		Bool tooClose = false;
 		Real vx, vz, root;
 
-		vz = velocity*sinPitches[preferred];
+		vz = velocity * sinPitches[preferred];
 
 		root = sqr(vz) - gravityTwoDZ;
 		if (root < 0.0f)
 		{
 			// oops, no solution for our preferred pitch. try the other one.
 			if (preferred == 0)
-				tooClose = true;	// if this fails for the shallow case, it's 'cuz the result is too close
+				tooClose = true;    // if this fails for the shallow case, it's 'cuz the result is too close
 			preferred = 1 - preferred;
-			vz = velocity*sinPitches[preferred];
+			vz = velocity * sinPitches[preferred];
 			root = sqr(vz) - gravityTwoDZ;
 			if (root < 0.0f)
 			{
@@ -288,8 +285,8 @@ static Bool calcTrajectory(
 		exactTarget = true;
 #endif
 
-		vx = velocity*cosPitches[preferred];
-		Real actualRange = (vx*(vz + WWMath::Sqrt(root)))/gravity;
+		vx = velocity * cosPitches[preferred];
+		Real actualRange = (vx * (vz + WWMath::Sqrt(root))) / gravity;
 		const Real CLOSE_ENOUGH_RANGE = 5.0f;
 		if (tooClose || (actualRange < horizDist - CLOSE_ENOUGH_RANGE))
 		{
@@ -307,14 +304,14 @@ static Bool calcTrajectory(
 		}
 	}
 
-//DEBUG_LOG(("took %d loops to find a match",numLoops));
+	// DEBUG_LOG(("took %d loops to find a match",numLoops));
 	if (exactTarget)
 		return true;
 
 	return false;
 }
 
-#endif // NOT_IN_USE
+#endif    // NOT_IN_USE
 
 //-------------------------------------------------------------------------------------------------
 // Prepares the missile for launch via proper weapon-system channels.
@@ -326,12 +323,11 @@ void DumbProjectileBehavior::projectileLaunchAtObjectOrPosition(
 	WeaponSlotType wslot,
 	Int specificBarrelToUse,
 	const WeaponTemplate* detWeap,
-	const ParticleSystemTemplate* exhaustSysOverride
-)
+	const ParticleSystemTemplate* exhaustSysOverride)
 {
 	const DumbProjectileBehaviorModuleData* d = getDumbProjectileBehaviorModuleData();
 
-	DEBUG_ASSERTCRASH(specificBarrelToUse>=0, ("specificBarrelToUse must now be explicit"));
+	DEBUG_ASSERTCRASH(specificBarrelToUse >= 0, ("specificBarrelToUse must now be explicit"));
 
 	m_launcherID = launcher ? launcher->getID() : INVALID_ID;
 	m_extraBonusFlags = launcher ? launcher->getWeaponBonusCondition() : 0;
@@ -343,13 +339,13 @@ void DumbProjectileBehavior::projectileLaunchAtObjectOrPosition(
 
 	Weapon::positionProjectileForLaunch(projectile, launcher, wslot, specificBarrelToUse);
 
-	projectileFireAtObjectOrPosition( victim, victimPos, detWeap, exhaustSysOverride );
+	projectileFireAtObjectOrPosition(victim, victimPos, detWeap, exhaustSysOverride);
 }
 
 //-------------------------------------------------------------------------------------------------
 // The actual firing of the missile once setup. Uses a Bezier curve with points parameterized in ini
 //-------------------------------------------------------------------------------------------------
-void DumbProjectileBehavior::projectileFireAtObjectOrPosition( const Object *victim, const Coord3D *victimPos, const WeaponTemplate *detWeap, const ParticleSystemTemplate* exhaustSysOverride )
+void DumbProjectileBehavior::projectileFireAtObjectOrPosition(const Object* victim, const Coord3D* victimPos, const WeaponTemplate* detWeap, const ParticleSystemTemplate* exhaustSysOverride)
 {
 	const DumbProjectileBehaviorModuleData* d = getDumbProjectileBehaviorModuleData();
 	Object* projectile = getObject();
@@ -363,12 +359,12 @@ void DumbProjectileBehavior::projectileFireAtObjectOrPosition( const Object *vic
 	else
 		victimPosToUse = *victimPos;
 
-	if( detWeap  &&  detWeap->isScaleWeaponSpeed() )
+	if (detWeap && detWeap->isScaleWeaponSpeed())
 	{
 		// Some weapons want to scale their start speed to the range
 		Real minRange = detWeap->getMinimumAttackRange();
 		Real maxRange = detWeap->getUnmodifiedAttackRange();
-		Real range = WWMath::Sqrt(ThePartitionManager->getDistanceSquared( projectile, &victimPosToUse, FROM_CENTER_2D ) );
+		Real range = WWMath::Sqrt(ThePartitionManager->getDistanceSquared(projectile, &victimPosToUse, FROM_CENTER_2D));
 		Real rangeRatio = (range - minRange) / (maxRange - minRange);
 		m_flightPathSpeed = (rangeRatio * (weaponSpeed - minWeaponSpeed)) + minWeaponSpeed;
 	}
@@ -377,23 +373,23 @@ void DumbProjectileBehavior::projectileFireAtObjectOrPosition( const Object *vic
 		m_flightPathSpeed = weaponSpeed;
 	}
 
- 	PhysicsBehavior* physics = projectile->getPhysics();
- 	if ( d->m_tumbleRandomly && physics)
+	PhysicsBehavior* physics = projectile->getPhysics();
+	if (d->m_tumbleRandomly && physics)
 	{
-		physics->setPitchRate( GameLogicRandomValueReal( -1.0f/PI, 1.0f/PI ) );
-		physics->setYawRate( GameLogicRandomValueReal( -1.0f/PI, 1.0f/PI ) );
-		physics->setRollRate( GameLogicRandomValueReal( -1.0f/PI, 1.0f/PI ) );
+		physics->setPitchRate(GameLogicRandomValueReal(-1.0f / PI, 1.0f / PI));
+		physics->setYawRate(GameLogicRandomValueReal(-1.0f / PI, 1.0f / PI));
+		physics->setRollRate(GameLogicRandomValueReal(-1.0f / PI, 1.0f / PI));
 	}
 
 	m_flightPathStart = *getObject()->getPosition();
 	m_flightPathEnd = victimPosToUse;
 	if (!calcFlightPath(true))
 	{
-		//Can only fail if wildly incorrect points
-		TheGameLogic->destroyObject( projectile );
+		// Can only fail if wildly incorrect points
+		TheGameLogic->destroyObject(projectile);
 		return;
 	}
-	m_currentFlightPathStep = 0;// We are at the first point, because the launching put us there
+	m_currentFlightPathStep = 0;    // We are at the first point, because the launching put us there
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -403,53 +399,53 @@ Bool DumbProjectileBehavior::calcFlightPath(Bool recalcNumSegments)
 	const DumbProjectileBehaviorModuleData* d = getDumbProjectileBehaviorModuleData();
 
 	Coord3D controlPoints[4];
-	//First point is us, last point is them
+	// First point is us, last point is them
 	controlPoints[0] = m_flightPathStart;
 	controlPoints[3] = m_flightPathEnd;
 
 	Real highestInterveningTerrain;
-	Bool onMap = ThePartitionManager->estimateTerrainExtremesAlongLine( controlPoints[0], controlPoints[3], nullptr, &highestInterveningTerrain, nullptr, nullptr );
-	if( !onMap )
+	Bool onMap = ThePartitionManager->estimateTerrainExtremesAlongLine(controlPoints[0], controlPoints[3], nullptr, &highestInterveningTerrain, nullptr, nullptr);
+	if (!onMap)
 	{
 		return false;
 	}
 
 	// X and Y for inner points are along the line between us, so normalize and scale a vector between us, but
 	// only use the x and y of the result
-	Vector3 targetVector;// 0 origin vector between me and him
+	Vector3 targetVector;    // 0 origin vector between me and him
 	targetVector.X = controlPoints[3].x - controlPoints[0].x;
 	targetVector.Y = controlPoints[3].y - controlPoints[0].y;
 	targetVector.Z = controlPoints[3].z - controlPoints[0].z;
 
 	Real targetDistance = targetVector.Length();
 	targetVector.Normalize();
-	Vector3 firstPointAlongLine = targetVector * (targetDistance * d->m_firstPercentIndent );
-	Vector3 secondPointAlongLine = targetVector * (targetDistance * d->m_secondPercentIndent );
+	Vector3 firstPointAlongLine = targetVector * (targetDistance * d->m_firstPercentIndent);
+	Vector3 secondPointAlongLine = targetVector * (targetDistance * d->m_secondPercentIndent);
 
-	controlPoints[1].x = firstPointAlongLine.X + controlPoints[0].x;// add world start to offset along the origin based vector
+	controlPoints[1].x = firstPointAlongLine.X + controlPoints[0].x;    // add world start to offset along the origin based vector
 	controlPoints[1].y = firstPointAlongLine.Y + controlPoints[0].y;
 	controlPoints[2].x = secondPointAlongLine.X + controlPoints[0].x;
 	controlPoints[2].y = secondPointAlongLine.Y + controlPoints[0].y;
 
 	// Z's are determined using the highest intervening height so they won't hit hills, low end bounded by current Zs
-	highestInterveningTerrain = std::max( controlPoints[0].z, highestInterveningTerrain );
-	highestInterveningTerrain = std::max( controlPoints[3].z, highestInterveningTerrain );
+	highestInterveningTerrain = std::max(controlPoints[0].z, highestInterveningTerrain);
+	highestInterveningTerrain = std::max(controlPoints[3].z, highestInterveningTerrain);
 	controlPoints[1].z = highestInterveningTerrain + d->m_firstHeight;
 	controlPoints[2].z = highestInterveningTerrain + d->m_secondHeight;
 
 	// With four control points, we have a curve.  We will decide how many frames we want to take to get to the target,
 	// and fill our vector with those curve points.
-	BezierSegment flightCurve( controlPoints );
+	BezierSegment flightCurve(controlPoints);
 	if (recalcNumSegments)
 	{
 		Real flightDistance = flightCurve.getApproximateLength();
-		m_flightPathSegments = (Int)WWMath::Ceil( WWMath::Div_Safe(flightDistance, m_flightPathSpeed, 1.0f) );
+		m_flightPathSegments = (Int)WWMath::Ceil(WWMath::Div_Safe(flightDistance, m_flightPathSpeed, 1.0f));
 	}
-	flightCurve.getSegmentPoints( m_flightPathSegments, &m_flightPath );
+	flightCurve.getSegmentPoints(m_flightPathSegments, &m_flightPath);
 	DEBUG_ASSERTCRASH(m_flightPathSegments == m_flightPath.size(), ("m_flightPathSegments mismatch"));
 
 #if defined(RTS_DEBUG)
-	if( TheGlobalData->m_debugProjectilePath )
+	if (TheGlobalData->m_debugProjectilePath)
 		displayFlightPath();
 #endif
 
@@ -458,25 +454,25 @@ Bool DumbProjectileBehavior::calcFlightPath(Bool recalcNumSegments)
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-Bool DumbProjectileBehavior::projectileHandleCollision( Object *other )
+Bool DumbProjectileBehavior::projectileHandleCollision(Object* other)
 {
 	const DumbProjectileBehaviorModuleData* d = getDumbProjectileBehaviorModuleData();
 
 	if (other != nullptr)
 	{
-		Object *projectileLauncher = TheGameLogic->findObjectByID( projectileGetLauncherID() );
+		Object* projectileLauncher = TheGameLogic->findObjectByID(projectileGetLauncherID());
 
-			// if it's not the specific thing we were targeting, see if we should incidentally collide...
+		// if it's not the specific thing we were targeting, see if we should incidentally collide...
 		if (!m_detonationWeaponTmpl->shouldProjectileCollideWith(projectileLauncher, getObject(), other, m_victimID))
 		{
-			//DEBUG_LOG(("ignoring projectile collision with %s at frame %d",other->getTemplate()->getName().str(),TheGameLogic->getFrame()));
+			// DEBUG_LOG(("ignoring projectile collision with %s at frame %d",other->getTemplate()->getName().str(),TheGameLogic->getFrame()));
 			return true;
 		}
 
 		if (d->m_garrisonHitKillCount > 0)
 		{
 			ContainModuleInterface* contain = other->getContain();
-			if( contain && contain->getContainCount() > 0 && contain->isGarrisonable() && !contain->isImmuneToClearBuildingAttacks() )
+			if (contain && contain->getContainCount() > 0 && contain->isGarrisonable() && !contain->isImmuneToClearBuildingAttacks())
 			{
 				Int numKilled = 0;
 
@@ -484,14 +480,14 @@ Bool DumbProjectileBehavior::projectileHandleCollision( Object *other )
 				const ContainedItemsList* items = contain->getContainedItemsList();
 				if (items)
 				{
-					for (ContainedItemsList::const_iterator it = items->begin(); it != items->end() && numKilled < d->m_garrisonHitKillCount; )
+					for (ContainedItemsList::const_iterator it = items->begin(); it != items->end() && numKilled < d->m_garrisonHitKillCount;)
 					{
 						Object* thingToKill = *it++;
 						if (!thingToKill->isEffectivelyDead() && thingToKill->isKindOfMulti(d->m_garrisonHitKillKindof, d->m_garrisonHitKillKindofNot))
 						{
-							//DEBUG_LOG(("Killed a garrisoned unit (%08lx %s) via Flash-Bang!",thingToKill,thingToKill->getTemplate()->getName().str()));
+							// DEBUG_LOG(("Killed a garrisoned unit (%08lx %s) via Flash-Bang!",thingToKill,thingToKill->getTemplate()->getName().str()));
 							if (projectileLauncher)
-								projectileLauncher->scoreTheKill( thingToKill );
+								projectileLauncher->scoreTheKill(thingToKill);
 							thingToKill->kill();
 							++numKilled;
 						}
@@ -510,14 +506,13 @@ Bool DumbProjectileBehavior::projectileHandleCollision( Object *other )
 				}
 			}
 		}
-
 	}
 
 	// collided with something... blow'd up!
 	detonate();
 
 	// mark ourself as "no collisions" (since we might still exist in slow death mode)
-	getObject()->setStatus( MAKE_OBJECT_STATUS_MASK( OBJECT_STATUS_NO_COLLISIONS ) );
+	getObject()->setStatus(MAKE_OBJECT_STATUS_MASK(OBJECT_STATUS_NO_COLLISIONS));
 	return true;
 }
 
@@ -529,7 +524,7 @@ void DumbProjectileBehavior::detonate()
 	{
 		TheWeaponStore->handleProjectileDetonation(m_detonationWeaponTmpl, obj, obj->getPosition(), m_extraBonusFlags);
 
-		if ( getDumbProjectileBehaviorModuleData()->m_detonateCallsKill )
+		if (getDumbProjectileBehaviorModuleData()->m_detonateCallsKill)
 		{
 			// don't call kill(); do it manually, so we can specify DEATH_DETONATED
 			DamageInfo damageInfo;
@@ -537,13 +532,12 @@ void DumbProjectileBehavior::detonate()
 			damageInfo.in.m_deathType = DEATH_DETONATED;
 			damageInfo.in.m_sourceID = INVALID_ID;
 			damageInfo.in.m_amount = obj->getBodyModule()->getMaxHealth();
-			obj->attemptDamage( &damageInfo );
+			obj->attemptDamage(&damageInfo);
 		}
 		else
 		{
-			TheGameLogic->destroyObject( obj );
+			TheGameLogic->destroyObject(obj);
 		}
-
 	}
 	else
 	{
@@ -553,7 +547,7 @@ void DumbProjectileBehavior::detonate()
 		damageInfo.in.m_deathType = DEATH_DETONATED;
 		damageInfo.in.m_sourceID = INVALID_ID;
 		damageInfo.in.m_amount = obj->getBodyModule()->getMaxHealth();
-		obj->attemptDamage( &damageInfo );
+		obj->attemptDamage(&damageInfo);
 	}
 
 	if (obj->getDrawable())
@@ -575,7 +569,7 @@ UpdateSleepTime DumbProjectileBehavior::update()
 		return UPDATE_SLEEP_NONE;
 	}
 
-	if( m_currentFlightPathStep >= m_flightPath.size() )
+	if (m_currentFlightPathStep >= m_flightPath.size())
 	{
 		// No more steps to use. Would go out of bounds on vector, so have to do something.
 		// We could allow physics to take over and make us fall, but the point of this whole task
@@ -615,20 +609,20 @@ UpdateSleepTime DumbProjectileBehavior::update()
 		}
 	}
 
-	//Otherwise, continue to force the flight path
+	// Otherwise, continue to force the flight path
 	Coord3D flightStep = m_flightPath[m_currentFlightPathStep];
 
 	if (d->m_orientToFlightPath && (!d->m_tumbleRandomly) && m_currentFlightPathStep > 0)
 	{
-	// this seems reasonable; however, if this object has a PhysicsBehavior on it, this calc will be wrong,
-	// since Physics is applying gravity, which we duly ignore, but the prevPos won't be what we expect.
-	// get it from the flight path instead. (srj)
-	//Coord3D prevPos = *getObject()->getPosition();
+		// this seems reasonable; however, if this object has a PhysicsBehavior on it, this calc will be wrong,
+		// since Physics is applying gravity, which we duly ignore, but the prevPos won't be what we expect.
+		// get it from the flight path instead. (srj)
+		// Coord3D prevPos = *getObject()->getPosition();
 
 		Coord3D prevPos = m_flightPath[m_currentFlightPathStep - 1];
 
 		Vector3 curDir(flightStep.x - prevPos.x, flightStep.y - prevPos.y, flightStep.z - prevPos.z);
-		curDir.Normalize();	// buildTransformMatrix wants it this way
+		curDir.Normalize();    // buildTransformMatrix wants it this way
 
 		Matrix3D orientMtx;
 		orientMtx.buildTransformMatrix(Vector3(flightStep.x, flightStep.y, flightStep.z), curDir);
@@ -665,7 +659,7 @@ UpdateSleepTime DumbProjectileBehavior::update()
 
 	++m_currentFlightPathStep;
 
-	return UPDATE_SLEEP_NONE;//This no longer flys with physics, so it needs to not sleep
+	return UPDATE_SLEEP_NONE;    // This no longer flys with physics, so it needs to not sleep
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -674,12 +668,12 @@ UpdateSleepTime DumbProjectileBehavior::update()
 #if defined(RTS_DEBUG)
 void DumbProjectileBehavior::displayFlightPath()
 {
-	extern void addIcon(const Coord3D *pos, Real width, Int numFramesDuration, RGBColor color);
-	for( size_t pointIndex = 0; pointIndex < m_flightPath.size(); ++pointIndex )
+	extern void addIcon(const Coord3D* pos, Real width, Int numFramesDuration, RGBColor color);
+	for (size_t pointIndex = 0; pointIndex < m_flightPath.size(); ++pointIndex)
 	{
 		addIcon(&m_flightPath[pointIndex], TheGlobalData->m_debugProjectileTileWidth,
-										TheGlobalData->m_debugProjectileTileDuration,
-										TheGlobalData->m_debugProjectileTileColor);
+		        TheGlobalData->m_debugProjectileTileDuration,
+		        TheGlobalData->m_debugProjectileTileColor);
 	}
 }
 #endif
@@ -687,24 +681,21 @@ void DumbProjectileBehavior::displayFlightPath()
 // ------------------------------------------------------------------------------------------------
 /** CRC */
 // ------------------------------------------------------------------------------------------------
-void DumbProjectileBehavior::crc( Xfer *xfer )
+void DumbProjectileBehavior::crc(Xfer* xfer)
 {
-
 	// extend base class
-	UpdateModule::crc( xfer );
-
+	UpdateModule::crc(xfer);
 }
 
 // ------------------------------------------------------------------------------------------------
 /** Xfer method
-	* Version Info:
-	* 1: Initial version
-	* 2: TheSuperHackers @bugfix Added m_currentFlightPathStep for mid-flight save/load.
-	*/
+ * Version Info:
+ * 1: Initial version
+ * 2: TheSuperHackers @bugfix Added m_currentFlightPathStep for mid-flight save/load.
+ */
 // ------------------------------------------------------------------------------------------------
-void DumbProjectileBehavior::xfer( Xfer *xfer )
+void DumbProjectileBehavior::xfer(Xfer* xfer)
 {
-
 	// version
 #if RETAIL_COMPATIBLE_XFER_SAVE
 	XferVersion currentVersion = 1;
@@ -712,60 +703,53 @@ void DumbProjectileBehavior::xfer( Xfer *xfer )
 	XferVersion currentVersion = 2;
 #endif
 	XferVersion version = currentVersion;
-	xfer->xferVersion( &version, currentVersion );
+	xfer->xferVersion(&version, currentVersion);
 
 	// extend base class
-	UpdateModule::xfer( xfer );
+	UpdateModule::xfer(xfer);
 
 	// launcher
-	xfer->xferObjectID( &m_launcherID );
+	xfer->xferObjectID(&m_launcherID);
 
 	// victim ID
-	xfer->xferObjectID( &m_victimID );
+	xfer->xferObjectID(&m_victimID);
 
-	xfer->xferInt( &m_flightPathSegments );
-	xfer->xferReal( &m_flightPathSpeed );
-	xfer->xferCoord3D( &m_flightPathStart );
-	xfer->xferCoord3D( &m_flightPathEnd );
+	xfer->xferInt(&m_flightPathSegments);
+	xfer->xferReal(&m_flightPathSpeed);
+	xfer->xferCoord3D(&m_flightPathStart);
+	xfer->xferCoord3D(&m_flightPathEnd);
 
 	// weapon template
 	AsciiString weaponTemplateName = AsciiString::TheEmptyString;
-	if( m_detonationWeaponTmpl )
+	if (m_detonationWeaponTmpl)
 		weaponTemplateName = m_detonationWeaponTmpl->getName();
-	xfer->xferAsciiString( &weaponTemplateName );
-	if( xfer->getXferMode() == XFER_LOAD )
+	xfer->xferAsciiString(&weaponTemplateName);
+	if (xfer->getXferMode() == XFER_LOAD)
 	{
-
-		if( weaponTemplateName == AsciiString::TheEmptyString )
+		if (weaponTemplateName == AsciiString::TheEmptyString)
 			m_detonationWeaponTmpl = nullptr;
 		else
 		{
-
 			// find template
-			m_detonationWeaponTmpl = TheWeaponStore->findWeaponTemplate( weaponTemplateName );
+			m_detonationWeaponTmpl = TheWeaponStore->findWeaponTemplate(weaponTemplateName);
 
 			// sanity
-			if( m_detonationWeaponTmpl == nullptr )
+			if (m_detonationWeaponTmpl == nullptr)
 			{
-
-				DEBUG_CRASH(( "DumbProjectileBehavior::xfer - Unknown weapon template '%s'",
-											weaponTemplateName.str() ));
+				DEBUG_CRASH(("DumbProjectileBehavior::xfer - Unknown weapon template '%s'",
+				             weaponTemplateName.str()));
 				throw SC_INVALID_DATA;
-
 			}
-
 		}
-
 	}
 
 	// lifespan frame
-	xfer->xferUnsignedInt( &m_lifespanFrame );
+	xfer->xferUnsignedInt(&m_lifespanFrame);
 
-	if( version >= 2 )
+	if (version >= 2)
 	{
-		xfer->xferInt( &m_currentFlightPathStep );
+		xfer->xferInt(&m_currentFlightPathStep);
 	}
-
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -773,13 +757,11 @@ void DumbProjectileBehavior::xfer( Xfer *xfer )
 // ------------------------------------------------------------------------------------------------
 void DumbProjectileBehavior::loadPostProcess()
 {
-
 	// extend base class
 	UpdateModule::loadPostProcess();
 
-	if( m_flightPathSegments > 0 )
+	if (m_flightPathSegments > 0)
 	{
-		calcFlightPath( false );
+		calcFlightPath(false);
 	}
-
 }

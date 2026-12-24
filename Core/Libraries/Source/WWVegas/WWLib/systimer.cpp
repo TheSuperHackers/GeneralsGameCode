@@ -36,18 +36,17 @@
 
 SysTimeClass SystemTime;
 
-
 // Sets the timer resolution.
 SysTimeClass::SysTimeClass()
 {
-	//tell windows we need single ms precision.
+	// tell windows we need single ms precision.
 	timeBeginPeriod(1);
 }
 
 // Resets the timer resolution.
 SysTimeClass::~SysTimeClass()
 {
-	//tell windows we need single ms precision.
+	// tell windows we need single ms precision.
 	timeEndPeriod(1);
 }
 
@@ -57,8 +56,6 @@ void SysTimeClass::Reset()
 	WrapAdd = 0 - StartTime;
 }
 
-
-
 // Are we running out of timer time?
 bool SysTimeClass::Is_Getting_Late()
 {
@@ -66,33 +63,9 @@ bool SysTimeClass::Is_Getting_Late()
 	** Even though the timers are all unsigned so we have a max time of 0xffffffff the game casts it to int in various places
 	** so it's safer to assume a signed max value.
 	*/
-	if (Get() > 0x6fffffff) {
-		return(true);
+	if (Get() > 0x6fffffff)
+	{
+		return (true);
 	}
-	return(false);
+	return (false);
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

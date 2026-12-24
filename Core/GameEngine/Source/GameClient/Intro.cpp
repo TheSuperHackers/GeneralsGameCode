@@ -30,7 +30,6 @@
 #include "GameClient/Image.h"
 #include <Utility/algorithm_adapter.h>
 
-
 Intro::DisplayEntity::~DisplayEntity()
 {
 	TheDisplayStringManager->freeDisplayString(displayString);
@@ -95,7 +94,7 @@ void Intro::draw()
 {
 	switch (m_currentState)
 	{
-		case IntroState_TheSuperHackers: drawDisplayEntities(); break;
+	case IntroState_TheSuperHackers: drawDisplayEntities(); break;
 	}
 }
 

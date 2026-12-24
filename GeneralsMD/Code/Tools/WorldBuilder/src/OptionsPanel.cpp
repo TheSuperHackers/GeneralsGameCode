@@ -27,24 +27,21 @@
 /////////////////////////////////////////////////////////////////////////////
 // COptionsPanel dialog
 
-
 COptionsPanel::COptionsPanel(Int dlgid /*=0*/, CWnd* pParent /*=nullptr*/)
 	: CDialog(dlgid ? dlgid : COptionsPanel::IDD, pParent)
 {
 	//{{AFX_DATA_INIT(COptionsPanel)
-		// NOTE: the ClassWizard will add member initialization here
+	// NOTE: the ClassWizard will add member initialization here
 	//}}AFX_DATA_INIT
 }
-
 
 void COptionsPanel::DoDataExchange(CDataExchange* pDX)
 {
 	CDialog::DoDataExchange(pDX);
 	//{{AFX_DATA_MAP(COptionsPanel)
-		// NOTE: the ClassWizard will add DDX and DDV calls here
+	// NOTE: the ClassWizard will add DDX and DDV calls here
 	//}}AFX_DATA_MAP
 }
-
 
 BEGIN_MESSAGE_MAP(COptionsPanel, CDialog)
 	//{{AFX_MSG_MAP(COptionsPanel)
@@ -63,21 +60,21 @@ void COptionsPanel::OnMove(int x, int y)
 {
 	CDialog::OnMove(x, y);
 
-	if (this->IsWindowVisible() && !this->IsIconic()) {
+	if (this->IsWindowVisible() && !this->IsIconic())
+	{
 		CRect frameRect;
 		GetWindowRect(&frameRect);
 		::AfxGetApp()->WriteProfileInt(OPTIONS_PANEL_SECTION, "Top", frameRect.top);
 		::AfxGetApp()->WriteProfileInt(OPTIONS_PANEL_SECTION, "Left", frameRect.left);
 	}
-
 }
-
 
 void COptionsPanel::OnEditRedo()
 {
 	// Redirect undo/redo to the doc so they get executed.
-	CWorldBuilderDoc *pDoc = CWorldBuilderDoc::GetActiveDoc();
-	if (pDoc) {
+	CWorldBuilderDoc* pDoc = CWorldBuilderDoc::GetActiveDoc();
+	if (pDoc)
+	{
 		pDoc->OnEditRedo();
 	}
 }
@@ -85,8 +82,9 @@ void COptionsPanel::OnEditRedo()
 void COptionsPanel::OnUpdateEditRedo(CCmdUI* pCmdUI)
 {
 	// Redirect undo/redo to the doc so they get executed.
-	CWorldBuilderDoc *pDoc = CWorldBuilderDoc::GetActiveDoc();
-	if (pDoc) {
+	CWorldBuilderDoc* pDoc = CWorldBuilderDoc::GetActiveDoc();
+	if (pDoc)
+	{
 		pDoc->OnUpdateEditRedo(pCmdUI);
 	}
 }
@@ -94,8 +92,9 @@ void COptionsPanel::OnUpdateEditRedo(CCmdUI* pCmdUI)
 void COptionsPanel::OnEditUndo()
 {
 	// Redirect undo/redo to the doc so they get executed.
-	CWorldBuilderDoc *pDoc = CWorldBuilderDoc::GetActiveDoc();
-	if (pDoc) {
+	CWorldBuilderDoc* pDoc = CWorldBuilderDoc::GetActiveDoc();
+	if (pDoc)
+	{
 		pDoc->OnEditUndo();
 	}
 }
@@ -103,8 +102,9 @@ void COptionsPanel::OnEditUndo()
 void COptionsPanel::OnUpdateEditUndo(CCmdUI* pCmdUI)
 {
 	// Redirect undo/redo to the doc so they get executed.
-	CWorldBuilderDoc *pDoc = CWorldBuilderDoc::GetActiveDoc();
-	if (pDoc) {
+	CWorldBuilderDoc* pDoc = CWorldBuilderDoc::GetActiveDoc();
+	if (pDoc)
+	{
 		pDoc->OnUpdateEditUndo(pCmdUI);
 	}
 }

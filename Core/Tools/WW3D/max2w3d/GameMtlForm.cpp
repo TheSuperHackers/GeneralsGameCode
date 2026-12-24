@@ -32,51 +32,42 @@
  *                                                                                             *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
-
 #include "GameMtlForm.h"
 #include "gamemtl.h"
 
-
-GameMtlFormClass::GameMtlFormClass
-(
-	IMtlParams *	imtl_params,
-	GameMtl *		mtl,
-	int				pass
-)
+GameMtlFormClass::GameMtlFormClass(
+	IMtlParams* imtl_params,
+	GameMtl* mtl,
+	int pass)
 {
 	IParams = imtl_params;
 	TheMtl = mtl;
 	PassIndex = pass;
 }
 
-
-void GameMtlFormClass::SetThing(ReferenceTarget * target)
+void GameMtlFormClass::SetThing(ReferenceTarget* target)
 {
-	assert (target->SuperClassID()==MATERIAL_CLASS_ID);
-	assert (target->ClassID()==GameMaterialClassID);
+	assert(target->SuperClassID() == MATERIAL_CLASS_ID);
+	assert(target->ClassID() == GameMaterialClassID);
 
-	TheMtl = (GameMtl *)target;
+	TheMtl = (GameMtl*)target;
 }
 
-
-ReferenceTarget * GameMtlFormClass::GetThing()
+ReferenceTarget* GameMtlFormClass::GetThing()
 {
 	return (ReferenceTarget*)TheMtl;
 }
-
 
 void GameMtlFormClass::DeleteThis()
 {
 	delete this;
 }
 
-
 // Returns the classID of the object being edited.
-Class_ID	GameMtlFormClass::ClassID()
+Class_ID GameMtlFormClass::ClassID()
 {
 	return GameMaterialClassID;
 }
-
 
 void GameMtlFormClass::SetTime(TimeValue t)
 {

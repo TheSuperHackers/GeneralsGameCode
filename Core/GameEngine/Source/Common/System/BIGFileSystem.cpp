@@ -45,46 +45,56 @@
 
 #include <vector>
 
-
 static const char BIGFileIdentifier[] = { 'B', 'I', 'G', 'F' };
 
-struct BIGFileHeader {
+struct BIGFileHeader
+{
 	char identifier[sizeof(BIGFileIdentifier)];
-	UnsignedInt archiveFileSize; // little endian, retail reads it as Int so 2 GB max
-	UnsignedInt numFiles; // big endian
-	UnsignedInt firstEntryOffset; // big endian
+	UnsignedInt archiveFileSize;    // little endian, retail reads it as Int so 2 GB max
+	UnsignedInt numFiles;    // big endian
+	UnsignedInt firstEntryOffset;    // big endian
 };
 
-struct BIGFileEntryHeader {
-	UnsignedInt fileOffset; // big endian
-	UnsignedInt fileSize; // big endian
+struct BIGFileEntryHeader
+{
+	UnsignedInt fileOffset;    // big endian
+	UnsignedInt fileSize;    // big endian
 };
 
 static_assert(sizeof(BIGFileHeader) == 16, "Incorrect BIG header size");
 static_assert(sizeof(BIGFileEntryHeader) == 8, "Incorrect BIG entry header size");
 
 // Returns the length of the string, or -1 if it is truncated or does not fit the buffer.
-static Int readNullTerminatedString(File *fp, char *buffer, Int bufferSize) {
-	for (Int i = 0; i < bufferSize; ++i) {
-		if (fp->read(buffer + i, 1) != 1) {
+static Int readNullTerminatedString(File* fp, char* buffer, Int bufferSize)
+{
+	for (Int i = 0; i < bufferSize; ++i)
+	{
+		if (fp->read(buffer + i, 1) != 1)
+		{
 			return -1;
 		}
-		if (buffer[i] == 0) {
+		if (buffer[i] == 0)
+		{
 			return i;
 		}
 	}
 	return -1;
 }
 
-BIGFileSystem::BIGFileSystem() : ArchiveFileSystem() {
+BIGFileSystem::BIGFileSystem()
+	: ArchiveFileSystem()
+{
 }
 
-BIGFileSystem::~BIGFileSystem() {
+BIGFileSystem::~BIGFileSystem()
+{
 }
 
-void BIGFileSystem::init() {
+void BIGFileSystem::init()
+{
 	DEBUG_ASSERTCRASH(TheLocalFileSystem != nullptr, ("TheLocalFileSystem must be initialized before TheArchiveFileSystem."));
-	if (TheLocalFileSystem == nullptr) {
+	if (TheLocalFileSystem == nullptr)
+	{
 		return;
 	}
 
@@ -122,25 +132,29 @@ void BIGFileSystem::init() {
 	}
 
 #if RTS_ZEROHOUR
-    // load original Generals assets
-    AsciiString installPath;
-    GetStringFromGeneralsRegistry("", "InstallPath", installPath );
-    if (!installPath.isEmpty())
-      loadArchiveFilesFromDirectory(installPath, "*.big");
+	// load original Generals assets
+	AsciiString installPath;
+	GetStringFromGeneralsRegistry("", "InstallPath", installPath);
+	if (!installPath.isEmpty())
+		loadArchiveFilesFromDirectory(installPath, "*.big");
 #endif
 }
 
-void BIGFileSystem::reset() {
+void BIGFileSystem::reset()
+{
 }
 
-void BIGFileSystem::update() {
+void BIGFileSystem::update()
+{
 }
 
-void BIGFileSystem::postProcessLoad() {
+void BIGFileSystem::postProcessLoad()
+{
 }
 
-ArchiveFile * BIGFileSystem::openArchiveFile(const Char *filename) {
-	File *fp = TheLocalFileSystem->openFile(filename, File::READ | File::BINARY);
+ArchiveFile* BIGFileSystem::openArchiveFile(const Char* filename)
+{
+	File* fp = TheLocalFileSystem->openFile(filename, File::READ | File::BINARY);
 	AsciiString archiveFileName;
 	archiveFileName = filename;
 	archiveFileName.toLower();
@@ -150,14 +164,16 @@ ArchiveFile * BIGFileSystem::openArchiveFile(const Char *filename) {
 
 	DEBUG_LOG(("BIGFileSystem::openArchiveFile - opening BIG file %s", filename));
 
-	if (fp == nullptr) {
+	if (fp == nullptr)
+	{
 		DEBUG_CRASH(("Could not open archive file %s for parsing", filename));
 		return nullptr;
 	}
 
 	AsciiString asciibuf;
 	char buffer[_MAX_PATH];
-	if (fp->read(&header, sizeof(header)) != sizeof(header) || memcmp(header.identifier, BIGFileIdentifier, sizeof(BIGFileIdentifier)) != 0) {
+	if (fp->read(&header, sizeof(header)) != sizeof(header) || memcmp(header.identifier, BIGFileIdentifier, sizeof(BIGFileIdentifier)) != 0)
+	{
 		DEBUG_CRASH(("Error reading BIG file header in file %s", filename));
 		fp->close();
 		fp = nullptr;
@@ -169,23 +185,25 @@ ArchiveFile * BIGFileSystem::openArchiveFile(const Char *filename) {
 
 	DEBUG_LOG(("BIGFileSystem::openArchiveFile - size of archive file is %u bytes", archiveFileSize));
 
-//	char t;
+	//	char t;
 
 	DEBUG_LOG(("BIGFileSystem::openArchiveFile - %u are contained in archive", numLittleFiles));
-//	for (Int i = 0; i < 2; ++i) {
-//		t = buffer[i];
-//		buffer[i] = buffer[(4-i)-1];
-//		buffer[(4-i)-1] = t;
-//	}
+	//	for (Int i = 0; i < 2; ++i) {
+	//		t = buffer[i];
+	//		buffer[i] = buffer[(4-i)-1];
+	//		buffer[(4-i)-1] = t;
+	//	}
 
 	// read in each directory listing.
 	ArchivedFileInfo fileInfo;
-	ArchiveFile *archiveFile = NEW ArchiveFile(filename, AsciiString::TheEmptyString);
+	ArchiveFile* archiveFile = NEW ArchiveFile(filename, AsciiString::TheEmptyString);
 
 	Bool corrupt = FALSE;
-	for (UnsignedInt i = 0; i < numLittleFiles; ++i) {
+	for (UnsignedInt i = 0; i < numLittleFiles; ++i)
+	{
 		BIGFileEntryHeader entry;
-		if (fp->read(&entry, sizeof(entry)) != sizeof(entry)) {
+		if (fp->read(&entry, sizeof(entry)) != sizeof(entry))
+		{
 			corrupt = TRUE;
 			break;
 		}
@@ -196,12 +214,13 @@ ArchiveFile * BIGFileSystem::openArchiveFile(const Char *filename) {
 
 		// read in the path name of the file.
 		const Int pathIndex = readNullTerminatedString(fp, buffer, sizeof(buffer));
-		if (pathIndex < 0) {
+		if (pathIndex < 0)
+		{
 			corrupt = TRUE;
 			break;
 		}
 
-		char *leafName = getFileName(buffer);
+		char* leafName = getFileName(buffer);
 
 		fileInfo.m_filename = leafName;
 		fileInfo.m_filename.toLower();
@@ -213,12 +232,13 @@ ArchiveFile * BIGFileSystem::openArchiveFile(const Char *filename) {
 		AsciiString debugpath;
 		debugpath = path;
 		debugpath.concat(fileInfo.m_filename);
-//		DEBUG_LOG(("BIGFileSystem::openArchiveFile - adding file %s to archive file %s, file number %d", debugpath.str(), fileInfo.m_archiveFilename.str(), i));
+		//		DEBUG_LOG(("BIGFileSystem::openArchiveFile - adding file %s to archive file %s, file number %d", debugpath.str(), fileInfo.m_archiveFilename.str(), i));
 
 		archiveFile->addFile(path, &fileInfo);
 	}
 
-	if (corrupt) {
+	if (corrupt)
+	{
 		DEBUG_CRASH(("Truncated or corrupt directory in BIG file %s", filename));
 		delete archiveFile;
 		fp->close();
@@ -233,14 +253,17 @@ ArchiveFile * BIGFileSystem::openArchiveFile(const Char *filename) {
 	return archiveFile;
 }
 
-void BIGFileSystem::closeArchiveFile(const Char *filename) {
+void BIGFileSystem::closeArchiveFile(const Char* filename)
+{
 	// Need to close the specified big file
-	ArchiveFileMap::iterator it =  m_archiveFileMap.find(filename);
-	if (it == m_archiveFileMap.end()) {
+	ArchiveFileMap::iterator it = m_archiveFileMap.find(filename);
+	if (it == m_archiveFileMap.end())
+	{
 		return;
 	}
 
-	if (stricmp(filename, MUSIC_BIG) == 0) {
+	if (stricmp(filename, MUSIC_BIG) == 0)
+	{
 		// Stop the current audio
 		TheAudio->stopAudio(AudioAffect_Music);
 
@@ -254,10 +277,12 @@ void BIGFileSystem::closeArchiveFile(const Char *filename) {
 	m_archiveFileMap.erase(it);
 }
 
-void BIGFileSystem::closeAllArchiveFiles() {
+void BIGFileSystem::closeAllArchiveFiles()
+{
 }
 
-void BIGFileSystem::closeAllFiles() {
+void BIGFileSystem::closeAllFiles()
+{
 }
 
 Bool BIGFileSystem::loadArchiveFile(const AsciiString& filename)
@@ -283,18 +308,19 @@ Bool BIGFileSystem::loadArchiveFile(const AsciiString& filename)
 
 Bool BIGFileSystem::loadArchiveFilesFromDirectory(AsciiString dir, AsciiString fileMask)
 {
-
 	FilenameList filenameList;
 	TheLocalFileSystem->getFileListInDirectory(dir, "", fileMask, filenameList, TRUE);
 
 	Bool actuallyAdded = FALSE;
 	FilenameListIter it = filenameList.begin();
-	while (it != filenameList.end()) {
+	while (it != filenameList.end())
+	{
 #if RTS_ZEROHOUR
 		// TheSuperHackers @bugfix bobtista 18/11/2025 Skip duplicate INIZH.big in Data\INI to prevent CRC mismatches.
 		// English, Chinese, and Korean SKUs shipped with two INIZH.big files (one in Run directory, one in Run\Data\INI).
 		// The DeleteFile cleanup doesn't work on EA App/Origin installs because the folder is not writable, so we skip loading it instead.
-		if (it->endsWithNoCase("Data\\INI\\INIZH.big") || it->endsWithNoCase("Data/INI/INIZH.big")) {
+		if (it->endsWithNoCase("Data\\INI\\INIZH.big") || it->endsWithNoCase("Data/INI/INIZH.big"))
+		{
 			it++;
 			continue;
 		}

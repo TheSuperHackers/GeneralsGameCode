@@ -39,190 +39,233 @@
 #include "wwmath.h"
 #include <math.h>
 
-
 /*
 ** 2-Dimensional Vectors
 */
 
 class Vector2
 {
-
 public:
-
-	union {
-		float	X;
+	union
+	{
+		float X;
 		float U;
 	};
 
-	union {
-		float	Y;
+	union
+	{
+		float Y;
 		float V;
 	};
 
 	// Constructors
 	WWINLINE Vector2() {};
-	WWINLINE Vector2(const Vector2 & v) { X = v.X; Y = v.Y; }
-	WWINLINE Vector2(float x, float y) { X = x; Y = y; }
-	WWINLINE Vector2(const float vector[2]) { X = vector[0]; Y = vector[1]; }
-
+	WWINLINE Vector2(const Vector2& v)
+	{
+		X = v.X;
+		Y = v.Y;
+	}
+	WWINLINE Vector2(float x, float y)
+	{
+		X = x;
+		Y = y;
+	}
+	WWINLINE Vector2(const float vector[2])
+	{
+		X = vector[0];
+		Y = vector[1];
+	}
 
 	// Assignment
-	WWINLINE Vector2 & operator = (const Vector2 & v) { X = v[0]; Y = v[1]; return *this; }
-	WWINLINE void	Set(float x, float y) { X = x; Y = y; }
-	WWINLINE void	Set(const Vector2 & v) { X = v.X; Y = v.Y; }
+	WWINLINE Vector2& operator=(const Vector2& v)
+	{
+		X = v[0];
+		Y = v[1];
+		return *this;
+	}
+	WWINLINE void Set(float x, float y)
+	{
+		X = x;
+		Y = y;
+	}
+	WWINLINE void Set(const Vector2& v)
+	{
+		X = v.X;
+		Y = v.Y;
+	}
 
 	// Array access
-	WWINLINE float &	operator [](int i) { return (&X)[i]; }
-	WWINLINE const float &  operator [](int i) const { return (&X)[i]; }
+	WWINLINE float& operator[](int i) { return (&X)[i]; }
+	WWINLINE const float& operator[](int i) const { return (&X)[i]; }
 
 	// normalize, compute length
-	WWINLINE void	Normalize();
+	WWINLINE void Normalize();
 	WWINLINE float Length() const;
 	WWINLINE float Length2() const;
 
 	// unary operators
-	WWINLINE Vector2 operator-() const { return Vector2(-X,-Y); }
+	WWINLINE Vector2 operator-() const { return Vector2(-X, -Y); }
 	WWINLINE Vector2 operator+() const { return *this; }
 
-	WWINLINE Vector2 & operator += (const Vector2 & v) { X += v.X; Y += v.Y; return *this; }
-	WWINLINE Vector2 & operator -= (const Vector2 & v) { X -= v.X; Y -= v.Y; return *this; }
-	WWINLINE Vector2 & operator *= (float k) { X = (float)(X*k); Y=(float)(Y*k); return *this; }
-	WWINLINE Vector2 & operator /= (float k) { k=1.0f/k; X*=k; Y*=k; return *this; }
+	WWINLINE Vector2& operator+=(const Vector2& v)
+	{
+		X += v.X;
+		Y += v.Y;
+		return *this;
+	}
+	WWINLINE Vector2& operator-=(const Vector2& v)
+	{
+		X -= v.X;
+		Y -= v.Y;
+		return *this;
+	}
+	WWINLINE Vector2& operator*=(float k)
+	{
+		X = (float)(X * k);
+		Y = (float)(Y * k);
+		return *this;
+	}
+	WWINLINE Vector2& operator/=(float k)
+	{
+		k = 1.0f / k;
+		X *= k;
+		Y *= k;
+		return *this;
+	}
 
 	// scalar multiplication, division
-	WWINLINE friend Vector2 operator * (const Vector2 &a,float k);
-	WWINLINE friend Vector2 operator * (float k,const Vector2 &a);
- 	WWINLINE friend Vector2 operator / (const Vector2 &a,float k);
+	WWINLINE friend Vector2 operator*(const Vector2& a, float k);
+	WWINLINE friend Vector2 operator*(float k, const Vector2& a);
+	WWINLINE friend Vector2 operator/(const Vector2& a, float k);
 
 	// vector addition,subtraction
-	WWINLINE friend Vector2 operator + (const Vector2 &a,const Vector2 &b);
-	WWINLINE friend Vector2 operator - (const Vector2 &a,const Vector2 &b);
+	WWINLINE friend Vector2 operator+(const Vector2& a, const Vector2& b);
+	WWINLINE friend Vector2 operator-(const Vector2& a, const Vector2& b);
 
 	// dot product / inner product
-	WWINLINE friend float operator * (const Vector2 &a,const Vector2 &b);
-	static WWINLINE float Dot_Product(const Vector2 &a,const Vector2 &b);
+	WWINLINE friend float operator*(const Vector2& a, const Vector2& b);
+	static WWINLINE float Dot_Product(const Vector2& a, const Vector2& b);
 
 	// dot product between a and perpendicular vector to b
-	static float Perp_Dot_Product(const Vector2 &a,const Vector2 &b);
+	static float Perp_Dot_Product(const Vector2& a, const Vector2& b);
 
 	// Equality operators
-	friend bool operator == (const Vector2 &a,const Vector2 &b);
-	friend bool operator != (const Vector2 &a,const Vector2 &b);
-   WWINLINE friend bool Equal_Within_Epsilon(const Vector2 &a,const Vector2 &b,float epsilon);
+	friend bool operator==(const Vector2& a, const Vector2& b);
+	friend bool operator!=(const Vector2& a, const Vector2& b);
+	WWINLINE friend bool Equal_Within_Epsilon(const Vector2& a, const Vector2& b, float epsilon);
 
 	// Rotation
 	WWINLINE void Rotate(float theta);
 	WWINLINE void Rotate(float s, float c);
-	WWINLINE bool Rotate_Towards_Vector(Vector2 &target, float max_theta, bool & positive_turn);
-	WWINLINE bool Rotate_Towards_Vector(Vector2 &target, float max_s, float max_c, bool & positive_turn);
+	WWINLINE bool Rotate_Towards_Vector(Vector2& target, float max_theta, bool& positive_turn);
+	WWINLINE bool Rotate_Towards_Vector(Vector2& target, float max_s, float max_c, bool& positive_turn);
 
 	// verify that none of the members of this vector are invalid floats
 	WWINLINE bool Is_Valid() const;
 
 	// make this vector the min or max of itself and the passed vector
-	WWINLINE void Update_Min (const Vector2 & a);
-	WWINLINE void Update_Max (const Vector2 & a);
-	WWINLINE void Scale (float a, float b);
-	WWINLINE void Scale (const Vector2 & a);
+	WWINLINE void Update_Min(const Vector2& a);
+	WWINLINE void Update_Max(const Vector2& a);
+	WWINLINE void Scale(float a, float b);
+	WWINLINE void Scale(const Vector2& a);
 
-	static WWINLINE float Distance(const Vector2 &p1, const Vector2 &p2);
-	static WWINLINE float Quick_Distance(const Vector2 &p1, const Vector2 &p2);
+	static WWINLINE float Distance(const Vector2& p1, const Vector2& p2);
+	static WWINLINE float Quick_Distance(const Vector2& p1, const Vector2& p2);
 
 	// interpolate between two Vector2's
-	static void Lerp(const Vector2 & a,const Vector2 & b,float t,Vector2 * set_result);
+	static void Lerp(const Vector2& a, const Vector2& b, float t, Vector2* set_result);
 };
 
-
-WWINLINE Vector2 operator * (const Vector2 &a,float k)
+WWINLINE Vector2 operator*(const Vector2& a, float k)
 {
 	float a0k(a[0] * k);
 	float a1k(a[1] * k);
-	return Vector2(a0k,a1k);
+	return Vector2(a0k, a1k);
 }
 
-WWINLINE Vector2 operator * (float k, const Vector2 &a)
+WWINLINE Vector2 operator*(float k, const Vector2& a)
 {
 	float a0k(a[0] * k);
 	float a1k(a[1] * k);
-	return Vector2(a0k,a1k);
+	return Vector2(a0k, a1k);
 }
 
-WWINLINE Vector2 operator / (const Vector2 &a,float k)
+WWINLINE Vector2 operator/(const Vector2& a, float k)
 {
-	float ook=1.0f/k;
+	float ook = 1.0f / k;
 	float a0ook(a[0] * ook);
 	float a1ook(a[1] * ook);
-	return Vector2(a0ook,a1ook);
+	return Vector2(a0ook, a1ook);
 }
 
-WWINLINE Vector2 operator + (const Vector2 &a,const Vector2 &b)
+WWINLINE Vector2 operator+(const Vector2& a, const Vector2& b)
 {
 	return Vector2(
-							a.X + b.X,
-							a.Y + b.Y
-						);
+		a.X + b.X,
+		a.Y + b.Y);
 }
 
-WWINLINE Vector2 operator - (const Vector2 &a,const Vector2 &b)
+WWINLINE Vector2 operator-(const Vector2& a, const Vector2& b)
 {
 	return Vector2(
-							a.X - b.X,
-							a.Y - b.Y
-						);
+		a.X - b.X,
+		a.Y - b.Y);
 }
 
-WWINLINE float operator * (const Vector2 &a,const Vector2 &b)
+WWINLINE float operator*(const Vector2& a, const Vector2& b)
 {
-	return	a.X*b.X + a.Y*b.Y;
+	return a.X * b.X + a.Y * b.Y;
 }
 
-WWINLINE float Vector2::Dot_Product(const Vector2 &a,const Vector2 &b)
+WWINLINE float Vector2::Dot_Product(const Vector2& a, const Vector2& b)
 {
-	return a*b;
+	return a * b;
 }
 
-WWINLINE float Vector2::Perp_Dot_Product(const Vector2 &a,const Vector2 &b)
+WWINLINE float Vector2::Perp_Dot_Product(const Vector2& a, const Vector2& b)
 {
 	return a.X * -b.Y + a.Y * b.X;
 }
 
-WWINLINE bool operator == (const Vector2 &a,const Vector2 &b)
+WWINLINE bool operator==(const Vector2& a, const Vector2& b)
 {
 	bool a0b0(a[0] == b[0]);
 	bool a1b1(a[1] == b[1]);
-	return ( a0b0 & a1b1);
+	return (a0b0 & a1b1);
 }
 
-WWINLINE bool operator != (const Vector2 &a,const Vector2 &b)
+WWINLINE bool operator!=(const Vector2& a, const Vector2& b)
 {
 	bool a0b0(a[0] != b[0]);
 	bool a1b1(a[1] != b[1]);
-	return ( a0b0 | a1b1);
+	return (a0b0 | a1b1);
 }
 
-WWINLINE bool Equal_Within_Epsilon(const Vector2 &a,const Vector2 &b,float epsilon)
+WWINLINE bool Equal_Within_Epsilon(const Vector2& a, const Vector2& b, float epsilon)
 {
-   return( (WWMath::Fabsf_Legacy(a.X - b.X) < epsilon) && (WWMath::Fabsf_Legacy(a.Y - b.Y) < epsilon) );
+	return ((WWMath::Fabsf_Legacy(a.X - b.X) < epsilon) && (WWMath::Fabsf_Legacy(a.Y - b.Y) < epsilon));
 }
 
 WWINLINE void Vector2::Normalize()
 {
 	float len2 = Length2();
-	if (len2 != 0.0f) {
+	if (len2 != 0.0f)
+	{
 		float oolen = WWMath::Inv_Sqrt_Legacy(len2);
 		X *= oolen;
 		Y *= oolen;
 	}
 }
 
-WWINLINE Vector2 Normalize(const Vector2 & vec)
+WWINLINE Vector2 Normalize(const Vector2& vec)
 {
 	float len2 = vec.Length2();
-	if (len2 != 0.0f) {
+	if (len2 != 0.0f)
+	{
 		float oolen = WWMath::Inv_Sqrt_Legacy(len2);
 		return vec / oolen;
 	}
-	return Vector2(0.0f,0.0f);
+	return Vector2(0.0f, 0.0f);
 }
 
 WWINLINE float Vector2::Length() const
@@ -233,7 +276,7 @@ WWINLINE float Vector2::Length() const
 // Returns the square of the length of the vector.
 WWINLINE float Vector2::Length2() const
 {
-	return (X*X + Y*Y);
+	return (X * X + Y * Y);
 }
 
 WWINLINE void Vector2::Rotate(float theta)
@@ -251,27 +294,33 @@ WWINLINE void Vector2::Rotate(float s, float c)
 
 // Stops on reaching the target vector and then returns true.
 // WARNING: This function assumes both vectors are normalized!
-WWINLINE bool Vector2::Rotate_Towards_Vector(Vector2 &target, float max_theta, bool & positive_turn)
+WWINLINE bool Vector2::Rotate_Towards_Vector(Vector2& target, float max_theta, bool& positive_turn)
 {
 	return Rotate_Towards_Vector(target, WWMath::Sinf_Legacy(max_theta), WWMath::Cosf_Legacy(max_theta), positive_turn);
 }
 
 // Stops on reaching the target vector and then returns true.
 // WARNING: This function assumes both vectors are normalized!
-WWINLINE bool Vector2::Rotate_Towards_Vector(Vector2 &target, float max_s, float max_c, bool & positive_turn)
+WWINLINE bool Vector2::Rotate_Towards_Vector(Vector2& target, float max_s, float max_c, bool& positive_turn)
 {
 	bool return_value = false;
 
 	positive_turn = Vector2::Perp_Dot_Product(target, *this) > 0.0f;
 
-	if (Vector2::Dot_Product(*this, target) >= max_c) {
+	if (Vector2::Dot_Product(*this, target) >= max_c)
+	{
 		Set(target);
 		return_value = true;
-	} else {
+	}
+	else
+	{
 		// Determine turn direction and rotate accordingly.
-		if (positive_turn) {
+		if (positive_turn)
+		{
 			Rotate(max_s, max_c);
-		} else {
+		}
+		else
+		{
 			Rotate(-max_s, max_c);
 		}
 	}
@@ -279,49 +328,47 @@ WWINLINE bool Vector2::Rotate_Towards_Vector(Vector2 &target, float max_s, float
 	return return_value;
 }
 
-WWINLINE void Swap(Vector2 & a,Vector2 & b)
+WWINLINE void Swap(Vector2& a, Vector2& b)
 {
 	Vector2 tmp(a);
 	a = b;
 	b = tmp;
 }
 
-
 WWINLINE bool Vector2::Is_Valid() const
 {
 	return (WWMath::Is_Valid_Float(X) && WWMath::Is_Valid_Float(Y));
 }
 
-
 // Set each component of the vector to the min of this and a.
-WWINLINE void Vector2::Update_Min (const Vector2 & a)
+WWINLINE void Vector2::Update_Min(const Vector2& a)
 {
-	if (a.X < X) X = a.X;
-	if (a.Y < Y) Y = a.Y;
+	if (a.X < X)
+		X = a.X;
+	if (a.Y < Y)
+		Y = a.Y;
 }
-
 
 // Set each component of the vector to the max of this and a.
-WWINLINE void Vector2::Update_Max (const Vector2 & a)
+WWINLINE void Vector2::Update_Max(const Vector2& a)
 {
-	if (a.X > X) X = a.X;
-	if (a.Y > Y) Y = a.Y;
+	if (a.X > X)
+		X = a.X;
+	if (a.Y > Y)
+		Y = a.Y;
 }
 
-
-WWINLINE void Vector2::Scale (float a, float b)
+WWINLINE void Vector2::Scale(float a, float b)
 {
 	X *= a;
 	Y *= b;
 }
 
-
-WWINLINE void Vector2::Scale (const Vector2 & a)
+WWINLINE void Vector2::Scale(const Vector2& a)
 {
 	X *= a.X;
 	Y *= a.Y;
 }
-
 
 // Fast but inaccurate 2D distance calculation.
 WWINLINE float Quick_Distance(float x1, float y1, float x2, float y2)
@@ -343,14 +390,13 @@ WWINLINE float Quick_Distance(float x1, float y1, float x2, float y2)
 	}
 }
 
-WWINLINE float Vector2::Quick_Distance(const Vector2 &a, const Vector2 &b)
+WWINLINE float Vector2::Quick_Distance(const Vector2& a, const Vector2& b)
 {
 	return ::Quick_Distance(a.X, a.Y, b.X, b.Y);
 }
 
-
 // Accurate distance 2D calculation.
-WWINLINE float Vector2::Distance(const Vector2 &a, const Vector2 &b)
+WWINLINE float Vector2::Distance(const Vector2& a, const Vector2& b)
 {
 	Vector2 temp;
 	temp = a - b;
@@ -366,10 +412,9 @@ WWINLINE float Distance(float x1, float y1, float x2, float y2)
 	return (WWMath::Sqrt((x_diff * x_diff) + (y_diff * y_diff)));
 }
 
-
-WWINLINE void Vector2::Lerp(const Vector2 & a,const Vector2 & b,float t,Vector2 * set_result)
+WWINLINE void Vector2::Lerp(const Vector2& a, const Vector2& b, float t, Vector2* set_result)
 {
 	assert(set_result != nullptr);
-	set_result->X = (a.X + (b.X - a.X)*t);
-   set_result->Y = (a.Y + (b.Y - a.Y)*t);
+	set_result->X = (a.X + (b.X - a.X) * t);
+	set_result->Y = (a.Y + (b.Y - a.Y) * t);
 }

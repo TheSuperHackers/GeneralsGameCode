@@ -32,43 +32,41 @@
  *                                                                                             *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
-
 #include "layer.h"
 #include "scene.h"
 #include "camera.h"
 
-
-LayerClass::LayerClass() :
-	Scene(nullptr),
-	Camera(nullptr),
-	Clear(false),
-	ClearZ(true),
-	ClearColor(0,0,0)
+LayerClass::LayerClass()
+	: Scene(nullptr)
+	, Camera(nullptr)
+	, Clear(false)
+	, ClearZ(true)
+	, ClearColor(0, 0, 0)
 {
 }
 
-LayerClass::LayerClass(const LayerClass &src) :
-	Scene(src.Get_Scene()),
-	Camera(src.Get_Camera()),
-	Clear(src.Clear),
-	ClearZ(src.ClearZ),
-	ClearColor(src.ClearColor)
+LayerClass::LayerClass(const LayerClass& src)
+	: Scene(src.Get_Scene())
+	, Camera(src.Get_Camera())
+	, Clear(src.Clear)
+	, ClearZ(src.ClearZ)
+	, ClearColor(src.ClearColor)
 {
 }
 
-LayerClass::LayerClass
-(
-		SceneClass * scene,
-		CameraClass * cam,
-		bool clear,
-		bool clearz,
-		const Vector3 & color
-)
+LayerClass::LayerClass(
+	SceneClass* scene,
+	CameraClass* cam,
+	bool clear,
+	bool clearz,
+	const Vector3& color)
 {
-	if (scene) scene->Add_Ref();
+	if (scene)
+		scene->Add_Ref();
 	Scene = scene;
 
-	if (cam) cam->Add_Ref();
+	if (cam)
+		cam->Add_Ref();
 	Camera = cam;
 
 	Clear = clear;
@@ -76,76 +74,76 @@ LayerClass::LayerClass
 	ClearColor = color;
 }
 
-
 LayerClass::~LayerClass()
 {
-	if (Scene) {
+	if (Scene)
+	{
 		Scene->Release_Ref();
-		Scene=nullptr;
+		Scene = nullptr;
 	}
-	if (Camera) {
+	if (Camera)
+	{
 		Camera->Release_Ref();
-		Camera=nullptr;
+		Camera = nullptr;
 	}
 }
 
-
-void LayerClass::Set_Scene(SceneClass * scene)
+void LayerClass::Set_Scene(SceneClass* scene)
 {
-	if (Scene) {
+	if (Scene)
+	{
 		Scene->Release_Ref();
 	}
 	Scene = scene;
-	if (Scene) {
+	if (Scene)
+	{
 		Scene->Add_Ref();
 	}
 }
 
-
-SceneClass * LayerClass::Get_Scene() const
+SceneClass* LayerClass::Get_Scene() const
 {
-	if (Scene) {
+	if (Scene)
+	{
 		Scene->Add_Ref();
 	}
 	return Scene;
 }
 
-
-SceneClass * LayerClass::Peek_Scene() const
+SceneClass* LayerClass::Peek_Scene() const
 {
 	return Scene;
 }
 
-
-void LayerClass::Set_Camera(CameraClass * cam)
+void LayerClass::Set_Camera(CameraClass* cam)
 {
-	if (Camera) {
+	if (Camera)
+	{
 		Camera->Release_Ref();
 	}
 	Camera = cam;
-	if (Camera) {
+	if (Camera)
+	{
 		Camera->Add_Ref();
 	}
 }
 
-
-CameraClass * LayerClass::Get_Camera() const
+CameraClass* LayerClass::Get_Camera() const
 {
-	if (Camera) {
+	if (Camera)
+	{
 		Camera->Add_Ref();
 	}
 	return Camera;
 }
 
-
-CameraClass * LayerClass::Peek_Camera() const
+CameraClass* LayerClass::Peek_Camera() const
 {
 	return Camera;
 }
-
 
 // Kinda like an assignment operator.
-void LayerClass::Set(const LayerClass & layer)
+void LayerClass::Set(const LayerClass& layer)
 {
 	Set_Camera(layer.Peek_Camera());
 	Set_Scene(layer.Peek_Scene());

@@ -31,27 +31,24 @@
 /////////////////////////////////////////////////////////////////////////////
 // AddPlayerDialog dialog
 
-
 AddPlayerDialog::AddPlayerDialog(AsciiString side, CWnd* pParent /*=nullptr*/)
 	: CDialog(AddPlayerDialog::IDD, pParent)
 {
 	//{{AFX_DATA_INIT(AddPlayerDialog)
-		// NOTE: the ClassWizard will add member initialization here
+	// NOTE: the ClassWizard will add member initialization here
 	//}}AFX_DATA_INIT
 
 	m_side = side;
 	m_addedSide.clear();
 }
 
-
 void AddPlayerDialog::DoDataExchange(CDataExchange* pDX)
 {
 	CDialog::DoDataExchange(pDX);
 	//{{AFX_DATA_MAP(AddPlayerDialog)
-		// NOTE: the ClassWizard will add DDX and DDV calls here
+	// NOTE: the ClassWizard will add DDX and DDV calls here
 	//}}AFX_DATA_MAP
 }
-
 
 BEGIN_MESSAGE_MAP(AddPlayerDialog, CDialog)
 	//{{AFX_MSG_MAP(AddPlayerDialog)
@@ -64,16 +61,19 @@ END_MESSAGE_MAP()
 
 void AddPlayerDialog::OnOK()
 {
-	CComboBox *faction = (CComboBox*)GetDlgItem(IDC_COMBO1);
+	CComboBox* faction = (CComboBox*)GetDlgItem(IDC_COMBO1);
 
 	if (faction)
 	{
 		// get the text out of the combo. If it is user-typed, sel will be -1, otherwise it will be >=0
 		CString theText;
 		Int sel = faction->GetCurSel();
-		if (sel >= 0) {
+		if (sel >= 0)
+		{
 			faction->GetLBText(sel, theText);
-		} else {
+		}
+		else
+		{
 			faction->GetWindowText(theText);
 		}
 
@@ -85,12 +85,12 @@ void AddPlayerDialog::OnOK()
 			newSides.addPlayerByTemplate(m_addedSide);
 			Bool modified = newSides.validateSides();
 			(void)modified;
-			DEBUG_ASSERTLOG(!modified,("had to clean up sides in AddPlayerDialog::OnOK"));
+			DEBUG_ASSERTLOG(!modified, ("had to clean up sides in AddPlayerDialog::OnOK"));
 
 			CWorldBuilderDoc* pDoc = CWorldBuilderDoc::GetActiveDoc();
-			SidesListUndoable *pUndo = new SidesListUndoable(newSides, pDoc);
+			SidesListUndoable* pUndo = new SidesListUndoable(newSides, pDoc);
 			pDoc->AddAndDoUndoable(pUndo);
-			REF_PTR_RELEASE(pUndo); // belongs to pDoc now.
+			REF_PTR_RELEASE(pUndo);    // belongs to pDoc now.
 		}
 	}
 
@@ -107,7 +107,7 @@ BOOL AddPlayerDialog::OnInitDialog()
 {
 	CDialog::OnInitDialog();
 
-	CComboBox *factions = (CComboBox*)GetDlgItem(IDC_COMBO1);
+	CComboBox* factions = (CComboBox*)GetDlgItem(IDC_COMBO1);
 	factions->ResetContent();
 	if (ThePlayerTemplateStore)
 	{
@@ -128,5 +128,4 @@ BOOL AddPlayerDialog::OnInitDialog()
 void AddPlayerDialog::OnEditchangeCombo1()
 {
 	// TODO: Add your control notification handler code here
-
 }

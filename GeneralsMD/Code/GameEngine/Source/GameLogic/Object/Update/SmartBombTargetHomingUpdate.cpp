@@ -39,11 +39,12 @@
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-SmartBombTargetHomingUpdate::SmartBombTargetHomingUpdate( Thing *thing, const ModuleData* moduleData ) : UpdateModule( thing, moduleData )
+SmartBombTargetHomingUpdate::SmartBombTargetHomingUpdate(Thing* thing, const ModuleData* moduleData)
+	: UpdateModule(thing, moduleData)
 {
-  m_targetReceived = FALSE;
-  m_target.zero();
-	setWakeFrame( getObject(), UPDATE_SLEEP_NONE );
+	m_targetReceived = FALSE;
+	m_target.zero();
+	setWakeFrame(getObject(), UPDATE_SLEEP_NONE);
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -51,95 +52,82 @@ SmartBombTargetHomingUpdate::SmartBombTargetHomingUpdate( Thing *thing, const Mo
 SmartBombTargetHomingUpdate::~SmartBombTargetHomingUpdate()
 {
 }
-//#define CRISS_CROSS_GEOMETRY
-
+// #define CRISS_CROSS_GEOMETRY
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
-void SmartBombTargetHomingUpdate::SetTargetPosition( const Coord3D& target )
+void SmartBombTargetHomingUpdate::SetTargetPosition(const Coord3D& target)
 {
+	// Ensure that we have been passed a real-world location
+	DEBUG_ASSERTCRASH(target.length() > 0.0f, ("SmartBombTargetHomingUpdate::SetTargetPosition() received a zero coord"));
+	if (!(target.length() > 0.0f))
+		return;
 
-  // Ensure that we have been passed a real-world location
-  DEBUG_ASSERTCRASH( target.length() > 0.0f, ("SmartBombTargetHomingUpdate::SetTargetPosition() received a zero coord") );
-  if ( ! (target.length() > 0.0f) )
-    return;
+	m_target.x = target.x;
+	m_target.y = target.y;
+	m_target.z = target.z;
 
-  m_target.x = target.x;
-  m_target.y = target.y;
-  m_target.z = target.z;
-
-  m_targetReceived = TRUE;
-
+	m_targetReceived = TRUE;
 }
-
 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 UpdateSleepTime SmartBombTargetHomingUpdate::update()
 {
-
-  if ( ! m_targetReceived )
-    return UPDATE_SLEEP_NONE;
+	if (!m_targetReceived)
+		return UPDATE_SLEEP_NONE;
 
 	const SmartBombTargetHomingUpdateModuleData* d = getSmartBombTargetHomingUpdateModuleData();
-  if ( ! d )
-    return UPDATE_SLEEP_NONE;
+	if (!d)
+		return UPDATE_SLEEP_NONE;
 
-  Object *self = getObject();
-  if ( ! self )
-    return UPDATE_SLEEP_NONE;
+	Object* self = getObject();
+	if (!self)
+		return UPDATE_SLEEP_NONE;
 
+	if (!self->isSignificantlyAboveTerrain())
+		return UPDATE_SLEEP_NONE;
 
-  if ( ! self->isSignificantlyAboveTerrain() )
-    return UPDATE_SLEEP_NONE;
+	const Coord3D* currentPos = self->getPosition();
 
-  const Coord3D *currentPos = self->getPosition();
+	Coord3D pos;
+	pos.zero();
 
-  Coord3D pos;
-  pos.zero();
+	Real statusCoeff = std::max(std::min(d->m_courseCorrectionScalar, 1.0f), 0.0f);
+	Real targetCoeff = 1.0f - statusCoeff;
 
-  Real statusCoeff = std::max(std::min(d->m_courseCorrectionScalar, 1.0f), 0.0f);
-  Real targetCoeff = 1.0f - statusCoeff;
+	pos.x = m_target.x * targetCoeff + currentPos->x * statusCoeff;
+	pos.y = m_target.y * targetCoeff + currentPos->y * statusCoeff;
+	pos.z = currentPos->z;
 
+	self->setPosition(&pos);
 
-  pos.x = m_target.x * targetCoeff + currentPos->x * statusCoeff;
-  pos.y = m_target.y * targetCoeff + currentPos->y * statusCoeff;
-  pos.z = currentPos->z;
-
-  self->setPosition( &pos );
-
-  return UPDATE_SLEEP_NONE;
-
+	return UPDATE_SLEEP_NONE;
 }
 
 // ------------------------------------------------------------------------------------------------
 /** CRC */
 // ------------------------------------------------------------------------------------------------
-void SmartBombTargetHomingUpdate::crc( Xfer *xfer )
+void SmartBombTargetHomingUpdate::crc(Xfer* xfer)
 {
-
 	// extend base class
-	UpdateModule::crc( xfer );
-
+	UpdateModule::crc(xfer);
 }
 
 // ------------------------------------------------------------------------------------------------
 /** Xfer method
-	* Version Info:
-	* 1: Initial version */
+ * Version Info:
+ * 1: Initial version */
 // ------------------------------------------------------------------------------------------------
-void SmartBombTargetHomingUpdate::xfer( Xfer *xfer )
+void SmartBombTargetHomingUpdate::xfer(Xfer* xfer)
 {
-
 	// version
 	XferVersion currentVersion = 1;
 	XferVersion version = currentVersion;
-	xfer->xferVersion( &version, currentVersion );
+	xfer->xferVersion(&version, currentVersion);
 
 	// extend base class
-	UpdateModule::xfer( xfer );
-
-
+	UpdateModule::xfer(xfer);
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -147,8 +135,6 @@ void SmartBombTargetHomingUpdate::xfer( Xfer *xfer )
 // ------------------------------------------------------------------------------------------------
 void SmartBombTargetHomingUpdate::loadPostProcess()
 {
-
 	// extend base class
 	UpdateModule::loadPostProcess();
-
 }

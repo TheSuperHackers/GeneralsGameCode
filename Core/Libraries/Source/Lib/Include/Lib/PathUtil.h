@@ -32,7 +32,8 @@ inline Char getNativePathSeparator()
 }
 
 // Returns true for a separator the host platform uses to open files.
-template <typename T> Bool isFileSystemPathSeparator(T ch)
+template <typename T>
+Bool isFileSystemPathSeparator(T ch)
 {
 #ifdef _WIN32
 	return ch == '\\' || ch == '/';
@@ -42,13 +43,15 @@ template <typename T> Bool isFileSystemPathSeparator(T ch)
 }
 
 // Returns true for either separator. Game data paths carry '\\' on every platform.
-template <typename T> Bool isPathSeparator(T ch)
+template <typename T>
+Bool isPathSeparator(T ch)
 {
 	return ch == '/' || ch == '\\';
 }
 
 // Returns whether the given path is an absolute file path.
-template <typename T> Bool isAbsolutePath(const T* path)
+template <typename T>
+Bool isAbsolutePath(const T* path)
 {
 	if (path == nullptr)
 	{
@@ -75,7 +78,8 @@ template <typename T> Bool isAbsolutePath(const T* path)
 }
 
 // Returns a pointer to the first path separator of the given path.
-template <typename T> T* getFirstPathSeparator(T* path)
+template <typename T>
+T* getFirstPathSeparator(T* path)
 {
 	for (; *path; ++path)
 	{
@@ -98,7 +102,8 @@ inline void normalizePathSeparators(char* output, const char* path)
 }
 
 // Returns a pointer to the last path separator of the given path.
-template <typename T> T* getLastPathSeparator(T* path)
+template <typename T>
+T* getLastPathSeparator(T* path)
 {
 	T* last = nullptr;
 	for (; *path; ++path)
@@ -110,14 +115,16 @@ template <typename T> T* getLastPathSeparator(T* path)
 }
 
 // Returns the file name after the last path separator or the whole path as is if none was found.
-template <typename T> T* getFileName(T* path)
+template <typename T>
+T* getFileName(T* path)
 {
 	T* lastSeparator = getLastPathSeparator(path);
 	return lastSeparator ? lastSeparator + 1 : path;
 }
 
 // Returns null when the file name has no extension, ignoring dots in directory names.
-template <typename T> T* getExtension(T* path)
+template <typename T>
+T* getExtension(T* path)
 {
 	T* lastDot = nullptr;
 	for (; *path; ++path)
@@ -138,7 +145,8 @@ struct EnsureTrailingSeparatorInPathResult
 
 // Appends the native path separator unless the path is empty or already ends with a separator.
 // Fails when the buffer has no room for the separator. Returns the resulting path length.
-template <typename T> EnsureTrailingSeparatorInPathResult ensureTrailingSeparatorInPath(T* path, size_t size)
+template <typename T>
+EnsureTrailingSeparatorInPathResult ensureTrailingSeparatorInPath(T* path, size_t size)
 {
 	EnsureTrailingSeparatorInPathResult result;
 	result.ok = true;

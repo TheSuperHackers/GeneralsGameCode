@@ -32,43 +32,42 @@
  *                                                                                             *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
-
-#include	"always.h"
+#include "always.h"
 #include "XPIPE.h"
-#include	<stddef.h>
-
+#include <stddef.h>
 
 //---------------------------------------------------------------------------------------------------------
 // BufferPipe
 //---------------------------------------------------------------------------------------------------------
 
-
 // The buffered pipe is a pipe terminator. That is, the data never flows onto subsequent pipe
 // chains. The data is stored into the buffer previously submitted to the pipe. If the buffer is
 // full, no more data is output to the buffer.
-int BufferPipe::Put(void const * source, int slen)
+int BufferPipe::Put(void const* source, int slen)
 {
 	int total = 0;
 
-	if (Is_Valid() && source != nullptr && slen > 0) {
+	if (Is_Valid() && source != nullptr && slen > 0)
+	{
 		int len = slen;
-		if (BufferPtr.Get_Size() != 0) {
+		if (BufferPtr.Get_Size() != 0)
+		{
 			int theoretical_max = BufferPtr.Get_Size() - Index;
 			len = (slen < theoretical_max) ? slen : theoretical_max;
 		}
 
-		if (len > 0) {
-			memmove(((char *)BufferPtr.Get_Buffer()) + Index, source, len);
+		if (len > 0)
+		{
+			memmove(((char*)BufferPtr.Get_Buffer()) + Index, source, len);
 		}
 
 		Index += len;
-//		Length -= len;
-//		Buffer = ((char *)Buffer) + len;
+		//		Length -= len;
+		//		Buffer = ((char *)Buffer) + len;
 		total += len;
 	}
-	return(total);
+	return (total);
 }
-
 
 //---------------------------------------------------------------------------------------------------------
 // FilePipe
@@ -76,13 +75,13 @@ int BufferPipe::Put(void const * source, int slen)
 
 FilePipe::~FilePipe()
 {
-	if (Valid_File() && HasOpened) {
+	if (Valid_File() && HasOpened)
+	{
 		HasOpened = false;
 		File->Close();
 		File = nullptr;
 	}
 }
-
 
 // This routine is called when there will be no more data sent through the pipe. It is responsible
 // for cleaning up anything it needs to. This is not handled by the destructor, although it serves a
@@ -93,24 +92,26 @@ FilePipe::~FilePipe()
 int FilePipe::End()
 {
 	int total = Pipe::End();
-	if (Valid_File() && HasOpened) {
+	if (Valid_File() && HasOpened)
+	{
 		HasOpened = false;
 		File->Close();
 	}
-	return(total);
+	return (total);
 }
 
-
 // If the file was not already open, this routine will open it for write.
-int FilePipe::Put(void const * source, int slen)
+int FilePipe::Put(void const* source, int slen)
 {
-	if (Valid_File() && source != nullptr && slen > 0) {
-		if (!File->Is_Open()) {
+	if (Valid_File() && source != nullptr && slen > 0)
+	{
+		if (!File->Is_Open())
+		{
 			HasOpened = true;
 			File->Open(FileClass::WRITE);
 		}
 
-		return(File->Write(source, slen));
+		return (File->Write(source, slen));
 	}
-	return(0);
+	return (0);
 }

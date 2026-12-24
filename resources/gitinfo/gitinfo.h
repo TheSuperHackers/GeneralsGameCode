@@ -20,7 +20,8 @@
 #include <time.h>
 
 #ifdef __cplusplus
-extern "C" {
+extern "C"
+{
 #else
 #include <stdbool.h>
 #endif
@@ -36,5 +37,5 @@ extern bool GitHaveInfo;
 extern int GitRevision;
 
 #ifdef __cplusplus
-} // extern "C"
+}    // extern "C"
 #endif

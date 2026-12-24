@@ -42,7 +42,7 @@
 //
 //-----------------------------------------------------------------------------
 
-#include "PreRTS.h"	// This must go first in EVERY cpp file in the GameEngine
+#include "PreRTS.h"    // This must go first in EVERY cpp file in the GameEngine
 
 #include "Common/Handicap.h"
 #include "Common/Player.h"
@@ -69,27 +69,25 @@ void Handicap::readFromDict(const Dict* d)
 	// this isn't very efficient, but is only called at load times,
 	// so it probably doesn't really matter.
 
-	const char* htNames[] =
-	{
+	const char* htNames[] = {
 		"BUILDCOST",
 		"BUILDTIME",
-//		"FIREPOWER",
-//		"ARMOR",
-//		"GROUNDSPEED",
-//		"AIRSPEED",
-//		"INCOME"
+		//		"FIREPOWER",
+		//		"ARMOR",
+		//		"GROUNDSPEED",
+		//		"AIRSPEED",
+		//		"INCOME"
 	};
 	static_assert(ARRAY_SIZE(htNames) == HANDICAP_TYPE_COUNT, "Incorrect array size");
 
-	const char* ttNames[] =
-	{
+	const char* ttNames[] = {
 		"GENERIC",
 		"BUILDINGS",
 	};
 	static_assert(ARRAY_SIZE(ttNames) == THING_TYPE_COUNT, "Incorrect array size");
 
-// no, you should NOT call init() here.
-//init();
+	// no, you should NOT call init() here.
+	// init();
 
 	AsciiString c;
 	for (Int i = 0; i < HANDICAP_TYPE_COUNT; ++i)
@@ -111,7 +109,7 @@ void Handicap::readFromDict(const Dict* d)
 }
 
 //-----------------------------------------------------------------------------
-/*static*/ Handicap::ThingType Handicap::getBestThingType(const ThingTemplate *tmpl)
+/*static*/ Handicap::ThingType Handicap::getBestThingType(const ThingTemplate* tmpl)
 {
 	/// if this ends up being too slow, cache the information in the object
 	if (tmpl->isKindOf(KINDOF_STRUCTURE))
@@ -121,7 +119,7 @@ void Handicap::readFromDict(const Dict* d)
 }
 
 //-----------------------------------------------------------------------------
-Real Handicap::getHandicap(HandicapType ht, const ThingTemplate *tmpl) const
+Real Handicap::getHandicap(HandicapType ht, const ThingTemplate* tmpl) const
 {
 	ThingType tt = getBestThingType(tmpl);
 	return m_handicaps[ht][tt];

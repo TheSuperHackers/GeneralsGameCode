@@ -22,7 +22,6 @@
 //																																						//
 ////////////////////////////////////////////////////////////////////////////////
 
-
 // FILE: PreorderCreate.h /////////////////////////////////////////////////////////////////////////
 // Author: Matthew D. Campbell, December 2002
 // Desc:   When a building is created, set the preorder status if necessary
@@ -37,22 +36,19 @@ class Thing;
 
 //-------------------------------------------------------------------------------------------------
 /** PreorderCreate
-	* TheSuperHackers @info Preorder is no longer supported. This module remains because the game data still uses it. */
+ * TheSuperHackers @info Preorder is no longer supported. This module remains because the game data still uses it. */
 //-------------------------------------------------------------------------------------------------
 class PreorderCreate : public CreateModule
 {
-
-	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE( PreorderCreate, "PreorderCreate" )
-	MAKE_STANDARD_MODULE_MACRO( PreorderCreate )
+	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE(PreorderCreate, "PreorderCreate")
+	MAKE_STANDARD_MODULE_MACRO(PreorderCreate)
 
 public:
-
-	PreorderCreate( Thing *thing, const ModuleData* moduleData );
+	PreorderCreate(Thing* thing, const ModuleData* moduleData);
 	// virtual destructor prototype provided by memory pool declaration
 
 	virtual void onCreate() override;
 	virtual void onBuildComplete() override;
 
 protected:
-
 };

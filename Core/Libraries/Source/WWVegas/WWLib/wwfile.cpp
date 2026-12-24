@@ -39,7 +39,7 @@
 
 #pragma warning(disable : 4514)
 
-int FileClass::Printf(char *str, ...)
+int FileClass::Printf(char* str, ...)
 {
 	char text[PRINTF_BUFFER_SIZE];
 	va_list args;
@@ -49,7 +49,7 @@ int FileClass::Printf(char *str, ...)
 	return Write(text, length);
 }
 
-int FileClass::Printf(char *buffer, int bufferSize, char *str, ...)
+int FileClass::Printf(char* buffer, int bufferSize, char* str, ...)
 {
 	va_list args;
 	va_start(args, str);
@@ -58,19 +58,19 @@ int FileClass::Printf(char *buffer, int bufferSize, char *str, ...)
 	return Write(buffer, length);
 }
 
-int FileClass::Printf_Indented(unsigned depth, char *str, ...)
+int FileClass::Printf_Indented(unsigned depth, char* str, ...)
 {
 	char text[PRINTF_BUFFER_SIZE];
 	va_list args;
 	va_start(args, str);
 
-	if(depth > PRINTF_BUFFER_SIZE)
+	if (depth > PRINTF_BUFFER_SIZE)
 		depth = PRINTF_BUFFER_SIZE;
 
 	memset(text, '\t', depth);
 
 	int length;
-	if(depth < PRINTF_BUFFER_SIZE)
+	if (depth < PRINTF_BUFFER_SIZE)
 		length = vsnprintf(text + depth, PRINTF_BUFFER_SIZE - depth, str, args);
 	else
 		length = PRINTF_BUFFER_SIZE;
@@ -79,4 +79,3 @@ int FileClass::Printf_Indented(unsigned depth, char *str, ...)
 
 	return Write(text, length + depth);
 }
-

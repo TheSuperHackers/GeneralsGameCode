@@ -33,7 +33,6 @@
  *                                                                                             *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
-
 #include <stdio.h>
 #include "max_sdk.h"
 #include "dllmain.h"
@@ -49,35 +48,31 @@
 
 #define DLLEXPORT __declspec(dllexport)
 
-
 /*****************************************************************************
-*	Globals
-*****************************************************************************/
+ *	Globals
+ *****************************************************************************/
 
-HINSTANCE					AppInstance = nullptr;
-static int					ControlsInit = FALSE;
-static W3dClassDesc		W3d_Export_Class_Descriptor;
+HINSTANCE AppInstance = nullptr;
+static int ControlsInit = FALSE;
+static W3dClassDesc W3d_Export_Class_Descriptor;
 
-
-
-BOOL WINAPI DllMain(HINSTANCE	hinstDLL,ULONG /*fdwReason*/,LPVOID /*lpvReserved*/)
+BOOL WINAPI DllMain(HINSTANCE hinstDLL, ULONG /*fdwReason*/, LPVOID /*lpvReserved*/)
 {
 	AppInstance = hinstDLL;
 
-	if ( !ControlsInit )
+	if (!ControlsInit)
 	{
 		ControlsInit = TRUE;
 		InitCustomControls(AppInstance);
 		InitCommonControls();
 	}
 
-	return  TRUE;
+	return TRUE;
 }
 
-
-DLLEXPORT const TCHAR * LibDescription()
+DLLEXPORT const TCHAR* LibDescription()
 {
-	return  Get_String(IDS_LIB_DESCRIPTION);
+	return Get_String(IDS_LIB_DESCRIPTION);
 }
 
 DLLEXPORT int LibNumberClasses()
@@ -85,38 +80,33 @@ DLLEXPORT int LibNumberClasses()
 	return 8;
 }
 
-
-DLLEXPORT ClassDesc * LibClassDesc(int i)
+DLLEXPORT ClassDesc* LibClassDesc(int i)
 {
-	switch(i)
+	switch (i)
 	{
-		case 0:  return & W3d_Export_Class_Descriptor; break;
-		case 1:  return Get_W3D_Utility_Desc(); break;
-		case 2:	return Get_Skin_Obj_Desc(); break;
-		case 3:	return Get_Skin_Mod_Desc(); break;
-		case 4:	return Get_Game_Material_Desc(); break;
-		case 5:	return Get_Game_Maps_Desc(); break;
-		case 6:	return Get_PS2_Game_Material_Desc(); break;
-		case 7:	return Get_Alpha_Desc(); break;
-		//Moumine 7/24/2001    4:33:52 PM Removed #6 and shifted up instead of returning nullptr
-		// nullptr causes a crash in "File->Summary info->Plug-in ifo..."
-		default: return nullptr; break;
+	case 0: return &W3d_Export_Class_Descriptor; break;
+	case 1: return Get_W3D_Utility_Desc(); break;
+	case 2: return Get_Skin_Obj_Desc(); break;
+	case 3: return Get_Skin_Mod_Desc(); break;
+	case 4: return Get_Game_Material_Desc(); break;
+	case 5: return Get_Game_Maps_Desc(); break;
+	case 6: return Get_PS2_Game_Material_Desc(); break;
+	case 7: return Get_Alpha_Desc(); break;
+	// Moumine 7/24/2001    4:33:52 PM Removed #6 and shifted up instead of returning nullptr
+	//  nullptr causes a crash in "File->Summary info->Plug-in ifo..."
+	default: return nullptr; break;
 	}
 }
-
 
 DLLEXPORT ULONG LibVersion()
 {
 	return VERSION_3DSMAX;
 }
 
-
-TCHAR * Get_String( int id )
+TCHAR* Get_String(int id)
 {
 	static TCHAR buf[256];
 	if (AppInstance)
 		return LoadString(AppInstance, id, buf, sizeof(buf)) ? buf : nullptr;
 	return nullptr;
 }
-
-

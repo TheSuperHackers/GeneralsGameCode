@@ -45,7 +45,7 @@ public:
 			node->next = head;
 		}
 		while (InterlockedCompareExchangePointer(
-			reinterpret_cast<void* volatile*>(&m_head), node, head) != head);
+						 reinterpret_cast<void* volatile*>(&m_head), node, head) != head);
 	}
 
 	// Detaches all nodes and returns them linked in push order, or null if the queue is

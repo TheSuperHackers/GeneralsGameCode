@@ -32,7 +32,6 @@
  *                                                                                             *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
-
 #include "GameMtlPassDlg.h"
 #include "dllmain.h"
 #include "resource.h"
@@ -43,36 +42,36 @@
 #include "GameMtlVertexMaterialDlg.h"
 #include "WW3D2/w3d_file.h"
 
-
-static int _Pass_Index_To_Flag[] =
-{
+static int _Pass_Index_To_Flag[] = {
 	GAMEMTL_PASS0_ROLLUP_OPEN,
 	GAMEMTL_PASS1_ROLLUP_OPEN,
 	GAMEMTL_PASS2_ROLLUP_OPEN,
 	GAMEMTL_PASS3_ROLLUP_OPEN,
 };
 
-
 // Dialog proc which thunks into a GameMtlPassDlg.
 static BOOL CALLBACK PassDlgProc(HWND hwndDlg, UINT msg, WPARAM wParam, LPARAM lParam)
 {
-	GameMtlPassDlg *theDlg;
+	GameMtlPassDlg* theDlg;
 
-	if (msg==WM_INITDIALOG) {
+	if (msg == WM_INITDIALOG)
+	{
 		theDlg = (GameMtlPassDlg*)lParam;
 		theDlg->HwndPanel = hwndDlg;
-		SetWindowLong(hwndDlg, GWL_USERDATA,lParam);
-	} else {
-		if ((theDlg = (GameMtlPassDlg *)GetWindowLong(hwndDlg, GWL_USERDATA) ) == nullptr) {
+		SetWindowLong(hwndDlg, GWL_USERDATA, lParam);
+	}
+	else
+	{
+		if ((theDlg = (GameMtlPassDlg*)GetWindowLong(hwndDlg, GWL_USERDATA)) == nullptr)
+		{
 			return FALSE;
 		}
 	}
 
-	return theDlg->DialogProc(hwndDlg,msg,wParam,lParam);
+	return theDlg->DialogProc(hwndDlg, msg, wParam, lParam);
 }
 
-
-GameMtlPassDlg::GameMtlPassDlg(HWND hwMtlEdit, IMtlParams *imp, GameMtl *m,int pass)
+GameMtlPassDlg::GameMtlPassDlg(HWND hwMtlEdit, IMtlParams* imp, GameMtl* m, int pass)
 {
 	HwndEdit = hwMtlEdit;
 	TheMtl = m;
@@ -88,111 +87,110 @@ GameMtlPassDlg::GameMtlPassDlg(HWND hwMtlEdit, IMtlParams *imp, GameMtl *m,int p
 		PassDlgProc,
 		title,
 		(LPARAM)this,
-		TheMtl->Get_Flag(_Pass_Index_To_Flag[PassIndex]) ? 0 : APPENDROLL_CLOSED
-	);
+		TheMtl->Get_Flag(_Pass_Index_To_Flag[PassIndex]) ? 0 : APPENDROLL_CLOSED);
 }
-
 
 GameMtlPassDlg::~GameMtlPassDlg()
 {
-	TheMtl->Set_Flag(_Pass_Index_To_Flag[PassIndex],IParams->IsRollupPanelOpen(HwndPanel));
+	TheMtl->Set_Flag(_Pass_Index_To_Flag[PassIndex], IParams->IsRollupPanelOpen(HwndPanel));
 	IParams->DeleteRollupPage(HwndPanel);
 	SetWindowLong(HwndPanel, GWL_USERDATA, nullptr);
 }
 
-
 BOOL GameMtlPassDlg::DialogProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
 {
-	int i=0;
+	int i = 0;
 
-	switch (message) {
+	switch (message)
+	{
+	case WM_INITDIALOG:
+	{
+		Page[0] = new GameMtlVertexMaterialDlg(HwndPanel, IParams, TheMtl, PassIndex);
+		Page[1] = new GameMtlShaderDlg(HwndPanel, IParams, TheMtl, PassIndex);
 
-		case WM_INITDIALOG:
+		Page[2] = new GameMtlTextureDlg(HwndPanel, IParams, TheMtl, PassIndex);
+
+		for (i = 0; i < PAGE_COUNT; i++)
 		{
-			Page[0] = new GameMtlVertexMaterialDlg(HwndPanel,IParams,TheMtl,PassIndex);
-			Page[1] = new GameMtlShaderDlg(HwndPanel,IParams,TheMtl,PassIndex);
+			HWND hwnd = Page[i]->Get_Hwnd();
 
-			Page[2] = new GameMtlTextureDlg(HwndPanel,IParams,TheMtl,PassIndex);
-
-			for (i=0; i<PAGE_COUNT; i++) {
-
-				HWND hwnd = Page[i]->Get_Hwnd();
-
-				// set the tab names
-				char name[64];
-				::GetWindowText(hwnd,name,sizeof(name));
-				TC_ITEM tcitem = { TCIF_TEXT,0,0,name,0 };
-				TabCtrl_InsertItem(GetDlgItem(HwndPanel,IDC_GAMEMTL_TAB),i,&tcitem);
-			}
-
-			// Get the display rectangle of the tab control
-			RECT rect;
-			::GetWindowRect(GetDlgItem(HwndPanel,IDC_GAMEMTL_TAB),&rect);
-			TabCtrl_AdjustRect(GetDlgItem(HwndPanel,IDC_GAMEMTL_TAB),FALSE, &rect);
-
-			// Convert the display rectangle from screen to client coords
-			ScreenToClient(HwndPanel,(POINT *)(&rect));
-			ScreenToClient(HwndPanel, ((LPPOINT)&rect) + 1);
-
-			for (i=0; i<PAGE_COUNT; i++) {
-
-				HWND hwnd = Page[i]->Get_Hwnd();
-
-				// Loop through all the tabs in the property sheet
-				// Get a pointer to this tab
-				SetWindowPos(	hwnd,
-									nullptr,
-									rect.left, rect.top,
-									rect.right - rect.left, rect.bottom - rect.top,
-									SWP_NOZORDER);
-			}
-
- 			CurPage = 0;
-			TabCtrl_SetCurSel(GetDlgItem(HwndPanel,IDC_GAMEMTL_TAB),CurPage);
-			Page[CurPage]->Show();
-
-			break;
+			// set the tab names
+			char name[64];
+			::GetWindowText(hwnd, name, sizeof(name));
+			TC_ITEM tcitem = { TCIF_TEXT, 0, 0, name, 0 };
+			TabCtrl_InsertItem(GetDlgItem(HwndPanel, IDC_GAMEMTL_TAB), i, &tcitem);
 		}
 
-		case WM_PAINT:
+		// Get the display rectangle of the tab control
+		RECT rect;
+		::GetWindowRect(GetDlgItem(HwndPanel, IDC_GAMEMTL_TAB), &rect);
+		TabCtrl_AdjustRect(GetDlgItem(HwndPanel, IDC_GAMEMTL_TAB), FALSE, &rect);
+
+		// Convert the display rectangle from screen to client coords
+		ScreenToClient(HwndPanel, (POINT*)(&rect));
+		ScreenToClient(HwndPanel, ((LPPOINT)&rect) + 1);
+
+		for (i = 0; i < PAGE_COUNT; i++)
 		{
-			if (!Valid) {
-				Valid = TRUE;
-				ReloadDialog();
+			HWND hwnd = Page[i]->Get_Hwnd();
+
+			// Loop through all the tabs in the property sheet
+			// Get a pointer to this tab
+			SetWindowPos(hwnd,
+			             nullptr,
+			             rect.left, rect.top,
+			             rect.right - rect.left, rect.bottom - rect.top,
+			             SWP_NOZORDER);
+		}
+
+		CurPage = 0;
+		TabCtrl_SetCurSel(GetDlgItem(HwndPanel, IDC_GAMEMTL_TAB), CurPage);
+		Page[CurPage]->Show();
+
+		break;
+	}
+
+	case WM_PAINT:
+	{
+		if (!Valid)
+		{
+			Valid = TRUE;
+			ReloadDialog();
+		}
+		return FALSE;
+	}
+
+	case WM_NOTIFY:
+	{
+		NMHDR* header = (NMHDR*)lParam;
+
+		switch (header->code)
+		{
+		case TCN_SELCHANGE:
+		{
+			int sel = TabCtrl_GetCurSel(GetDlgItem(HwndPanel, IDC_GAMEMTL_TAB));
+			Page[sel]->Show();
+
+			for (int i = 0; i < PAGE_COUNT; i++)
+			{
+				if (i != sel)
+					Page[i]->Show(false);
 			}
-			return FALSE;
+			CurPage = sel;
+			TheMtl->Set_Current_Page(PassIndex, CurPage);
 		}
-
-		case WM_NOTIFY:
-		{
-			NMHDR * header = (NMHDR *)lParam;
-
-			switch(header->code) {
-				case TCN_SELCHANGE:
-				{
-					int sel = TabCtrl_GetCurSel(GetDlgItem(HwndPanel,IDC_GAMEMTL_TAB));
-					Page[sel]->Show();
-
-					for (int i=0; i < PAGE_COUNT; i++) {
-						if (i != sel) Page[i]->Show(false);
-					}
-					CurPage = sel;
-					TheMtl->Set_Current_Page(PassIndex,CurPage);
-				}
-			};
-			break;
-		}
+		};
+		break;
+	}
 	}
 	return FALSE;
 }
 
-
 void GameMtlPassDlg::Invalidate()
 {
 	Valid = FALSE;
-	InvalidateRect(HwndPanel,nullptr,0);
+	InvalidateRect(HwndPanel, nullptr, 0);
 }
-
 
 void GameMtlPassDlg::ReloadDialog()
 {
@@ -200,50 +198,51 @@ void GameMtlPassDlg::ReloadDialog()
 
 	DebugPrint("GameMtlPassDlg::ReloadDialog\n");
 	Interval v;
-	TheMtl->Update(IParams->GetTime(),v);
+	TheMtl->Update(IParams->GetTime(), v);
 
-	for (i=0; i<PAGE_COUNT; i++) {
+	for (i = 0; i < PAGE_COUNT; i++)
+	{
 		Page[i]->ReloadDialog();
 	}
 
 	CurPage = TheMtl->Get_Current_Page(PassIndex);
-	TabCtrl_SetCurSel(GetDlgItem(HwndPanel,IDC_GAMEMTL_TAB),CurPage);
+	TabCtrl_SetCurSel(GetDlgItem(HwndPanel, IDC_GAMEMTL_TAB), CurPage);
 	Page[CurPage]->Show();
-	for (i=0; i < PAGE_COUNT; i++) {
-		if (i != CurPage) Page[i]->Show(false);
+	for (i = 0; i < PAGE_COUNT; i++)
+	{
+		if (i != CurPage)
+			Page[i]->Show(false);
 	}
 }
 
-
 // Returns classID of the object being edited.
-Class_ID	GameMtlPassDlg::ClassID()
+Class_ID GameMtlPassDlg::ClassID()
 {
 	return GameMaterialClassID;
 }
 
-
 void GameMtlPassDlg::SetThing(ReferenceTarget* target)
 {
 	// Note, parent will "reload" when our "thing" changes :-)
-	assert (target->SuperClassID()==MATERIAL_CLASS_ID);
-	assert (target->ClassID()==GameMaterialClassID);
+	assert(target->SuperClassID() == MATERIAL_CLASS_ID);
+	assert(target->ClassID() == GameMaterialClassID);
 
-	TheMtl = (GameMtl *)target;
+	TheMtl = (GameMtl*)target;
 
-	for (int i=0; i<PAGE_COUNT; i++) {
+	for (int i = 0; i < PAGE_COUNT; i++)
+	{
 		Page[i]->SetThing(target);
 	}
 }
 
-
 // Some of the custom max controls need to be activated and deactivated.
 void GameMtlPassDlg::ActivateDlg(BOOL onoff)
 {
-	for (int i=0; i<PAGE_COUNT; i++) {
+	for (int i = 0; i < PAGE_COUNT; i++)
+	{
 		Page[i]->ActivateDlg(onoff);
 	}
 }
-
 
 void GameMtlPassDlg::SetTime(TimeValue t)
 {
@@ -251,4 +250,3 @@ void GameMtlPassDlg::SetTime(TimeValue t)
 	// don't have to do anything in this function (it will never
 	// be called in fact)
 }
-

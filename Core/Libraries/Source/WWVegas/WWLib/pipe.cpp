@@ -32,20 +32,20 @@
  *                                                                                             *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
-
-#include	"always.h"
+#include "always.h"
 #include "PIPE.h"
-#include	<stddef.h>
-
+#include <stddef.h>
 
 // Unlinks itself from any other pipes that it may be chained to. In the process, it will flush any
 // output it may have pending.
 Pipe::~Pipe()
 {
-	if (ChainTo != nullptr) {
+	if (ChainTo != nullptr)
+	{
 		ChainTo->ChainFrom = ChainFrom;
 	}
-	if (ChainFrom != nullptr) {
+	if (ChainFrom != nullptr)
+	{
 		ChainFrom->Put_To(ChainTo);
 	}
 
@@ -53,47 +53,48 @@ Pipe::~Pipe()
 	ChainTo = nullptr;
 }
 
-
 // The specified pipe will be fed data from this pipe.
-void Pipe::Put_To(Pipe * pipe)
+void Pipe::Put_To(Pipe* pipe)
 {
-	if (ChainTo != pipe) {
-		if (pipe != nullptr && pipe->ChainFrom != nullptr) {
+	if (ChainTo != pipe)
+	{
+		if (pipe != nullptr && pipe->ChainFrom != nullptr)
+		{
 			pipe->ChainFrom->Put_To(nullptr);
 			pipe->ChainFrom = nullptr;
 		}
 
-		if (ChainTo != nullptr) {
+		if (ChainTo != nullptr)
+		{
 			ChainTo->ChainFrom = nullptr;
 			ChainTo->Flush();
 		}
 
 		ChainTo = pipe;
-		if (ChainTo != nullptr) {
+		if (ChainTo != nullptr)
+		{
 			ChainTo->ChainFrom = this;
 		}
 	}
 }
 
-
 // It is guaranteed to accept data as fast as you can supply it.
-int Pipe::Put(void const * source, int length)
+int Pipe::Put(void const* source, int length)
 {
-	if (ChainTo != nullptr) {
-		return(ChainTo->Put(source, length));
+	if (ChainTo != nullptr)
+	{
+		return (ChainTo->Put(source, length));
 	}
-	return(length);
+	return (length);
 }
-
 
 // Since pipe segments might have internal staging buffer for the data, this routine is necessary to
 // force all staging buffers to be clear. This routine is called when the pipe is being destroyed.
 int Pipe::Flush()
 {
-	if (ChainTo != nullptr) {
-		return(ChainTo->Flush());
+	if (ChainTo != nullptr)
+	{
+		return (ChainTo->Flush());
 	}
-	return(0);
+	return (0);
 }
-
-
