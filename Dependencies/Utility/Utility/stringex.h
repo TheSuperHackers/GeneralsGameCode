@@ -62,12 +62,11 @@ char* strrpbrk(char* str, const char* accept);
 const unichar* wcsrpbrk(const unichar* str, const unichar* accept);
 unichar* wcsrpbrk(unichar* str, const unichar* accept);
 
-template<typename T> int strncmp_t(const T *str1, const T *str2, size_t maxcount);
 template<typename T> int strnicmp_t(const T* str1, const T* str2, size_t maxcount);
 
 template<typename T> bool startsWith(const T *str, const T *prefix);
 template<typename T> bool startsWithNoCase(const T *str, const T *prefix);
-template<typename T> bool endsWithNoCase(const T *str, const T *suffix);
+template<typename T> bool endsWith(const T *str, const T *suffix);
 template<typename T> bool endsWithNoCase(const T *str, const T *suffix);
 
 const void* memcchr(const void* data, int c, size_t n);
@@ -88,11 +87,10 @@ template<typename T> size_t strlen_t(const T *str)
 // Returns the number of characters until the first zero character or when maxlen is reached.
 template<typename T> size_t strnlen_t(const T *str, size_t maxlen)
 {
-	const T* begin = str;
-	const T* end = str + maxlen;
-	while (str < end && *str)
-		++str;
-	return static_cast<size_t>(str - begin);
+	size_t len = 0;
+	while (len < maxlen && str[len])
+		++len;
+	return len;
 }
 
 #if defined(_MSC_VER) && _MSC_VER < 1300
@@ -224,28 +222,6 @@ inline char* strrpbrk(char* str, const char* accept) { return strrpbrk_t(str, ac
 inline const unichar* wcsrpbrk(const unichar* str, const unichar* accept) { return strrpbrk_t(str, accept); }
 inline unichar* wcsrpbrk(unichar* str, const unichar* accept) { return strrpbrk_t(str, accept); }
 
-// Templated strncmp.
-// Compares up to maxcount chars or a null byte is encountered, whichever comes first.
-// Returns < 0 if str1 is less than str2, 0 is str1 and str2 are equal and > 0 if str2 is greater than str1.
-template<typename T> int strncmp_t(const T *str1, const T *str2, const size_t maxcount)
-{
-	for (size_t i = 0; i < maxcount; ++i)
-	{
-		const T c1 = str1[i];
-		const T c2 = str2[i];
-		const int diff = (int)c1 - (int)c2;
-		if (diff != 0)
-		{
-			return diff;
-		}
-		if (c1 == T(0)) // both c1 and c2 are null terminators
-		{
-			return 0;
-		}
-	}
-	return 0;
-}
-
 // Lower case conversion helpers
 inline char tolower_t(char c)
 {
@@ -290,7 +266,7 @@ template<typename T> inline bool startsWith(const T *str, const T *prefix)
 	if (strlen < prefixlen)
 		return false;	// prefix must be as long or shorter than str
 
-	return strncmp_t(str, prefix, prefixlen) == 0;
+	return memcmp(str, prefix, prefixlen * sizeof(T)) == 0;
 }
 
 template<typename T> inline bool startsWithNoCase(const T *str, const T *prefix)
@@ -316,7 +292,7 @@ template<typename T> inline bool endsWith(const T *str, const T *suffix)
 	if (strlen < suffixlen)
 		return false;	// suffix must be as long or shorter than str
 
-	return strncmp_t(str + strlen - suffixlen, suffix, suffixlen) == 0;
+	return memcmp(str + strlen - suffixlen, suffix, suffixlen * sizeof(T)) == 0;
 }
 
 template<typename T> inline bool endsWithNoCase(const T *str, const T *suffix)
