@@ -1032,30 +1032,30 @@ void Player::becomingTeamMember(Object *obj, Bool yes, Bool restoring)
 	// because the loaded object data, e.g. the vision range, already includes them.
 	if (!restoring)
 	{
-	// when we capture a building, we need to see if there's an AutoDepositUpdate hooked to it,
-	// if so, award the cash bonus
-	if(this != ThePlayerList->getNeutralPlayer() && yes)
-	{
-		NameKeyType key_AutoDepositUpdate = NAMEKEY("AutoDepositUpdate");
-		AutoDepositUpdate *adu = (AutoDepositUpdate *)obj->findUpdateModule(key_AutoDepositUpdate);
-		if (adu != nullptr) {
-			adu->awardInitialCaptureBonus( this );
+		// when we capture a building, we need to see if there's an AutoDepositUpdate hooked to it,
+		// if so, award the cash bonus
+		if(this != ThePlayerList->getNeutralPlayer() && yes)
+		{
+			NameKeyType key_AutoDepositUpdate = NAMEKEY("AutoDepositUpdate");
+			AutoDepositUpdate *adu = (AutoDepositUpdate *)obj->findUpdateModule(key_AutoDepositUpdate);
+			if (adu != nullptr) {
+				adu->awardInitialCaptureBonus( this );
+			}
 		}
-	}
 
-	if( getNumBattlePlansActive() > 0 && obj->areModulesReady() )
-	{
-		if( yes )
+		if( getNumBattlePlansActive() > 0 && obj->areModulesReady() )
 		{
-			//We are entering a team with active battle plans so add it's bonuses now
-			applyBattlePlanBonusesForObject( obj );
+			if( yes )
+			{
+				//We are entering a team with active battle plans so add it's bonuses now
+				applyBattlePlanBonusesForObject( obj );
+			}
+			else
+			{
+				//We are leaving a team with active battle plans so remove them now.
+				removeBattlePlanBonusesForObject( obj );
+			}
 		}
-		else
-		{
-			//We are leaving a team with active battle plans so remove them now.
-			removeBattlePlanBonusesForObject( obj );
-		}
-	}
 	}
 
 	if (obj->isKindOf(KINDOF_DOZER) &&
