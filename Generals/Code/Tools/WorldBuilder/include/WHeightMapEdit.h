@@ -79,7 +79,9 @@ protected:
 	void blendToThisClass(Int xIndex, Int yIndex, Int textureClass, Int edgeClass);
 	void blendSpecificTiles(Int xIndex, Int yIndex, Int srcXIndex, Int srcYIndex,
 									Int curTileNdx, Int blendTileNdx, Bool longDiagonal, Int edgeClass);
+	Int findBlendTile(const TBlendTileInfo *pBlendInfo) const;
 	Int findOrCreateBlendTile(TBlendTileInfo *pBlendInfo);
+	Bool findOrCreateBlendTiles(TBlendTileInfo *pBlendInfo1, TBlendTileInfo *pBlendInfo2, Short *pNdx1, Short *pNdx2);
 	Int addCliffInfo(TCliffInfo *pCliffInfo);
 	Int getTileIndexFromTerrainType( TerrainType *terrain );
 	Int getTileNdxForClass(Int xIndex, Int yIndex, Int textureClass);
