@@ -1369,9 +1369,7 @@ UnicodeString GameTextManager::fetchOrSubstituteFormatVA( const Char *label, con
 	UnicodeString str = fetch(label, &exists);
 	if (exists)
 	{
-		UnicodeString strFormat;
-		strFormat.format_va(strFormat.str(), args);
-		str = strFormat;
+		str.format_va(str.str(), args);
 	}
 	else
 	{
