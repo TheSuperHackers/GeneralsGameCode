@@ -346,7 +346,7 @@ void PerfGather::reset()
 {
 	PerfGather::termPerfDump();
 
-	strlcpy(s_buf, fname, ARRAY_SIZE(s_buf);
+	strlcpy(s_buf, fname, ARRAY_SIZE(s_buf));
 
 	char tmp[256];
 	static_assert(ARRAY_SIZE(tmp) >= ARRAY_SIZE(s_buf), "Incorrect array size");

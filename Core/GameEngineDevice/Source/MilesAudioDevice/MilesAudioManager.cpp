@@ -1054,8 +1054,8 @@ void MilesAudioManager::releaseMilesHandles( PlayingAudio *playing )
 				AIL_close_stream(playing->m_stream);
 				playing->m_stream = nullptr;
 				// TheSuperHackers @bugfix arcticdolphin 25/10/2026 The speech lock ends when the stream that set it is released.
-				if (playing->m_audioEventRTS->getAudioEventInfo()->m_soundType == AT_Streaming
-					&& playing->m_audioEventRTS->getUninterruptible()) {
+				if (playing->m_audioEventRTS->getAudioEventInfo()->m_soundType == AT_Streaming &&
+					playing->m_audioEventRTS->getUninterruptible()) {
 					setDisallowSpeech(FALSE);
 				}
 			}

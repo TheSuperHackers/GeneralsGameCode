@@ -63,7 +63,7 @@
 #if defined(RTS_DEBUG) && !defined(ALLOW_DEBUG_UTILS) && !defined(DISABLE_ALLOW_DEBUG_UTILS)
 	#define ALLOW_DEBUG_UTILS 1
 #elif defined(DEBUG_LOGGING) || defined(DEBUG_CRASHING) || defined(DEBUG_STACKTRACE)
-	// TheSuperHackers @tweak also turn on when any of the above options is already set.
+// TheSuperHackers @tweak also turn on when any of the above options is already set.
 	#define ALLOW_DEBUG_UTILS 1
 #endif
 
