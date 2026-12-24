@@ -195,17 +195,6 @@ void W3DParticleSystemManager::doParticles(RenderInfoClass &rinfo)
  	TheTerrainRenderObject->getMaximumVisibleBox(frustum, &bbox, TRUE);
 	m_currentBoundingBox = bbox;
 
-	//@todo lorenzen sez: put these in registers for sure
-	Real bcX = bbox.Center.X;
-	Real bcY = bbox.Center.Y;
-	Real bcZ = bbox.Center.Z;
-	Real beX = bbox.Extent.X;
-	Real beY = bbox.Extent.Y;
-	Real beZ = bbox.Extent.Z;
-
-	unsigned int personalities[MAX_POINTS_PER_GROUP];
-
-
 	m_fieldParticleCount = 0;
 
 	const Bool drawSmudge = TheSmudgeManager && TheSmudgeManager->getHardwareSupport() && TheGlobalData->m_useHeatEffects;
@@ -218,11 +207,36 @@ void W3DParticleSystemManager::doParticles(RenderInfoClass &rinfo)
 	// Number of particles/points being rendered.
 	UnsignedInt pointCount = 0;
 
-	ParticleSystemManager::ParticleSystemList &particleSysList = TheParticleSystemManager->getAllParticleSystems();
-	for( ParticleSystemManager::ParticleSystemListIt it = particleSysList.begin(); it != particleSysList.end(); ++it)
+	drawParticlesOfType(ParticleSystemInfo::PARTICLE_ALIGNMENT_CONFORMING, rinfo, bbox, drawSmudge, pointCount);
+	drawParticlesOfType(ParticleSystemInfo::PARTICLE_ALIGNMENT_XYPLANAR, rinfo, bbox, drawSmudge, pointCount);
+	drawParticlesOfType(ParticleSystemInfo::PARTICLE_ALIGNMENT_BILLBOARD, rinfo, bbox, drawSmudge, pointCount);
+
+	// TheSuperHackers @info Flush the last batch if one is pending.
+	flushParticleBatch(rinfo, pointCount);
+
+		/// @todo lorenzen sez: this should be debug only:
+	TheParticleSystemManager->setOnScreenParticleCount(m_onScreenParticleCount);
+
+	//Draw any particles belonging to weather effects
+	if (TheSnowManager)
+		((W3DSnowManager *)TheSnowManager)->render(rinfo);
+
+	//Now process screen smudges which are particles that distort the background behind them.
+	if(TheSmudgeManager)
+	{
+		((W3DSmudgeManager *)TheSmudgeManager)->render(rinfo);
+	}
+}
+
+void W3DParticleSystemManager::drawParticlesOfType(ParticleSystem::ParticleAlignmentType alignment, RenderInfoClass& rinfo, const AABoxClass& bbox, const Bool drawSmudge, UnsignedInt& pointCount)
+{
+	unsigned int personalities[MAX_POINTS_PER_GROUP];
+
+	const ParticleSystemList& particleSysList = m_allParticleSystemList;
+	for (ParticleSystemList::const_iterator it = particleSysList.begin(); it != particleSysList.end(); ++it)
 	{
 		ParticleSystem *sys = (*it);
-		if (!sys) {
+		if (!sys || sys->getParticleAlignment() != alignment) {
 			continue;
 		}
 
@@ -238,9 +252,9 @@ void W3DParticleSystemManager::doParticles(RenderInfoClass &rinfo)
 			const Real psize = vp->getSize();
 
 			//Test if particle is at the screen or terrain edges.
-			if (WWMath::Fabsf_Legacy(pos->x - bcX) > (beX + psize) ||
-				WWMath::Fabsf_Legacy(pos->y - bcY) > (beY + psize) ||
-				WWMath::Fabsf_Legacy(pos->z - bcZ) > (beZ + psize))
+			if (WWMath::Fabsf_Legacy(pos->x - bbox.Center.X) > (bbox.Extent.X + psize) ||
+				WWMath::Fabsf_Legacy(pos->y - bbox.Center.Y) > (bbox.Extent.Y + psize) ||
+				WWMath::Fabsf_Legacy(pos->z - bbox.Center.Z) > (bbox.Extent.Z + psize))
 			{
 				vp->setIsCulled(true);
 				continue;
@@ -456,22 +470,6 @@ void W3DParticleSystemManager::doParticles(RenderInfoClass &rinfo)
 	*/
 
 
-	}
-
-	// TheSuperHackers @info Flush the last batch if one is pending.
-	flushParticleBatch(rinfo, pointCount);
-
-		/// @todo lorenzen sez: this should be debug only:
-	TheParticleSystemManager->setOnScreenParticleCount(m_onScreenParticleCount);
-
-	//Draw any particles belonging to weather effects
-	if (TheSnowManager)
-		((W3DSnowManager *)TheSnowManager)->render(rinfo);
-
-	//Now process screen smudges which are particles that distort the background behind them.
-	if(TheSmudgeManager)
-	{
-		((W3DSmudgeManager *)TheSmudgeManager)->render(rinfo);
 	}
 }
 
