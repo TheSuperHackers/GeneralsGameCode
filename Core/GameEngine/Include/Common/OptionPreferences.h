@@ -130,6 +130,7 @@ public:
 	Real getResolutionFontAdjustment();
 
 	Bool getShowMoneyPerMinute() const;
+	Bool getObserverControlBarInspectionEnabled() const;
 
 	Real getGameWindowTransitionSpeedMultiplier() const;
 };

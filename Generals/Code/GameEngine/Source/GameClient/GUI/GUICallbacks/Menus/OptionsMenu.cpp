@@ -802,6 +802,14 @@ static void saveOptions()
 		TheWritableGlobalData->m_showMoneyPerMinute = show;
 	}
 
+	{
+		Bool enable = pref->getObserverControlBarInspectionEnabled();
+		AsciiString prefString;
+		prefString = enable ? "yes" : "no";
+		(*pref)["EnableObserverControlBarInspection"] = prefString;
+		TheWritableGlobalData->m_enableObserverControlBarInspection = enable;
+	}
+
 	//-------------------------------------------------------------------------------------------------
 	// Set Game Window Transition Speed Multiplier
 	{

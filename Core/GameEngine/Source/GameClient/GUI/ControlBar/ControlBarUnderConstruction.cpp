@@ -87,6 +87,16 @@ void ControlBar::populateUnderConstruction( Object *objectUnderConstruction )
 	setControlCommand( win, commandButton );
 	win->winSetStatus( WIN_STATUS_USE_OVERLAY_STATES );
 
+	if (isControlEnabled())
+	{
+		win->winClearStatus(WIN_STATUS_OBSERVER_DISABLED);
+		win->winEnable(TRUE);
+	}
+	else
+	{
+		win->winSetStatus(WIN_STATUS_OBSERVER_DISABLED);
+		win->winEnable(FALSE);
+	}
 	// set the text description of what is building
 	updateConstructionTextDisplay( objectUnderConstruction );
 

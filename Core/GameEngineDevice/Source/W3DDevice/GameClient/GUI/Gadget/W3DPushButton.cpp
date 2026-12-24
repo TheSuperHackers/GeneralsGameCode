@@ -372,6 +372,7 @@ void W3DGadgetPushButtonImageDrawOne( GameWindow *window,
 
 		Display::DrawImageMode	drawMode=Display::DRAW_IMAGE_ALPHA;
 		Int colorMultiplier = 0xffffffff;
+		Bool drawObserverDisabled = FALSE;
 
 		if(BitIsSet( window->winGetStatus(), WIN_STATUS_USE_OVERLAY_STATES ) )
 		{
@@ -380,9 +381,13 @@ void W3DGadgetPushButtonImageDrawOne( GameWindow *window,
 			{
 				if( !BitIsSet( window->winGetStatus(), WIN_STATUS_NOT_READY ) )
 				{
+					if( BitIsSet( window->winGetStatus(), WIN_STATUS_OBSERVER_DISABLED ) )
+					{
+						drawObserverDisabled = TRUE;
+					}
 					//The button is disabled -- but if the button isn't "ready", we don't want to do this because
 					//we want to show the button in color with just the clock overlay.
-					if( !BitIsSet( window->winGetStatus(), WIN_STATUS_ALWAYS_COLOR ) )
+					else if( !BitIsSet( window->winGetStatus(), WIN_STATUS_ALWAYS_COLOR ) )
 					{
 						drawMode=Display::DRAW_IMAGE_GRAYSCALE;
 					}
@@ -393,7 +398,17 @@ void W3DGadgetPushButtonImageDrawOne( GameWindow *window,
 				}
 			}
 		}
-		TheDisplay->drawImage( image, start.x, start.y, end.x, end.y, colorMultiplier, drawMode );
+
+		if( drawObserverDisabled )
+		{
+			const Color observerColorOverlay = 0x80bebebe;
+			TheDisplay->drawImage( image, start.x, start.y, end.x, end.y, 0xffffffff, Display::DRAW_IMAGE_GRAYSCALE );
+			TheDisplay->drawImage( image, start.x, start.y, end.x, end.y, observerColorOverlay, Display::DRAW_IMAGE_ALPHA );
+		}
+		else
+		{
+			TheDisplay->drawImage( image, start.x, start.y, end.x, end.y, colorMultiplier, drawMode );
+		}
 	}
 
 	// draw the button text
