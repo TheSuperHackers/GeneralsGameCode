@@ -2360,7 +2360,9 @@ ParticleSystem::VisibilityState ParticleSystem::updateVisibility( Int localPlaye
 		if (Drawable *attachedTo = TheGameClient->findDrawableByID( m_attachedToDrawableID ))
 		{
 			visibilityState.isShrouded = attachedTo->getFullyObscuredByShroud();
+#if !PRESERVE_CONSPICUOUS_DAMAGE_PARTICLES
 			visibilityState.isHidden = attachedTo->isDrawableEffectivelyHidden();
+#endif
 		}
 		else
 		{
@@ -2376,10 +2378,12 @@ ParticleSystem::VisibilityState ParticleSystem::updateVisibility( Int localPlaye
 		if (Object *objectAttachedTo = TheGameLogic->findObjectByID( m_attachedToObjectID ))
 		{
 			visibilityState.isShrouded = objectAttachedTo->getShroudedStatus(localPlayerIndex) >= OBJECTSHROUD_FOGGED;
+#if !PRESERVE_CONSPICUOUS_DAMAGE_PARTICLES
 			if (const Drawable* draw = objectAttachedTo->getDrawable())
 			{
 				visibilityState.isHidden = draw->isDrawableEffectivelyHidden();
 			}
+#endif
 		}
 		else
 		{
