@@ -48,7 +48,6 @@ class TriClass;
 class AABoxClass;
 class PlaneClass;
 
-
 /*
 ** OBBoxClass
 **
@@ -65,120 +64,111 @@ class PlaneClass;
 class OBBoxClass
 {
 public:
+	OBBoxClass() {}
 
-	OBBoxClass() { }
+	OBBoxClass(const OBBoxClass& that)
+		: Basis(that.Basis)
+		, Center(that.Center)
+		, Extent(that.Extent)
+	{}
 
-	OBBoxClass(const OBBoxClass & that) :
-		Basis(that.Basis),
-		Center(that.Center),
-		Extent(that.Extent)
-	{ }
+	OBBoxClass(const Vector3& center, const Vector3& extent)
+		: Basis(1)
+		, Center(center)
+		, Extent(extent)
+	{}
 
-	OBBoxClass(const Vector3 & center,const Vector3 & extent) :
-		Basis(1),
-		Center(center),
-		Extent(extent)
-	{ }
+	OBBoxClass(const Vector3& center, const Vector3& extent, const Matrix3x3& basis)
+		: Basis(basis)
+		, Center(center)
+		, Extent(extent)
+	{}
 
-	OBBoxClass(const Vector3 & center,const Vector3 & extent,const Matrix3x3 & basis) :
-		Basis(basis),
-		Center(center),
-		Extent(extent)
-	{ }
+	OBBoxClass(const Vector3* points, int num_points);
 
-	OBBoxClass(const Vector3 * points, int num_points);
+	bool operator==(const OBBoxClass& src);
+	bool operator!=(const OBBoxClass& src);
 
-	bool operator== (const OBBoxClass &src);
-	bool operator!= (const OBBoxClass &src);
+	void Init_From_Box_Points(Vector3* points, int num_points);
+	void Init_Random(float min_extent = 0.5f, float max_extent = 1.0f);
+	float Project_To_Axis(const Vector3& axis) const;
+	float Volume() const { return 2.0 * Extent.X * 2.0 * Extent.Y * 2.0 * Extent.Z; }
+	void Compute_Point(float params[3], Vector3* set_point) const;
+	void Compute_Axis_Aligned_Extent(Vector3* set_extent) const;
 
-	void		Init_From_Box_Points(Vector3 * points,int num_points);
-	void		Init_Random(float min_extent = 0.5f,float max_extent = 1.0f);
-	float		Project_To_Axis(const Vector3 & axis) const;
-	float		Volume() const { return 2.0*Extent.X * 2.0*Extent.Y * 2.0*Extent.Z; }
-	void		Compute_Point(float params[3],Vector3 * set_point) const;
-	void		Compute_Axis_Aligned_Extent(Vector3 * set_extent) const;
+	Matrix3x3 Basis;
+	Vector3 Center;
+	Vector3 Extent;
 
-	Matrix3x3	Basis;
-	Vector3		Center;
-	Vector3		Extent;
-
-	static void	Transform(const Matrix3D & tm,const OBBoxClass & in,OBBoxClass * out);
+	static void Transform(const Matrix3D& tm, const OBBoxClass& in, OBBoxClass* out);
 };
 
 // Test functions: slow, easy to understand version of box intersection code :)
-bool Oriented_Boxes_Intersect(const OBBoxClass & box0,const OBBoxClass & box1);
-bool Oriented_Boxes_Collide(const OBBoxClass & box0,const Vector3 & v0,const OBBoxClass & box1,const Vector3 & v1,float dt);
-bool Oriented_Box_Intersects_Tri(const OBBoxClass & box,const TriClass & tri);
+bool Oriented_Boxes_Intersect(const OBBoxClass& box0, const OBBoxClass& box1);
+bool Oriented_Boxes_Collide(const OBBoxClass& box0, const Vector3& v0, const OBBoxClass& box1, const Vector3& v1, float dt);
+bool Oriented_Box_Intersects_Tri(const OBBoxClass& box, const TriClass& tri);
 
-
-inline float OBBoxClass::Project_To_Axis(const Vector3 & axis) const
+inline float OBBoxClass::Project_To_Axis(const Vector3& axis) const
 {
-	float x = Extent[0] * Vector3::Dot_Product(axis,Vector3(Basis[0][0],Basis[1][0],Basis[2][0]));
-	float y = Extent[1] * Vector3::Dot_Product(axis,Vector3(Basis[0][1],Basis[1][1],Basis[2][1]));
-	float z = Extent[2] * Vector3::Dot_Product(axis,Vector3(Basis[0][2],Basis[1][2],Basis[2][2]));
+	float x = Extent[0] * Vector3::Dot_Product(axis, Vector3(Basis[0][0], Basis[1][0], Basis[2][0]));
+	float y = Extent[1] * Vector3::Dot_Product(axis, Vector3(Basis[0][1], Basis[1][1], Basis[2][1]));
+	float z = Extent[2] * Vector3::Dot_Product(axis, Vector3(Basis[0][2], Basis[1][2], Basis[2][2]));
 
 	// projection is the sum of the absolute values of the projections of the three extents
 	return (WWMath::Fabsf_Legacy(x) + WWMath::Fabsf_Legacy(y) + WWMath::Fabsf_Legacy(z));
 }
 
-
-inline void OBBoxClass::Transform
-(
-	const Matrix3D &		tm,
-	const OBBoxClass &	in,
-	OBBoxClass *			out
-)
+inline void OBBoxClass::Transform(
+	const Matrix3D& tm,
+	const OBBoxClass& in,
+	OBBoxClass* out)
 {
 	WWASSERT(out);
-	WWASSERT(out!=&in);
+	WWASSERT(out != &in);
 
 	out->Extent = in.Extent;
-	Matrix3D::Transform_Vector(tm,in.Center,&(out->Center));
-	Matrix3x3::Multiply(tm,in.Basis,&(out->Basis));
+	Matrix3D::Transform_Vector(tm, in.Center, &(out->Center));
+	Matrix3x3::Multiply(tm, in.Basis, &(out->Basis));
 }
-
 
 // Computes position of a parametrically defined point, with -1 < params[i] < 1:
 // set_point = Center + params[0]*A0 + params[1]*A1 + params[2]*A2.
-inline void OBBoxClass::Compute_Point(float params[3],Vector3 * set_point) const
+inline void OBBoxClass::Compute_Point(float params[3], Vector3* set_point) const
 {
 	Vector3 point = Extent;
 	point.X *= params[0];
 	point.Y *= params[1];
 	point.Z *= params[2];
 
-	Matrix3x3::Rotate_Vector(Basis,point,set_point);
-	Vector3::Add(Center,*set_point,set_point);
+	Matrix3x3::Rotate_Vector(Basis, point, set_point);
+	Vector3::Add(Center, *set_point, set_point);
 }
 
-
 // Computes extent of an AABox enclosing this box.
-inline void OBBoxClass::Compute_Axis_Aligned_Extent(Vector3 * set_extent) const
+inline void OBBoxClass::Compute_Axis_Aligned_Extent(Vector3* set_extent) const
 {
 	WWASSERT(set_extent != nullptr);
 
 	// x extent is the box projected onto the x axis
-	set_extent->X =	WWMath::Fabsf_Legacy(Extent[0] * Basis[0][0]) +
-							WWMath::Fabsf_Legacy(Extent[1] * Basis[0][1]) +
-							WWMath::Fabsf_Legacy(Extent[2] * Basis[0][2]);
+	set_extent->X = WWMath::Fabsf_Legacy(Extent[0] * Basis[0][0]) +
+	                WWMath::Fabsf_Legacy(Extent[1] * Basis[0][1]) +
+	                WWMath::Fabsf_Legacy(Extent[2] * Basis[0][2]);
 
-	set_extent->Y =	WWMath::Fabsf_Legacy(Extent[0] * Basis[1][0]) +
-							WWMath::Fabsf_Legacy(Extent[1] * Basis[1][1]) +
-							WWMath::Fabsf_Legacy(Extent[2] * Basis[1][2]);
+	set_extent->Y = WWMath::Fabsf_Legacy(Extent[0] * Basis[1][0]) +
+	                WWMath::Fabsf_Legacy(Extent[1] * Basis[1][1]) +
+	                WWMath::Fabsf_Legacy(Extent[2] * Basis[1][2]);
 
-	set_extent->Z =	WWMath::Fabsf_Legacy(Extent[0] * Basis[2][0]) +
-							WWMath::Fabsf_Legacy(Extent[1] * Basis[2][1]) +
-							WWMath::Fabsf_Legacy(Extent[2] * Basis[2][2]);
+	set_extent->Z = WWMath::Fabsf_Legacy(Extent[0] * Basis[2][0]) +
+	                WWMath::Fabsf_Legacy(Extent[1] * Basis[2][1]) +
+	                WWMath::Fabsf_Legacy(Extent[2] * Basis[2][2]);
 }
 
-
-inline bool OBBoxClass::operator== (const OBBoxClass &src)
+inline bool OBBoxClass::operator==(const OBBoxClass& src)
 {
 	return (Center == src.Center) && (Extent == src.Extent) && (Basis == src.Basis);
 }
 
-
-inline bool OBBoxClass::operator!= (const OBBoxClass &src)
+inline bool OBBoxClass::operator!=(const OBBoxClass& src)
 {
 	return (Center != src.Center) || (Extent != src.Extent) || (Basis != src.Basis);
 }

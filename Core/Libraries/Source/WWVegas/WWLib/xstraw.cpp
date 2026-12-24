@@ -32,67 +32,71 @@
  *                                                                                             *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
-#include	"always.h"
+#include "always.h"
 #include "XSTRAW.h"
-#include	<stddef.h>
+#include <stddef.h>
 
 //---------------------------------------------------------------------------------------------------------
 // BufferStraw
 //---------------------------------------------------------------------------------------------------------
 
-
 // The holding tank is set up by the straw's constructor. Returns fewer bytes than requested when
 // the holding tank is exhausted.
-int BufferStraw::Get(void * source, int slen)
+int BufferStraw::Get(void* source, int slen)
 {
 	int total = 0;
 
-	if (Is_Valid() && source != nullptr && slen > 0) {
+	if (Is_Valid() && source != nullptr && slen > 0)
+	{
 		int len = slen;
-		if (BufferPtr.Get_Size() != 0) {
+		if (BufferPtr.Get_Size() != 0)
+		{
 			int theoretical_max = BufferPtr.Get_Size() - Index;
 			len = (slen < theoretical_max) ? slen : theoretical_max;
 		}
 
-		if (len > 0) {
+		if (len > 0)
+		{
 			memmove(source, ((char*)BufferPtr.Get_Buffer()) + Index, len);
 		}
 
 		Index += len;
-//		Length -= len;
-//		BufferPtr = ((char *)BufferPtr) + len;
+		//		Length -= len;
+		//		BufferPtr = ((char *)BufferPtr) + len;
 		total += len;
 	}
-	return(total);
+	return (total);
 }
-
 
 //---------------------------------------------------------------------------------------------------------
 // FileStraw
 //---------------------------------------------------------------------------------------------------------
 
-
 // The file is specified in the straw's constructor. Returns fewer bytes than requested when the
 // file is exhausted.
-int FileStraw::Get(void * source, int slen)
+int FileStraw::Get(void* source, int slen)
 {
-	if (Valid_File() && source != nullptr && slen > 0) {
-		if (!File->Is_Open()) {
+	if (Valid_File() && source != nullptr && slen > 0)
+	{
+		if (!File->Is_Open())
+		{
 			HasOpened = true;
-			if (!File->Is_Available()) return(0);
-			if (!File->Open(FileClass::READ)) return(0);
+			if (!File->Is_Available())
+				return (0);
+			if (!File->Open(FileClass::READ))
+				return (0);
 		}
 
-		return(File->Read(source, slen));
+		return (File->Read(source, slen));
 	}
-	return(0);
+	return (0);
 }
-
 
 // This destructor only needs to close the file if it was the one to open it.
 FileStraw::~FileStraw()
 {
-	if (Valid_File() && HasOpened) {
+	if (Valid_File() && HasOpened)
+	{
 		File->Close();
 		HasOpened = false;
 		File = nullptr;

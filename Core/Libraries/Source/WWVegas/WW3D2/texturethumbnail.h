@@ -45,7 +45,7 @@ class ThumbnailClass
 	unsigned OriginalTextureMipLevelCount;
 	WW3DFormat OriginalTextureFormat;
 	unsigned long DateTime;
-	bool Allocated;	// if true, destructor will free the memory
+	bool Allocated;    // if true, destructor will free the memory
 	ThumbnailManagerClass* Manager;
 
 	ThumbnailClass(
@@ -64,8 +64,8 @@ class ThumbnailClass
 		ThumbnailManagerClass* manager,
 		const StringClass& filename);
 	~ThumbnailClass();
-public:
 
+public:
 	unsigned char* Peek_Bitmap() { return Bitmap; }
 	WW3DFormat Get_Format() { return WW3D_FORMAT_A4R4G4B4; }
 	unsigned Get_Width() const { return Width; }
@@ -76,7 +76,6 @@ public:
 	WW3DFormat Get_Original_Texture_Format() const { return OriginalTextureFormat; }
 	unsigned long Get_Date_Time() const { return DateTime; }
 	const StringClass& Get_Name() const { return Name; }
-
 };
 
 // ----------------------------------------------------------------------------
@@ -90,7 +89,7 @@ class ThumbnailManagerClass : public DLNodeClass<ThumbnailManagerClass>
 	static bool CreateThumbnailIfNotFound;
 	bool PerTextureTimeStampUsed;
 	StringClass ThumbnailFileName;
-	HashTemplateClass<StringClass,ThumbnailClass*> ThumbnailHash;
+	HashTemplateClass<StringClass, ThumbnailClass*> ThumbnailHash;
 	unsigned char* ThumbnailMemory;
 	bool Changed;
 	unsigned long DateTime;
@@ -112,10 +111,10 @@ public:
 	static ThumbnailClass* Peek_Thumbnail_Instance_From_Any_Manager(const StringClass& name);
 
 	static bool Is_Thumbnail_Created_If_Not_Found() { return CreateThumbnailIfNotFound; }
-	static void Create_Thumbnail_If_Not_Found(bool create) { CreateThumbnailIfNotFound=create; }
+	static void Create_Thumbnail_If_Not_Found(bool create) { CreateThumbnailIfNotFound = create; }
 
 	bool Is_Per_Texture_Time_Stamp_Used() const { return PerTextureTimeStampUsed; }
-	void Enable_Per_Texture_Time_Stamp(bool enable) { PerTextureTimeStampUsed=enable; }
+	void Enable_Per_Texture_Time_Stamp(bool enable) { PerTextureTimeStampUsed = enable; }
 
 	static void Init();
 	static void Deinit();

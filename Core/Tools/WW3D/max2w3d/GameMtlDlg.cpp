@@ -43,26 +43,26 @@
 #include "resource.h"
 #include "WW3D2/w3d_file.h"
 
-static BOOL CALLBACK SurfaceTypePanelDlgProc(HWND hwndDlg, UINT msg, WPARAM wPara,LPARAM lParam);
-static BOOL CALLBACK PassCountPanelDlgProc(HWND hwndDlg, UINT msg, WPARAM wPara,LPARAM lParam);
-static BOOL CALLBACK PassCountDialogDlgProc(HWND hwndDlg, UINT msg, WPARAM wParam,LPARAM lParam);
+static BOOL CALLBACK SurfaceTypePanelDlgProc(HWND hwndDlg, UINT msg, WPARAM wPara, LPARAM lParam);
+static BOOL CALLBACK PassCountPanelDlgProc(HWND hwndDlg, UINT msg, WPARAM wPara, LPARAM lParam);
+static BOOL CALLBACK PassCountDialogDlgProc(HWND hwndDlg, UINT msg, WPARAM wParam, LPARAM lParam);
 
-static int _Pass_Index_To_Flag[] =
-{
+static int _Pass_Index_To_Flag[] = {
 	GAMEMTL_PASS0_ROLLUP_OPEN,
 	GAMEMTL_PASS1_ROLLUP_OPEN,
 	GAMEMTL_PASS2_ROLLUP_OPEN,
 	GAMEMTL_PASS3_ROLLUP_OPEN,
 };
 
-GameMtlDlg::GameMtlDlg(HWND hwMtlEdit, IMtlParams *imp, GameMtl *m)
+GameMtlDlg::GameMtlDlg(HWND hwMtlEdit, IMtlParams* imp, GameMtl* m)
 {
 	HwndEdit = hwMtlEdit;
 	HwndPassCount = nullptr;
 	HwndSurfaceType = nullptr;
 	HpalOld = nullptr;
 
-	for (int i=0; i<MAX_PASSES; i++) {
+	for (int i = 0; i < MAX_PASSES; i++)
+	{
 		PassDialog[i] = nullptr;
 	}
 
@@ -75,15 +75,15 @@ GameMtlDlg::GameMtlDlg(HWND hwMtlEdit, IMtlParams *imp, GameMtl *m)
 
 GameMtlDlg::~GameMtlDlg()
 {
-
-	if (HwndPassCount) {
+	if (HwndPassCount)
+	{
 		HDC hdc = GetDC(HwndPassCount);
 		GetGPort()->RestorePalette(hdc, HpalOld);
-		ReleaseDC(HwndPassCount,hdc);
+		ReleaseDC(HwndPassCount, hdc);
 	}
 
-	TheMtl->Set_Flag(GAMEMTL_SURFACE_ROLLUP_OPEN,IParams->IsRollupPanelOpen(HwndSurfaceType));
-	TheMtl->Set_Flag(GAMEMTL_PASSCOUNT_ROLLUP_OPEN,IParams->IsRollupPanelOpen(HwndPassCount));
+	TheMtl->Set_Flag(GAMEMTL_SURFACE_ROLLUP_OPEN, IParams->IsRollupPanelOpen(HwndSurfaceType));
+	TheMtl->Set_Flag(GAMEMTL_PASSCOUNT_ROLLUP_OPEN, IParams->IsRollupPanelOpen(HwndPassCount));
 	TheMtl->RollScroll = IParams->GetRollupScrollPos();
 
 	IParams->UnRegisterDlgWnd(HwndSurfaceType);
@@ -94,42 +94,45 @@ GameMtlDlg::~GameMtlDlg()
 	IParams->DeleteRollupPage(HwndPassCount);
 	HwndPassCount = nullptr;
 
-	for (int i=0; i<MAX_PASSES; i++) {
-		if (PassDialog[i]) {
+	for (int i = 0; i < MAX_PASSES; i++)
+	{
+		if (PassDialog[i])
+		{
 			delete PassDialog[i];
 		}
 	}
 	TheMtl->SetParamDlg(nullptr);
 }
 
-
 Class_ID GameMtlDlg::ClassID()
 {
 	return GameMaterialClassID;
 }
 
-void GameMtlDlg::SetThing(ReferenceTarget *m)
+void GameMtlDlg::SetThing(ReferenceTarget* m)
 {
-	assert (m);
-	assert (m->SuperClassID()==MATERIAL_CLASS_ID);
-	assert (m->ClassID()==GameMaterialClassID);
-	assert (TheMtl);
+	assert(m);
+	assert(m->SuperClassID() == MATERIAL_CLASS_ID);
+	assert(m->ClassID() == GameMaterialClassID);
+	assert(TheMtl);
 
 	int pass;
 
 	// destroy our old pass dialogs
-	for (pass=0; pass<TheMtl->Get_Pass_Count();pass++) {
+	for (pass = 0; pass < TheMtl->Get_Pass_Count(); pass++)
+	{
 		delete PassDialog[pass];
 		PassDialog[pass] = nullptr;
 	}
 
 	// install the new material
 	TheMtl->SetParamDlg(nullptr);
-	TheMtl = (GameMtl *)m;
+	TheMtl = (GameMtl*)m;
 	TheMtl->SetParamDlg(this);
 
 	// build a new set of pass dialogs
-	for (pass=0; pass<TheMtl->Get_Pass_Count(); pass++) {
+	for (pass = 0; pass < TheMtl->Get_Pass_Count(); pass++)
+	{
 		PassDialog[pass] = new GameMtlPassDlg(HwndEdit, IParams, TheMtl, pass);
 	}
 
@@ -140,9 +143,10 @@ void GameMtlDlg::SetThing(ReferenceTarget *m)
 // Also updates the material and the dialog.
 void GameMtlDlg::SetTime(TimeValue t)
 {
-	if (t!=CurTime) {
+	if (t != CurTime)
+	{
 		CurTime = t;
-//		TheMtl->Update(IParams->GetTime(),Valid);
+		//		TheMtl->Update(IParams->GetTime(),Valid);
 		ReloadDialog();
 	}
 }
@@ -157,7 +161,7 @@ void GameMtlDlg::ReloadDialog()
 	/*
 	** Init the surface count panel
 	*/
-	::SendMessage (HwndSurfaceType, WM_USER+101, 0, 0L);
+	::SendMessage(HwndSurfaceType, WM_USER + 101, 0, 0L);
 
 	/*
 	** Init the pass count panel
@@ -169,7 +173,7 @@ void GameMtlDlg::ReloadDialog()
 	/*
 	** Init each pass panel
 	*/
-	for(int i = 0; i < TheMtl->Get_Pass_Count(); i++)
+	for (int i = 0; i < TheMtl->Get_Pass_Count(); i++)
 	{
 		PassDialog[i]->ReloadDialog();
 	}
@@ -177,7 +181,7 @@ void GameMtlDlg::ReloadDialog()
 
 void GameMtlDlg::ActivateDlg(BOOL onoff)
 {
-	for(int i = 0; i < TheMtl->Get_Pass_Count(); i++)
+	for (int i = 0; i < TheMtl->Get_Pass_Count(); i++)
 	{
 		assert(PassDialog[i]);
 		PassDialog[i]->ActivateDlg(onoff);
@@ -186,179 +190,186 @@ void GameMtlDlg::ActivateDlg(BOOL onoff)
 
 void GameMtlDlg::Invalidate()
 {
-	InvalidateRect(HwndSurfaceType,nullptr,0);
+	InvalidateRect(HwndSurfaceType, nullptr, 0);
 
-	InvalidateRect(HwndPassCount,nullptr,0);
+	InvalidateRect(HwndPassCount, nullptr, 0);
 }
 
-BOOL	GameMtlDlg::SurfaceTypeProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
+BOOL GameMtlDlg::SurfaceTypeProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
 {
 	switch (message)
 	{
-
-		case WM_INITDIALOG:
+	case WM_INITDIALOG:
+	{
+		//
+		//	Fill the combobox with the names of the different surface types
+		//
+		for (int index = 0; index < SURFACE_TYPE_MAX; index++)
 		{
-			//
-			//	Fill the combobox with the names of the different surface types
-			//
-			for (int index = 0; index < SURFACE_TYPE_MAX; index ++) {
-				::SendDlgItemMessage (	hDlg,
-												IDC_SURFACE_TYPE_COMBO,
-												CB_ADDSTRING,
-												0,
-												(LPARAM)SURFACE_TYPE_STRINGS[index]);
-			}
-
-			//
-			// Limit the range of the static sort level spinner to 0 - MAX_SORT_LEVEL.
-			//
-			int sort_level = TheMtl->Get_Sort_Level();
-			SetupIntSpinner(hDlg, IDC_SORT_LEVEL_SPIN, IDC_SORT_LEVEL, 0, MAX_SORT_LEVEL, sort_level);
-
-			// Check the checkbox if sort_level is not SORT_LEVEL_NONE.
-			::SendDlgItemMessage(hDlg, IDC_ENABLE_SORT_LEVEL, BM_SETCHECK,
-				sort_level == SORT_LEVEL_NONE ? BST_UNCHECKED : BST_CHECKED, 0);
+			::SendDlgItemMessage(hDlg,
+			                     IDC_SURFACE_TYPE_COMBO,
+			                     CB_ADDSTRING,
+			                     0,
+			                     (LPARAM)SURFACE_TYPE_STRINGS[index]);
 		}
 
-		case WM_USER + 101:
+		//
+		// Limit the range of the static sort level spinner to 0 - MAX_SORT_LEVEL.
+		//
+		int sort_level = TheMtl->Get_Sort_Level();
+		SetupIntSpinner(hDlg, IDC_SORT_LEVEL_SPIN, IDC_SORT_LEVEL, 0, MAX_SORT_LEVEL, sort_level);
+
+		// Check the checkbox if sort_level is not SORT_LEVEL_NONE.
+		::SendDlgItemMessage(hDlg, IDC_ENABLE_SORT_LEVEL, BM_SETCHECK,
+		                     sort_level == SORT_LEVEL_NONE ? BST_UNCHECKED : BST_CHECKED, 0);
+	}
+
+	case WM_USER + 101:
+	{
+		//
+		//	Select the current surface type
+		//
+		::SendDlgItemMessage(hDlg,
+		                     IDC_SURFACE_TYPE_COMBO,
+		                     CB_SETCURSEL,
+		                     (WPARAM)TheMtl->Get_Surface_Type(),
+
+		                     0L);
+
+		//
+		// Set the correct sort level
+		//
+		int sort_level = TheMtl->Get_Sort_Level();
+		ISpinnerControl* spinner = GetISpinner(::GetDlgItem(hDlg, IDC_SORT_LEVEL_SPIN));
+		assert(spinner);
+		spinner->SetValue(sort_level, FALSE);
+		::SendDlgItemMessage(hDlg, IDC_ENABLE_SORT_LEVEL, BM_SETCHECK,
+		                     sort_level == SORT_LEVEL_NONE ? BST_UNCHECKED : BST_CHECKED, 0);
+		break;
+	}
+
+	case WM_COMMAND:
+	{
+		switch (LOWORD(wParam))
 		{
-			//
-			//	Select the current surface type
-			//
-			::SendDlgItemMessage (	hDlg,
-											IDC_SURFACE_TYPE_COMBO,
-											CB_SETCURSEL,
-											(WPARAM)TheMtl->Get_Surface_Type (),
-
-											0L);
-
-			//
-			// Set the correct sort level
-			//
-			int sort_level = TheMtl->Get_Sort_Level();
-			ISpinnerControl *spinner = GetISpinner(::GetDlgItem(hDlg, IDC_SORT_LEVEL_SPIN));
-			assert(spinner);
-			spinner->SetValue(sort_level, FALSE);
-			::SendDlgItemMessage(hDlg, IDC_ENABLE_SORT_LEVEL, BM_SETCHECK,
-				sort_level == SORT_LEVEL_NONE ? BST_UNCHECKED : BST_CHECKED, 0);
-			break;
-		}
-
-		case WM_COMMAND:
-		{
-			switch(LOWORD(wParam))
+		case IDC_SURFACE_TYPE_COMBO:
+			if (HIWORD(wParam) == CBN_SELCHANGE)
 			{
-			case IDC_SURFACE_TYPE_COMBO:
-				if(HIWORD(wParam) == CBN_SELCHANGE)
-				{
-					unsigned int type = ::SendDlgItemMessage (hDlg, IDC_SURFACE_TYPE_COMBO, CB_GETCURSEL, 0, 0L);
-					TheMtl->Set_Surface_Type (type);
-				}
-				break;
-
-			case IDC_ENABLE_SORT_LEVEL:
-				if (HIWORD(wParam) == BN_CLICKED)
-				{
-					// If the 'enable' checkbox was unchecked, set the sort level to NONE.
-					int state = ::IsDlgButtonChecked(hDlg, IDC_ENABLE_SORT_LEVEL);
-					ISpinnerControl *spinner = GetISpinner(::GetDlgItem(hDlg, IDC_SORT_LEVEL_SPIN));
-					assert(spinner);
-					if (state == BST_UNCHECKED)
-					{
-						spinner->SetValue(SORT_LEVEL_NONE, FALSE);
-						TheMtl->Set_Sort_Level(SORT_LEVEL_NONE);
-					}
-					else if (state == BST_CHECKED)
-					{
-						// Sort level was enabled, so set it's level to 1 if it was NONE before.
-						if (spinner->GetIVal() == SORT_LEVEL_NONE)
-						{
-							spinner->SetValue(1, FALSE);
-							TheMtl->Set_Sort_Level(1);
-						}
-					}
-				}
+				unsigned int type = ::SendDlgItemMessage(hDlg, IDC_SURFACE_TYPE_COMBO, CB_GETCURSEL, 0, 0L);
+				TheMtl->Set_Surface_Type(type);
 			}
 			break;
-		}
 
-		case CC_SPINNER_CHANGE:
-		{
-			ISpinnerControl *spinner = (ISpinnerControl*)lParam;
-			switch(LOWORD(wParam))
+		case IDC_ENABLE_SORT_LEVEL:
+			if (HIWORD(wParam) == BN_CLICKED)
 			{
-			case IDC_SORT_LEVEL_SPIN:
-				// Check the 'enabled' checkbox if sort level != SORT_LEVEL_NONE, uncheck it otherwise.
-				::SendDlgItemMessage(hDlg, IDC_ENABLE_SORT_LEVEL, BM_SETCHECK,
-					spinner->GetIVal() == SORT_LEVEL_NONE ? BST_UNCHECKED : BST_CHECKED, 0);
-				TheMtl->Set_Sort_Level(spinner->GetIVal());
-				break;
+				// If the 'enable' checkbox was unchecked, set the sort level to NONE.
+				int state = ::IsDlgButtonChecked(hDlg, IDC_ENABLE_SORT_LEVEL);
+				ISpinnerControl* spinner = GetISpinner(::GetDlgItem(hDlg, IDC_SORT_LEVEL_SPIN));
+				assert(spinner);
+				if (state == BST_UNCHECKED)
+				{
+					spinner->SetValue(SORT_LEVEL_NONE, FALSE);
+					TheMtl->Set_Sort_Level(SORT_LEVEL_NONE);
+				}
+				else if (state == BST_CHECKED)
+				{
+					// Sort level was enabled, so set it's level to 1 if it was NONE before.
+					if (spinner->GetIVal() == SORT_LEVEL_NONE)
+					{
+						spinner->SetValue(1, FALSE);
+						TheMtl->Set_Sort_Level(1);
+					}
+				}
 			}
+		}
+		break;
+	}
+
+	case CC_SPINNER_CHANGE:
+	{
+		ISpinnerControl* spinner = (ISpinnerControl*)lParam;
+		switch (LOWORD(wParam))
+		{
+		case IDC_SORT_LEVEL_SPIN:
+			// Check the 'enabled' checkbox if sort level != SORT_LEVEL_NONE, uncheck it otherwise.
+			::SendDlgItemMessage(hDlg, IDC_ENABLE_SORT_LEVEL, BM_SETCHECK,
+			                     spinner->GetIVal() == SORT_LEVEL_NONE ? BST_UNCHECKED : BST_CHECKED, 0);
+			TheMtl->Set_Sort_Level(spinner->GetIVal());
 			break;
 		}
+		break;
+	}
 	}
 
 	return FALSE;
 }
 
-
-BOOL	GameMtlDlg::PassCountProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
+BOOL GameMtlDlg::PassCountProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
 {
 	switch (message)
 	{
-		case WM_INITDIALOG:
-			break;
+	case WM_INITDIALOG:
+		break;
 
-		case WM_COMMAND:
-			switch(LOWORD(wParam))
+	case WM_COMMAND:
+		switch (LOWORD(wParam))
+		{
+		case IDC_SETPASSCOUNT:
+			if (HIWORD(wParam) == BN_CLICKED)
 			{
-			case IDC_SETPASSCOUNT:
-				if(HIWORD(wParam) == BN_CLICKED)
-				{
-					Set_Pass_Count_Dialog();
-				}
+				Set_Pass_Count_Dialog();
 			}
-			break;
+		}
+		break;
 	}
 
 	return FALSE;
 }
 
-static BOOL CALLBACK SurfaceTypePanelDlgProc(HWND hwndDlg, UINT msg, WPARAM wParam,LPARAM lParam)
+static BOOL CALLBACK SurfaceTypePanelDlgProc(HWND hwndDlg, UINT msg, WPARAM wParam, LPARAM lParam)
 {
-	GameMtlDlg * theDlg;
-	if (msg == WM_INITDIALOG) {
+	GameMtlDlg* theDlg;
+	if (msg == WM_INITDIALOG)
+	{
 		theDlg = (GameMtlDlg*)lParam;
 		theDlg->HwndSurfaceType = hwndDlg;
-		SetWindowLong(hwndDlg, GWL_USERDATA,lParam);
-	} else {
-		if ((theDlg = (GameMtlDlg *)GetWindowLong(hwndDlg, GWL_USERDATA) ) == nullptr) {
+		SetWindowLong(hwndDlg, GWL_USERDATA, lParam);
+	}
+	else
+	{
+		if ((theDlg = (GameMtlDlg*)GetWindowLong(hwndDlg, GWL_USERDATA)) == nullptr)
+		{
 			return FALSE;
 		}
 	}
 
 	theDlg->IsActive = 1;
-	BOOL res = theDlg->SurfaceTypeProc(hwndDlg,msg,wParam,lParam);
+	BOOL res = theDlg->SurfaceTypeProc(hwndDlg, msg, wParam, lParam);
 	theDlg->IsActive = 0;
 
 	return res;
 }
 
-static BOOL CALLBACK PassCountPanelDlgProc(HWND hwndDlg, UINT msg, WPARAM wParam,LPARAM lParam)
+static BOOL CALLBACK PassCountPanelDlgProc(HWND hwndDlg, UINT msg, WPARAM wParam, LPARAM lParam)
 {
-	GameMtlDlg * theDlg;
-	if (msg == WM_INITDIALOG) {
+	GameMtlDlg* theDlg;
+	if (msg == WM_INITDIALOG)
+	{
 		theDlg = (GameMtlDlg*)lParam;
 		theDlg->HwndPassCount = hwndDlg;
-		SetWindowLong(hwndDlg, GWL_USERDATA,lParam);
-	} else {
-		if ((theDlg = (GameMtlDlg *)GetWindowLong(hwndDlg, GWL_USERDATA) ) == nullptr) {
+		SetWindowLong(hwndDlg, GWL_USERDATA, lParam);
+	}
+	else
+	{
+		if ((theDlg = (GameMtlDlg*)GetWindowLong(hwndDlg, GWL_USERDATA)) == nullptr)
+		{
 			return FALSE;
 		}
 	}
 
 	theDlg->IsActive = 1;
-	BOOL res = theDlg->PassCountProc(hwndDlg,msg,wParam,lParam);
+	BOOL res = theDlg->PassCountProc(hwndDlg, msg, wParam, lParam);
 	theDlg->IsActive = 0;
 
 	return res;
@@ -373,19 +384,21 @@ void GameMtlDlg::Set_Pass_Count_Dialog()
 		PassCountDialogDlgProc,
 		(LPARAM)TheMtl->Get_Pass_Count());
 
-	if (res>=0)
+	if (res >= 0)
 	{
-		if (res<=0) res = 1;
-		if (res>4) res = 4;
+		if (res <= 0)
+			res = 1;
+		if (res > 4)
+			res = 4;
 
 		char a[10];
 		sprintf(a, "%d", res);
 
 		SetWindowText(GetDlgItem(HwndPassCount, IDC_GAMEMTL_PASSCOUNT_STATIC), a);
 
-		if(TheMtl->Get_Pass_Count() != res)
+		if (TheMtl->Get_Pass_Count() != res)
 		{
-			for(int i = 0; i < TheMtl->Get_Pass_Count(); i++)
+			for (int i = 0; i < TheMtl->Get_Pass_Count(); i++)
 			{
 				delete PassDialog[i];
 				PassDialog[i] = nullptr;
@@ -393,7 +406,7 @@ void GameMtlDlg::Set_Pass_Count_Dialog()
 
 			TheMtl->Set_Pass_Count(res);
 
-			for(i = 0; i < TheMtl->Get_Pass_Count(); i++)
+			for (i = 0; i < TheMtl->Get_Pass_Count(); i++)
 			{
 				PassDialog[i] = new GameMtlPassDlg(HwndEdit, IParams, TheMtl, i);
 			}
@@ -403,49 +416,49 @@ void GameMtlDlg::Set_Pass_Count_Dialog()
 	}
 }
 
-static BOOL CALLBACK PassCountDialogDlgProc(HWND hwndDlg, UINT msg, WPARAM wParam,LPARAM lParam)
+static BOOL CALLBACK PassCountDialogDlgProc(HWND hwndDlg, UINT msg, WPARAM wParam, LPARAM lParam)
 {
 	switch (msg)
 	{
-		case WM_INITDIALOG:
+	case WM_INITDIALOG:
+	{
+		ISpinnerControl* spin = SetupIntSpinner(
+			hwndDlg, IDC_PASSCOUNT_SPIN, IDC_PASSCOUNT_EDIT,
+			1, 4, (int)lParam);
+		ReleaseISpinner(spin);
+		CenterWindow(hwndDlg, GetParent(hwndDlg));
+		break;
+	}
+
+	case WM_COMMAND:
+		switch (LOWORD(wParam))
 		{
-			ISpinnerControl *spin =	SetupIntSpinner(
-					hwndDlg,IDC_PASSCOUNT_SPIN, IDC_PASSCOUNT_EDIT,
-					1,4,(int)lParam);
+		case IDOK:
+		{
+			ISpinnerControl* spin = GetISpinner(GetDlgItem(hwndDlg, IDC_PASSCOUNT_SPIN));
+			EndDialog(hwndDlg, spin->GetIVal());
 			ReleaseISpinner(spin);
-			CenterWindow(hwndDlg,GetParent(hwndDlg));
 			break;
 		}
 
-		case WM_COMMAND:
-			switch (LOWORD(wParam))
-			{
-				case IDOK:
-				{
-					ISpinnerControl *spin = GetISpinner(GetDlgItem(hwndDlg,IDC_PASSCOUNT_SPIN));
-					EndDialog(hwndDlg,spin->GetIVal());
-					ReleaseISpinner(spin);
-					break;
-				}
-
-				case IDCANCEL:
-					EndDialog(hwndDlg,-1);
-					break;
-			}
+		case IDCANCEL:
+			EndDialog(hwndDlg, -1);
 			break;
+		}
+		break;
 
-		default:
-			return FALSE;
+	default:
+		return FALSE;
 	}
 	return TRUE;
 }
 
-
 // Adds the dialog to the material editor.
 void GameMtlDlg::Build_Dialog()
 {
-	if ((TheMtl->Flags&(GAMEMTL_ROLLUP_FLAGS))==0) {
-		TheMtl->Set_Flag(GAMEMTL_PASS0_ROLLUP_OPEN,TRUE);
+	if ((TheMtl->Flags & (GAMEMTL_ROLLUP_FLAGS)) == 0)
+	{
+		TheMtl->Set_Flag(GAMEMTL_PASS0_ROLLUP_OPEN, TRUE);
 	}
 
 	HwndSurfaceType = IParams->AddRollupPage(
@@ -454,8 +467,7 @@ void GameMtlDlg::Build_Dialog()
 		SurfaceTypePanelDlgProc,
 		Get_String(IDS_SURFACE_TYPE),
 		(LPARAM)this,
-		TheMtl->Get_Flag(GAMEMTL_SURFACE_ROLLUP_OPEN) ? 0:APPENDROLL_CLOSED
-	);
+		TheMtl->Get_Flag(GAMEMTL_SURFACE_ROLLUP_OPEN) ? 0 : APPENDROLL_CLOSED);
 
 	HwndPassCount = IParams->AddRollupPage(
 		AppInstance,
@@ -463,10 +475,10 @@ void GameMtlDlg::Build_Dialog()
 		PassCountPanelDlgProc,
 		Get_String(IDS_PASS_COUNT),
 		(LPARAM)this,
-		TheMtl->Get_Flag(GAMEMTL_PASSCOUNT_ROLLUP_OPEN) ? 0:APPENDROLL_CLOSED
-	);
+		TheMtl->Get_Flag(GAMEMTL_PASSCOUNT_ROLLUP_OPEN) ? 0 : APPENDROLL_CLOSED);
 
-	for (int i=0; i<TheMtl->Get_Pass_Count(); i++) {
+	for (int i = 0; i < TheMtl->Get_Pass_Count(); i++)
+	{
 		PassDialog[i] = new GameMtlPassDlg(HwndEdit, IParams, TheMtl, i);
 	}
 
@@ -474,6 +486,3 @@ void GameMtlDlg::Build_Dialog()
 
 	ReloadDialog();
 }
-
-
-

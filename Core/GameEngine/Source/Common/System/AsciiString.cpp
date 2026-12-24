@@ -42,11 +42,10 @@
 //
 //-----------------------------------------------------------------------------
 ///////////////////////////////////////////////////////////////////////////////
-#include "PreRTS.h"	// This must go first in EVERY cpp file in the GameEngine
+#include "PreRTS.h"    // This must go first in EVERY cpp file in the GameEngine
 
 #include "Common/CriticalSection.h"
 #include "ICU/utf8.h"
-
 
 // -----------------------------------------------------
 
@@ -87,7 +86,6 @@ inline char* skipNonWhitespace(char* p)
 	return p;
 }
 
-
 //-----------------------------------------------------------------------------
 struct StringCaseInfo
 {
@@ -102,7 +100,7 @@ struct StringCaseInfo
 	size_t uppercaseCount;
 };
 
-static StringCaseInfo getStringCaseInfo(const char *str)
+static StringCaseInfo getStringCaseInfo(const char* str)
 {
 	StringCaseInfo info;
 	const char* begin = str;
@@ -116,10 +114,11 @@ static StringCaseInfo getStringCaseInfo(const char *str)
 	return info;
 }
 
-} // namespace
+}    // namespace
 
 // -----------------------------------------------------
-AsciiString::AsciiString(const AsciiString& stringSrc) : m_data(stringSrc.m_data)
+AsciiString::AsciiString(const AsciiString& stringSrc)
+	: m_data(stringSrc.m_data)
 {
 	ScopedCriticalSection scopedCriticalSection(TheAsciiStringCriticalSection);
 	if (m_data)
@@ -136,8 +135,8 @@ void AsciiString::validate() const
 	DEBUG_ASSERTCRASH(m_data->m_refCount > 0, ("m_refCount is zero"));
 	DEBUG_ASSERTCRASH(m_data->m_refCount < 32000, ("m_refCount is suspiciously large"));
 	DEBUG_ASSERTCRASH(m_data->m_numCharsAllocated > 0, ("m_numCharsAllocated is zero"));
-//	DEBUG_ASSERTCRASH(m_data->m_numCharsAllocated < 1024, ("m_numCharsAllocated suspiciously large"));
-	DEBUG_ASSERTCRASH(strlen(m_data->peek())+1 <= m_data->m_numCharsAllocated,("str is too long (%d) for storage",strlen(m_data->peek())+1));
+	//	DEBUG_ASSERTCRASH(m_data->m_numCharsAllocated < 1024, ("m_numCharsAllocated suspiciously large"));
+	DEBUG_ASSERTCRASH(strlen(m_data->peek()) + 1 <= m_data->m_numCharsAllocated, ("str is too long (%d) for storage", strlen(m_data->peek()) + 1));
 }
 #endif
 
@@ -164,8 +163,8 @@ void AsciiString::ensureUniqueBufferOfSize(int numCharsNeeded, Bool preserveData
 	const int usableNumChars = numCharsNeeded - 1;
 
 	if (m_data &&
-			m_data->m_refCount == 1 &&
-			m_data->m_numCharsAllocated >= numCharsNeeded)
+	    m_data->m_refCount == 1 &&
+	    m_data->m_numCharsAllocated >= numCharsNeeded)
 	{
 		// no buffer manhandling is needed (it's already large enough, and unique to us)
 		if (strToCopy)
@@ -182,11 +181,11 @@ void AsciiString::ensureUniqueBufferOfSize(int numCharsNeeded, Bool preserveData
 
 	DEBUG_ASSERTCRASH(TheDynamicMemoryAllocator != nullptr, ("Cannot use dynamic memory allocator before its initialization. Check static initialization order."));
 	DEBUG_ASSERTCRASH(numCharsNeeded <= MAX_LEN, ("AsciiString::ensureUniqueBufferOfSize exceeds max string length %d with requested length %d", MAX_LEN, numCharsNeeded));
-	int minBytes = sizeof(AsciiStringData) + numCharsNeeded*sizeof(char);
+	int minBytes = sizeof(AsciiStringData) + numCharsNeeded * sizeof(char);
 	int actualBytes = TheDynamicMemoryAllocator->getActualAllocationSize(minBytes);
 	AsciiStringData* newData = (AsciiStringData*)TheDynamicMemoryAllocator->allocateBytesDoNotZero(actualBytes, "STR_AsciiString::ensureUniqueBufferOfSize");
 	newData->m_refCount = 1;
-	newData->m_numCharsAllocated = (actualBytes - sizeof(AsciiStringData))/sizeof(char);
+	newData->m_numCharsAllocated = (actualBytes - sizeof(AsciiStringData)) / sizeof(char);
 
 	if (m_data && preserveData)
 		strcpy(newData->peek(), m_data->peek());
@@ -210,7 +209,6 @@ void AsciiString::ensureUniqueBufferOfSize(int numCharsNeeded, Bool preserveData
 	validate();
 }
 
-
 // -----------------------------------------------------
 void AsciiString::releaseBuffer()
 {
@@ -229,9 +227,10 @@ void AsciiString::releaseBuffer()
 }
 
 // -----------------------------------------------------
-AsciiString::AsciiString(const char* s) : m_data(nullptr)
+AsciiString::AsciiString(const char* s)
+	: m_data(nullptr)
 {
-	//DEBUG_ASSERTCRASH(isMemoryManagerOfficiallyInited(), ("Initializing AsciiStrings prior to main (ie, as static vars) can cause memory leak reporting problems. Are you sure you want to do this?"));
+	// DEBUG_ASSERTCRASH(isMemoryManagerOfficiallyInited(), ("Initializing AsciiStrings prior to main (ie, as static vars) can cause memory leak reporting problems. Are you sure you want to do this?"));
 	int len = s ? (int)strlen(s) : 0;
 	if (len > 0)
 	{
@@ -241,7 +240,8 @@ AsciiString::AsciiString(const char* s) : m_data(nullptr)
 }
 
 // -----------------------------------------------------
-AsciiString::AsciiString(const char* s, int len) : m_data(nullptr)
+AsciiString::AsciiString(const char* s, int len)
+	: m_data(nullptr)
 {
 	if (len > 0)
 	{
@@ -292,10 +292,10 @@ void AsciiString::set(const char* s, int len)
 }
 
 // -----------------------------------------------------
-char*  AsciiString::getBufferForRead(Int len)
+char* AsciiString::getBufferForRead(Int len)
 {
 	validate();
-	DEBUG_ASSERTCRASH(len>0, ("No need to allocate 0 len strings."));
+	DEBUG_ASSERTCRASH(len > 0, ("No need to allocate 0 len strings."));
 	ensureUniqueBufferOfSize(len + 1, false, nullptr, nullptr);
 	validate();
 	return peek();
@@ -317,7 +317,7 @@ void AsciiString::translate(const UnicodeString& stringSrc)
 	{
 		// UTF-8 can need up to three bytes per wide character, so the result can exceed MAX_LEN.
 		DEBUG_CRASH(("AsciiString::translate exceeds max string length %d with required UTF-8 length %u",
-			MAX_LEN, static_cast<UnsignedInt>(dstLen)));
+		             MAX_LEN, static_cast<UnsignedInt>(dstLen)));
 		clear();
 	}
 	else
@@ -334,7 +334,7 @@ void AsciiString::concat(const char* s)
 	validate();
 	int addlen = strlen(s);
 	if (addlen == 0)
-		return;	// my, that was easy
+		return;    // my, that was easy
 
 	if (m_data)
 	{
@@ -354,7 +354,7 @@ void AsciiString::trim()
 
 	if (m_data)
 	{
-		char *c = peek();
+		char* c = peek();
 
 		//	Strip leading white space from the string.
 		c = skipWhitespace(c);
@@ -512,9 +512,9 @@ void AsciiString::format(AsciiString format, ...)
 {
 	validate();
 	va_list args;
-  va_start(args, format);
+	va_start(args, format);
 	format_va(format, args);
-  va_end(args);
+	va_end(args);
 	validate();
 }
 
@@ -523,9 +523,9 @@ void AsciiString::format(const char* format, ...)
 {
 	validate();
 	va_list args;
-  va_start(args, format);
+	va_start(args, format);
 	format_va(format, args);
-  va_end(args);
+	va_end(args);
 	validate();
 }
 
@@ -540,7 +540,7 @@ void AsciiString::format_va(const char* format, va_list args)
 {
 	validate();
 	char buf[MAX_FORMAT_BUF_LEN];
-	const int result = vsnprintf(buf, sizeof(buf)/sizeof(char), format, args);
+	const int result = vsnprintf(buf, sizeof(buf) / sizeof(char), format, args);
 	if (result >= 0)
 	{
 		set(buf);

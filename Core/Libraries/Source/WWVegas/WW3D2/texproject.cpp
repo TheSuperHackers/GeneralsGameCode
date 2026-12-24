@@ -37,7 +37,6 @@
  * 08/05/02 KM Texture class redesign
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
-
 #include "texproject.h"
 #include "vertmaterial.h"
 #include "shader.h"
@@ -49,15 +48,13 @@
 #include "assetmgr.h"
 #include "Renderer.h"
 
-
 // DEBUG DEBUG
 #include "WWLib/MPU.h"
 
-#define DEBUG_SHADOW_RENDERING					0
-//#define DEFAULT_TEXTURE_SIZE						64
+#define DEBUG_SHADOW_RENDERING 0
+// #define DEFAULT_TEXTURE_SIZE						64
 
-const float INTENSITY_RATE_OF_CHANGE			= 1.0f;			// change in intensity per second
-
+const float INTENSITY_RATE_OF_CHANGE = 1.0f;    // change in intensity per second
 
 /*
 **
@@ -130,32 +127,30 @@ const float INTENSITY_RATE_OF_CHANGE			= 1.0f;			// change in intensity per seco
 **
 */
 
-
-
-TexProjectClass::TexProjectClass() :
-	Flags(DEFAULT_FLAGS),
-	DesiredIntensity(1.0f),
-	Intensity(1.0f),
-	Attenuation(1.0f),
-	MaterialPass(nullptr),
-	Mapper1(nullptr),
-	RenderTarget(nullptr),
-	DepthStencilTarget(nullptr),
-	HFov(90.0f),
-	VFov(90.0f),
-	XMin(-10.0f),
-	XMax(10.0f),
-	YMin(-10.0f),
-	YMax(10.0f),
-	ZNear(1.0f),
-	ZFar(1000.0f)
+TexProjectClass::TexProjectClass()
+	: Flags(DEFAULT_FLAGS)
+	, DesiredIntensity(1.0f)
+	, Intensity(1.0f)
+	, Attenuation(1.0f)
+	, MaterialPass(nullptr)
+	, Mapper1(nullptr)
+	, RenderTarget(nullptr)
+	, DepthStencilTarget(nullptr)
+	, HFov(90.0f)
+	, VFov(90.0f)
+	, XMin(-10.0f)
+	, XMax(10.0f)
+	, YMin(-10.0f)
+	, YMax(10.0f)
+	, ZNear(1.0f)
+	, ZFar(1000.0f)
 {
 	// create a material pass class
-	MaterialPass = NEW_REF(MaterialPassClass,());
+	MaterialPass = NEW_REF(MaterialPassClass, ());
 	MaterialPass->Set_Cull_Volume(&WorldBoundingVolume);
 
 	// create a vertex material
-	VertexMaterialClass * vmtl = NEW_REF(VertexMaterialClass,());
+	VertexMaterialClass* vmtl = NEW_REF(VertexMaterialClass, ());
 	WWASSERT(vmtl != nullptr);
 
 	// Plug our parent's mapper into our vertex material
@@ -170,7 +165,6 @@ TexProjectClass::TexProjectClass() :
 	Init_Multiplicative();
 }
 
-
 TexProjectClass::~TexProjectClass()
 {
 	REF_PTR_RELEASE(Mapper1);
@@ -178,7 +172,6 @@ TexProjectClass::~TexProjectClass()
 	REF_PTR_RELEASE(RenderTarget);
 	REF_PTR_RELEASE(DepthStencilTarget);
 }
-
 
 // The size is in pixels. Note that this size is only used if you have the TexProjectClass generate
 // a texture.
@@ -190,7 +183,6 @@ void TexProjectClass::Set_Texture_Size(int size)
 	Flags |= (size << SIZE_SHIFT);
 }
 
-
 // Returns the size stored in the flags variable. This can be different than the actual texture's
 // size if you manually installed a texture. This size is only used when automatically generating a
 // texture as is the case when creating shadows.
@@ -199,17 +191,18 @@ int TexProjectClass::Get_Texture_Size()
 	return (Flags & SIZE_MASK) >> SIZE_SHIFT;
 }
 
-
 // See the TexProjectClass header file for valid flags.
-void TexProjectClass::Set_Flag(uint32 flag,bool onoff)
+void TexProjectClass::Set_Flag(uint32 flag, bool onoff)
 {
-	if (onoff) {
+	if (onoff)
+	{
 		Flags |= flag;
-	} else {
+	}
+	else
+	{
 		Flags &= ~flag;
 	}
 }
-
 
 // See the TexProjectClass header file for valid flags.
 bool TexProjectClass::Get_Flag(uint32 flag) const
@@ -217,21 +210,20 @@ bool TexProjectClass::Get_Flag(uint32 flag) const
 	return (Flags & flag) == flag;
 }
 
-
 // The "intensity" is a value between 0 and 1. At 0, the projector will have no effect. At 1, the
 // projector will be at its highest strength. The intensity will automatically smoothly interpolate
 // towards the value specified unless you use the immediate option.
-void TexProjectClass::Set_Intensity(float intensity,bool immediate)
+void TexProjectClass::Set_Intensity(float intensity, bool immediate)
 {
 	WWASSERT(intensity <= 1.0f);
 	WWASSERT(intensity >= 0.0f);
 
 	DesiredIntensity = intensity;
-	if (immediate) {
+	if (immediate)
+	{
 		Intensity = DesiredIntensity;
 	}
 }
-
 
 // Returns the last value that was sent into this object through Set_Intensity. Note however that
 // the actual intensity used in rendering may not have arrived at that value yet.
@@ -240,14 +232,12 @@ float TexProjectClass::Get_Intensity()
 	return DesiredIntensity;
 }
 
-
 // Check if we can eliminate this projector. Only returns true if the current intensity is zero AND
 // the target intensity is zero.
 bool TexProjectClass::Is_Intensity_Zero()
 {
 	return ((Intensity == 0.0f) && (DesiredIntensity == 0.0f));
 }
-
 
 // Attenuation scales the intensity. I use attenuation to make shadows fade away as they get farther
 // away from the light source or from the viewer.
@@ -258,19 +248,16 @@ void TexProjectClass::Set_Attenuation(float attenuation)
 	Attenuation = attenuation;
 }
 
-
 float TexProjectClass::Get_Attenuation()
 {
 	return Attenuation;
 }
 
-
 // Set the state of the ATTENUATE flag.
 void TexProjectClass::Enable_Attenuation(bool onoff)
 {
-	Set_Flag(ATTENUATE,onoff);
+	Set_Flag(ATTENUATE, onoff);
 }
-
 
 // Get the state of the ATTENUATE flag.
 bool TexProjectClass::Is_Attenuation_Enabled()
@@ -278,19 +265,20 @@ bool TexProjectClass::Is_Attenuation_Enabled()
 	return Get_Flag(ATTENUATE);
 }
 
-
 void TexProjectClass::Enable_Depth_Gradient(bool onoff)
 {
-	Set_Flag(USE_DEPTH_GRADIENT,onoff);
+	Set_Flag(USE_DEPTH_GRADIENT, onoff);
 
 	// re-setup the shader settings
-	if (Get_Flag(ADDITIVE)) {
+	if (Get_Flag(ADDITIVE))
+	{
 		Init_Additive();
-	} else {
+	}
+	else
+	{
 		Init_Multiplicative();
 	}
 }
-
 
 bool TexProjectClass::Is_Depth_Gradient_Enabled(bool onoff)
 {
@@ -301,32 +289,33 @@ bool TexProjectClass::Is_Depth_Gradient_Enabled(bool onoff)
 // onto.
 void TexProjectClass::Init_Multiplicative()
 {
-	Set_Flag(ADDITIVE,false);
+	Set_Flag(ADDITIVE, false);
 
 	/*
 	** Set up the shader
 	*/
-	static ShaderClass mult_shader(		SHADE_CNST(	ShaderClass::PASS_LEQUAL,						//depth_compare,
-																	ShaderClass::DEPTH_WRITE_DISABLE,			//depth_mask,
-																	ShaderClass::COLOR_WRITE_ENABLE,				//color_mask,
-																	ShaderClass::SRCBLEND_ZERO,					//src_blend,
-																	ShaderClass::DSTBLEND_SRC_COLOR,				//dst_blend,
-																	ShaderClass::FOG_DISABLE,						//fog,
-																	ShaderClass::GRADIENT_ADD,						//pri_grad,
-																	ShaderClass::SECONDARY_GRADIENT_DISABLE,	//sec_grad,
-																	ShaderClass::TEXTURING_ENABLE,				//texture,
+	static ShaderClass mult_shader(SHADE_CNST(ShaderClass::PASS_LEQUAL,    // depth_compare,
+	                                          ShaderClass::DEPTH_WRITE_DISABLE,    // depth_mask,
+	                                          ShaderClass::COLOR_WRITE_ENABLE,    // color_mask,
+	                                          ShaderClass::SRCBLEND_ZERO,    // src_blend,
+	                                          ShaderClass::DSTBLEND_SRC_COLOR,    // dst_blend,
+	                                          ShaderClass::FOG_DISABLE,    // fog,
+	                                          ShaderClass::GRADIENT_ADD,    // pri_grad,
+	                                          ShaderClass::SECONDARY_GRADIENT_DISABLE,    // sec_grad,
+	                                          ShaderClass::TEXTURING_ENABLE,    // texture,
 
-																	ShaderClass::ALPHATEST_DISABLE,				//alpha_test,
-																	ShaderClass::CULL_MODE_ENABLE,				//cull mode
-																	0,														//post_det_color,
-																	0) );													//post_det_alpha
+	                                          ShaderClass::ALPHATEST_DISABLE,    // alpha_test,
+	                                          ShaderClass::CULL_MODE_ENABLE,    // cull mode
+	                                          0,    // post_det_color,
+	                                          0));    // post_det_alpha
 
-	if (WW3DAssetManager::Get_Instance()->Get_Activate_Fog_On_Load()) {
-		mult_shader.Enable_Fog ("TexProjectClass");
+	if (WW3DAssetManager::Get_Instance()->Get_Activate_Fog_On_Load())
+	{
+		mult_shader.Enable_Fog("TexProjectClass");
 	}
 
-	if (Get_Flag(USE_DEPTH_GRADIENT)) {
-
+	if (Get_Flag(USE_DEPTH_GRADIENT))
+	{
 		/*
 		** enable multi-texturing
 		*/
@@ -335,18 +324,21 @@ void TexProjectClass::Init_Multiplicative()
 		/*
 		** plug the gradient texture into the second stage
 		*/
-		TextureClass * grad_tex = WW3DAssetManager::Get_Instance()->Get_Texture("MultProjectorGradient.tga");
-		if (grad_tex) {
+		TextureClass* grad_tex = WW3DAssetManager::Get_Instance()->Get_Texture("MultProjectorGradient.tga");
+		if (grad_tex)
+		{
 			grad_tex->Get_Filter().Set_U_Addr_Mode(TextureFilterClass::TEXTURE_ADDRESS_CLAMP);
 			grad_tex->Get_Filter().Set_V_Addr_Mode(TextureFilterClass::TEXTURE_ADDRESS_CLAMP);
-			MaterialPass->Set_Texture(grad_tex,1);
+			MaterialPass->Set_Texture(grad_tex, 1);
 			grad_tex->Release_Ref();
-		} else {
+		}
+		else
+		{
 			WWDEBUG_SAY(("Could not find texture: MultProjectorGradient.tga!"));
 		}
-
-	} else {
-
+	}
+	else
+	{
 		/*
 		** disable multi-texturing
 		*/
@@ -355,7 +347,7 @@ void TexProjectClass::Init_Multiplicative()
 		/*
 		** remove the texture from the second stage
 		*/
-		MaterialPass->Set_Texture(nullptr,1);
+		MaterialPass->Set_Texture(nullptr, 1);
 	}
 
 #if (DEBUG_SHADOW_RENDERING)
@@ -369,52 +361,56 @@ void TexProjectClass::Init_Multiplicative()
 	/*
 	** Set up the Vertex Material parameters
 	*/
-	VertexMaterialClass * vmtl = MaterialPass->Peek_Material();
-	vmtl->Set_Ambient(0,0,0);
-	vmtl->Set_Diffuse(0,0,0);
-	vmtl->Set_Specular(0,0,0);
-	vmtl->Set_Emissive(0.0f,0.0f,0.0f);
+	VertexMaterialClass* vmtl = MaterialPass->Peek_Material();
+	vmtl->Set_Ambient(0, 0, 0);
+	vmtl->Set_Diffuse(0, 0, 0);
+	vmtl->Set_Specular(0, 0, 0);
+	vmtl->Set_Emissive(0.0f, 0.0f, 0.0f);
 	vmtl->Set_Opacity(1.0f);
-	vmtl->Set_Lighting(true); // I need the emissive value to scale the intensity of the shadow
+	vmtl->Set_Lighting(true);    // I need the emissive value to scale the intensity of the shadow
 
 	/*
 	** Set up some mapper settings related to depth gradient
 	*/
-	if (Get_Flag(USE_DEPTH_GRADIENT)) {
-		if (Mapper1 == nullptr) {
-			Mapper1 = NEW_REF(MatrixMapperClass,(1));
+	if (Get_Flag(USE_DEPTH_GRADIENT))
+	{
+		if (Mapper1 == nullptr)
+		{
+			Mapper1 = NEW_REF(MatrixMapperClass, (1));
 		}
 		Mapper1->Set_Type(MatrixMapperClass::DEPTH_GRADIENT);
-		vmtl->Set_Mapper(Mapper1,1);
-	} else {
-		vmtl->Set_Mapper(nullptr,1);
+		vmtl->Set_Mapper(Mapper1, 1);
+	}
+	else
+	{
+		vmtl->Set_Mapper(nullptr, 1);
 	}
 }
 
-
 void TexProjectClass::Init_Additive()
 {
-	Set_Flag(ADDITIVE,true);
+	Set_Flag(ADDITIVE, true);
 
 	/*
 	** Set up the shader
 	*/
-	static ShaderClass add_shader(		SHADE_CNST(	ShaderClass::PASS_LEQUAL,						//depth_compare,
-																	ShaderClass::DEPTH_WRITE_DISABLE,			//depth_mask,
-																	ShaderClass::COLOR_WRITE_ENABLE,				//color_mask,
-																	ShaderClass::SRCBLEND_ONE,						//src_blend,
-																	ShaderClass::DSTBLEND_ONE,						//dst_blend,
-																	ShaderClass::FOG_DISABLE,						//fog,
-																	ShaderClass::GRADIENT_MODULATE,				//pri_grad,
-																	ShaderClass::SECONDARY_GRADIENT_DISABLE,	//sec_grad,
-																	ShaderClass::TEXTURING_ENABLE,				//texture,
-																	ShaderClass::ALPHATEST_DISABLE,				//alpha_test,
-																	ShaderClass::CULL_MODE_ENABLE,				//cullmode,
-																	ShaderClass::DETAILCOLOR_DISABLE,			//post_det_color,
-																	ShaderClass::DETAILALPHA_DISABLE) );		//post_det_alpha
+	static ShaderClass add_shader(SHADE_CNST(ShaderClass::PASS_LEQUAL,    // depth_compare,
+	                                         ShaderClass::DEPTH_WRITE_DISABLE,    // depth_mask,
+	                                         ShaderClass::COLOR_WRITE_ENABLE,    // color_mask,
+	                                         ShaderClass::SRCBLEND_ONE,    // src_blend,
+	                                         ShaderClass::DSTBLEND_ONE,    // dst_blend,
+	                                         ShaderClass::FOG_DISABLE,    // fog,
+	                                         ShaderClass::GRADIENT_MODULATE,    // pri_grad,
+	                                         ShaderClass::SECONDARY_GRADIENT_DISABLE,    // sec_grad,
+	                                         ShaderClass::TEXTURING_ENABLE,    // texture,
+	                                         ShaderClass::ALPHATEST_DISABLE,    // alpha_test,
+	                                         ShaderClass::CULL_MODE_ENABLE,    // cullmode,
+	                                         ShaderClass::DETAILCOLOR_DISABLE,    // post_det_color,
+	                                         ShaderClass::DETAILALPHA_DISABLE));    // post_det_alpha
 
-	if (WW3DAssetManager::Get_Instance()->Get_Activate_Fog_On_Load()) {
-		add_shader.Enable_Fog ("TexProjectClass");
+	if (WW3DAssetManager::Get_Instance()->Get_Activate_Fog_On_Load())
+	{
+		add_shader.Enable_Fog("TexProjectClass");
 	}
 
 	/*
@@ -425,13 +421,16 @@ void TexProjectClass::Init_Additive()
 	/*
 	** plug in the gradient texture
 	*/
-	TextureClass * grad_tex = WW3DAssetManager::Get_Instance()->Get_Texture("AddProjectorGradient.tga");
-	if (grad_tex) {
+	TextureClass* grad_tex = WW3DAssetManager::Get_Instance()->Get_Texture("AddProjectorGradient.tga");
+	if (grad_tex)
+	{
 		grad_tex->Get_Filter().Set_U_Addr_Mode(TextureFilterClass::TEXTURE_ADDRESS_CLAMP);
 		grad_tex->Get_Filter().Set_V_Addr_Mode(TextureFilterClass::TEXTURE_ADDRESS_CLAMP);
-		MaterialPass->Set_Texture(grad_tex,1);
+		MaterialPass->Set_Texture(grad_tex, 1);
 		grad_tex->Release_Ref();
-	} else {
+	}
+	else
+	{
 		WWDEBUG_SAY(("Could not find texture: AddProjectorGradient.tga!"));
 	}
 
@@ -446,27 +445,27 @@ void TexProjectClass::Init_Additive()
 	/*
 	** Set up the Vertex Material parameters
 	*/
-	VertexMaterialClass * vmtl = MaterialPass->Peek_Material();
-	vmtl->Set_Ambient(0,0,0);
-	vmtl->Set_Diffuse(0,0,0);
-	vmtl->Set_Specular(0,0,0);
-	vmtl->Set_Emissive(1,1,1);
+	VertexMaterialClass* vmtl = MaterialPass->Peek_Material();
+	vmtl->Set_Ambient(0, 0, 0);
+	vmtl->Set_Diffuse(0, 0, 0);
+	vmtl->Set_Specular(0, 0, 0);
+	vmtl->Set_Emissive(1, 1, 1);
 	vmtl->Set_Opacity(1.0f);
-	vmtl->Set_Lighting(true); //need emissive to scale the intensity of the projector
+	vmtl->Set_Lighting(true);    // need emissive to scale the intensity of the projector
 
 	/*
 	** Set up some mapper settings related to depth gradient
 	** Additive texture projections always use the normal gradient
 	*/
-	if (Mapper1 == nullptr) {
-		Mapper1 = NEW_REF(MatrixMapperClass,(1));
+	if (Mapper1 == nullptr)
+	{
+		Mapper1 = NEW_REF(MatrixMapperClass, (1));
 	}
 	Mapper1->Set_Type(MatrixMapperClass::NORMAL_GRADIENT);
-	vmtl->Set_Mapper(Mapper1,1);
+	vmtl->Set_Mapper(Mapper1, 1);
 }
 
-
-void TexProjectClass::Set_Texture(TextureClass * texture)
+void TexProjectClass::Set_Texture(TextureClass* texture)
 {
 	if (texture != nullptr)
 	{
@@ -476,38 +475,33 @@ void TexProjectClass::Set_Texture(TextureClass * texture)
 	}
 }
 
-
-TextureClass * TexProjectClass::Get_Texture() const
+TextureClass* TexProjectClass::Get_Texture() const
 {
 	return MaterialPass->Get_Texture();
 }
 
-
-TextureClass * TexProjectClass::Peek_Texture() const
+TextureClass* TexProjectClass::Peek_Texture() const
 {
 	return MaterialPass->Peek_Texture();
 }
 
-
-MaterialPassClass * TexProjectClass::Peek_Material_Pass()
+MaterialPassClass* TexProjectClass::Peek_Material_Pass()
 {
 	return MaterialPass;
 }
 
-
-void TexProjectClass::Set_Perspective_Projection(float hfov,float vfov,float znear,float zfar)
+void TexProjectClass::Set_Perspective_Projection(float hfov, float vfov, float znear, float zfar)
 {
 	HFov = hfov;
 	VFov = vfov;
 	ZNear = znear;
 	ZFar = zfar;
 
-	ProjectorClass::Set_Perspective_Projection(hfov,vfov,znear,zfar);
-	Set_Flag(PERSPECTIVE,true);
+	ProjectorClass::Set_Perspective_Projection(hfov, vfov, znear, zfar);
+	Set_Flag(PERSPECTIVE, true);
 }
 
-
-void TexProjectClass::Set_Ortho_Projection(float xmin,float xmax,float ymin,float ymax,float znear,float zfar)
+void TexProjectClass::Set_Ortho_Projection(float xmin, float xmax, float ymin, float ymax, float znear, float zfar)
 {
 	XMin = xmin;
 	XMax = xmax;
@@ -516,56 +510,52 @@ void TexProjectClass::Set_Ortho_Projection(float xmin,float xmax,float ymin,floa
 	ZNear = znear;
 	ZFar = zfar;
 
-	ProjectorClass::Set_Ortho_Projection(xmin,xmax,ymin,ymax,znear,zfar);
-	Set_Flag(PERSPECTIVE,false);
+	ProjectorClass::Set_Ortho_Projection(xmin, xmax, ymin, ymax, znear, zfar);
+	Set_Flag(PERSPECTIVE, false);
 }
 
 // Automates the process of generating the perspective parameters needed to tightly bound the
 // projection of an object. If znear or zfar is -1.0, it will be generated.
-bool TexProjectClass::Compute_Perspective_Projection
-(
-	RenderObjClass *	model,
-	const Vector3 &	lightpos,
-	float					znear,
-	float					zfar
-)
+bool TexProjectClass::Compute_Perspective_Projection(
+	RenderObjClass* model,
+	const Vector3& lightpos,
+	float znear,
+	float zfar)
 {
-	if (model == nullptr) {
+	if (model == nullptr)
+	{
 		WWDEBUG_SAY(("Attempting to generate projection for a null model"));
 		return false;
 	}
 
 	AABoxClass box;
 	model->Get_Obj_Space_Bounding_Box(box);
-	const Matrix3D & tm = model->Get_Transform();
+	const Matrix3D& tm = model->Get_Transform();
 
-	return Compute_Perspective_Projection(box,tm,lightpos,znear,zfar);
+	return Compute_Perspective_Projection(box, tm, lightpos, znear, zfar);
 }
-
 
 // Automates the process of generating the perspective parameters needed to tightly bound the
 // projection of an object. If znear or zfar is -1.0, it will be generated.
-bool TexProjectClass::Compute_Perspective_Projection
-(
-	const AABoxClass & obj_box,
-	const Matrix3D & tm,
-	const Vector3 & lightpos,
+bool TexProjectClass::Compute_Perspective_Projection(
+	const AABoxClass& obj_box,
+	const Matrix3D& tm,
+	const Vector3& lightpos,
 	float user_znear,
-	float user_zfar
-)
+	float user_zfar)
 {
 	/*
 	** Compute the center of the box in world-space
 	*/
 	Vector3 wrld_center;
-	Matrix3D::Transform_Vector(tm,obj_box.Center,&wrld_center);
+	Matrix3D::Transform_Vector(tm, obj_box.Center, &wrld_center);
 
 	/*
 	** Create a camera transform looking at the object.
 	** Set this as our transform later in this routine.
 	*/
-	Matrix3D texture_tm,texture_tm_inv;
-	texture_tm.Look_At(lightpos,wrld_center,0.0f);
+	Matrix3D texture_tm, texture_tm_inv;
+	texture_tm.Look_At(lightpos, wrld_center, 0.0f);
 	texture_tm.Get_Orthogonal_Inverse(texture_tm_inv);
 
 	/*
@@ -573,14 +563,15 @@ bool TexProjectClass::Compute_Perspective_Projection
 	*/
 	AABoxClass box = obj_box;
 	Matrix3D obj_to_texture;
-	Matrix3D::Multiply(texture_tm_inv,tm,&obj_to_texture);
+	Matrix3D::Multiply(texture_tm_inv, tm, &obj_to_texture);
 	box.Transform(obj_to_texture);
 
 	/*
 	** If the box is behind the viewpoint or the viewpoint is inside the box
 	** our FOV will be > 180 degrees. Have to give up
 	*/
-	if ((box.Center.Z > 0.0f) || (box.Extent.Z > WWMath::Fabsf_Legacy(box.Center.Z))) {
+	if ((box.Center.Z > 0.0f) || (box.Extent.Z > WWMath::Fabsf_Legacy(box.Center.Z)))
+	{
 		return false;
 	}
 
@@ -588,13 +579,15 @@ bool TexProjectClass::Compute_Perspective_Projection
 	** Compute the frustum parameters. Remember that our z coordinates are negative but the
 	** projection code needs positive z distances.
 	*/
-	float znear = -box.Center.Z; //-(box.Center.Z + obj_box.Extent.Quick_Length());
+	float znear = -box.Center.Z;    //-(box.Center.Z + obj_box.Extent.Quick_Length());
 	float zfar = -(box.Center.Z - obj_box.Extent.Quick_Length()) * 2.0f;
 
-	if (user_znear != -1.0f) {
+	if (user_znear != -1.0f)
+	{
 		znear = box.Center.Z + user_znear;
 	}
-	if (user_zfar != -1.0f) {
+	if (user_zfar != -1.0f)
+	{
 		zfar = box.Center.Z + user_zfar;
 	}
 
@@ -606,45 +599,40 @@ bool TexProjectClass::Compute_Perspective_Projection
 	/*
 	** Plug in the results.
 	*/
-	Set_Perspective_Projection(hfov,vfov,znear,zfar);
+	Set_Perspective_Projection(hfov, vfov, znear, zfar);
 	Set_Transform(texture_tm);
 	return true;
 }
 
-
 // Generates the orthographic projection parameters to tightly bound an object. If znear or zfar is
 // -1.0, it will be generated.
-bool TexProjectClass::Compute_Ortho_Projection
-(
-	RenderObjClass *	model,
-	const Vector3 &	lightdir,
-	float					znear,
-	float					zfar
-)
+bool TexProjectClass::Compute_Ortho_Projection(
+	RenderObjClass* model,
+	const Vector3& lightdir,
+	float znear,
+	float zfar)
 {
-	if (model == nullptr) {
+	if (model == nullptr)
+	{
 		WWDEBUG_SAY(("Attempting to generate projection for a null model"));
 		return false;
 	}
 
 	AABoxClass box;
 	model->Get_Obj_Space_Bounding_Box(box);
-	const Matrix3D & tm = model->Get_Transform();
+	const Matrix3D& tm = model->Get_Transform();
 
-	return Compute_Ortho_Projection(box,tm,lightdir,znear,zfar);
+	return Compute_Ortho_Projection(box, tm, lightdir, znear, zfar);
 }
-
 
 // Generates the orthographic projection parameters to tightly bound an object. If znear or zfar is
 // -1.0, it will be generated.
-bool TexProjectClass::Compute_Ortho_Projection
-(
-	const AABoxClass & obj_box,
-	const Matrix3D & tm,
-	const Vector3 & lightdir,
+bool TexProjectClass::Compute_Ortho_Projection(
+	const AABoxClass& obj_box,
+	const Matrix3D& tm,
+	const Vector3& lightdir,
 	float user_znear,
-	float user_zfar
-)
+	float user_zfar)
 {
 	/*
 	** Compute the center of the box in world-space
@@ -659,8 +647,8 @@ bool TexProjectClass::Compute_Ortho_Projection
 	Vector3 camera_target = wrldbox.Center;
 	Vector3 camera_position = camera_target - 2.0f * wrldbox.Extent.Length() * lightdir;
 
-	Matrix3D texture_tm,texture_tm_inv;
-	texture_tm.Look_At(camera_position,camera_target,0.0f);
+	Matrix3D texture_tm, texture_tm_inv;
+	texture_tm.Look_At(camera_position, camera_target, 0.0f);
 	texture_tm.Get_Orthogonal_Inverse(texture_tm_inv);
 
 	/*
@@ -668,7 +656,7 @@ bool TexProjectClass::Compute_Ortho_Projection
 	*/
 	AABoxClass box = obj_box;
 	Matrix3D obj_to_texture;
-	Matrix3D::Multiply(texture_tm_inv,tm,&obj_to_texture);
+	Matrix3D::Multiply(texture_tm_inv, tm, &obj_to_texture);
 	box.Transform(obj_to_texture);
 
 	/*
@@ -680,35 +668,35 @@ bool TexProjectClass::Compute_Ortho_Projection
 	** Compute the frustum parameters.  Note that znear and zfar are supposed to
 	** be positive distances for the projection code.
 	*/
-	float znear = -box.Center.Z; //-(box.Center.Z + obj_box.Extent.Quick_Length());
+	float znear = -box.Center.Z;    //-(box.Center.Z + obj_box.Extent.Quick_Length());
 	float zfar = -(box.Center.Z - obj_box.Extent.Quick_Length()) * 2.0f;
 
-	if (user_znear != -1.0f) {
+	if (user_znear != -1.0f)
+	{
 		znear = -box.Center.Z + user_znear;
 	}
-	if (user_zfar != -1.0f) {
+	if (user_zfar != -1.0f)
+	{
 		zfar = -box.Center.Z + user_zfar;
 	}
 
 	/*
 	** All done!
 	*/
-	Set_Ortho_Projection(	box.Center.X - box.Extent.X,
-									box.Center.X + box.Extent.X,
-									box.Center.Y - box.Extent.Y,
-									box.Center.Y + box.Extent.Y,
-									znear,
-									zfar	);
+	Set_Ortho_Projection(box.Center.X - box.Extent.X,
+	                     box.Center.X + box.Extent.X,
+	                     box.Center.Y - box.Extent.Y,
+	                     box.Center.Y + box.Extent.Y,
+	                     znear,
+	                     zfar);
 	Set_Transform(texture_tm);
 	return true;
 }
 
 // Generates texture by rendering an object.
-bool TexProjectClass::Compute_Texture
-(
-	RenderObjClass * model,
-	SpecialRenderInfoClass * context
-)
+bool TexProjectClass::Compute_Texture(
+	RenderObjClass* model,
+	SpecialRenderInfoClass* context)
 {
 	if ((model == nullptr) || (context == nullptr))
 	{
@@ -717,20 +705,20 @@ bool TexProjectClass::Compute_Texture
 	/*
 	** Render to texture
 	*/
-	TextureClass * rtarget=nullptr;
-	ZTextureClass* ztarget=nullptr;
+	TextureClass* rtarget = nullptr;
+	ZTextureClass* ztarget = nullptr;
 
-	Peek_Render_Target(&rtarget,&ztarget);
+	Peek_Render_Target(&rtarget, &ztarget);
 
 	if (rtarget != nullptr)
 	{
 		// set projector for render context KJM
-		context->Texture_Projector=this;
+		context->Texture_Projector = this;
 
 		/*
 		** Set the render target
 		*/
-		Renderer::Set_Render_Target_With_Z (rtarget,ztarget);
+		Renderer::Set_Render_Target_With_Z(rtarget, ztarget);
 
 		/*
 		** Set up the camera
@@ -740,23 +728,24 @@ bool TexProjectClass::Compute_Texture
 		/*
 		** Render the object
 		*/
-		Vector3 color(0.0f,0.0f,0.0f);
-		if (Get_Flag(ADDITIVE) == false) {
-			color.Set(1.0f,1.0f,1.0f);
+		Vector3 color(0.0f, 0.0f, 0.0f);
+		if (Get_Flag(ADDITIVE) == false)
+		{
+			color.Set(1.0f, 1.0f, 1.0f);
 		}
 
-		bool zclear=ztarget!=nullptr;
+		bool zclear = ztarget != nullptr;
 
-		bool snapshot=WW3D::Is_Snapshot_Activated();
+		bool snapshot = WW3D::Is_Snapshot_Activated();
 		SNAPSHOT_SAY(("TexProjectCLass::Begin_Render()"));
-		WW3DErrorType renderResult=WW3D::Begin_Render(true,zclear,color);
+		WW3DErrorType renderResult = WW3D::Begin_Render(true, zclear, color);
 		if (renderResult == WW3D_ERROR_OK)
 		{
-			WW3D::Render(*model,*context);
+			WW3D::Render(*model, *context);
 			SNAPSHOT_SAY(("TexProjectCLass::End_Render()"));
 			WW3D::End_Render(false);
 		}
-		WW3D::Activate_Snapshot(snapshot);	// End_Render() ends the shapsnot, so restore the state
+		WW3D::Activate_Snapshot(snapshot);    // End_Render() ends the shapsnot, so restore the state
 
 		Renderer::Set_Default_Render_Target();
 		return renderResult == WW3D_ERROR_OK;
@@ -765,77 +754,73 @@ bool TexProjectClass::Compute_Texture
 	return true;
 }
 
-
 bool TexProjectClass::Needs_Render_Target()
 {
 	return Get_Flag(TEXTURE_DIRTY);
 }
 
-
-void TexProjectClass::Set_Render_Target
-(
+void TexProjectClass::Set_Render_Target(
 	TextureClass* render_target,
-	ZTextureClass* zbuffer
-)
+	ZTextureClass* zbuffer)
 {
-	REF_PTR_SET(RenderTarget,render_target);
+	REF_PTR_SET(RenderTarget, render_target);
 	Set_Texture(RenderTarget);
-	REF_PTR_SET(DepthStencilTarget,zbuffer);
+	REF_PTR_SET(DepthStencilTarget, zbuffer);
 }
 
-TextureClass* TexProjectClass::Peek_Render_Target
-(
+TextureClass* TexProjectClass::Peek_Render_Target(
 	TextureClass** rtarget,
-	ZTextureClass** ztarget
-)
+	ZTextureClass** ztarget)
 {
 	// some uses of this function just want to know if a render target exists
-	if (rtarget==nullptr) return RenderTarget;
+	if (rtarget == nullptr)
+		return RenderTarget;
 
-	*rtarget=RenderTarget;
+	*rtarget = RenderTarget;
 
 	// don't set if pointer isn't supplied
-	if (ztarget!=nullptr)
-		*ztarget=DepthStencilTarget;
+	if (ztarget != nullptr)
+		*ztarget = DepthStencilTarget;
 
 	return RenderTarget;
 }
 
-void TexProjectClass::Configure_Camera(CameraClass & camera)
+void TexProjectClass::Configure_Camera(CameraClass& camera)
 {
 	camera.Set_Transform(Transform);
-	camera.Set_Clip_Planes(0.01f,ZFar);
+	camera.Set_Clip_Planes(0.01f, ZFar);
 
-	if (Get_Flag(PERSPECTIVE)) {
+	if (Get_Flag(PERSPECTIVE))
+	{
 		camera.Set_Projection_Type(CameraClass::PERSPECTIVE);
-		camera.Set_View_Plane(HFov,VFov);
-
-	} else {
+		camera.Set_View_Plane(HFov, VFov);
+	}
+	else
+	{
 		camera.Set_Projection_Type(CameraClass::ORTHO);
-		camera.Set_View_Plane(Vector2(XMin,YMin),Vector2(XMax,YMax));
+		camera.Set_View_Plane(Vector2(XMin, YMin), Vector2(XMax, YMax));
 	}
 
 	// Set one-pixel borders to the texture to avoid "flooding" shadows...
-	float size=Get_Texture_Size();
-	float inv_size=1.0f/size;
-	Vector2 vmin(1.0f*inv_size,1.0f*inv_size);
-	Vector2 vmax((size-1.0f)*inv_size,(size-1.0f)*inv_size);
-	camera.Set_Viewport(vmin,vmax);
+	float size = Get_Texture_Size();
+	float inv_size = 1.0f / size;
+	Vector2 vmin(1.0f * inv_size, 1.0f * inv_size);
+	Vector2 vmax((size - 1.0f) * inv_size, (size - 1.0f) * inv_size);
+	camera.Set_Viewport(vmin, vmax);
 }
 
-
-void TexProjectClass::Pre_Render_Update(const Matrix3D & camera)
+void TexProjectClass::Pre_Render_Update(const Matrix3D& camera)
 {
 	/*
 	** Mview-texture = PShadow * Mwrld-texture * Mcamera-vrld
 	*/
-	Matrix3D		world_to_texture;
-	Matrix3D		tmp;
-	Matrix4x4	view_to_texture;
+	Matrix3D world_to_texture;
+	Matrix3D tmp;
+	Matrix4x4 view_to_texture;
 
 	Transform.Get_Orthogonal_Inverse(world_to_texture);
-	Matrix3D::Multiply(world_to_texture,camera,&tmp);
-	Matrix4x4::Multiply(Projection,tmp,&view_to_texture);
+	Matrix3D::Multiply(world_to_texture, camera, &tmp);
+	Matrix4x4::Multiply(Projection, tmp, &view_to_texture);
 
 	/*
 	** update the current intensity by iterating it towards the desired intensity
@@ -843,11 +828,16 @@ void TexProjectClass::Pre_Render_Update(const Matrix3D & camera)
 	float intensity_delta = DesiredIntensity - Intensity;
 	float max_intensity_delta = INTENSITY_RATE_OF_CHANGE * WW3D::Get_Logic_Frame_Time_Seconds();
 
-	if (intensity_delta > max_intensity_delta) {
+	if (intensity_delta > max_intensity_delta)
+	{
 		Intensity += max_intensity_delta;
-	} else if (intensity_delta < -max_intensity_delta) {
+	}
+	else if (intensity_delta < -max_intensity_delta)
+	{
 		Intensity -= max_intensity_delta;
-	} else {
+	}
+	else
+	{
 		Intensity = DesiredIntensity;
 	}
 
@@ -856,35 +846,42 @@ void TexProjectClass::Pre_Render_Update(const Matrix3D & camera)
 	/*
 	** install the current intensity
 	*/
-	VertexMaterialClass * vmat = MaterialPass->Peek_Material();
-	if (Get_Flag(ADDITIVE)) {
-		vmat->Set_Emissive(actual_intensity,actual_intensity,actual_intensity);
-	} else {
-		vmat->Set_Emissive(1.0f - actual_intensity,1.0f - actual_intensity,1.0f - actual_intensity);
+	VertexMaterialClass* vmat = MaterialPass->Peek_Material();
+	if (Get_Flag(ADDITIVE))
+	{
+		vmat->Set_Emissive(actual_intensity, actual_intensity, actual_intensity);
+	}
+	else
+	{
+		vmat->Set_Emissive(1.0f - actual_intensity, 1.0f - actual_intensity, 1.0f - actual_intensity);
 	}
 
 	/*
 	** update the mappers
 	*/
-	if (Get_Flag(PERSPECTIVE)) {
+	if (Get_Flag(PERSPECTIVE))
+	{
 		Mapper->Set_Type(MatrixMapperClass::PERSPECTIVE_PROJECTION);
-	} else {
+	}
+	else
+	{
 		Mapper->Set_Type(MatrixMapperClass::ORTHO_PROJECTION);
 	}
 
-	if (Get_Texture_Size() == 0) {
-//		SurfaceClass::SurfaceDescription surface_desc;
-//		MaterialPass->Peek_Texture()->Get_Level_Description(surface_desc);
+	if (Get_Texture_Size() == 0)
+	{
+		//		SurfaceClass::SurfaceDescription surface_desc;
+		//		MaterialPass->Peek_Texture()->Get_Level_Description(surface_desc);
 		Set_Texture_Size(MaterialPass->Peek_Texture()->Get_Width());
 		WWASSERT(Get_Texture_Size() != 0);
 	}
 
-	Mapper->Set_Texture_Transform(view_to_texture,Get_Texture_Size());
-	if (Mapper1) {
-		Mapper1->Set_Texture_Transform(view_to_texture,Get_Texture_Size());
+	Mapper->Set_Texture_Transform(view_to_texture, Get_Texture_Size());
+	if (Mapper1)
+	{
+		Mapper1->Set_Texture_Transform(view_to_texture, Get_Texture_Size());
 	}
 }
-
 
 void TexProjectClass::Update_WS_Bounding_Volume()
 {
@@ -895,6 +892,5 @@ void TexProjectClass::Update_WS_Bounding_Volume()
 	*/
 	Vector3 extent;
 	WorldBoundingVolume.Compute_Axis_Aligned_Extent(&extent);
-	Set_Cull_Box(AABoxClass(WorldBoundingVolume.Center,extent));
+	Set_Cull_Box(AABoxClass(WorldBoundingVolume.Center, extent));
 }
-

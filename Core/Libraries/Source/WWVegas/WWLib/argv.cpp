@@ -39,24 +39,27 @@
 #include <stdlib.h>
 #include "ffactory.h"
 #include "RAWFILE.h"
-int   	 ArgvClass::Argc = 0;
-char 		*ArgvClass::Argv[MAX_ARGC];
+int ArgvClass::Argc = 0;
+char* ArgvClass::Argv[MAX_ARGC];
 
-ArgvClass::ArgvClass(bool case_sensitive, bool exact_size):
-	Flags(0),
-	LastArg(nullptr),
-	CurrentPos(-1)
+ArgvClass::ArgvClass(bool case_sensitive, bool exact_size)
+	: Flags(0)
+	, LastArg(nullptr)
+	, CurrentPos(-1)
 {
 	Case_Sensitive(case_sensitive);
 	Exact_Size(exact_size);
 }
 
 // If arg is nullptr, LastArg will be used.
-const char *ArgvClass::Find_Again(const char *arg)
+const char* ArgvClass::Find_Again(const char* arg)
 {
-	if (arg) {
+	if (arg)
+	{
 		LastArg = arg;
-	} else {
+	}
+	else
+	{
 		arg = LastArg;
 	}
 
@@ -64,37 +67,55 @@ const char *ArgvClass::Find_Again(const char *arg)
 	assert(LastArg);
 
 	CurrentPos++;
-	if (CurrentPos < Argc) {
-		if (Is_Case_Sensitive()) {
-			if (Is_Exact_Size()) {
+	if (CurrentPos < Argc)
+	{
+		if (Is_Case_Sensitive())
+		{
+			if (Is_Exact_Size())
+			{
 				// Case Sensitive, Exact Size.
-				for (; CurrentPos < Argc; CurrentPos++) {
-					if (strcmp(arg, Argv[CurrentPos]) == 0) {
-						return Argv[CurrentPos];
-					}
-				}
-			} else {
-				// Case Sensitive, Match first strlen(arg).
-				int len = strlen(arg);
-				for (; CurrentPos < Argc; CurrentPos++) {
-					if (strncmp(arg, Argv[CurrentPos], len) == 0) {
+				for (; CurrentPos < Argc; CurrentPos++)
+				{
+					if (strcmp(arg, Argv[CurrentPos]) == 0)
+					{
 						return Argv[CurrentPos];
 					}
 				}
 			}
-		} else {
-			if (Is_Exact_Size()) {
-				// Note case sensitive, Exact Size.
-				for (; CurrentPos < Argc; CurrentPos++) {
-					if (stricmp(arg, Argv[CurrentPos]) == 0) {
+			else
+			{
+				// Case Sensitive, Match first strlen(arg).
+				int len = strlen(arg);
+				for (; CurrentPos < Argc; CurrentPos++)
+				{
+					if (strncmp(arg, Argv[CurrentPos], len) == 0)
+					{
 						return Argv[CurrentPos];
 					}
 				}
-			} else {
+			}
+		}
+		else
+		{
+			if (Is_Exact_Size())
+			{
+				// Note case sensitive, Exact Size.
+				for (; CurrentPos < Argc; CurrentPos++)
+				{
+					if (stricmp(arg, Argv[CurrentPos]) == 0)
+					{
+						return Argv[CurrentPos];
+					}
+				}
+			}
+			else
+			{
 				// Note case sensitive, Match first strlen(arg).
 				int len = strlen(arg);
-				for (; CurrentPos < Argc; CurrentPos++) {
-					if (strnicmp(arg, Argv[CurrentPos], len) == 0) {
+				for (; CurrentPos < Argc; CurrentPos++)
+				{
+					if (strnicmp(arg, Argv[CurrentPos], len) == 0)
+					{
 						return Argv[CurrentPos];
 					}
 				}
@@ -108,11 +129,12 @@ const char *ArgvClass::Find_Again(const char *arg)
 // postfixed file name as command line params.
 // WARNING: This may be called multiple times with different strings. Once Argc reaches MAX_ARGC, no
 // more will be added.
-int ArgvClass::Init(char *lpCmdLine, const char *fileprefix)
+int ArgvClass::Init(char* lpCmdLine, const char* fileprefix)
 {
 	// Get pointer to command line.
-   char	*ptr = lpCmdLine;
-	if (!ptr || !*ptr) {
+	char* ptr = lpCmdLine;
+	if (!ptr || !*ptr)
+	{
 		return 0;
 	}
 
@@ -121,25 +143,33 @@ int ArgvClass::Init(char *lpCmdLine, const char *fileprefix)
 	// Save original Argc for return.
 	int origargc = Argc;
 
-	while (*ptr) {
-		char  *eos;
-		char  save;
+	while (*ptr)
+	{
+		char* eos;
+		char save;
 
 		// Keep anything within quotes as one string.
-		if (*ptr == '"') {
+		if (*ptr == '"')
+		{
 			ptr++;
 			eos = ptr;
 			// Search for next " or a null.
-			while (*eos && (*eos != '"')) {
+			while (*eos && (*eos != '"'))
+			{
 				eos++;
 			}
-		} else if (isspace(*ptr)) {
+		}
+		else if (isspace(*ptr))
+		{
 			ptr++;
 			continue;
-		} else {
+		}
+		else
+		{
 			eos = ptr + 1;
 			// search for next white space or null.
-			while (*eos && !isspace(*eos)) {
+			while (*eos && !isspace(*eos))
+			{
 				eos++;
 			}
 		}
@@ -152,22 +182,26 @@ int ArgvClass::Init(char *lpCmdLine, const char *fileprefix)
 		bool was_file = false;
 
 		// See if we are to load a file with parameters in it.
-		if (fp_cmp_len && strncmp(fileprefix, ptr, fp_cmp_len) == 0) {
+		if (fp_cmp_len && strncmp(fileprefix, ptr, fp_cmp_len) == 0)
+		{
 			ptr += fp_cmp_len;
-			if (*ptr) {
+			if (*ptr)
+			{
 				was_file = Load_File(ptr);
 			}
 		}
 
 		// If it was not the file or the load failed...then add parameter.
-		if (!was_file) {
+		if (!was_file)
+		{
 			// Copy string over and continue.
 			Argv[Argc] = strdup(ptr);
 			Argc++;
 		}
 
 		// If save is null, then we are at the end and we can bail out.
-		if (!save) break;
+		if (!save)
+			break;
 
 		// resore whitespace.
 		*eos = save;
@@ -175,104 +209,122 @@ int ArgvClass::Init(char *lpCmdLine, const char *fileprefix)
 	}
 
 	// Return number of params read in.
-	return(Argc - origargc);
+	return (Argc - origargc);
 }
 
-bool ArgvClass::Load_File(const char *fname)
+bool ArgvClass::Load_File(const char* fname)
 {
-	FILE *fp = fopen(fname, "r");
+	FILE* fp = fopen(fname, "r");
 
-	if (fp)  {
-		while (Argc < MAX_ARGC) {
+	if (fp)
+	{
+		while (Argc < MAX_ARGC)
+		{
 			const int maxstrlen = 255;
 			char string[maxstrlen + 1];
 
 			// Get next line in file.
-			if (!fgets(string, maxstrlen - 1, fp)) {
+			if (!fgets(string, maxstrlen - 1, fp))
+			{
 				break;
 			}
 
 			// Check for comments.
-			if ((*string != '#') && (*string != ';'))  {
+			if ((*string != '#') && (*string != ';'))
+			{
 				// Make sure null terminated.
 				string[maxstrlen - 1] = '\0';
 
-				char *ptr = string + (strlen(string) - 1);
-				while (*ptr <= ' ')  {
+				char* ptr = string + (strlen(string) - 1);
+				while (*ptr <= ' ')
+				{
 					*ptr = 0;
 
 					// Is it just a blank line?
-					if (ptr == string) {
+					if (ptr == string)
+					{
 						break;
 					}
 					ptr--;
 				}
 
 				// If there is anyting in the string. (NAK: old code used to fail for 1 char options)
-				if (strlen(string)) {
+				if (strlen(string))
+				{
 					Argv[Argc] = strdup(string);
 					Argc++;
 				}
 			}
 		}
 		fclose(fp);
-		return(true);
+		return (true);
 	}
-	return(false);
+	return (false);
 }
 
 void ArgvClass::Free()
 {
-	for (int lp = 0; lp < Argc; lp++) {
+	for (int lp = 0; lp < Argc; lp++)
+	{
 		free(Argv[lp]);
 		Argv[lp] = nullptr;
 	}
 	Argc = -1;
 }
 
-
-const char *ArgvClass::Find_Value(const char *arg)
+const char* ArgvClass::Find_Value(const char* arg)
 {
-	if (arg && *arg) {
-		const char *ptr = Find(arg);
-		if (ptr) {
-			return(Get_Cur_Value(strlen(arg)));
+	if (arg && *arg)
+	{
+		const char* ptr = Find(arg);
+		if (ptr)
+		{
+			return (Get_Cur_Value(strlen(arg)));
 		}
 	}
-	return(nullptr);
+	return (nullptr);
 }
 
-const char *ArgvClass::Get_Cur_Value(unsigned prefixlen, bool * val_in_next)
+const char* ArgvClass::Get_Cur_Value(unsigned prefixlen, bool* val_in_next)
 {
-	if (val_in_next) *val_in_next = false;
-	if (CurrentPos < 0) {
+	if (val_in_next)
+		*val_in_next = false;
+	if (CurrentPos < 0)
+	{
 		return nullptr;
 	}
-	char *ptr = Argv[CurrentPos];
+	char* ptr = Argv[CurrentPos];
 
-	if (strlen(ptr) < prefixlen) {
-		return(nullptr);
+	if (strlen(ptr) < prefixlen)
+	{
+		return (nullptr);
 	}
 
 	ptr += prefixlen;
 
 	// Look for non white space (or eol).
-	while (*ptr && !isgraph(*ptr)) {
+	while (*ptr && !isgraph(*ptr))
+	{
 		ptr++;
 	}
-	if (*ptr) {
+	if (*ptr)
+	{
 		return ptr;
 	}
 
 	// Goto next line to handle '-P data' case on command line.
 	ptr = Argv[CurrentPos + 1];
-	if (!ptr) {
+	if (!ptr)
+	{
 		return nullptr;
 	}
 
-	while (*ptr) {
-		if (isgraph(*ptr)) {
-			if (val_in_next) *val_in_next = true;
+	while (*ptr)
+	{
+		if (isgraph(*ptr))
+		{
+			if (val_in_next)
+				*val_in_next = true;
 			return ptr;
 		}
 		ptr++;
@@ -280,79 +332,63 @@ const char *ArgvClass::Get_Cur_Value(unsigned prefixlen, bool * val_in_next)
 	return (nullptr);
 }
 
-
-
-
 // WARNING: Not Tested!
-void ArgvClass::Update_Value(const char *attrib, const char *value)
+void ArgvClass::Update_Value(const char* attrib, const char* value)
 {
-	if ((Find_Value(attrib))!=nullptr)
+	if ((Find_Value(attrib)) != nullptr)
 	{
-		if (((CurrentPos+1) < Argc) && (Argv[CurrentPos+1][0] != '-'))  // update old value
+		if (((CurrentPos + 1) < Argc) && (Argv[CurrentPos + 1][0] != '-'))    // update old value
 		{
-			free(Argv[CurrentPos+1]);
-			Argv[CurrentPos+1]=strdup(value);
+			free(Argv[CurrentPos + 1]);
+			Argv[CurrentPos + 1] = strdup(value);
 		}
-		else  // add new value
+		else    // add new value
 		{
 			// shift vals down to make room
-			memmove(&(Argv[CurrentPos+2]),&(Argv[CurrentPos+1]),sizeof(char *) * (MAX_ARGC-CurrentPos-2));
-			Argv[CurrentPos+1]=strdup(value);
+			memmove(&(Argv[CurrentPos + 2]), &(Argv[CurrentPos + 1]), sizeof(char*) * (MAX_ARGC - CurrentPos - 2));
+			Argv[CurrentPos + 1] = strdup(value);
 			Argc++;
 		}
 	}
-	else  // just add the new stuff
+	else    // just add the new stuff
 		Add_Value(attrib, value);
 }
 
-
-void ArgvClass::Add_Value(const char *attrib, const char *value)
+void ArgvClass::Add_Value(const char* attrib, const char* value)
 {
 	if (attrib)
 	{
-		Argv[Argc]=strdup(attrib);
+		Argv[Argc] = strdup(attrib);
 		Argc++;
 
 		if (value)
 		{
-			Argv[Argc]=strdup(value);
+			Argv[Argc] = strdup(value);
 			Argc++;
 		}
 	}
 }
 
-
 // WARNING: THIS CONTAINS A POTENTIAL BUG - I don't want to fix it because it might be a desired
 // behavior. Given: Argv[0] = "-i test" "*.txt" as values in Argv, calling Remove_Value("-i") will
 // remove *.txt as well.
-bool ArgvClass::Remove_Value(const char *attrib)
+bool ArgvClass::Remove_Value(const char* attrib)
 {
-	int        removeCount=1;
+	int removeCount = 1;
 
-	if ((Find_Value(attrib))!=nullptr)
+	if ((Find_Value(attrib)) != nullptr)
 	{
 		free(Argv[CurrentPos]);
-		if (((CurrentPos+1) < Argc)&&(Argv[CurrentPos+1][0]!='-'))  // value for this arg
+		if (((CurrentPos + 1) < Argc) && (Argv[CurrentPos + 1][0] != '-'))    // value for this arg
 		{
-			free(Argv[CurrentPos+1]);
-			removeCount=2;
+			free(Argv[CurrentPos + 1]);
+			removeCount = 2;
 		}
-		memmove(&(Argv[CurrentPos]),&(Argv[CurrentPos+removeCount]),sizeof(char *) * (MAX_ARGC-CurrentPos-removeCount));
+		memmove(&(Argv[CurrentPos]), &(Argv[CurrentPos + removeCount]), sizeof(char*) * (MAX_ARGC - CurrentPos - removeCount));
 
-		Argc-=removeCount;
+		Argc -= removeCount;
 
-		return(true);
+		return (true);
 	}
-	return(false);
+	return (false);
 }
-
-
-
-
-
-
-
-
-
-
-

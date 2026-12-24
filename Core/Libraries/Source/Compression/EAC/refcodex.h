@@ -18,9 +18,9 @@
 
 /* Copyright (C) Electronic Arts Canada Inc. 1995-2002.  All rights reserved. */
 
-
 #ifdef __cplusplus
-extern "C" {
+extern "C"
+{
 #endif
 
 #include "codex.h"
@@ -31,24 +31,24 @@ extern "C" {
 
 /* Information Functions */
 
-CODEXABOUT *GCALL REF_about();
-bool        GCALL REF_is(const void *compresseddata);
+CODEXABOUT* GCALL REF_about();
+bool GCALL REF_is(const void* compresseddata);
 
 /* Decode Functions */
 
-int        GCALL REF_size(const void *compresseddata);
+int GCALL REF_size(const void* compresseddata);
 #ifdef __cplusplus
-int        GCALL REF_decode(void *dest, const void *compresseddata, int *compressedsize=0);
+int GCALL REF_decode(void* dest, const void* compresseddata, int* compressedsize = 0);
 #else
-int        GCALL REF_decode(void *dest, const void *compresseddata, int *compressedsize);
+int GCALL REF_decode(void* dest, const void* compresseddata, int* compressedsize);
 #endif
 
 /* Encode Functions */
 
 #ifdef __cplusplus
-int        GCALL REF_encode(void *compresseddata, const void *source, int sourcesize, int *opts=0);
+int GCALL REF_encode(void* compresseddata, const void* source, int sourcesize, int* opts = 0);
 #else
-int        GCALL REF_encode(void *compresseddata, const void *source, int sourcesize, int *opts);
+int GCALL REF_encode(void* compresseddata, const void* source, int sourcesize, int* opts);
 #endif
 
 /****************************************************************/
@@ -56,14 +56,13 @@ int        GCALL REF_encode(void *compresseddata, const void *source, int source
 /****************************************************************/
 
 #ifndef qmin
-#define qmin(a,b) ((a)<(b)?(a):(b))
+#define qmin(a, b) ((a) < (b) ? (a) : (b))
 #endif
 
 #ifndef qmax
-#define qmax(a,b) ((a)>(b)?(a):(b))
+#define qmax(a, b) ((a) > (b) ? (a) : (b))
 #endif
 
 #ifdef __cplusplus
 }
 #endif
-

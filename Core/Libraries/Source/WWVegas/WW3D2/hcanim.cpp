@@ -33,7 +33,6 @@
  *                                                                                             *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
-
 #include "hcanim.h"
 #include "assetmgr.h"
 #include "htree.h"
@@ -43,98 +42,96 @@
 #include "WWDebug/wwdebug.h"
 #include <WWLib/nstrdup.h>
 
-
 struct NodeCompressedMotionStruct
 {
 	NodeCompressedMotionStruct();
 	~NodeCompressedMotionStruct();
 
-	void SetFlavor(int flavor)  {Flavor = flavor;}
+	void SetFlavor(int flavor) { Flavor = flavor; }
 
 	int Flavor;
 
-	union {
-		struct {
-			TimeCodedMotionChannelClass *		X;
-			TimeCodedMotionChannelClass *		Y;
-			TimeCodedMotionChannelClass *		Z;
-			TimeCodedMotionChannelClass *		Q;
+	union
+	{
+		struct
+		{
+			TimeCodedMotionChannelClass* X;
+			TimeCodedMotionChannelClass* Y;
+			TimeCodedMotionChannelClass* Z;
+			TimeCodedMotionChannelClass* Q;
 		} tc;
 
-		struct {
-			AdaptiveDeltaMotionChannelClass *		X;
-			AdaptiveDeltaMotionChannelClass *		Y;
-			AdaptiveDeltaMotionChannelClass *		Z;
-			AdaptiveDeltaMotionChannelClass *		Q;
+		struct
+		{
+			AdaptiveDeltaMotionChannelClass* X;
+			AdaptiveDeltaMotionChannelClass* Y;
+			AdaptiveDeltaMotionChannelClass* Z;
+			AdaptiveDeltaMotionChannelClass* Q;
 
 		} ad;
 
-		struct {
-			 void * X;
-			 void * Y;
-			 void * Z;
-			 void * Q;
+		struct
+		{
+			void* X;
+			void* Y;
+			void* Z;
+			void* Q;
 		} vd;
 	};
 
-
-	TimeCodedBitChannelClass *			Vis;
+	TimeCodedBitChannelClass* Vis;
 };
 
-NodeCompressedMotionStruct::NodeCompressedMotionStruct() :
-	Vis(nullptr)
+NodeCompressedMotionStruct::NodeCompressedMotionStruct()
+	: Vis(nullptr)
 {
-		vd.X = nullptr;
-		vd.Y = nullptr;
-		vd.Z = nullptr;
-		vd.Q = nullptr;
+	vd.X = nullptr;
+	vd.Y = nullptr;
+	vd.Z = nullptr;
+	vd.Q = nullptr;
 }
-
 
 NodeCompressedMotionStruct::~NodeCompressedMotionStruct()
 {
 	// Needs to be changed to call the correct destructors
 
-	switch (Flavor) {
-		case ANIM_FLAVOR_TIMECODED:
-			delete tc.X;
-			delete tc.Y;
-			delete tc.Z;
-			delete tc.Q;
-			break;
-		case ANIM_FLAVOR_ADAPTIVE_DELTA:
-			delete ad.X;
-			delete ad.Y;
-			delete ad.Z;
-			delete ad.Q;
-			break;
-		default:
-			WWASSERT(0);	// unknown flavor
-			break;
+	switch (Flavor)
+	{
+	case ANIM_FLAVOR_TIMECODED:
+		delete tc.X;
+		delete tc.Y;
+		delete tc.Z;
+		delete tc.Q;
+		break;
+	case ANIM_FLAVOR_ADAPTIVE_DELTA:
+		delete ad.X;
+		delete ad.Y;
+		delete ad.Z;
+		delete ad.Q;
+		break;
+	default:
+		WWASSERT(0);    // unknown flavor
+		break;
 	}
 
 	delete Vis;
-
 }
 
-
-HCompressedAnimClass::HCompressedAnimClass() :
-	NumFrames(0),
-	NumNodes(0),
-	Flavor(0),
-	FrameRate(0),
-	NodeMotion(nullptr)
+HCompressedAnimClass::HCompressedAnimClass()
+	: NumFrames(0)
+	, NumNodes(0)
+	, Flavor(0)
+	, FrameRate(0)
+	, NodeMotion(nullptr)
 {
-	memset(Name,0,W3D_NAME_LEN);
-	memset(HierarchyName,0,W3D_NAME_LEN);
+	memset(Name, 0, W3D_NAME_LEN);
+	memset(HierarchyName, 0, W3D_NAME_LEN);
 }
-
 
 HCompressedAnimClass::~HCompressedAnimClass()
 {
 	Free();
 }
-
 
 void HCompressedAnimClass::Free()
 {
@@ -142,8 +139,7 @@ void HCompressedAnimClass::Free()
 	NodeMotion = nullptr;
 }
 
-
-int HCompressedAnimClass::Load_W3D(ChunkLoadClass & cload)
+int HCompressedAnimClass::Load_W3D(ChunkLoadClass& cload)
 {
 	int i = 0;
 	/*
@@ -154,15 +150,18 @@ int HCompressedAnimClass::Load_W3D(ChunkLoadClass & cload)
 	/*
 	**	Open the first chunk, it should be the animation header
 	*/
-	if (!cload.Open_Chunk()) return LOAD_ERROR;
+	if (!cload.Open_Chunk())
+		return LOAD_ERROR;
 
-	if (cload.Cur_Chunk_ID() != W3D_CHUNK_COMPRESSED_ANIMATION_HEADER) {
+	if (cload.Cur_Chunk_ID() != W3D_CHUNK_COMPRESSED_ANIMATION_HEADER)
+	{
 		// ERROR: Expected Animation Header!
 		return LOAD_ERROR;
 	}
 
 	W3dCompressedAnimHeaderStruct aheader;
-	if (cload.Read(&aheader,sizeof(W3dAnimHeaderStruct)) != sizeof(W3dAnimHeaderStruct)) {
+	if (cload.Read(&aheader, sizeof(W3dAnimHeaderStruct)) != sizeof(W3dAnimHeaderStruct))
+	{
 		return LOAD_ERROR;
 	}
 
@@ -174,109 +173,124 @@ int HCompressedAnimClass::Load_W3D(ChunkLoadClass & cload)
 	strlcat(Name, aheader.Name, ARRAY_SIZE(Name));
 
 	// TSS chasing crash bug 05/26/99
-   WWASSERT(HierarchyName != nullptr);
-   WWASSERT(aheader.HierarchyName != nullptr);
-   WWASSERT(sizeof(HierarchyName) >= W3D_NAME_LEN);
-	 static_assert(ARRAY_SIZE(HierarchyName) >= ARRAY_SIZE(aheader.HierarchyName), "Incorrect array size");
-	 strcpy(HierarchyName, aheader.HierarchyName);
+	WWASSERT(HierarchyName != nullptr);
+	WWASSERT(aheader.HierarchyName != nullptr);
+	WWASSERT(sizeof(HierarchyName) >= W3D_NAME_LEN);
+	static_assert(ARRAY_SIZE(HierarchyName) >= ARRAY_SIZE(aheader.HierarchyName), "Incorrect array size");
+	strcpy(HierarchyName, aheader.HierarchyName);
 
-	HTreeClass * base_pose = WW3DAssetManager::Get_Instance()->Get_HTree(HierarchyName);
-	if (base_pose == nullptr) {
+	HTreeClass* base_pose = WW3DAssetManager::Get_Instance()->Get_HTree(HierarchyName);
+	if (base_pose == nullptr)
+	{
 		goto Error;
 	}
 	NumNodes = base_pose->Num_Pivots();
 
 	NumFrames = aheader.NumFrames;
 	FrameRate = aheader.FrameRate;
-	Flavor    = aheader.Flavor;
+	Flavor = aheader.Flavor;
 
 	// Just for now
-	WWASSERT((Flavor == ANIM_FLAVOR_TIMECODED)||(Flavor == ANIM_FLAVOR_ADAPTIVE_DELTA));
+	WWASSERT((Flavor == ANIM_FLAVOR_TIMECODED) || (Flavor == ANIM_FLAVOR_ADAPTIVE_DELTA));
 
-	NodeMotion = W3DNEWARRAY NodeCompressedMotionStruct[ NumNodes ];
-	if (NodeMotion == nullptr) {
+	NodeMotion = W3DNEWARRAY NodeCompressedMotionStruct[NumNodes];
+	if (NodeMotion == nullptr)
+	{
 		goto Error;
 	}
 
 	// Initialize Flavor
-	for (i=0; i<NumNodes; i++) {
+	for (i = 0; i < NumNodes; i++)
+	{
 		NodeMotion[i].SetFlavor(Flavor);
 	}
 
 	/*
 	** Now, read in all of the other chunks (motion channels).
 	*/
-	while (cload.Open_Chunk()) {
+	while (cload.Open_Chunk())
+	{
+		switch (cload.Cur_Chunk_ID())
+		{
+		case W3D_CHUNK_COMPRESSED_ANIMATION_CHANNEL:
 
-		switch (cload.Cur_Chunk_ID()) {
-
-			case W3D_CHUNK_COMPRESSED_ANIMATION_CHANNEL:
-
-				switch ( Flavor ) {
-
-					case ANIM_FLAVOR_TIMECODED:
-					{
-						TimeCodedMotionChannelClass* tc_chan = nullptr;
-						if (!read_channel(cload,&tc_chan)) {
-							goto Error;
-						}
-						if (tc_chan->Get_Pivot() < NumNodes) {
-							add_channel(tc_chan);
-						} else {
-							// PWG 12-14-98: we have only allocated space for NumNode pivots.
-							// If we have an index that's equal or higher than NumNode we are
-							// gonna trash memory.  Boy will we trash memory.
-							// GTH 09-25-2000: print a warning and survive this error
-							delete tc_chan;
-							WWDEBUG_SAY(("ERROR! animation %s indexes a bone not present in the model. Please re-export!",Name));
-						}
-
-						break;
-					}
-
-					case ANIM_FLAVOR_ADAPTIVE_DELTA:
-					{
-						AdaptiveDeltaMotionChannelClass* ad_chan = nullptr;
-						if (!read_channel(cload,&ad_chan)) {
-							goto Error;
-						}
-						if (ad_chan->Get_Pivot() < NumNodes) {
-							add_channel(ad_chan);
-						} else {
-							// PWG 12-14-98: we have only allocated space for NumNode pivots.
-							// If we have an index that's equal or higher than NumNode we are
-							// gonna trash memory.  Boy will we trash memory.
-							// GTH 09-25-2000: print a warning and survive this error
-							delete ad_chan;
-							WWDEBUG_SAY(("ERROR! animation %s indexes a bone not present in the model. Please re-export!",Name));
-						}
-						break;
-					}
-				}
-				break;
-
-			case W3D_CHUNK_COMPRESSED_BIT_CHANNEL:
+			switch (Flavor)
 			{
-				TimeCodedBitChannelClass* newbitchan = nullptr;
-				if (!read_bit_channel(cload,&newbitchan)) {
+			case ANIM_FLAVOR_TIMECODED:
+			{
+				TimeCodedMotionChannelClass* tc_chan = nullptr;
+				if (!read_channel(cload, &tc_chan))
+				{
 					goto Error;
 				}
-				if (newbitchan->Get_Pivot() < NumNodes) {
-					add_bit_channel(newbitchan);
-				} else {
+				if (tc_chan->Get_Pivot() < NumNodes)
+				{
+					add_channel(tc_chan);
+				}
+				else
+				{
 					// PWG 12-14-98: we have only allocated space for NumNode pivots.
 					// If we have an index that's equal or higher than NumNode we are
 					// gonna trash memory.  Boy will we trash memory.
 					// GTH 09-25-2000: print a warning and survive this error
-					delete newbitchan;
-					WWDEBUG_SAY(("ERROR! animation %s indexes a bone not present in the model. Please re-export!",Name));
+					delete tc_chan;
+					WWDEBUG_SAY(("ERROR! animation %s indexes a bone not present in the model. Please re-export!", Name));
 				}
 
 				break;
 			}
 
-			default:
+			case ANIM_FLAVOR_ADAPTIVE_DELTA:
+			{
+				AdaptiveDeltaMotionChannelClass* ad_chan = nullptr;
+				if (!read_channel(cload, &ad_chan))
+				{
+					goto Error;
+				}
+				if (ad_chan->Get_Pivot() < NumNodes)
+				{
+					add_channel(ad_chan);
+				}
+				else
+				{
+					// PWG 12-14-98: we have only allocated space for NumNode pivots.
+					// If we have an index that's equal or higher than NumNode we are
+					// gonna trash memory.  Boy will we trash memory.
+					// GTH 09-25-2000: print a warning and survive this error
+					delete ad_chan;
+					WWDEBUG_SAY(("ERROR! animation %s indexes a bone not present in the model. Please re-export!", Name));
+				}
 				break;
+			}
+			}
+			break;
+
+		case W3D_CHUNK_COMPRESSED_BIT_CHANNEL:
+		{
+			TimeCodedBitChannelClass* newbitchan = nullptr;
+			if (!read_bit_channel(cload, &newbitchan))
+			{
+				goto Error;
+			}
+			if (newbitchan->Get_Pivot() < NumNodes)
+			{
+				add_bit_channel(newbitchan);
+			}
+			else
+			{
+				// PWG 12-14-98: we have only allocated space for NumNode pivots.
+				// If we have an index that's equal or higher than NumNode we are
+				// gonna trash memory.  Boy will we trash memory.
+				// GTH 09-25-2000: print a warning and survive this error
+				delete newbitchan;
+				WWDEBUG_SAY(("ERROR! animation %s indexes a bone not present in the model. Please re-export!", Name));
+			}
+
+			break;
+		}
+
+		default:
+			break;
 		}
 		cload.Close_Chunk();
 	}
@@ -287,10 +301,9 @@ Error:
 
 	Free();
 	return LOAD_ERROR;
-
 }
 
-bool HCompressedAnimClass::read_channel(ChunkLoadClass & cload,TimeCodedMotionChannelClass * * newchan)
+bool HCompressedAnimClass::read_channel(ChunkLoadClass& cload, TimeCodedMotionChannelClass** newchan)
 {
 	TimeCodedMotionChannelClass* channel = W3DNEW TimeCodedMotionChannelClass;
 	if (channel->Load_W3D(cload))
@@ -305,7 +318,7 @@ bool HCompressedAnimClass::read_channel(ChunkLoadClass & cload,TimeCodedMotionCh
 	}
 }
 
-bool HCompressedAnimClass::read_channel(ChunkLoadClass & cload,AdaptiveDeltaMotionChannelClass * * newchan)
+bool HCompressedAnimClass::read_channel(ChunkLoadClass& cload, AdaptiveDeltaMotionChannelClass** newchan)
 {
 	AdaptiveDeltaMotionChannelClass* channel = W3DNEW AdaptiveDeltaMotionChannelClass;
 	if (channel->Load_W3D(cload))
@@ -320,61 +333,55 @@ bool HCompressedAnimClass::read_channel(ChunkLoadClass & cload,AdaptiveDeltaMoti
 	}
 }
 
-
-void HCompressedAnimClass::add_channel(TimeCodedMotionChannelClass * newchan)
+void HCompressedAnimClass::add_channel(TimeCodedMotionChannelClass* newchan)
 {
 	int idx = newchan->Get_Pivot();
 
 	switch (newchan->Get_Type())
 	{
-		case ANIM_CHANNEL_X:
-			NodeMotion[idx].tc.X = newchan;
-			break;
+	case ANIM_CHANNEL_X:
+		NodeMotion[idx].tc.X = newchan;
+		break;
 
-		case ANIM_CHANNEL_Y:
-			NodeMotion[idx].tc.Y = newchan;
-			break;
+	case ANIM_CHANNEL_Y:
+		NodeMotion[idx].tc.Y = newchan;
+		break;
 
-		case ANIM_CHANNEL_Z:
-			NodeMotion[idx].tc.Z = newchan;
-			break;
+	case ANIM_CHANNEL_Z:
+		NodeMotion[idx].tc.Z = newchan;
+		break;
 
-		case ANIM_CHANNEL_Q:
-			NodeMotion[idx].tc.Q = newchan;
-			break;
+	case ANIM_CHANNEL_Q:
+		NodeMotion[idx].tc.Q = newchan;
+		break;
 	}
-
 }
 
-void HCompressedAnimClass::add_channel(AdaptiveDeltaMotionChannelClass * newchan)
+void HCompressedAnimClass::add_channel(AdaptiveDeltaMotionChannelClass* newchan)
 {
 	int idx = newchan->Get_Pivot();
 
 	switch (newchan->Get_Type())
 	{
-		case ANIM_CHANNEL_X:
-			NodeMotion[idx].ad.X = newchan;
-			break;
+	case ANIM_CHANNEL_X:
+		NodeMotion[idx].ad.X = newchan;
+		break;
 
-		case ANIM_CHANNEL_Y:
-			NodeMotion[idx].ad.Y = newchan;
-			break;
+	case ANIM_CHANNEL_Y:
+		NodeMotion[idx].ad.Y = newchan;
+		break;
 
-		case ANIM_CHANNEL_Z:
-			NodeMotion[idx].ad.Z = newchan;
-			break;
+	case ANIM_CHANNEL_Z:
+		NodeMotion[idx].ad.Z = newchan;
+		break;
 
-		case ANIM_CHANNEL_Q:
-			NodeMotion[idx].ad.Q = newchan;
-			break;
+	case ANIM_CHANNEL_Q:
+		NodeMotion[idx].ad.Q = newchan;
+		break;
 	}
-
 }
 
-
-
-
-bool HCompressedAnimClass::read_bit_channel(ChunkLoadClass & cload,TimeCodedBitChannelClass * * newchan)
+bool HCompressedAnimClass::read_bit_channel(ChunkLoadClass& cload, TimeCodedBitChannelClass** newchan)
 {
 	TimeCodedBitChannelClass* channel = W3DNEW TimeCodedBitChannelClass;
 	if (channel->Load_W3D(cload))
@@ -389,149 +396,172 @@ bool HCompressedAnimClass::read_bit_channel(ChunkLoadClass & cload,TimeCodedBitC
 	}
 }
 
-
-void HCompressedAnimClass::add_bit_channel(TimeCodedBitChannelClass * newchan)
+void HCompressedAnimClass::add_bit_channel(TimeCodedBitChannelClass* newchan)
 {
 	int idx = newchan->Get_Pivot();
 
 	switch (newchan->Get_Type())
 	{
-		case BIT_CHANNEL_VIS:
-			NodeMotion[idx].Vis = newchan;
-			break;
+	case BIT_CHANNEL_VIS:
+		NodeMotion[idx].Vis = newchan;
+		break;
 	}
 }
 
-void HCompressedAnimClass::Get_Translation( Vector3& trans, int pividx, float frame ) const
+void HCompressedAnimClass::Get_Translation(Vector3& trans, int pividx, float frame) const
 {
-	struct NodeCompressedMotionStruct * motion = &NodeMotion[pividx];
+	struct NodeCompressedMotionStruct* motion = &NodeMotion[pividx];
 
-	trans=Vector3(0,0,0);
+	trans = Vector3(0, 0, 0);
 
-	switch(Flavor) {
-		case ANIM_FLAVOR_TIMECODED:
-			if (motion->tc.X) motion->tc.X->Get_Vector(frame, &(trans[0]));
-			if (motion->tc.Y) motion->tc.Y->Get_Vector(frame, &(trans[1]));
-			if (motion->tc.Z) motion->tc.Z->Get_Vector(frame, &(trans[2]));
-			break;
-		case ANIM_FLAVOR_ADAPTIVE_DELTA:
-			if (motion->ad.X) motion->ad.X->Get_Vector(frame, &(trans[0]));
-			if (motion->ad.Y) motion->ad.Y->Get_Vector(frame, &(trans[1]));
-			if (motion->ad.Z) motion->ad.Z->Get_Vector(frame, &(trans[2]));
-			break;
-		default:
-			WWASSERT(0);	// unknown flavor
-			break;
+	switch (Flavor)
+	{
+	case ANIM_FLAVOR_TIMECODED:
+		if (motion->tc.X)
+			motion->tc.X->Get_Vector(frame, &(trans[0]));
+		if (motion->tc.Y)
+			motion->tc.Y->Get_Vector(frame, &(trans[1]));
+		if (motion->tc.Z)
+			motion->tc.Z->Get_Vector(frame, &(trans[2]));
+		break;
+	case ANIM_FLAVOR_ADAPTIVE_DELTA:
+		if (motion->ad.X)
+			motion->ad.X->Get_Vector(frame, &(trans[0]));
+		if (motion->ad.Y)
+			motion->ad.Y->Get_Vector(frame, &(trans[1]));
+		if (motion->ad.Z)
+			motion->ad.Z->Get_Vector(frame, &(trans[2]));
+		break;
+	default:
+		WWASSERT(0);    // unknown flavor
+		break;
 	}
 }
 
-void HCompressedAnimClass::Get_Orientation(Quaternion& q, int pividx,float frame) const
+void HCompressedAnimClass::Get_Orientation(Quaternion& q, int pividx, float frame) const
 {
-	switch(Flavor) {
-		case ANIM_FLAVOR_TIMECODED:
-			if (NodeMotion[pividx].tc.Q) q = NodeMotion[pividx].tc.Q->Get_QuatVector(frame);
-			else q.Make_Identity();
-			break;
-		case ANIM_FLAVOR_ADAPTIVE_DELTA:
-			if (NodeMotion[pividx].ad.Q) q = NodeMotion[pividx].ad.Q->Get_QuatVector(frame);
-			else q.Make_Identity();
-			break;
-		default:
-			WWASSERT(0); // unknown flavor
-			break;
+	switch (Flavor)
+	{
+	case ANIM_FLAVOR_TIMECODED:
+		if (NodeMotion[pividx].tc.Q)
+			q = NodeMotion[pividx].tc.Q->Get_QuatVector(frame);
+		else
+			q.Make_Identity();
+		break;
+	case ANIM_FLAVOR_ADAPTIVE_DELTA:
+		if (NodeMotion[pividx].ad.Q)
+			q = NodeMotion[pividx].ad.Q->Get_QuatVector(frame);
+		else
+			q.Make_Identity();
+		break;
+	default:
+		WWASSERT(0);    // unknown flavor
+		break;
 	}
 }
 
-void HCompressedAnimClass::Get_Transform( Matrix3D& mtx, int pividx, float frame ) const
+void HCompressedAnimClass::Get_Transform(Matrix3D& mtx, int pividx, float frame) const
 {
-	struct NodeCompressedMotionStruct * motion = &NodeMotion[pividx];
+	struct NodeCompressedMotionStruct* motion = &NodeMotion[pividx];
 
-	switch(Flavor) {
-		case ANIM_FLAVOR_TIMECODED:
-			if (NodeMotion[pividx].tc.Q) {
-				Quaternion q;
-				q = NodeMotion[pividx].tc.Q->Get_QuatVector(frame);
-				::Build_Matrix3D(q,mtx);
-			}
-			else mtx.Make_Identity();
-			if (motion->tc.X) motion->tc.X->Get_Vector(frame, &(mtx[0][3]));
-			if (motion->tc.Y) motion->tc.Y->Get_Vector(frame, &(mtx[1][3]));
-			if (motion->tc.Z) motion->tc.Z->Get_Vector(frame, &(mtx[2][3]));
-			break;
-		case ANIM_FLAVOR_ADAPTIVE_DELTA:
-			if (NodeMotion[pividx].ad.Q) {
-				Quaternion q;
-				q = NodeMotion[pividx].ad.Q->Get_QuatVector(frame);
-				::Build_Matrix3D(q,mtx);
-			}
-			else mtx.Make_Identity();
+	switch (Flavor)
+	{
+	case ANIM_FLAVOR_TIMECODED:
+		if (NodeMotion[pividx].tc.Q)
+		{
+			Quaternion q;
+			q = NodeMotion[pividx].tc.Q->Get_QuatVector(frame);
+			::Build_Matrix3D(q, mtx);
+		}
+		else
+			mtx.Make_Identity();
+		if (motion->tc.X)
+			motion->tc.X->Get_Vector(frame, &(mtx[0][3]));
+		if (motion->tc.Y)
+			motion->tc.Y->Get_Vector(frame, &(mtx[1][3]));
+		if (motion->tc.Z)
+			motion->tc.Z->Get_Vector(frame, &(mtx[2][3]));
+		break;
+	case ANIM_FLAVOR_ADAPTIVE_DELTA:
+		if (NodeMotion[pividx].ad.Q)
+		{
+			Quaternion q;
+			q = NodeMotion[pividx].ad.Q->Get_QuatVector(frame);
+			::Build_Matrix3D(q, mtx);
+		}
+		else
+			mtx.Make_Identity();
 
-			if (motion->ad.X) motion->ad.X->Get_Vector(frame, &(mtx[0][3]));
-			if (motion->ad.Y) motion->ad.Y->Get_Vector(frame, &(mtx[1][3]));
-			if (motion->ad.Z) motion->ad.Z->Get_Vector(frame, &(mtx[2][3]));
-			break;
-		default:
-			WWASSERT(0);	// unknown flavor
-			break;
+		if (motion->ad.X)
+			motion->ad.X->Get_Vector(frame, &(mtx[0][3]));
+		if (motion->ad.Y)
+			motion->ad.Y->Get_Vector(frame, &(mtx[1][3]));
+		if (motion->ad.Z)
+			motion->ad.Z->Get_Vector(frame, &(mtx[2][3]));
+		break;
+	default:
+		WWASSERT(0);    // unknown flavor
+		break;
 	}
 }
 
-bool HCompressedAnimClass::Get_Visibility(int pividx,float frame)
+bool HCompressedAnimClass::Get_Visibility(int pividx, float frame)
 {
-
-	if (NodeMotion[pividx].Vis != nullptr) {
+	if (NodeMotion[pividx].Vis != nullptr)
+	{
 		return (NodeMotion[pividx].Vis->Get_Bit((int)frame) == 1);
 	}
-
 
 	// default to always visible...
 	return 1;
 }
 
-
-
 bool HCompressedAnimClass::Is_Node_Motion_Present(int pividx)
 {
 	WWASSERT((pividx >= 0) && (pividx < NumNodes));
 
-	if (NodeMotion[pividx].vd.X != nullptr)	return true;
-	if (NodeMotion[pividx].vd.Y != nullptr)	return true;
-	if (NodeMotion[pividx].vd.Z != nullptr)	return true;
-	if (NodeMotion[pividx].vd.Q  != nullptr)	return true;
-	if (NodeMotion[pividx].Vis != nullptr)		return true;
+	if (NodeMotion[pividx].vd.X != nullptr)
+		return true;
+	if (NodeMotion[pividx].vd.Y != nullptr)
+		return true;
+	if (NodeMotion[pividx].vd.Z != nullptr)
+		return true;
+	if (NodeMotion[pividx].vd.Q != nullptr)
+		return true;
+	if (NodeMotion[pividx].Vis != nullptr)
+		return true;
 
 	return false;
 }
 
-bool HCompressedAnimClass::Has_X_Translation (int pividx)
+bool HCompressedAnimClass::Has_X_Translation(int pividx)
 {
 	WWASSERT((pividx >= 0) && (pividx < NumNodes));
 	return NodeMotion[pividx].vd.X != nullptr;
 }
 
-bool HCompressedAnimClass::Has_Y_Translation (int pividx)
+bool HCompressedAnimClass::Has_Y_Translation(int pividx)
 {
 	WWASSERT((pividx >= 0) && (pividx < NumNodes));
 	return NodeMotion[pividx].vd.Y != nullptr;
 }
 
-bool HCompressedAnimClass::Has_Z_Translation (int pividx)
+bool HCompressedAnimClass::Has_Z_Translation(int pividx)
 {
 	WWASSERT((pividx >= 0) && (pividx < NumNodes));
 	return NodeMotion[pividx].vd.Z != nullptr;
 }
 
-bool HCompressedAnimClass::Has_Rotation (int pividx)
+bool HCompressedAnimClass::Has_Rotation(int pividx)
 {
 	WWASSERT((pividx >= 0) && (pividx < NumNodes));
 	return NodeMotion[pividx].vd.Q != nullptr;
 }
 
-bool HCompressedAnimClass::Has_Visibility (int pividx)
+bool HCompressedAnimClass::Has_Visibility(int pividx)
 {
 	WWASSERT((pividx >= 0) && (pividx < NumNodes));
 	return NodeMotion[pividx].Vis != nullptr;
 }
-
 
 // eof - hcanim.cpp

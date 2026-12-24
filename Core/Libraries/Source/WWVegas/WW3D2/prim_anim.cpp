@@ -32,7 +32,5 @@
  *                                                                                             *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
-
 #include "prim_anim.h"
 #include "WWLib/chunkio.h"
-

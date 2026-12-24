@@ -1,0 +1,82 @@
+# Use clang-format 23.1.8. Other versions format the code differently.
+# pip install clang-format==23.1.8
+
+Language: Cpp
+Standard: c++20
+
+# 1. Non-Destructive Core Setting
+# ------------------------------------------------------------------------------
+# Completely disable automatic line wrapping to preserve manual formatting.
+ColumnLimit: 0
+
+# 2. Indentation & Tabs
+# ------------------------------------------------------------------------------
+UseTab: AlignWithSpaces
+IndentWidth: 2
+TabWidth: 2
+ContinuationIndentWidth: 2
+AccessModifierOffset: -2
+IndentCaseLabels: false
+AllowShortCaseLabelsOnASingleLine: true
+AlignTrailingComments: false
+SpacesBeforeTrailingComments: 4
+
+# 3. Braces Style: Allman
+# ------------------------------------------------------------------------------
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterCaseLabel: true
+  AfterClass: true
+  AfterControlStatement: Always
+  AfterEnum: true
+  AfterExternBlock: true
+  AfterFunction: true
+  AfterNamespace: true
+  AfterStruct: true
+  AfterUnion: true
+  BeforeCatch: true
+  BeforeElse: true
+  BeforeWhile: true
+  IndentBraces: false
+  SplitEmptyFunction: false
+  SplitEmptyRecord: false
+IndentExternBlock: NoIndent
+AllowShortEnumsOnASingleLine: false
+AllowShortRecordOnASingleLine: Empty
+
+# 4. Blank Lines Control
+# ------------------------------------------------------------------------------
+KeepEmptyLines:
+  AtStartOfBlock: false
+MaxEmptyLinesToKeep: 1
+
+# 5. Pointers & Spaces
+# ------------------------------------------------------------------------------
+PointerAlignment: Left
+SpacesInParens: Never
+BreakConstructorInitializers: BeforeComma
+SpacesInAngles: Leave
+
+# 6. Legacy & Compatibility (VC6 / Custom Macros)
+# ------------------------------------------------------------------------------
+# Prevent expanding/collapsing short blocks and functions to minimize diffs
+AllowShortFunctionsOnASingleLine: All
+AllowShortBlocksOnASingleLine: Always
+AlignEscapedNewlines: DontAlign
+Cpp11BracedListStyle: Block
+
+# Handle custom legacy macros so the parser doesn't break
+Macros:
+  - CPP_11(x)=x
+SpaceBeforeEnumUnderlyingTypeColon: false
+
+# Indent the entries of MFC message maps
+MacroBlockBegin: "^BEGIN_(MESSAGE|DISPATCH|INTERFACE)_MAP$"
+MacroBlockEnd: "^END_(MESSAGE|DISPATCH|INTERFACE)_MAP$"
+
+IndentPPDirectives: None
+ConstructorInitializerIndentWidth: 2
+
+# 7. Includes
+# ------------------------------------------------------------------------------
+SortIncludes: false

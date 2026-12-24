@@ -32,74 +32,69 @@
  *                                                                                             *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
-
 #include "FormClass.h"
 #include "dllmain.h"
 
 // hard-coded resource id which VC special cases for MFC... >:-)
-#define RT_DLGINIT  MAKEINTRESOURCE(240)
-
+#define RT_DLGINIT MAKEINTRESOURCE(240)
 
 // Loads the dialog template and initializes.
-HWND
-FormClass::Create_Form
-(
+HWND FormClass::Create_Form(
 	HWND parent_wnd,
-	UINT template_id
-)
+	UINT template_id)
 {
 	// call PreCreateWindow to get prefered extended style
 	CREATESTRUCT cs = { 0 };
 	cs.style = WS_CHILD;
 
-	m_hWnd = ::CreateDialogParam(	AppInstance,
-											MAKEINTRESOURCE (template_id),
-											parent_wnd,
-											fnFormProc,
-											(LPARAM)this);
+	m_hWnd = ::CreateDialogParam(AppInstance,
+	                             MAKEINTRESOURCE(template_id),
+	                             parent_wnd,
+	                             fnFormProc,
+	                             (LPARAM)this);
 
 	assert(m_hWnd);
 
 	// Remove the caption from the dialog (if there was any)
-	::SetWindowLong (m_hWnd,
-						  GWL_STYLE,
-						  ::GetWindowLong (m_hWnd, GWL_STYLE) & (~WS_CAPTION));
+	::SetWindowLong(m_hWnd,
+	                GWL_STYLE,
+	                ::GetWindowLong(m_hWnd, GWL_STYLE) & (~WS_CAPTION));
 
-	::GetWindowRect (m_hWnd, &m_FormRect);
+	::GetWindowRect(m_hWnd, &m_FormRect);
 
 	ExecuteDlgInit(MAKEINTRESOURCE(template_id));
 
 	return m_hWnd;
 }
 
-
 // Windows proc which thunks into the virtual Dialog_Proc.
 BOOL WINAPI
-FormClass::fnFormProc
-(
+FormClass::fnFormProc(
 	HWND dlg_wnd,
 	UINT message,
 	WPARAM wparam,
-	LPARAM lparam
-)
+	LPARAM lparam)
 {
-	FormClass *pform = (FormClass *)::GetProp (dlg_wnd, "FORMCLASS");
+	FormClass* pform = (FormClass*)::GetProp(dlg_wnd, "FORMCLASS");
 
-	if (message == WM_INITDIALOG) {
-		pform = (FormClass *)lparam;
-		::SetProp (dlg_wnd, "FORMCLASS", (HANDLE)pform);
-	} else if (message == WM_DESTROY) {
-		::RemoveProp (dlg_wnd, "FORMCLASS");
+	if (message == WM_INITDIALOG)
+	{
+		pform = (FormClass*)lparam;
+		::SetProp(dlg_wnd, "FORMCLASS", (HANDLE)pform);
+	}
+	else if (message == WM_DESTROY)
+	{
+		::RemoveProp(dlg_wnd, "FORMCLASS");
 	}
 
 	BOOL retval = FALSE;
-	if (pform) {
-		retval = pform->Dialog_Proc (dlg_wnd, message, wparam, lparam);
+	if (pform)
+	{
+		retval = pform->Dialog_Proc(dlg_wnd, message, wparam, lparam);
 	}
 
 	return retval;
 }
-
 
 // Initializes controls in the dialog template. This code was lifted straight out of MFC. It does
 // some "interesting" things like putting strings into combo boxes which are typed in the resource
@@ -137,7 +132,6 @@ BOOL FormClass::ExecuteDlgInit(LPCTSTR lpszResourceName)
 	return bResult;
 }
 
-
 // Initializes the controls in the dialog template. As the above ExecuteDlgInit function, this was
 // lifted from MFC...
 BOOL FormClass::ExecuteDlgInit(LPVOID lpResource)
@@ -152,11 +146,11 @@ BOOL FormClass::ExecuteDlgInit(LPVOID lpResource)
 			WORD nMsg = *lpnRes++;
 			DWORD dwLen = *((UNALIGNED DWORD*&)lpnRes)++;
 
-			// In Win32 the WM_ messages have changed.  They have
-			// to be translated from the 32-bit values to 16-bit
-			// values here.
-			#define WIN16_LB_ADDSTRING  0x0401
-			#define WIN16_CB_ADDSTRING  0x0403
+// In Win32 the WM_ messages have changed.  They have
+// to be translated from the 32-bit values to 16-bit
+// values here.
+#define WIN16_LB_ADDSTRING 0x0401
+#define WIN16_CB_ADDSTRING 0x0403
 
 			if (nMsg == WIN16_LB_ADDSTRING)
 				nMsg = LB_ADDSTRING;

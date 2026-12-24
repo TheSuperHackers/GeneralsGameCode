@@ -35,53 +35,55 @@
  * 06/26/02 KM Matrix name change to avoid MAX conflicts                                       *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
-
 #include "camera.h"
 #include "ww3d.h"
 #include "Renderer.h"
 #include "WWMath/matrix4.h"
 
-
-CameraClass::CameraClass() :
-	Projection(PERSPECTIVE),
-	Viewport(Vector2(0,0),Vector2(1,1)),		// pixel viewport to render into
-	AspectRatio(4.0f/3.0f),
-	ZNear(1.0f),										// near clip plane distance
-	ZFar(1000.0f),										// far clip plane distance
-	ZBufferMin(0.0f),									// smallest value we'll write into the z-buffer
-	ZBufferMax(1.0f),									// largest value we'll write into the z-buffer
+CameraClass::CameraClass()
+	: Projection(PERSPECTIVE)
+	, Viewport(Vector2(0, 0), Vector2(1, 1))
+	,    // pixel viewport to render into
+	AspectRatio(4.0f / 3.0f)
+	, ZNear(1.0f)
+	,    // near clip plane distance
+	ZFar(1000.0f)
+	,    // far clip plane distance
+	ZBufferMin(0.0f)
+	,    // smallest value we'll write into the z-buffer
+	ZBufferMax(1.0f)
+	,    // largest value we'll write into the z-buffer
 	FrustumValid(false)
 {
 	Set_Transform(Matrix3D(true));
 	Set_View_Plane(DEG_TO_RADF(50.0f));
 }
 
-
-CameraClass::CameraClass(const CameraClass & src) :
-	RenderObjClass(src),
-	Projection(src.Projection),
-	Viewport(src.Viewport),
-	ViewPlane(src.ViewPlane),
-	ZNear(src.ZNear),
-	ZFar(src.ZFar),
-	FrustumValid(src.FrustumValid),
-	Frustum(src.Frustum),
-	NearClipBBox(src.NearClipBBox),
-	ProjectionTransform(src.ProjectionTransform),
-	CameraInvTransform(src.CameraInvTransform),
-	AspectRatio(src.AspectRatio),
-	ZBufferMin(src.ZBufferMin),
-	ZBufferMax(src.ZBufferMax)
+CameraClass::CameraClass(const CameraClass& src)
+	: RenderObjClass(src)
+	, Projection(src.Projection)
+	, Viewport(src.Viewport)
+	, ViewPlane(src.ViewPlane)
+	, ZNear(src.ZNear)
+	, ZFar(src.ZFar)
+	, FrustumValid(src.FrustumValid)
+	, Frustum(src.Frustum)
+	, NearClipBBox(src.NearClipBBox)
+	, ProjectionTransform(src.ProjectionTransform)
+	, CameraInvTransform(src.CameraInvTransform)
+	, AspectRatio(src.AspectRatio)
+	, ZBufferMin(src.ZBufferMin)
+	, ZBufferMax(src.ZBufferMax)
 {
 	// just being paranoid in case any parent class doesn't completely copy the entire state...
 	FrustumValid = false;
 }
 
-
-CameraClass & CameraClass::operator = (const CameraClass & that)
+CameraClass& CameraClass::operator=(const CameraClass& that)
 {
-	if (this != &that) {
-		RenderObjClass::operator = (that);
+	if (this != &that)
+	{
+		RenderObjClass::operator=(that);
 
 		Projection = that.Projection;
 		Viewport = that.Viewport;
@@ -98,50 +100,43 @@ CameraClass & CameraClass::operator = (const CameraClass & that)
 		FrustumValid = false;
 	}
 
-	return * this;
+	return *this;
 }
-
 
 CameraClass::~CameraClass()
 {
 }
 
-
-RenderObjClass * CameraClass::Clone() const
+RenderObjClass* CameraClass::Clone() const
 {
-	return NEW_REF( CameraClass, (*this) );
+	return NEW_REF(CameraClass, (*this));
 }
 
-
-void CameraClass::Get_Obj_Space_Bounding_Sphere(SphereClass & sphere) const
+void CameraClass::Get_Obj_Space_Bounding_Sphere(SphereClass& sphere) const
 {
-	sphere.Center.Set(0,0,0);
-	sphere.Radius = ZFar;		// could optimize this but its not really used.
+	sphere.Center.Set(0, 0, 0);
+	sphere.Radius = ZFar;    // could optimize this but its not really used.
 }
 
-
-void CameraClass::Get_Obj_Space_Bounding_Box(AABoxClass & box) const
+void CameraClass::Get_Obj_Space_Bounding_Box(AABoxClass& box) const
 {
-	box.Center.Set(0,0,0);
-	box.Extent.Set(ZFar,ZFar,ZFar);	// could optimize this but its not really used.
+	box.Center.Set(0, 0, 0);
+	box.Extent.Set(ZFar, ZFar, ZFar);    // could optimize this but its not really used.
 }
-
 
 // This is over-ridden to invalidate the cached frustum parameters.
-void CameraClass::Set_Transform(const Matrix3D &m)
+void CameraClass::Set_Transform(const Matrix3D& m)
 {
 	RenderObjClass::Set_Transform(m);
 	FrustumValid = false;
 }
 
-
 // This is overridden to invalidate the cached frustum parameters.
-void CameraClass::Set_Position(const Vector3 &v)
+void CameraClass::Set_Position(const Vector3& v)
 {
 	RenderObjClass::Set_Position(v);
 	FrustumValid = false;
 }
-
 
 Vector3 CameraClass::Get_Right_Dir() const
 {
@@ -160,7 +155,7 @@ Vector3 CameraClass::Get_Up_Dir() const
 
 // The view rectangle is given by its upper left and lower right corners, at an assumed distance of
 // 1.0.
-void CameraClass::Set_View_Plane(const Vector2 & vmin,const Vector2 & vmax)
+void CameraClass::Set_View_Plane(const Vector2& vmin, const Vector2& vmax)
 {
 	ViewPlane.Min = vmin;
 	ViewPlane.Max = vmax;
@@ -168,25 +163,26 @@ void CameraClass::Set_View_Plane(const Vector2 & vmin,const Vector2 & vmax)
 	FrustumValid = false;
 }
 
-
-void CameraClass::Set_View_Plane(float hfov,float vfov)
+void CameraClass::Set_View_Plane(float hfov, float vfov)
 {
-	float width_half = tan(hfov/2.0f);
+	float width_half = tan(hfov / 2.0f);
 	float height_half = 0.0f;
 
-	if (vfov == -1) {
-		height_half = (1.0f / AspectRatio) * width_half;		// use the aspect ratio
-	} else {
-		height_half = tan(vfov/2.0f);
-		AspectRatio = width_half / height_half;					// or, initialize the aspect ratio
+	if (vfov == -1)
+	{
+		height_half = (1.0f / AspectRatio) * width_half;    // use the aspect ratio
+	}
+	else
+	{
+		height_half = tan(vfov / 2.0f);
+		AspectRatio = width_half / height_half;    // or, initialize the aspect ratio
 	}
 
-	ViewPlane.Min.Set(-width_half,-height_half);
-	ViewPlane.Max.Set(width_half,height_half);
+	ViewPlane.Min.Set(-width_half, -height_half);
+	ViewPlane.Max.Set(width_half, height_half);
 
 	FrustumValid = false;
 }
-
 
 void CameraClass::Set_Aspect_Ratio(float width_to_height)
 {
@@ -196,25 +192,24 @@ void CameraClass::Set_Aspect_Ratio(float width_to_height)
 	FrustumValid = false;
 }
 
-
-void CameraClass::Get_View_Plane(Vector2 & set_min,Vector2 & set_max) const
+void CameraClass::Get_View_Plane(Vector2& set_min, Vector2& set_max) const
 {
 	set_min = ViewPlane.Min;
 	set_max = ViewPlane.Max;
 }
 
-
 // The resulting point is on the normalized view plane, with x, y and z ranging from -1 to 1.
 // WARNING: When the input is behind the near clip plane, 0,0,0 is returned.
-CameraClass::ProjectionResType CameraClass::Project(Vector3 & dest,const Vector3 & ws_point) const
+CameraClass::ProjectionResType CameraClass::Project(Vector3& dest, const Vector3& ws_point) const
 {
 	Update_Frustum();
 
 	Vector3 cam_point;
-	Matrix3D::Transform_Vector(CameraInvTransform,ws_point,&cam_point);
+	Matrix3D::Transform_Vector(CameraInvTransform, ws_point, &cam_point);
 
-	if (cam_point.Z > -ZNear) {
-		dest.Set(0,0,0);
+	if (cam_point.Z > -ZNear)
+	{
+		dest.Set(0, 0, 0);
 		return OUTSIDE_NEAR_CLIP;
 	}
 
@@ -224,11 +219,13 @@ CameraClass::ProjectionResType CameraClass::Project(Vector3 & dest,const Vector3
 	dest.Y = view_point.Y * oow;
 	dest.Z = view_point.Z * oow;
 
-	if (dest.Z > 1.0f) {
+	if (dest.Z > 1.0f)
+	{
 		return OUTSIDE_FAR_CLIP;
 	}
 
-	if ((dest.X < -1.0f) || (dest.X > 1.0f) || (dest.Y < -1.0f) || (dest.Y > 1.0f)) {
+	if ((dest.X < -1.0f) || (dest.X > 1.0f) || (dest.Y < -1.0f) || (dest.Y > 1.0f))
+	{
 		return OUTSIDE_FRUSTUM;
 	}
 
@@ -238,12 +235,13 @@ CameraClass::ProjectionResType CameraClass::Project(Vector3 & dest,const Vector3
 // The resulting point is on the normalized view plane, with x, y and z ranging from -1 to 1.
 // WARNING: When the input is behind the near clip plane, 0,0,0 is returned.
 CameraClass::ProjectionResType
-CameraClass::Project_Camera_Space_Point(Vector3 & dest,const Vector3 & cam_point) const
+CameraClass::Project_Camera_Space_Point(Vector3& dest, const Vector3& cam_point) const
 {
 	Update_Frustum();
 
-	if ( cam_point.Z > -ZNear + WWMATH_EPSILON) {
-		dest.Set(0,0,0);
+	if (cam_point.Z > -ZNear + WWMATH_EPSILON)
+	{
+		dest.Set(0, 0, 0);
 		return OUTSIDE_NEAR_CLIP;
 	}
 
@@ -253,11 +251,13 @@ CameraClass::Project_Camera_Space_Point(Vector3 & dest,const Vector3 & cam_point
 	dest.Y = view_point.Y * oow;
 	dest.Z = view_point.Z * oow;
 
-	if (dest.Z > 1.0f) {
+	if (dest.Z > 1.0f)
+	{
 		return OUTSIDE_FAR_CLIP;
 	}
 
-	if ((dest.X < -1.0f) || (dest.X > 1.0f) || (dest.Y < -1.0f) || (dest.Y > 1.0f)) {
+	if ((dest.X < -1.0f) || (dest.X > 1.0f) || (dest.Y < -1.0f) || (dest.Y > 1.0f))
+	{
 		return OUTSIDE_FRUSTUM;
 	}
 
@@ -265,7 +265,7 @@ CameraClass::Project_Camera_Space_Point(Vector3 & dest,const Vector3 & cam_point
 }
 
 // The given point is assumed to be on the view plane at z=-1.
-void CameraClass::Un_Project(Vector3 & dest,const Vector2 & view_point) const
+void CameraClass::Un_Project(Vector3& dest, const Vector2& view_point) const
 {
 	/*
 	** map view_point.X from -1..1 to ViewPlaneMin.X..ViewPlaneMax.X
@@ -279,67 +279,62 @@ void CameraClass::Un_Project(Vector3 & dest,const Vector2 & view_point) const
 	point.Y = ViewPlane.Min.Y + vpdy * (view_point.Y + 1.0f) * 0.5f;
 	point.Z = -1.0f;
 
-	Matrix3D::Transform_Vector(Transform,point,&dest);
+	Matrix3D::Transform_Vector(Transform, point, &dest);
 }
 
-
-void CameraClass::Transform_To_View_Space(Vector3 & dest,const Vector3 & ws_point) const
+void CameraClass::Transform_To_View_Space(Vector3& dest, const Vector3& ws_point) const
 {
 	Update_Frustum();
-	Matrix3D::Transform_Vector(CameraInvTransform,ws_point,&dest);
+	Matrix3D::Transform_Vector(CameraInvTransform, ws_point, &dest);
 }
 
-
-void CameraClass::Rotate_To_View_Space(Vector3 & dest,const Vector3 & ws_vector) const
+void CameraClass::Rotate_To_View_Space(Vector3& dest, const Vector3& ws_vector) const
 {
 	Update_Frustum();
-	Matrix3D::Rotate_Vector(CameraInvTransform,ws_vector,&dest);
+	Matrix3D::Rotate_Vector(CameraInvTransform, ws_vector, &dest);
 }
 
-
-
-const OBBoxClass & CameraClass::Get_Near_Clip_Bounding_Box() const
+const OBBoxClass& CameraClass::Get_Near_Clip_Bounding_Box() const
 {
 	Update_Frustum();
 	return NearClipBBox;
 }
 
-
-bool CameraClass::Cull_Box(const AABoxClass & box) const
+bool CameraClass::Cull_Box(const AABoxClass& box) const
 {
-	const FrustumClass & frustum = Get_Frustum();
-	return CollisionMath::Overlap_Test(frustum,box) == CollisionMath::OUTSIDE;
+	const FrustumClass& frustum = Get_Frustum();
+	return CollisionMath::Overlap_Test(frustum, box) == CollisionMath::OUTSIDE;
 }
-
 
 void CameraClass::Update_Frustum() const
 {
-	if (FrustumValid) return;
+	if (FrustumValid)
+		return;
 
-   Vector2 vpmin,vpmax;
-   float znear,zfar;
-	float znear_dist,zfar_dist;
+	Vector2 vpmin, vpmax;
+	float znear, zfar;
+	float znear_dist, zfar_dist;
 
-   const Matrix3D& cam_mat = Get_Transform();
-   Get_View_Plane(vpmin, vpmax); // Normalized view plane at a depth of 1.0
-   Get_Clip_Planes(znear_dist, zfar_dist);
+	const Matrix3D& cam_mat = Get_Transform();
+	Get_View_Plane(vpmin, vpmax);    // Normalized view plane at a depth of 1.0
+	Get_Clip_Planes(znear_dist, zfar_dist);
 
-   // Forward is negative Z in our viewspace coordinate system.
-   znear = -znear_dist;
-   zfar = -zfar_dist;
+	// Forward is negative Z in our viewspace coordinate system.
+	znear = -znear_dist;
+	zfar = -zfar_dist;
 
 	// Update the frustum
 	FrustumValid = true;
-	Frustum.Init(cam_mat,vpmin,vpmax,znear,zfar);
-	ViewSpaceFrustum.Init(Matrix3D(true),vpmin,vpmax,znear,zfar);
+	Frustum.Init(cam_mat, vpmin, vpmax, znear, zfar);
+	ViewSpaceFrustum.Init(Matrix3D(true), vpmin, vpmax, znear, zfar);
 
 	// Update the OBB around the near clip rectangle
 #ifdef ALLOW_TEMPORARIES
-	NearClipBBox.Center = cam_mat * Vector3(0,0,znear);
+	NearClipBBox.Center = cam_mat * Vector3(0, 0, znear);
 #else
-	cam_mat.mulVector3(Vector3(0,0,znear), NearClipBBox.Center);
+	cam_mat.mulVector3(Vector3(0, 0, znear), NearClipBBox.Center);
 #endif
-	NearClipBBox.Extent.X = (vpmax.X - vpmin.X) * (-znear) * 0.5f;	// (near_clip_x / |znear|) == (vpmin.X / 1.0f)...
+	NearClipBBox.Extent.X = (vpmax.X - vpmin.X) * (-znear) * 0.5f;    // (near_clip_x / |znear|) == (vpmin.X / 1.0f)...
 	NearClipBBox.Extent.Y = (vpmax.Y - vpmin.Y) * (-znear) * 0.5f;
 	NearClipBBox.Extent.Z = 0.01f;
 	NearClipBBox.Basis.Set(cam_mat);
@@ -348,28 +343,26 @@ void CameraClass::Update_Frustum() const
 	Transform.Get_Inverse(CameraInvTransform);
 
 	// Update the projection matrix
-	if (Projection == PERSPECTIVE) {
-
-		ProjectionTransform.Init_Perspective(	vpmin.X*znear_dist, vpmax.X*znear_dist,
-															vpmin.Y*znear_dist, vpmax.Y*znear_dist,
-															znear_dist, zfar_dist );
-
-	} else {
-
-		ProjectionTransform.Init_Ortho( vpmin.X,vpmax.X,vpmin.Y,vpmax.Y,znear_dist,zfar_dist);
-
+	if (Projection == PERSPECTIVE)
+	{
+		ProjectionTransform.Init_Perspective(vpmin.X * znear_dist, vpmax.X * znear_dist,
+		                                     vpmin.Y * znear_dist, vpmax.Y * znear_dist,
+		                                     znear_dist, zfar_dist);
+	}
+	else
+	{
+		ProjectionTransform.Init_Ortho(vpmin.X, vpmax.X, vpmin.Y, vpmax.Y, znear_dist, zfar_dist);
 	}
 }
 
-
-void CameraClass::Device_To_View_Space(const Vector2 & device_coord,Vector3 * set_view)
+void CameraClass::Device_To_View_Space(const Vector2& device_coord, Vector3* set_view)
 {
 	int res_width;
 	int res_height;
 	int res_bits;
 	bool windowed;
 
-	WW3D::Get_Render_Target_Resolution(res_width,res_height,res_bits,windowed);
+	WW3D::Get_Render_Target_Resolution(res_width, res_height, res_bits, windowed);
 
 	// convert the device coordinates into normalized device coordinates:
 	Vector2 ndev;
@@ -379,7 +372,7 @@ void CameraClass::Device_To_View_Space(const Vector2 & device_coord,Vector3 * se
 	// view space rectangle which corresponds to the viewport
 	Vector2 vs_min;
 	Vector2 vs_max;
-	Get_View_Plane(vs_min,vs_max);
+	Get_View_Plane(vs_min, vs_max);
 
 	// mapping from the viewport coordinates to view space coordinates
 	set_view->X = vs_min.X + (ndev.X - Viewport.Min.X) * (vs_max.X - vs_min.X) / (Viewport.Width());
@@ -387,23 +380,21 @@ void CameraClass::Device_To_View_Space(const Vector2 & device_coord,Vector3 * se
 	set_view->Z = -1.0f;
 }
 
-
-void CameraClass::Device_To_World_Space(const Vector2 & device_coord,Vector3 * world_coord)
+void CameraClass::Device_To_World_Space(const Vector2& device_coord, Vector3* world_coord)
 {
 	Vector3 vs;
-	Device_To_View_Space(device_coord,&vs);
-	Matrix3D::Transform_Vector(Transform,vs,world_coord);
+	Device_To_View_Space(device_coord, &vs);
+	Matrix3D::Transform_Vector(Transform, vs, world_coord);
 }
-
 
 // Sets the D3D states controlled by the camera.
 void CameraClass::Apply()
 {
 	Update_Frustum();
 
-	int width,height,bits;
+	int width, height, bits;
 	bool windowed;
-	WW3D::Get_Render_Target_Resolution(width,height,bits,windowed);
+	WW3D::Get_Render_Target_Resolution(width, height, bits, windowed);
 
 	RenderViewport vp;
 	vp.x = (unsigned int)(Viewport.Min.X * (float)width);
@@ -416,18 +407,18 @@ void CameraClass::Apply()
 
 	Matrix4x4 d3dprojection;
 	Get_D3D_Projection_Matrix(&d3dprojection);
-	Renderer::Set_Projection_Transform_With_Z_Bias(d3dprojection,ZNear,ZFar);
-	Renderer::Set_Transform(RenderTransform_View,CameraInvTransform);
+	Renderer::Set_Projection_Transform_With_Z_Bias(d3dprojection, ZNear, ZFar);
+	Renderer::Set_Transform(RenderTransform_View, CameraInvTransform);
 }
 
-void CameraClass::Set_Clip_Planes(float znear,float zfar)
+void CameraClass::Set_Clip_Planes(float znear, float zfar)
 {
 	FrustumValid = false;
 	ZNear = znear;
 	ZFar = zfar;
 }
 
-void CameraClass::Get_Clip_Planes(float & znear,float & zfar) const
+void CameraClass::Get_Clip_Planes(float& znear, float& zfar) const
 {
 	znear = ZNear;
 	zfar = ZFar;
@@ -436,13 +427,13 @@ void CameraClass::Get_Clip_Planes(float & znear,float & zfar) const
 float CameraClass::Get_Horizontal_FOV() const
 {
 	float width = ViewPlane.Max.X - ViewPlane.Min.X;
-	return 2*WWMath::Atan2(width,2.0f);
+	return 2 * WWMath::Atan2(width, 2.0f);
 }
 
 float CameraClass::Get_Vertical_FOV() const
 {
 	float height = ViewPlane.Max.Y - ViewPlane.Min.Y;
-	return 2*WWMath::Atan2(height,2.0f);
+	return 2 * WWMath::Atan2(height, 2.0f);
 }
 
 float CameraClass::Get_Aspect_Ratio() const
@@ -450,7 +441,7 @@ float CameraClass::Get_Aspect_Ratio() const
 	return AspectRatio;
 }
 
-void CameraClass::Get_Projection_Matrix(Matrix4x4 * set_tm)
+void CameraClass::Get_Projection_Matrix(Matrix4x4* set_tm)
 {
 	WWASSERT(set_tm != nullptr);
 
@@ -458,7 +449,7 @@ void CameraClass::Get_Projection_Matrix(Matrix4x4 * set_tm)
 	*set_tm = ProjectionTransform;
 }
 
-void CameraClass::Get_D3D_Projection_Matrix(Matrix4x4 * set_tm)
+void CameraClass::Get_D3D_Projection_Matrix(Matrix4x4* set_tm)
 {
 	WWASSERT(set_tm != nullptr);
 	Update_Frustum();
@@ -469,43 +460,45 @@ void CameraClass::Get_D3D_Projection_Matrix(Matrix4x4 * set_tm)
 	** move the z-range to 0<z<1 rather than -1<z<1
 	*/
 	float oozdiff = 1.0 / (ZFar - ZNear);
-	if (Projection == PERSPECTIVE) {
-		(*set_tm)[2][2] = -(ZFar) * oozdiff;
-		(*set_tm)[2][3] = -(ZFar*ZNear) * oozdiff;
-	} else {
+	if (Projection == PERSPECTIVE)
+	{
+		(*set_tm)[2][2] = -(ZFar)*oozdiff;
+		(*set_tm)[2][3] = -(ZFar * ZNear) * oozdiff;
+	}
+	else
+	{
 		(*set_tm)[2][2] = -oozdiff;
 		(*set_tm)[2][3] = -ZNear * oozdiff;
 	}
-
 }
 
-void CameraClass::Get_View_Matrix(Matrix3D * set_tm)
+void CameraClass::Get_View_Matrix(Matrix3D* set_tm)
 {
 	WWASSERT(set_tm != nullptr);
 	Update_Frustum();
 	*set_tm = CameraInvTransform;
 }
 
-const Matrix4x4 & CameraClass::Get_Projection_Matrix()
+const Matrix4x4& CameraClass::Get_Projection_Matrix()
 {
 	Update_Frustum();
 	return ProjectionTransform;
 }
 
-const Matrix3D & CameraClass::Get_View_Matrix()
+const Matrix3D& CameraClass::Get_View_Matrix()
 {
 	Update_Frustum();
 	return CameraInvTransform;
 }
 
-void CameraClass::Convert_Old(Vector3 &pos)
+void CameraClass::Convert_Old(Vector3& pos)
 {
-	pos.X=(pos.X+1)/2;
-	pos.Y=(pos.Y+1)/2;
+	pos.X = (pos.X + 1) / 2;
+	pos.Y = (pos.Y + 1) / 2;
 }
 
-float CameraClass::Compute_Projected_Sphere_Radius(float dist,float radius)
+float CameraClass::Compute_Projected_Sphere_Radius(float dist, float radius)
 {
-	Vector4 result = ProjectionTransform * Vector4(radius,0.0f,dist,1.0f);
+	Vector4 result = ProjectionTransform * Vector4(radius, 0.0f, dist, 1.0f);
 	return result.X / result.W;
 }

@@ -35,75 +35,75 @@
 
 #include "nodelist.h"
 
-
-static AnyINodeFilter				_AnyFilter;
-
+static AnyINodeFilter _AnyFilter;
 
 /*******************************************************************************
-*	ListEntryClass
-*
-*	Used to implement a linked list of INodes.
-*
-*******************************************************************************/
+ *	ListEntryClass
+ *
+ *	Used to implement a linked list of INodes.
+ *
+ *******************************************************************************/
 class INodeListEntryClass
 {
 public:
-
-	INodeListEntryClass(INode * n,TimeValue /*time*/) { Node = n; }
+	INodeListEntryClass(INode* n, TimeValue /*time*/) { Node = n; }
 	~INodeListEntryClass() {}
 
-	INode							* Node;
-	INodeListEntryClass		* Next;
+	INode* Node;
+	INodeListEntryClass* Next;
 };
 
-INodeListClass::INodeListClass(TimeValue time,INodeFilterClass * inodefilter) :
-	NumNodes(0),
-	Time(time),
-	ListHead(nullptr),
-	INodeFilter(inodefilter)
+INodeListClass::INodeListClass(TimeValue time, INodeFilterClass* inodefilter)
+	: NumNodes(0)
+	, Time(time)
+	, ListHead(nullptr)
+	, INodeFilter(inodefilter)
 {
-	if (INodeFilter == nullptr) {
+	if (INodeFilter == nullptr)
+	{
 		INodeFilter = &_AnyFilter;
 	}
 }
 
-INodeListClass::INodeListClass(IScene * scene,TimeValue time,INodeFilterClass * inodefilter) :
-	NumNodes(0),
-	Time(time),
-	ListHead(nullptr),
-	INodeFilter(inodefilter)
+INodeListClass::INodeListClass(IScene* scene, TimeValue time, INodeFilterClass* inodefilter)
+	: NumNodes(0)
+	, Time(time)
+	, ListHead(nullptr)
+	, INodeFilter(inodefilter)
 {
-	if (INodeFilter == nullptr) {
+	if (INodeFilter == nullptr)
+	{
 		INodeFilter = &_AnyFilter;
 	}
 	scene->EnumTree(this);
 }
 
-
-INodeListClass::INodeListClass(INode * root,TimeValue time,INodeFilterClass * nodefilter) :
-	NumNodes(0),
-	Time(time),
-	ListHead(nullptr),
-	INodeFilter(nodefilter)
+INodeListClass::INodeListClass(INode* root, TimeValue time, INodeFilterClass* nodefilter)
+	: NumNodes(0)
+	, Time(time)
+	, ListHead(nullptr)
+	, INodeFilter(nodefilter)
 {
-	if (INodeFilter == nullptr) {
+	if (INodeFilter == nullptr)
+	{
 		INodeFilter = &_AnyFilter;
 	}
 	Add_Tree(root);
 }
 
-
 // A "copy" constructor with filtering.
-INodeListClass::INodeListClass(INodeListClass & copyfrom,TimeValue time,INodeFilterClass * inodefilter) :
-	NumNodes(0),
-	Time(time),
-	ListHead(nullptr),
-	INodeFilter(inodefilter)
+INodeListClass::INodeListClass(INodeListClass& copyfrom, TimeValue time, INodeFilterClass* inodefilter)
+	: NumNodes(0)
+	, Time(time)
+	, ListHead(nullptr)
+	, INodeFilter(inodefilter)
 {
-	if (INodeFilter == nullptr) {
+	if (INodeFilter == nullptr)
+	{
 		INodeFilter = &_AnyFilter;
 	}
-	for (unsigned i=0; i<copyfrom.Num_Nodes(); i++) {
+	for (unsigned i = 0; i < copyfrom.Num_Nodes(); i++)
+	{
 		Insert(copyfrom[i]);
 	}
 }
@@ -112,7 +112,7 @@ INodeListClass::~INodeListClass()
 {
 	while (ListHead)
 	{
-		INodeListEntryClass * next = ListHead->Next;
+		INodeListEntryClass* next = ListHead->Next;
 		delete ListHead;
 		ListHead = next;
 	}
@@ -121,11 +121,10 @@ INodeListClass::~INodeListClass()
 	ListHead = nullptr;
 }
 
-
-INode * INodeListClass::operator[] ( int index ) const
+INode* INodeListClass::operator[](int index) const
 {
-	INodeListEntryClass * entry = ListHead;
-	while (index > 0 && entry != nullptr )
+	INodeListEntryClass* entry = ListHead;
+	while (index > 0 && entry != nullptr)
 	{
 		entry = entry->Next;
 		index--;
@@ -133,76 +132,79 @@ INode * INodeListClass::operator[] ( int index ) const
 	return entry->Node;
 }
 
-
-void INodeListClass::Insert(INodeListClass & insertlist)
+void INodeListClass::Insert(INodeListClass& insertlist)
 {
-	for (unsigned int i=0; i<insertlist.Num_Nodes(); i++) {
+	for (unsigned int i = 0; i < insertlist.Num_Nodes(); i++)
+	{
 		Insert(insertlist[i]);
 	}
 }
 
-void INodeListClass::Insert(INode * node)
+void INodeListClass::Insert(INode* node)
 {
-	if (INodeFilter->Accept_Node(node,Time))
+	if (INodeFilter->Accept_Node(node, Time))
 	{
-		INodeListEntryClass * newentry = new INodeListEntryClass(node, Time);
+		INodeListEntryClass* newentry = new INodeListEntryClass(node, Time);
 		newentry->Next = ListHead;
 		ListHead = newentry;
 		NumNodes++;
 	}
 }
 
-
 void INodeListClass::Remove(int i)
 {
-	if ((i < 0) || (i > Num_Nodes())) {
+	if ((i < 0) || (i > Num_Nodes()))
+	{
 		return;
 	}
 
-	INodeListEntryClass * prev = ListHead;
-	while (i > 1) {
+	INodeListEntryClass* prev = ListHead;
+	while (i > 1)
+	{
 		prev = prev->Next;
 	}
 
-	INodeListEntryClass * deleteme = prev->Next;
-	if (deleteme != nullptr) {
+	INodeListEntryClass* deleteme = prev->Next;
+	if (deleteme != nullptr)
+	{
 		prev->Next = prev->Next->Next;
 		delete deleteme;
 	}
 }
 
-
-void INodeListClass::Add_Tree(INode * root)
+void INodeListClass::Add_Tree(INode* root)
 {
-	if (root == nullptr) return;
+	if (root == nullptr)
+		return;
 
 	Insert(root);
-	for (int i=0; i<root->NumberOfChildren(); i++) {
+	for (int i = 0; i < root->NumberOfChildren(); i++)
+	{
 		Add_Tree(root->GetChildNode(i));
 	}
 }
 
-
 // 3dsMAX calls this function with a pointer to each INode in the scene. We keep a pointer to the
 // ones we like.
-int INodeListClass::callback(INode * node)
+int INodeListClass::callback(INode* node)
 {
 	Insert(node);
 
-	return TREE_CONTINUE;	// Keep on enumerating....
+	return TREE_CONTINUE;    // Keep on enumerating....
 }
 
-
-void INodeListClass::Sort(const INodeCompareClass & node_compare)
+void INodeListClass::Sort(const INodeCompareClass& node_compare)
 {
-	for (unsigned int i=0; i<Num_Nodes(); i++) {
-		for (unsigned int j=0; j<Num_Nodes(); j++) {
+	for (unsigned int i = 0; i < Num_Nodes(); i++)
+	{
+		for (unsigned int j = 0; j < Num_Nodes(); j++)
+		{
+			INodeListEntryClass* ni = get_nth_item(i);
+			INodeListEntryClass* nj = get_nth_item(j);
 
-			INodeListEntryClass * ni = get_nth_item(i);
-			INodeListEntryClass * nj = get_nth_item(j);
-
-			if (node_compare(ni->Node,nj->Node) > 0) {
-				INode * tmp = ni->Node;
+			if (node_compare(ni->Node, nj->Node) > 0)
+			{
+				INode* tmp = ni->Node;
 				ni->Node = nj->Node;
 				nj->Node = tmp;
 			}
@@ -210,14 +212,13 @@ void INodeListClass::Sort(const INodeCompareClass & node_compare)
 	}
 }
 
-INodeListEntryClass * INodeListClass::get_nth_item(int index)
+INodeListEntryClass* INodeListClass::get_nth_item(int index)
 {
-	INodeListEntryClass * entry = ListHead;
-	while (index > 0 && entry != nullptr )
+	INodeListEntryClass* entry = ListHead;
+	while (index > 0 && entry != nullptr)
 	{
 		entry = entry->Next;
 		index--;
 	}
 	return entry;
 }
-

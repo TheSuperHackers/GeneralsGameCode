@@ -28,13 +28,13 @@
 #include "WW3D2/Renderer.h"
 
 W3DScorch::W3DScorch(bool deduplicateScorches)
-  : m_vertexScorch(nullptr)
-  , m_indexScorch(nullptr)
-  , m_scorchTexture(nullptr)
-  , m_curNumScorchVertices(0)
-  , m_curNumScorchIndices(0)
-  , m_needBufferRecompute(true)
-  , m_deduplicateScorches(deduplicateScorches)
+	: m_vertexScorch(nullptr)
+	, m_indexScorch(nullptr)
+	, m_scorchTexture(nullptr)
+	, m_curNumScorchVertices(0)
+	, m_curNumScorchIndices(0)
+	, m_needBufferRecompute(true)
+	, m_deduplicateScorches(deduplicateScorches)
 {}
 
 W3DScorch::~W3DScorch() { freeBuffers(); }
@@ -172,8 +172,8 @@ void W3DScorch::updateScorches(WorldHeightMap& map)
 }
 
 W3DScorch::WriteScorchResult W3DScorch::writeScorchToBuffer(const TScorch& scorch, WorldHeightMap& map,
-                                                          UnsignedInt diffuse, VertexFormatXYZDUV1* curVb,
-                                                          UnsignedShort* curIb)
+                                                            UnsignedInt diffuse, VertexFormatXYZDUV1* curVb,
+                                                            UnsignedShort* curIb)
 {
 	Real radius = scorch.radius;
 	Vector3 loc = scorch.location;

@@ -38,16 +38,15 @@ class TextureAtlasClass;
 
 //=============================================================================
 /** W3D implementation of the game display which is responsible for creating
-  * all interaction with the screen and updating the display
-	*/
+ * all interaction with the screen and updating the display
+ */
 class W3DParticleSystemManager : public ParticleSystemManager
 {
-
 public:
 	W3DParticleSystemManager();
 	virtual ~W3DParticleSystemManager() override;
 
-	virtual void doParticles(RenderInfoClass &rinfo) override;
+	virtual void doParticles(RenderInfoClass& rinfo) override;
 	virtual void queueParticleRender() override;
 	///< returns the number of particles shown on screen per frame
 	virtual Int getOnScreenParticleCount() override { return m_onScreenParticleCount; }
@@ -58,21 +57,24 @@ private:
 	void initializeBatch(const ParticleSystem& system, const RefCountPtr<TextureClass>& texture, const ShaderClass& shader);
 	void flushParticleBatch(RenderInfoClass& rinfo, UnsignedInt& pointCount);
 
-	enum { MAX_POINTS_PER_GROUP = 512 };
+	enum
+	{
+		MAX_POINTS_PER_GROUP = 512
+	};
 
-	RefCountPtr<TextureClass> m_batchTexture;		///< the texture used as the drawing surface for batched particle draws
-	PointGroupClass *m_pointGroup;							///< the point group that contains all of the particles
-	StreakLineClass *m_streakLine;							///< the streak class that contains all of the streaks
-	W3DTerrainParticles *m_terrainParticles;			///< the terrain-conforming particles renderer
-	ShareBufferClass<Vector3> *m_posBuffer;			///< array of particle positions
-	ShareBufferClass<Vector4> *m_RGBABuffer;		///< array of particle color and alpha
-	ShareBufferClass<float> *m_sizeBuffer;			///< array of particle sizes
-	ShareBufferClass<uint8> *m_angleBuffer;			///< array of particle orientations
-	TextureAtlasClass *m_textureAtlas;						///< the texture atlas that contains textures of particles
-	RectClass m_uvRects[MAX_POINTS_PER_GROUP];		///< array of particle UV texture coordinates
+	RefCountPtr<TextureClass> m_batchTexture;    ///< the texture used as the drawing surface for batched particle draws
+	PointGroupClass* m_pointGroup;    ///< the point group that contains all of the particles
+	StreakLineClass* m_streakLine;    ///< the streak class that contains all of the streaks
+	W3DTerrainParticles* m_terrainParticles;    ///< the terrain-conforming particles renderer
+	ShareBufferClass<Vector3>* m_posBuffer;    ///< array of particle positions
+	ShareBufferClass<Vector4>* m_RGBABuffer;    ///< array of particle color and alpha
+	ShareBufferClass<float>* m_sizeBuffer;    ///< array of particle sizes
+	ShareBufferClass<uint8>* m_angleBuffer;    ///< array of particle orientations
+	TextureAtlasClass* m_textureAtlas;    ///< the texture atlas that contains textures of particles
+	RectClass m_uvRects[MAX_POINTS_PER_GROUP];    ///< array of particle UV texture coordinates
 	AABoxClass m_currentBoundingBox;
 
-	ShaderClass m_batchShader;									///< the shader used for batched particle draws
-	Bool m_readyToRender;											///< if true, it is OK to render
+	ShaderClass m_batchShader;    ///< the shader used for batched particle draws
+	Bool m_readyToRender;    ///< if true, it is OK to render
 	ParticleSystemInfo::ParticleAlignmentType m_batchParticleAlignment;
 };

@@ -33,21 +33,17 @@
  *                                                                                             *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
-
 #include "meshcon.h"
 #include "util.h"
 #include "w3dappdata.h"
 #include "geometryexporttask.h"
 #include "geometryexportcontext.h"
 
-
-MeshConnectionsClass::MeshConnectionsClass
-(
-	DynamicVectorClass<GeometryExportTaskClass *> sub_object_list,
-	GeometryExportContextClass & context
-) :
-	CurTime(context.CurTime),
-	Origin(context.Origin)
+MeshConnectionsClass::MeshConnectionsClass(
+	DynamicVectorClass<GeometryExportTaskClass*> sub_object_list,
+	GeometryExportContextClass& context)
+	: CurTime(context.CurTime)
+	, Origin(context.Origin)
 {
 	unsigned int i;
 	assert(Origin != nullptr);
@@ -55,39 +51,43 @@ MeshConnectionsClass::MeshConnectionsClass
 	/*
 	** Set the name, count the sub-objects and aggregates
 	*/
-	Set_W3D_Name(Name,context.ModelName);
+	Set_W3D_Name(Name, context.ModelName);
 
 	/*
 	** For each sub-object, record the bone it is attached to and its name
 	*/
 	int count = sub_object_list.Count();
-	for (i=0; i<count; i++) {
-
+	for (i = 0; i < count; i++)
+	{
 		ConnectionStruct con;
-		sub_object_list[i]->Get_Full_Name(con.ObjectName,sizeof(con.ObjectName));
+		sub_object_list[i]->Get_Full_Name(con.ObjectName, sizeof(con.ObjectName));
 		con.BoneIndex = sub_object_list[i]->Get_Bone_Index();
 		con.MeshINode = sub_object_list[i]->Get_Object_Node();
 
-		if (sub_object_list[i]->Is_Aggregate()) {
+		if (sub_object_list[i]->Is_Aggregate())
+		{
 			Aggregates.Add(con);
-		} else if (sub_object_list[i]->Is_Proxy()) {
+		}
+		else if (sub_object_list[i]->Is_Proxy())
+		{
 			ProxyObjects.Add(con);
-		} else {
+		}
+		else
+		{
 			SubObjects.Add(con);
 		}
 	}
 }
 
-
 MeshConnectionsClass::~MeshConnectionsClass()
 {
 }
 
-
-bool MeshConnectionsClass::Get_Sub_Object_Data (int mesh_idx, char **out_name, int *out_boneindex,
-														INode **out_inode)
+bool MeshConnectionsClass::Get_Sub_Object_Data(int mesh_idx, char** out_name, int* out_boneindex,
+                                               INode** out_inode)
 {
-	if (mesh_idx >= SubObjects.Count()) return false;
+	if (mesh_idx >= SubObjects.Count())
+		return false;
 
 	if (out_name)
 		*out_name = SubObjects[mesh_idx].ObjectName;
@@ -99,11 +99,11 @@ bool MeshConnectionsClass::Get_Sub_Object_Data (int mesh_idx, char **out_name, i
 	return true;
 }
 
-
-bool MeshConnectionsClass::Get_Aggregate_Data(int mesh_idx, char **out_name, int *out_boneindex,
-														INode **out_inode)
+bool MeshConnectionsClass::Get_Aggregate_Data(int mesh_idx, char** out_name, int* out_boneindex,
+                                              INode** out_inode)
 {
-	if (mesh_idx >= Aggregates.Count()) return false;
+	if (mesh_idx >= Aggregates.Count())
+		return false;
 
 	if (out_name)
 		*out_name = Aggregates[mesh_idx].ObjectName;
@@ -115,11 +115,11 @@ bool MeshConnectionsClass::Get_Aggregate_Data(int mesh_idx, char **out_name, int
 	return true;
 }
 
-
-bool MeshConnectionsClass::Get_Proxy_Data(int index, char **out_name, int *out_boneindex,
-														INode **out_inode)
+bool MeshConnectionsClass::Get_Proxy_Data(int index, char** out_name, int* out_boneindex,
+                                          INode** out_inode)
 {
-	if (index >= ProxyObjects.Count()) return false;
+	if (index >= ProxyObjects.Count())
+		return false;
 
 	if (out_name)
 		*out_name = ProxyObjects[index].ObjectName;

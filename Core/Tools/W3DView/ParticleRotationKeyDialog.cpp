@@ -35,15 +35,14 @@ static char THIS_FILE[] = __FILE__;
 // ParticleRotationKeyDialogClass constructor
 //
 /////////////////////////////////////////////////////////////////////////////
-ParticleRotationKeyDialogClass::ParticleRotationKeyDialogClass(float rotation,CWnd* pParent /*=nullptr*/) :
-	CDialog(ParticleRotationKeyDialogClass::IDD, pParent),
-	m_Rotation(rotation)
+ParticleRotationKeyDialogClass::ParticleRotationKeyDialogClass(float rotation, CWnd* pParent /*=nullptr*/)
+	: CDialog(ParticleRotationKeyDialogClass::IDD, pParent)
+	, m_Rotation(rotation)
 {
 	//{{AFX_DATA_INIT(ParticleRotationKeyDialogClass)
-		// NOTE: the ClassWizard will add member initialization here
+	// NOTE: the ClassWizard will add member initialization here
 	//}}AFX_DATA_INIT
 }
-
 
 /////////////////////////////////////////////////////////////////////////////
 //
@@ -58,7 +57,6 @@ void ParticleRotationKeyDialogClass::DoDataExchange(CDataExchange* pDX)
 	//}}AFX_DATA_MAP
 }
 
-
 BEGIN_MESSAGE_MAP(ParticleRotationKeyDialogClass, CDialog)
 	//{{AFX_MSG_MAP(ParticleRotationKeyDialogClass)
 	//}}AFX_MSG_MAP
@@ -67,21 +65,19 @@ END_MESSAGE_MAP()
 /////////////////////////////////////////////////////////////////////////////
 // ParticleRotationKeyDialogClass message handlers
 
-
 /////////////////////////////////////////////////////////////////////////////
 //
 // OnInitDialog
 //
 /////////////////////////////////////////////////////////////////////////////
-BOOL
-ParticleRotationKeyDialogClass::OnInitDialog()
+BOOL ParticleRotationKeyDialogClass::OnInitDialog()
 {
 	CDialog::OnInitDialog();
 
-	Initialize_Spinner (m_RotationSpin, m_Rotation, -10000, 10000);
+	Initialize_Spinner(m_RotationSpin, m_Rotation, -10000, 10000);
 
-	return TRUE;  // return TRUE unless you set the focus to a control
-	              // EXCEPTION: OCX Property Pages should return FALSE
+	return TRUE;    // return TRUE unless you set the focus to a control
+	                // EXCEPTION: OCX Property Pages should return FALSE
 }
 
 /////////////////////////////////////////////////////////////////////////////
@@ -89,13 +85,11 @@ ParticleRotationKeyDialogClass::OnInitDialog()
 // OnOk
 //
 /////////////////////////////////////////////////////////////////////////////
-void
-ParticleRotationKeyDialogClass::OnOK()
+void ParticleRotationKeyDialogClass::OnOK()
 {
-	m_Rotation = GetDlgItemFloat (m_hWnd, IDC_ROTATION_EDIT);
+	m_Rotation = GetDlgItemFloat(m_hWnd, IDC_ROTATION_EDIT);
 	CDialog::OnOK();
 }
-
 
 /////////////////////////////////////////////////////////////////////////////
 //
@@ -107,10 +101,11 @@ BOOL ParticleRotationKeyDialogClass::OnNotify(WPARAM wParam, LPARAM lParam, LRES
 	//
 	//	Update the spinner control if necessary
 	//
-	NMHDR *pheader = (NMHDR *)lParam;
-	if ((pheader != nullptr) && (pheader->code == UDN_DELTAPOS)) {
+	NMHDR* pheader = (NMHDR*)lParam;
+	if ((pheader != nullptr) && (pheader->code == UDN_DELTAPOS))
+	{
 		LPNMUPDOWN pupdown = (LPNMUPDOWN)lParam;
-		::Update_Spinner_Buddy (pheader->hwndFrom, pupdown->iDelta);
+		::Update_Spinner_Buddy(pheader->hwndFrom, pupdown->iDelta);
 	}
 
 	return CDialog::OnNotify(wParam, lParam, pResult);

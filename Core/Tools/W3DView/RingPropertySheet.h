@@ -38,12 +38,10 @@
 #include "RingGeneralPropPage.h"
 #include "RingSizePropPage.h"
 
-
 // Forward declarations
 class ParticleEmitterClass;
 class EmitterInstanceListClass;
 class AssetInfoClass;
-
 
 /////////////////////////////////////////////////////////////////////////////
 //
@@ -54,25 +52,23 @@ class RingPropertySheetClass : public CPropertySheet
 {
 	DECLARE_DYNAMIC(RingPropertySheetClass)
 
-// Construction
+	// Construction
 public:
-	RingPropertySheetClass (RingRenderObjClass *ring, UINT nIDCaption, CWnd* pParentWnd = nullptr, UINT iSelectPage = 0);
-	RingPropertySheetClass (RingRenderObjClass *ring, LPCTSTR pszCaption, CWnd* pParentWnd = nullptr, UINT iSelectPage = 0);
+	RingPropertySheetClass(RingRenderObjClass* ring, UINT nIDCaption, CWnd* pParentWnd = nullptr, UINT iSelectPage = 0);
+	RingPropertySheetClass(RingRenderObjClass* ring, LPCTSTR pszCaption, CWnd* pParentWnd = nullptr, UINT iSelectPage = 0);
 
-// Attributes
+	// Attributes
 public:
-
-// Operations
+	// Operations
 public:
-
-// Overrides
+	// Overrides
 	// ClassWizard generated virtual function overrides
 	//{{AFX_VIRTUAL(RingPropertySheetClass)
-	protected:
+protected:
 	virtual LRESULT WindowProc(UINT message, WPARAM wParam, LPARAM lParam) override;
 	//}}AFX_VIRTUAL
 
-// Implementation
+	// Implementation
 public:
 	virtual ~RingPropertySheetClass() override;
 
@@ -83,32 +79,29 @@ protected:
 	DECLARE_MESSAGE_MAP()
 
 public:
-
 	//////////////////////////////////////////////////////////////////////
 	//	Public methods
 	//////////////////////////////////////////////////////////////////////
 
 protected:
-
 	//////////////////////////////////////////////////////////////////////
 	//	Protected methods
 	//////////////////////////////////////////////////////////////////////
-	void						Initialize ();
-	RingRenderObjClass *	Create_Object ();
-	void						Update_Object ();
-	void						Add_Object_To_Viewer ();
-	void						Create_New_Object ();
+	void Initialize();
+	RingRenderObjClass* Create_Object();
+	void Update_Object();
+	void Add_Object_To_Viewer();
+	void Create_New_Object();
 
 private:
-
 	//////////////////////////////////////////////////////////////////////
 	//	Private member data
 	//////////////////////////////////////////////////////////////////////
-	RingGeneralPropPageClass	m_GeneralPage;
-	RingColorPropPageClass		m_ColorPage;
-	RingSizePropPageClass		m_ScalePage;
-	RefCountPtr<RingRenderObjClass>			m_RenderObj;
-	CString							m_LastSavedName;
+	RingGeneralPropPageClass m_GeneralPage;
+	RingColorPropPageClass m_ColorPage;
+	RingSizePropPageClass m_ScalePage;
+	RefCountPtr<RingRenderObjClass> m_RenderObj;
+	CString m_LastSavedName;
 };
 
 /////////////////////////////////////////////////////////////////////////////
