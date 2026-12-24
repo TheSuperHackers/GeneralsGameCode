@@ -278,7 +278,7 @@ HRESULT CDownload::PumpMessages()
 			struct _stat statdata;
 			if (	(_stat(m_LocalFile, &statdata) == 0) &&
 					(statdata.st_size == m_FileSize) &&
-					(_strnicmp(m_LocalFile, "patches\\", strlen("patches\\"))==0)) {
+					startsWithNoCase(m_LocalFile, "patches\\")) {
 				// OK, no need to download this again....
 
 				m_Status				= DOWNLOADSTATUS_FINDINGFILE;  // ready to find another file

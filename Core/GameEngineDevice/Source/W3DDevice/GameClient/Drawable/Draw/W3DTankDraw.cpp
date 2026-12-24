@@ -48,6 +48,8 @@
 #include "W3DDevice/GameClient/Module/W3DTankDraw.h"
 #include "WW3D2/matinfo.h"
 
+#include <Utility/stringex.h>
+
 
 class Matrix3D;
 
@@ -250,7 +252,7 @@ void W3DTankDraw::updateTreadObjects()
 			//Check if subobject name starts with "TREADS".
 			if (subObj && subObj->Class_ID() == RenderObjClass::CLASSID_MESH && subObj->Get_Name() &&
 				( (meshName=strchr(subObj->Get_Name(),'.') ) != nullptr && *(meshName++)) &&
-				_strnicmp(meshName,"TREADS", 6) == 0)
+				startsWithNoCase(meshName, "TREADS"))
 			{
 				//check if sub-object has the correct material to do texture scrolling.
 				MaterialInfoClass *mat=subObj->Get_Material_Info();
