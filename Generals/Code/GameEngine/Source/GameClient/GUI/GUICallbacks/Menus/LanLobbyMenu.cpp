@@ -229,7 +229,8 @@ UnicodeString LANPreferences::getRemoteIPEntry(Int i)
 	asciientry = it->second;
 
 	asciientry.nextToken(&ipstr, ":");
-	asciientry.set(asciientry.str() + 1); // skip the ':'
+	if (!asciientry.isEmpty())
+		asciientry.set(asciientry.str() + 1); // skip the ':'
 
 	ret.translate(ipstr);
 	if (!asciientry.isEmpty())
