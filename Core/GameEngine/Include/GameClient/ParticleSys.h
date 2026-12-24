@@ -737,8 +737,9 @@ protected:
 
 	struct VisibilityState
 	{
-		VisibilityState() : isShrouded(false) {}
+		VisibilityState() : isShrouded(false), isHidden(false) {}
 		Bool isShrouded;
+		Bool isHidden;
 	};
 
 	// snapshot methods
