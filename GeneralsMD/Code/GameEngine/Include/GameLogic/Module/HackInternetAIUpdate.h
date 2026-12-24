@@ -205,6 +205,8 @@ public:
 	virtual UpdateSleepTime update() override;
 
 	virtual Bool isIdle() const override;
+	// TheSuperHackers @feature Expose delayed enter target while China Hacker is packing up.
+	virtual Object* getPendingEnterTarget() const override;
 
 	virtual HackInternetAIInterface* getHackInternetAIInterface() override { return this; }
 	virtual const HackInternetAIInterface* getHackInternetAIInterface() const override { return this; }
@@ -215,6 +217,7 @@ public:
 protected:
 
 	virtual AIStateMachine* makeStateMachine() override;
+	void clearPendingEnterReservation();
 
 	AICommandParmsStorage		m_pendingCommand;
 	Bool m_hasPendingCommand;
