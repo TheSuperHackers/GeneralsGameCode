@@ -47,10 +47,10 @@ CBabylonDlgAutoProxy::CBabylonDlgAutoProxy()
 	//  main window pointer.  Set the proxy's internal pointer
 	//  to point to the dialog, and set the dialog's back pointer to
 	//  this proxy.
-	ASSERT (AfxGetApp()->m_pMainWnd != nullptr);
-	ASSERT_VALID (AfxGetApp()->m_pMainWnd);
+	ASSERT(AfxGetApp()->m_pMainWnd != nullptr);
+	ASSERT_VALID(AfxGetApp()->m_pMainWnd);
 	ASSERT_KINDOF(CBabylonDlg, AfxGetApp()->m_pMainWnd);
-	m_pDialog = (CBabylonDlg*) AfxGetApp()->m_pMainWnd;
+	m_pDialog = (CBabylonDlg*)AfxGetApp()->m_pMainWnd;
 	m_pDialog->m_pAutoProxy = this;
 }
 
@@ -76,13 +76,13 @@ void CBabylonDlgAutoProxy::OnFinalRelease()
 
 BEGIN_MESSAGE_MAP(CBabylonDlgAutoProxy, CCmdTarget)
 	//{{AFX_MSG_MAP(CBabylonDlgAutoProxy)
-		// NOTE - the ClassWizard will add and remove mapping macros here.
+	// NOTE - the ClassWizard will add and remove mapping macros here.
 	//}}AFX_MSG_MAP
 END_MESSAGE_MAP()
 
 BEGIN_DISPATCH_MAP(CBabylonDlgAutoProxy, CCmdTarget)
 	//{{AFX_DISPATCH_MAP(CBabylonDlgAutoProxy)
-		// NOTE - the ClassWizard will add and remove mapping macros here.
+	// NOTE - the ClassWizard will add and remove mapping macros here.
 	//}}AFX_DISPATCH_MAP
 END_DISPATCH_MAP()
 
@@ -91,8 +91,7 @@ END_DISPATCH_MAP()
 //  dispinterface in the .ODL file.
 
 // {2BF31248-3BA1-11D3-B9DA-006097B90D93}
-static const IID IID_IBabylon =
-{ 0x2bf31248, 0x3ba1, 0x11d3, { 0xb9, 0xda, 0x0, 0x60, 0x97, 0xb9, 0xd, 0x93 } };
+static const IID IID_IBabylon = { 0x2bf31248, 0x3ba1, 0x11d3, { 0xb9, 0xda, 0x0, 0x60, 0x97, 0xb9, 0xd, 0x93 } };
 
 BEGIN_INTERFACE_MAP(CBabylonDlgAutoProxy, CCmdTarget)
 	INTERFACE_PART(CBabylonDlgAutoProxy, IID_IBabylon, Dispatch)

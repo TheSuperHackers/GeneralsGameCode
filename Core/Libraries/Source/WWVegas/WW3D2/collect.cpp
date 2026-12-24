@@ -32,7 +32,6 @@
  *                                                                                             *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
-
 #include "collect.h"
 #include "WWLib/chunkio.h"
 #include "camera.h"
@@ -41,8 +40,7 @@
 #include "assetmgr.h"
 #include "ww3d.h"
 #include "w3derr.h"
-//#include "sr.hpp"
-
+// #include "sr.hpp"
 
 CollectionLoaderClass _CollectionLoader;
 
@@ -54,26 +52,23 @@ CollectionLoaderClass _CollectionLoader;
 class CollectionDefClass
 {
 public:
-
 	CollectionDefClass();
 	~CollectionDefClass();
 
-	const char *	Get_Name() const;
-	WW3DErrorType	Load(ChunkLoadClass & cload);
+	const char* Get_Name() const;
+	WW3DErrorType Load(ChunkLoadClass& cload);
 
 protected:
+	void Free();
 
-	void				Free();
+	char Name[W3D_NAME_LEN];
+	DynamicVectorClass<char*> ObjectNames;
+	SnapPointsClass* SnapPoints;
 
-	char								Name[W3D_NAME_LEN];
-	DynamicVectorClass<char *> ObjectNames;
-	SnapPointsClass *				SnapPoints;
-
-	DynamicVectorClass <ProxyClass>	ProxyList;
+	DynamicVectorClass<ProxyClass> ProxyList;
 
 	friend class CollectionClass;
 };
-
 
 /*
 ** CollectionPrototypeClass this is the render object prototype for
@@ -83,37 +78,40 @@ class CollectionPrototypeClass : public PrototypeClass
 {
 	W3DMPO_CODE(CollectionPrototypeClass)
 public:
-	CollectionPrototypeClass(CollectionDefClass * def)		{ ColDef = def; WWASSERT(ColDef); }
+	CollectionPrototypeClass(CollectionDefClass* def)
+	{
+		ColDef = def;
+		WWASSERT(ColDef);
+	}
 
-	virtual const char *			Get_Name() const override { return ColDef->Get_Name(); }
-	virtual int								Get_Class_ID() const override { return RenderObjClass::CLASSID_COLLECTION; }
-	virtual RenderObjClass *	Create() override							{ return NEW_REF( CollectionClass, (*ColDef)); }
-	virtual void							DeleteSelf() override { delete this; }
+	virtual const char* Get_Name() const override { return ColDef->Get_Name(); }
+	virtual int Get_Class_ID() const override { return RenderObjClass::CLASSID_COLLECTION; }
+	virtual RenderObjClass* Create() override { return NEW_REF(CollectionClass, (*ColDef)); }
+	virtual void DeleteSelf() override { delete this; }
 
-	CollectionDefClass *			ColDef;
+	CollectionDefClass* ColDef;
 
 protected:
 	virtual ~CollectionPrototypeClass() override { delete ColDef; }
 };
 
-
-CollectionClass::CollectionClass() :
-	SnapPoints(nullptr)
+CollectionClass::CollectionClass()
+	: SnapPoints(nullptr)
 {
 	Update_Obj_Space_Bounding_Volumes();
 }
 
-
-CollectionClass::CollectionClass(const CollectionDefClass & def) :
-	SubObjects(def.ObjectNames.Count()),
-	SnapPoints(nullptr)
+CollectionClass::CollectionClass(const CollectionDefClass& def)
+	: SubObjects(def.ObjectNames.Count())
+	, SnapPoints(nullptr)
 {
 	// Set our name
-	Set_Name (def.Get_Name ());
+	Set_Name(def.Get_Name());
 
 	// create the sub objects
 	SubObjects.Resize(def.ObjectNames.Count());
-	for (int i=0; i<def.ObjectNames.Count(); i++) {
+	for (int i = 0; i < def.ObjectNames.Count(); i++)
+	{
 		WWASSERT(SubObjects.Count() == i);
 		SubObjects.Add(WW3DAssetManager::Get_Instance()->Create_Render_Obj(def.ObjectNames[i]));
 		SubObjects[i]->Set_Container(this);
@@ -124,7 +122,8 @@ CollectionClass::CollectionClass(const CollectionDefClass & def) :
 
 	// grab ahold of the snap points.
 	SnapPoints = def.SnapPoints;
-	if (SnapPoints) SnapPoints->Add_Ref();
+	if (SnapPoints)
+		SnapPoints->Add_Ref();
 
 	// set up our collision typeas the union of all of our sub-objects
 	Update_Sub_Object_Bits();
@@ -133,24 +132,24 @@ CollectionClass::CollectionClass(const CollectionDefClass & def) :
 	Update_Obj_Space_Bounding_Volumes();
 }
 
-
-CollectionClass::CollectionClass(const CollectionClass & src) :
-	CompositeRenderObjClass(src),
-	SubObjects(src.SubObjects.Count()),
-	SnapPoints(nullptr)
+CollectionClass::CollectionClass(const CollectionClass& src)
+	: CompositeRenderObjClass(src)
+	, SubObjects(src.SubObjects.Count())
+	, SnapPoints(nullptr)
 {
 	*this = src;
 }
 
-
-CollectionClass & CollectionClass::operator = (const CollectionClass & that)
+CollectionClass& CollectionClass::operator=(const CollectionClass& that)
 {
-	if (this != &that) {
+	if (this != &that)
+	{
 		Free();
-		CompositeRenderObjClass::operator = (that);
+		CompositeRenderObjClass::operator=(that);
 
 		SubObjects.Resize(that.SubObjects.Count());
-		for (int i=0; i<that.SubObjects.Count(); i++) {
+		for (int i = 0; i < that.SubObjects.Count(); i++)
+		{
 			WWASSERT(SubObjects.Count() == i);
 			SubObjects.Add(that.SubObjects[i]->Clone());
 			SubObjects[i]->Set_Container(this);
@@ -160,118 +159,117 @@ CollectionClass & CollectionClass::operator = (const CollectionClass & that)
 		ProxyList = that.ProxyList;
 
 		SnapPoints = that.SnapPoints;
-		if (SnapPoints) SnapPoints->Add_Ref();
+		if (SnapPoints)
+			SnapPoints->Add_Ref();
 
 		Update_Sub_Object_Bits();
 		Update_Obj_Space_Bounding_Volumes();
 	}
-	return * this;
+	return *this;
 }
-
 
 CollectionClass::~CollectionClass()
 {
 	Free();
 }
 
-
-RenderObjClass * CollectionClass::Clone() const
+RenderObjClass* CollectionClass::Clone() const
 {
-	return NEW_REF( CollectionClass, (*this));
+	return NEW_REF(CollectionClass, (*this));
 }
-
 
 void CollectionClass::Free()
 {
-	for (int i=0; i<SubObjects.Count(); i++) {
+	for (int i = 0; i < SubObjects.Count(); i++)
+	{
 		SubObjects[i]->Set_Container(nullptr);
 		SubObjects[i]->Release_Ref();
 		SubObjects[i] = nullptr;
 	}
 	SubObjects.Delete_All();
-	ProxyList.Delete_All ();
+	ProxyList.Delete_All();
 
 	REF_PTR_RELEASE(SnapPoints);
 }
 
-
-int CollectionClass::Class_ID()	const
+int CollectionClass::Class_ID() const
 {
 	return RenderObjClass::CLASSID_COLLECTION;
 }
 
-
 int CollectionClass::Get_Num_Polys() const
 {
 	int pcount = 0;
-	for (int i=0; i<SubObjects.Count(); i++) {
+	for (int i = 0; i < SubObjects.Count(); i++)
+	{
 		pcount += SubObjects[i]->Get_Num_Polys();
 	}
 	return pcount;
 }
 
-
-void CollectionClass::Render(RenderInfoClass & rinfo)
+void CollectionClass::Render(RenderInfoClass& rinfo)
 {
-	if (Is_Not_Hidden_At_All() == false) {
+	if (Is_Not_Hidden_At_All() == false)
+	{
 		return;
 	}
 
-	if (Are_Sub_Object_Transforms_Dirty()) {
+	if (Are_Sub_Object_Transforms_Dirty())
+	{
 		Update_Sub_Object_Transforms();
 	}
 
-	for (int i=0; i<SubObjects.Count(); i++) {
+	for (int i = 0; i < SubObjects.Count(); i++)
+	{
 		SubObjects[i]->Render(rinfo);
 	}
 }
 
-
-void CollectionClass::Special_Render(SpecialRenderInfoClass & rinfo)
+void CollectionClass::Special_Render(SpecialRenderInfoClass& rinfo)
 {
-	if (Is_Not_Hidden_At_All() == false) {
+	if (Is_Not_Hidden_At_All() == false)
+	{
 		return;
 	}
 
-	if (Are_Sub_Object_Transforms_Dirty()) {
+	if (Are_Sub_Object_Transforms_Dirty())
+	{
 		Update_Sub_Object_Transforms();
 	}
 
-	for (int i=0; i<SubObjects.Count(); i++) {
+	for (int i = 0; i < SubObjects.Count(); i++)
+	{
 		SubObjects[i]->Special_Render(rinfo);
 	}
 }
 
-void CollectionClass::Set_Transform(const Matrix3D &m)
+void CollectionClass::Set_Transform(const Matrix3D& m)
 {
 	RenderObjClass::Set_Transform(m);
 	Set_Sub_Object_Transforms_Dirty(true);
 }
 
-
-void CollectionClass::Set_Position(const Vector3 &v)
+void CollectionClass::Set_Position(const Vector3& v)
 {
 	RenderObjClass::Set_Position(v);
 	Set_Sub_Object_Transforms_Dirty(true);
 }
-
 
 int CollectionClass::Get_Num_Sub_Objects() const
 {
 	return SubObjects.Count();
 }
 
-
-RenderObjClass * CollectionClass::Get_Sub_Object(int index) const
+RenderObjClass* CollectionClass::Get_Sub_Object(int index) const
 {
-	if (SubObjects[index]) {
+	if (SubObjects[index])
+	{
 		SubObjects[index]->Add_Ref();
 	}
 	return SubObjects[index];
 }
 
-
-int CollectionClass::Add_Sub_Object(RenderObjClass * subobj)
+int CollectionClass::Add_Sub_Object(RenderObjClass* subobj)
 {
 	WWASSERT(subobj);
 	subobj->Add_Ref();
@@ -280,25 +278,28 @@ int CollectionClass::Add_Sub_Object(RenderObjClass * subobj)
 	int res = SubObjects.Add(subobj);
 	Update_Sub_Object_Bits();
 	Update_Obj_Space_Bounding_Volumes();
-	if (Is_In_Scene()) {
+	if (Is_In_Scene())
+	{
 		subobj->Notify_Added(Scene);
 	}
 	return res;
 }
 
-
-int CollectionClass::Remove_Sub_Object(RenderObjClass * robj)
+int CollectionClass::Remove_Sub_Object(RenderObjClass* robj)
 {
-	if (robj == nullptr) return 0;
+	if (robj == nullptr)
+		return 0;
 
 	int res = 0;
 
 	Matrix3D tm = Get_Transform();
 
-	for (int i=0; i<SubObjects.Count(); i++) {
-		if (robj == SubObjects[i]) {
-
-			if (Is_In_Scene()) {
+	for (int i = 0; i < SubObjects.Count(); i++)
+	{
+		if (robj == SubObjects[i])
+		{
+			if (Is_In_Scene())
+			{
 				SubObjects[i]->Notify_Removed(Scene);
 			}
 			SubObjects[i]->Set_Container(nullptr);
@@ -309,7 +310,8 @@ int CollectionClass::Remove_Sub_Object(RenderObjClass * robj)
 		}
 	}
 
-	if (res != 0) {
+	if (res != 0)
+	{
 		Update_Sub_Object_Bits();
 		Update_Obj_Space_Bounding_Volumes();
 	}
@@ -317,113 +319,116 @@ int CollectionClass::Remove_Sub_Object(RenderObjClass * robj)
 	return res;
 }
 
-
-bool CollectionClass::Cast_Ray(RayCollisionTestClass & raytest)
+bool CollectionClass::Cast_Ray(RayCollisionTestClass& raytest)
 {
 	bool res = false;
-	for (int i=0; i<SubObjects.Count(); i++) {
+	for (int i = 0; i < SubObjects.Count(); i++)
+	{
 		res |= SubObjects[i]->Cast_Ray(raytest);
 	}
 	return res;
 }
 
-
-bool CollectionClass::Cast_AABox(AABoxCollisionTestClass & boxtest)
+bool CollectionClass::Cast_AABox(AABoxCollisionTestClass& boxtest)
 {
 	bool res = false;
-	for (int i=0; i<SubObjects.Count(); i++) {
+	for (int i = 0; i < SubObjects.Count(); i++)
+	{
 		res |= SubObjects[i]->Cast_AABox(boxtest);
 	}
 	return res;
 }
 
-
-bool CollectionClass::Cast_OBBox(OBBoxCollisionTestClass & boxtest)
+bool CollectionClass::Cast_OBBox(OBBoxCollisionTestClass& boxtest)
 {
 	bool res = false;
-	for (int i=0; i<SubObjects.Count(); i++) {
+	for (int i = 0; i < SubObjects.Count(); i++)
+	{
 		res |= SubObjects[i]->Cast_OBBox(boxtest);
 	}
 	return res;
 }
 
-
-bool CollectionClass::Intersect_AABox(AABoxIntersectionTestClass & boxtest)
+bool CollectionClass::Intersect_AABox(AABoxIntersectionTestClass& boxtest)
 {
 	bool res = false;
-	for (int i=0; i<SubObjects.Count(); i++) {
+	for (int i = 0; i < SubObjects.Count(); i++)
+	{
 		res |= SubObjects[i]->Intersect_AABox(boxtest);
 	}
 	return res;
 }
 
-
-bool CollectionClass::Intersect_OBBox(OBBoxIntersectionTestClass & boxtest)
+bool CollectionClass::Intersect_OBBox(OBBoxIntersectionTestClass& boxtest)
 {
 	bool res = false;
-	for (int i=0; i<SubObjects.Count(); i++) {
+	for (int i = 0; i < SubObjects.Count(); i++)
+	{
 		res |= SubObjects[i]->Intersect_OBBox(boxtest);
 	}
 	return res;
 }
 
-void CollectionClass::Get_Obj_Space_Bounding_Sphere(SphereClass & sphere) const
+void CollectionClass::Get_Obj_Space_Bounding_Sphere(SphereClass& sphere) const
 {
 	sphere = BoundSphere;
 }
 
-
-void CollectionClass::Get_Obj_Space_Bounding_Box(AABoxClass & box) const
+void CollectionClass::Get_Obj_Space_Bounding_Box(AABoxClass& box) const
 {
 	box = BoundBox;
 }
 
-
 int CollectionClass::Snap_Point_Count()
 {
-	if (SnapPoints) {
+	if (SnapPoints)
+	{
 		return SnapPoints->Count();
-	} else {
+	}
+	else
+	{
 		return 0;
 	}
 }
 
-
 // The snap point is in object space.
-void CollectionClass::Get_Snap_Point(int index,Vector3 * set)
+void CollectionClass::Get_Snap_Point(int index, Vector3* set)
 {
 	WWASSERT(set != nullptr);
-	if (SnapPoints) {
+	if (SnapPoints)
+	{
 		*set = (*SnapPoints)[index];
-	} else {
+	}
+	else
+	{
 		set->X = set->Y = set->Z = 0;
 	}
 }
 
-
 void CollectionClass::Scale(float scale)
 {
-	for (int i=0; i<SubObjects.Count(); i++) {
+	for (int i = 0; i < SubObjects.Count(); i++)
+	{
 		SubObjects[i]->Scale(scale);
 	}
 }
 
-
 void CollectionClass::Scale(float scalex, float scaley, float scalez)
 {
-	for (int i=0; i<SubObjects.Count(); i++) {
-		SubObjects[i]->Scale(scalex,scaley,scalez);
+	for (int i = 0; i < SubObjects.Count(); i++)
+	{
+		SubObjects[i]->Scale(scalex, scaley, scalez);
 	}
 }
-
 
 void CollectionClass::Update_Obj_Space_Bounding_Volumes()
 {
 	int i;
-	if (SubObjects.Count() <= 0) {
+	if (SubObjects.Count() <= 0)
+	{
 		BoundSphere = SphereClass();
-		BoundBox.Center.Set(0,0,0);
-		BoundBox.Extent.Set(0,0,0);
+		BoundBox.Center.Set(0, 0, 0);
+		BoundBox.Extent.Set(0, 0, 0);
 		return;
 	}
 
@@ -432,145 +437,147 @@ void CollectionClass::Update_Obj_Space_Bounding_Volumes()
 
 	// loop through all sub-objects, combining their bounding spheres.
 	BoundSphere = SubObjects[0]->Get_Bounding_Sphere();
-	for (i=1; i < SubObjects.Count(); i++) {
+	for (i = 1; i < SubObjects.Count(); i++)
+	{
 		BoundSphere.Add_Sphere(SubObjects[i]->Get_Bounding_Sphere());
 	}
 
 	// loop through the sub-objects, computing a box in the root coordinate
 	// system which bounds all of the meshes.  Note that we've set the
 	// root coordinate system to identity for this.
-	MinMaxAABoxClass box(Vector3(FLT_MAX,FLT_MAX,FLT_MAX),Vector3(-FLT_MAX,-FLT_MAX,-FLT_MAX));
+	MinMaxAABoxClass box(Vector3(FLT_MAX, FLT_MAX, FLT_MAX), Vector3(-FLT_MAX, -FLT_MAX, -FLT_MAX));
 
-	for (i=0; i < SubObjects.Count(); i++) {
+	for (i = 0; i < SubObjects.Count(); i++)
+	{
 		box.Add_Box(SubObjects[i]->Get_Bounding_Box());
 	}
 
 	BoundBox.Init(box);
 
-   Invalidate_Cached_Bounding_Volumes();
+	Invalidate_Cached_Bounding_Volumes();
 
-   // Now update the object space bounding volumes of this object's container:
-   RenderObjClass *container = Get_Container();
-   if (container) container->Update_Obj_Space_Bounding_Volumes();
+	// Now update the object space bounding volumes of this object's container:
+	RenderObjClass* container = Get_Container();
+	if (container)
+		container->Update_Obj_Space_Bounding_Volumes();
 
 	Set_Transform(tm);
 }
 
-
 void CollectionClass::Update_Sub_Object_Transforms()
 {
 	RenderObjClass::Update_Sub_Object_Transforms();
-	for (int i=0; i<SubObjects.Count(); i++) {
+	for (int i = 0; i < SubObjects.Count(); i++)
+	{
 		SubObjects[i]->Set_Transform(Transform);
 		SubObjects[i]->Update_Sub_Object_Transforms();
 	}
 	Set_Sub_Object_Transforms_Dirty(false);
 }
 
-
-bool CollectionClass::Get_Proxy (int index, ProxyClass &proxy) const
+bool CollectionClass::Get_Proxy(int index, ProxyClass& proxy) const
 {
 	bool retval = false;
 
-	if (index >= 0 && index < ProxyList.Count ()) {
-
+	if (index >= 0 && index < ProxyList.Count())
+	{
 		//
 		// Return the proxy information to the caller
 		//
-		proxy		= ProxyList[index];
-		retval	= true;
+		proxy = ProxyList[index];
+		retval = true;
 	}
 
 	return retval;
 }
 
-
-int CollectionClass::Get_Proxy_Count () const
+int CollectionClass::Get_Proxy_Count() const
 {
-	return ProxyList.Count ();
+	return ProxyList.Count();
 }
-
 
 CollectionDefClass::CollectionDefClass()
 {
 	SnapPoints = nullptr;
 }
 
-
 CollectionDefClass::~CollectionDefClass()
 {
 	Free();
 }
 
-
 void CollectionDefClass::Free()
 {
-	for (int i=0; i<ObjectNames.Count(); i++) {
+	for (int i = 0; i < ObjectNames.Count(); i++)
+	{
 		delete[] ObjectNames[i];
 	}
-	ObjectNames.Delete_All ();
+	ObjectNames.Delete_All();
 
-	ProxyList.Delete_All ();
+	ProxyList.Delete_All();
 }
 
-
-const char * CollectionDefClass::Get_Name() const
+const char* CollectionDefClass::Get_Name() const
 {
 	return Name;
 }
 
-
-WW3DErrorType CollectionDefClass::Load(ChunkLoadClass & cload)
+WW3DErrorType CollectionDefClass::Load(ChunkLoadClass& cload)
 {
 	Free();
 
 	// open the header chunk and read it in
 	W3dCollectionHeaderStruct header;
-	if (!cload.Open_Chunk()) goto Error;
-	if (cload.Cur_Chunk_ID() != W3D_CHUNK_COLLECTION_HEADER) goto Error;
-	if (cload.Read(&header,sizeof(header)) != sizeof(header)) goto Error;
-	if (!cload.Close_Chunk()) goto Error;
+	if (!cload.Open_Chunk())
+		goto Error;
+	if (cload.Cur_Chunk_ID() != W3D_CHUNK_COLLECTION_HEADER)
+		goto Error;
+	if (cload.Read(&header, sizeof(header)) != sizeof(header))
+		goto Error;
+	if (!cload.Close_Chunk())
+		goto Error;
 
 	static_assert(ARRAY_SIZE(Name) >= ARRAY_SIZE(header.Name), "Incorrect array size");
-	strcpy(Name,header.Name);
+	strcpy(Name, header.Name);
 	ObjectNames.Resize(header.RenderObjectCount);
 
-	while (cload.Open_Chunk()) {
+	while (cload.Open_Chunk())
+	{
 		switch (cload.Cur_Chunk_ID())
 		{
 		case W3D_CHUNK_COLLECTION_OBJ_NAME:
-			{
-				WWASSERT(cload.Cur_Chunk_Length() > 0);
-				char * name = W3DNEWARRAY char [cload.Cur_Chunk_Length()];
-				cload.Read(name,cload.Cur_Chunk_Length());
-				ObjectNames.Add(name);
-				break;
-			}
+		{
+			WWASSERT(cload.Cur_Chunk_Length() > 0);
+			char* name = W3DNEWARRAY char[cload.Cur_Chunk_Length()];
+			cload.Read(name, cload.Cur_Chunk_Length());
+			ObjectNames.Add(name);
+			break;
+		}
 
 		case W3D_CHUNK_PLACEHOLDER:
-			{
-				// Read the placeholder information from the chunk
-				WWASSERT(cload.Cur_Chunk_Length() > 0);
-				W3dPlaceholderStruct info;
-				cload.Read(&info, sizeof (info));
+		{
+			// Read the placeholder information from the chunk
+			WWASSERT(cload.Cur_Chunk_Length() > 0);
+			W3dPlaceholderStruct info;
+			cload.Read(&info, sizeof(info));
 
-				// Read the placeholder name from the chunk
-				char *name = W3DNEWARRAY char[info.name_len + 1];
-				cload.Read(name, info.name_len);
-				name[info.name_len] = 0;
+			// Read the placeholder name from the chunk
+			char* name = W3DNEWARRAY char[info.name_len + 1];
+			cload.Read(name, info.name_len);
+			name[info.name_len] = 0;
 
-				// Create a matrix from the data in the chunk
-				Matrix3D transform (info.transform[0][0], info.transform[1][0], info.transform[2][0], info.transform[3][0],
-										  info.transform[0][1], info.transform[1][1], info.transform[2][1], info.transform[3][1],
-										  info.transform[0][2], info.transform[1][2], info.transform[2][2], info.transform[3][2]);
+			// Create a matrix from the data in the chunk
+			Matrix3D transform(info.transform[0][0], info.transform[1][0], info.transform[2][0], info.transform[3][0],
+			                   info.transform[0][1], info.transform[1][1], info.transform[2][1], info.transform[3][1],
+			                   info.transform[0][2], info.transform[1][2], info.transform[2][2], info.transform[3][2]);
 
-				// Add this placeholder to our list
-				ProxyList.Add (ProxyClass (name, transform));
+			// Add this placeholder to our list
+			ProxyList.Add(ProxyClass(name, transform));
 
-				// Free the name array
-				delete [] name;
-				break;
-			}
+			// Free the name array
+			delete[] name;
+			break;
+		}
 
 		case W3D_CHUNK_POINTS:
 			SnapPoints = NEW_REF(SnapPointsClass, ());
@@ -588,28 +595,25 @@ Error:
 	return WW3D_ERROR_LOAD_FAILED;
 }
 
-PrototypeClass * CollectionLoaderClass::Load_W3D(ChunkLoadClass & cload)
+PrototypeClass* CollectionLoaderClass::Load_W3D(ChunkLoadClass& cload)
 {
-	CollectionDefClass * def = W3DNEW CollectionDefClass;
+	CollectionDefClass* def = W3DNEW CollectionDefClass;
 
-	if (def == nullptr) {
+	if (def == nullptr)
+	{
 		return nullptr;
 	}
 
-	if (def->Load(cload) != WW3D_ERROR_OK) {
-
+	if (def->Load(cload) != WW3D_ERROR_OK)
+	{
 		// load failed, delete the model and return an error
 		delete def;
 		return nullptr;
-
-	} else {
-
+	}
+	else
+	{
 		// ok, accept this model!
-		CollectionPrototypeClass * proto = W3DNEW CollectionPrototypeClass(def);
+		CollectionPrototypeClass* proto = W3DNEW CollectionPrototypeClass(def);
 		return proto;
-
 	}
 }
-
-
-

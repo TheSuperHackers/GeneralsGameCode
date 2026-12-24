@@ -42,7 +42,7 @@ inline NUM clampLowFirst(NUM val, NUM lo, NUM hi)
 template <typename NUM>
 inline NUM sqr(NUM x)
 {
-	return x*x;
+	return x * x;
 }
 
 template <typename NUM>
@@ -60,7 +60,7 @@ inline Int IABS(Int x)
 {
 	if (x >= 0)
 		return x;
-  
+
 	return -x;
 }
 

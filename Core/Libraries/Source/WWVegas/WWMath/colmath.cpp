@@ -32,7 +32,6 @@
  *                                                                                             *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
-
 #include "colmath.h"
 
 const float CollisionMath::COINCIDENCE_EPSILON = 0.000001f;
@@ -63,4 +62,3 @@ void CollisionMath::ColmathStatsStruct::Reset()
 	CollisionOBBoxOBBoxCount = 0;
 	CollisionOBBoxOBBoxHitCount = 0;
 }
-

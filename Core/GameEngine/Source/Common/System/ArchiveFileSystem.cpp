@@ -51,48 +51,35 @@
 #include "Common/AsciiString.h"
 #include "Common/PerfTimer.h"
 
-
 //----------------------------------------------------------------------------
 //         Externals
 //----------------------------------------------------------------------------
-
-
 
 //----------------------------------------------------------------------------
 //         Defines
 //----------------------------------------------------------------------------
 
-
-
 //----------------------------------------------------------------------------
 //         Private Types
 //----------------------------------------------------------------------------
-
 
 //----------------------------------------------------------------------------
 //         Private Data
 //----------------------------------------------------------------------------
 
-
-
 //----------------------------------------------------------------------------
 //         Public Data
 //----------------------------------------------------------------------------
 
-ArchiveFileSystem *TheArchiveFileSystem = nullptr;
-
+ArchiveFileSystem* TheArchiveFileSystem = nullptr;
 
 //----------------------------------------------------------------------------
 //         Private Prototypes
 //----------------------------------------------------------------------------
 
-
-
 //----------------------------------------------------------------------------
 //         Private Functions
 //----------------------------------------------------------------------------
-
-
 
 //----------------------------------------------------------------------------
 //         Public Functions
@@ -108,8 +95,9 @@ ArchiveFileSystem::ArchiveFileSystem()
 ArchiveFileSystem::~ArchiveFileSystem()
 {
 	ArchiveFileMap::iterator iter = m_archiveFileMap.begin();
-	while (iter != m_archiveFileMap.end()) {
-		ArchiveFile *file = iter->second;
+	while (iter != m_archiveFileMap.end())
+	{
+		ArchiveFile* file = iter->second;
 		delete file;
 		iter++;
 	}
@@ -117,7 +105,6 @@ ArchiveFileSystem::~ArchiveFileSystem()
 
 void ArchiveFileSystem::loadIntoDirectoryTree(ArchiveFile* archiveFile)
 {
-
 	FilenameList filenameList;
 
 	archiveFile->getFileListInDirectory("", "", "*", filenameList, TRUE);
@@ -126,7 +113,7 @@ void ArchiveFileSystem::loadIntoDirectoryTree(ArchiveFile* archiveFile)
 
 	while (it != filenameList.end())
 	{
-		ArchivedDirectoryInfo *dirInfo = &m_rootDirectory;
+		ArchivedDirectoryInfo* dirInfo = &m_rootDirectory;
 
 		AsciiString path;
 		AsciiString token;
@@ -163,10 +150,9 @@ void ArchiveFileSystem::loadIntoDirectoryTree(ArchiveFile* archiveFile)
 			if (range.distance() >= 2)
 			{
 				DEBUG_LOG(("ArchiveFileSystem::loadIntoDirectoryTree - adding file %s, archived in %s, overwritten by same file in %s",
-					it->str(),
-					archiveFile->getName().str(),
-					range.begin->second->getName().str()
-				));
+				           it->str(),
+				           archiveFile->getName().str(),
+				           range.begin->second->getName().str()));
 			}
 			else
 			{
@@ -179,7 +165,7 @@ void ArchiveFileSystem::loadIntoDirectoryTree(ArchiveFile* archiveFile)
 	}
 }
 
-Bool ArchiveFileSystem::doesFileExist(const Char *filename, FileInstance instance) const
+Bool ArchiveFileSystem::doesFileExist(const Char* filename, FileInstance instance) const
 {
 	ArchivedDirectoryInfoResult result = const_cast<ArchiveFileSystem*>(this)->getArchivedDirectoryInfo(filename);
 
@@ -230,7 +216,7 @@ ArchiveFileSystem::ArchivedDirectoryInfoResult ArchiveFileSystem::getArchivedDir
 	return result;
 }
 
-File * ArchiveFileSystem::openFile(const Char *filename, Int access, FileInstance instance)
+File* ArchiveFileSystem::openFile(const Char* filename, Int access, FileInstance instance)
 {
 	ArchiveFile* archive = getArchiveFile(filename, instance);
 
@@ -240,13 +226,15 @@ File * ArchiveFileSystem::openFile(const Char *filename, Int access, FileInstanc
 	return archive->openFile(filename, access);
 }
 
-Bool ArchiveFileSystem::getFileInfo(const AsciiString& filename, FileInfo *fileInfo, FileInstance instance) const
+Bool ArchiveFileSystem::getFileInfo(const AsciiString& filename, FileInfo* fileInfo, FileInstance instance) const
 {
-	if (fileInfo == nullptr) {
+	if (fileInfo == nullptr)
+	{
 		return FALSE;
 	}
 
-	if (filename.isEmpty()) {
+	if (filename.isEmpty())
+	{
 		return FALSE;
 	}
 
@@ -269,14 +257,15 @@ ArchiveFile* ArchiveFileSystem::getArchiveFile(const AsciiString& filename, File
 
 	if (!range.valid())
 		return nullptr;
-	
+
 	return range.get()->second;
 }
 
-void ArchiveFileSystem::getFileListInDirectory(const AsciiString& currentDirectory, const AsciiString& originalDirectory, const AsciiString& searchName, FilenameList &filenameList, Bool searchSubdirectories) const
+void ArchiveFileSystem::getFileListInDirectory(const AsciiString& currentDirectory, const AsciiString& originalDirectory, const AsciiString& searchName, FilenameList& filenameList, Bool searchSubdirectories) const
 {
 	ArchiveFileMap::const_iterator it = m_archiveFileMap.begin();
-	while (it != m_archiveFileMap.end()) {
+	while (it != m_archiveFileMap.end())
+	{
 		it->second->getFileListInDirectory(currentDirectory, originalDirectory, searchName, filenameList, searchSubdirectories);
 		it++;
 	}

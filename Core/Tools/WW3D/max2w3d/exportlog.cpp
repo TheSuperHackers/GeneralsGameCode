@@ -38,12 +38,10 @@
 #include "logdlg.h"
 #include <assert.h>
 
-
 /*
 ** Static variables
 */
-LogDataDialogClass * _LogDialog = nullptr;
-
+LogDataDialogClass* _LogDialog = nullptr;
 
 /*
 **
@@ -51,19 +49,18 @@ LogDataDialogClass * _LogDialog = nullptr;
 **
 */
 
-
 void ExportLog::Init(HWND parent)
 {
 	assert(_LogDialog == nullptr);
 	_LogDialog = new LogDataDialogClass(parent);
 }
 
-
 void ExportLog::Shutdown(bool wait_for_ok)
 {
-	if (_LogDialog != nullptr) {
-
-		if (wait_for_ok) {
+	if (_LogDialog != nullptr)
+	{
+		if (wait_for_ok)
+		{
 			_LogDialog->Wait_OK();
 		}
 
@@ -72,34 +69,32 @@ void ExportLog::Shutdown(bool wait_for_ok)
 	}
 }
 
-
 // Print a string to the log window.
-void ExportLog::printf(const char * format, ...)
+void ExportLog::printf(const char* format, ...)
 {
-	if (_LogDialog != nullptr) {
+	if (_LogDialog != nullptr)
+	{
 		va_list arguments;
 		va_start(arguments, format);
-		_LogDialog->printf(format,arguments);
+		_LogDialog->printf(format, arguments);
 	}
 }
-
 
 // Print a string over the last line printed.
-void ExportLog::rprintf(const char * format, ...)
+void ExportLog::rprintf(const char* format, ...)
 {
-	if (_LogDialog != nullptr) {
+	if (_LogDialog != nullptr)
+	{
 		va_list arguments;
 		va_start(arguments, format);
-		_LogDialog->rprintf(format,arguments);
+		_LogDialog->rprintf(format, arguments);
 	}
 }
-
 
 void ExportLog::updatebar(float position, float total)
 {
-	if (_LogDialog != nullptr) {
-		_LogDialog->updatebar(position,total);
+	if (_LogDialog != nullptr)
+	{
+		_LogDialog->updatebar(position, total);
 	}
 }
-
-

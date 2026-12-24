@@ -40,38 +40,40 @@
 #include "part_emt.h"
 #include "WWMath/matrix3d.h"
 
-
 void RenderObjectRecyclerClass::Reset()
 {
 	InactiveModels.Reset_List();
 }
 
-
 // Creates a new render object or re-uses one from the pool.
-RenderObjClass * RenderObjectRecyclerClass::Get_Render_Object(const char * name,const Matrix3D & tm)
+RenderObjClass* RenderObjectRecyclerClass::Get_Render_Object(const char* name, const Matrix3D& tm)
 {
 	RefRenderObjListIterator it(&InactiveModels);
 
-	RenderObjClass * found = nullptr;
-	while (!it.Is_Done()) {
-		if (stricmp(it.Peek_Obj()->Get_Name(),name) == 0) {
+	RenderObjClass* found = nullptr;
+	while (!it.Is_Done())
+	{
+		if (stricmp(it.Peek_Obj()->Get_Name(), name) == 0)
+		{
 			found = it.Peek_Obj();
 			break;
 		}
 		it.Next();
 	}
 
-	if (found != nullptr) {
+	if (found != nullptr)
+	{
 		found->Add_Ref();
 		InactiveModels.Remove(found);
 		found->Set_Transform(tm);
 		Reset_Model(found);
 		return found;
-
-	} else {
-
-		RenderObjClass * new_model = WW3DAssetManager::Get_Instance()->Create_Render_Obj(name);
-		if (new_model != nullptr) {
+	}
+	else
+	{
+		RenderObjClass* new_model = WW3DAssetManager::Get_Instance()->Create_Render_Obj(name);
+		if (new_model != nullptr)
+		{
 			new_model->Set_Transform(tm);
 			return new_model;
 		}
@@ -80,27 +82,26 @@ RenderObjClass * RenderObjectRecyclerClass::Get_Render_Object(const char * name,
 	return nullptr;
 }
 
-
-void RenderObjectRecyclerClass::Return_Render_Object(RenderObjClass * obj)
+void RenderObjectRecyclerClass::Return_Render_Object(RenderObjClass* obj)
 {
 	Insert_Inactive_Model(obj);
 }
 
-
-void RenderObjectRecyclerClass::Insert_Inactive_Model(RenderObjClass * obj)
+void RenderObjectRecyclerClass::Insert_Inactive_Model(RenderObjClass* obj)
 {
 	WWASSERT(obj != nullptr);
 	InactiveModels.Add(obj);
 }
 
 // Resets the render object so it can be re-used.
-void RenderObjectRecyclerClass::Reset_Model(RenderObjClass * model)
+void RenderObjectRecyclerClass::Reset_Model(RenderObjClass* model)
 {
 	/*
 	** recursively reset all sub-objects (if any)
 	*/
-	for (int i=0; i<model->Get_Num_Sub_Objects(); i++) {
-		RenderObjClass * robj = model->Get_Sub_Object(i);
+	for (int i = 0; i < model->Get_Num_Sub_Objects(); i++)
+	{
+		RenderObjClass* robj = model->Get_Sub_Object(i);
 		Reset_Model(robj);
 		robj->Release_Ref();
 	}
@@ -108,15 +109,17 @@ void RenderObjectRecyclerClass::Reset_Model(RenderObjClass * model)
 	/*
 	** particle emitters must be reset (this should release their buffers)
 	*/
-	if (model->Class_ID() == RenderObjClass::CLASSID_PARTICLEEMITTER) {
-		ParticleEmitterClass * emitter = (ParticleEmitterClass *)model;
+	if (model->Class_ID() == RenderObjClass::CLASSID_PARTICLEEMITTER)
+	{
+		ParticleEmitterClass* emitter = (ParticleEmitterClass*)model;
 		emitter->Reset();
 	}
 
 	/*
 	** animated models must have their animation reset (if present)
 	*/
-	if (model->Peek_Animation() != nullptr) {
-		model->Set_Animation(model->Peek_Animation(),0.0f,RenderObjClass::ANIM_MODE_ONCE);
+	if (model->Peek_Animation() != nullptr)
+	{
+		model->Set_Animation(model->Peek_Animation(), 0.0f, RenderObjClass::ANIM_MODE_ONCE);
 	}
 }

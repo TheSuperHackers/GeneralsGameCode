@@ -43,204 +43,249 @@
 #include "osdep.h"
 #endif
 
-
 /*
 ** Vector3 - 3-Dimensional Vectors
 */
 class Vector3
 {
-
 public:
-
-
-	float	X;
+	float X;
 	float Y;
 	float Z;
 
-
 	// Constructors
 	WWINLINE Vector3() {};
-	WWINLINE Vector3(const Vector3 & v) { X = v.X; Y = v.Y; Z = v.Z; }
-	WWINLINE Vector3(float x, float y, float z) { X = x; Y = y; Z = z; }
-	WWINLINE Vector3(const float vector[3]) { X = vector[0]; Y = vector[1]; Z = vector[2]; }
+	WWINLINE Vector3(const Vector3& v)
+	{
+		X = v.X;
+		Y = v.Y;
+		Z = v.Z;
+	}
+	WWINLINE Vector3(float x, float y, float z)
+	{
+		X = x;
+		Y = y;
+		Z = z;
+	}
+	WWINLINE Vector3(const float vector[3])
+	{
+		X = vector[0];
+		Y = vector[1];
+		Z = vector[2];
+	}
 
 	// Assignment
-	WWINLINE Vector3 & operator = (const Vector3 & v) { X = v.X; Y = v.Y; Z = v.Z; return *this; }
-	WWINLINE void	Set(float x, float y, float z) { X = x; Y = y; Z = z; }
-	WWINLINE void	Set(const Vector3 & that) { X = that.X; Y = that.Y; Z = that.Z; }
+	WWINLINE Vector3& operator=(const Vector3& v)
+	{
+		X = v.X;
+		Y = v.Y;
+		Z = v.Z;
+		return *this;
+	}
+	WWINLINE void Set(float x, float y, float z)
+	{
+		X = x;
+		Y = y;
+		Z = z;
+	}
+	WWINLINE void Set(const Vector3& that)
+	{
+		X = that.X;
+		Y = that.Y;
+		Z = that.Z;
+	}
 
 	// Array access
-	WWINLINE float &	operator [](int i) { return (&X)[i]; }
-	WWINLINE const float &  operator [](int i) const { return (&X)[i]; }
+	WWINLINE float& operator[](int i) { return (&X)[i]; }
+	WWINLINE const float& operator[](int i) const { return (&X)[i]; }
 
 	// normalize, compute length
-	void	Normalize();
-	WWINLINE float	Length() const;
-	WWINLINE float	Length2() const;
+	void Normalize();
+	WWINLINE float Length() const;
+	WWINLINE float Length2() const;
 	float Quick_Length() const;
-	void  Scale(const Vector3 & scale);
+	void Scale(const Vector3& scale);
 
 	// rotation, (warning, modifies this vector!)
-	WWINLINE void	Rotate_X(float angle);
-	WWINLINE void	Rotate_X(float s_angle,float c_angle);
-	WWINLINE void	Rotate_Y(float angle);
-	WWINLINE void	Rotate_Y(float s_angle,float c_angle);
-	WWINLINE void	Rotate_Z(float angle);
-	WWINLINE void	Rotate_Z(float s_angle,float c_angle);
+	WWINLINE void Rotate_X(float angle);
+	WWINLINE void Rotate_X(float s_angle, float c_angle);
+	WWINLINE void Rotate_Y(float angle);
+	WWINLINE void Rotate_Y(float s_angle, float c_angle);
+	WWINLINE void Rotate_Z(float angle);
+	WWINLINE void Rotate_Z(float s_angle, float c_angle);
 
 	// unary operators
-	WWINLINE Vector3 operator-() const { return(Vector3(-X,-Y,-Z)); }
+	WWINLINE Vector3 operator-() const { return (Vector3(-X, -Y, -Z)); }
 	WWINLINE Vector3 operator+() const { return *this; }
 
-	WWINLINE Vector3 & operator += (const Vector3 & v) { X += v.X; Y += v.Y; Z += v.Z; return *this; }
-	WWINLINE Vector3 & operator -= (const Vector3 & v) { X -= v.X; Y -= v.Y; Z -= v.Z; return *this; }
-	WWINLINE Vector3 & operator *= (float k) { X = X*k; Y=Y*k; Z=Z*k; return *this; }
-	WWINLINE Vector3 & operator /= (float k) { float ook=1.0f/k; X=X*ook; Y=Y*ook; Z=Z*ook; return *this; }
+	WWINLINE Vector3& operator+=(const Vector3& v)
+	{
+		X += v.X;
+		Y += v.Y;
+		Z += v.Z;
+		return *this;
+	}
+	WWINLINE Vector3& operator-=(const Vector3& v)
+	{
+		X -= v.X;
+		Y -= v.Y;
+		Z -= v.Z;
+		return *this;
+	}
+	WWINLINE Vector3& operator*=(float k)
+	{
+		X = X * k;
+		Y = Y * k;
+		Z = Z * k;
+		return *this;
+	}
+	WWINLINE Vector3& operator/=(float k)
+	{
+		float ook = 1.0f / k;
+		X = X * ook;
+		Y = Y * ook;
+		Z = Z * ook;
+		return *this;
+	}
 
 	// scalar multiplication, division
-	WWINLINE friend Vector3 operator * (const Vector3 &a,float k);
-	WWINLINE friend Vector3 operator * (float k,const Vector3 &a);
-	WWINLINE friend Vector3 operator / (const Vector3 &a,float k);
+	WWINLINE friend Vector3 operator*(const Vector3& a, float k);
+	WWINLINE friend Vector3 operator*(float k, const Vector3& a);
+	WWINLINE friend Vector3 operator/(const Vector3& a, float k);
 
 	// vector addition,subtraction
-	WWINLINE friend Vector3 operator + (const Vector3 &a,const Vector3 &b);
-	WWINLINE friend Vector3 operator - (const Vector3 &a,const Vector3 &b);
+	WWINLINE friend Vector3 operator+(const Vector3& a, const Vector3& b);
+	WWINLINE friend Vector3 operator-(const Vector3& a, const Vector3& b);
 
 	// Equality operators
-	friend bool operator == (const Vector3 &a,const Vector3 &b);
-	friend bool operator != (const Vector3 &a,const Vector3 &b);
-   WWINLINE friend bool Equal_Within_Epsilon(const Vector3 &a,const Vector3 &b,float epsilon);
+	friend bool operator==(const Vector3& a, const Vector3& b);
+	friend bool operator!=(const Vector3& a, const Vector3& b);
+	WWINLINE friend bool Equal_Within_Epsilon(const Vector3& a, const Vector3& b, float epsilon);
 
 	// dot product / inner product
-	WWINLINE friend float operator * (const Vector3 &a,const Vector3 &b);
-	static WWINLINE float Dot_Product(const Vector3 &a,const Vector3 &b);
+	WWINLINE friend float operator*(const Vector3& a, const Vector3& b);
+	static WWINLINE float Dot_Product(const Vector3& a, const Vector3& b);
 
 	// cross product / outer product
 #ifdef ALLOW_TEMPORARIES
-	static WWINLINE Vector3 Cross_Product(const Vector3 &a,const Vector3 &b);
+	static WWINLINE Vector3 Cross_Product(const Vector3& a, const Vector3& b);
 #endif
-	static WWINLINE void Cross_Product(const Vector3 &a,const Vector3 &b,Vector3 * result);
-	static WWINLINE void Normalized_Cross_Product(const Vector3 &a, const Vector3 &b, Vector3 * result);
-	static WWINLINE float Cross_Product_X(const Vector3 &a,const Vector3 &b);
-	static WWINLINE float Cross_Product_Y(const Vector3 &a,const Vector3 &b);
-	static WWINLINE float Cross_Product_Z(const Vector3 &a,const Vector3 &b);
+	static WWINLINE void Cross_Product(const Vector3& a, const Vector3& b, Vector3* result);
+	static WWINLINE void Normalized_Cross_Product(const Vector3& a, const Vector3& b, Vector3* result);
+	static WWINLINE float Cross_Product_X(const Vector3& a, const Vector3& b);
+	static WWINLINE float Cross_Product_Y(const Vector3& a, const Vector3& b);
+	static WWINLINE float Cross_Product_Z(const Vector3& a, const Vector3& b);
 
 	// add and subtract without return by value
-	static WWINLINE void Add(const Vector3 & a,const Vector3 & b,Vector3 * c);
-	static WWINLINE void Subtract(const Vector3 & a,const Vector3 & b,Vector3 * c);
+	static WWINLINE void Add(const Vector3& a, const Vector3& b, Vector3* c);
+	static WWINLINE void Subtract(const Vector3& a, const Vector3& b, Vector3* c);
 
 	// Line intersection functions.
-	static WWINLINE float Find_X_At_Y(float y, const Vector3 &p1, const Vector3 &p2);
-	static WWINLINE float Find_X_At_Z(float z, const Vector3 &p1, const Vector3 &p2);
-	static WWINLINE float Find_Y_At_X(float x, const Vector3 &p1, const Vector3 &p2);
-	static WWINLINE float Find_Y_At_Z(float z, const Vector3 &p1, const Vector3 &p2);
-	static WWINLINE float Find_Z_At_X(float x, const Vector3 &p1, const Vector3 &p2);
-	static WWINLINE float Find_Z_At_Y(float z, const Vector3 &p1, const Vector3 &p2);
+	static WWINLINE float Find_X_At_Y(float y, const Vector3& p1, const Vector3& p2);
+	static WWINLINE float Find_X_At_Z(float z, const Vector3& p1, const Vector3& p2);
+	static WWINLINE float Find_Y_At_X(float x, const Vector3& p1, const Vector3& p2);
+	static WWINLINE float Find_Y_At_Z(float z, const Vector3& p1, const Vector3& p2);
+	static WWINLINE float Find_Z_At_X(float x, const Vector3& p1, const Vector3& p2);
+	static WWINLINE float Find_Z_At_Y(float z, const Vector3& p1, const Vector3& p2);
 
 	// make this vector the min or max of itself and the passed vector
-	WWINLINE void Update_Min(const Vector3 & a);
-	WWINLINE void Update_Max(const Vector3 & a);
-	WWINLINE void Cap_Absolute_To(const Vector3 & a);
+	WWINLINE void Update_Min(const Vector3& a);
+	WWINLINE void Update_Max(const Vector3& a);
+	WWINLINE void Cap_Absolute_To(const Vector3& a);
 
 	// verify that none of the members of this vector are invalid floats
 	WWINLINE bool Is_Valid() const;
 
-	static WWINLINE float Quick_Distance(const Vector3 &p1, const Vector3 &p2);
-	static WWINLINE float Distance(const Vector3 &p1, const Vector3 &p2);
+	static WWINLINE float Quick_Distance(const Vector3& p1, const Vector3& p2);
+	static WWINLINE float Distance(const Vector3& p1, const Vector3& p2);
 
 	// Linearly interpolate two Vector3's
-	static void Lerp(const Vector3 & a, const Vector3 & b, float alpha,Vector3 * set_result);
+	static void Lerp(const Vector3& a, const Vector3& b, float alpha, Vector3* set_result);
 
 #ifdef ALLOW_TEMPORARIES
-	static Vector3 Lerp(const Vector3 & a, const Vector3 & b, float alpha);
+	static Vector3 Lerp(const Vector3& a, const Vector3& b, float alpha);
 #endif
 
 	// Color Conversion
-	WWINLINE unsigned	long	Convert_To_ABGR() const;
-	WWINLINE unsigned	long	Convert_To_ARGB() const;
-	WWINLINE unsigned	long	Convert_To_ARGB( float alpha ) const;
+	WWINLINE unsigned long Convert_To_ABGR() const;
+	WWINLINE unsigned long Convert_To_ARGB() const;
+	WWINLINE unsigned long Convert_To_ARGB(float alpha) const;
 };
 
-
-WWINLINE Vector3 operator * (const Vector3 &a,float k)
+WWINLINE Vector3 operator*(const Vector3& a, float k)
 {
-	return Vector3((a.X * k),(a.Y * k),(a.Z * k));
+	return Vector3((a.X * k), (a.Y * k), (a.Z * k));
 }
 
-WWINLINE Vector3 operator * (float k, const Vector3 &a)
+WWINLINE Vector3 operator*(float k, const Vector3& a)
 {
-	return Vector3((a.X * k),(a.Y * k),(a.Z * k));
+	return Vector3((a.X * k), (a.Y * k), (a.Z * k));
 }
 
-WWINLINE Vector3 operator / (const Vector3 &a,float k)
+WWINLINE Vector3 operator/(const Vector3& a, float k)
 {
-	float ook = 1.0f/k;
-	return Vector3((a.X * ook),(a.Y * ook),(a.Z * ook));
+	float ook = 1.0f / k;
+	return Vector3((a.X * ook), (a.Y * ook), (a.Z * ook));
 }
 
-WWINLINE Vector3 operator + (const Vector3 &a,const Vector3 &b)
-{
-	return Vector3(
-							a.X+b.X,
-							a.Y+b.Y,
-							a.Z+b.Z
-						);
-}
-
-WWINLINE Vector3 operator - (const Vector3 &a,const Vector3 &b)
+WWINLINE Vector3 operator+(const Vector3& a, const Vector3& b)
 {
 	return Vector3(
-							a.X-b.X,
-							a.Y-b.Y,
-							a.Z-b.Z
-						);
+		a.X + b.X,
+		a.Y + b.Y,
+		a.Z + b.Z);
 }
 
-WWINLINE float operator * (const Vector3 &a,const Vector3 &b)
+WWINLINE Vector3 operator-(const Vector3& a, const Vector3& b)
 {
-	return	a.X*b.X +
-				a.Y*b.Y +
-				a.Z*b.Z;
+	return Vector3(
+		a.X - b.X,
+		a.Y - b.Y,
+		a.Z - b.Z);
 }
 
-WWINLINE float Vector3::Dot_Product(const Vector3 &a,const Vector3 &b)
+WWINLINE float operator*(const Vector3& a, const Vector3& b)
 {
-	return a.X*b.X +
-				a.Y*b.Y +
-				a.Z*b.Z;
+	return a.X * b.X +
+	       a.Y * b.Y +
+	       a.Z * b.Z;
 }
 
-
-WWINLINE bool operator == (const Vector3 &a,const Vector3 &b)
+WWINLINE float Vector3::Dot_Product(const Vector3& a, const Vector3& b)
 {
-	return ( (a.X == b.X) && (a.Y == b.Y) && (a.Z == b.Z));
+	return a.X * b.X +
+	       a.Y * b.Y +
+	       a.Z * b.Z;
 }
 
-WWINLINE bool operator != (const Vector3 &a,const Vector3 &b)
+WWINLINE bool operator==(const Vector3& a, const Vector3& b)
 {
-	return ( (a.X != b.X) || (a.Y != b.Y) || (a.Z != b.Z));
+	return ((a.X == b.X) && (a.Y == b.Y) && (a.Z == b.Z));
 }
 
-WWINLINE bool Equal_Within_Epsilon(const Vector3 &a,const Vector3 &b,float epsilon)
+WWINLINE bool operator!=(const Vector3& a, const Vector3& b)
 {
-   return(	(WWMath::Fabsf_Legacy(a.X - b.X) < epsilon) &&
-				(WWMath::Fabsf_Legacy(a.Y - b.Y) < epsilon) &&
-				(WWMath::Fabsf_Legacy(a.Z - b.Z) < epsilon)	);
+	return ((a.X != b.X) || (a.Y != b.Y) || (a.Z != b.Z));
 }
 
+WWINLINE bool Equal_Within_Epsilon(const Vector3& a, const Vector3& b, float epsilon)
+{
+	return ((WWMath::Fabsf_Legacy(a.X - b.X) < epsilon) &&
+	        (WWMath::Fabsf_Legacy(a.Y - b.Y) < epsilon) &&
+	        (WWMath::Fabsf_Legacy(a.Z - b.Z) < epsilon));
+}
 
 #ifdef ALLOW_TEMPORARIES
-WWINLINE Vector3 Vector3::Cross_Product(const Vector3 &a,const Vector3 &b)
+WWINLINE Vector3 Vector3::Cross_Product(const Vector3& a, const Vector3& b)
 {
 	return Vector3(
 		(a.Y * b.Z - a.Z * b.Y),
 		(a.Z * b.X - a.X * b.Z),
-		(a.X * b.Y - a.Y * b.X)
-	);
+		(a.X * b.Y - a.Y * b.X));
 }
 #endif
 
-WWINLINE void Vector3::Cross_Product(const Vector3 &a,const Vector3 &b,Vector3 * set_result)
+WWINLINE void Vector3::Cross_Product(const Vector3& a, const Vector3& b, Vector3* set_result)
 {
 	assert(set_result != &a);
 	set_result->X = (a.Y * b.Z - a.Z * b.Y);
@@ -248,7 +293,7 @@ WWINLINE void Vector3::Cross_Product(const Vector3 &a,const Vector3 &b,Vector3 *
 	set_result->Z = (a.X * b.Y - a.Y * b.X);
 }
 
-WWINLINE void Vector3::Normalized_Cross_Product(const Vector3 &a,const Vector3 &b,Vector3 * set_result)
+WWINLINE void Vector3::Normalized_Cross_Product(const Vector3& a, const Vector3& b, Vector3* set_result)
 {
 	assert(set_result != &a);
 	set_result->X = (a.Y * b.Z - a.Z * b.Y);
@@ -257,19 +302,19 @@ WWINLINE void Vector3::Normalized_Cross_Product(const Vector3 &a,const Vector3 &
 	set_result->Normalize();
 }
 
-WWINLINE float Vector3::Cross_Product_X(const Vector3 &a,const Vector3 &b)
+WWINLINE float Vector3::Cross_Product_X(const Vector3& a, const Vector3& b)
 {
-   return a.Y * b.Z - a.Z * b.Y;
+	return a.Y * b.Z - a.Z * b.Y;
 }
 
-WWINLINE float Vector3::Cross_Product_Y(const Vector3 &a,const Vector3 &b)
+WWINLINE float Vector3::Cross_Product_Y(const Vector3& a, const Vector3& b)
 {
-   return a.Z * b.X - a.X * b.Z;
+	return a.Z * b.X - a.X * b.Z;
 }
 
-WWINLINE float Vector3::Cross_Product_Z(const Vector3 &a,const Vector3 &b)
+WWINLINE float Vector3::Cross_Product_Z(const Vector3& a, const Vector3& b)
 {
-   return a.X * b.Y - a.Y * b.X;
+	return a.X * b.Y - a.Y * b.X;
 }
 
 WWINLINE void Vector3::Normalize()
@@ -285,7 +330,7 @@ WWINLINE void Vector3::Normalize()
 }
 
 #ifdef ALLOW_TEMPORARIES
-WWINLINE Vector3 Normalize(const Vector3 & vec)
+WWINLINE Vector3 Normalize(const Vector3& vec)
 {
 	float len2 = vec.Length2();
 	if (len2 != 0.0f)
@@ -305,9 +350,8 @@ WWINLINE float Vector3::Length() const
 // Returns the square of the length of the vector.
 WWINLINE float Vector3::Length2() const
 {
-	return X*X + Y*Y + Z*Z;
+	return X * X + Y * Y + Z * Z;
 }
-
 
 // Returns a quick approximation of the length.
 WWINLINE float Vector3::Quick_Length() const
@@ -318,32 +362,33 @@ WWINLINE float Vector3::Quick_Length() const
 	float mid = WWMath::Fabsf_Legacy(Y);
 	float min = WWMath::Fabsf_Legacy(Z);
 
-	if (max < mid) std::swap(max, mid);
-	if (max < min) std::swap(max, min);
-	if (mid < min) std::swap(mid, min);
+	if (max < mid)
+		std::swap(max, mid);
+	if (max < min)
+		std::swap(max, min);
+	if (mid < min)
+		std::swap(mid, min);
 
-	return max + (11.0f / 32.0f)*mid + (1.0f / 4.0f)*min;
+	return max + (11.0f / 32.0f) * mid + (1.0f / 4.0f) * min;
 }
 
-
-WWINLINE void Swap(Vector3 & a,Vector3 & b)
+WWINLINE void Swap(Vector3& a, Vector3& b)
 {
 	Vector3 tmp(a);
 	a = b;
 	b = tmp;
 }
 
-WWINLINE void Vector3::Lerp(const Vector3 & a, const Vector3 & b, float alpha,Vector3 * set_result)
+WWINLINE void Vector3::Lerp(const Vector3& a, const Vector3& b, float alpha, Vector3* set_result)
 {
 	assert(set_result != nullptr);
-	set_result->X = (a.X + (b.X - a.X)*alpha);
-   set_result->Y = (a.Y + (b.Y - a.Y)*alpha);
-   set_result->Z = (a.Z + (b.Z - a.Z)*alpha);
+	set_result->X = (a.X + (b.X - a.X) * alpha);
+	set_result->Y = (a.Y + (b.Y - a.Y) * alpha);
+	set_result->Z = (a.Z + (b.Z - a.Z) * alpha);
 }
 
-
 #ifdef ALLOW_TEMPORARIES
-WWINLINE Vector3 Vector3::Lerp(const Vector3 & a, const Vector3 & b, float alpha)
+WWINLINE Vector3 Vector3::Lerp(const Vector3& a, const Vector3& b, float alpha)
 {
 	Vector3 set_result;
 	Vector3::Lerp(a, b, alpha, &set_result);
@@ -351,7 +396,7 @@ WWINLINE Vector3 Vector3::Lerp(const Vector3 & a, const Vector3 & b, float alpha
 }
 #endif
 
-WWINLINE void Vector3::Add(const Vector3 &a,const Vector3 &b,Vector3 * set_result)
+WWINLINE void Vector3::Add(const Vector3& a, const Vector3& b, Vector3* set_result)
 {
 	assert(set_result != nullptr);
 	set_result->X = a.X + b.X;
@@ -359,8 +404,7 @@ WWINLINE void Vector3::Add(const Vector3 &a,const Vector3 &b,Vector3 * set_resul
 	set_result->Z = a.Z + b.Z;
 }
 
-
-WWINLINE void Vector3::Subtract(const Vector3 &a,const Vector3 &b,Vector3 * set_result)
+WWINLINE void Vector3::Subtract(const Vector3& a, const Vector3& b, Vector3* set_result)
 {
 	assert(set_result != nullptr);
 	set_result->X = a.X - b.X;
@@ -368,72 +412,79 @@ WWINLINE void Vector3::Subtract(const Vector3 &a,const Vector3 &b,Vector3 * set_
 	set_result->Z = a.Z - b.Z;
 }
 
-
 // Sets each component of the vector to the min of this and a.
-WWINLINE void Vector3::Update_Min(const Vector3 & a)
+WWINLINE void Vector3::Update_Min(const Vector3& a)
 {
-	if (a.X < X) X = a.X;
-	if (a.Y < Y) Y = a.Y;
-	if (a.Z < Z) Z = a.Z;
+	if (a.X < X)
+		X = a.X;
+	if (a.Y < Y)
+		Y = a.Y;
+	if (a.Z < Z)
+		Z = a.Z;
 }
 
-
 // Sets each component of the vector to the max of this and a.
-WWINLINE void Vector3::Update_Max(const Vector3 & a)
+WWINLINE void Vector3::Update_Max(const Vector3& a)
 {
-	if (a.X > X) X = a.X;
-	if (a.Y > Y) Y = a.Y;
-	if (a.Z > Z) Z = a.Z;
+	if (a.X > X)
+		X = a.X;
+	if (a.Y > Y)
+		Y = a.Y;
+	if (a.Z > Z)
+		Z = a.Z;
 }
 
 // Sets each component of the vector to no larger than the -ve or +ve of the corresponding component
 // of a.
-WWINLINE void Vector3::Cap_Absolute_To(const Vector3 & a)
+WWINLINE void Vector3::Cap_Absolute_To(const Vector3& a)
 {
 	if (X > 0)
 	{
-		if (a.X < X) X = a.X;
+		if (a.X < X)
+			X = a.X;
 	}
 	else
 	{
-		if (-a.X > X) X = -a.X;
+		if (-a.X > X)
+			X = -a.X;
 	}
 
 	if (Y > 0)
 	{
-		if (a.Y < Y) Y = a.Y;
+		if (a.Y < Y)
+			Y = a.Y;
 	}
 	else
 	{
-		if (-a.Y > Y) Y = -a.Y;
+		if (-a.Y > Y)
+			Y = -a.Y;
 	}
 
 	if (Z > 0)
 	{
-		if (a.Z < Z) Z = a.Z;
+		if (a.Z < Z)
+			Z = a.Z;
 	}
 	else
 	{
-		if (-a.Z > Z) Z = -a.Z;
+		if (-a.Z > Z)
+			Z = -a.Z;
 	}
-
 }
 
-WWINLINE void Vector3::Scale(const Vector3 & scale)
+WWINLINE void Vector3::Scale(const Vector3& scale)
 {
 	X *= scale.X;
 	Y *= scale.Y;
 	Z *= scale.Z;
 }
 
-
 WWINLINE void Vector3::Rotate_X(float angle)
 {
-	Rotate_X(WWMath::Sinf(angle),WWMath::Cosf(angle));
+	Rotate_X(WWMath::Sinf(angle), WWMath::Cosf(angle));
 }
 
-
-WWINLINE void Vector3::Rotate_X(float s_angle,float c_angle)
+WWINLINE void Vector3::Rotate_X(float s_angle, float c_angle)
 {
 	float tmp_y = Y;
 	float tmp_z = Z;
@@ -442,14 +493,12 @@ WWINLINE void Vector3::Rotate_X(float s_angle,float c_angle)
 	Z = s_angle * tmp_y + c_angle * tmp_z;
 }
 
-
 WWINLINE void Vector3::Rotate_Y(float angle)
 {
-	Rotate_Y(WWMath::Sinf(angle),WWMath::Cosf(angle));
+	Rotate_Y(WWMath::Sinf(angle), WWMath::Cosf(angle));
 }
 
-
-WWINLINE void Vector3::Rotate_Y(float s_angle,float c_angle)
+WWINLINE void Vector3::Rotate_Y(float s_angle, float c_angle)
 {
 	float tmp_x = X;
 	float tmp_z = Z;
@@ -458,14 +507,12 @@ WWINLINE void Vector3::Rotate_Y(float s_angle,float c_angle)
 	Z = -s_angle * tmp_x + c_angle * tmp_z;
 }
 
-
 WWINLINE void Vector3::Rotate_Z(float angle)
 {
-	Rotate_Z(WWMath::Sinf(angle),WWMath::Cosf(angle));
+	Rotate_Z(WWMath::Sinf(angle), WWMath::Cosf(angle));
 }
 
-
-WWINLINE void Vector3::Rotate_Z(float s_angle,float c_angle)
+WWINLINE void Vector3::Rotate_Z(float s_angle, float c_angle)
 {
 	float tmp_x = X;
 	float tmp_y = Y;
@@ -474,73 +521,72 @@ WWINLINE void Vector3::Rotate_Z(float s_angle,float c_angle)
 	Y = s_angle * tmp_x + c_angle * tmp_y;
 }
 
-
 WWINLINE bool Vector3::Is_Valid() const
 {
 	return (WWMath::Is_Valid_Float(X) && WWMath::Is_Valid_Float(Y) && WWMath::Is_Valid_Float(Z));
 }
 
-WWINLINE float Vector3::Find_X_At_Y(float y, const Vector3 &p1, const Vector3 &p2)
+WWINLINE float Vector3::Find_X_At_Y(float y, const Vector3& p1, const Vector3& p2)
 {
-	return(p1.X + ((y - p1.Y) * ((p2.X - p1.X) / (p2.Y - p1.Y))));
+	return (p1.X + ((y - p1.Y) * ((p2.X - p1.X) / (p2.Y - p1.Y))));
 }
-WWINLINE float Vector3::Find_X_At_Z(float z, const Vector3 &p1, const Vector3 &p2)
+WWINLINE float Vector3::Find_X_At_Z(float z, const Vector3& p1, const Vector3& p2)
 {
-	return(p1.X + ((z - p1.Z) * ((p2.X - p1.X) / (p2.Z - p1.Z))));
+	return (p1.X + ((z - p1.Z) * ((p2.X - p1.X) / (p2.Z - p1.Z))));
 }
-WWINLINE float Vector3::Find_Y_At_X(float x, const Vector3 &p1, const Vector3 &p2)
+WWINLINE float Vector3::Find_Y_At_X(float x, const Vector3& p1, const Vector3& p2)
 {
-	return(p1.Y + ((x - p1.X) * ((p2.Y - p1.Y) / (p2.X - p1.X))));
+	return (p1.Y + ((x - p1.X) * ((p2.Y - p1.Y) / (p2.X - p1.X))));
 }
-WWINLINE float Vector3::Find_Y_At_Z(float z, const Vector3 &p1, const Vector3 &p2)
+WWINLINE float Vector3::Find_Y_At_Z(float z, const Vector3& p1, const Vector3& p2)
 {
-	return(p1.Y + ((z - p1.Z) * ((p2.Y - p1.Y) / (p2.Z - p1.Z))));
+	return (p1.Y + ((z - p1.Z) * ((p2.Y - p1.Y) / (p2.Z - p1.Z))));
 }
-WWINLINE float Vector3::Find_Z_At_X(float x, const Vector3 &p1, const Vector3 &p2)
+WWINLINE float Vector3::Find_Z_At_X(float x, const Vector3& p1, const Vector3& p2)
 {
-	return(p1.Z + ((x - p1.X) * ((p2.Z - p1.Z) / (p2.X - p1.X))));
+	return (p1.Z + ((x - p1.X) * ((p2.Z - p1.Z) / (p2.X - p1.X))));
 }
-WWINLINE float Vector3::Find_Z_At_Y(float y, const Vector3 &p1, const Vector3 &p2)
+WWINLINE float Vector3::Find_Z_At_Y(float y, const Vector3& p1, const Vector3& p2)
 {
-	return(p1.Z + ((y - p1.Y) * ((p2.Z - p1.Z) / (p2.Y - p1.Y))));
+	return (p1.Z + ((y - p1.Y) * ((p2.Z - p1.Z) / (p2.Y - p1.Y))));
 }
 
 // Accurate distance calculation.
-WWINLINE float Vector3::Distance(const Vector3 &p1, const Vector3 &p2)
+WWINLINE float Vector3::Distance(const Vector3& p1, const Vector3& p2)
 {
-	Vector3	temp;
+	Vector3 temp;
 	temp = p1 - p2;
 	return (temp.Length());
 }
 
 // Fast but inaccurate distance calculation.
-WWINLINE float Vector3::Quick_Distance(const Vector3 &p1, const Vector3 &p2)
+WWINLINE float Vector3::Quick_Distance(const Vector3& p1, const Vector3& p2)
 {
-	Vector3	temp;
+	Vector3 temp;
 	temp = p1 - p2;
 	return (temp.Quick_Length());
 }
 
-WWINLINE unsigned long	Vector3::Convert_To_ABGR() const
+WWINLINE unsigned long Vector3::Convert_To_ABGR() const
 {
-	return (unsigned(255)<<24) |
-			 (unsigned(Z*255.0f)<<16) |
-			 (unsigned(Y*255.0f)<<8) |
-			 (unsigned(X*255.0f));
+	return (unsigned(255) << 24) |
+	       (unsigned(Z * 255.0f) << 16) |
+	       (unsigned(Y * 255.0f) << 8) |
+	       (unsigned(X * 255.0f));
 }
 
-WWINLINE unsigned long	Vector3::Convert_To_ARGB() const
+WWINLINE unsigned long Vector3::Convert_To_ARGB() const
 {
-	return (unsigned(255)<<24) |
-			 (unsigned(X*255.0f)<<16) |
-			 (unsigned(Y*255.0f)<<8) |
-			 (unsigned(Z*255.0f));
+	return (unsigned(255) << 24) |
+	       (unsigned(X * 255.0f) << 16) |
+	       (unsigned(Y * 255.0f) << 8) |
+	       (unsigned(Z * 255.0f));
 }
 
-WWINLINE unsigned long Vector3::Convert_To_ARGB( float alpha ) const
+WWINLINE unsigned long Vector3::Convert_To_ARGB(float alpha) const
 {
-    return (unsigned(alpha * 255)<<24) |
-        (unsigned(X*255.0f)<<16) |
-        (unsigned(Y*255.0f)<<8) |
-        (unsigned(Z*255.0f));
+	return (unsigned(alpha * 255) << 24) |
+	       (unsigned(X * 255.0f) << 16) |
+	       (unsigned(Y * 255.0f) << 8) |
+	       (unsigned(Z * 255.0f));
 }

@@ -20,27 +20,24 @@
 
 #include "Common/GameCommon.h"
 
-
 class FrameRateLimit
 {
 public:
 	FrameRateLimit();
 
 	Real wait(UnsignedInt maxFps);
-	void reset(); ///< Move the timing anchor to now, discarding any time elapsed since the last call to wait.
+	void reset();    ///< Move the timing anchor to now, discarding any time elapsed since the last call to wait.
 
 private:
 	Int64 m_freq;
 	Int64 m_start;
 };
 
-
 enum FpsValueChange
 {
 	FpsValueChange_Increase,
 	FpsValueChange_Decrease,
 };
-
 
 class RenderFpsPreset
 {
@@ -57,7 +54,6 @@ public:
 private:
 	static const UnsignedInt s_fpsValues[];
 };
-
 
 class LogicTimeScaleFpsPreset
 {
@@ -76,4 +72,3 @@ public:
 	static UnsignedInt getPrevFpsValue(UnsignedInt value);
 	static UnsignedInt changeFpsValue(UnsignedInt value, FpsValueChange change);
 };
-

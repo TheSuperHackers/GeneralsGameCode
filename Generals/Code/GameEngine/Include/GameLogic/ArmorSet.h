@@ -41,9 +41,9 @@ class INI;
 enum ArmorSetType CPP_11(: Int)
 {
 	// The access and use of this enum has the bit shifting built in, so this is a 0,1,2,3,4,5 enum
-	ARMORSET_VETERAN		= 0,
-	ARMORSET_ELITE			= 1,
-	ARMORSET_HERO				= 2,
+	ARMORSET_VETERAN = 0,
+	ARMORSET_ELITE = 1,
+	ARMORSET_HERO = 2,
 	ARMORSET_PLAYER_UPGRADE = 3,
 	ARMORSET_WEAK_VERSUS_BASEDEFENSES = 4,
 
@@ -83,7 +83,7 @@ public:
 	inline AsciiString getDescription() const { return "ArmorTemplateSet"; }
 #endif
 
-	void parseArmorTemplateSet( INI* ini );
+	void parseArmorTemplateSet(INI* ini);
 };
 
 //-------------------------------------------------------------------------------------------------

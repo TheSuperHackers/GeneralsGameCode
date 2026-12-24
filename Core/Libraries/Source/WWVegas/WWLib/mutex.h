@@ -46,25 +46,27 @@ public:
 	MutexClass(const char* name = nullptr);
 	~MutexClass();
 
-	enum {
-		WAIT_INFINITE=-1
+	enum
+	{
+		WAIT_INFINITE = -1
 	};
 
 	class LockClass
 	{
 		MutexClass& mutex;
 		bool failed;
-	public:
 
+	public:
 		// In order to lock a mutex create a local instance of LockClass with mutex as a parameter.
 		// Time is in milliseconds, INFINITE means infinite wait.
-		LockClass(MutexClass& m, int time=MutexClass::WAIT_INFINITE);
+		LockClass(MutexClass& m, int time = MutexClass::WAIT_INFINITE);
 		~LockClass();
 
 		// Returns true if the lock failed
 		bool Failed() { return failed; }
+
 	private:
-		LockClass &operator=(const LockClass&) { return(*this); }
+		LockClass& operator=(const LockClass&) { return (*this); }
 	};
 	friend class LockClass;
 };
@@ -93,12 +95,14 @@ public:
 	class LockClass
 	{
 		CriticalSectionClass& CriticalSection;
+
 	public:
 		// In order to lock a mutex create a local instance of LockClass with mutex as a parameter.
 		LockClass(CriticalSectionClass& c);
 		~LockClass();
+
 	private:
-		LockClass &operator=(const LockClass&) { return(*this); }
+		LockClass& operator=(const LockClass&) { return (*this); }
 	};
 	friend class LockClass;
 };
@@ -118,8 +122,10 @@ public:
 	class LockClass
 	{
 		FastCriticalSectionClass& cs;
+
 	public:
-		__forceinline LockClass(FastCriticalSectionClass& critical_section) : cs(critical_section)
+		__forceinline LockClass(FastCriticalSectionClass& critical_section)
+			: cs(critical_section)
 		{
 			lock();
 		}
@@ -130,7 +136,6 @@ public:
 		}
 
 	private:
-
 		void lock()
 		{
 			while (cs.Flag.test_and_set(std::memory_order_acq_rel))
@@ -151,9 +156,9 @@ public:
 #endif
 		}
 
-		LockClass &operator=(const LockClass&);
-    LockClass(const LockClass&);
+		LockClass& operator=(const LockClass&);
+		LockClass(const LockClass&);
 	};
 
-  friend class LockClass;
+	friend class LockClass;
 };

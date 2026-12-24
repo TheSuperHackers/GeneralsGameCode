@@ -32,25 +32,22 @@ static char THIS_FILE[] = __FILE__;
 /////////////////////////////////////////////////////////////////////////////
 // ProceedDlg dialog
 
-
-ProceedDlg::ProceedDlg(const char *nmessage, CWnd* pParent /*=nullptr*/)
+ProceedDlg::ProceedDlg(const char* nmessage, CWnd* pParent /*=nullptr*/)
 	: CDialog(ProceedDlg::IDD, pParent)
 {
 	//{{AFX_DATA_INIT(ProceedDlg)
-		// NOTE: the ClassWizard will add member initialization here
+	// NOTE: the ClassWizard will add member initialization here
 	//}}AFX_DATA_INIT
 	message = nmessage;
 }
-
 
 void ProceedDlg::DoDataExchange(CDataExchange* pDX)
 {
 	CDialog::DoDataExchange(pDX);
 	//{{AFX_DATA_MAP(ProceedDlg)
-		// NOTE: the ClassWizard will add DDX and DDV calls here
+	// NOTE: the ClassWizard will add DDX and DDV calls here
 	//}}AFX_DATA_MAP
 }
-
 
 BEGIN_MESSAGE_MAP(ProceedDlg, CDialog)
 	//{{AFX_MSG_MAP(ProceedDlg)
@@ -68,29 +65,26 @@ END_MESSAGE_MAP()
 void ProceedDlg::OnYes()
 {
 	// TODO: Add your control notification handler code here
-	EndDialog ( IDYES );
-
+	EndDialog(IDYES);
 }
 
 void ProceedDlg::OnAlways()
 {
 	// TODO: Add your control notification handler code here
-	EndDialog ( IDALWAYS );
-
+	EndDialog(IDALWAYS);
 }
 
 void ProceedDlg::OnNo()
 {
 	// TODO: Add your control notification handler code here
-	EndDialog ( IDNO );
-
+	EndDialog(IDNO);
 }
 
 void ProceedDlg::OnClose()
 {
 	// TODO: Add your message handler code here and/or call default
 
-	EndDialog ( IDNO );
+	EndDialog(IDNO);
 	CDialog::OnClose();
 }
 
@@ -98,8 +92,8 @@ BOOL ProceedDlg::OnInitDialog()
 {
 	CDialog::OnInitDialog();
 
-	SetDlgItemText ( IDC_MESSAGE, message );
+	SetDlgItemText(IDC_MESSAGE, message);
 
-	return TRUE;  // return TRUE unless you set the focus to a control
-	              // EXCEPTION: OCX Property Pages should return FALSE
+	return TRUE;    // return TRUE unless you set the focus to a control
+	                // EXCEPTION: OCX Property Pages should return FALSE
 }

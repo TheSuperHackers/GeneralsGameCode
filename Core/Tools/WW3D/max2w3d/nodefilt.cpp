@@ -33,16 +33,16 @@
  *                                                                                             *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
-
 #include "nodefilt.h"
 
-
-BOOL VisibleSelectedINodeFilter::Accept_Node(INode * node, TimeValue time)
+BOOL VisibleSelectedINodeFilter::Accept_Node(INode* node, TimeValue time)
 {
-	if (!node->IsHidden() && node->Selected()) {
+	if (!node->IsHidden() && node->Selected())
+	{
 		return TRUE;
-	} else {
+	}
+	else
+	{
 		return FALSE;
 	}
 }
-

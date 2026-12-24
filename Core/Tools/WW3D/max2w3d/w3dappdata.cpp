@@ -39,7 +39,6 @@
 #include "util.h"
 #include "modstack.h"
 
-
 /***********************************************************************************************
 **
 ** W3DAppData2Struct Implementation
@@ -55,73 +54,77 @@
 */
 const int W3DAPPDATA2_CURRENT_VERSION = 1;
 
-
-
-W3DAppData2Struct::W3DAppData2Struct() :
-	ExportFlags(0),
-	GeometryType(0),
-	GeometryFlags(0),
-	CollisionFlags(0)
+W3DAppData2Struct::W3DAppData2Struct()
+	: ExportFlags(0)
+	, GeometryType(0)
+	, GeometryFlags(0)
+	, CollisionFlags(0)
 {
-	memset(UnUsed,0,sizeof(UnUsed));
+	memset(UnUsed, 0, sizeof(UnUsed));
 	Init_With_Other_Defaults();
 }
 
-W3DAppData2Struct::W3DAppData2Struct(W3DAppData0Struct & olddata)	:
-	ExportFlags(0),
-	GeometryType(0),
-	GeometryFlags(0),
-	CollisionFlags(0)
+W3DAppData2Struct::W3DAppData2Struct(W3DAppData0Struct& olddata)
+	: ExportFlags(0)
+	, GeometryType(0)
+	, GeometryFlags(0)
+	, CollisionFlags(0)
 {
-	memset(UnUsed,0,sizeof(UnUsed));
+	memset(UnUsed, 0, sizeof(UnUsed));
 	Init_From_AppData0(olddata);
 }
 
 void W3DAppData2Struct::Init_With_Mesh_Defaults()
 {
-	ExportFlags = (EXPORT_TRANSFORM|EXPORT_GEOMETRY);
+	ExportFlags = (EXPORT_TRANSFORM | EXPORT_GEOMETRY);
 	GeometryType = GEO_TYPE_NORMAL_MESH;
 	GeometryFlags = 0;
 	CollisionFlags = 0;
-	memset(UnUsed,0,sizeof(UnUsed));
+	memset(UnUsed, 0, sizeof(UnUsed));
 
 	Set_Version(W3DAPPDATA2_CURRENT_VERSION);
 }
 
-void	W3DAppData2Struct::Init_With_Other_Defaults()
+void W3DAppData2Struct::Init_With_Other_Defaults()
 {
 	ExportFlags = 0;
 	GeometryType = 0;
 	GeometryFlags = 0;
 	CollisionFlags = 0;
-	memset(UnUsed,0,sizeof(UnUsed));
+	memset(UnUsed, 0, sizeof(UnUsed));
 
 	Set_Version(W3DAPPDATA2_CURRENT_VERSION);
 }
 
-void	W3DAppData2Struct::Init_From_AppData0(W3DAppData0Struct & olddata)
+void W3DAppData2Struct::Init_From_AppData0(W3DAppData0Struct& olddata)
 {
 	Init_With_Other_Defaults();
 
 	Enable_Export_Transform(olddata.Is_Bone());
 	Enable_Export_Geometry(olddata.Is_Geometry());
 
-	if (olddata.Is_Camera_Aligned_Mesh()) {
+	if (olddata.Is_Camera_Aligned_Mesh())
+	{
 		Set_Geometry_Type(GEO_TYPE_CAMERA_ALIGNED);
 	}
-	if (olddata.Is_Camera_Oriented_Mesh()) {
+	if (olddata.Is_Camera_Oriented_Mesh())
+	{
 		Set_Geometry_Type(GEO_TYPE_CAMERA_ORIENTED);
 	}
-	if (olddata.Is_Collision_AABox()) {
+	if (olddata.Is_Collision_AABox())
+	{
 		Set_Geometry_Type(GEO_TYPE_AABOX);
 	}
-	if (olddata.Is_Collision_OBBox()) {
+	if (olddata.Is_Collision_OBBox())
+	{
 		Set_Geometry_Type(GEO_TYPE_OBBOX);
 	}
-	if (olddata.Is_Normal_Mesh()) {
+	if (olddata.Is_Normal_Mesh())
+	{
 		Set_Geometry_Type(GEO_TYPE_NORMAL_MESH);
 	}
-	if (olddata.Is_Null()) {
+	if (olddata.Is_Null())
+	{
 		Set_Geometry_Type(GEO_TYPE_NULL);
 	}
 
@@ -133,7 +136,7 @@ void	W3DAppData2Struct::Init_From_AppData0(W3DAppData0Struct & olddata)
 	Enable_Physical_Collision(olddata.Is_Physical_Collision());
 	Enable_Projectile_Collision(olddata.Is_Projectile_Collision());
 	Enable_Vis_Collision(olddata.Is_Vis_Collision());
-	Enable_Camera_Collision(olddata.Is_Physical_Collision());		// make camera setting match physical
+	Enable_Camera_Collision(olddata.Is_Physical_Collision());    // make camera setting match physical
 
 	Set_Version(W3DAPPDATA2_CURRENT_VERSION);
 }
@@ -144,7 +147,8 @@ void W3DAppData2Struct::Update_Version()
 	** If this is a version 0 struct, We need to initialize the camera collision
 	** setting to be equal to the physical collision setting and convert to version 1
 	*/
-	if (Get_Version() == 0) {
+	if (Get_Version() == 0)
+	{
 		Enable_Camera_Collision(Is_Physical_Collision_Enabled());
 		Set_Version(1);
 	}
@@ -154,69 +158,74 @@ void W3DAppData2Struct::Update_Version()
 	*/
 }
 
-bool	W3DAppData2Struct::operator == (const W3DAppData2Struct & that)
+bool W3DAppData2Struct::operator==(const W3DAppData2Struct& that)
 {
 	/*
 	** Export flags have to match
 	*/
-	if (ExportFlags != that.ExportFlags) return false;
+	if (ExportFlags != that.ExportFlags)
+		return false;
 
 	/*
 	** If geometry is enabled, verify the geometry type and options
 	*/
-	if (Is_Geometry()) {
-		if (Get_Geometry_Type() != that.Get_Geometry_Type()) return false;
-		if (GeometryFlags != that.GeometryFlags) return false;
-		if (CollisionFlags != that.CollisionFlags) return false;
+	if (Is_Geometry())
+	{
+		if (Get_Geometry_Type() != that.Get_Geometry_Type())
+			return false;
+		if (GeometryFlags != that.GeometryFlags)
+			return false;
+		if (CollisionFlags != that.CollisionFlags)
+			return false;
 	}
 
 	return true;
 }
 
-bool W3DAppData2Struct::Geometry_Options_Match(const W3DAppData2Struct & that)
+bool W3DAppData2Struct::Geometry_Options_Match(const W3DAppData2Struct& that)
 {
-	if (Get_Geometry_Type() != that.Get_Geometry_Type()) return false;
-	if (GeometryFlags != that.GeometryFlags) return false;
-	if (CollisionFlags != that.CollisionFlags) return false;
+	if (Get_Geometry_Type() != that.Get_Geometry_Type())
+		return false;
+	if (GeometryFlags != that.GeometryFlags)
+		return false;
+	if (CollisionFlags != that.CollisionFlags)
+		return false;
 	return true;
 }
 
-
-W3DAppData2Struct * W3DAppData2Struct::Get_App_Data
-(
-	INode * node,
-	bool create_if_missing
-)
+W3DAppData2Struct* W3DAppData2Struct::Get_App_Data(
+	INode* node,
+	bool create_if_missing)
 {
 	/*
 	** Try to get our AppData which has the export flags
 	*/
-	W3DAppData2Struct * wdata = nullptr;
-	AppDataChunk * appdata = node->GetAppDataChunk(W3DUtilityClassID,UTILITY_CLASS_ID,W3D_APPDATA_2);
+	W3DAppData2Struct* wdata = nullptr;
+	AppDataChunk* appdata = node->GetAppDataChunk(W3DUtilityClassID, UTILITY_CLASS_ID, W3D_APPDATA_2);
 
 	/*
 	** If there wasn't one, look for an AppData0 chunk and convert that.
 	** If there was one, get the data from it
 	*/
-	if (appdata) {
-
-		wdata = (W3DAppData2Struct *)(appdata->data);
+	if (appdata)
+	{
+		wdata = (W3DAppData2Struct*)(appdata->data);
 		wdata->Update_Version();
-
-	} else {
-
+	}
+	else
+	{
 		/*
 		** Create a new W3DAppData2Struct for this node
 		*/
-		wdata = (W3DAppData2Struct *)malloc(sizeof(W3DAppData2Struct));
+		wdata = (W3DAppData2Struct*)malloc(sizeof(W3DAppData2Struct));
 
 		/*
 		** If we have the old AppData0 then initialize from it otherwise
 		** just initialize to the defaults
 		*/
-		AppDataChunk * oldappdata = node->GetAppDataChunk(W3DUtilityClassID,UTILITY_CLASS_ID,W3D_APPDATA_0);
-		if (oldappdata) {
-
+		AppDataChunk* oldappdata = node->GetAppDataChunk(W3DUtilityClassID, UTILITY_CLASS_ID, W3D_APPDATA_0);
+		if (oldappdata)
+		{
 			/*
 			** initializing from the old app data 0 chunk;
 			*/
@@ -226,30 +235,30 @@ W3DAppData2Struct * W3DAppData2Struct::Get_App_Data
 			** Destroy the old obsolete App Data 0 chunk
 			*/
 			node->RemoveAppDataChunk(W3DUtilityClassID, UTILITY_CLASS_ID, W3D_APPDATA_0);
-
-		} else {
-
+		}
+		else
+		{
 			/*
 			** If this object looks like it is going to be a mesh, then default
 			** it to have the mesh export flags (export its transform and the
 			** triangle mesh).  Otherwise use the default of completely ignoring it!
 			*/
-			if (Is_Max_Tri_Mesh(node)) {
+			if (Is_Max_Tri_Mesh(node))
+			{
 				wdata->Init_With_Mesh_Defaults();
-			} else {
+			}
+			else
+			{
 				wdata->Init_With_Other_Defaults();
 			}
-
 		}
-		node->AddAppDataChunk(W3DUtilityClassID,UTILITY_CLASS_ID,2,sizeof(W3DAppData2Struct),wdata);
-		appdata = node->GetAppDataChunk(W3DUtilityClassID,UTILITY_CLASS_ID,2);
+		node->AddAppDataChunk(W3DUtilityClassID, UTILITY_CLASS_ID, 2, sizeof(W3DAppData2Struct), wdata);
+		appdata = node->GetAppDataChunk(W3DUtilityClassID, UTILITY_CLASS_ID, 2);
 		assert(appdata);
-
 	}
 
 	return wdata;
 }
-
 
 /***********************************************************************************************
 **
@@ -262,43 +271,38 @@ W3DDazzleAppDataStruct::W3DDazzleAppDataStruct()
 	UnUsed[1] = 0;
 	UnUsed[2] = 0;
 	UnUsed[3] = 0;
-	memset(DazzleType,0,sizeof(DazzleType));
-	strcpy(DazzleType,"DEFAULT");
+	memset(DazzleType, 0, sizeof(DazzleType));
+	strcpy(DazzleType, "DEFAULT");
 }
 
-
-W3DDazzleAppDataStruct * W3DDazzleAppDataStruct::Get_App_Data(INode * node,bool create_if_missing)
+W3DDazzleAppDataStruct* W3DDazzleAppDataStruct::Get_App_Data(INode* node, bool create_if_missing)
 {
 	/*
 	** Try to get the existing AppData chunk
 	*/
-	W3DDazzleAppDataStruct * dazzledata = nullptr;
-	AppDataChunk * appdata = node->GetAppDataChunk(W3DUtilityClassID,UTILITY_CLASS_ID,W3D_DAZZLE_APPDATA);
+	W3DDazzleAppDataStruct* dazzledata = nullptr;
+	AppDataChunk* appdata = node->GetAppDataChunk(W3DUtilityClassID, UTILITY_CLASS_ID, W3D_DAZZLE_APPDATA);
 
-	if (appdata) {
-
+	if (appdata)
+	{
 		/*
 		** Found it, get the pointer to the dazzle data
 		*/
-		dazzledata = (W3DDazzleAppDataStruct *)(appdata->data);
-
-	} else if (create_if_missing) {
-
+		dazzledata = (W3DDazzleAppDataStruct*)(appdata->data);
+	}
+	else if (create_if_missing)
+	{
 		/*
 		** Create a new W3DDazzleAppDataStruct for this node
 		*/
 		dazzledata = new W3DDazzleAppDataStruct;
-		node->AddAppDataChunk(W3DUtilityClassID,UTILITY_CLASS_ID,W3D_DAZZLE_APPDATA,sizeof(W3DDazzleAppDataStruct),dazzledata);
+		node->AddAppDataChunk(W3DUtilityClassID, UTILITY_CLASS_ID, W3D_DAZZLE_APPDATA, sizeof(W3DDazzleAppDataStruct), dazzledata);
 
-		appdata = node->GetAppDataChunk(W3DUtilityClassID,UTILITY_CLASS_ID,W3D_DAZZLE_APPDATA);
+		appdata = node->GetAppDataChunk(W3DUtilityClassID, UTILITY_CLASS_ID, W3D_DAZZLE_APPDATA);
 		assert(appdata);
 	}
 	return dazzledata;
 }
-
-
-
-
 
 /***********************************************************************************************
 **
@@ -306,80 +310,92 @@ W3DDazzleAppDataStruct * W3DDazzleAppDataStruct::Get_App_Data(INode * node,bool 
 **
 ***********************************************************************************************/
 
-static int get_geometry_type(INode * node)
+static int get_geometry_type(INode* node)
 {
 	assert(node != nullptr);
 	return W3DAppData2Struct::Get_App_Data(node)->Get_Geometry_Type();
 }
 
-bool Is_Bone(INode * node)
+bool Is_Bone(INode* node)
 {
 	/*
 	** regardless of the bits, skins should not have their transform exported.
 	*/
-	if (Is_Skin(node)) return false;
-	if (Is_Origin(node)) return false;
-	//if (Is_Proxy(*node)) return false;
-	else return (W3DAppData2Struct::Get_App_Data(node)->Is_Bone());
+	if (Is_Skin(node))
+		return false;
+	if (Is_Origin(node))
+		return false;
+	// if (Is_Proxy(*node)) return false;
+	else
+		return (W3DAppData2Struct::Get_App_Data(node)->Is_Bone());
 }
 
 // Check if an INode is marked for "geometry" export.
-bool Is_Geometry(INode * node)
+bool Is_Geometry(INode* node)
 {
 	return (W3DAppData2Struct::Get_App_Data(node)->Is_Geometry());
 }
 
-bool Is_Normal_Mesh(INode * node)
+bool Is_Normal_Mesh(INode* node)
 {
- 	if (!Is_Geometry(node)) return false;
-	if (Is_Skin(node)) return false;
-	if (Is_Proxy(*node)) return false;
+	if (!Is_Geometry(node))
+		return false;
+	if (Is_Skin(node))
+		return false;
+	if (Is_Proxy(*node))
+		return false;
 	return (get_geometry_type(node) == W3DAppData2Struct::GEO_TYPE_NORMAL_MESH);
 }
 
-
-bool Is_Camera_Aligned_Mesh(INode * node)
+bool Is_Camera_Aligned_Mesh(INode* node)
 {
-	if (!Is_Geometry(node)) return false;
+	if (!Is_Geometry(node))
+		return false;
 	return (get_geometry_type(node) == W3DAppData2Struct::GEO_TYPE_CAMERA_ALIGNED);
 }
 
-bool Is_Camera_Oriented_Mesh(INode * node)
+bool Is_Camera_Oriented_Mesh(INode* node)
 {
-	if (!Is_Geometry(node)) return false;
+	if (!Is_Geometry(node))
+		return false;
 	return (get_geometry_type(node) == W3DAppData2Struct::GEO_TYPE_CAMERA_ORIENTED);
 }
 
-bool Is_Collision_AABox(INode * node)
+bool Is_Collision_AABox(INode* node)
 {
-	if (!Is_Geometry(node)) return false;
+	if (!Is_Geometry(node))
+		return false;
 	return (get_geometry_type(node) == W3DAppData2Struct::GEO_TYPE_AABOX);
 }
 
-
-bool Is_Collision_OBBox(INode * node)
+bool Is_Collision_OBBox(INode* node)
 {
-	if (!Is_Geometry(node)) return false;
+	if (!Is_Geometry(node))
+		return false;
 	return (get_geometry_type(node) == W3DAppData2Struct::GEO_TYPE_OBBOX);
 }
 
-bool Is_Skin(INode * node)
+bool Is_Skin(INode* node)
 {
-	if (!Is_Geometry(node)) return false;
-	if (get_geometry_type(node) != W3DAppData2Struct::GEO_TYPE_NORMAL_MESH) return false;
+	if (!Is_Geometry(node))
+		return false;
+	if (get_geometry_type(node) != W3DAppData2Struct::GEO_TYPE_NORMAL_MESH)
+		return false;
 
-	for (int i = 0; i < node->NumRefs(); i++) {
+	for (int i = 0; i < node->NumRefs(); i++)
+	{
+		ReferenceTarget* refTarg = node->GetReference(i);
 
-		ReferenceTarget *refTarg = node->GetReference(i);
+		if (refTarg != nullptr && refTarg->ClassID() == Class_ID(WSM_DERIVOB_CLASS_ID, 0))
+		{
+			IDerivedObject* wsm_der_obj = (IDerivedObject*)refTarg;
+			// MessageBox(nullptr, "WSM found", _T("WSM"), MB_OK);
 
-		if (refTarg != nullptr && refTarg->ClassID() == Class_ID(WSM_DERIVOB_CLASS_ID,0)) {
-
-			IDerivedObject * wsm_der_obj = (IDerivedObject *)refTarg;
-			//MessageBox(nullptr, "WSM found", _T("WSM"), MB_OK);
-
-			for (int j = 0; j < wsm_der_obj->NumModifiers(); j++) {
-				Modifier * mod = wsm_der_obj->GetModifier(j);
-				if (mod->ClassID() == SKIN_MOD_CLASS_ID) {
+			for (int j = 0; j < wsm_der_obj->NumModifiers(); j++)
+			{
+				Modifier* mod = wsm_der_obj->GetModifier(j);
+				if (mod->ClassID() == SKIN_MOD_CLASS_ID)
+				{
 					return true;
 				}
 			}
@@ -390,108 +406,100 @@ bool Is_Skin(INode * node)
 }
 
 // Check if a node is marked to cast shadows.
-bool Is_Shadow(INode * node)
+bool Is_Shadow(INode* node)
 {
-	if (!Is_Geometry(node)) return false;
-	W3DAppData2Struct * wdata = W3DAppData2Struct::Get_App_Data(node);
+	if (!Is_Geometry(node))
+		return false;
+	W3DAppData2Struct* wdata = W3DAppData2Struct::Get_App_Data(node);
 	return (wdata->Is_Shadow_Enabled());
 }
 
-bool Is_Null_Object(INode * node)
+bool Is_Null_Object(INode* node)
 {
-	if (!Is_Geometry(node)) return false;
+	if (!Is_Geometry(node))
+		return false;
 	return (get_geometry_type(node) == W3DAppData2Struct::GEO_TYPE_NULL);
 }
 
-
-bool	Is_Dazzle(INode * node)
+bool Is_Dazzle(INode* node)
 {
-	if (!Is_Geometry(node)) return false;
+	if (!Is_Geometry(node))
+		return false;
 	return (get_geometry_type(node) == W3DAppData2Struct::GEO_TYPE_DAZZLE);
 }
 
-
-bool Is_Aggregate(INode * node)
+bool Is_Aggregate(INode* node)
 {
-	if (!Is_Geometry(node)) return false;
+	if (!Is_Geometry(node))
+		return false;
 	return (get_geometry_type(node) == W3DAppData2Struct::GEO_TYPE_AGGREGATE);
 }
 
-bool Is_Physical_Collision(INode * node)
+bool Is_Physical_Collision(INode* node)
 {
-	W3DAppData2Struct * wdata = W3DAppData2Struct::Get_App_Data(node);
+	W3DAppData2Struct* wdata = W3DAppData2Struct::Get_App_Data(node);
 	return (wdata->Is_Physical_Collision_Enabled());
 }
 
-
-bool Is_Projectile_Collision(INode * node)
+bool Is_Projectile_Collision(INode* node)
 {
-	W3DAppData2Struct * wdata = W3DAppData2Struct::Get_App_Data(node);
+	W3DAppData2Struct* wdata = W3DAppData2Struct::Get_App_Data(node);
 	return (wdata->Is_Projectile_Collision_Enabled());
 }
 
-
-bool Is_Vis_Collision(INode * node)
+bool Is_Vis_Collision(INode* node)
 {
-	W3DAppData2Struct * wdata = W3DAppData2Struct::Get_App_Data(node);
+	W3DAppData2Struct* wdata = W3DAppData2Struct::Get_App_Data(node);
 	return (wdata->Is_Vis_Collision_Enabled());
 }
 
-
-bool Is_Camera_Collision(INode * node)
+bool Is_Camera_Collision(INode* node)
 {
-	W3DAppData2Struct * wdata = W3DAppData2Struct::Get_App_Data(node);
+	W3DAppData2Struct* wdata = W3DAppData2Struct::Get_App_Data(node);
 	return (wdata->Is_Camera_Collision_Enabled());
 }
 
-bool Is_Vehicle_Collision(INode * node)
+bool Is_Vehicle_Collision(INode* node)
 {
-	W3DAppData2Struct * wdata = W3DAppData2Struct::Get_App_Data(node);
+	W3DAppData2Struct* wdata = W3DAppData2Struct::Get_App_Data(node);
 	return (wdata->Is_Vehicle_Collision_Enabled());
 }
 
 // WARNING: This has nothing to do with its hidden status inside of max. Things hidden in max are
 // ignored by the exporter. (artist request way back...weird huh?).
-bool	Is_Hidden(INode * node)
+bool Is_Hidden(INode* node)
 {
-	W3DAppData2Struct * wdata = W3DAppData2Struct::Get_App_Data(node);
+	W3DAppData2Struct* wdata = W3DAppData2Struct::Get_App_Data(node);
 	return (wdata->Is_Hidden_Enabled());
 }
 
-
-bool	Is_Two_Sided(INode * node)
+bool Is_Two_Sided(INode* node)
 {
-	W3DAppData2Struct * wdata = W3DAppData2Struct::Get_App_Data(node);
+	W3DAppData2Struct* wdata = W3DAppData2Struct::Get_App_Data(node);
 	return (wdata->Is_Two_Sided_Enabled());
 }
 
-
 // Checks if the node should be exported with 0,0,1 vert normals.
-bool	Is_ZNormals(INode * node)
+bool Is_ZNormals(INode* node)
 {
-	W3DAppData2Struct * wdata = W3DAppData2Struct::Get_App_Data(node);
+	W3DAppData2Struct* wdata = W3DAppData2Struct::Get_App_Data(node);
 	return (wdata->Is_ZNormals_Enabled());
 }
 
-
-bool	Is_Vertex_Alpha(INode * node)
+bool Is_Vertex_Alpha(INode* node)
 {
-	W3DAppData2Struct * wdata = W3DAppData2Struct::Get_App_Data(node);
+	W3DAppData2Struct* wdata = W3DAppData2Struct::Get_App_Data(node);
 	return (wdata->Is_Vertex_Alpha_Enabled());
 }
 
-bool	Is_Shatterable(INode * node)
+bool Is_Shatterable(INode* node)
 {
-	W3DAppData2Struct * wdata = W3DAppData2Struct::Get_App_Data(node);
+	W3DAppData2Struct* wdata = W3DAppData2Struct::Get_App_Data(node);
 	return (wdata->Is_Shatterable_Enabled());
 }
 
-bool	Is_NPatchable(INode * node)
+bool Is_NPatchable(INode* node)
 {
-	W3DAppData2Struct * wdata = W3DAppData2Struct::Get_App_Data(node);
+	W3DAppData2Struct* wdata = W3DAppData2Struct::Get_App_Data(node);
 	return (wdata->Is_NPatchable_Enabled());
 }
-
-
-
-

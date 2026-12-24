@@ -28,7 +28,7 @@
 // Description: File Transfer wrapper using TheNetwork
 ///////////////////////////////////////////////////////////////////////////////////////
 
-#include "PreRTS.h"	// This must go first in EVERY cpp file in the GameEngine
+#include "PreRTS.h"    // This must go first in EVERY cpp file in the GameEngine
 
 #include "Common/FileSystem.h"
 #include "GameClient/LoadScreen.h"
@@ -41,7 +41,7 @@
 //-------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------
 
-static Bool doFileTransfer( AsciiString filename, MapTransferLoadScreen *ls, Int mask )
+static Bool doFileTransfer(AsciiString filename, MapTransferLoadScreen* ls, Int mask)
 {
 	Bool fileTransferDone = FALSE;
 	Int fileTransferPercent = 0;
@@ -51,8 +51,8 @@ static Bool doFileTransfer( AsciiString filename, MapTransferLoadScreen *ls, Int
 	{
 		ls->setCurrentFilename(filename);
 		UnsignedInt startTime = timeGetTime();
-		const Int timeoutPeriod = 2*60*1000;
-		ls->processTimeout(timeoutPeriod/1000);
+		const Int timeoutPeriod = 2 * 60 * 1000;
+		ls->processTimeout(timeoutPeriod / 1000);
 
 		ls->update(0);
 		fileTransferDone = FALSE;
@@ -83,7 +83,7 @@ static Bool doFileTransfer( AsciiString filename, MapTransferLoadScreen *ls, Int
 			// get the progress for each player, and take the min for our overall progress
 			fileTransferDone = TRUE;
 			fileTransferPercent = 100;
-			for (i=1; i<MAX_SLOTS; ++i)
+			for (i = 1; i < MAX_SLOTS; ++i)
 			{
 				if (TheGameInfo->getConstSlot(i)->isHuman() && !TheGameInfo->getConstSlot(i)->hasMap())
 				{
@@ -113,14 +113,14 @@ static Bool doFileTransfer( AsciiString filename, MapTransferLoadScreen *ls, Int
 			}
 
 			Int now = timeGetTime();
-			if (now > startTime + timeoutPeriod) // bail if we don't finish in a reasonable amount of time
+			if (now > startTime + timeoutPeriod)    // bail if we don't finish in a reasonable amount of time
 			{
 				DEBUG_LOG(("Timing out file transfer"));
 				break;
 			}
 			else
 			{
-				ls->processTimeout((startTime + timeoutPeriod - now)/1000);
+				ls->processTimeout((startTime + timeoutPeriod - now) / 1000);
 			}
 
 			ls->update(fileTransferPercent);
@@ -138,9 +138,9 @@ static Bool doFileTransfer( AsciiString filename, MapTransferLoadScreen *ls, Int
 //-------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------
 
-AsciiString GetBasePathFromPath( AsciiString path )
+AsciiString GetBasePathFromPath(AsciiString path)
 {
-	const char *s = getLastPathSeparator(path.str());
+	const char* s = getLastPathSeparator(path.str());
 	if (s)
 	{
 		return AsciiString(path.str(), s - path.str());
@@ -148,9 +148,9 @@ AsciiString GetBasePathFromPath( AsciiString path )
 	return AsciiString::TheEmptyString;
 }
 
-AsciiString GetBaseFileFromFile( AsciiString fname )
+AsciiString GetBaseFileFromFile(AsciiString fname)
 {
-	const char *s = getExtension(fname.str());
+	const char* s = getExtension(fname.str());
 	if (s)
 	{
 		return AsciiString(fname.str(), s - fname.str());
@@ -158,43 +158,43 @@ AsciiString GetBaseFileFromFile( AsciiString fname )
 	return AsciiString::TheEmptyString;
 }
 
-static AsciiString GetFileInMapDirectory( const AsciiString &mapPath, const AsciiString &filename )
+static AsciiString GetFileInMapDirectory(const AsciiString& mapPath, const AsciiString& filename)
 {
-	const char *file = getFileName(mapPath.str());
+	const char* file = getFileName(mapPath.str());
 	AsciiString path;
 	path.set(mapPath.str(), file - mapPath.str());
 	path.concat(filename);
 	return path;
 }
 
-AsciiString GetPreviewFromMap( AsciiString path )
+AsciiString GetPreviewFromMap(AsciiString path)
 {
 	FileSystem::removeExtension(path);
 	path.concat(".tga");
 	return path;
 }
 
-AsciiString GetINIFromMap( const AsciiString &path )
+AsciiString GetINIFromMap(const AsciiString& path)
 {
 	return GetFileInMapDirectory(path, "map.ini");
 }
 
-AsciiString GetStrFileFromMap( const AsciiString &path )
+AsciiString GetStrFileFromMap(const AsciiString& path)
 {
 	return GetFileInMapDirectory(path, "map.str");
 }
 
-AsciiString GetSoloINIFromMap( const AsciiString &path )
+AsciiString GetSoloINIFromMap(const AsciiString& path)
 {
 	return GetFileInMapDirectory(path, "solo.ini");
 }
 
-AsciiString GetAssetUsageFromMap( const AsciiString &path )
+AsciiString GetAssetUsageFromMap(const AsciiString& path)
 {
 	return GetFileInMapDirectory(path, "assetusage.txt");
 }
 
-AsciiString GetReadmeFromMap( const AsciiString &path )
+AsciiString GetReadmeFromMap(const AsciiString& path)
 {
 	return GetFileInMapDirectory(path, "readme.txt");
 }
@@ -202,24 +202,24 @@ AsciiString GetReadmeFromMap( const AsciiString &path )
 //-------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------
 
-Bool DoAnyMapTransfers(GameInfo *game)
+Bool DoAnyMapTransfers(GameInfo* game)
 {
 	TheGameInfo = game;
 	Int mask = 0;
-	Int i=0;
-	for (i=1; i<MAX_SLOTS; ++i)
+	Int i = 0;
+	for (i = 1; i < MAX_SLOTS; ++i)
 	{
 		if (TheGameInfo->getConstSlot(i)->isHuman() && !TheGameInfo->getConstSlot(i)->hasMap())
 		{
 			DEBUG_LOG(("Adding player %d to transfer mask", i));
-			mask |= (1<<i);
+			mask |= (1 << i);
 		}
 	}
 	if (!mask)
 		return TRUE;
 
 	TheShell->hideShell();
-	MapTransferLoadScreen *ls = NEW MapTransferLoadScreen;
+	MapTransferLoadScreen* ls = NEW MapTransferLoadScreen;
 	ls->init(TheGameInfo);
 	Bool ok = TRUE;
 	if (TheGameInfo->getMapContentsMask() & 2)

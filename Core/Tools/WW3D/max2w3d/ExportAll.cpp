@@ -32,7 +32,6 @@
  *                                                                                             *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
-
 /*
 ** ExportAll.cpp - Implements wwExportTreeSettings, which presents the user with a dialog
 ** to allow them to choose which directory they want to export, and whether they want to
@@ -40,7 +39,6 @@
 ** can go through the directory (and maybe the subdirectories) and export all .max files
 ** it finds.
 */
-
 
 #include "ExportAllDlg.h"
 
@@ -50,16 +48,14 @@
 #include <strings.h>
 #include <definsfn.h>
 
-
 /*
 ** Let MAXScript know we're implementing new built-in functions.
 */
 def_visible_primitive(export_tree_settings, "wwExportTreeSettings");
 
-
 // Returns the directory to export, and recursive flag.
 // Usage: wwExportTreeSettings #(<initial path>, <recursive>)
-Value * export_tree_settings_cf (Value **arg_list, int count)
+Value* export_tree_settings_cf(Value** arg_list, int count)
 {
 	// We want an array as an argument
 	check_arg_count("wwExportAll", 1, count);
@@ -68,16 +64,16 @@ Value * export_tree_settings_cf (Value **arg_list, int count)
 	// Grab the two values out of the array.
 	// First value is a string whose value is the initial value for the directory.
 	// Second value is a bool, true for a recursive export.
-	ExportAllDlg	dlg(MAXScript_interface);
-	Array *args = (Array*)(arg_list[0]);
-	char *temp = (args->get(1))->to_string();
+	ExportAllDlg dlg(MAXScript_interface);
+	Array* args = (Array*)(arg_list[0]);
+	char* temp = (args->get(1))->to_string();
 	int len = strlen(temp);
 	if (len < MAX_PATH)
 		strcpy(dlg.m_Directory, temp);
 	else
 	{
-		strncpy(dlg.m_Directory, temp, MAX_PATH-1);
-		dlg.m_Directory[MAX_PATH-1] = 0;
+		strncpy(dlg.m_Directory, temp, MAX_PATH - 1);
+		dlg.m_Directory[MAX_PATH - 1] = 0;
 	}
 	dlg.m_Recursive = (args->get(2))->to_bool();
 
@@ -86,7 +82,7 @@ Value * export_tree_settings_cf (Value **arg_list, int count)
 		return &undefined;
 
 	// Create the array we will return to MaxScript.
-	one_typed_value_local(Array *result);
+	one_typed_value_local(Array * result);
 	vl.result = new Array(2);
 	vl.result->append(new String(dlg.m_Directory));
 	if (dlg.m_Recursive)

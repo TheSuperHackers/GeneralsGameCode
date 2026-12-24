@@ -48,8 +48,8 @@ W3DProfilerFrameCapture::~W3DProfilerFrameCapture()
 bool W3DProfilerFrameCapture::ShouldReuseLastCapture(UnsignedInt currentTimeMs) const
 {
 	return PROFILER_FRAME_IMAGE_INTERVAL_MS > 0 &&
-		currentTimeMs - m_lastCaptureTimeMs < PROFILER_FRAME_IMAGE_INTERVAL_MS &&
-		!m_lastCapturePixels.empty();
+	       currentTimeMs - m_lastCaptureTimeMs < PROFILER_FRAME_IMAGE_INTERVAL_MS &&
+	       !m_lastCapturePixels.empty();
 }
 
 void W3DProfilerFrameCapture::Capture(UnsignedInt displayWidth, UnsignedInt displayHeight)
@@ -69,16 +69,34 @@ void W3DProfilerFrameCapture::Capture(UnsignedInt displayWidth, UnsignedInt disp
 	// TheSuperHackers @todo In DX9 with ps2.0 this shader will be much simpler
 	if (!m_swizzleShader)
 	{
-		static const DWORD swizzleShader[] =
-		{
+		static const DWORD swizzleShader[] = {
 			D3DPS_VERSION(1, 4),
-			0x00000042, 0x800f0000, 0xb0e40000,                         // texld r0, t0
-			0x00000001, 0x80080001, 0x80000000,                         // mov r1.a, r0.r
-			0x00000001, 0x80080002, 0x80550000,                         // mov r2.a, r0.g
-			0x00000001, 0x80080003, 0x80aa0000,                         // mov r3.a, r0.b
-			0x00000005, 0x80070000, 0x80ff0003, 0xa0e40000,             // mul r0.rgb, r3.a, c0
-			0x00000004, 0x80070000, 0x80ff0002, 0xa0e40001, 0x80e40000, // mad r0.rgb, r2.a, c1, r0
-			0x00000004, 0x80070000, 0x80ff0001, 0xa0e40002, 0x80e40000, // mad r0.rgb, r1.a, c2, r0
+			0x00000042,
+			0x800f0000,
+			0xb0e40000,    // texld r0, t0
+			0x00000001,
+			0x80080001,
+			0x80000000,    // mov r1.a, r0.r
+			0x00000001,
+			0x80080002,
+			0x80550000,    // mov r2.a, r0.g
+			0x00000001,
+			0x80080003,
+			0x80aa0000,    // mov r3.a, r0.b
+			0x00000005,
+			0x80070000,
+			0x80ff0003,
+			0xa0e40000,    // mul r0.rgb, r3.a, c0
+			0x00000004,
+			0x80070000,
+			0x80ff0002,
+			0xa0e40001,
+			0x80e40000,    // mad r0.rgb, r2.a, c1, r0
+			0x00000004,
+			0x80070000,
+			0x80ff0001,
+			0xa0e40002,
+			0x80e40000,    // mad r0.rgb, r1.a, c2, r0
 			D3DPS_END(),
 		};
 		const HRESULT hr = DX8Wrapper::_Get_D3D_Device8()->CreatePixelShader(swizzleShader, &m_swizzleShader);
@@ -87,14 +105,14 @@ void W3DProfilerFrameCapture::Capture(UnsignedInt displayWidth, UnsignedInt disp
 	}
 
 	// allocate render target
-	TextureClass *renderTarget = DX8Wrapper::Create_Render_Target(PROFILER_FRAME_IMAGE_SIZE, PROFILER_FRAME_IMAGE_SIZE, WW3D_FORMAT_A8R8G8B8);
+	TextureClass* renderTarget = DX8Wrapper::Create_Render_Target(PROFILER_FRAME_IMAGE_SIZE, PROFILER_FRAME_IMAGE_SIZE, WW3D_FORMAT_A8R8G8B8);
 	if (!renderTarget)
 		return;
 
 	// allocate surface class
 	const Real aspectRatio = (Real)displayHeight / (Real)displayWidth;
 	unsigned int profilerImageHeight = std::min(PROFILER_FRAME_IMAGE_SIZE, (int)WWMath::Roundf(PROFILER_FRAME_IMAGE_SIZE * aspectRatio));
-	SurfaceClass *surfaceClass = NEW_REF(SurfaceClass, (PROFILER_FRAME_IMAGE_SIZE, profilerImageHeight, WW3D_FORMAT_A8R8G8B8));
+	SurfaceClass* surfaceClass = NEW_REF(SurfaceClass, (PROFILER_FRAME_IMAGE_SIZE, profilerImageHeight, WW3D_FORMAT_A8R8G8B8));
 	if (!surfaceClass)
 	{
 		REF_PTR_RELEASE(renderTarget);
@@ -102,7 +120,7 @@ void W3DProfilerFrameCapture::Capture(UnsignedInt displayWidth, UnsignedInt disp
 	}
 
 	// get the backbuffer
-	SurfaceClass *backBuffer = DX8Wrapper::_Get_DX8_Back_Buffer();
+	SurfaceClass* backBuffer = DX8Wrapper::_Get_DX8_Back_Buffer();
 	if (!backBuffer)
 	{
 		REF_PTR_RELEASE(surfaceClass);
@@ -110,7 +128,7 @@ void W3DProfilerFrameCapture::Capture(UnsignedInt displayWidth, UnsignedInt disp
 		return;
 	}
 
-	IDirect3DSurface8 *backBufferSurface = backBuffer->Peek_D3D_Surface();
+	IDirect3DSurface8* backBufferSurface = backBuffer->Peek_D3D_Surface();
 	D3DSURFACE_DESC backBufferSurfaceDesc;
 	HRESULT hr = backBufferSurface->GetDesc(&backBufferSurfaceDesc);
 	if (FAILED(hr))
@@ -122,7 +140,7 @@ void W3DProfilerFrameCapture::Capture(UnsignedInt displayWidth, UnsignedInt disp
 	}
 
 	// allocate intermediate texture
-	IDirect3DTexture8 *intermediateTexture = nullptr;
+	IDirect3DTexture8* intermediateTexture = nullptr;
 	hr = DX8Wrapper::_Get_D3D_Device8()->CreateTexture(
 		backBufferSurfaceDesc.Width,
 		backBufferSurfaceDesc.Height,
@@ -140,7 +158,7 @@ void W3DProfilerFrameCapture::Capture(UnsignedInt displayWidth, UnsignedInt disp
 	}
 
 	// draw backbuffer to intermediate texture
-	IDirect3DSurface8 *intermediateTextureSurface;
+	IDirect3DSurface8* intermediateTextureSurface;
 	hr = intermediateTexture->GetSurfaceLevel(0, &intermediateTextureSurface);
 	if (FAILED(hr))
 	{
@@ -159,12 +177,12 @@ void W3DProfilerFrameCapture::Capture(UnsignedInt displayWidth, UnsignedInt disp
 	REF_PTR_RELEASE(backBuffer);
 
 	// set render target to a small surface
-	IDirect3DSurface8 *smallRenderTargetSurface = renderTarget->Get_D3D_Surface_Level();
+	IDirect3DSurface8* smallRenderTargetSurface = renderTarget->Get_D3D_Surface_Level();
 	WWASSERT(smallRenderTargetSurface != nullptr);
 	DX8Wrapper::Set_Render_Target(smallRenderTargetSurface, false);
 
 	// set viewport
-	IDirect3DDevice8 *device = DX8Wrapper::_Get_D3D_Device8();
+	IDirect3DDevice8* device = DX8Wrapper::_Get_D3D_Device8();
 	D3DVIEWPORT8 restoreViewport;
 	device->GetViewport(&restoreViewport);
 
@@ -182,9 +200,9 @@ void W3DProfilerFrameCapture::Capture(UnsignedInt displayWidth, UnsignedInt disp
 
 	// bind swizzle shader
 	DX8Wrapper::Set_Pixel_Shader(m_swizzleShader);
-	static const Real kMaskR[4] = {1.0f, 0.0f, 0.0f, 0.0f};
-	static const Real kMaskG[4] = {0.0f, 1.0f, 0.0f, 0.0f};
-	static const Real kMaskB[4] = {0.0f, 0.0f, 1.0f, 0.0f};
+	static const Real kMaskR[4] = { 1.0f, 0.0f, 0.0f, 0.0f };
+	static const Real kMaskG[4] = { 0.0f, 1.0f, 0.0f, 0.0f };
+	static const Real kMaskB[4] = { 0.0f, 0.0f, 1.0f, 0.0f };
 	device->SetPixelShaderConstant(0, kMaskR, 1);
 	device->SetPixelShaderConstant(1, kMaskG, 1);
 	device->SetPixelShaderConstant(2, kMaskB, 1);
@@ -199,17 +217,17 @@ void W3DProfilerFrameCapture::Capture(UnsignedInt displayWidth, UnsignedInt disp
 	const Real top = -0.5f;
 	const Real right = (Real)PROFILER_FRAME_IMAGE_SIZE - 0.5f;
 	const Real bottom = (Real)smallRenderDesc.Height - 0.5f;
-	vtx[0] = {right, bottom, 0.0f, 1.0f, 1.0f, 1.0f};
-	vtx[1] = {right, top,    0.0f, 1.0f, 1.0f, 0.0f};
-	vtx[2] = {left,  bottom, 0.0f, 1.0f, 0.0f, 1.0f};
-	vtx[3] = {left,  top,    0.0f, 1.0f, 0.0f, 0.0f};
+	vtx[0] = { right, bottom, 0.0f, 1.0f, 1.0f, 1.0f };
+	vtx[1] = { right, top, 0.0f, 1.0f, 1.0f, 0.0f };
+	vtx[2] = { left, bottom, 0.0f, 1.0f, 0.0f, 1.0f };
+	vtx[3] = { left, top, 0.0f, 1.0f, 0.0f, 0.0f };
 	DX8Wrapper::Set_DX8_Texture(0, intermediateTexture);
 	DX8Wrapper::Set_Vertex_Shader(D3DFVF_XYZRHW | D3DFVF_TEX1);
 	device->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, vtx, sizeof(QuadVertex));
 	DX8Wrapper::Set_Pixel_Shader(0);
 	DX8Wrapper::Set_DX8_Texture(0, nullptr);
 	DX8Wrapper::Set_Viewport(&restoreViewport);
-	DX8Wrapper::Set_Render_Target(static_cast<IDirect3DSurface8 *>(nullptr));
+	DX8Wrapper::Set_Render_Target(static_cast<IDirect3DSurface8*>(nullptr));
 
 	// copy the small surface pixels from GPU to CPU
 	RECT srcRect = { 0, 0, PROFILER_FRAME_IMAGE_SIZE, smallRenderDesc.Height };
@@ -224,15 +242,15 @@ void W3DProfilerFrameCapture::Capture(UnsignedInt displayWidth, UnsignedInt disp
 
 	// send pixels to the profiler backend
 	int pitch = 0;
-	void *bits = surfaceClass->Lock(&pitch);
+	void* bits = surfaceClass->Lock(&pitch);
 	if (bits)
 	{
 		const size_t rowBytes = (size_t)PROFILER_FRAME_IMAGE_SIZE * 4;
 		m_lastCaptureHeight = smallRenderDesc.Height;
 		m_lastCapturePixels.resize(rowBytes * m_lastCaptureHeight);
 
-		const UnsignedByte *source = static_cast<const UnsignedByte *>(bits);
-		UnsignedByte *destination = m_lastCapturePixels.data();
+		const UnsignedByte* source = static_cast<const UnsignedByte*>(bits);
+		UnsignedByte* destination = m_lastCapturePixels.data();
 		for (UnsignedInt row = 0; row < m_lastCaptureHeight; ++row)
 		{
 			std::memcpy(destination + row * rowBytes, source + row * pitch, rowBytes);
@@ -250,4 +268,4 @@ void W3DProfilerFrameCapture::Capture(UnsignedInt displayWidth, UnsignedInt disp
 	REF_PTR_RELEASE(renderTarget);
 }
 
-#endif // PROFILER_ENABLED
+#endif    // PROFILER_ENABLED

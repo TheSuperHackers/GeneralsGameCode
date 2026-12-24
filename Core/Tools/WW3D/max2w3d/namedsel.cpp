@@ -33,13 +33,12 @@
  *                                                                                             *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
-
 #include "namedsel.h"
-
 
 NamedSelSetList::~NamedSelSetList()
 {
-	for (int i=0; i<Sets.Count(); i++) {
+	for (int i = 0; i < Sets.Count(); i++)
+	{
 		delete Sets[i];
 		Sets[i] = nullptr;
 		delete Names[i];
@@ -47,13 +46,13 @@ NamedSelSetList::~NamedSelSetList()
 	}
 }
 
-void NamedSelSetList::Append_Set(BitArray & nset,TSTR & setname)
+void NamedSelSetList::Append_Set(BitArray& nset, TSTR& setname)
 {
-	BitArray *n = new BitArray(nset);
-	Sets.Append(1,&n);
+	BitArray* n = new BitArray(nset);
+	Sets.Append(1, &n);
 
-	TSTR * name = new TSTR(setname);
-	Names.Append(1,&name);
+	TSTR* name = new TSTR(setname);
+	Names.Append(1, &name);
 
 	assert(Names.Count() == Sets.Count());
 }
@@ -61,100 +60,104 @@ void NamedSelSetList::Append_Set(BitArray & nset,TSTR & setname)
 void NamedSelSetList::Delete_Set(int i)
 {
 	delete Sets[i];
-	Sets.Delete(i,1);
+	Sets.Delete(i, 1);
 
 	delete Names[i];
-	Names.Delete(i,1);
+	Names.Delete(i, 1);
 
 	assert(Names.Count() == Sets.Count());
 }
 
-void NamedSelSetList::Delete_Set(TSTR & setname)
+void NamedSelSetList::Delete_Set(TSTR& setname)
 {
 	int i = Find_Set(setname);
-	if (i >= 0) Delete_Set(i);
+	if (i >= 0)
+		Delete_Set(i);
 }
 
 void NamedSelSetList::Reset()
 {
-	while (Sets.Count() > 0) {
+	while (Sets.Count() > 0)
+	{
 		Delete_Set(0);
 	}
 }
 
-
-int NamedSelSetList::Find_Set(TSTR &setname)
+int NamedSelSetList::Find_Set(TSTR& setname)
 {
-	for (int i=0; i<Names.Count(); i++) {
-		if (setname == *Names[i]) {
+	for (int i = 0; i < Names.Count(); i++)
+	{
+		if (setname == *Names[i])
+		{
 			return i;
 		}
 	}
 	return -1;
 }
 
-
 // TheSuperHackers @info Legacy. Only scenes saved by older versions of the exporter contain named
 // selection sets. SkinModifierClass::Create_Named_Selection_Sets rebuilds them from the bones, so
 // they are not saved any more. Loading them keeps such scenes readable.
-IOResult NamedSelSetList::Load(ILoad *iload)
+IOResult NamedSelSetList::Load(ILoad* iload)
 {
 	IOResult res;
 
-	while (IO_OK==(res=iload->OpenChunk())) {
+	while (IO_OK == (res = iload->OpenChunk()))
+	{
+		switch (iload->CurChunkID())
+		{
+		case NAMED_SEL_SET_CHUNK:
+			res = Load_Set(iload);
+			break;
 
-		switch (iload->CurChunkID())  {
-
-			case NAMED_SEL_SET_CHUNK:
-				res = Load_Set(iload);
-				break;
-
-			default:
-				assert(0);
-				break;
+		default:
+			assert(0);
+			break;
 		}
 
 		iload->CloseChunk();
-		if (res!=IO_OK) return res;
+		if (res != IO_OK)
+			return res;
 	}
 	return IO_OK;
 }
 
-IOResult NamedSelSetList::Load_Set(ILoad * iload)
+IOResult NamedSelSetList::Load_Set(ILoad* iload)
 {
 	IOResult res;
 	BitArray set;
-	TCHAR * name;
+	TCHAR* name;
 
 	BOOL gotset = FALSE;
 	BOOL gotname = FALSE;
 
 	res = iload->OpenChunk();
 
-	while (IO_OK==(res=iload->OpenChunk())) {
+	while (IO_OK == (res = iload->OpenChunk()))
+	{
+		switch (iload->CurChunkID())
+		{
+		case NAMED_SEL_BITS_CHUNK:
+		{
+			res = set.Load(iload);
+			gotset = TRUE;
+			break;
+		}
 
-		switch (iload->CurChunkID())  {
-
-			case NAMED_SEL_BITS_CHUNK:
-			{
-				res = set.Load(iload);
-				gotset = TRUE;
-				break;
-			}
-
-			case NAMED_SEL_NAME_CHUNK:
-			{
-				res = iload->ReadWStringChunk(&name);
-				gotname = TRUE;
-				break;
-			}
+		case NAMED_SEL_NAME_CHUNK:
+		{
+			res = iload->ReadWStringChunk(&name);
+			gotname = TRUE;
+			break;
+		}
 		}
 		iload->CloseChunk();
-		if (res != IO_OK) return res;
+		if (res != IO_OK)
+			return res;
 	}
 
 	assert(gotset && gotname);
-	Append_Set(set,TSTR(name));
+	Append_Set(set, TSTR(name));
 
 	return IO_OK;
 }

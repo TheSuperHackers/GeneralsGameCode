@@ -32,7 +32,6 @@
  *                                                                                             *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
-
 #include "refcount.h"
 
 // TheSuperHackers @build feliwir 17/04/2025 include __debugbreak macros
@@ -45,24 +44,23 @@
 /*
 ** Static variables for the reference counting system
 */
-int							RefCountClass::TotalRefs = 0;
-RefCountListClass			RefCountClass::ActiveRefList;
+int RefCountClass::TotalRefs = 0;
+RefCountListClass RefCountClass::ActiveRefList;
 
-
-
-RefCountClass *	RefCountClass::Add_Active_Ref(RefCountClass *obj)
+RefCountClass* RefCountClass::Add_Active_Ref(RefCountClass* obj)
 {
 	ActiveRefList.Add_Head(&(obj->ActiveRefNode));
-	obj->ActiveRefInfo.File = nullptr;	// default to no debug information added.
+	obj->ActiveRefInfo.File = nullptr;    // default to no debug information added.
 	obj->ActiveRefInfo.Line = 0;
 	return obj;
 }
 
-RefCountClass *	RefCountClass::Set_Ref_Owner(RefCountClass *obj,const char * file,int line)
+RefCountClass* RefCountClass::Set_Ref_Owner(RefCountClass* obj, const char* file, int line)
 {
-//	static RefCountClass *hunt = (RefCountClass *)0x06558890;
-	static RefCountClass *hunt = (RefCountClass *)0x0;
-	if (obj == hunt) {
+	//	static RefCountClass *hunt = (RefCountClass *)0x06558890;
+	static RefCountClass* hunt = (RefCountClass*)0x0;
+	if (obj == hunt)
+	{
 		assert(0);
 	}
 	obj->ActiveRefInfo.File = file;
@@ -70,8 +68,7 @@ RefCountClass *	RefCountClass::Set_Ref_Owner(RefCountClass *obj,const char * fil
 	return obj;
 }
 
-
-void RefCountClass::Remove_Active_Ref(RefCountClass * obj)
+void RefCountClass::Remove_Active_Ref(RefCountClass* obj)
 {
 #ifdef PARANOID_REFCOUNTS
 	assert(Validate_Active_Ref(obj));
@@ -79,17 +76,19 @@ void RefCountClass::Remove_Active_Ref(RefCountClass * obj)
 	obj->ActiveRefNode.Unlink();
 }
 
-bool RefCountClass::Validate_Active_Ref(RefCountClass * obj)
+bool RefCountClass::Validate_Active_Ref(RefCountClass* obj)
 {
-	RefCountNodeClass *node = ActiveRefList.First();
-	while (node) {
-		if (node->Get() == obj) return true;
+	RefCountNodeClass* node = ActiveRefList.First();
+	while (node)
+	{
+		if (node->Get() == obj)
+			return true;
 		node = node->Next();
 	}
 	return false;
 }
 
-void	RefCountClass::Inc_Total_Refs(const RefCountClass * obj)
+void RefCountClass::Inc_Total_Refs(const RefCountClass* obj)
 {
 #ifdef PARANOID_REFCOUNTS
 	assert(Validate_Active_Ref(obj));
@@ -106,13 +105,14 @@ void RefCountClass::Add_Ref() const
 	NumRefs++;
 
 	// See if programmer set break on for a specific address.
-	if (this == BreakOnReference) {
-		__debugbreak();  // trigger the debugger
+	if (this == BreakOnReference)
+	{
+		__debugbreak();    // trigger the debugger
 	}
 	Inc_Total_Refs(this);
 }
 
-void	RefCountClass::Dec_Total_Refs(const RefCountClass * obj)
+void RefCountClass::Dec_Total_Refs(const RefCountClass* obj)
 {
 #ifdef PARANOID_REFCOUNTS
 	assert(Validate_Active_Ref(obj));
@@ -120,9 +120,10 @@ void	RefCountClass::Dec_Total_Refs(const RefCountClass * obj)
 	TotalRefs--;
 
 	// See if programmer set break on for a specific address.
-	if (obj == BreakOnReference) {
-		__debugbreak();  // trigger the debugger
+	if (obj == BreakOnReference)
+	{
+		__debugbreak();    // trigger the debugger
 	}
 }
 
-#endif // RTS_DEBUG
+#endif    // RTS_DEBUG

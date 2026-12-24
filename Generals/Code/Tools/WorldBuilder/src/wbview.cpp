@@ -40,32 +40,31 @@ Bool WbView::m_snapToGrid = false;
 
 IMPLEMENT_DYNCREATE(WbView, CView)
 
-WbView::WbView() :
-	m_trackingMode(TRACK_NONE),
-	m_centerPt(15,40,0),
-	m_hysteresis(0),
-	m_lockAngle(false),
-	m_doLightFeedback(FALSE),
-	m_pickConstraint(ES_NONE)
+WbView::WbView()
+	: m_trackingMode(TRACK_NONE)
+	, m_centerPt(15, 40, 0)
+	, m_hysteresis(0)
+	, m_lockAngle(false)
+	, m_doLightFeedback(FALSE)
+	, m_pickConstraint(ES_NONE)
 {
 	Int showWay = ::AfxGetApp()->GetProfileInt(MAIN_FRAME_SECTION, "ShowWaypoints", 1);
-	m_showWaypoints = (showWay!=0);
+	m_showWaypoints = (showWay != 0);
 	Int showPoly = ::AfxGetApp()->GetProfileInt(MAIN_FRAME_SECTION, "ShowPolygonTriggers", 1);
-	m_showPolygonTriggers = (showPoly!=0);
+	m_showPolygonTriggers = (showPoly != 0);
 	Int showObj = ::AfxGetApp()->GetProfileInt(MAIN_FRAME_SECTION, "ShowObjectIcons", 1);
-	m_showObjects = (showObj!=0);
+	m_showObjects = (showObj != 0);
 	Int showNames = ::AfxGetApp()->GetProfileInt(MAIN_FRAME_SECTION, "ShowNames", 1);
-	m_showNames = (showNames!=0);
+	m_showNames = (showNames != 0);
 	Int snapToGrid = ::AfxGetApp()->GetProfileInt(MAIN_FRAME_SECTION, "SnapToGrid", 0);
-	m_snapToGrid = (snapToGrid!=0);
+	m_snapToGrid = (snapToGrid != 0);
 	Int showTerrain = ::AfxGetApp()->GetProfileInt(MAIN_FRAME_SECTION, "ShowTerrain", 1);
-	m_showTerrain = (showTerrain!=0);
+	m_showTerrain = (showTerrain != 0);
 }
 
 WbView::~WbView()
 {
 }
-
 
 BEGIN_MESSAGE_MAP(WbView, CView)
 	//{{AFX_MSG_MAP(WbView)
@@ -143,7 +142,7 @@ END_MESSAGE_MAP()
 
 void WbView::OnDraw(CDC* pDC)
 {
-	DEBUG_ASSERTCRASH((0),("oops"));
+	DEBUG_ASSERTCRASH((0), ("oops"));
 }
 
 /////////////////////////////////////////////////////////////////////////////
@@ -159,7 +158,7 @@ void WbView::Dump(CDumpContext& dc) const
 {
 	CView::Dump(dc);
 }
-#endif //RTS_DEBUG
+#endif    // RTS_DEBUG
 
 /////////////////////////////////////////////////////////////////////////////
 // WbView message handlers
@@ -178,7 +177,8 @@ void WbView::mouseDown(TTrackingMode m, CPoint viewPt)
 	WbApp()->updateCurTool(m == TRACK_R || m == TRACK_M);
 	WbApp()->lockCurTool();
 	// If we have a tool, invoke it's mouse down method.
-	if (WbApp()->getCurTool()) {
+	if (WbApp()->getCurTool())
+	{
 		WbApp()->getCurTool()->mouseDown(m, viewPt, this, WbDoc());
 	}
 }
@@ -187,38 +187,47 @@ void WbView::mouseDown(TTrackingMode m, CPoint viewPt)
 void WbView::mouseMove(TTrackingMode m, CPoint viewPt)
 {
 	MSG msg;
-	while (::PeekMessage(&msg, m_hWnd, WM_MOUSEMOVE, WM_MOUSEMOVE, PM_REMOVE)) {
-		viewPt.x = (short)LOWORD(msg.lParam);  // horizontal position of cursor
-		viewPt.y = (short)HIWORD(msg.lParam);  // vertical position of cursor
-		DEBUG_LOG(("Peek mouse %d, %d", viewPt.x,  viewPt.y));
+	while (::PeekMessage(&msg, m_hWnd, WM_MOUSEMOVE, WM_MOUSEMOVE, PM_REMOVE))
+	{
+		viewPt.x = (short)LOWORD(msg.lParam);    // horizontal position of cursor
+		viewPt.y = (short)HIWORD(msg.lParam);    // vertical position of cursor
+		DEBUG_LOG(("Peek mouse %d, %d", viewPt.x, viewPt.y));
 	}
 
-	if (m_trackingMode == TRACK_NONE) {
+	if (m_trackingMode == TRACK_NONE)
+	{
 		// Don't lock while the mouse is up.
 		m_doLockAngle = false;
-	} else {
+	}
+	else
+	{
 		m_doLockAngle = m_lockAngle;
 	}
-	if (m_trackingMode == m) {
+	if (m_trackingMode == m)
+	{
 		WbApp()->updateCurTool(false);
-		if (WbApp()->getCurTool()) {
+		if (WbApp()->getCurTool())
+		{
 			WbApp()->getCurTool()->mouseMoved(m, viewPt, this, WbDoc());
 		}
 	}
-	if (CMainFrame::GetMainFrame()->isAutoSaving()) {
+	if (CMainFrame::GetMainFrame()->isAutoSaving())
+	{
 		return;
 	}
 	// Generate the status text display with coordinates and height.
 	Coord3D cpt;
 	viewToDocCoords(viewPt, &cpt);
 
-	WorldHeightMapEdit *pMap = WbDoc()->GetHeightMap();
-	MapObject *pObj = MapObject::getFirstMapObject();
+	WorldHeightMapEdit* pMap = WbDoc()->GetHeightMap();
+	MapObject* pObj = MapObject::getFirstMapObject();
 	Int totalObjects = 0;
 	Int totalWaypoints = 0;
 	Int numSelected = 0;
-	while(pObj) {
-		if (pObj->isSelected()) {
+	while (pObj)
+	{
+		if (pObj->isSelected())
+		{
 			numSelected++;
 		}
 		const Int flagsWeDontWant = FLAG_ROAD_FLAGS | FLAG_ROAD_CORNER_ANGLED | FLAG_BRIDGE_FLAGS | FLAG_ROAD_CORNER_TIGHT | FLAG_ROAD_JOIN;
@@ -233,13 +242,16 @@ void WbView::mouseMove(TTrackingMode m, CPoint viewPt)
 
 	// See if the cursor is over an object.
 	pObj = MapObject::getFirstMapObject();
-	while (pObj) {
-		if (picked(pObj, cpt)) {
+	while (pObj)
+	{
+		if (picked(pObj, cpt))
+		{
 			break;
 		}
 		pObj = pObj->getNext();
 	}
-	if (pObj==nullptr) {
+	if (pObj == nullptr)
+	{
 		pObj = picked3dObjectInView(viewPt);
 	}
 	Real height = TheTerrainRenderObject->getHeightMapHeight(cpt.x, cpt.y, nullptr);
@@ -249,20 +261,24 @@ void WbView::mouseMove(TTrackingMode m, CPoint viewPt)
 	str3.Format("(%.2f,%.2f), height %.2f", cpt.x, cpt.y, height);
 	str += str2;
 	str += str3;
-	if (numSelected) {
+	if (numSelected)
+	{
 		CString numSel;
 		numSel.Format("(%d selected) ", numSelected);
 		str += numSel;
 	}
-	if (pObj) {
+	if (pObj)
+	{
 		// If we have an object, add the object's name and index to the status.
-		const char *pName;
-		const char *pFullName = pObj->getName().str();
+		const char* pName;
+		const char* pFullName = pObj->getName().str();
 		Coord3D loc = *pObj->getLocation();
 		pName = pFullName;
-		while (*pFullName) {
-			if (*pFullName == '/') {
-				pName = pFullName+1;
+		while (*pFullName)
+		{
+			if (*pFullName == '/')
+			{
+				pName = pFullName + 1;
 			}
 			pFullName++;
 		}
@@ -270,9 +286,12 @@ void WbView::mouseMove(TTrackingMode m, CPoint viewPt)
 		Bool exists;
 		AsciiString objectID = pObj->getProperties()->getAsciiString(TheKey_uniqueID, &exists);
 		CString obj;
-		if (exists) {
+		if (exists)
+		{
 			obj.Format(" - object %s(%.2f,%.2f)", objectID.str(), loc.x, loc.y);
-		} else {
+		}
+		else
+		{
 			obj.Format(" - object %s(%.2f,%.2f)", pName, loc.x, loc.y);
 		}
 		str += obj;
@@ -280,7 +299,7 @@ void WbView::mouseMove(TTrackingMode m, CPoint viewPt)
 	RGBColor color;
 	pMap->getTerrainColorAt(cpt.x, cpt.y, &color);
 	CString colorStr;
-	colorStr.Format("{r%f,g%f,b%f}", color.red,color.green,color.blue);
+	colorStr.Format("{r%f,g%f,b%f}", color.red, color.green, color.blue);
 	str += colorStr;
 	CMainFrame::GetMainFrame()->SetMessageText(str);
 }
@@ -288,7 +307,7 @@ void WbView::mouseMove(TTrackingMode m, CPoint viewPt)
 // ----------------------------------------------------------------------------
 void WbView::mouseUp(TTrackingMode m, CPoint viewPt)
 {
-	//DEBUG_ASSERTCRASH((m_trackingMode!=TRACK_NONE),("oops"));
+	// DEBUG_ASSERTCRASH((m_trackingMode!=TRACK_NONE),("oops"));
 	if (m_trackingMode == TRACK_NONE)
 		return;
 
@@ -298,14 +317,17 @@ void WbView::mouseUp(TTrackingMode m, CPoint viewPt)
 	}
 
 	// If we were tracking a tool, call its mouseup method.
-	if (WbApp()->getCurTool()) {
+	if (WbApp()->getCurTool())
+	{
 		WbApp()->getCurTool()->mouseUp(m, viewPt, this, WbDoc());
 		// Give warning messages at this point.
-		WorldHeightMapEdit *pMap = WbDoc()->GetHeightMap();
-		if (pMap->tooManyTextures()) {
+		WorldHeightMapEdit* pMap = WbDoc()->GetHeightMap();
+		if (pMap->tooManyTextures())
+		{
 			AfxMessageBox(IDS_TOO_MANY_TILES);
 		}
-		if (pMap->tooManyBlends()) {
+		if (pMap->tooManyBlends())
+		{
 			AfxMessageBox(IDS_TOO_MANY_BLENDS);
 		}
 		pMap->clearStatus();
@@ -358,13 +380,15 @@ void WbView::OnMButtonDown(UINT nFlags, CPoint point)
 //=============================================================================
 /** Returns true if the pixel location picks the object. */
 //=============================================================================
-TPickedStatus WbView::picked(MapObject *pObj, Coord3D docPt)
+TPickedStatus WbView::picked(MapObject* pObj, Coord3D docPt)
 {
 	Coord3D cloc = *pObj->getLocation();
-	if (!m_showObjects && !pObj->isWaypoint()) {
+	if (!m_showObjects && !pObj->isWaypoint())
+	{
 		return PICK_NONE;
 	}
-	if (!m_showWaypoints && !WaypointTool::isActive() && pObj->isWaypoint()) {
+	if (!m_showWaypoints && !WaypointTool::isActive() && pObj->isWaypoint())
+	{
 		return PICK_NONE;
 	}
 
@@ -374,29 +398,34 @@ TPickedStatus WbView::picked(MapObject *pObj, Coord3D docPt)
 	cpt.x -= cloc.x;
 	cpt.y -= cloc.y;
 	cpt.z = 0;
-	if (cpt.length() < 0.5f*MAP_XY_FACTOR+m_hysteresis) {
+	if (cpt.length() < 0.5f * MAP_XY_FACTOR + m_hysteresis)
+	{
 		return PICK_CENTER;
 	}
-	if (pObj->getFlag(FLAG_ROAD_FLAGS) ||  pObj->getFlag(FLAG_BRIDGE_FLAGS) || pObj->isWaypoint()) {
+	if (pObj->getFlag(FLAG_ROAD_FLAGS) || pObj->getFlag(FLAG_BRIDGE_FLAGS) || pObj->isWaypoint())
+	{
 		doArrow = false;
 	}
 	// Check and see if we are within 1 cell size of the center.
-	if (doArrow && cpt.length() < 1.5f*MAP_XY_FACTOR+m_hysteresis) {
+	if (doArrow && cpt.length() < 1.5f * MAP_XY_FACTOR + m_hysteresis)
+	{
 		return PICK_ARROW;
 	}
 	return PICK_NONE;
 }
 
 //=============================================================================
-WorldHeightMapEdit *WbView::getTrackingHeightMap()
+WorldHeightMapEdit* WbView::getTrackingHeightMap()
 {
-	WorldHeightMapEdit *pMap = WbDoc()->GetHeightMap();
+	WorldHeightMapEdit* pMap = WbDoc()->GetHeightMap();
 	// If we are editing with a tool, draw the map being edited, if one exists.
-	if (m_trackingMode != TRACK_NONE && WbApp()->getCurTool()) {
+	if (m_trackingMode != TRACK_NONE && WbApp()->getCurTool())
+	{
 		pMap = WbApp()->getCurTool()->getHeightMap();
 	}
 	// If we aren't editing, or the tool doesn't provide a map, use the current one.
-	if (pMap == nullptr) {
+	if (pMap == nullptr)
+	{
 		pMap = WbDoc()->GetHeightMap();
 	}
 	return pMap;
@@ -405,8 +434,9 @@ WorldHeightMapEdit *WbView::getTrackingHeightMap()
 //=============================================================================
 void WbView::constrainCenterPt()
 {
-	WorldHeightMapEdit *pMap = WbDoc()->GetHeightMap();
-	if (pMap==nullptr) return;
+	WorldHeightMapEdit* pMap = WbDoc()->GetHeightMap();
+	if (pMap == nullptr)
+		return;
 #if 0
 	if (m_centerPt.X >= pMap->getXExtent()) m_centerPt.X = pMap->getXExtent()-1;
 	if (m_centerPt.X<0) m_centerPt.X = 0;
@@ -422,48 +452,54 @@ void WbView::constrainCenterPt()
 //=============================================================================
 BOOL WbView::OnSetCursor(CWnd* pWnd, UINT nHitTest, UINT message)
 {
-	if (nHitTest == HTCLIENT) {
+	if (nHitTest == HTCLIENT)
+	{
 		// If we are tracking in our window, update the tool.
 		WbApp()->updateCurTool(false);
-		if (WbApp()->getCurTool()) {
+		if (WbApp()->getCurTool())
+		{
 			// Let the current tool set it's cursor.
 			WbApp()->getCurTool()->setCursor();
-		} else {
+		}
+		else
+		{
 			// Else just use the system arrow cursor.  This shouldn't normally happen.
 			::SetCursor(::LoadCursor(nullptr, IDC_ARROW));
 		}
-		return(0);
+		return (0);
 	}
 	// Otherwise let the parent window handle the other cursors like window resize etc.
-	return(CView::OnSetCursor(pWnd, nHitTest, message));
+	return (CView::OnSetCursor(pWnd, nHitTest, message));
 }
-
 
 /** Handles the delete menu action. */
 void WbView::OnEditDelete()
 {
-	if (PolygonTool::isActive() || m_showPolygonTriggers) {
-		if (PolygonTool::deleteSelectedPolygon()) {
+	if (PolygonTool::isActive() || m_showPolygonTriggers)
+	{
+		if (PolygonTool::deleteSelectedPolygon())
+		{
 			return;
 		}
 	}
 	CWorldBuilderDoc* pDoc = WbDoc();
 	// create a delete undoable.
-	DeleteObjectUndoable *pUndo = new DeleteObjectUndoable(pDoc);
+	DeleteObjectUndoable* pUndo = new DeleteObjectUndoable(pDoc);
 	// Execute it.
 	pDoc->AddAndDoUndoable(pUndo);
-	REF_PTR_RELEASE(pUndo); // belongs to pDoc now.
+	REF_PTR_RELEASE(pUndo);    // belongs to pDoc now.
 }
 
 /** Handles the key down event.  Currently, handles delete keys, and checks
 for updates to the current tool. */
 void WbView::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 {
-	if (nChar == VK_DELETE || nChar == VK_BACK) {
+	if (nChar == VK_DELETE || nChar == VK_BACK)
+	{
 		OnEditDelete();
 	}
 	WbApp()->updateCurTool(false);
-	OnSetCursor(this,HTCLIENT,0);
+	OnSetCursor(this, HTCLIENT, 0);
 }
 
 /** Handles the key up event.  Currently, handles delete keys, and checks
@@ -471,38 +507,46 @@ for updates to the current tool. */
 void WbView::OnKeyUp(UINT nChar, UINT nRepCnt, UINT nFlags)
 {
 	WbApp()->updateCurTool(false);
-	OnSetCursor(this,HTCLIENT,0);
+	OnSetCursor(this, HTCLIENT, 0);
 }
 
 void WbView::OnEditCopy()
 {
-	MapObject *pTheCopy = nullptr;
-	MapObject *pTmp = nullptr;
+	MapObject* pTheCopy = nullptr;
+	MapObject* pTmp = nullptr;
 
-	MapObject *pObj = MapObject::getFirstMapObject();
+	MapObject* pObj = MapObject::getFirstMapObject();
 	// Note - map segments come in pairs.  So copy both.
-	MapObject *pMapObj;
-	MapObject *pMapObj2;
-	for (pMapObj = MapObject::getFirstMapObject(); pMapObj; pMapObj = pMapObj->getNext()) {
-		if (pMapObj->getFlag(FLAG_ROAD_POINT1)) {
+	MapObject* pMapObj;
+	MapObject* pMapObj2;
+	for (pMapObj = MapObject::getFirstMapObject(); pMapObj; pMapObj = pMapObj->getNext())
+	{
+		if (pMapObj->getFlag(FLAG_ROAD_POINT1))
+		{
 			pMapObj2 = pMapObj->getNext();
 			DEBUG_ASSERTCRASH(pMapObj2 && pMapObj2->getFlag(FLAG_ROAD_POINT2), ("oops"));
-			if (pMapObj2==nullptr) break;
-			if (!pMapObj2->getFlag(FLAG_ROAD_POINT2)) continue;
+			if (pMapObj2 == nullptr)
+				break;
+			if (!pMapObj2->getFlag(FLAG_ROAD_POINT2))
+				continue;
 			// If one end of a road segment is selected, both are.
-			if (pMapObj->isSelected() || pMapObj2->isSelected()) {
+			if (pMapObj->isSelected() || pMapObj2->isSelected())
+			{
 				pMapObj->setSelected(true);
 				pMapObj2->setSelected(true);
 			}
 		}
-		if (pMapObj->isWaypoint()) {
+		if (pMapObj->isWaypoint())
+		{
 			pMapObj->setSelected(false);
 		}
 	}
 
 	pObj = MapObject::getFirstMapObject();
-	while (pObj) {
-		if (pObj->isSelected()) {
+	while (pObj)
+	{
+		if (pObj->isSelected())
+		{
 			pTmp = pObj->duplicate();
 			pTmp->setNextMap(pTheCopy);
 			pTheCopy = pTmp;
@@ -510,7 +554,7 @@ void WbView::OnEditCopy()
 		pObj = pObj->getNext();
 	}
 	WbApp()->setMapObjPasteList(pTheCopy);
-	pTheCopy = nullptr; // belongs to the app.
+	pTheCopy = nullptr;    // belongs to the app.
 }
 
 void WbView::OnUpdateEditCopy(CCmdUI* pCmdUI)
@@ -532,14 +576,15 @@ void WbView::OnUpdateEditCut(CCmdUI* pCmdUI)
 void WbView::OnEditPaste()
 {
 	CWorldBuilderDoc* pDoc = WbDoc();
-	MapObject *pTheCopy = nullptr;
-	MapObject *pTmp = nullptr;
+	MapObject* pTheCopy = nullptr;
+	MapObject* pTmp = nullptr;
 
 	/* First, clear the selection. */
 	PointerTool::clearSelection();
 
-	MapObject *pObj = WbApp()->getMapObjPasteList();
-	while (pObj) {
+	MapObject* pObj = WbApp()->getMapObjPasteList();
+	while (pObj)
+	{
 		pTmp = pObj->duplicate();
 		pTmp->setNextMap(pTheCopy);
 		pTmp->validate();
@@ -548,11 +593,10 @@ void WbView::OnEditPaste()
 		pTmp->setSelected(true);
 		pObj = pObj->getNext();
 	}
-	AddObjectUndoable *pUndo = new AddObjectUndoable(pDoc, pTheCopy);
+	AddObjectUndoable* pUndo = new AddObjectUndoable(pDoc, pTheCopy);
 	pDoc->AddAndDoUndoable(pUndo);
-	REF_PTR_RELEASE(pUndo); // belongs to pDoc now.
-	pTheCopy = nullptr; // undoable owns it now.
-
+	REF_PTR_RELEASE(pUndo);    // belongs to pDoc now.
+	pTheCopy = nullptr;    // undoable owns it now.
 }
 
 /** Toggles the show objects flag and invals the window. */
@@ -560,65 +604,73 @@ void WbView::OnViewShowObjects()
 {
 	m_showObjects = !m_showObjects;
 	Invalidate(false);
-	WbView  *pView = (WbView *)WbDoc()->GetActive2DView();
-	if (pView != nullptr && pView != this) {
+	WbView* pView = (WbView*)WbDoc()->GetActive2DView();
+	if (pView != nullptr && pView != this)
+	{
 		pView->Invalidate(!m_showObjects);
 	}
-	::AfxGetApp()->WriteProfileInt(MAIN_FRAME_SECTION, "ShowObjectIcons", m_showObjects?1:0);
+	::AfxGetApp()->WriteProfileInt(MAIN_FRAME_SECTION, "ShowObjectIcons", m_showObjects ? 1 : 0);
 }
 
 /** Sets the check in the menu to match the show objects flag. */
 void WbView::OnUpdateViewShowObjects(CCmdUI* pCmdUI)
 {
-	pCmdUI->SetCheck(m_showObjects?1:0);
+	pCmdUI->SetCheck(m_showObjects ? 1 : 0);
 }
 
 void WbView::OnUpdateEditPaste(CCmdUI* pCmdUI)
 {
-	MapObject *pTheCopy = WbApp()->getMapObjPasteList();
+	MapObject* pTheCopy = WbApp()->getMapObjPasteList();
 	pCmdUI->Enable(pTheCopy != nullptr);
 }
 
 void WbView::OnViewSnaptogrid()
 {
 	m_snapToGrid = !m_snapToGrid;
-	::AfxGetApp()->WriteProfileInt(MAIN_FRAME_SECTION, "SnapToGrid", m_snapToGrid?1:0);
+	::AfxGetApp()->WriteProfileInt(MAIN_FRAME_SECTION, "SnapToGrid", m_snapToGrid ? 1 : 0);
 }
 
 void WbView::OnUpdateViewSnaptogrid(CCmdUI* pCmdUI)
 {
-	pCmdUI->SetCheck(m_snapToGrid?1:0);
+	pCmdUI->SetCheck(m_snapToGrid ? 1 : 0);
 }
 
 void WbView::OnEditSelectdup()
 {
-	WorldHeightMapEdit *pMap = WbDoc()->GetHeightMap();
-	if (pMap==nullptr) return;
+	WorldHeightMapEdit* pMap = WbDoc()->GetHeightMap();
+	if (pMap == nullptr)
+		return;
 	pMap->selectDuplicates();
 }
 void WbView::OnEditSelectsimilar()
 {
-	WorldHeightMapEdit *pMap = WbDoc()->GetHeightMap();
-	if (pMap==nullptr) return;
+	WorldHeightMapEdit* pMap = WbDoc()->GetHeightMap();
+	if (pMap == nullptr)
+		return;
 	pMap->selectSimilar();
 }
 void WbView::OnEditSelectinvalidteam()
 {
-	WorldHeightMapEdit *pMap = WbDoc()->GetHeightMap();
-	if (pMap==nullptr) return;
+	WorldHeightMapEdit* pMap = WbDoc()->GetHeightMap();
+	if (pMap == nullptr)
+		return;
 	pMap->selectInvalidTeam();
 }
 
 void WbView::OnEditReplace()
 {
-	WorldHeightMapEdit *pMap = WbDoc()->GetHeightMap();
-	if (pMap==nullptr) return;
+	WorldHeightMapEdit* pMap = WbDoc()->GetHeightMap();
+	if (pMap == nullptr)
+		return;
 
 	EditorSortingType sort = ES_NONE;
-	for (MapObject* pObj = MapObject::getFirstMapObject(); pObj; pObj = pObj->getNext()) {
-		if (pObj->isSelected()) {
+	for (MapObject* pObj = MapObject::getFirstMapObject(); pObj; pObj = pObj->getNext())
+	{
+		if (pObj->isSelected())
+		{
 			const ThingTemplate* tt = pObj->getThingTemplate();
-			if (tt) {
+			if (tt)
+			{
 				sort = tt->getEditorSorting();
 				break;
 			}
@@ -626,26 +678,31 @@ void WbView::OnEditReplace()
 	}
 
 	PickUnitDialog dlg;
-	if (sort == ES_NONE) {
-		for (int i = ES_FIRST; i<ES_NUM_SORTING_TYPES; i++)	{
+	if (sort == ES_NONE)
+	{
+		for (int i = ES_FIRST; i < ES_NUM_SORTING_TYPES; i++)
+		{
 			dlg.SetAllowableType((EditorSortingType)i);
 		}
-	} else {
+	}
+	else
+	{
 		dlg.SetAllowableType(sort);
 	}
 	dlg.SetFactionOnly(false);
-	if (dlg.DoModal() == IDOK) {
+	if (dlg.DoModal() == IDOK)
+	{
 		const ThingTemplate* thing = dlg.getPickedThing();
-		if (thing) {
+		if (thing)
+		{
 			CWorldBuilderDoc* pDoc = CWorldBuilderDoc::GetActiveDoc();
-			ModifyObjectUndoable *pUndo = new ModifyObjectUndoable(pDoc);
+			ModifyObjectUndoable* pUndo = new ModifyObjectUndoable(pDoc);
 			pDoc->AddAndDoUndoable(pUndo);
 			pUndo->SetThingTemplate(thing);
-			REF_PTR_RELEASE(pUndo); // belongs to pDoc now.
+			REF_PTR_RELEASE(pUndo);    // belongs to pDoc now.
 		}
 	}
 }
-
 
 /** Shows the selected status of the reflects in mirror flag. */
 void WbView::OnUpdateObjectpropertiesReflectsinmirror(CCmdUI* pCmdUI)
@@ -654,26 +711,35 @@ void WbView::OnUpdateObjectpropertiesReflectsinmirror(CCmdUI* pCmdUI)
 	Bool multiple = false;
 	Bool first = true;
 
-	MapObject *pMapObj;
-	for (pMapObj = MapObject::getFirstMapObject(); pMapObj; pMapObj = pMapObj->getNext()) {
-		if (!pMapObj->isSelected()) {
+	MapObject* pMapObj;
+	for (pMapObj = MapObject::getFirstMapObject(); pMapObj; pMapObj = pMapObj->getNext())
+	{
+		if (!pMapObj->isSelected())
+		{
 			continue;
 		}
-		if (pMapObj->getFlag(FLAG_DRAWS_IN_MIRROR)) {
-			if (!first && !reflects) {
+		if (pMapObj->getFlag(FLAG_DRAWS_IN_MIRROR))
+		{
+			if (!first && !reflects)
+			{
 				multiple = true;
 			}
 			reflects = true;
-		} else {
-			if (!first && reflects) {
+		}
+		else
+		{
+			if (!first && reflects)
+			{
 				multiple = true;
 			}
 		}
 		first = false;
 	}
-	Int val=0;
-	if (reflects) val = 1;
-	if (multiple) val = 2;
+	Int val = 0;
+	if (reflects)
+		val = 1;
+	if (multiple)
+		val = 2;
 	pCmdUI->SetCheck(val);
 }
 
@@ -681,20 +747,23 @@ void WbView::OnObjectpropertiesReflectsinmirror()
 {
 	Bool reflects = false;
 
-	MapObject *pMapObj;
-	for (pMapObj = MapObject::getFirstMapObject(); pMapObj; pMapObj = pMapObj->getNext()) {
-		if (!pMapObj->isSelected()) {
+	MapObject* pMapObj;
+	for (pMapObj = MapObject::getFirstMapObject(); pMapObj; pMapObj = pMapObj->getNext())
+	{
+		if (!pMapObj->isSelected())
+		{
 			continue;
 		}
-		if (pMapObj->getFlag(FLAG_DRAWS_IN_MIRROR)) {
+		if (pMapObj->getFlag(FLAG_DRAWS_IN_MIRROR))
+		{
 			reflects = true;
 		}
 	}
 
 	CWorldBuilderDoc* pDoc = WbDoc();
-	ModifyFlagsUndoable *pUndo = new ModifyFlagsUndoable(pDoc, FLAG_DRAWS_IN_MIRROR, !reflects);
+	ModifyFlagsUndoable* pUndo = new ModifyFlagsUndoable(pDoc, FLAG_DRAWS_IN_MIRROR, !reflects);
 	pDoc->AddAndDoUndoable(pUndo);
-	REF_PTR_RELEASE(pUndo); // belongs to pDoc now.
+	REF_PTR_RELEASE(pUndo);    // belongs to pDoc now.
 }
 
 // This is actually lock angle - used to be horizontal & vertical, now just 1.
@@ -706,56 +775,56 @@ void WbView::OnLockHorizontal()
 // This is actually lock angle - used to be horizontal & vertical, now just 1.
 void WbView::OnUpdateLockHorizontal(CCmdUI* pCmdUI)
 {
-	pCmdUI->SetCheck(m_lockAngle?1:0);
+	pCmdUI->SetCheck(m_lockAngle ? 1 : 0);
 }
 
 // Obsolete. Delete Jan15,2002 if nobody complains about it being missing.  jba.
 void WbView::OnLockVertical()
 {
-//	m_lockVertical = !m_lockVertical;
-//	if (m_lockVertical) {
-//		m_lockHorizontal = false;
-//	}
+	//	m_lockVertical = !m_lockVertical;
+	//	if (m_lockVertical) {
+	//		m_lockHorizontal = false;
+	//	}
 }
 
 // Obsolete. Delete Jan15,2002 if nobody complains about it being missing.  jba.
 void WbView::OnUpdateLockVertical(CCmdUI* pCmdUI)
 {
-//	pCmdUI->SetCheck(m_lockVertical?1:0);
+	//	pCmdUI->SetCheck(m_lockVertical?1:0);
 }
 
 void WbView::OnEditGloballightoptions()
 {
 	CMainFrame::GetMainFrame()->OnEditGloballightoptions();
 
-//	GlobalLightOptions globalLightDialog(this);
-//	globalLightDialog.DoModal();
-//	Coord3D lightRay;
-//	lightRay.x=0.0f;lightRay.y=0.0f;lightRay.z=-1.0f;	//default light above terrain.
-//	doLightFeedback(false,lightRay,0);	//turn off the light direction indicator
+	//	GlobalLightOptions globalLightDialog(this);
+	//	globalLightDialog.DoModal();
+	//	Coord3D lightRay;
+	//	lightRay.x=0.0f;lightRay.y=0.0f;lightRay.z=-1.0f;	//default light above terrain.
+	//	doLightFeedback(false,lightRay,0);	//turn off the light direction indicator
 }
 
 void WbView::OnViewShowwaypoints()
 {
 	m_showWaypoints = !m_showWaypoints;
-	::AfxGetApp()->WriteProfileInt(MAIN_FRAME_SECTION, "ShowWaypoints", m_showWaypoints?1:0);
+	::AfxGetApp()->WriteProfileInt(MAIN_FRAME_SECTION, "ShowWaypoints", m_showWaypoints ? 1 : 0);
 	PointerTool::clearSelection();
 }
 
 void WbView::OnUpdateViewShowwaypoints(CCmdUI* pCmdUI)
 {
-	pCmdUI->SetCheck(m_showWaypoints?1:0);
+	pCmdUI->SetCheck(m_showWaypoints ? 1 : 0);
 }
 
 void WbView::OnViewShowpolygontriggers()
 {
 	m_showPolygonTriggers = !m_showPolygonTriggers;
-	::AfxGetApp()->WriteProfileInt(MAIN_FRAME_SECTION, "ShowPolygonTriggers", m_showPolygonTriggers?1:0);
+	::AfxGetApp()->WriteProfileInt(MAIN_FRAME_SECTION, "ShowPolygonTriggers", m_showPolygonTriggers ? 1 : 0);
 }
 
 void WbView::OnUpdateViewShowpolygontriggers(CCmdUI* pCmdUI)
 {
-	pCmdUI->SetCheck(m_showPolygonTriggers?1:0);
+	pCmdUI->SetCheck(m_showPolygonTriggers ? 1 : 0);
 }
 
 void WbView::OnEditPlayerlist()
@@ -788,7 +857,7 @@ void WbView::OnPickStructures()
 
 void WbView::OnUpdatePickStructures(CCmdUI* pCmdUI)
 {
-	pCmdUI->SetCheck((m_pickConstraint == ES_STRUCTURE)?1:0);
+	pCmdUI->SetCheck((m_pickConstraint == ES_STRUCTURE) ? 1 : 0);
 }
 
 void WbView::OnPickInfantry()
@@ -798,7 +867,7 @@ void WbView::OnPickInfantry()
 
 void WbView::OnUpdatePickInfantry(CCmdUI* pCmdUI)
 {
-	pCmdUI->SetCheck((m_pickConstraint == ES_INFANTRY)?1:0);
+	pCmdUI->SetCheck((m_pickConstraint == ES_INFANTRY) ? 1 : 0);
 }
 
 void WbView::OnPickVehicles()
@@ -808,7 +877,7 @@ void WbView::OnPickVehicles()
 
 void WbView::OnUpdatePickVehicles(CCmdUI* pCmdUI)
 {
-	pCmdUI->SetCheck((m_pickConstraint == ES_VEHICLE)?1:0);
+	pCmdUI->SetCheck((m_pickConstraint == ES_VEHICLE) ? 1 : 0);
 }
 
 void WbView::OnPickShrubbery()
@@ -818,7 +887,7 @@ void WbView::OnPickShrubbery()
 
 void WbView::OnUpdatePickShrubbery(CCmdUI* pCmdUI)
 {
-	pCmdUI->SetCheck((m_pickConstraint == ES_SHRUBBERY)?1:0);
+	pCmdUI->SetCheck((m_pickConstraint == ES_SHRUBBERY) ? 1 : 0);
 }
 
 void WbView::OnPickManMade()
@@ -828,7 +897,7 @@ void WbView::OnPickManMade()
 
 void WbView::OnUpdatePickManMade(CCmdUI* pCmdUI)
 {
-	pCmdUI->SetCheck((m_pickConstraint == ES_MISC_MAN_MADE)?1:0);
+	pCmdUI->SetCheck((m_pickConstraint == ES_MISC_MAN_MADE) ? 1 : 0);
 }
 
 void WbView::OnPickNatural()
@@ -838,7 +907,7 @@ void WbView::OnPickNatural()
 
 void WbView::OnUpdatePickNatural(CCmdUI* pCmdUI)
 {
-	pCmdUI->SetCheck((m_pickConstraint == ES_MISC_NATURAL)?1:0);
+	pCmdUI->SetCheck((m_pickConstraint == ES_MISC_NATURAL) ? 1 : 0);
 }
 
 void WbView::OnPickDebris()
@@ -848,7 +917,7 @@ void WbView::OnPickDebris()
 
 void WbView::OnUpdatePickDebris(CCmdUI* pCmdUI)
 {
-	pCmdUI->SetCheck((m_pickConstraint == ES_DEBRIS)?1:0);
+	pCmdUI->SetCheck((m_pickConstraint == ES_DEBRIS) ? 1 : 0);
 }
 
 void WbView::OnPickAnything()
@@ -858,7 +927,7 @@ void WbView::OnPickAnything()
 
 void WbView::OnUpdatePickAnything(CCmdUI* pCmdUI)
 {
-	pCmdUI->SetCheck((m_pickConstraint == ES_NONE)?1:0);
+	pCmdUI->SetCheck((m_pickConstraint == ES_NONE) ? 1 : 0);
 }
 
 void WbView::OnPickWaypoints()
@@ -868,7 +937,7 @@ void WbView::OnPickWaypoints()
 
 void WbView::OnUpdatePickWaypoints(CCmdUI* pCmdUI)
 {
-	pCmdUI->SetCheck((m_pickConstraint == ES_WAYPOINT)?1:0);
+	pCmdUI->SetCheck((m_pickConstraint == ES_WAYPOINT) ? 1 : 0);
 }
 
 void WbView::OnPickRoads()
@@ -878,7 +947,7 @@ void WbView::OnPickRoads()
 
 void WbView::OnUpdatePickRoads(CCmdUI* pCmdUI)
 {
-	pCmdUI->SetCheck((m_pickConstraint == ES_ROAD)?1:0);
+	pCmdUI->SetCheck((m_pickConstraint == ES_ROAD) ? 1 : 0);
 }
 
 void WbView::OnPickSounds()
@@ -895,12 +964,13 @@ void WbView::OnShowNames()
 {
 	m_showNames = m_showNames ? false : true;
 	Invalidate(false);
-	WbView  *pView = (WbView *)WbDoc()->GetActive2DView();
-	if (pView != nullptr && pView != this) {
+	WbView* pView = (WbView*)WbDoc()->GetActive2DView();
+	if (pView != nullptr && pView != this)
+	{
 		pView->Invalidate(false);
 	}
 
-	::AfxGetApp()->WriteProfileInt(MAIN_FRAME_SECTION, "ShowNames", m_showNames?1:0);
+	::AfxGetApp()->WriteProfileInt(MAIN_FRAME_SECTION, "ShowNames", m_showNames ? 1 : 0);
 }
 
 void WbView::OnUpdateShowNames(CCmdUI* pCmdUI)
@@ -910,7 +980,7 @@ void WbView::OnUpdateShowNames(CCmdUI* pCmdUI)
 
 void WbView::OnValidationFixTeams()
 {
-	std::vector<Dict *> allTeamDicts;
+	std::vector<Dict*> allTeamDicts;
 	Int numTeams = TheSidesList->getNumTeams();
 	// Get all team dicts in the map
 	for (Int i = 0; i < numTeams; ++i)
@@ -923,9 +993,9 @@ void WbView::OnValidationFixTeams()
 
 	// Now, do the Undoable
 	CWorldBuilderDoc* pDoc = CWorldBuilderDoc::GetActiveDoc();
-	DictItemUndoable *pUndo = new DictItemUndoable(&allTeamDicts.front(), newDict, newDict.getNthKey(0), allTeamDicts.size(), pDoc, true);
+	DictItemUndoable* pUndo = new DictItemUndoable(&allTeamDicts.front(), newDict, newDict.getNthKey(0), allTeamDicts.size(), pDoc, true);
 	pDoc->AddAndDoUndoable(pUndo);
-	REF_PTR_RELEASE(pUndo); // belongs to pDoc now.
+	REF_PTR_RELEASE(pUndo);    // belongs to pDoc now.
 
 	// Show a message indicating success.
 	AfxMessageBox(IDS_TEAMS_FIXED);
@@ -935,8 +1005,9 @@ void WbView::OnShowTerrain()
 {
 	m_showTerrain = !m_showTerrain;
 	Invalidate(false);
-	WbView  *pView = (WbView *)WbDoc()->GetActive2DView();
-	if (pView != nullptr && pView != this) {
+	WbView* pView = (WbView*)WbDoc()->GetActive2DView();
+	if (pView != nullptr && pView != this)
+	{
 		pView->Invalidate(false);
 	}
 
@@ -947,7 +1018,6 @@ void WbView::OnUpdateShowTerrain(CCmdUI* pCmdUI)
 {
 	pCmdUI->SetCheck(m_showTerrain ? 1 : 0);
 }
-
 
 void WbView::OnEditTeamlist()
 {
@@ -962,4 +1032,3 @@ int WbView::OnCreate(LPCREATESTRUCT lpcs)
 	ApplicationHWnd = m_hWnd;
 	return CView::OnCreate(lpcs);
 }
-

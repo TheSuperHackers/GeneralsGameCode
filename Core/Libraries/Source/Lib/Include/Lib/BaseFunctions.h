@@ -27,8 +27,8 @@
 #endif
 
 //-----------------------------------------------------------------------------
-inline Real rad2deg(Real rad) { return rad * (180/PI); }
-inline Real deg2rad(Real rad) { return rad * (PI/180); }
+inline Real rad2deg(Real rad) { return rad * (180 / PI); }
+inline Real deg2rad(Real rad) { return rad * (PI / 180); }
 
 //-------------------------------------------------------------------------------------------------
 
@@ -59,8 +59,8 @@ __forceinline long fast_float2long_round(float f)
 __forceinline float fast_float_trunc(float f)
 {
 #if defined(_MSC_VER) && _MSC_VER < 1300
-  __asm
-  {
+	__asm
+	{
     mov ecx,[f]
     shr ecx,23
     mov eax,0xff800000
@@ -69,16 +69,16 @@ __forceinline float fast_float_trunc(float f)
     cmovc eax,ebx
     sar eax,cl
     and [f],eax
-  }
-  return f;
+	}
+	return f;
 #else
-  unsigned x = std::bit_cast<unsigned>(f);
-  unsigned char exp = x >> 23;
-  int mask = exp < 127 ? 0 : 0xff800000;
-  exp -= 127;
-  mask >>= exp & 31;
-  x &= mask;
-  return std::bit_cast<float>(x);
+	unsigned x = std::bit_cast<unsigned>(f);
+	unsigned char exp = x >> 23;
+	int mask = exp < 127 ? 0 : 0xff800000;
+	exp -= 127;
+	mask >>= exp & 31;
+	x &= mask;
+	return std::bit_cast<float>(x);
 #endif
 }
 
@@ -89,10 +89,10 @@ __forceinline float fast_float_trunc(float f)
 // Retail Zero Hour depends on these results.
 __forceinline float fast_float_floor(float f)
 {
-  static unsigned almost1=(126<<23)|0x7fffff;
-  if (std::bit_cast<unsigned>(f) &0x80000000)
-    f-=std::bit_cast<float>(almost1);
-  return fast_float_trunc(f);
+	static unsigned almost1 = (126 << 23) | 0x7fffff;
+	if (std::bit_cast<unsigned>(f) & 0x80000000)
+		f -= std::bit_cast<float>(almost1);
+	return fast_float_trunc(f);
 }
 
 // same here, fast ceil function
@@ -102,25 +102,25 @@ __forceinline float fast_float_floor(float f)
 // Retail Zero Hour depends on these results.
 __forceinline float fast_float_ceil(float f)
 {
-  static unsigned almost1=(126<<23)|0x7fffff;
-  if ( (std::bit_cast<unsigned>(f) &0x80000000)==0)
-    f+=std::bit_cast<float>(almost1);
-  return fast_float_trunc(f);
+	static unsigned almost1 = (126 << 23) | 0x7fffff;
+	if ((std::bit_cast<unsigned>(f) & 0x80000000) == 0)
+		f += std::bit_cast<float>(almost1);
+	return fast_float_trunc(f);
 }
-#endif // RTS_ZEROHOUR && RETAIL_COMPATIBLE_CRC
+#endif    // RTS_ZEROHOUR && RETAIL_COMPATIBLE_CRC
 
 #if RTS_ZEROHOUR && RETAIL_COMPATIBLE_CRC
-	// once we've ceiled/floored, trunc and round are identical, and currently, round is faster... (srj)
-	#define REAL_TO_INT_CEIL(x) (fast_float2long_round(fast_float_ceil(x)))
-	#define REAL_TO_INT_FLOOR(x) (fast_float2long_round(fast_float_floor(x)))
+// once we've ceiled/floored, trunc and round are identical, and currently, round is faster... (srj)
+#define REAL_TO_INT_CEIL(x) (fast_float2long_round(fast_float_ceil(x)))
+#define REAL_TO_INT_FLOOR(x) (fast_float2long_round(fast_float_floor(x)))
 #else
-	#if USE_DETERMINISTIC_MATH
-		#define REAL_TO_INT_CEIL(x) (fast_float2long_round(gm_ceilf(x)))
-		#define REAL_TO_INT_FLOOR(x) (fast_float2long_round(gm_floorf(x)))
-	#else
-		#define REAL_TO_INT_CEIL(x) (fast_float2long_round(ceilf(x)))
-		#define REAL_TO_INT_FLOOR(x) (fast_float2long_round(floorf(x)))
-	#endif
+#if USE_DETERMINISTIC_MATH
+#define REAL_TO_INT_CEIL(x) (fast_float2long_round(gm_ceilf(x)))
+#define REAL_TO_INT_FLOOR(x) (fast_float2long_round(gm_floorf(x)))
+#else
+#define REAL_TO_INT_CEIL(x) (fast_float2long_round(ceilf(x)))
+#define REAL_TO_INT_FLOOR(x) (fast_float2long_round(floorf(x)))
+#endif
 #endif
 
 //-------------------------------------------------------------------------------------------------

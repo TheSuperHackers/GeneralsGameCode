@@ -32,62 +32,66 @@
  *                                                                                             *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
-#include	"always.h"
-
+#include "always.h"
 
 // Set (or clear) a bit in a bit array. Bit 32 is the first bit in the second long word of memory.
 // The only values supported are 0 and 1.
 // WARNING: Be sure that the array is big enough to set the specified bit.
-void Set_Bit(void * array, int bit, int value)
+void Set_Bit(void* array, int bit, int value)
 {
 	unsigned char mask = (unsigned char)(1 << (bit % 8));
 
-	if (value != 0) {
-		*((unsigned char *)array + (bit/8)) |= mask;
-	} else {
-		*((unsigned char *)array + (bit/8)) &= (unsigned char)~mask;
+	if (value != 0)
+	{
+		*((unsigned char*)array + (bit / 8)) |= mask;
+	}
+	else
+	{
+		*((unsigned char*)array + (bit / 8)) &= (unsigned char)~mask;
 	}
 }
 
-
-int Get_Bit(void const * array, int bit)
+int Get_Bit(void const* array, int bit)
 {
 	unsigned char mask = (unsigned char)(1 << (bit % 8));
-	return((*((unsigned char *)array + (bit/8)) & mask) != 0);
+	return ((*((unsigned char*)array + (bit / 8)) & mask) != 0);
 }
-
 
 // WARNING: This routine does not stop at the end of the array (it doesn't know where the end is) so
 // there must be at least one true bit in the array or else it will end up scanning past the end
 // (undefined results in that case).
-int First_True_Bit(void const * array)
+int First_True_Bit(void const* array)
 {
 	int index = 0;
-	while (*((unsigned char *)array) == 0) {
+	while (*((unsigned char*)array) == 0)
+	{
 		index++;
 		array = ((char*)array) + 1;
 	}
 	int subindex;
-	for (subindex = 0; subindex < 8; subindex++) {
-		if (Get_Bit(array, subindex)) break;
+	for (subindex = 0; subindex < 8; subindex++)
+	{
+		if (Get_Bit(array, subindex))
+			break;
 	}
-	return(index * 8 + subindex);
+	return (index * 8 + subindex);
 }
-
 
 // WARNING: This routine will not stop scanning until a false bit was found. This means that there
 // must be at least one false bit in the array or else it will scan past the end of the array.
-int First_False_Bit(void const * array)
+int First_False_Bit(void const* array)
 {
 	int index = 0;
-	while (*((unsigned char *)array) == 0xFF) {
+	while (*((unsigned char*)array) == 0xFF)
+	{
 		index++;
 		array = ((char*)array) + 1;
 	}
 	int subindex;
-	for (subindex = 0; subindex < 8; subindex++) {
-		if (!Get_Bit(array, subindex)) break;
+	for (subindex = 0; subindex < 8; subindex++)
+	{
+		if (!Get_Bit(array, subindex))
+			break;
 	}
-	return(index * 8 + subindex);
+	return (index * 8 + subindex);
 }
-

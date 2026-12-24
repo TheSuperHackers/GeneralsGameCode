@@ -49,21 +49,19 @@ class DX8TextureManagerClass;
 class TextureTrackerClass : public MultiListObjectClass
 {
 public:
-	TextureTrackerClass
-	(
+	TextureTrackerClass(
 		unsigned int w,
 		unsigned int h,
 		MipCountType count,
-		TextureBaseClass *tex
-	)
-	: Width(w),
-	  Height(h),
-	  Mip_level_count(count),
-	  Texture(tex)
+		TextureBaseClass* tex)
+		: Width(w)
+		, Height(h)
+		, Mip_level_count(count)
+		, Texture(tex)
 	{
 	}
 
-	virtual void Recreate() const =0;
+	virtual void Recreate() const = 0;
 
 	void Release()
 	{
@@ -72,46 +70,40 @@ public:
 
 	TextureBaseClass* Get_Texture() const { return Texture; }
 
-
 protected:
-
 	unsigned int Width;
 	unsigned int Height;
 	MipCountType Mip_level_count;
-	TextureBaseClass *Texture;
+	TextureBaseClass* Texture;
 };
 
 class DX8TextureTrackerClass : public TextureTrackerClass
 {
 public:
-	DX8TextureTrackerClass
-	(
+	DX8TextureTrackerClass(
 		unsigned int w,
 		unsigned int h,
 		WW3DFormat format,
 		MipCountType count,
-		TextureBaseClass *tex,
-		bool rt
-	)
-	: TextureTrackerClass(w,h,count,tex), Format(format), RenderTarget(rt)
+		TextureBaseClass* tex,
+		bool rt)
+		: TextureTrackerClass(w, h, count, tex)
+		, Format(format)
+		, RenderTarget(rt)
 	{
 	}
 
 	virtual void Recreate() const override
 	{
-		WWASSERT(Texture->Peek_D3D_Base_Texture()==nullptr);
-		Texture->Poke_Texture
-		(
-			DX8Wrapper::_Create_DX8_Texture
-			(
+		WWASSERT(Texture->Peek_D3D_Base_Texture() == nullptr);
+		Texture->Poke_Texture(
+			DX8Wrapper::_Create_DX8_Texture(
 				Width,
 				Height,
 				Format,
 				Mip_level_count,
 				D3DPOOL_DEFAULT,
-				RenderTarget
-			)
-		);
+				RenderTarget));
 	}
 
 private:
@@ -122,48 +114,42 @@ private:
 class DX8ZTextureTrackerClass : public TextureTrackerClass
 {
 public:
-	DX8ZTextureTrackerClass
-	(
+	DX8ZTextureTrackerClass(
 		unsigned int w,
 		unsigned int h,
 		WW3DZFormat zformat,
 		MipCountType count,
-		TextureBaseClass* tex
-	)
-	: TextureTrackerClass(w,h,count,tex), ZFormat(zformat)
+		TextureBaseClass* tex)
+		: TextureTrackerClass(w, h, count, tex)
+		, ZFormat(zformat)
 	{
 	}
 
 	virtual void Recreate() const override
 	{
-		WWASSERT(Texture->Peek_D3D_Base_Texture()==nullptr);
-		Texture->Poke_Texture
-		(
-			DX8Wrapper::_Create_DX8_ZTexture
-			(
+		WWASSERT(Texture->Peek_D3D_Base_Texture() == nullptr);
+		Texture->Poke_Texture(
+			DX8Wrapper::_Create_DX8_ZTexture(
 				Width,
 				Height,
 				ZFormat,
 				Mip_level_count,
-				D3DPOOL_DEFAULT
-			)
-		);
+				D3DPOOL_DEFAULT));
 	}
-
 
 private:
 	WW3DZFormat ZFormat;
 };
 
-
 class DX8TextureManagerClass
 {
 public:
 	static void Shutdown();
-	static void Add(TextureTrackerClass *track);
-	static void Remove(TextureBaseClass *tex);
+	static void Add(TextureTrackerClass* track);
+	static void Remove(TextureBaseClass* tex);
 	static void Release_Textures();
 	static void Recreate_Textures();
+
 private:
 	static TextureTrackerList Managed_Textures;
 };

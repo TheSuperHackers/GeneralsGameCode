@@ -32,7 +32,6 @@
  *                                                                                             *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
-
 #include "colmath.h"
 #include "aaplane.h"
 #include "plane.h"
@@ -43,9 +42,8 @@
 #include "obbox.h"
 #include "WWDebug/wwdebug.h"
 
-
 // Sphere Intersection functions.  Does the sphere intersect the passed in object
-bool CollisionMath::Intersection_Test(const SphereClass & sphere,const AABoxClass & box)
+bool CollisionMath::Intersection_Test(const SphereClass& sphere, const AABoxClass& box)
 {
 	/*
 	** Simple but slightly inaccurate test, expand the box by the sphere's radius, then
@@ -53,91 +51,94 @@ bool CollisionMath::Intersection_Test(const SphereClass & sphere,const AABoxClas
 	** against a cube which encloses the sphere...
 	*/
 	Vector3 dc = box.Center - sphere.Center;
-	if (WWMath::Fabsf_Legacy(dc.X) < box.Extent.X + sphere.Radius) return false;
-	if (WWMath::Fabsf_Legacy(dc.Y) < box.Extent.Y + sphere.Radius) return false;
-	if (WWMath::Fabsf_Legacy(dc.Z) < box.Extent.Z + sphere.Radius) return false;
+	if (WWMath::Fabsf_Legacy(dc.X) < box.Extent.X + sphere.Radius)
+		return false;
+	if (WWMath::Fabsf_Legacy(dc.Y) < box.Extent.Y + sphere.Radius)
+		return false;
+	if (WWMath::Fabsf_Legacy(dc.Z) < box.Extent.Z + sphere.Radius)
+		return false;
 	return true;
 }
 
-
-bool CollisionMath::Intersection_Test(const SphereClass & sphere,const OBBoxClass & box)
+bool CollisionMath::Intersection_Test(const SphereClass& sphere, const OBBoxClass& box)
 {
 	/*
 	** Compute the sphere's position in the box's coordinate system
 	*/
-	Matrix3D tm(box.Basis,box.Center);
+	Matrix3D tm(box.Basis, box.Center);
 	Vector3 box_rel_center;
-	Matrix3D::Inverse_Transform_Vector(tm,sphere.Center,&box_rel_center);
+	Matrix3D::Inverse_Transform_Vector(tm, sphere.Center, &box_rel_center);
 
-	if (box.Extent.X < WWMath::Fabsf_Legacy(box_rel_center.X)) return false;
-	if (box.Extent.Y < WWMath::Fabsf_Legacy(box_rel_center.Y)) return false;
-	if (box.Extent.Z < WWMath::Fabsf_Legacy(box_rel_center.Z)) return false;
+	if (box.Extent.X < WWMath::Fabsf_Legacy(box_rel_center.X))
+		return false;
+	if (box.Extent.Y < WWMath::Fabsf_Legacy(box_rel_center.Y))
+		return false;
+	if (box.Extent.Z < WWMath::Fabsf_Legacy(box_rel_center.Z))
+		return false;
 
 	return true;
 }
 
 // Sphere Overlap functions.  Where is operand B with respect to the sphere
 CollisionMath::OverlapType
-CollisionMath::Overlap_Test(const SphereClass & sphere,const Vector3 & point)
+CollisionMath::Overlap_Test(const SphereClass& sphere, const Vector3& point)
 {
 	float r2 = (point - sphere.Center).Length2();
-	if (r2 < sphere.Radius * sphere.Radius - COINCIDENCE_EPSILON) {
+	if (r2 < sphere.Radius * sphere.Radius - COINCIDENCE_EPSILON)
+	{
 		return NEG;
 	}
-	if (r2 > sphere.Radius * sphere.Radius + COINCIDENCE_EPSILON) {
+	if (r2 > sphere.Radius * sphere.Radius + COINCIDENCE_EPSILON)
+	{
 		return POS;
 	}
 	return ON;
 }
 
-
 CollisionMath::OverlapType
-CollisionMath::Overlap_Test(const SphereClass & /*sphere*/,const LineSegClass & /*line*/)
+CollisionMath::Overlap_Test(const SphereClass& /*sphere*/, const LineSegClass& /*line*/)
 {
-	WWASSERT(0); //TODO
+	WWASSERT(0);    // TODO
 	return POS;
 }
 
-
 CollisionMath::OverlapType
-CollisionMath::Overlap_Test(const SphereClass & /*sphere*/,const TriClass & /*tri*/)
+CollisionMath::Overlap_Test(const SphereClass& /*sphere*/, const TriClass& /*tri*/)
 {
-	WWASSERT(0); //TODO
+	WWASSERT(0);    // TODO
 	return POS;
 }
 
-
 CollisionMath::OverlapType
-CollisionMath::Overlap_Test(const SphereClass & sphere,const SphereClass & sphere2)
+CollisionMath::Overlap_Test(const SphereClass& sphere, const SphereClass& sphere2)
 {
 	CollisionMath::OverlapType retval = OUTSIDE;
 
-	float radius	= sphere.Radius + sphere2.Radius;
-	float dist2		= (sphere2.Center - sphere.Center).Length2();
+	float radius = sphere.Radius + sphere2.Radius;
+	float dist2 = (sphere2.Center - sphere.Center).Length2();
 
-	if (dist2 == 0 && sphere.Radius == sphere2.Radius) {
+	if (dist2 == 0 && sphere.Radius == sphere2.Radius)
+	{
 		retval = OVERLAPPED;
-	} else if (dist2 <= radius * radius - COINCIDENCE_EPSILON) {
+	}
+	else if (dist2 <= radius * radius - COINCIDENCE_EPSILON)
+	{
 		retval = INSIDE;
 	}
 
 	return retval;
 }
 
-
 CollisionMath::OverlapType
-CollisionMath::Overlap_Test(const SphereClass & sphere,const AABoxClass & aabox)
+CollisionMath::Overlap_Test(const SphereClass& sphere, const AABoxClass& aabox)
 {
 	// TODO: overlap function that detects containment?
-	return ( Intersection_Test(sphere,aabox) ? BOTH : POS );
+	return (Intersection_Test(sphere, aabox) ? BOTH : POS);
 }
-
 
 CollisionMath::OverlapType
-CollisionMath::Overlap_Test(const SphereClass & sphere,const OBBoxClass & obbox)
+CollisionMath::Overlap_Test(const SphereClass& sphere, const OBBoxClass& obbox)
 {
 	// TODO: overlap function that detects containment?
-	return ( Intersection_Test(sphere,obbox) ? BOTH : POS );
+	return (Intersection_Test(sphere, obbox) ? BOTH : POS);
 }
-
-
