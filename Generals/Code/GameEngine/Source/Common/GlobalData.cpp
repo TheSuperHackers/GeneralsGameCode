@@ -1343,12 +1343,15 @@ static Bool convertPathToAnsi(const UnicodeString& widePath, AsciiString& ansiPa
 #endif
 
 	// Without WC_NO_BEST_FIT_CHARS, characters replaced with a similar looking one are not reported in usedDefaultChar.
-	const Int size = WideCharToMultiByte(CP_ACP, WC_NO_BEST_FIT_CHARS, widePath.str(), -1, nullptr, 0, nullptr, nullptr);
+	// Windows can use UTF-8 as the ANSI code page. It has all characters, but does not allow these parameters.
+	const Bool isUtf8 = GetACP() == CP_UTF8;
+	const DWORD flags = isUtf8 ? 0 : WC_NO_BEST_FIT_CHARS;
+	const Int size = WideCharToMultiByte(CP_ACP, flags, widePath.str(), -1, nullptr, 0, nullptr, nullptr);
 	if (size <= 0)
 		return false;
 
 	BOOL usedDefaultChar = FALSE;
-	WideCharToMultiByte(CP_ACP, WC_NO_BEST_FIT_CHARS, widePath.str(), -1, ansiPath.getBufferForRead(size - 1), size, nullptr, &usedDefaultChar);
+	WideCharToMultiByte(CP_ACP, flags, widePath.str(), -1, ansiPath.getBufferForRead(size - 1), size, nullptr, isUtf8 ? nullptr : &usedDefaultChar);
 	return !usedDefaultChar;
 }
 
