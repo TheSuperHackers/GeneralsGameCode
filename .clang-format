@@ -1,3 +1,6 @@
+# Use clang-format 23.1.8. Other versions format the code differently.
+# pip install clang-format==23.1.8
+
 Language: Cpp
 Standard: c++20
 
@@ -8,7 +11,7 @@ ColumnLimit: 0
 
 # 2. Indentation & Tabs
 # ------------------------------------------------------------------------------
-UseTab: ForIndentation
+UseTab: AlignWithSpaces
 IndentWidth: 2
 TabWidth: 2
 ContinuationIndentWidth: 2
@@ -26,6 +29,7 @@ BraceWrapping:
   AfterClass: true
   AfterControlStatement: Always
   AfterEnum: true
+  AfterExternBlock: true
   AfterFunction: true
   AfterNamespace: true
   AfterStruct: true
@@ -36,18 +40,20 @@ BraceWrapping:
   IndentBraces: false
   SplitEmptyFunction: false
   SplitEmptyRecord: false
+IndentExternBlock: NoIndent
 AllowShortEnumsOnASingleLine: false
-InsertBraces: true
+AllowShortRecordOnASingleLine: Empty
 
 # 4. Blank Lines Control
 # ------------------------------------------------------------------------------
-KeepEmptyLinesAtTheStartOfBlocks: false
+KeepEmptyLines:
+  AtStartOfBlock: false
 MaxEmptyLinesToKeep: 1
 
 # 5. Pointers & Spaces
 # ------------------------------------------------------------------------------
 PointerAlignment: Left
-SpacesInParentheses: false
+SpacesInParens: Never
 BreakConstructorInitializers: BeforeComma
 SpacesInAngles: Leave
 
@@ -57,11 +63,16 @@ SpacesInAngles: Leave
 AllowShortFunctionsOnASingleLine: All
 AllowShortBlocksOnASingleLine: Always
 AlignEscapedNewlines: DontAlign
-Cpp11BracedListStyle: false
+Cpp11BracedListStyle: Block
 
 # Handle custom legacy macros so the parser doesn't break
 Macros:
   - CPP_11(x)=x
+SpaceBeforeEnumUnderlyingTypeColon: false
+
+# Indent the entries of MFC message maps
+MacroBlockBegin: "^BEGIN_(MESSAGE|DISPATCH|INTERFACE)_MAP$"
+MacroBlockEnd: "^END_(MESSAGE|DISPATCH|INTERFACE)_MAP$"
 
 IndentPPDirectives: None
 ConstructorInitializerIndentWidth: 2
