@@ -1,5 +1,7 @@
 # ICU selection and public link settings are configured in cmake/icu.cmake.
 target_sources(deps_icu PRIVATE
+    ICU/bidi.cpp
+    ICU/bidi.h
     ICU/IcuLoader.cpp
     ICU/IcuLoader.h
     ICU/utf8.cpp
@@ -13,9 +15,11 @@ target_link_libraries(deps_icu PRIVATE
     stlport
 )
 
-# Windows tests also run the conversions against linked ICU, next to IcuLoader in the game tests.
+# Windows tests also run the ICU functions against linked ICU, next to IcuLoader in the game tests.
 if(WIN32 AND RTS_BUILD_OPTION_TESTS AND ICU_FOUND)
     add_library(deps_icu_linked STATIC
+        ICU/bidi.cpp
+        ICU/bidi.h
         ICU/utf8.cpp
         ICU/utf8.h
     )
