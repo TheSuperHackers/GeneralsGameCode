@@ -3208,8 +3208,8 @@ void GameLogic::update()
 
 #if defined(RTS_DEBUG)
 	// Save before scripts and object updates so loading does not repeat part of a frame.
-	if (TheGlobalData->m_saveAtFrame > 0 && m_frame >= static_cast<UnsignedInt>(TheGlobalData->m_saveAtFrame)
-		&& isInInteractiveGame())
+	if (TheGlobalData->m_saveAtFrame > 0 && m_frame >= static_cast<UnsignedInt>(TheGlobalData->m_saveAtFrame) &&
+		isInInteractiveGame())
 	{
 		if (isInMultiplayerGame() || isInReplayGame())
 		{

@@ -50,6 +50,7 @@
 #define SHUFFLE(x, y, z, w)	(((x)&3)<< 6|((y)&3)<<4|((z)&3)<< 2|((w)&3))
 #define	BROADCAST(XMM, INDEX)	__asm	shufps	XMM,XMM,(((INDEX)&3)<< 6|((INDEX)&3)<<4|((INDEX)&3)<< 2|((INDEX)&3))
 
+// clang-format off
 #define TRANSPOSE(BX, BY, BZ, BW, TV)					\
 		__asm	movaps		TV,BZ						\
 		__asm	unpcklps	BZ,BW						\
@@ -63,6 +64,7 @@
 		__asm	movaps		BZ,BW						\
 		__asm	shufps		BZ,TV,SHUFFLE(1, 0, 1, 0)	\
 		__asm	shufps		BW,TV,SHUFFLE(3, 2, 3, 2)
+// clang-format on
 
 
 void VectorProcessorClass::Prefetch(void* address)

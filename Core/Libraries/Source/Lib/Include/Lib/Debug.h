@@ -63,7 +63,7 @@
 #if defined(RTS_DEBUG) && !defined(ALLOW_DEBUG_UTILS) && !defined(DISABLE_ALLOW_DEBUG_UTILS)
 	#define ALLOW_DEBUG_UTILS 1
 #elif defined(DEBUG_LOGGING) || defined(DEBUG_CRASHING) || defined(DEBUG_STACKTRACE)
-	// TheSuperHackers @tweak also turn on when any of the above options is already set.
+// TheSuperHackers @tweak also turn on when any of the above options is already set.
 	#define ALLOW_DEBUG_UTILS 1
 #endif
 
@@ -122,8 +122,10 @@
 	DEBUG_EXTERN_C int DebugGetFlags();
 	DEBUG_EXTERN_C void DebugSetFlags(int flags);
 
-	#define DEBUG_INIT(f)						do { DebugInit(f); } while (0)
-	#define DEBUG_SHUTDOWN()				do { DebugShutdown(); } while (0)
+// clang-format off
+#define DEBUG_INIT(f) do { DebugInit(f); } while (0)
+#define DEBUG_SHUTDOWN() do { DebugShutdown(); } while (0)
+// clang-format on
 
 	// TheSuperHackers @info The application that hosts the debug utilities connects them
 	// to its own state with these callbacks. All of them are optional.
@@ -171,11 +173,13 @@
 	};
 	extern const char *TheDebugLevels[];
 
-	#define DEBUG_LOG(m)						do { { DebugLog m ; } } while (0) // Log message with trailing new line character (LF)
-	#define DEBUG_LOG_RAW(m)				do { { DebugLogRaw m ; } } while (0) // Log message without trailing new line character (LF)
-	#define DEBUG_LOG_LEVEL(l, m)		do { if (l & DebugLevelMask) { DebugLog m ; } } while (0)
-	#define DEBUG_LOG_LEVEL_RAW(l, m)	do { if (l & DebugLevelMask) { DebugLogRaw m ; } } while (0)
-	#define DEBUG_ASSERTLOG(c, m)		do { { if (!(c)) DebugLog m ; } } while (0)
+// clang-format off
+#define DEBUG_LOG(m) do { { DebugLog m ; } } while (0) // Log message with trailing new line character (LF)
+#define DEBUG_LOG_RAW(m) do { { DebugLogRaw m ; } } while (0) // Log message without trailing new line character (LF)
+#define DEBUG_LOG_LEVEL(l, m) do { if (l & DebugLevelMask) { DebugLog m ; } } while (0)
+#define DEBUG_LOG_LEVEL_RAW(l, m) do { if (l & DebugLevelMask) { DebugLogRaw m ; } } while (0)
+#define DEBUG_ASSERTLOG(c, m) do { { if (!(c)) DebugLog m ; } } while (0)
+// clang-format on
 
 #else
 
@@ -210,7 +214,9 @@
 			} \
 		} while (0)
 
-	#define DEBUG_ASSERTCRASH(c, m)		do { { if (!(c)) DEBUG_CRASH(m); } } while (0)
+// clang-format off
+#define DEBUG_ASSERTCRASH(c, m) do { { if (!(c)) DEBUG_CRASH(m); } } while (0)
+// clang-format on
 
 #else
 
