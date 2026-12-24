@@ -270,32 +270,24 @@ UpdateSleepTime MobMemberSlavedUpdate::update()
 			}
 		}
 #else // RETAIL_COMPATIBLE_CRC
-		// TheSuperHackers @bugfix Alan0v 12/12/2026 Fix mob catch-up speed selection, stopped-member re-tasking, and crisis timer handling.
+		// TheSuperHackers @bugfix Alan0v 12/12/2026 Fix mob catch-up speed selection and stopped-member re-tasking.
 		const Bool wasMoving = myAI->isMoving();
 		const Bool hasActivePath = wasMoving && ( myAI->getPath() != nullptr || myAI->isWaitingForPath() );
-		const Bool wasImmobile = !wasMoving || myAI->isBlockedAndStuck();
 
 		Bool chaseMasterDirectly = !masterAI->isMoving();
 		if ( catchUpRadiusSquared > sqr( data->m_mustCatchUpRadius * 3 ) ) // I am critically far, now!
 		{
 			++m_catchUpCrisisTimer;
 
-			// Give actively moving members extra time before bailing out on them.
-			if ( m_catchUpCrisisTimer > data->m_catchUpCrisisBailTime &&
-					 ( wasImmobile || m_catchUpCrisisTimer / 3 > data->m_catchUpCrisisBailTime ) )
+			if ( m_catchUpCrisisTimer > data->m_catchUpCrisisBailTime )
 			{
 				me->kill();
 				return UPDATE_SLEEP_NONE;
 			}
-
-			if ( m_catchUpCrisisTimer > data->m_catchUpCrisisBailTime / 3 )
+			else if ( m_catchUpCrisisTimer > data->m_catchUpCrisisBailTime / 3 )
 			{
 				chaseMasterDirectly = TRUE;
 			}
-		}
-		else
-		{
-			m_catchUpCrisisTimer = 0;
 		}
 
 		const Real goalToleranceSqr = sqr( 5.0f * PATHFIND_CELL_SIZE_F );
@@ -325,7 +317,7 @@ UpdateSleepTime MobMemberSlavedUpdate::update()
 			const Bool headedToMasterGoal = goalDelta.lengthSqr() <= goalToleranceSqr;
 
 			// Only slow down when actively moving ahead along a path to the same destination.
-			if ( wasMoving && !myAI->isWaitingForPath() && myAI->getPath() != nullptr &&
+			if ( hasActivePath && !myAI->isWaitingForPath() &&
 					 headedToMasterGoal && masterPathDistToGoal > myPathDistToGoal )
 			{
 				myAI->chooseLocomotorSet( LOCOMOTORSET_WANDER );
@@ -350,22 +342,12 @@ UpdateSleepTime MobMemberSlavedUpdate::update()
 		m_catchUpCrisisTimer = 0; // I'm not too far from the nexus this frame
 
 		Int seed = GameLogicRandomValue( 0, 10 );
-#if RETAIL_COMPATIBLE_CRC
 		if ( seed == 1 )
 			myAI->chooseLocomotorSet(LOCOMOTORSET_WANDER);
 		else if ( seed == 2 )
 			myAI->chooseLocomotorSet(LOCOMOTORSET_PANIC);
 		else if ( seed == 3 )
 			myAI->chooseLocomotorSet(LOCOMOTORSET_NORMAL);
-#else // RETAIL_COMPATIBLE_CRC
-		// TheSuperHackers @bugfix Alan0v 12/12/2026 Prevent mob members from randomly dropping to wander speed while the nexus is marching.
-		if ( seed == 1 )
-			myAI->chooseLocomotorSet( masterAI->isMoving() ? LOCOMOTORSET_NORMAL : LOCOMOTORSET_WANDER );
-		else if ( seed == 2 )
-			myAI->chooseLocomotorSet( LOCOMOTORSET_PANIC );
-		else if ( seed == 3 )
-			myAI->chooseLocomotorSet( LOCOMOTORSET_NORMAL );
-#endif // RETAIL_COMPATIBLE_CRC
 	//	else if ( seed >= 5 ) // go towards mommy's goal
 	//	{
 	//		Coord3D destination = *me->getPosition();
