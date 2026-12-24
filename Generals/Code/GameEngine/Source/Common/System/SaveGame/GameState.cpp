@@ -833,7 +833,14 @@ AsciiString GameState::getSaveGamePathForRead(const AsciiString& filenameOrPath)
 //-------------------------------------------------------------------------------------------------
 Bool GameState::isInSaveDirectory(const AsciiString& path) const
 {
-	return FileSystem::isPathInDirectory(path, getSaveDirectory());
+	// TheSuperHackers @info Map paths are lowercased, while the save directory can contain uppercase letters.
+	AsciiString testPath = path;
+	AsciiString basePath = getSaveDirectory();
+
+	testPath.toLower();
+	basePath.toLower();
+
+	return FileSystem::isPathInDirectory(testPath, basePath);
 }
 
 // ------------------------------------------------------------------------------------------------
