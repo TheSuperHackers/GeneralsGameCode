@@ -39,6 +39,7 @@
 #include "SoundScene.h"
 #include "Utils.h"
 #include "sound3dhandle.h"
+#include <Utility/algorithm_adapter.h>
 
 
 ////////////////////////////////////////////////////////////////////////////////////////////////
@@ -379,7 +380,7 @@ Sound3DClass::Set_DropOff_Radius (float radius)
 	if (m_SoundHandle != nullptr) {
 		::AIL_set_3D_sample_distances (	m_SoundHandle->Get_H3DSAMPLE (),
 													m_DropOffRadius,
-													(m_MaxVolRadius > 1.0F) ? m_MaxVolRadius : 1.0F);
+													std::max(1.0F, m_MaxVolRadius));
 	}
 }
 
@@ -399,7 +400,7 @@ Sound3DClass::Set_Max_Vol_Radius (float radius)
 	if (m_SoundHandle != nullptr) {
 		::AIL_set_3D_sample_distances (	m_SoundHandle->Get_H3DSAMPLE (),
 													m_DropOffRadius,
-													(m_MaxVolRadius > 1.0F) ? m_MaxVolRadius : 1.0F);
+													std::max(1.0F, m_MaxVolRadius));
 	}
 }
 
@@ -447,7 +448,7 @@ Sound3DClass::Initialize_Miles_Handle ()
 		//
 		::AIL_set_3D_sample_distances (	m_SoundHandle->Get_H3DSAMPLE (),
 													m_DropOffRadius,
-													(m_MaxVolRadius > 1.0F) ? m_MaxVolRadius : 1.0F);
+													std::max(1.0F, m_MaxVolRadius));
 
 
 		//
