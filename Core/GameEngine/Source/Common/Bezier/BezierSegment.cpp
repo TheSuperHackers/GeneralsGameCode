@@ -106,7 +106,7 @@ void BezierSegment::evaluateBezSegmentAtT(Real tValue, Coord3D *outResult) const
 	Vector4 yCoords(m_controlPoints[0].y, m_controlPoints[1].y, m_controlPoints[2].y, m_controlPoints[3].y);
 	Vector4 zCoords(m_controlPoints[0].z, m_controlPoints[1].z, m_controlPoints[2].z, m_controlPoints[3].z);
 
-	const Vector4 tResult = Matrix4x4::Transform_Vector_Pairwise(s_bezBasisMatrix, tVec);
+	const Vector4 tResult = transformByBasisMatrix(tVec);
 
 	outResult->x = Vector4::Dot_Product(xCoords, tResult);
 	outResult->y = Vector4::Dot_Product(yCoords, tResult);

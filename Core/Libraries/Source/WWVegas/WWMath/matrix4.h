@@ -629,7 +629,8 @@ WWINLINE void	Matrix4x4::Transform_Vector(const Matrix4x4 & A,const Vector4 & in
 }
 
 // TheSuperHackers @info bobtista 23/12/2026 The order of additions matches D3DXVec4Transform and must not change,
-// because it affects the retail CRC.
+// because it affects the retail CRC. This takes a column vector like Transform_Vector. D3DXVec4Transform takes
+// a row vector. Both give the same result for a symmetric matrix such as the Bezier basis matrix.
 WWINLINE Vector4 Matrix4x4::Transform_Vector_Pairwise(const Matrix4x4 & A,const Vector4 & in)
 {
 	return Vector4(

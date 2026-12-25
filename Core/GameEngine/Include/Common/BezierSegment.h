@@ -30,6 +30,7 @@
 #pragma once
 
 #include "Common/STLTypedefs.h"
+#include "Lib/BaseDefines.h"
 #include "WWMath/matrix4.h"
 #include "WWMath/vector4.h"
 
@@ -40,6 +41,15 @@ class BezierSegment
 	protected:
 		static const Matrix4x4 s_bezBasisMatrix;
 		Coord3D m_controlPoints[4];
+
+		static Vector4 transformByBasisMatrix(const Vector4& v)
+		{
+#if USE_DETERMINISTIC_MATH
+			return s_bezBasisMatrix * v;
+#else
+			return Matrix4x4::Transform_Vector_Pairwise(s_bezBasisMatrix, v);
+#endif
+		}
 
 	public:	// Constructors
 		BezierSegment();

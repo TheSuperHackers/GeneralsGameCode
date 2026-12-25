@@ -62,9 +62,9 @@ void BezFwdIterator::start()
 	Vector4 pz(mBezSeg.m_controlPoints[0].z, mBezSeg.m_controlPoints[1].z, mBezSeg.m_controlPoints[2].z, mBezSeg.m_controlPoints[3].z);
 
 	Vector4 cVec[3];
-	cVec[0] = Matrix4x4::Transform_Vector_Pairwise(BezierSegment::s_bezBasisMatrix, px);
-	cVec[1] = Matrix4x4::Transform_Vector_Pairwise(BezierSegment::s_bezBasisMatrix, py);
-	cVec[2] = Matrix4x4::Transform_Vector_Pairwise(BezierSegment::s_bezBasisMatrix, pz);
+	cVec[0] = BezierSegment::transformByBasisMatrix(px);
+	cVec[1] = BezierSegment::transformByBasisMatrix(py);
+	cVec[2] = BezierSegment::transformByBasisMatrix(pz);
 
 	mCurrPoint = mBezSeg.m_controlPoints[0];
 
