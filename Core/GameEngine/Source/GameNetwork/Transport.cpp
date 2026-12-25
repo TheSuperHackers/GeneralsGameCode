@@ -85,6 +85,17 @@ Bool Transport::init( AsciiString ip, UnsignedShort port )
 
 Bool Transport::init( UnsignedInt ip, UnsignedShort port )
 {
+	// ------- Clear buffers --------
+	int i=0;
+	for (; i<MAX_MESSAGES; ++i)
+	{
+		m_outBuffer[i].length = 0;
+		m_inBuffer[i].length = 0;
+#if defined(RTS_DEBUG)
+		m_delayedInBuffer[i].message.length = 0;
+#endif
+	}
+
 	// ----- Initialize Winsock -----
 	if (!m_winsockInit)
 	{
@@ -101,17 +112,6 @@ Bool Transport::init( UnsignedInt ip, UnsignedShort port )
 			return false;
 		}
 		m_winsockInit = true;
-	}
-
-	// ------- Clear buffers --------
-	int i=0;
-	for (; i<MAX_MESSAGES; ++i)
-	{
-		m_outBuffer[i].length = 0;
-		m_inBuffer[i].length = 0;
-#if defined(RTS_DEBUG)
-		m_delayedInBuffer[i].message.length = 0;
-#endif
 	}
 
 	// ------- Bind our port --------
