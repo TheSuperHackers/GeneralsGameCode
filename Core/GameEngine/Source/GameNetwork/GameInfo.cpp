@@ -366,6 +366,33 @@ Int GameInfo::getNumNonObserverPlayers() const
 	return numPlayers;
 }
 
+Int SkirmishGameInfo::getNextNonObserverPlayer(Int start) const
+{
+	for (Int i = start; i < MAX_SLOTS; ++i)
+	{
+		const GameSlot* slot = getConstSlot(i);
+		if (slot && slot->isOccupied() && slot->getPlayerTemplate() != PLAYERTEMPLATE_OBSERVER)
+		{
+			return i;
+		}
+	}
+
+	return -1;
+}
+
+Int SkirmishGameInfo::getNextSelectablePlayer(Int start) const
+{
+	for (Int i = getNextNonObserverPlayer(start); i >= 0; i = getNextNonObserverPlayer(i + 1))
+	{
+		if (getConstSlot(i)->getStartPos() == -1)
+		{
+			return i;
+		}
+	}
+
+	return -1;
+}
+
 Int GameInfo::getMaxPlayers() const
 {
 	if (!TheMapCache)
@@ -1707,7 +1734,10 @@ void SkirmishGameInfo::xfer( Xfer *xfer )
 			m_slot[slot]->setTeamNumber(teamNumber);
 			m_slot[slot]->setColor(color);
 			m_slot[slot]->setStartPos(startPos);
-			m_slot[slot]->setPlayerTemplate(playerTemplate);
+
+			// Restore the observer marker so startup excludes observers when counting teams.
+			m_slot[slot]->setPlayerTemplate(
+				origPlayerTemplate == PLAYERTEMPLATE_OBSERVER ? origPlayerTemplate : playerTemplate);
 		}
 	}
 
