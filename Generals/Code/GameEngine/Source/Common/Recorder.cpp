@@ -481,13 +481,16 @@ void RecorderClass::updateRecord()
 				needFlush = FALSE;
 			}
 			m_fileName.clear();
+		} else {
+			if (m_file != nullptr) {
+				if ((msg->getType() > GameMessage::MSG_BEGIN_NETWORK_MESSAGES) &&
+						(msg->getType() < GameMessage::MSG_END_NETWORK_MESSAGES)) {
+					// Only write the important messages to the file.
+					writeToFile(msg);
+					needFlush = TRUE;
+				}
+			}
 		}
-		else if (m_file != nullptr && msg->isRecordableNetworkMessage())
-		{
-			writeToFile(msg);
-			needFlush = TRUE;
-		}
-
 		msg = msg->next();
 	}
 
