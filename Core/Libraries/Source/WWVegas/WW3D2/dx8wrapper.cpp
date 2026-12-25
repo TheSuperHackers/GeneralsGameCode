@@ -257,8 +257,45 @@ static bool Is_Texture_Format_Supported(WW3DFormat format, DWORD usage, D3DRESOU
 	return SUCCEEDED(DX8Wrapper::_Get_D3D8()->CheckDeviceFormat(caps.AdapterOrdinal,caps.DeviceType,mode.Format,usage,type,WW3DFormat_To_D3DFormat(format)));
 }
 
+static bool Get_Low_Bit_Depth_Texture_Format(WW3DFormat requested_format, WW3DFormat& format, DWORD usage, D3DRESOURCETYPE type)
+{
+	static const WW3DFormat opaque_formats[]={WW3D_FORMAT_R5G6B5,WW3D_FORMAT_A1R5G5B5,WW3D_FORMAT_A4R4G4B4,WW3D_FORMAT_UNKNOWN};
+	static const WW3DFormat alpha_formats[]={WW3D_FORMAT_A1R5G5B5,WW3D_FORMAT_A4R4G4B4,WW3D_FORMAT_X8R8G8B8,WW3D_FORMAT_R5G6B5,WW3D_FORMAT_UNKNOWN};
+	static const WW3DFormat alpha_only_formats[]={WW3D_FORMAT_A4R4G4B4,WW3D_FORMAT_A1R5G5B5,WW3D_FORMAT_UNKNOWN};
+
+	const WW3DFormat* candidate=alpha_formats;
+	switch (requested_format)
+	{
+	case WW3D_FORMAT_R8G8B8:
+	case WW3D_FORMAT_X8R8G8B8:
+	case WW3D_FORMAT_R5G6B5:
+	case WW3D_FORMAT_X1R5G5B5:
+	case WW3D_FORMAT_R3G3B2:
+	case WW3D_FORMAT_X4R4G4B4:
+	case WW3D_FORMAT_L8:
+		candidate=opaque_formats;
+		break;
+	case WW3D_FORMAT_A8:
+		candidate=alpha_only_formats;
+		break;
+	default:
+		break;
+	}
+
+	for (;*candidate!=WW3D_FORMAT_UNKNOWN;++candidate)
+	{
+		if (Is_Texture_Format_Supported(*candidate,usage,type))
+		{
+			format=*candidate;
+			return true;
+		}
+	}
+	return false;
+}
+
 static bool Get_Supported_Texture_Format(WW3DFormat& format, DWORD usage, D3DRESOURCETYPE type)
 {
+	const WW3DFormat requested_format=format;
 	while (!Is_Texture_Format_Supported(format,usage,type))
 	{
 		switch (format)
@@ -299,6 +336,8 @@ static bool Get_Supported_Texture_Format(WW3DFormat& format, DWORD usage, D3DRES
 		case WW3D_FORMAT_DXT5:
 			format=WW3D_FORMAT_A8R8G8B8;
 			break;
+		case WW3D_FORMAT_A8R8G8B8:
+			return Get_Low_Bit_Depth_Texture_Format(requested_format,format,usage,type);
 		default:
 			return false;
 		}
