@@ -35,6 +35,7 @@
 #include "WW3D2/vertmaterial.h"
 #include "Common/GameType.h"
 #include "Common/Snapshot.h"
+#include "W3DDevice/GameClient/W3DRiver.h"
 
 #define INVALID_WATER_HEIGHT 0.0f	///water height guaranteed to be below all terrain.
 
@@ -93,7 +94,7 @@ public:
   	virtual void	Set_Sort_Level(int level) override { m_sortLevel = level;}
 
 	///allocate W3D resources needed to render water
-	void renderWater();				///<draw the water surface (flat)
+	void renderWater(CameraClass *camera = nullptr);				///<draw the water surface (flat)
 	Int init(Real waterLevel, Real dx, Real dy, SceneClass *parentScene, WaterType type);
 	void reset();  ///< reset any resources we need to
 	void load();	///< load/setup any map dependent features
@@ -201,18 +202,16 @@ protected:
 	Int  m_gridCellsY;					///<number of cells along height
 
 	Real m_riverVOrigin;
-	TextureClass *m_riverTexture;
 	TextureClass *m_whiteTexture;		///< a texture containing only white used for null pixel shader stages.
 	TextureClass *m_waterNoiseTexture;
 	DWORD	m_waterPixelShader;		///<D3D handle to pixel shader.
-	DWORD	m_riverWaterPixelShader;		///<D3D handle to pixel shader.
 	DWORD	m_trapezoidWaterPixelShader;	///<handle to D3D vertex shader
 	TextureClass *m_waterSparklesTexture;
 	Real m_riverXOffset;
 	Real m_riverYOffset;
 	Bool m_drawingRiver;
 	Bool m_disableRiver;
-	TextureClass *m_riverAlphaEdge;
+	W3DRiver m_river;
 
 	TimeOfDay m_tod;	///<time of day setting for reflected cloud layer
 
@@ -233,7 +232,7 @@ protected:
 	};
 
 	Setting m_settings[ TIME_OF_DAY_COUNT ];	///< settings for each time of day
-	void drawRiverWater(PolygonTrigger *pTrig);
+	void drawRiverWater(PolygonTrigger *pTrig, CameraClass *camera);
 	void drawTrapezoidWater(Vector3 points[4]);
 	void loadSetting ( Setting *skySetting, TimeOfDay timeOfDay );	///<init sky/water settings from GDF
 	void renderSky();	///<draw the sky layer (clouds, stars, etc.)
@@ -247,7 +246,6 @@ protected:
 	Bool getClippedWaterPlane(CameraClass *cam, AABoxClass *box);
 
 	void setupFlatWaterShader();
-	void setupJbaWaterShader();
 	void cleanupJbaWaterShader();
 
 	//Methods used for GeForce3 specific water
