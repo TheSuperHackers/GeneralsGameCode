@@ -304,7 +304,7 @@ static void Get_Supported_Texture_Size(unsigned& size, unsigned max_size, bool p
 	{
 		size=std::bit_ceil(size);
 	}
-	size=MIN(size,max_size);
+	size=std::min(size,max_size);
 
 	switch (format)
 	{
@@ -351,7 +351,7 @@ static HRESULT Create_D3D_Texture(unsigned width, unsigned height, unsigned mip_
 	Get_Supported_Texture_Size(height,caps.MaxTextureHeight,pow2,format);
 	if (caps.TextureCaps&D3DPTEXTURECAPS_SQUAREONLY)
 	{
-		width=height=MAX(width,height);
+		width=height=std::max(width,height);
 	}
 	if (caps.MaxTextureAspectRatio!=0 && width!=0 && height!=0)
 	{
@@ -364,7 +364,7 @@ static HRESULT Create_D3D_Texture(unsigned width, unsigned height, unsigned mip_
 			width*=2;
 		}
 	}
-	mip_level_count=Get_Supported_Mip_Level_Count(mip_level_count,MAX(width,height),(caps.TextureCaps&D3DPTEXTURECAPS_MIPMAP)!=0);
+	mip_level_count=Get_Supported_Mip_Level_Count(mip_level_count,std::max(width,height),(caps.TextureCaps&D3DPTEXTURECAPS_MIPMAP)!=0);
 	return DX8Wrapper::_Get_D3D_Device8()->CreateTexture(width,height,mip_level_count,usage,WW3DFormat_To_D3DFormat(format),pool,texture);
 }
 
@@ -391,7 +391,7 @@ static HRESULT Create_D3D_Volume_Texture(unsigned width, unsigned height, unsign
 	Get_Supported_Texture_Size(width,caps.MaxVolumeExtent,pow2,format);
 	Get_Supported_Texture_Size(height,caps.MaxVolumeExtent,pow2,format);
 	Get_Supported_Texture_Size(depth,caps.MaxVolumeExtent,pow2,WW3D_FORMAT_UNKNOWN);
-	mip_level_count=Get_Supported_Mip_Level_Count(mip_level_count,MAX(MAX(width,height),depth),(caps.TextureCaps&D3DPTEXTURECAPS_MIPVOLUMEMAP)!=0);
+	mip_level_count=Get_Supported_Mip_Level_Count(mip_level_count,std::max(std::max(width,height),depth),(caps.TextureCaps&D3DPTEXTURECAPS_MIPVOLUMEMAP)!=0);
 	return DX8Wrapper::_Get_D3D_Device8()->CreateVolumeTexture(width,height,depth,mip_level_count,0,WW3DFormat_To_D3DFormat(format),pool,texture);
 }
 
