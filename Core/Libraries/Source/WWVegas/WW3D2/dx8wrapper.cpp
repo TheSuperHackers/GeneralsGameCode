@@ -264,6 +264,8 @@ static bool Get_Supported_Texture_Format(WW3DFormat& format, DWORD usage, D3DRES
 		switch (format)
 		{
 		case WW3D_FORMAT_R8G8B8:
+		case WW3D_FORMAT_R5G6B5:
+		case WW3D_FORMAT_L8:
 			format=WW3D_FORMAT_X8R8G8B8;
 			break;
 		case WW3D_FORMAT_X1R5G5B5:
@@ -276,6 +278,12 @@ static bool Get_Supported_Texture_Format(WW3DFormat& format, DWORD usage, D3DRES
 			break;
 		case WW3D_FORMAT_X8L8V8U8:
 			format=WW3D_FORMAT_L6V5U5;
+			break;
+		case WW3D_FORMAT_L6V5U5:
+			format=WW3D_FORMAT_U8V8;
+			break;
+		case WW3D_FORMAT_X8R8G8B8:
+			format=WW3D_FORMAT_A8R8G8B8;
 			break;
 		case WW3D_FORMAT_A1R5G5B5:
 		case WW3D_FORMAT_A4R4G4B4:
