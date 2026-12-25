@@ -59,6 +59,23 @@ GameMessage::GameMessage( GameMessage::Type type )
 	m_list = nullptr;
 }
 
+Bool GameMessage::isRecordableNetworkMessage() const
+{
+	if (m_type <= MSG_BEGIN_NETWORK_MESSAGES || m_type >= MSG_END_NETWORK_MESSAGES)
+	{
+		return false;
+	}
+
+	// Live observer controls still need selection and control group messages.
+	if (m_type >= MSG_CREATE_SELECTED_GROUP && m_type <= MSG_ADD_TEAM9 && TheGameLogic->isInSkirmishGame())
+	{
+		const Player* localPlayer = ThePlayerList->getLocalPlayer();
+		return m_playerIndex != localPlayer->getPlayerIndex() || !localPlayer->isPlayerObserver();
+	}
+
+	return true;
+}
+
 
 /**
  * Destructor

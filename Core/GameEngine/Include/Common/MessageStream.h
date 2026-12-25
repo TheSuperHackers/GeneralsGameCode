@@ -642,6 +642,8 @@ public:
 
 	Type getType() const { return m_type; }					///< Return the message type
 
+	Bool isRecordableNetworkMessage() const;
+
 	const char *getCommandAsString() const; ///< returns a string representation of the command type.
 	static const char *getCommandTypeAsString(GameMessage::Type t);
 
