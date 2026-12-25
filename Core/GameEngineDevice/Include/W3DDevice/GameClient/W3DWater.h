@@ -94,7 +94,7 @@ public:
   	virtual void	Set_Sort_Level(int level) override { m_sortLevel = level;}
 
 	///allocate W3D resources needed to render water
-	void renderWater();				///<draw the water surface (flat)
+	void renderWater(CameraClass *camera = nullptr);				///<draw the water surface (flat)
 	Int init(Real waterLevel, Real dx, Real dy, SceneClass *parentScene, WaterType type);
 	void reset();  ///< reset any resources we need to
 	void load();	///< load/setup any map dependent features
@@ -232,7 +232,7 @@ protected:
 	};
 
 	Setting m_settings[ TIME_OF_DAY_COUNT ];	///< settings for each time of day
-	void drawRiverWater(PolygonTrigger *pTrig);
+	void drawRiverWater(PolygonTrigger *pTrig, CameraClass *camera);
 	void drawTrapezoidWater(Vector3 points[4]);
 	void loadSetting ( Setting *skySetting, TimeOfDay timeOfDay );	///<init sky/water settings from GDF
 	void renderSky();	///<draw the sky layer (clouds, stars, etc.)
