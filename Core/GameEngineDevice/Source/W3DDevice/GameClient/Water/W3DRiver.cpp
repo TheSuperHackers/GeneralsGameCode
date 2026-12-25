@@ -20,7 +20,9 @@
 #include "W3DDevice/GameClient/HeightMap.h"
 #include "W3DDevice/GameClient/W3DShroud.h"
 #include "W3DDevice/GameClient/W3DShaderManager.h"
+#include "WWLib/simplevec.h"
 #include "WW3D2/assetmgr.h"
+#include "WW3D2/camera.h"
 #include "WW3D2/dx8wrapper.h"
 #include "WW3D2/dx8vertexbuffer.h"
 #include "WW3D2/dx8indexbuffer.h"
@@ -39,21 +41,248 @@
 
 static Bool wireframeForDebug = 0;
 
-static Int getRiverVertexDiffuse(W3DShroud* shroud, Real x, Real y, Real shadeR, Real shadeG, Real shadeB, Int diffuse)
+// TheSuperHackers @bugfix arcticdolphin 24/10/2026 Subdivide rivers for per-cell shroud sampling.
+struct RiverMeshVertex
+{
+	Real x, y;
+	Real weightB, weightC;
+	UnsignedShort sources[3];
+};
+
+struct RiverPolygon
+{
+	RiverMeshVertex vertices[12];
+	Int count;
+};
+
+struct RiverShroudGrid
+{
+	Real cellWidth, cellHeight;
+	Int cellsX, cellsY;
+
+	RiverShroudGrid(W3DShroud *shroud) : cellWidth(1), cellHeight(1), cellsX(0), cellsY(0)
+	{
+		if (shroud && shroud->getCellWidth() > 0 && shroud->getCellHeight() > 0 &&
+			shroud->getNumShroudCellsX() > 0 && shroud->getNumShroudCellsY() > 0)
+		{
+			cellWidth = shroud->getCellWidth();
+			cellHeight = shroud->getCellHeight();
+			cellsX = shroud->getNumShroudCellsX();
+			cellsY = shroud->getNumShroudCellsY();
+		}
+	}
+};
+
+static Int getRiverVertexDiffuse(W3DShroud *shroud, Real x, Real y, Real shadeR, Real shadeG, Real shadeB, Int diffuse)
 {
 	if (!shroud)
 		return diffuse;
 
-	Int cellX = (Int)(x / shroud->getCellWidth());
-	Int cellY = (Int)(y / shroud->getCellHeight());
-	W3DShroudLevel level = shroud->getShroudLevel(cellX, cellY);
-	Real shroudScale = (Real)level / 255.0f;
+	const Real shroudScale = shroud->sampleShroudLevel(x, y) / 255.0f;
 	return GameMakeColor(
 		(Int)(shadeR * shroudScale),
 		(Int)(shadeG * shroudScale),
 		(Int)(shadeB * shroudScale),
 		((diffuse >> 24) & 0xff) * shroudScale);
 }
+
+static Real getRiverCoordinate(const RiverMeshVertex &vertex, Int axis)
+{
+	if (axis == 0)
+		return vertex.x;
+	return vertex.y;
+}
+
+static void clipRiverPolygon(const RiverPolygon &input, RiverPolygon &output, Int axis, Real boundary, Bool keepGreater)
+{
+	output.count = 0;
+	if (input.count == 0)
+		return;
+
+	RiverMeshVertex previous = input.vertices[input.count - 1];
+	double previousDistance = (double)getRiverCoordinate(previous, axis) - boundary;
+	if (!keepGreater)
+		previousDistance = -previousDistance;
+	for (Int i = 0; i < input.count; ++i)
+	{
+		const RiverMeshVertex &current = input.vertices[i];
+		double distance = (double)getRiverCoordinate(current, axis) - boundary;
+		if (!keepGreater)
+			distance = -distance;
+		if ((distance < 0 && previousDistance > 0) || (distance > 0 && previousDistance < 0))
+		{
+			const double fraction = previousDistance / (previousDistance - distance);
+			RiverMeshVertex vertex = previous;
+			vertex.x += ((double)current.x - previous.x) * fraction;
+			vertex.y += ((double)current.y - previous.y) * fraction;
+			vertex.weightB += ((double)current.weightB - previous.weightB) * fraction;
+			vertex.weightC += ((double)current.weightC - previous.weightC) * fraction;
+			if (axis == 0)
+				vertex.x = boundary;
+			else
+				vertex.y = boundary;
+			output.vertices[output.count++] = vertex;
+		}
+		if (distance >= 0)
+			output.vertices[output.count++] = current;
+		previous = current;
+		previousDistance = distance;
+	}
+}
+
+class RiverTriangleBatch
+{
+public:
+	RiverTriangleBatch(const VertexFormatXYZNDUV2 *sources, W3DShroud *shroud, Real shadeR, Real shadeG, Real shadeB, Int diffuse) :
+		m_vertices(BATCH_VERTICES), m_count(0), m_sources(sources), m_shroud(shroud),
+		m_shadeR(shadeR), m_shadeG(shadeG), m_shadeB(shadeB), m_diffuse(diffuse) {}
+
+	void addVertex(const RiverMeshVertex &meshVertex)
+	{
+		if (m_count == BATCH_VERTICES)
+			flush();
+		const VertexFormatXYZNDUV2 &a = m_sources[meshVertex.sources[0]];
+		const VertexFormatXYZNDUV2 &b = m_sources[meshVertex.sources[1]];
+		const VertexFormatXYZNDUV2 &c = m_sources[meshVertex.sources[2]];
+		VertexFormatXYZNDUV2 vertex = a;
+		vertex.x = meshVertex.x;
+		vertex.y = meshVertex.y;
+		vertex.z = a.z + (b.z - a.z) * meshVertex.weightB + (c.z - a.z) * meshVertex.weightC;
+		vertex.u1 = a.u1 + (b.u1 - a.u1) * meshVertex.weightB + (c.u1 - a.u1) * meshVertex.weightC;
+		vertex.v1 = a.v1 + (b.v1 - a.v1) * meshVertex.weightB + (c.v1 - a.v1) * meshVertex.weightC;
+		vertex.u2 = a.u2 + (b.u2 - a.u2) * meshVertex.weightB + (c.u2 - a.u2) * meshVertex.weightC;
+		vertex.v2 = a.v2 + (b.v2 - a.v2) * meshVertex.weightB + (c.v2 - a.v2) * meshVertex.weightC;
+		// TheSuperHackers @bugfix afc-afc0 14/04/2026 Apply shroud per-vertex to avoid double-darkening
+		// at river borders.
+		vertex.diffuse = getRiverVertexDiffuse(m_shroud, vertex.x, vertex.y, m_shadeR, m_shadeG, m_shadeB, m_diffuse);
+		m_vertices[m_count++] = vertex;
+	}
+
+	void flush()
+	{
+		if (m_count == 0)
+			return;
+		DynamicIBAccessClass ibAccess(BUFFER_TYPE_DYNAMIC_DX8, m_count);
+		{
+			DynamicIBAccessClass::WriteLockClass lock(&ibAccess);
+			UnsignedShort *indices = lock.Get_Index_Array();
+			for (Int i = 0; i < m_count; ++i)
+				indices[i] = i;
+		}
+		DynamicVBAccessClass vbAccess(BUFFER_TYPE_DYNAMIC_DX8, dynamic_fvf_type, m_count);
+		{
+			DynamicVBAccessClass::WriteLockClass lock(&vbAccess);
+			memcpy(lock.Get_Formatted_Vertex_Array(), &m_vertices[0], m_count * sizeof(m_vertices[0]));
+		}
+		Renderer::Set_Index_Buffer(ibAccess, 0);
+		Renderer::Set_Vertex_Buffer(vbAccess);
+		Renderer::Draw_Triangles(0, m_count / 3, 0, m_count);
+		m_count = 0;
+	}
+
+private:
+	enum { BATCH_VERTICES = 4095 };
+	SimpleVecClass<VertexFormatXYZNDUV2> m_vertices;
+	Int m_count;
+	const VertexFormatXYZNDUV2 *m_sources;
+	W3DShroud *m_shroud;
+	Real m_shadeR, m_shadeG, m_shadeB;
+	Int m_diffuse;
+};
+
+class RiverMeshBuilder
+{
+public:
+	RiverMeshBuilder(const VertexFormatXYZNDUV2 *sources, const RiverShroudGrid &grid, RiverTriangleBatch &batch) :
+		m_sources(sources), m_grid(grid), m_batch(batch) {}
+
+	void addTriangle(Int a, Int b, Int c)
+	{
+		RiverPolygon polygon;
+		polygon.count = 3;
+		const Int indices[] = { a, b, c };
+		for (Int source = 0; source < 3; ++source)
+		{
+			RiverMeshVertex &vertex = polygon.vertices[source];
+			vertex.x = m_sources[indices[source]].x;
+			vertex.y = m_sources[indices[source]].y;
+			vertex.weightB = 0;
+			vertex.weightC = 0;
+			vertex.sources[0] = a;
+			vertex.sources[1] = b;
+			vertex.sources[2] = c;
+		}
+		polygon.vertices[1].weightB = 1;
+		polygon.vertices[2].weightC = 1;
+		if (m_grid.cellsX == 0 || m_grid.cellsY == 0)
+		{
+			addPolygon(polygon);
+			return;
+		}
+
+		// No subdivision beyond the uniform shroud border.
+		const Real boundaries[] =
+		{
+			-0.5f * m_grid.cellWidth, (m_grid.cellsX + 0.5f) * m_grid.cellWidth,
+			-0.5f * m_grid.cellHeight, (m_grid.cellsY + 0.5f) * m_grid.cellHeight
+		};
+		for (Int plane = 0; plane < 4; ++plane)
+		{
+			RiverPolygon inside, outside;
+			clipRiverPolygon(polygon, inside, plane / 2, boundaries[plane], plane % 2 == 0);
+			clipRiverPolygon(polygon, outside, plane / 2, boundaries[plane], plane % 2 != 0);
+			addPolygon(outside);
+			polygon = inside;
+		}
+		if (polygon.count < 3)
+			return;
+
+		Real minX = polygon.vertices[0].x, maxX = minX;
+		Real minY = polygon.vertices[0].y, maxY = minY;
+		for (Int i = 1; i < polygon.count; ++i)
+		{
+			minX = std::min(minX, polygon.vertices[i].x);
+			maxX = std::max(maxX, polygon.vertices[i].x);
+			minY = std::min(minY, polygon.vertices[i].y);
+			maxY = std::max(maxY, polygon.vertices[i].y);
+		}
+		// Cell edges sit on the shroud texel centers, half a cell past the cell index.
+		const Int firstColumn = std::max(-1, (Int)floor(minX / m_grid.cellWidth - 0.5f));
+		const Int lastColumn = std::min(m_grid.cellsX - 1, (Int)floor(maxX / m_grid.cellWidth - 0.5f));
+		const Int firstRow = std::max(-1, (Int)floor(minY / m_grid.cellHeight - 0.5f));
+		const Int lastRow = std::min(m_grid.cellsY - 1, (Int)floor(maxY / m_grid.cellHeight - 0.5f));
+		for (Int row = firstRow; row <= lastRow; ++row)
+		{
+			RiverPolygon lower, strip;
+			clipRiverPolygon(polygon, lower, 1, (row + 0.5f) * m_grid.cellHeight, true);
+			clipRiverPolygon(lower, strip, 1, (row + 1.5f) * m_grid.cellHeight, false);
+			if (strip.count < 3)
+				continue;
+			for (Int column = firstColumn; column <= lastColumn; ++column)
+			{
+				RiverPolygon left, cell;
+				clipRiverPolygon(strip, left, 0, (column + 0.5f) * m_grid.cellWidth, true);
+				clipRiverPolygon(left, cell, 0, (column + 1.5f) * m_grid.cellWidth, false);
+				addPolygon(cell);
+			}
+		}
+	}
+
+private:
+	void addPolygon(const RiverPolygon &polygon)
+	{
+		for (Int i = 1; i + 1 < polygon.count; ++i)
+		{
+			m_batch.addVertex(polygon.vertices[0]);
+			m_batch.addVertex(polygon.vertices[i]);
+			m_batch.addVertex(polygon.vertices[i + 1]);
+		}
+	}
+
+	const VertexFormatXYZNDUV2 *m_sources;
+	RiverShroudGrid m_grid;
+	RiverTriangleBatch &m_batch;
+};
 
 W3DRiver::W3DRiver() :
 	m_texture(nullptr),
@@ -200,37 +429,28 @@ void W3DRiver::setupShader(const RenderSettings& settings) const
 	}
 }
 
-Bool W3DRiver::draw(PolygonTrigger* pTrig, const RenderSettings& settings) const
+Bool W3DRiver::draw(PolygonTrigger* pTrig, const RenderSettings& settings, CameraClass* camera) const
 {
 	IDirect3DDevice8 *device = DX8Wrapper::_Get_D3D_Device8();
-	Int rectangleCount = pTrig->getNumPoints() / 2;
-	rectangleCount--;
-
-	//allocate 2 triangles per side with 3 indices per triangle
-	const Int indexCount = (rectangleCount + 1) * 2 * 3;
-	// TheSuperHackers @bugfix arcticdolphin 12/10/2026 Skip rivers that do not fit the 16 bit dynamic buffers.
-	DEBUG_ASSERTCRASH(indexCount <= DynamicIBAccessClass::MAX_INDEX_COUNT, ("River has too many points to draw"));
-	if (indexCount > DynamicIBAccessClass::MAX_INDEX_COUNT)
+	const Int pointCount = pTrig->getNumPoints();
+	const Int maxRiverPoints = (DynamicIBAccessClass::MAX_INDEX_COUNT / 6) * 2 + 1;
+	// TheSuperHackers @bugfix arcticdolphin 12/10/2026 Preserve the original 16 bit dynamic-buffer source-point limit.
+	DEBUG_ASSERTCRASH(pointCount <= maxRiverPoints, ("River has too many points to draw"));
+	if (pointCount < 4 || pointCount > maxRiverPoints)
 		return false;
+	const Int rectangleCount = pointCount / 2 - 1;
 
-	DynamicIBAccessClass ib_access(BUFFER_TYPE_DYNAMIC_DX8, indexCount);
+	if (camera)
 	{
-		DynamicIBAccessClass::WriteLockClass lockib(&ib_access);
-		UnsignedShort* curIb = lockib.Get_Index_Array();
-		for (Int i = 0; i < rectangleCount; i++)
+		MinMaxAABoxClass bounds;
+		bounds.Init_Empty();
+		for (Int point = 0; point < pointCount; ++point)
 		{
-			//triangle 1
-			curIb[0] = i * 2;
-			curIb[1] = i * 2 + 1;
-			curIb[2] = i * 2 + 3;
-
-			//triangle 2
-			curIb[3] = i * 2;
-			curIb[4] = i * 2 + 3;
-			curIb[5] = i * 2 + 2;
-
-			curIb += 6; //skip the 6 indices we just added.
+			const ICoord3D* position = pTrig->getPoint(point);
+			bounds.Add_Point(Vector3(position->x, position->y, position->z));
 		}
+		if (camera->Cull_Box(AABoxClass(bounds)))
+			return true;
 	}
 
 	Real shadeR = TheWaterTransparency->m_standingWaterColor.red;
@@ -309,17 +529,13 @@ Bool W3DRiver::draw(PolygonTrigger* pTrig, const RenderSettings& settings) const
 #define HEIGHT_TO_USE (0.5f)
 	if (innerNdx >= pTrig->getNumPoints() - 1)
 		return true;
+	W3DShroud* shroud = TheTerrainRenderObject ? TheTerrainRenderObject->getShroud() : nullptr;
 	//allocate 2 vertices per side
-	DynamicVBAccessClass vb_access(BUFFER_TYPE_DYNAMIC_DX8, dynamic_fvf_type, (rectangleCount + 1) * 2);
+	SimpleVecClass<VertexFormatXYZNDUV2> vertices((rectangleCount + 1) * 2);
 	{
-		DynamicVBAccessClass::WriteLockClass lock(&vb_access);
-		VertexFormatXYZNDUV2* vb = lock.Get_Formatted_Vertex_Array();
+		VertexFormatXYZNDUV2* vb = &vertices[0];
 
 		Real constA = 3 * settings.phase;
-
-		// TheSuperHackers @bugfix afc-afc0 14/04/2026 Apply shroud per-vertex to avoid double-darkening
-		// at river borders.
-		W3DShroud* shroud = TheTerrainRenderObject ? TheTerrainRenderObject->getShroud() : nullptr;
 
 		for (i = 0; i < (pTrig->getNumPoints() / 2); i++)
 		{
@@ -338,7 +554,7 @@ Bool W3DRiver::draw(PolygonTrigger* pTrig, const RenderSettings& settings) const
 
 			vb->z = innerPt.z;
 
-			vb->diffuse = getRiverVertexDiffuse(shroud, x, y, shadeR, shadeG, shadeB, diffuse);
+			vb->diffuse = diffuse;
 
 			Real wobbleConst = -settings.phase + vScale * (Real)i + WWMath::Fast_Sin(2 * PI * (vScale * (Real)i) - constA) / 22.0f;
 			vb->v1 = wobbleConst;
@@ -357,7 +573,7 @@ Bool W3DRiver::draw(PolygonTrigger* pTrig, const RenderSettings& settings) const
 			vb->y = y;
 			vb->z = outerPt.z;
 
-			vb->diffuse = getRiverVertexDiffuse(shroud, x, y, shadeR, shadeG, shadeB, diffuse);
+			vb->diffuse = diffuse;
 			vb->v1 = wobbleConst;
 			vb->u1 = 0;
 			vb->v2 = wobbleConst;
@@ -372,8 +588,6 @@ Bool W3DRiver::draw(PolygonTrigger* pTrig, const RenderSettings& settings) const
 	Matrix3D tm(1);
 
 	Renderer::Set_Transform(RenderTransform_World, tm); //position the water surface
-	Renderer::Set_Index_Buffer(ib_access, 0);
-	Renderer::Set_Vertex_Buffer(vb_access);
 	Renderer::Set_Texture(0, m_texture); //set to blue
 
 	setupShader(settings);
@@ -391,7 +605,25 @@ Bool W3DRiver::draw(PolygonTrigger* pTrig, const RenderSettings& settings) const
 	device->SetRenderState(D3DRS_CULLMODE, D3DCULL_NONE);
 
 	if (wireframeForDebug) { Renderer::Set_Fill_Mode(RenderFillMode_Wireframe); }
-	Renderer::Draw_Triangles(0, rectangleCount * 2, 0, (rectangleCount + 1) * 2);
+	const RiverShroudGrid grid(shroud);
+	RiverTriangleBatch batch(&vertices[0], shroud, shadeR, shadeG, shadeB, diffuse);
+	RiverMeshBuilder builder(&vertices[0], grid, batch);
+	for (i = 0; i < rectangleCount; ++i)
+	{
+		const Int first = i * 2;
+		if (camera)
+		{
+			MinMaxAABoxClass bounds;
+			bounds.Init_Empty();
+			for (Int corner = first; corner < first + 4; ++corner)
+				bounds.Add_Point(Vector3(vertices[corner].x, vertices[corner].y, vertices[corner].z));
+			if (camera->Cull_Box(AABoxClass(bounds)))
+				continue;
+		}
+		builder.addTriangle(first, first + 1, first + 3);
+		builder.addTriangle(first, first + 3, first + 2);
+	}
+	batch.flush();
 	if (wireframeForDebug) { Renderer::Set_Fill_Mode(RenderFillMode_Solid); }
 
 	if (m_pixelShader)

@@ -1232,7 +1232,7 @@ void WaterRenderObjClass::Render(RenderInfoClass & rinfo)
 		case WATER_TYPE_1_FB_REFLECTION:
 		case WATER_TYPE_3_GRIDMESH:
 			//Draw the water surface as a bunch of alpha blended tiles covering areas where water is visible
-			renderWater();
+			renderWater(&rinfo.Camera);
 			if (!m_drawingRiver || m_disableRiver) {
 				renderWaterMesh();	//Draw water surface as 3D deforming mesh if it's enabled on this map.
 			}
@@ -1521,13 +1521,13 @@ void WaterRenderObjClass::drawSea(RenderInfoClass & rinfo)
 //-------------------------------------------------------------------------------------------------
 /** Renders (draws) the water surface.*/
 //-------------------------------------------------------------------------------------------------
-void WaterRenderObjClass::renderWater()
+void WaterRenderObjClass::renderWater(CameraClass *camera)
 {
 	for (PolygonTrigger *pTrig=PolygonTrigger::getFirstPolygonTrigger(); pTrig; pTrig = pTrig->getNext()) {
 		if (pTrig->isWaterArea()) {
 			if (pTrig->getNumPoints()>2) {
 				if (pTrig->isRiver()) {
-					drawRiverWater(pTrig);
+					drawRiverWater(pTrig, camera);
 					continue;
 				}
 				Int k;
@@ -2217,7 +2217,7 @@ Real WaterRenderObjClass::getWaterHeight(Real x, Real y)
 //-------------------------------------------------------------------------------------------------
 //Draw a many sided river polygon.
 //-------------------------------------------------------------------------------------------------
-void WaterRenderObjClass::drawRiverWater(PolygonTrigger *pTrig)
+void WaterRenderObjClass::drawRiverWater(PolygonTrigger *pTrig, CameraClass *camera)
 {
 	Renderer::Invalidate_Cached_Render_States();
 	if (m_disableRiver)
@@ -2228,7 +2228,7 @@ void WaterRenderObjClass::drawRiverWater(PolygonTrigger *pTrig)
 	settings.sparkles = m_waterSparklesTexture;
 	settings.phase = m_riverVOrigin;
 	settings.waterDiffuse = m_settings[m_tod].waterDiffuse;
-	if (m_river.draw(pTrig, settings))
+	if (m_river.draw(pTrig, settings, camera))
 		m_drawingRiver = true;
 }
 
