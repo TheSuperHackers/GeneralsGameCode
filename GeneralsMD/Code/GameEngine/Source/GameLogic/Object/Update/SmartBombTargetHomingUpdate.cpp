@@ -35,6 +35,8 @@
 #include "GameLogic/Object.h"
 #include "GameLogic/Module/SmartBombTargetHomingUpdate.h"
 
+#include <Utility/algorithm_adapter.h>
+
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 SmartBombTargetHomingUpdate::SmartBombTargetHomingUpdate( Thing *thing, const ModuleData* moduleData ) : UpdateModule( thing, moduleData )
@@ -96,7 +98,7 @@ UpdateSleepTime SmartBombTargetHomingUpdate::update()
   Coord3D pos;
   pos.zero();
 
-  Real statusCoeff = MAX( 0.0f, MIN( 1.0f, d->m_courseCorrectionScalar));
+  Real statusCoeff = std::max(std::min(d->m_courseCorrectionScalar, 1.0f), 0.0f);
   Real targetCoeff = 1.0f - statusCoeff;
 
 

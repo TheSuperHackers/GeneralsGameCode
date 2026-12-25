@@ -30,6 +30,7 @@
 #include "W3DDevice/GameClient/HeightMap.h"
 #include "Common/FileSystem.h"
 #include "GameClient/TerrainRoads.h"
+#include <Utility/stringex.h>
 
 #include <list>
 
@@ -391,7 +392,7 @@ void RoadOptions::addRoad(char *pPath, Int terrainNdx, HTREEITEM parent)
 	}
 
 #ifdef LOAD_TEST_ASSETS
-	if (!doAdd && !strncmp(TEST_STRING, pPath, strlen(TEST_STRING))) {
+	if (!doAdd && startsWith(pPath, TEST_STRING)) {
 		parent = findOrAdd(parent, TEST_STRING);
 		strlcpy(buffer, pPath + strlen(TEST_STRING) + 1, ARRAY_SIZE(buffer));
 		doAdd = true;

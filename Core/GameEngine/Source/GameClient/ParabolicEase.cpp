@@ -25,24 +25,8 @@
 // ============================================================================
 #include "PreRTS.h"	// This must go first in EVERY cpp file in the GameEngine
 #include "GameClient/ParabolicEase.h"
-// ============================================================================
-// ============================================================================
-namespace {
-// ============================================================================
-template <typename TYPE>
-inline TYPE
-clamp(TYPE val, TYPE min = TYPE(0), TYPE max = TYPE(1))
-{
-	if (val < min) {
-		val = min;
-	} else if (val > max) {
-		val = max;
-	}
-	return val;
-}
 
-// ============================================================================
-} // namespace
+#include <Utility/algorithm_adapter.h>
 // ============================================================================
 void
 ParabolicEase::setEaseTimes(Real easeInTime, Real easeOutTime)
@@ -50,13 +34,13 @@ ParabolicEase::setEaseTimes(Real easeInTime, Real easeOutTime)
 	m_in = easeInTime;
 	if (m_in < 0.0f || m_in > 1.0f) {
 		DEBUG_CRASH(("Ease-in out of range (in = %g)", m_in));
-		m_in = clamp(m_in);
+		m_in = std::clamp(m_in, 0.0f, 1.0f);
 	}
 
 	m_out = 1.0f - easeOutTime;
 	if (m_out < 0.0f || m_out > 1.0f) {
 		DEBUG_CRASH(("Ease-out out of range (out = %g)", m_out));
-		m_out = clamp(m_out);
+		m_out = std::clamp(m_out, 0.0f, 1.0f);
 	}
 
 	if (m_in > m_out) {
@@ -71,7 +55,7 @@ ParabolicEase::operator ()(Real param) const
 {
 	if (param < 0.0f || param > 1.0f) {
 		DEBUG_CRASH(("Ease-in/ease-out parameter out of range (param = %g)", param));
-		param = clamp(param);
+		param = std::clamp(param, 0.0f, 1.0f);
 	}
 #if 0
 	const Real v0 = 2.0f/(1.0f + out - in);

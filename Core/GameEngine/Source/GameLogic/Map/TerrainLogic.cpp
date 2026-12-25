@@ -2939,7 +2939,7 @@ void TerrainLogic::createCraterInTerrain(Object *obj)
 
         Real displacementAmount = radius * (1.0f - distance / radius );
 
-        Int targetHeight = MAX( 1, TheTerrainVisual->getRawMapHeight( &gridPos ) - displacementAmount );
+        Int targetHeight = std::max(TheTerrainVisual->getRawMapHeight( &gridPos ) - displacementAmount, 1.0f);
 
 				TheTerrainVisual->setRawMapHeight( &gridPos, targetHeight );
 			}

@@ -255,10 +255,11 @@ VideoStreamInterface*	BinkVideoPlayer::open( AsciiString movieTitle )
 	if (pVideo) {
 		DEBUG_LOG(("BinkVideoPlayer::createStream() - About to open bink file"));
 
-		if (TheGlobalData->m_modDir.isNotEmpty())
+		const std::vector<AsciiString>& modDirs = TheGlobalData->m_modDirs;
+		for (std::vector<AsciiString>::const_iterator it = modDirs.begin(); it != modDirs.end(); ++it)
 		{
 			char filePath[ _MAX_PATH ];
-			snprintf( filePath, ARRAY_SIZE(filePath), "%s%s\\%s.%s", TheGlobalData->m_modDir.str(), VIDEO_PATH, pVideo->m_filename.str(), VIDEO_EXT );
+			snprintf( filePath, ARRAY_SIZE(filePath), "%s%s\\%s.%s", it->str(), VIDEO_PATH, pVideo->m_filename.str(), VIDEO_EXT );
 			HBINK handle = BinkOpen(filePath , BINKPRELOADALL );
 			DEBUG_ASSERTLOG(!handle, ("opened bink file %s", filePath));
 			if (handle)

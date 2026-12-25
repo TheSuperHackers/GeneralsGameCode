@@ -40,6 +40,9 @@
 #include "WWMath/vector2i.h"
 #include "colorspace.h"
 #include <d3dx8.h>
+#include <Utility/algorithm_adapter.h>
+
+#include <Utility/algorithm_adapter.h>
 
 void Convert_Pixel(Vector3 &rgb, const SurfaceClass::SurfaceDescription &sd, const unsigned char * pixel)
 {
@@ -461,10 +464,10 @@ void SurfaceClass::FindBB(Vector2i *min,Vector2i*max)
 			unsigned char myalpha=alpha[size-1];
 			myalpha=(myalpha>>(8-alphabits)) & mask;
 			if (myalpha) {
-				realmin.I = MIN(realmin.I, x);
-				realmax.I = MAX(realmax.I, x);
-				realmin.J = MIN(realmin.J, y);
-				realmax.J = MAX(realmax.J, y);
+				realmin.I = std::min(x, realmin.I);
+				realmax.I = std::max(x, realmax.I);
+				realmin.J = std::min(y, realmin.J);
+				realmax.J = std::max(y, realmax.J);
 			}
 		}
 	}
@@ -685,9 +688,9 @@ void SurfaceClass::Hue_Shift(const Vector3 &hsv_shift)
 		{
 			Convert_Pixel(rgb,sd,&bits[x*size]);
 			Recolor(rgb,hsv_shift);
-			rgb.X=clamp(0.0f,rgb.X,1.0f);
-			rgb.Y=clamp(0.0f,rgb.Y,1.0f);
-			rgb.Z=clamp(0.0f,rgb.Z,1.0f);
+			rgb.X=std::clamp(rgb.X,0.0f,1.0f);
+			rgb.Y=std::clamp(rgb.Y,0.0f,1.0f);
+			rgb.Z=std::clamp(rgb.Z,0.0f,1.0f);
 			Convert_Pixel(&bits[x*size],sd,rgb);
 		}
 		bits+=pitch;

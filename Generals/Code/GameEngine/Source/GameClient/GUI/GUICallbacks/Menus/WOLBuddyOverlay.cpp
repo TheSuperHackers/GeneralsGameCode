@@ -954,32 +954,9 @@ WindowMsgHandledType WOLBuddyOverlaySystem( GameWindow *window, UnsignedInt msg,
 				}
 				else if (controlID == buttonAddBuddyID)
 				{
-					/*
-					UnicodeString uName = GadgetTextEntryGetText(textEntry);
-					AsciiString aName;
-					aName.translate(uName);
-					if (!aName.isEmpty())
-					{
-						TheWOLBuddyList->requestBuddyAdd(aName);
-					}
-					GadgetTextEntrySetText(textEntry, UnicodeString::TheEmptyString);
-					*/
 				}
 				else if (controlID == buttonDeleteBuddyID)
 				{
-					/*
-					int selected;
-					AsciiString selectedName = AsciiString::TheEmptyString;
-
-					GadgetListBoxGetSelected(listbox, &selected);
-					if (selected >= 0)
-						selectedName = TheNameKeyGenerator->keyToName((NameKeyType)(int)GadgetListBoxGetItemData(listbox, selected));
-
-					if (!selectedName.isEmpty())
-					{
-						TheWOLBuddyList->requestBuddyDelete(selectedName);
-					}
-					*/
 				}
 				break;
 			}

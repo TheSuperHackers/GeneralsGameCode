@@ -401,7 +401,7 @@ WindowMsgHandledType GadgetHorizontalSliderSystem( GameWindow *window, UnsignedI
 
 			// Translate to window coords
 			newPos = (Int)((newPos - s->minVal) * s->numTicks);
-			newPos = clamp(0, newPos, (Int)((s->maxVal - s->minVal) * s->numTicks));
+			newPos = clampLowFirst(newPos, 0, (Int)((s->maxVal - s->minVal) * s->numTicks));
 
 			child->winSetPosition( newPos , HORIZONTAL_SLIDER_THUMB_POSITION );
 			break;

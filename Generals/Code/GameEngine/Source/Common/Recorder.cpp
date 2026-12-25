@@ -1263,57 +1263,51 @@ Bool RecorderClass::playbackFile(AsciiString filename)
 /**
  * Read a unicode string from the current file position. The string is assumed to be 0-terminated.
  */
-UnicodeString RecorderClass::readUnicodeString() {
-	WideChar str[1024] = L"";
-	Int index = 0;
+UnicodeString RecorderClass::readUnicodeString()
+{
+	WideChar str[1025];
+	size_t i = 0;
 
-	Int c = m_file->readWideChar();
-	if (c == EOF) {
-		str[index] = 0;
-	}
-	str[index] = c;
+	while (true)
+	{
+		const Int c = m_file->readWideChar();
+		if (c == 0 || c == WEOF || i >= ARRAY_SIZE(str) - 1)
+		{
+			// null-terminate for debug assertions in the string constructor
+			str[i] = 0;
 
-	while (index < 1024 && str[index] != 0) {
-		++index;
-		Int c = m_file->readWideChar();
-		if (c == EOF) {
-			str[index] = 0;
 			break;
 		}
-		str[index] = c;
-	}
-	str[1023] = L'\0';
 
-	UnicodeString retval(str);
-	return retval;
+		str[i++] = static_cast<WideChar>(c);
+	}
+
+	return UnicodeString(str, i);
 }
 
 /**
  * Read an ascii string from the current file position. The string is assumed to be 0-terminated.
  */
-AsciiString RecorderClass::readAsciiString() {
-	char str[1024] = "";
-	Int index = 0;
+AsciiString RecorderClass::readAsciiString()
+{
+	Char str[1025];
+	size_t i = 0;
 
-	Int c =	m_file->readChar();
-	if (c == EOF) {
-		str[index] = 0;
-	}
-	str[index] = c;
+	while (true)
+	{
+		const Int c = m_file->readChar();
+		if (c == 0 || c == EOF || i >= ARRAY_SIZE(str) - 1)
+		{
+			// null-terminate for debug assertions in the string constructor
+			str[i] = 0;
 
-	while (index < 1024 && str[index] != 0) {
-		++index;
-		Int c = m_file->readChar();
-		if (c == EOF) {
-			str[index] = 0;
 			break;
 		}
-		str[index] = c;
-	}
-	str[1023] = '\0';
 
-	AsciiString retval(str);
-	return retval;
+		str[i++] = static_cast<Char>(c);
+	}
+
+	return AsciiString(str, i);
 }
 
 /**

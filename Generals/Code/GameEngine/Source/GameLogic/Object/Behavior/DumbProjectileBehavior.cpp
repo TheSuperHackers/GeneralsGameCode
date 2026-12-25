@@ -192,7 +192,7 @@ static Bool calcTrajectory(
 	{
 		Real t = horizDist / velocity;
 		Real vz = (dz/t + 0.5f*gravity*t);
-		Real sineOfAngle = clamp(-1.0f, vz / velocity, 1.0f);
+		Real sineOfAngle = std::clamp(vz / velocity, -1.0f, 1.0f);
 		theta = ASin(sineOfAngle)*0.5f;
 	}
 
@@ -234,8 +234,8 @@ static Bool calcTrajectory(
 		Real t0 = (horizDist / (velocity * cosPitches[0]));
 		Real t1 = (horizDist / (velocity * cosPitches[1]));
 
-		t0 = MAX(0,t0);
-		t1 = MAX(0,t1);
+		t0 = std::max(t0, 0.0f);
+		t1 = std::max(t1, 0.0f);
 
 
 		DEBUG_ASSERTCRASH(t0>=0&&t1>=0,("neg time"));

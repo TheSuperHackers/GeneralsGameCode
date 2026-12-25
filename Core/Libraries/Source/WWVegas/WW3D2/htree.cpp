@@ -46,6 +46,8 @@
 #include "motchan.h"
 #include "ww3d.h"
 
+#include <Utility/algorithm_adapter.h>
+
 HTreeClass::HTreeClass() :
 	NumPivots(0),
 	Pivot(nullptr),
@@ -570,7 +572,7 @@ void HTreeClass::Blend_Update
 	Pivot[0].Transform = root;
 	Pivot[0].IsVisible = true;
 
-	int num_anim_pivots = MIN( motion0->Get_Num_Pivots (), motion1->Get_Num_Pivots () );
+	int num_anim_pivots = std::min(motion1->Get_Num_Pivots (), motion0->Get_Num_Pivots ());
 
 	for (int piv_idx=1; piv_idx < NumPivots; piv_idx++) {
 
@@ -628,7 +630,7 @@ void HTreeClass::Combo_Update
 
 	int num_anim_pivots = 100000;
 	for ( int anim_num = 0; anim_num < anim->Get_Num_Anims(); anim_num++ ) {
-		num_anim_pivots = MIN( num_anim_pivots, anim->Peek_Motion( anim_num )->Get_Num_Pivots() );
+		num_anim_pivots = std::min(anim->Peek_Motion( anim_num )->Get_Num_Pivots(), num_anim_pivots);
 	}
 	if ( num_anim_pivots == 100000 ) {
 		num_anim_pivots = 0;

@@ -39,6 +39,8 @@
 #include "always.h"
 #include <assert.h>
 
+#include <Utility/algorithm_adapter.h>
+
 
 #if (_MSC_VER >= 1200)
 #pragma warning (push)
@@ -371,8 +373,8 @@ inline bool SimpleDynVecClass<T>::Grow(int new_size_hint)
 	** Vector should grow to 25% bigger, grow at least 4 elements,
 	** and grow at least up to the user's new_size_hint
 	*/
-	int new_size = MAX(Length() + Length()/4,Length() + 4);
-	new_size = MAX(new_size,new_size_hint);
+	int new_size = std::max(Length() + 4, Length() + Length()/4);
+	new_size = std::max(new_size_hint, new_size);
 
 	return Resize(new_size);
 }

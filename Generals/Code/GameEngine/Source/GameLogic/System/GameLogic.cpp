@@ -1117,22 +1117,11 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 		for (Int i=0; i<MAX_SLOTS; ++i)
 		{
 			GameSlot *slot = TheGameInfo->getSlot(i);
-			if (!loadingSaveGame) {
-				if (slot->hasSavedOriginalSetup())
-				{
-					DEBUG_ASSERTCRASH(m_gameMode == GAME_SKIRMISH, ("Expected GAME_SKIRMISH but got %s", toString(m_gameMode)));
-
-					// TheSuperHackers @fix Caball009 19/03/2026 Random color, position and faction are based on the logical seed. For improved determinism,
-					// restarted games now set the original values so that the games start with the exact same logical seed values as the first time.
-					slot->setColor(slot->getOriginalColor());
-					slot->setStartPos(slot->getOriginalStartPos());
-					slot->setPlayerTemplate(slot->getOriginalPlayerTemplate());
-				}
-				else
-				{
-					slot->saveOriginalSetup();
-				}
+			if (!loadingSaveGame && !slot->hasSavedOriginalSetup())
+			{
+				slot->saveOriginalSetup();
 			}
+
 			if (slot->isAI())
 			{
 				isSkirmishOrSkirmishReplay = TRUE;
@@ -3216,6 +3205,33 @@ void GameLogic::update()
 	TheGameClient->setFrame(now);
 
 	PROFILER_PLOT("LogicFrame", static_cast<int64_t>(now));
+
+#if defined(RTS_DEBUG)
+	// Save before scripts and object updates so loading does not repeat part of a frame.
+	if (TheGlobalData->m_saveAtFrame > 0 && m_frame >= static_cast<UnsignedInt>(TheGlobalData->m_saveAtFrame)
+		&& isInInteractiveGame())
+	{
+		if (isInMultiplayerGame() || isInReplayGame())
+		{
+			DEBUG_LOG(("Command line save is not supported in multiplayer or replay games"));
+			TheWritableGlobalData->m_saveAtFrame = 0;
+			TheGameEngine->setExitCode(1);
+			TheGameEngine->setQuitting(TRUE);
+			return;
+		}
+
+		if (TheInGameUI->getInputEnabled())
+		{
+			const AsciiString &saveName = TheGlobalData->m_saveToFile;
+			const SaveResult saveResult = TheGameState->saveGame(saveName, UnicodeString(L"Command line save"), SAVE_FILE_TYPE_NORMAL);
+			DEBUG_LOG(("Command line save to '%s' at frame %d returned %d", saveName.str(), m_frame, (Int)saveResult.saveCode));
+			TheWritableGlobalData->m_saveAtFrame = 0;
+			TheGameEngine->setExitCode(saveResult.saveCode == SC_OK ? 0 : 1);
+			TheGameEngine->setQuitting(TRUE);
+			return;
+		}
+	}
+#endif
 
 	// update (execute) scripts
 	{

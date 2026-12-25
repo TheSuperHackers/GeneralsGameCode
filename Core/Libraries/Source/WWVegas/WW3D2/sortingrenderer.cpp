@@ -362,7 +362,7 @@ static bool Same_Render_State(const RenderStateStruct& a, const RenderStateStruc
 		return false;
 	}
 
-	for (int i = 0; i < DX8Wrapper::Get_Current_Caps()->Get_Max_Textures_Per_Pass(); ++i)
+	for (int i = 0; i < Renderer::Get_Max_Textures_Per_Pass(); ++i)
 	{
 		if (a.Textures[i] != b.Textures[i])
 		{

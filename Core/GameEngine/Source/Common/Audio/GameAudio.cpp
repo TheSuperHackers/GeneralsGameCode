@@ -69,6 +69,9 @@
 #include "GameLogic/TerrainLogic.h"
 
 #include "WWMath/matrix3d.h"
+#include <Utility/algorithm_adapter.h>
+
+#include <Utility/algorithm_adapter.h>
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
@@ -317,7 +320,7 @@ void AudioManager::update()
 		Real zScale = desiredHeightRel / groundToCameraVector.z;
 
 		//Use the smallest of the two scale calculations
-		bestScaleFactor = MIN( maxPercentage, zScale );
+		bestScaleFactor = std::min(zScale, maxPercentage);
 	}
 
 	//Now apply the best scalar to the ground-to-camera vector.
@@ -780,7 +783,7 @@ Real AudioManager::getVolume( AudioAffect whichToGet )
 //-------------------------------------------------------------------------------------------------
 void AudioManager::set3DVolumeAdjustment( Real volumeAdjustment )
 {
-	const Real newVolume = clamp(0.0f, volumeAdjustment * m_scriptSound3DVolume * m_systemSound3DVolume, 1.0f);
+	const Real newVolume = std::clamp(volumeAdjustment * m_scriptSound3DVolume * m_systemSound3DVolume, 0.0f, 1.0f);
 
 	if (m_sound3DVolume != newVolume)
 	{
@@ -1121,7 +1124,7 @@ void INI::parseAudioSettingsDefinition( INI *ini )
 	TheAudio->setPreferredSpeaker(prefs.getSpeakerType());
 
 	Real relative2DVolume = TheAudio->getAudioSettings()->m_relative2DVolume;
-	relative2DVolume = MIN( 1.0f, MAX( -1.0f, relative2DVolume ) );
+	relative2DVolume = std::min(std::max(relative2DVolume, -1.0f), 1.0f);
 
 	TheAudio->friend_getAudioSettings()->m_preferredSoundVolume		= prefs.getSoundVolume() / 100.0f;
 	TheAudio->friend_getAudioSettings()->m_preferred3DSoundVolume	= prefs.get3DSoundVolume() / 100.0f;

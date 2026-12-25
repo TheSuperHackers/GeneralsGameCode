@@ -45,6 +45,8 @@
 #include "WWLib/cpudetect.h"
 #include <memory.h>
 
+#include <Utility/algorithm_adapter.h>
+
 #define SHUFFLE(x, y, z, w)	(((x)&3)<< 6|((y)&3)<<4|((z)&3)<< 2|((w)&3))
 #define	BROADCAST(XMM, INDEX)	__asm	shufps	XMM,XMM,(((INDEX)&3)<< 6|((INDEX)&3)<<4|((INDEX)&3)<< 2|((INDEX)&3))
 
@@ -503,13 +505,13 @@ void VectorProcessorClass::MinMax(Vector3 *src, Vector3 &min, Vector3 &max, cons
 
 	for (i=1; i<count; i++)
 	{
-		min.X=MIN(min.X,src[i].X);
-		min.Y=MIN(min.Y,src[i].Y);
-		min.Z=MIN(min.Z,src[i].Z);
+		min.X=std::min(src[i].X, min.X);
+		min.Y=std::min(src[i].Y, min.Y);
+		min.Z=std::min(src[i].Z, min.Z);
 
-		max.X=MAX(max.X,src[i].X);
-		max.Y=MAX(max.Y,src[i].Y);
-		max.Z=MAX(max.Z,src[i].Z);
+		max.X=std::max(src[i].X, max.X);
+		max.Y=std::max(src[i].Y, max.Y);
+		max.Z=std::max(src[i].Z, max.Z);
 	}
 }
 

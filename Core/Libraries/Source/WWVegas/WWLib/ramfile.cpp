@@ -35,6 +35,8 @@
 #include	"always.h"
 #include "RAMFILE.h"
 
+#include <Utility/algorithm_adapter.h>
+
 
 // Access to the buffer will appear as if it was accessing a file. This is different from the
 // caching ability of the buffered file class in that this file class has no real file counterpart.
@@ -266,8 +268,8 @@ void RAMFileClass::Close()
 void RAMFileClass::Bias (int start, int length)
 {
 	Buffer	 = Buffer + start;
-	Length	 = MIN (Length, start + length) - start;
-	MaxLength =	MIN (MaxLength, start + length) - start;
+	Length	 = std::min(start + length, Length) - start;
+	MaxLength =	std::min(start + length, MaxLength) - start;
 
 	if (Is_Open()) {
 		Seek (0, SEEK_SET);

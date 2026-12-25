@@ -29,6 +29,7 @@
 #include "WWDebug/wwdebug.h"
 #include "Lib/BaseType.h"
 #include <cstring>
+#include "WW3D2/texture.h"
 
 static unsigned To_D3D_Texcoord_Index(RenderTexcoordSource source)
 {
@@ -746,6 +747,12 @@ bool Renderer::Supports_Texture_Filter(RenderTextureFilterCapability capability)
         default:
             return false;
     }
+}
+
+void Renderer::Bind_Texture_Raw(unsigned int stage, TextureBaseClass * texture)
+{
+    IDirect3DBaseTexture8 * raw = (texture != nullptr) ? texture->Peek_D3D_Base_Texture() : nullptr;
+    DX8CALL(SetTexture(stage, raw));
 }
 
 void Renderer::Set_Texture_Min_Mag_Filter(unsigned stage,

@@ -385,7 +385,7 @@ WindowMsgHandledType GadgetVerticalSliderSystem( GameWindow *window, UnsignedInt
 
 			// Translate to window coords
 			newPos = (Int)((s->maxVal - newPos) * s->numTicks);
-			newPos = clamp(0, newPos, (Int)((s->maxVal - s->minVal) * s->numTicks));
+			newPos = clampLowFirst(newPos, 0, (Int)((s->maxVal - s->minVal) * s->numTicks));
 
 			child->winSetPosition( 0, newPos );
 
