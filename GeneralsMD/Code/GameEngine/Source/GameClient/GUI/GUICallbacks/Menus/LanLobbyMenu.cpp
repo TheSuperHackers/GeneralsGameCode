@@ -629,14 +629,17 @@ void LanLobbyMenuUpdate( WindowLayout * layout, void *userData)
 	if(LANisShuttingDown && TheShell->isAnimFinished() && TheTransitionHandler->isFinished())
 		shutdownComplete(layout);
 
-	if (TheShell->isAnimFinished() && !LANbuttonPushed && TheLAN)
-		TheLAN->update();
-
 #if defined(RTS_DEBUG)
 	if (NetworkAutoStart::hasFailed())
 	{
 		return;
 	}
+#endif
+
+	if (TheShell->isAnimFinished() && !LANbuttonPushed && TheLAN)
+		TheLAN->update();
+
+#if defined(RTS_DEBUG)
 	if (NetworkAutoStart::isEnabled() && LANSocketErrorDetected)
 	{
 		NetworkAutoStart::onLocalAddressSet(false);
