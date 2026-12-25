@@ -442,7 +442,8 @@ void NetworkAutoStart::onGameJoin(LANAPIInterface::ReturnType result)
 		return;
 	}
 
-	if (result == LANAPIInterface::RET_OK)
+	// A busy result leaves the earlier join pending, so wait for it to complete or time out.
+	if (result == LANAPIInterface::RET_OK || result == LANAPIInterface::RET_BUSY)
 	{
 		return;
 	}
