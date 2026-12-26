@@ -2703,6 +2703,23 @@ void ScriptActions::doNamedCustomColor(const AsciiString& unitName, Color c)
 }
 
 //-------------------------------------------------------------------------------------------------
+static Drawable* getRiderDrawable(const Object& obj)
+{
+	if (const ContainModuleInterface* contain = obj.getContain())
+	{
+		if (const Object* rider = contain->friend_getRider())
+		{
+			if (Drawable* riderDraw = rider->getDrawable())
+			{
+				return riderDraw;
+			}
+		}
+	}
+
+	return nullptr;
+}
+
+//-------------------------------------------------------------------------------------------------
 /** doNamedFlash */
 //-------------------------------------------------------------------------------------------------
 void ScriptActions::doNamedFlash(const AsciiString& unitName, Int timeInSeconds, const RGBColor *color)
@@ -2717,8 +2734,8 @@ void ScriptActions::doNamedFlash(const AsciiString& unitName, Int timeInSeconds,
 	{
 		return;
 	}
-	Drawable *drawable = obj->getDrawable();
-	if( !drawable )
+	Drawable *draw = obj->getDrawable();
+	if( !draw )
 	{
 		return;
 	}
@@ -2733,9 +2750,15 @@ void ScriptActions::doNamedFlash(const AsciiString& unitName, Int timeInSeconds,
 		// every time the framecount % DRAWABLE_FRAMES_PER_FLASH == 0, Drawable::updateDrawable will do a Flash
 		Int count = frames / DRAWABLE_FRAMES_PER_FLASH;
 		Color flashy = (color == nullptr) ? obj->getIndicatorColor() : color->getAsInt();
-		drawable->setFlashColor( flashy );
-		drawable->setFlashCount( count );
-		return;
+		draw->setFlashColor( flashy );
+		draw->setFlashCount( count );
+
+		// TheSuperHackers @info Forward the flash data to the rider's drawable (if any); otherwise, the first flash is missed.
+		if (Drawable* riderDraw = getRiderDrawable(*obj))
+		{
+			riderDraw->setFlashColor(flashy);
+			riderDraw->setFlashCount(count);
+		}
 	}
 }
 
@@ -2767,8 +2790,14 @@ void ScriptActions::doTeamFlash(const AsciiString& teamName, Int timeInSeconds, 
 		Color flashy = (color == nullptr) ? obj->getIndicatorColor() : color->getAsInt();
 		draw->setFlashColor( flashy );
 		draw->setFlashCount( count );
-	}
 
+		// TheSuperHackers @info Forward the flash data to the rider's drawable (if any); otherwise, the first flash is missed.
+		if (Drawable* riderDraw = getRiderDrawable(*obj))
+		{
+			riderDraw->setFlashColor(flashy);
+			riderDraw->setFlashCount(count);
+		}
+	}
 }
 
 #define ARBITRARY_BUFFER_SIZE	128
