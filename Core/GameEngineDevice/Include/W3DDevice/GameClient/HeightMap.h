@@ -123,3 +123,5 @@ protected:
 	void freeIndexVertexBuffers();
 	void renderExtraBlendTiles();	///< render 3-way blend tiles that have blend of 3 textures.
 };
+
+extern HeightMapRenderObjClass *TheHeightMap;

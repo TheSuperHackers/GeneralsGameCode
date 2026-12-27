@@ -100,8 +100,6 @@
 
 #include <Utility/algorithm_adapter.h>
 
-extern HeightMapRenderObjClass *TheHeightMap;
-
 // 30 fps
 Real TheW3DFrameLengthInMsec = MSEC_PER_LOGICFRAME_REAL; // default is 33msec/frame == 30fps. but we may change it depending on sys config.
 static const Real DRAWABLE_OVERSCAN = 75.0f;  ///< 3D world coords of how much to overscan in the 3D screen region
@@ -3704,7 +3702,79 @@ void W3DView::Add_Camera_Shake (const Coord3D & position,float radius,float dura
 	CameraShakerSystem.Add_Camera_Shake(vpos,radius,duration,power);
 }
 
-const Vector2 *W3DView::getDesiredTerrainDrawSize(ICoord2D &dimensions, Vector2 *drawCenter) const
+static void getMinimumTerrainDrawSize(Real cameraPitch, Bool isUserControlled, ICoord2D &minimumSize)
+{
+	if (cameraPitch > ViewDefaultLowPitchRadians || !isUserControlled)
+	{
+		minimumSize.x = WorldHeightMap::NORMAL_DRAW_WIDTH;
+		minimumSize.y = WorldHeightMap::NORMAL_DRAW_HEIGHT;
+	}
+	else
+	{
+		// TheSuperHackers @tweak xezon 31/12/2025 Increases visible terrain area when lowering the camera pitch.
+		// Note: The default camera pitch in Generals was 37.5, which we prefer to keep the normal draw size for.
+		minimumSize.x = WorldHeightMap::LOW_ANGLE_DRAW_WIDTH;
+		minimumSize.y = WorldHeightMap::LOW_ANGLE_DRAW_HEIGHT;
+	}
+}
+
+static bool projectTerrainFootprint(CameraClass *camera, const Matrix3D &cameraTransform, const Vector3 &cameraLocation,
+	const Real *groundZ, Vector3 *corners, Int &cornerCount, Vector2 &footprintMin, Vector2 &footprintMax)
+{
+	Vector2 viewPlaneMin, viewPlaneMax;
+	camera->Get_View_Plane(viewPlaneMin, viewPlaneMax);
+	const Int planeCount = groundZ[0] < groundZ[1] ? 2 : 1;
+	cornerCount = planeCount*4;
+
+	for (Int cornerIndex = 0; cornerIndex < 4; ++cornerIndex)
+	{
+		const Vector3 ray((cornerIndex & 1) ? viewPlaneMax.X : viewPlaneMin.X,
+			(cornerIndex & 2) ? viewPlaneMax.Y : viewPlaneMin.Y, -1.0f);
+		const Real rayZ = cameraTransform[2][0]*ray.X + cameraTransform[2][1]*ray.Y - cameraTransform[2][2];
+		if (!(rayZ < 0.0f))
+			return false;
+
+		const Real inverseRayZ = 1.0f/rayZ;
+		for (Int planeIndex = 0; planeIndex < planeCount; ++planeIndex)
+		{
+			Vector3 &corner = corners[planeIndex*4 + cornerIndex];
+			corner = ray * ((groundZ[planeIndex] - cameraLocation.Z)*inverseRayZ);
+			if (!corner.Is_Valid())
+				return false;
+
+			const Vector2 offset(
+				cameraTransform[0][0]*corner.X + cameraTransform[0][1]*corner.Y + cameraTransform[0][2]*corner.Z,
+				cameraTransform[1][0]*corner.X + cameraTransform[1][1]*corner.Y + cameraTransform[1][2]*corner.Z);
+			if (cornerIndex == 0 && planeIndex == 0)
+				footprintMin = footprintMax = offset;
+			footprintMin.Update_Min(offset);
+			footprintMax.Update_Max(offset);
+		}
+	}
+	return true;
+}
+
+static bool calculateTerrainFootprintDiameterSquared(const Vector3 *corners, Int cornerCount, const Real *groundZ,
+	Real worldBound, Real &diameterSquared)
+{
+	diameterSquared = 0.0f;
+	const Real worldBoundSquared = worldBound*worldBound;
+	for (Int cornerIndex = 0; cornerIndex < cornerCount; ++cornerIndex)
+	{
+		for (Int otherCornerIndex = 0; otherCornerIndex < cornerIndex; ++otherCornerIndex)
+		{
+			const Vector3 delta = corners[cornerIndex] - corners[otherCornerIndex];
+			const Real deltaZ = groundZ[cornerIndex/4] - groundZ[otherCornerIndex/4];
+			const Real distanceSquared = delta.Length2() - deltaZ*deltaZ;
+			if (!(distanceSquared < worldBoundSquared))
+				return false;
+			diameterSquared = std::max(diameterSquared, distanceSquared);
+		}
+	}
+	return true;
+}
+
+const Vector2 *W3DView::getDesiredTerrainDrawSizeAndCenter(ICoord2D &dimensions, Vector2 *drawCenter) const
 {
 	const WorldHeightMap *map = TheTerrainRenderObject->getMap();
 	if (!map)
@@ -3722,18 +3792,7 @@ const Vector2 *W3DView::getDesiredTerrainDrawSize(ICoord2D &dimensions, Vector2 
 	const Vector3 cameraLocation = cameraTransform.Get_Translation();
 	const Real cameraPitch = asin(fabs(cameraTransform[2][2]));
 	ICoord2D minimumSize;
-	if (cameraPitch > ViewDefaultLowPitchRadians || !m_isUserControlled)
-	{
-		minimumSize.x = WorldHeightMap::NORMAL_DRAW_WIDTH;
-		minimumSize.y = WorldHeightMap::NORMAL_DRAW_HEIGHT;
-	}
-	else
-	{
-		// TheSuperHackers @tweak xezon 31/12/2025 Increases visible terrain area when lowering the camera pitch.
-		// Note: The default camera pitch in Generals was 37.5, which we prefer to keep the normal draw size for.
-		minimumSize.x = WorldHeightMap::LOW_ANGLE_DRAW_WIDTH;
-		minimumSize.y = WorldHeightMap::LOW_ANGLE_DRAW_HEIGHT;
-	}
+	getMinimumTerrainDrawSize(cameraPitch, m_isUserControlled, minimumSize);
 
 	const Real groundZ[2] = {
 		TheTerrainRenderObject->getMinHeight(),
@@ -3742,56 +3801,22 @@ const Vector2 *W3DView::getDesiredTerrainDrawSize(ICoord2D &dimensions, Vector2 
 	if (!cameraLocation.Is_Valid() || cameraLocation.Z <= groundZ[0])
 		return nullptr;
 
-	Vector2 viewPlaneMin, viewPlaneMax;
-	m_3DCamera->Get_View_Plane(viewPlaneMin, viewPlaneMax);
-	const Int planeCount = groundZ[0] < groundZ[1] ? 2 : 1;
 	Vector3 corners[8];
 	Vector2 footprintMin, footprintMax;
-	for (Int i = 0; i < 4; ++i)
-	{
-		const Vector3 ray((i & 1) ? viewPlaneMax.X : viewPlaneMin.X,
-			(i & 2) ? viewPlaneMax.Y : viewPlaneMin.Y, -1.0f);
-		const Real rayZ = cameraTransform[2][0]*ray.X + cameraTransform[2][1]*ray.Y - cameraTransform[2][2];
-		if (!(rayZ < 0.0f))
-		{
-			return nullptr;
-		}
-
-		const Real inverseRayZ = 1.0f/rayZ;
-		for (Int plane = 0; plane < planeCount; ++plane)
-		{
-			Vector3 &corner = corners[plane*4 + i];
-			corner = ray * ((groundZ[plane] - cameraLocation.Z)*inverseRayZ);
-			if (!corner.Is_Valid())
-				return nullptr;
-			const Vector2 offset(
-				cameraTransform[0][0]*corner.X + cameraTransform[0][1]*corner.Y + cameraTransform[0][2]*corner.Z,
-				cameraTransform[1][0]*corner.X + cameraTransform[1][1]*corner.Y + cameraTransform[1][2]*corner.Z);
-			if (i == 0 && plane == 0)
-				footprintMin = footprintMax = offset;
-			footprintMin.Update_Min(offset);
-			footprintMax.Update_Max(offset);
-		}
-	}
+	Int cornerCount;
+	if (!projectTerrainFootprint(m_3DCamera, cameraTransform, cameraLocation, groundZ, corners, cornerCount,
+			footprintMin, footprintMax))
+		return nullptr;
 
 	// The maximum pairwise XY distance bounds every rotated span. Compute it in camera space to avoid
 	// yaw-dependent rounding at allocation thresholds; remove the height difference between planes.
-	Real diameterSquared = 0.0f;
+	Real diameterSquared;
 	const Real worldBound = std::max(map->getXExtent(), map->getYExtent())*MAP_XY_FACTOR;
-	for (Int cornerIndex = 0; cornerIndex < planeCount*4; ++cornerIndex)
-	{
-		for (Int otherCornerIndex = 0; otherCornerIndex < cornerIndex; ++otherCornerIndex)
-		{
-			const Vector3 delta = corners[cornerIndex] - corners[otherCornerIndex];
-			const Real deltaZ = groundZ[cornerIndex/4] - groundZ[otherCornerIndex/4];
-			const Real distanceSquared = delta.Length2() - deltaZ*deltaZ;
-			if (!(distanceSquared < worldBound*worldBound))
-				return nullptr;
-			diameterSquared = std::max(diameterSquared, distanceSquared);
-		}
-	}
+	if (!calculateTerrainFootprintDiameterSquared(corners, cornerCount, groundZ, worldBound, diameterSquared))
+		return nullptr;
 
-	// CENTER_LIMIT permits two cells of origin drift per axis; nearest-cell centering adds half a cell.
+	// The projected-center path updates Y and X in the same frame instead of using the legacy split update.
+	// CENTER_LIMIT permits two cells of origin drift per axis, and nearest-cell centering adds half a cell.
 	const Int footprintTiles = (Int)ceil(WWMath::Sqrt(diameterSquared)/MAP_XY_FACTOR) + 5;
 	const Int blocks = (footprintTiles + VERTEX_BUFFER_TILE_LENGTH - 1)/VERTEX_BUFFER_TILE_LENGTH;
 	const Int drawSize = 1 + blocks*VERTEX_BUFFER_TILE_LENGTH;
@@ -3815,7 +3840,7 @@ void W3DView::updateTerrain()
 
 	ICoord2D drawSize;
 	Vector2 drawCenter;
-	const Vector2 *desiredDrawCenter = getDesiredTerrainDrawSize(drawSize, &drawCenter);
+	const Vector2 *desiredDrawCenter = getDesiredTerrainDrawSizeAndCenter(drawSize, &drawCenter);
 	TheTerrainRenderObject->setTerrainDrawSize(drawSize.x, drawSize.y);
 
 	RefRenderObjListClass* lightlist = W3DDisplay::m_3DScene->getLightList();
