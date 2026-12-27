@@ -405,8 +405,9 @@ public:
 
 	/**
 		the given object has just become (or just ceased to be) a member of one of our teams (or subteams)
+		(restoring==true when the object is restored from a save, so that no bonuses are applied)
 	*/
-	void becomingTeamMember(Object *obj, Bool yes);
+	void becomingTeamMember(Object *obj, Bool yes, Bool restoring);
 
 	/**
 		this is called when the player becomes the local player (yes==true)

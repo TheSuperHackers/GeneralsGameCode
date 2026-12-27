@@ -855,7 +855,7 @@ void Object::setOrRestoreTeam( Team* team, Bool restoring )
 		if (m_team->isInList_TeamMemberList(this))
 		{
 			m_team->removeFrom_TeamMemberList(this);
-			m_team->getControllingPlayer()->becomingTeamMember(this, false);
+			m_team->getControllingPlayer()->becomingTeamMember(this, false, restoring);
 		}
 	}
 
@@ -868,7 +868,7 @@ void Object::setOrRestoreTeam( Team* team, Bool restoring )
 		if (!m_team->isInList_TeamMemberList(this))
 		{
 			m_team->prependTo_TeamMemberList(this);
-			m_team->getControllingPlayer()->becomingTeamMember(this, true);
+			m_team->getControllingPlayer()->becomingTeamMember(this, true, restoring);
 		}
 
 		// now, adjust the attitude of the unit to its new team.
