@@ -271,8 +271,7 @@ UpdateSleepTime MobMemberSlavedUpdate::update()
 		}
 #else // RETAIL_COMPATIBLE_CRC
 		// TheSuperHackers @bugfix Alan0v 12/12/2026 Fix mob catch-up speed selection and stopped-member re-tasking.
-		const Bool wasMoving = myAI->isMoving();
-		const Bool hasActivePath = wasMoving && ( myAI->getPath() != nullptr || myAI->isWaitingForPath() );
+		const Bool hasActivePath = myAI->isMoving() && ( myAI->getPath() != nullptr || myAI->isWaitingForPath() );
 
 		Bool chaseMasterDirectly = !masterAI->isMoving();
 		if ( catchUpRadiusSquared > sqr( data->m_mustCatchUpRadius * 3 ) ) // I am critically far, now!
