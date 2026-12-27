@@ -103,13 +103,13 @@ Bool SupplyCenterDockUpdate::action( Object* docker, Object *drone )
 	const SupplyCenterDockUpdateModuleData *data = getSupplyCenterDockUpdateModuleData();
 	SupplyTruckAIInterface* supplyTruckAI = nullptr;
 	if( docker->getAIUpdateInterface() == nullptr )
-		return FALSE;
+		return false;
 
 	supplyTruckAI = docker->getAIUpdateInterface()->getSupplyTruckAIInterface();
 
 	DEBUG_ASSERTCRASH( supplyTruckAI != nullptr, ("Something Docking with a Supply Center must have a Supply-truck like AIUpdate") );
 	if( supplyTruckAI == nullptr )
-		return FALSE;
+		return false;
 
 	UnsignedInt value = 0;
 
@@ -140,7 +140,7 @@ Bool SupplyCenterDockUpdate::action( Object* docker, Object *drone )
 				}
 				else if( stealth->isTemporaryGrant() || !docker->testStatus( OBJECT_STATUS_CAN_STEALTH ) )
 				{
-					stealth->receiveGrant( TRUE, data->m_grantTemporaryStealthFrames );
+					stealth->receiveGrant( true, data->m_grantTemporaryStealthFrames );
 				}
 			}
 		}
@@ -164,7 +164,7 @@ Bool SupplyCenterDockUpdate::action( Object* docker, Object *drone )
 	}
 
 
-	return FALSE;
+	return false;
 }
 
 // ------------------------------------------------------------------------------------------------

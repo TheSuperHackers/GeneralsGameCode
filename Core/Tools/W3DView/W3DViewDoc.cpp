@@ -1126,7 +1126,7 @@ CW3DViewDoc::GenerateLOD
 		// Loop through all the assets in the manager looking for hierarchies that match the
 		// naming convention
 		for (pObjEnum->First ();
-			  pObjEnum->Is_Done () == FALSE;
+			  pObjEnum->Is_Done () == false;
 			  pObjEnum->Next ())	{
 			LPCTSTR pszItemName = pObjEnum->Current_Item_Name ();
 
@@ -1214,7 +1214,7 @@ CW3DViewDoc::SetBackgroundBMP (LPCTSTR pszBackgroundBMP)
             (m_stringBackgroundBMP.CompareNoCase (pszBackgroundBMP) != 0))
         {
 				// Create a new instance of the BMP object to use
-            m_pCBackgroundBMP.Assign_No_Add_Ref (new Bitmap2DObjClass (pszBackgroundBMP, 0.5F, 0.5F, TRUE, FALSE));
+            m_pCBackgroundBMP.Assign_No_Add_Ref (new Bitmap2DObjClass (pszBackgroundBMP, 0.5F, 0.5F, true, false));
 
             // Were we successful in creating the bitmap object?
             ASSERT (m_pCBackgroundBMP);

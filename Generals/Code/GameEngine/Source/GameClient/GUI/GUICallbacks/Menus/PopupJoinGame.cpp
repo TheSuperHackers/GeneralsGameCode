@@ -138,7 +138,7 @@ WindowMsgHandledType PopupJoinGameInput( GameWindow *window, UnsignedInt msg, Wi
 					if( BitIsSet( state, KEY_STATE_UP ) )
 					{
 						GameSpyCloseOverlay(GSOVERLAY_GAMEPASSWORD);
-						SetLobbyAttemptHostJoin( FALSE );
+						SetLobbyAttemptHostJoin( false );
 						parentPopup = nullptr;
 					}
 
@@ -188,7 +188,7 @@ WindowMsgHandledType PopupJoinGameSystem( GameWindow *window, UnsignedInt msg, W
 			if (controlID == buttonCancelID)
 			{
 				GameSpyCloseOverlay(GSOVERLAY_GAMEPASSWORD);
-				SetLobbyAttemptHostJoin( FALSE );
+				SetLobbyAttemptHostJoin( false );
 				parentPopup = nullptr;
 			}
 			break;
@@ -200,7 +200,7 @@ WindowMsgHandledType PopupJoinGameSystem( GameWindow *window, UnsignedInt msg, W
 
 			// if we're givin the opportunity to take the keyboard focus we must say we want it
 			if( mData1 == TRUE )
-				*(Bool *)mData2 = TRUE;
+				*(Bool *)mData2 = true;
 
 			break;
 
@@ -247,7 +247,7 @@ static void joinGame( AsciiString password )
 	if (!ourRoom)
 	{
 		GameSpyCloseOverlay(GSOVERLAY_GAMEPASSWORD);
-		SetLobbyAttemptHostJoin( FALSE );
+		SetLobbyAttemptHostJoin( false );
 		parentPopup = nullptr;
 		return;
 	}

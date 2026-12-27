@@ -58,9 +58,9 @@ const Int DEFAULT_MAX_LIFESPAN = 10 * LOGICFRAMES_PER_SECOND;
 //-----------------------------------------------------------------------------
 DumbProjectileBehaviorModuleData::DumbProjectileBehaviorModuleData() :
 	m_maxLifespan(DEFAULT_MAX_LIFESPAN),
-	m_detonateCallsKill(FALSE),
-	m_orientToFlightPath(TRUE),
-	m_tumbleRandomly(FALSE),
+	m_detonateCallsKill(false),
+	m_orientToFlightPath(true),
+	m_tumbleRandomly(false),
 	m_firstHeight(0.0f),
 	m_secondHeight(0.0f),
 	m_firstPercentIndent(0.0f),

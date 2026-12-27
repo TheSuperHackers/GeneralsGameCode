@@ -81,7 +81,7 @@ void RailedTransportContain::onRemoving( Object *obj )
 	{
 		DockUpdateInterface *dui = getObject()->getDockUpdateInterface();
 		if( dui )
-			dui->setDockOpen( TRUE );
+			dui->setDockOpen( true );
 
 	}
 
@@ -95,11 +95,11 @@ Bool RailedTransportContain::isSpecificRiderFreeToExit( Object *obj )
 
 	// if we are in transit we cannot exit, when we're in transit, the dock is closed
 	DockUpdateInterface *dui = us->getDockUpdateInterface();
-	if( dui && dui->isDockOpen() == FALSE )
-		return FALSE;
+	if( dui && dui->isDockOpen() == false )
+		return false;
 
 	// we can now exit, note we're not extending the base class cause *we* handle it all
-	return TRUE;
+	return true;
 
 }
 

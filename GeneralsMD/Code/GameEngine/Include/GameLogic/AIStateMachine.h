@@ -455,7 +455,7 @@ public:
 		// we're setting m_isInitialApproach to true in the constructor because we want the first pass
 		// through this state to allow a unit to attack incidental targets (if it is turreted)
 	}
-	virtual Bool isAttack() const override { return TRUE; }
+	virtual Bool isAttack() const override { return true; }
 	virtual StateReturnType onEnter() override;
 	virtual void onExit( StateExitType status ) override;
 	virtual StateReturnType update() override;
@@ -504,7 +504,7 @@ public:
 		// we're setting m_isInitialApproach to true in the constructor because we want the first pass
 		// through this state to allow a unit to attack incidental targets (if it is turreted)
 	}
-	virtual Bool isAttack() const override { return TRUE; }
+	virtual Bool isAttack() const override { return true; }
 	virtual StateReturnType onEnter() override;
 	virtual void onExit( StateExitType status ) override;
 	virtual StateReturnType update() override;
@@ -574,7 +574,7 @@ public:
 	AIAttackMoveToState( StateMachine *machine );
 	//virtual ~AIAttackMoveToState();
 
-	virtual Bool isAttack() const override { return m_attackMoveMachine ? m_attackMoveMachine->isInAttackState() : FALSE; }
+	virtual Bool isAttack() const override { return m_attackMoveMachine ? m_attackMoveMachine->isInAttackState() : false; }
 	virtual StateReturnType onEnter() override;
 	virtual void onExit( StateExitType status ) override;
 	virtual StateReturnType update() override;
@@ -684,7 +684,7 @@ public:
 	AIAttackFollowWaypointPathState( StateMachine *machine, Bool asGroup );
 	//virtual ~AIAttackFollowWaypointPathState();
 
-	virtual Bool isAttack() const override { return m_attackFollowMachine ? m_attackFollowMachine->isInAttackState() : FALSE; }
+	virtual Bool isAttack() const override { return m_attackFollowMachine ? m_attackFollowMachine->isInAttackState() : false; }
 
 	virtual StateReturnType onEnter() override;
 	virtual void onExit( StateExitType status ) override;
@@ -871,7 +871,7 @@ class AIMoveAndDeleteState : public AIInternalMoveToState
 public:
 	AIMoveAndDeleteState( StateMachine *machine ) : AIInternalMoveToState( machine, "AIMoveAndDeleteState" )
 	{
-		m_appendGoalPosition = FALSE;
+		m_appendGoalPosition = false;
 	}
 	virtual StateReturnType onEnter() override;
 	virtual void onExit( StateExitType status ) override;
@@ -900,7 +900,7 @@ public:
 		m_setLocomotor(false)
 	{
 	}
-	virtual Bool isAttack() const override { return TRUE; }
+	virtual Bool isAttack() const override { return true; }
 	virtual StateReturnType onEnter() override;
 	virtual void onExit( StateExitType status ) override;
 	virtual StateReturnType update() override;
@@ -953,7 +953,7 @@ public:
 		m_att(att)
 	{
 	}
-	virtual Bool isAttack() const override { return TRUE; }
+	virtual Bool isAttack() const override { return true; }
 	virtual StateReturnType update() override;
 	virtual void onExit( StateExitType status ) override;
 	virtual StateReturnType onEnter() override;
@@ -983,7 +983,7 @@ public:
 	AIAttackState( StateMachine *machine, Bool follow, Bool attackingObject, Bool forceAttacking, AttackExitConditionsInterface* attackParameters);
 	//~AIAttackState();
 
-	virtual Bool isAttack() const override { return TRUE; }
+	virtual Bool isAttack() const override { return true; }
 	virtual StateReturnType onEnter() override;
 	virtual void onExit( StateExitType status ) override;
 	virtual StateReturnType update() override;
@@ -1027,7 +1027,7 @@ public:
 			State( machine , "AIAttackSquadState") {	}
 	//~AIAttackSquadState();
 
-	virtual Bool isAttack() const override { return m_attackSquadMachine ? m_attackSquadMachine->isInAttackState() : FALSE; }
+	virtual Bool isAttack() const override { return m_attackSquadMachine ? m_attackSquadMachine->isInAttackState() : false; }
 	virtual StateReturnType onEnter() override;
 	virtual void onExit( StateExitType status ) override;
 	virtual StateReturnType update() override;
@@ -1069,9 +1069,9 @@ class AIDockState : public State
 {
 	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE(AIDockState, "AIDockState")
 public:
-	AIDockState( StateMachine *machine ) : State( machine, "AIDockState" ), m_dockMachine(nullptr), m_usingPrecisionMovement(FALSE) { }
+	AIDockState( StateMachine *machine ) : State( machine, "AIDockState" ), m_dockMachine(nullptr), m_usingPrecisionMovement(false) { }
 	//~AIDockState();
-	virtual Bool isAttack() const override { return m_dockMachine ? m_dockMachine->isInAttackState() : FALSE; }
+	virtual Bool isAttack() const override { return m_dockMachine ? m_dockMachine->isInAttackState() : false; }
 	virtual StateReturnType onEnter() override;
 	virtual void onExit( StateExitType status ) override;
 	virtual StateReturnType update() override;
@@ -1282,7 +1282,7 @@ public:
 	AIAttackAreaState( StateMachine *machine ) : State( machine, "AIAttackAreaState" ), m_attackMachine(nullptr),
 		m_nextEnemyScanTime(0) { }
 	//~AIAttackAreaState();
-	virtual Bool isAttack() const override { return m_attackMachine ? m_attackMachine->isInAttackState() : FALSE; }
+	virtual Bool isAttack() const override { return m_attackMachine ? m_attackMachine->isInAttackState() : false; }
 	virtual StateReturnType onEnter() override;
 	virtual void onExit( StateExitType status ) override;
 	virtual StateReturnType update() override;

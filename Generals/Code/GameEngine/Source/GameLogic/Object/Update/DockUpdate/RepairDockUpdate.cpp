@@ -93,7 +93,7 @@ Bool RepairDockUpdate::action( Object *docker, Object *drone )
 
 	// sanity
 	if( docker == nullptr )
-		return FALSE;
+		return false;
 
 	// get our module data
 	const RepairDockUpdateModuleData *modData = getRepairDockUpdateModuleData();
@@ -130,7 +130,7 @@ Bool RepairDockUpdate::action( Object *docker, Object *drone )
 		m_lastRepair = INVALID_ID;
 
 		// returning false will complete the docking process
-		return FALSE;
+		return false;
 
 	}
 
@@ -149,7 +149,7 @@ Bool RepairDockUpdate::action( Object *docker, Object *drone )
 	}
 
 	// stay docked
-	return TRUE;
+	return true;
 
 }
 

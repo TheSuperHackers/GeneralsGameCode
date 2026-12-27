@@ -114,7 +114,7 @@ public:
 		m_stopQueueing(false),
 		m_reinforcementID(INVALID_ID),
 		m_frameStarted(0),
-		m_priorityBuild(FALSE)
+		m_priorityBuild(false)
 	{
 	}
 
@@ -230,7 +230,7 @@ protected:
 	virtual Bool isAGoodIdeaToBuildTeam( TeamPrototype *proto );		///< return true if team should be built
 	virtual void processBaseBuilding();		///< do base-building behaviors
 	virtual void processTeamBuilding();		///< do team-building behaviors
- 	static Int getPlayerSuperweaponValue( Coord3D *center, Int playerNdx, Real radius, Bool includeMilitaryUnits = TRUE );
+ 	static Int getPlayerSuperweaponValue( Coord3D *center, Int playerNdx, Real radius, Bool includeMilitaryUnits = true );
 // End of aiplayer interface.
 
 protected:
@@ -251,7 +251,7 @@ protected:
 	void updateBridgeRepair();
 	Bool dozerInQueue();
 	Object *findSupplyCenter(Int minSupplies);
-	static void getPlayerStructureBounds(Region2D *bounds, Int playerNdx, Bool conservative = FALSE );
+	static void getPlayerStructureBounds(Region2D *bounds, Int playerNdx, Bool conservative = false );
 
 protected:
 

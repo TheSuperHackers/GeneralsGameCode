@@ -124,8 +124,8 @@ Bool ImagePacker::validateImages()
 {
 	UnsignedInt i;
 	ImageInfo *image;
-	Bool errors = FALSE;
-	Bool proceed = TRUE;
+	Bool errors = false;
+	Bool proceed = true;
 
 	// loop through all images
 	for( i = 0; i < m_imageCount; i++ )
@@ -151,7 +151,7 @@ Bool ImagePacker::validateImages()
 				image->m_size.y > getTargetHeight() )
 		{
 
-			errors = TRUE;
+			errors = true;
 			BitSet( image->m_status, ImageInfo::TOOBIG );
 			BitSet( image->m_status, ImageInfo::CANTPROCESS );
 
@@ -164,7 +164,7 @@ Bool ImagePacker::validateImages()
 		if( image->m_colorDepth != 32 && image->m_colorDepth != 24 )
 		{
 
-			errors = TRUE;
+			errors = true;
 			BitSet( image->m_status, ImageInfo::INVALIDCOLORDEPTH );
 			BitSet( image->m_status, ImageInfo::CANTPROCESS );
 
@@ -175,7 +175,7 @@ Bool ImagePacker::validateImages()
 	//
 	// if we have errors, build a list and show them to the user
 	//
-	if( errors == TRUE )
+	if( errors == true )
 	{
 
 		proceed = DialogBox( ApplicationHInstance,
@@ -206,11 +206,11 @@ Bool ImagePacker::packImages()
 	//
 	Bool proceed;
 	proceed = validateImages();
-	if( proceed == FALSE )
+	if( proceed == false )
 	{
 
 		statusMessage( "Build Cancelled By User." );
-		return FALSE;
+		return false;
 
 	}
 
@@ -233,7 +233,7 @@ Bool ImagePacker::packImages()
 		for( page = m_pageTail; page; page = page->m_prev )
 		{
 
-			if( page->addImage( image ) == TRUE )
+			if( page->addImage( image ) == true )
 				break;  // page added, stop trying to add into pages
 
 		}
@@ -244,17 +244,17 @@ Bool ImagePacker::packImages()
 
 			page = createNewTexturePage();
 			if( page == nullptr )
-				return FALSE;
+				return false;
 
 			// try to add the image to this page
-			if( page->addImage( image ) == FALSE )
+			if( page->addImage( image ) == false )
 			{
 				char buffer[ _MAX_PATH ];
 
 				sprintf( buffer, "Unable to add image '%s' to a brand new page!\n", image->m_path );
 				DEBUG_CRASH( (buffer) );
 				MessageBox( nullptr, buffer, "Internal Error", MB_OK | MB_ICONERROR );
-				return FALSE;
+				return false;
 
 			}
 
@@ -262,7 +262,7 @@ Bool ImagePacker::packImages()
 
 	}
 
-	return TRUE;  // success
+	return true;  // success
 
 }
 
@@ -274,7 +274,7 @@ Bool ImagePacker::packImages()
 void ImagePacker::writeFinalTextures()
 {
 	TexturePage *page;
-	Bool errors = FALSE;
+	Bool errors = false;
 	char buffer[ 128 ];
 
 	//
@@ -290,10 +290,10 @@ void ImagePacker::writeFinalTextures()
 		statusMessage( buffer );
 
 		// generate the final texture for this page
-		if( page->generateTexture() == FALSE )
+		if( page->generateTexture() == false )
 		{
 
-			errors = TRUE;
+			errors = true;
 			continue;  // could not generate this page, but try to continue
 
 		}
@@ -302,10 +302,10 @@ void ImagePacker::writeFinalTextures()
 		// write this page out to a file using the filename given by
 		// the user and the texture page ID to keep it unique
 		//
-		if( page->writeFile( m_outputFile ) == FALSE )
+		if( page->writeFile( m_outputFile ) == false )
 		{
 
-			errors = TRUE;
+			errors = true;
 			continue;  // could not write page, but try to go on
 
 		}
@@ -313,7 +313,7 @@ void ImagePacker::writeFinalTextures()
 	}
 
 	// check for any errors and notify the user
-	if( errors == TRUE )
+	if( errors == true )
 	{
 
 		DialogBox( ApplicationHInstance,
@@ -511,7 +511,7 @@ Bool ImagePacker::checkOutputDirectory()
 
 		// if they said no, do not delete the files and abort the pack process
 		if( response == IDNO )
-			return FALSE;
+			return false;
 
 		//
 		// they said yes, delete all the files in the output directory
@@ -553,7 +553,7 @@ Bool ImagePacker::checkOutputDirectory()
 
 	}
 
-	return TRUE;  // proceed
+	return true;  // proceed
 
 }
 
@@ -818,7 +818,7 @@ void ImagePacker::addImage( char *path )
 	}
 
 	// load just the header information from the targa
-	m_targa->Load( info->m_path, 0, TRUE );
+	m_targa->Load( info->m_path, 0, true );
 
 	// get the data we need out of the targa header
 	info->m_colorDepth = m_targa->Header.PixelDepth;
@@ -865,7 +865,7 @@ Bool ImagePacker::generateINIFile()
 
 		sprintf( buffer, "Cannot open INI file '%s' for writing.", filename );
 		MessageBox( nullptr, buffer, "Error Opening File", MB_OK | MB_ICONERROR );
-		return FALSE;
+		return false;
 
 	}
 
@@ -921,7 +921,7 @@ Bool ImagePacker::generateINIFile()
 	// close the file
 	fclose( fp );
 
-	return TRUE;  // success
+	return true;  // success
 
 }
 
@@ -939,7 +939,7 @@ Bool ImagePacker::getSettingsFromDialog( HWND dialog )
 
 	// sanity
 	if( dialog == nullptr )
-		return FALSE;
+		return false;
 
 	// if we are using a user target image size, it must be a power of 2
 	if( IsDlgButtonChecked( dialog, RADIO_TARGET_OTHER ) )
@@ -952,7 +952,7 @@ Bool ImagePacker::getSettingsFromDialog( HWND dialog )
 
 			MessageBox( nullptr, "The target image size must be a power of 2.",
 									"Must Be Power Of 2", MB_OK | MB_ICONERROR );
-			return FALSE;
+			return false;
 
 		}
 
@@ -971,32 +971,32 @@ Bool ImagePacker::getSettingsFromDialog( HWND dialog )
 
 		MessageBox( nullptr, "Internal Error. Target Size Unknown.",
 								"Error", MB_OK | MB_ICONERROR );
-		return FALSE;
+		return false;
 
 	}
 
 	// get alpha option
-	Bool outputAlpha = FALSE;
+	Bool outputAlpha = false;
 	if( IsDlgButtonChecked( dialog, CHECK_ALPHA ) == BST_CHECKED )
-		outputAlpha = TRUE;
+		outputAlpha = true;
 	setOutputAlpha( outputAlpha );
 
 	// get create INI option
-	Bool createINI = FALSE;
+	Bool createINI = false;
 	if( IsDlgButtonChecked( dialog, CHECK_INI ) == BST_CHECKED )
-		createINI = TRUE;
+		createINI = true;
 	setINICreate( createINI );
 
 	// get preview with image option
-	Bool useBitmap = FALSE;
+	Bool useBitmap = false;
 	if( IsDlgButtonChecked( dialog, CHECK_BITMAP_PREVIEW ) == BST_CHECKED )
-		useBitmap = TRUE;
+		useBitmap = true;
 	setUseTexturePreview( useBitmap );
 
 	// get option to compress final textures
-	Bool compress = FALSE;
+	Bool compress = false;
 	if( IsDlgButtonChecked( dialog, CHECK_COMPRESS ) == BST_CHECKED )
-		compress = TRUE;
+		compress = true;
 	setCompressTextures( compress );
 
 	// get options for the gap options
@@ -1033,7 +1033,7 @@ Bool ImagePacker::getSettingsFromDialog( HWND dialog )
 				sprintf( buffer, "Output filename '%s' contains one or more of the following illegal characters:\n\n%s",
 								 m_outputFile, illegal );
 				MessageBox( nullptr, buffer, "Illegal Filename", MB_OK | MB_ICONERROR );
-				return FALSE;
+				return false;
 
 			}
 
@@ -1066,7 +1066,7 @@ Bool ImagePacker::getSettingsFromDialog( HWND dialog )
 	}
 
 	// all done
-	return TRUE;
+	return true;
 
 }
 
@@ -1079,7 +1079,7 @@ ImagePacker::ImagePacker()
 	m_hWnd = nullptr;
 	m_targetSize.x = DEFAULT_TARGET_SIZE;
 	m_targetSize.y = DEFAULT_TARGET_SIZE;
-	m_useSubFolders = TRUE;
+	m_useSubFolders = true;
 	strcpy( m_outputFile, "" );
 	strcpy( m_outputDirectory, "" );
 	m_dirList = nullptr;
@@ -1093,15 +1093,15 @@ ImagePacker::ImagePacker()
 	m_pageCount = 0;
 	m_gapMethod = GAP_METHOD_EXTEND_RGB;
 	m_gutterSize = 1;
-	m_outputAlpha = TRUE;
-	m_createINI = TRUE;
+	m_outputAlpha = true;
+	m_createINI = true;
 
 	m_targetPreviewPage = 1;
 	m_hWndPreview = nullptr;
-	m_showTextureInPreview = FALSE;
+	m_showTextureInPreview = false;
 
 	m_targa = nullptr;
-	m_compressTextures = FALSE;
+	m_compressTextures = false;
 
 }
 
@@ -1135,11 +1135,11 @@ Bool ImagePacker::init()
 		DEBUG_ASSERTCRASH( m_targa, ("Unable to allocate targa header during init") );
 		MessageBox( nullptr, "ImagePacker can't init, unable to create targa",
 								"Internal Error", MB_OK | MB_ICONERROR );
-		return FALSE;
+		return false;
 
 	}
 
-	return TRUE;
+	return true;
 
 }
 
@@ -1174,11 +1174,11 @@ Bool ImagePacker::process()
 	// some then ask the user if they want to delete them or proceed with
 	// a possible overwrite
 	//
-	if( checkOutputDirectory() == FALSE )
+	if( checkOutputDirectory() == false )
 	{
 
 		statusMessage( "Build Process Cancelled." );
-		return FALSE;
+		return false;
 
 	}
 
@@ -1208,7 +1208,7 @@ Bool ImagePacker::process()
 		writeFinalTextures();
 
 		// generate the INI definition file if requested
-		if( createINIFile() == TRUE )
+		if( createINIFile() == true )
 			generateINIFile();
 
 		// update preview window
@@ -1221,7 +1221,7 @@ Bool ImagePacker::process()
 
 	}
 
-	return TRUE;
+	return true;
 
 }
 

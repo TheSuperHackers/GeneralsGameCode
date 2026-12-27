@@ -561,7 +561,7 @@ void FlatHeightMapRenderObjClass::Render(RenderInfoClass & rinfo)
 			for (j=0; j<m_tilesHeight; j++) {
 				W3DTerrainBackground *tile = m_tiles+j*m_tilesWidth+i;
 				if (pass>0) {
-					disableTex = TRUE; // doing cloud/noise
+					disableTex = true; // doing cloud/noise
 				}
 				if (!tile->isCulled()) {
 					tile->drawVisiblePolys(rinfo, disableTex);

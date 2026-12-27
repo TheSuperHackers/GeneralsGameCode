@@ -92,22 +92,22 @@ StaticGameLODInfo::StaticGameLODInfo()
 	m_streamCount=2;
 	m_maxParticleCount=2500;
 
-	m_useShadowVolumes=TRUE;
-	m_useShadowDecals=TRUE;
-	m_useCloudMap=TRUE;
-	m_useLightMap=TRUE;
-	m_showSoftWaterEdge=TRUE;
+	m_useShadowVolumes=true;
+	m_useShadowDecals=true;
+	m_useCloudMap=true;
+	m_useLightMap=true;
+	m_showSoftWaterEdge=true;
 	m_maxTankTrackEdges=100;
 	m_maxTankTrackOpaqueEdges=25;
 	m_maxTankTrackFadeDelay=300000;
-	m_useBuildupScaffolds=TRUE;
-	m_useTreeSway=TRUE;
-	m_useEmissiveNightMaterials=TRUE;
-	m_useHeatEffects=TRUE;
+	m_useBuildupScaffolds=true;
+	m_useTreeSway=true;
+	m_useEmissiveNightMaterials=true;
+	m_useHeatEffects=true;
 	m_textureReduction = 0;	//none
-	m_useFpsLimit = TRUE;
-	m_enableDynamicLOD = TRUE;
-	m_useTrees = TRUE;
+	m_useFpsLimit = true;
+	m_enableDynamicLOD = true;
+	m_useTrees = true;
 }
 
 static const FieldParse TheDynamicGameLODFieldParseTable[] =
@@ -275,22 +275,22 @@ void GameLODManager::initStaticLODLevels()
 	veryhigh.m_sampleCount3D = 24;
 	veryhigh.m_streamCount = 2;
 	veryhigh.m_maxParticleCount = 5000;
-	veryhigh.m_useShadowVolumes = TRUE;
-	veryhigh.m_useShadowDecals = TRUE;
-	veryhigh.m_useCloudMap = TRUE;
-	veryhigh.m_useLightMap = TRUE;
-	veryhigh.m_showSoftWaterEdge = TRUE;
+	veryhigh.m_useShadowVolumes = true;
+	veryhigh.m_useShadowDecals = true;
+	veryhigh.m_useCloudMap = true;
+	veryhigh.m_useLightMap = true;
+	veryhigh.m_showSoftWaterEdge = true;
 	veryhigh.m_maxTankTrackEdges = 100;
 	veryhigh.m_maxTankTrackOpaqueEdges = 25;
 	veryhigh.m_maxTankTrackFadeDelay = 60000;
-	veryhigh.m_useBuildupScaffolds = TRUE;
-	veryhigh.m_useTreeSway = TRUE;
-	veryhigh.m_useEmissiveNightMaterials = TRUE;
-	veryhigh.m_useHeatEffects = TRUE;
+	veryhigh.m_useBuildupScaffolds = true;
+	veryhigh.m_useTreeSway = true;
+	veryhigh.m_useEmissiveNightMaterials = true;
+	veryhigh.m_useHeatEffects = true;
 	veryhigh.m_textureReduction = 0;
-	veryhigh.m_useFpsLimit = TRUE;
-	veryhigh.m_enableDynamicLOD = TRUE;
-	veryhigh.m_useTrees = TRUE;
+	veryhigh.m_useFpsLimit = true;
+	veryhigh.m_enableDynamicLOD = true;
+	veryhigh.m_useTrees = true;
 }
 
 BenchProfile *GameLODManager::newBenchProfile()
@@ -345,7 +345,7 @@ void GameLODManager::init()
 	testMinimumRequirements(nullptr,&m_cpuType,&m_cpuFreq,&m_numRAM,nullptr,nullptr,nullptr);
 
 	if ((Real)(m_numRAM)/(Real)(256*1024*1024) >= PROFILE_ERROR_LIMIT)
-		m_memPassed=TRUE;	//check if they have at least 256 MB
+		m_memPassed=true;	//check if they have at least 256 MB
 
 	if (m_idealDetailLevel == STATIC_GAME_LOD_UNKNOWN || TheGlobalData->m_forceBenchmark)
 	{
@@ -551,16 +551,16 @@ Bool GameLODManager::setStaticLODLevel(StaticGameLODLevel level)
 {
 	if (!TheGlobalData->m_enableStaticLOD)
 	{	m_currentStaticLOD = STATIC_GAME_LOD_CUSTOM;
-		return FALSE;
+		return false;
 	}
 
 	if (level == STATIC_GAME_LOD_UNKNOWN || (level != STATIC_GAME_LOD_CUSTOM && m_currentStaticLOD == level))
-		return FALSE;	//level is already applied.  Custom levels are always applied since random options could change.
+		return false;	//level is already applied.  Custom levels are always applied since random options could change.
 
 	applyStaticLODLevel(level);
 	m_currentStaticLOD = level;
 
-	return TRUE;
+	return true;
 }
 
 void GameLODManager::applyStaticLODLevel(StaticGameLODLevel level)
@@ -726,13 +726,13 @@ DynamicGameLODLevel GameLODManager::findDynamicLODLevel(Real averageFPS)
 Bool GameLODManager::setDynamicLODLevel(DynamicGameLODLevel level)
 {
 	if (level == DYNAMIC_GAME_LOD_UNKNOWN || m_currentDynamicLOD == level)
-		return FALSE;
+		return false;
 
 	m_currentDynamicLOD = level;
 
 	applyDynamicLODLevel(level);
 
-	return TRUE;
+	return true;
 }
 
 void GameLODManager::applyDynamicLODLevel(DynamicGameLODLevel level)
@@ -763,7 +763,7 @@ StaticGameLODLevel GameLODManager::getRecommendedTextureLODLevel()
 {
 	// TheSuperHackers @bugfix xezon 24/09/2025 Disables the recommended static LOD level for texture reduction
 	// because the benchmark code always generates a low level for it. Can revisit if the benchmarking is changed.
-	constexpr const Bool UseRecommendedStaticLODLevel = FALSE;
+	constexpr const Bool UseRecommendedStaticLODLevel = false;
 
 	StaticGameLODLevel level = STATIC_GAME_LOD_LOW;
 

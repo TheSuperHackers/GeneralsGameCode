@@ -67,10 +67,10 @@ void ShowInGameChat( Bool immediate )
 
 	if (chatWindow)
 	{
-		chatWindow->winHide(FALSE);
-		chatWindow->winEnable(TRUE);
-		chatTextEntry->winHide(FALSE);
-		chatTextEntry->winEnable(TRUE);
+		chatWindow->winHide(false);
+		chatWindow->winEnable(true);
+		chatTextEntry->winHide(false);
+		chatTextEntry->winEnable(true);
 		GadgetTextEntrySetText( chatTextEntry, s_savedChat );
 		s_savedChat.clear();
 	}
@@ -108,10 +108,10 @@ void HideInGameChat( Bool immediate )
 	if (chatWindow)
 	{
 		s_savedChat = GadgetTextEntryGetText( chatTextEntry );
-		chatWindow->winHide(TRUE);
-		chatWindow->winEnable(FALSE);
-		chatTextEntry->winHide(TRUE);
-		chatTextEntry->winEnable(FALSE);
+		chatWindow->winHide(true);
+		chatWindow->winEnable(false);
+		chatTextEntry->winHide(true);
+		chatTextEntry->winEnable(false);
 		TheWindowManager->winSetFocus( nullptr );
 	}
 	TheWindowManager->winSetFocus( nullptr );
@@ -146,11 +146,11 @@ void SetInGameChatType( InGameChatType chatType )
 // ------------------------------------------------------------------------------------------------
 Bool IsInGameChatActive() {
 	if (chatWindow != nullptr) {
-		if (chatWindow->winIsHidden() == FALSE) {
-			return TRUE;
+		if (chatWindow->winIsHidden() == false) {
+			return true;
 		}
 	}
-	return FALSE;
+	return false;
 }
 
 // Slash commands -------------------------------------------------------------------------
@@ -166,7 +166,7 @@ Bool handleInGameSlashCommands(UnicodeString uText)
 
 	if (message.getCharAt(0) != '/')
 	{
-		return FALSE; // not a slash command
+		return false; // not a slash command
 	}
 
 	AsciiString remainder = message.str() + 1;
@@ -179,10 +179,10 @@ Bool handleInGameSlashCommands(UnicodeString uText)
 		UnicodeString s;
 		s.format(L"Hosting qr2:%d thread:%d", getQR2HostingStatus(), isThreadHosting);
 		TheInGameUI->message(s);
-		return TRUE; // was a slash command
+		return true; // was a slash command
 	}
 
-	return FALSE; // not a slash command
+	return false; // not a slash command
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -317,7 +317,7 @@ WindowMsgHandledType InGameChatSystem( GameWindow *window, UnsignedInt msg,
 		{
 			// if we're givin the opportunity to take the keyboard focus we must say we want it
 			if( mData1 == TRUE )
-				*(Bool *)mData2 = TRUE;
+				*(Bool *)mData2 = true;
 
 			return MSG_HANDLED;
 		}

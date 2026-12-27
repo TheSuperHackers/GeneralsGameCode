@@ -125,7 +125,7 @@ public:
 		Object* obj = getMachineOwner();
 		if( obj->getContain() )
 		{
-			obj->getContain()->removeAllContained(FALSE);
+			obj->getContain()->removeAllContained(false);
 		}
 		obj->getTeam()->setActive();	// why? I don't know.
 		return STATE_SUCCESS;
@@ -1033,7 +1033,7 @@ Bool ChinookAIUpdate::isAllowedToAdjustDestination() const
 
 	if( getCurLocomotor()->isInvalidPositionAllowed() )
 	{
-		return FALSE;
+		return false;
 	}
 
 	return SupplyTruckAIUpdate::isAllowedToAdjustDestination();
@@ -1236,7 +1236,7 @@ void ChinookAIUpdate::privateGetRepaired( Object *repairDepot, CommandSourceType
 		return;
 
 	// sanity, if we can't get repaired from here get out of here
-	if( TheActionManager->canGetRepairedAt( getObject(), repairDepot, cmdSource ) == FALSE )
+	if( TheActionManager->canGetRepairedAt( getObject(), repairDepot, cmdSource ) == false )
 		return;
 
 	setAirfieldForHealing(repairDepot->getID());
@@ -1261,7 +1261,7 @@ void ChinookAIUpdate::privateCombatDrop( Object* target, const Coord3D& pos, Com
 	// we get commands from players (we'll assume AI knows what its doing)
 	//
 	if( target != nullptr && cmdSource == CMD_FROM_PLAYER &&
-			TheActionManager->canEnterObject( getObject(), target, cmdSource, COMBATDROP_INTO ) == FALSE )
+			TheActionManager->canEnterObject( getObject(), target, cmdSource, COMBATDROP_INTO ) == false )
 		return;
 
 	Coord3D localPos = pos;

@@ -115,7 +115,7 @@ W3DLaserDraw::W3DLaserDraw( Thing *thing, const ModuleData* moduleData ) :
 	m_line3D(nullptr),
 	m_texture(nullptr),
 	m_textureAspectRatio(1.0f),
-	m_selfDirty(TRUE)
+	m_selfDirty(true)
 {
 	Vector3 dummyPos1( 0.0f, 0.0f, 0.0f );
 	Vector3 dummyPos2( 1.0f, 1.0f, 1.0f );

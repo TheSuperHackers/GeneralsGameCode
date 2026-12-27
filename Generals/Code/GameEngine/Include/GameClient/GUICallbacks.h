@@ -317,9 +317,9 @@ extern WindowMsgHandledType ControlBarSystem( GameWindow *window, UnsignedInt ms
 extern WindowMsgHandledType ControlBarObserverSystem( GameWindow *window, UnsignedInt msg, WindowMsgData mData1, WindowMsgData mData2 );
 extern WindowMsgHandledType ControlBarInput( GameWindow *window, UnsignedInt msg, WindowMsgData mData1, WindowMsgData mData2 );
 extern WindowMsgHandledType LeftHUDInput( GameWindow *window, UnsignedInt msg, WindowMsgData mData1, WindowMsgData mData2 );
-extern void ToggleControlBar( Bool immediate = TRUE );
-extern void HideControlBar( Bool immediate = TRUE );
-extern void ShowControlBar( Bool immediate = TRUE );
+extern void ToggleControlBar( Bool immediate = true );
+extern void HideControlBar( Bool immediate = true );
+extern void ShowControlBar( Bool immediate = true );
 
 
 // Replay Controls --------------------------------------------------------------------------------
@@ -336,9 +336,9 @@ enum InGameChatType CPP_11(: Int)
 	INGAME_CHAT_EVERYONE,
 	INGAME_CHAT_PLAYERS
 };
-extern void ToggleInGameChat( Bool immediate = TRUE );
-extern void HideInGameChat( Bool immediate = TRUE );
-extern void ShowInGameChat( Bool immediate = TRUE );
+extern void ToggleInGameChat( Bool immediate = true );
+extern void HideInGameChat( Bool immediate = true );
+extern void ShowInGameChat( Bool immediate = true );
 void ResetInGameChat();
 void SetInGameChatType( InGameChatType chatType );
 Bool IsInGameChatActive();
@@ -347,8 +347,8 @@ Bool IsInGameChatActive();
 // Diplomacy Controls --------------------------------------------------------------------------------
 WindowMsgHandledType DiplomacySystem( GameWindow *window, UnsignedInt msg, WindowMsgData mData1, WindowMsgData mData2 );
 WindowMsgHandledType DiplomacyInput( GameWindow *window, UnsignedInt msg, WindowMsgData mData1, WindowMsgData mData2 );
-void ToggleDiplomacy( Bool immediate = TRUE );
-void HideDiplomacy( Bool immediate = TRUE );
+void ToggleDiplomacy( Bool immediate = true );
+void HideDiplomacy( Bool immediate = true );
 void ResetDiplomacy();
 
 // Generals Exp Points  --------------------------------------------------------------------------------

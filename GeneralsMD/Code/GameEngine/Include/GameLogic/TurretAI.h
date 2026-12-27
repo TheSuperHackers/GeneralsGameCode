@@ -323,7 +323,7 @@ public:
 	UnsignedInt friend_getInterTurretDelay();
 #endif
 	Bool friend_isAnyWeaponInRangeOf(const Object* o) const;
-	TurretTargetType friend_getTurretTarget( Object*& obj, Coord3D& pos, Bool clearDeadTargets = TRUE ) const;
+	TurretTargetType friend_getTurretTarget( Object*& obj, Coord3D& pos, Bool clearDeadTargets = true ) const;
 	Bool friend_getTargetWasSetByIdleMood() const { return m_targetWasSetByIdleMood; }
 	const Team* friend_getVictimInitialTeam() const { return m_victimInitialTeam; }
 	void friend_checkForIdleMoodTarget();

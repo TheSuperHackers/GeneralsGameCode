@@ -484,7 +484,7 @@ Bool ModuleInfo::clearCopiedFromDefaultEntries(Int interfaceMask, const AsciiStr
         AsciiString oldName = it->first;
         if ( oldName == newName ||  //we will dump this instance, since the INI author requested a specific one of the same class
              disallowed ||  // or, we just do not Add these special overrideables to these kinds of templates, so just dump it
-             candidate == FALSE )
+             candidate == false )
         {
           it = m_info.erase( it );
 			    ret = true;
@@ -660,11 +660,11 @@ static void parsePrerequisiteUnit( INI* ini, void *instance, void * /*store*/, c
 	std::vector<ProductionPrerequisite>* v = (std::vector<ProductionPrerequisite>*)instance;
 
 	ProductionPrerequisite prereq;
-	Bool orUnitWithPrevious = FALSE;
+	Bool orUnitWithPrevious = false;
 	for (const char *token = ini->getNextToken(); token; token = ini->getNextTokenOrNull())
 	{
 		prereq.addUnitPrereq( AsciiString( token ), orUnitWithPrevious );
-		orUnitWithPrevious = TRUE;
+		orUnitWithPrevious = true;
 	}
 
 	v->push_back(prereq);
@@ -926,9 +926,9 @@ void ArmorTemplateSet::parseArmorTemplateSet( INI* ini )
 void ThingTemplate::parseArmorTemplateSet( INI* ini, void *instance, void * /*store*/, const void* /*userData*/ )
 {
 	ThingTemplate* self = (ThingTemplate*)instance;
-	if (self->m_armorCopiedFromDefault == TRUE)
+	if (self->m_armorCopiedFromDefault == true)
 	{
-		self->m_armorCopiedFromDefault = FALSE;
+		self->m_armorCopiedFromDefault = false;
 		self->m_armorTemplateSets.clear();
 	}
 
@@ -954,9 +954,9 @@ void ThingTemplate::parseArmorTemplateSet( INI* ini, void *instance, void * /*st
 void ThingTemplate::parseWeaponTemplateSet( INI* ini, void *instance, void * /*store*/, const void* /*userData*/ )
 {
 	ThingTemplate* self = (ThingTemplate*)instance;
-	if (self->m_weaponsCopiedFromDefault == TRUE)
+	if (self->m_weaponsCopiedFromDefault == true)
 	{
-		self->m_weaponsCopiedFromDefault = FALSE;
+		self->m_weaponsCopiedFromDefault = false;
 		self->m_weaponTemplateSets.clear();
 	}
 
@@ -1013,7 +1013,7 @@ void ThingTemplate::parseMaxSimultaneous(INI *ini, void *instance, void *store, 
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
 ThingTemplate::ThingTemplate() :
-	m_geometryInfo(GEOMETRY_SPHERE, FALSE, 1, 1, 1)
+	m_geometryInfo(GEOMETRY_SPHERE, false, 1, 1, 1)
 {
 	m_moduleParsingMode = MODULEPARSE_NORMAL;
 	m_reskinnedFrom = nullptr;
@@ -1041,15 +1041,15 @@ ThingTemplate::ThingTemplate() :
 		// -1 means "same value as experienceValues for that level"
 		m_skillPointValues[levelIndex] = USE_EXP_VALUE_FOR_SKILL_VALUE;
 	}
-	m_isTrainable = FALSE;
-	m_enterGuard = FALSE;
-	m_hijackGuard = FALSE;
+	m_isTrainable = false;
+	m_enterGuard = false;
+	m_hijackGuard = false;
 
 	m_templateID = 0;
 	m_kindof = KINDOFMASK_NONE;
 	//m_defaultOwningSide = "";	// unnecessary
-	m_isBuildFacility = FALSE;
-	m_isPrerequisite = FALSE;
+	m_isBuildFacility = false;
+	m_isPrerequisite = false;
 	m_placementViewAngle = 0.0f;
 	m_factoryExitWidth = 0.0f;
 	m_factoryExtraBibWidth = 0.0f;

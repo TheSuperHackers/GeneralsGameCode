@@ -997,7 +997,7 @@ bool W3DAssetManager::Load_3D_Assets( const char * filename )
 		}
 		Load_3D_Asset_Recursions--;
 #endif
-		return TRUE;	//this file has already been loaded.
+		return true;	//this file has already been loaded.
 	}
 
 	bool result = WW3DAssetManager::Load_3D_Assets(filename);

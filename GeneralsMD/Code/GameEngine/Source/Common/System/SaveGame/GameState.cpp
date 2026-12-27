@@ -106,57 +106,57 @@ Bool SaveDate::isNewerThan( SaveDate *other )
 
 	// year
 	if( year > other->year )
-		return TRUE;
+		return true;
 	else if( year < other->year )
-		return FALSE;
+		return false;
 	else
 	{
 
 		// month
 		if( month > other->month )
-			return TRUE;
+			return true;
 		else if( month < other->month )
-			return FALSE;
+			return false;
 		else
 		{
 
 			// day
 			if( day > other->day )
-				return TRUE;
+				return true;
 			else if( day < other->day )
-				return FALSE;
+				return false;
 			else
 			{
 
 				// hour
 				if( hour > other->hour )
-					return TRUE;
+					return true;
 				else if( hour < other->hour )
-					return FALSE;
+					return false;
 				else
 				{
 
 					// minute
 					if( minute > other->minute )
-						return TRUE;
+						return true;
 					else if( minute < other->minute )
-						return FALSE;
+						return false;
 					else
 					{
 
 						// second
 						if( second > other->second )
-							return TRUE;
+							return true;
 						else if( second < other->second )
-							return FALSE;
+							return false;
 						else
 						{
 
 							// millisecond
 							if( milliseconds > other->milliseconds )
-								return TRUE;
+								return true;
 							else
-								return FALSE;
+								return false;
 
 						}
 
@@ -278,7 +278,7 @@ GameState::GameState()
 {
 
 	m_availableGames = nullptr;
-	m_isInLoadGame = FALSE;
+	m_isInLoadGame = false;
 
 }
 
@@ -332,7 +332,7 @@ void GameState::init()
 	addSnapshotBlock( "CHUNK_SidesList",							TheSidesList,							SNAPSHOT_DEEPCRC_LOGICONLY );
 	addSnapshotBlock( "CHUNK_Partition",							ThePartitionManager,			SNAPSHOT_DEEPCRC_LOGICONLY );
 
-	m_isInLoadGame = FALSE;
+	m_isInLoadGame = false;
 
 }
 
@@ -348,7 +348,7 @@ void GameState::reset()
 	// clear any available game
 	clearAvailableGames();
 
-	m_isInLoadGame = FALSE;
+	m_isInLoadGame = false;
 
 }
 
@@ -411,7 +411,7 @@ static void findHighFileNumber( AsciiString filename, void *userData )
 		return;
 
 	// sanity check for ".sav" at the end of the filename
-	if( filename.endsWithNoCase( SAVE_GAME_EXTENSION ) == FALSE )
+	if( filename.endsWithNoCase( SAVE_GAME_EXTENSION ) == false )
 		return;
 
 	// strip off the extension at the end of the filename
@@ -500,7 +500,7 @@ AsciiString GameState::findNextSaveFilename( UnicodeString desc )
 		AsciiString fullPath;
 		Int i = 0;
 
-		while( TRUE )
+		while( true )
 		{
 
 			// construct filename (########.sav)
@@ -641,7 +641,7 @@ SaveCode GameState::loadGame( AvailableGameInfo gameInfo )
 {
 
 	// sanity check for file
-	if( doesSaveGameExist( gameInfo.filename ) == FALSE )
+	if( doesSaveGameExist( gameInfo.filename ) == false )
 		return SC_FILE_NOT_FOUND;
 
 	// clear game data just like loading from the debug map load screen for mission saves
@@ -649,7 +649,7 @@ SaveCode GameState::loadGame( AvailableGameInfo gameInfo )
 	{
 
 		if (TheGameLogic->isInGame())
-			TheGameLogic->clearGameData( FALSE );
+			TheGameLogic->clearGameData( false );
 
 	}
 
@@ -669,12 +669,12 @@ SaveCode GameState::loadGame( AvailableGameInfo gameInfo )
 	TheGameEngine->reset();
 
 	// lock creation of new ghost objects
-	TheGhostObjectManager->saveLockGhostObjects( TRUE );
+	TheGhostObjectManager->saveLockGhostObjects( true );
 
-	LatchRestore<Bool> inLoadGame(m_isInLoadGame, TRUE);
+	LatchRestore<Bool> inLoadGame(m_isInLoadGame, true);
 
 	// load the save data
-	Bool error = FALSE;
+	Bool error = false;
 	try
 	{
 
@@ -684,14 +684,14 @@ SaveCode GameState::loadGame( AvailableGameInfo gameInfo )
 	}
 	catch( ... )
 	{
-		error = TRUE;
+		error = true;
 	}
 
 	// close the file
 	xferLoad.close();
 
 	// un-savelock the ghost objects
-	TheGhostObjectManager->saveLockGhostObjects( FALSE );
+	TheGhostObjectManager->saveLockGhostObjects( false );
 
 	try
 	{
@@ -700,15 +700,15 @@ SaveCode GameState::loadGame( AvailableGameInfo gameInfo )
 	}
 	catch (...)
 	{
-		error = TRUE;
+		error = true;
 	}
 
 	// check for error
-	if( error == TRUE )
+	if( error == true )
 	{
 		// clear it out, again
 		if (TheGameLogic->isInGame())
-			TheGameLogic->clearGameData( FALSE );
+			TheGameLogic->clearGameData( false );
 		TheGameEngine->reset();
 
 		return SC_INVALID_DATA;	// you can't use a naked "throw" outside of a catch statement!
@@ -763,7 +763,7 @@ void GameState::loadQueuedSaveGame()
 
 	TheWritableGlobalData->m_loadSaveGame.clear();
 
-	if( gameInfo.filename.endsWithNoCase( SAVE_GAME_EXTENSION ) == FALSE )
+	if( gameInfo.filename.endsWithNoCase( SAVE_GAME_EXTENSION ) == false )
 	{
 		DEBUG_LOG(("Save game '%s' is not a save game file", gameInfo.filename.str()));
 		showQueuedSaveGameLoadFailure();
@@ -771,7 +771,7 @@ void GameState::loadQueuedSaveGame()
 	}
 
 	// getSaveGameInfoFromFile throws when the file is missing, so check before reading it
-	if( doesSaveGameExist( gameInfo.filename ) == FALSE )
+	if( doesSaveGameExist( gameInfo.filename ) == false )
 	{
 		DEBUG_LOG(("Save game '%s' was not found", gameInfo.filename.str()));
 		showQueuedSaveGameLoadFailure();
@@ -797,9 +797,9 @@ void GameState::loadQueuedSaveGame()
 	{
 		DEBUG_LOG(("Failed to load save game '%s'", gameInfo.filename.str()));
 		if( TheGameLogic->isInGame() )
-			TheGameLogic->clearGameData( FALSE );
+			TheGameLogic->clearGameData( false );
 		TheGameEngine->reset();
-		TheGameEngine->setQuitting( TRUE );
+		TheGameEngine->setQuitting( true );
 	}
 }
 
@@ -1002,14 +1002,14 @@ Bool GameState::doesSaveGameExist( AsciiString filename )
 	{
 
 		// unable to open file, it must not be here
-		return FALSE;
+		return false;
 
 	}
 
 	// close the file, we don't want to to anything with it right now
 	xfer.close();
 
-	return TRUE;
+	return true;
 
 }
 
@@ -1020,11 +1020,11 @@ void GameState::getSaveGameInfoFromFile( AsciiString filename, SaveGameInfo *sav
 {
 	AsciiString token;
 	Int blockSize;
-	Bool done = FALSE;
+	Bool done = false;
 	SnapshotBlock *blockInfo;
 
 	// sanity
-	if( filename.isEmpty() == TRUE || saveGameInfo == nullptr )
+	if( filename.isEmpty() == true || saveGameInfo == nullptr )
 	{
 
 		DEBUG_CRASH(( "GameState::getSaveGameInfoFromFile - Illegal parameters" ));
@@ -1045,7 +1045,7 @@ void GameState::getSaveGameInfoFromFile( AsciiString filename, SaveGameInfo *sav
 	xferLoad.setOptions( XO_NO_POST_PROCESSING );
 
 	// read all data blocks in the file
-	while( done == FALSE )
+	while( done == false )
 	{
 
 		// read next token
@@ -1057,7 +1057,7 @@ void GameState::getSaveGameInfoFromFile( AsciiString filename, SaveGameInfo *sav
 
 			// we should never get here, if we did, we didn't find block of data we needed
 			DEBUG_CRASH(( "GameState::getSaveGameInfoFromFile - Game info not found in file '%s'", filename.str() ));
-			done = TRUE;
+			done = true;
 
 		}
 		else
@@ -1097,7 +1097,7 @@ void GameState::getSaveGameInfoFromFile( AsciiString filename, SaveGameInfo *sav
 				*saveGameInfo = *tempGameState.getSaveGameInfo();
 
 				// we're all done with this file now
-				done = TRUE;
+				done = true;
 
 			}
 			else
@@ -1129,7 +1129,7 @@ static void addGameToAvailableList( AsciiString filename, void *userData )
 
 	// sanity
 	DEBUG_ASSERTCRASH( listHead != nullptr, ("addGameToAvailableList - Illegal parameters") );
-	DEBUG_ASSERTCRASH( filename.isEmpty() == FALSE, ("addGameToAvailableList - Illegal filename") );
+	DEBUG_ASSERTCRASH( filename.isEmpty() == false, ("addGameToAvailableList - Illegal filename") );
 
 	try {
 	// get header info from this listbox
@@ -1254,12 +1254,12 @@ void GameState::populateSaveGameListbox( GameWindow *listbox, SaveLoadLayoutType
 
 		// description string
 		UnicodeString displayLabel = saveGameInfo->description;
-		if( displayLabel.isEmpty() == TRUE )
+		if( displayLabel.isEmpty() == true )
 		{
-			Bool exists = FALSE;
+			Bool exists = false;
 
 			displayLabel = TheGameText->fetch( saveGameInfo->mapLabel, &exists );
-			if( exists == FALSE )
+			if( exists == false )
 				displayLabel.format( L"%S", saveGameInfo->mapLabel.str() );
 
 		}
@@ -1324,9 +1324,9 @@ void GameState::iterateSaveFiles( IterateSaveFileCallback callback, void *userDa
 	// iterate all items in the directory
 	WIN32_FIND_DATA item;  // search item
 	HANDLE hFile = INVALID_HANDLE_VALUE;  // handle for search resources
-	Bool done = FALSE;
-	Bool first = TRUE;
-	while( done == FALSE )
+	Bool done = false;
+	Bool first = true;
+	while( done == false )
 	{
 
 		// if our first time through we need to start the search
@@ -1339,7 +1339,7 @@ void GameState::iterateSaveFiles( IterateSaveFileCallback callback, void *userDa
 				return;
 
 			// we are no longer on our first item
-			first = FALSE;
+			first = false;
 
 		}
 
@@ -1365,7 +1365,7 @@ void GameState::iterateSaveFiles( IterateSaveFileCallback callback, void *userDa
 
 		// on to the next file
 		if( FindNextFile( hFile, &item ) == 0 )
-			done = TRUE;
+			done = true;
 
 	}
 
@@ -1471,11 +1471,11 @@ void GameState::xferSaveData( Xfer *xfer, SnapshotType which )
 		DEBUG_LOG(("GameState::xferSaveData() - not XFER_SAVE"));
 		AsciiString token;
 		Int blockSize;
-		Bool done = FALSE;
+		Bool done = false;
 		SnapshotBlock *blockInfo;
 
 		// read all data blocks in the file
-		while( done == FALSE )
+		while( done == false )
 		{
 
 			// read next token
@@ -1486,7 +1486,7 @@ void GameState::xferSaveData( Xfer *xfer, SnapshotType which )
 			{
 
 				// all done
-				done = TRUE;
+				done = true;
 
 			}
 			else
@@ -1669,13 +1669,13 @@ void GameState::xfer( Xfer *xfer )
 	// user description
 	xfer->xferUnicodeString( &saveGameInfo->description );
 
-	Bool exists = FALSE;
+	Bool exists = false;
 	Dict *dict = MapObject::getWorldDict();
 	if( dict )
 		saveGameInfo->mapLabel = dict->getAsciiString( TheKey_mapName, &exists );
 
 	// if no label was found, we'll use the map name (just filename, no directory info)
-	if (exists == FALSE || saveGameInfo->mapLabel == AsciiString::TheEmptyString)
+	if (exists == false || saveGameInfo->mapLabel == AsciiString::TheEmptyString)
 	{
 		saveGameInfo->mapLabel = getFileName(TheGlobalData->m_mapName.str());
 	}

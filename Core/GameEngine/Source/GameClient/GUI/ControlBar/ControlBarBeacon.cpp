@@ -59,27 +59,27 @@ void ControlBar::populateBeacon( Object *beacon )
 	{
 		if (textEntryWin)
 		{
-			textEntryWin->winHide(FALSE);
+			textEntryWin->winHide(false);
 			GadgetTextEntrySetText( textEntryWin, beacon->getDrawable()->getCaptionText() );
 			TheWindowManager->winSetFocus( textEntryWin );
 		}
 
 		if (staticTextWin)
-			staticTextWin->winHide(FALSE);
+			staticTextWin->winHide(false);
 
 		if (buttonWin)
-			buttonWin->winHide(FALSE);
+			buttonWin->winHide(false);
 	}
 	else
 	{
 		if (textEntryWin)
-			textEntryWin->winHide(TRUE);
+			textEntryWin->winHide(true);
 
 		if (staticTextWin)
-			staticTextWin->winHide(TRUE);
+			staticTextWin->winHide(true);
 
 		if (buttonWin)
-			buttonWin->winHide(TRUE);
+			buttonWin->winHide(true);
 	}
 }
 

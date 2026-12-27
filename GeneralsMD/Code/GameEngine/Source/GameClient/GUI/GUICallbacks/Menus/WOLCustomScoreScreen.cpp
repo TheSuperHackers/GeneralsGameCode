@@ -70,7 +70,7 @@ void WOLCustomScoreScreenInit( WindowLayout *layout, void *userData )
 	buttonLobby = TheWindowManager->winGetWindowFromId( nullptr,  buttonLobbyID);
 
 	// Show Menu
-	layout->hide( FALSE );
+	layout->hide( false );
 
 	// Set Keyboard to Main Parent
 	TheWindowManager->winSetFocus( parentWOLCustomScore );
@@ -82,7 +82,7 @@ void WOLCustomScoreScreenInit( WindowLayout *layout, void *userData )
 void WOLCustomScoreScreenShutdown( WindowLayout *layout, void *userData )
 {
 	// hide menu
-	layout->hide( TRUE );
+	layout->hide( true );
 
 	// our shutdown is complete
 	TheShell->shutdownComplete( layout );
@@ -169,7 +169,7 @@ WindowMsgHandledType WOLCustomScoreScreenSystem( GameWindow *window, UnsignedInt
 			{
 				// if we're given the opportunity to take the keyboard focus we must say we want it
 				if( mData1 == TRUE )
-					*(Bool *)mData2 = TRUE;
+					*(Bool *)mData2 = true;
 
 				return MSG_HANDLED;
 			}

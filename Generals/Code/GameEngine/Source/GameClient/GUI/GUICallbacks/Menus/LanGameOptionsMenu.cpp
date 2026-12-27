@@ -64,7 +64,7 @@ extern Bool LANbuttonPushed;
 extern void MapSelectorTooltip(GameWindow *window, WinInstanceData *instData,	UnsignedInt mouse);
 extern void gameAcceptTooltip(GameWindow *window, WinInstanceData *instData, UnsignedInt mouse);
 Color white = GameMakeColor( 255, 255, 255, 255 );
-static bool s_isIniting = FALSE;
+static bool s_isIniting = false;
 // window ids ------------------------------------------------------------------------------
 static NameKeyType parentLanGameOptionsID = NAMEKEY_INVALID;
 
@@ -172,7 +172,7 @@ static Int getFirstSelectablePlayer(const GameInfo *game)
 	return game->getLocalSlotNum();
 }
 
-void updateMapStartSpots( GameInfo *myGame, GameWindow *buttonMapStartPositions[], Bool onLoadScreen = FALSE );
+void updateMapStartSpots( GameInfo *myGame, GameWindow *buttonMapStartPositions[], Bool onLoadScreen = false );
 void positionStartSpots( GameInfo *myGame, GameWindow *buttonMapStartPositions[], GameWindow *mapWindow);
 void LanPositionStartSpots()
 {
@@ -319,7 +319,7 @@ void StartPressed()
 	// see if everyone's accepted and count the number of players in the game
 	UnicodeString mapDisplayName;
 	const MapMetaData *mapData = TheMapCache->findMap( myGame->getMap() );
-	Bool willTransfer = TRUE;
+	Bool willTransfer = true;
 	if (mapData)
 	{
 		mapDisplayName.format(L"%ls", mapData->m_displayName.str());
@@ -404,7 +404,7 @@ static void handleColorSelection(int index)
 
 		if (color >= -1 && color < TheMultiplayerSettings->getNumColors())
 		{
-			Bool colorAvailable = TRUE;
+			Bool colorAvailable = true;
 			if(color != -1 )
 			{
 				for(Int i=0; i <MAX_SLOTS; i++)
@@ -412,7 +412,7 @@ static void handleColorSelection(int index)
 					LANGameSlot *checkSlot = myGame->getLANSlot(i);
 					if(color == checkSlot->getColor() && slot != checkSlot)
 					{
-						colorAvailable = FALSE;
+						colorAvailable = false;
 						break;
 					}
 				}
@@ -510,20 +510,20 @@ static void handleStartPositionSelection(Int player, int startPos)
 		LANGameSlot * slot = myGame->getLANSlot(player);
 		if (startPos == slot->getStartPos())
 			return;
-		Bool skip = FALSE;
+		Bool skip = false;
 		if (startPos < 0)
 		{
-			skip = TRUE;
+			skip = true;
 		}
 
 		if(!skip)
 		{
-			Bool isAvailable = TRUE;
+			Bool isAvailable = true;
 			for(Int i = 0; i < MAX_SLOTS; ++i)
 			{
 				if(i != player && myGame->getSlot(i)->getStartPos() == startPos)
 				{
-					isAvailable = FALSE;
+					isAvailable = false;
 					break;
 				}
 			}
@@ -686,7 +686,7 @@ void InitLanGameGadgets()
 		comboBoxPlayerTemplateID[i] = TheNameKeyGenerator->nameToKey( tmpString );
 		comboBoxPlayerTemplate[i] = TheWindowManager->winGetWindowFromId( parentLanGameOptions, comboBoxPlayerTemplateID[i] );
 		DEBUG_ASSERTCRASH(comboBoxPlayerTemplate[i], ("Could not find the comboBoxPlayerTemplate[%d]",i ));
-		PopulatePlayerTemplateComboBox(i, comboBoxPlayerTemplate, TheLAN->GetMyGame(), TRUE);
+		PopulatePlayerTemplateComboBox(i, comboBoxPlayerTemplate, TheLAN->GetMyGame(), true);
 
 		tmpString.format("LanGameOptionsMenu.wnd:ComboBoxTeam%d", i);
 		comboBoxTeamID[i] = TheNameKeyGenerator->nameToKey( tmpString );
@@ -712,7 +712,7 @@ void InitLanGameGadgets()
 		DEBUG_ASSERTCRASH(buttonMapStartPosition[i], ("Could not find the ButtonMapStartPosition[%d]",i ));
 
 		if(i !=0 && buttonAccept[i])
-			buttonAccept[i]->winHide(TRUE);
+			buttonAccept[i]->winHide(true);
 	}
 	if( buttonAccept[0] )
 		GadgetButtonSetEnabledColor(buttonAccept[0], acceptTrueColor );
@@ -759,15 +759,15 @@ void LanGameOptionsMenuInit( WindowLayout *layout, void *userData )
 		TheShell->popImmediate();
 		return;
 	}
-	s_isIniting = TRUE;
+	s_isIniting = true;
 
 	LANbuttonPushed = false;
 	LANisShuttingDown = false;
 
 	//initialize the gadgets
-	EnableSlotListUpdates(FALSE);
+	EnableSlotListUpdates(false);
 	InitLanGameGadgets();
-	EnableSlotListUpdates(TRUE);
+	EnableSlotListUpdates(true);
 	Int start = 0;
 
 	// Make sure the text fields are clear
@@ -807,14 +807,14 @@ void LanGameOptionsMenuInit( WindowLayout *layout, void *userData )
 		start = 1; // leave my combo boxes usable
 
 		// TheSuperHackers @tweak disable the combo box for the host's player name
-		comboBoxPlayer[0]->winEnable(FALSE);
+		comboBoxPlayer[0]->winEnable(false);
 	}
 	else
 	{
 
 		//DEBUG_LOG(("LanGameOptionsMenuInit(): map is %s", TheLAN->GetMyGame()->getMap().str()));
 		buttonStart->winSetText(TheGameText->fetch("GUI:Accept"));
-		buttonSelectMap->winEnable( FALSE );
+		buttonSelectMap->winEnable( false );
 		TheLAN->GetMyGame()->setMapCRC( TheLAN->GetMyGame()->getMapCRC() );		// force a recheck
 		TheLAN->GetMyGame()->setMapSize( TheLAN->GetMyGame()->getMapSize() ); // of if we have the map
 		TheLAN->RequestHasMap();
@@ -825,11 +825,11 @@ void LanGameOptionsMenuInit( WindowLayout *layout, void *userData )
 	{
 		//I'm a client, disable the controls I can't touch.
 		if (!TheLAN->AmIHost())
-			comboBoxPlayer[i]->winEnable(FALSE);
+			comboBoxPlayer[i]->winEnable(false);
 
-		comboBoxColor[i]->winEnable(FALSE);
-		comboBoxPlayerTemplate[i]->winEnable(FALSE);
-		comboBoxTeam[i]->winEnable(FALSE);
+		comboBoxColor[i]->winEnable(false);
+		comboBoxPlayerTemplate[i]->winEnable(false);
+		comboBoxTeam[i]->winEnable(false);
 //		buttonStartPosition[i]->winEnable(FALSE);
 	}
 
@@ -840,12 +840,12 @@ void LanGameOptionsMenuInit( WindowLayout *layout, void *userData )
 //	}
 //
 	// Show the Menu
-	layout->hide( FALSE );
+	layout->hide( false );
 
 	// Set Keyboard to Main Parent
 	TheWindowManager->winSetFocus( parentLanGameOptions );
 
-	s_isIniting = FALSE;
+	s_isIniting = false;
 
 	if (TheLAN->AmIHost())
 	{
@@ -922,7 +922,7 @@ static void shutdownComplete( WindowLayout *layout )
 	LANisShuttingDown = false;
 
 	// hide the layout
-	layout->hide( TRUE );
+	layout->hide( true );
 
 	// our shutdown is complete
 	TheShell->shutdownComplete( layout, (LANnextScreen != nullptr) );
@@ -943,7 +943,7 @@ void LanGameOptionsMenuShutdown( WindowLayout *layout, void *userData )
 {
 	TheMouse->setCursor(Mouse::ARROW);
 	TheMouse->setMouseText(UnicodeString::TheEmptyString,nullptr,nullptr);
-	EnableSlotListUpdates(FALSE);
+	EnableSlotListUpdates(false);
 	LANisShuttingDown = true;
 
 	// if we are shutting down for an immediate pop, skip the animations
@@ -1051,7 +1051,7 @@ WindowMsgHandledType LanGameOptionsMenuSystem( GameWindow *window, UnsignedInt m
 			{
 				// if we're givin the opportunity to take the keyboard focus we must say we want it
 				if( mData1 == TRUE )
-					*(Bool *)mData2 = TRUE;
+					*(Bool *)mData2 = true;
 
 				return MSG_HANDLED;
 			}
@@ -1155,7 +1155,7 @@ WindowMsgHandledType LanGameOptionsMenuSystem( GameWindow *window, UnsignedInt m
 
 					mapSelectLayout = TheWindowManager->winCreateLayout( "Menus/LanMapSelectMenu.wnd" );
 					mapSelectLayout->runInit();
-					mapSelectLayout->hide( FALSE );
+					mapSelectLayout->hide( false );
 					mapSelectLayout->bringForward();
 
 				}
@@ -1172,7 +1172,7 @@ WindowMsgHandledType LanGameOptionsMenuSystem( GameWindow *window, UnsignedInt m
 						TheLAN->RequestAccept();
 
 						// Disable the accept button
-						EnableAcceptControls(TRUE, TheLAN->GetMyGame(), comboBoxPlayer, comboBoxColor, comboBoxPlayerTemplate,
+						EnableAcceptControls(true, TheLAN->GetMyGame(), comboBoxPlayer, comboBoxColor, comboBoxPlayerTemplate,
 							comboBoxTeam, buttonAccept, buttonStart, buttonMapStartPosition);
 
 					}

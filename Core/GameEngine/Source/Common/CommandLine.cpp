@@ -41,21 +41,21 @@
 
 
 
-Bool TheDebugIgnoreSyncErrors = FALSE;
-Bool TheDebugIgnoreReplaySyncErrors = FALSE;
+Bool TheDebugIgnoreSyncErrors = false;
+Bool TheDebugIgnoreReplaySyncErrors = false;
 extern Int DX8Wrapper_PreserveFPU;
 
 #ifdef DEBUG_CRC
 Int TheCRCFirstFrameToLog = -1;
 UnsignedInt TheCRCLastFrameToLog = 0xffffffff;
-Bool g_keepCRCSaves = FALSE;
-Bool g_saveDebugCRCPerFrame = FALSE;
+Bool g_keepCRCSaves = false;
+Bool g_saveDebugCRCPerFrame = false;
 AsciiString g_saveDebugCRCPerFrameDir;
-Bool g_crcModuleDataFromLogic = FALSE;
-Bool g_crcModuleDataFromClient = FALSE;
-Bool g_verifyClientCRC = FALSE; // verify that GameLogic CRC doesn't change from client
-Bool g_clientDeepCRC = FALSE;
-Bool g_logObjectCRCs = FALSE;
+Bool g_crcModuleDataFromLogic = false;
+Bool g_crcModuleDataFromClient = false;
+Bool g_verifyClientCRC = false; // verify that GameLogic CRC doesn't change from client
+Bool g_clientDeepCRC = false;
+Bool g_logObjectCRCs = false;
 #endif
 
 #if defined(RTS_DEBUG)
@@ -159,7 +159,7 @@ Int parseFPUPreserve(char *args[], int argc)
 //=============================================================================
 Int parseUseWaveEditor(char *args[], int num)
 {
-	TheWritableGlobalData->m_usingWaterTrackEditor = TRUE;
+	TheWritableGlobalData->m_usingWaterTrackEditor = true;
 
 	return 1;
 }
@@ -179,7 +179,7 @@ Int parseFullViewport(char *args[], int num)
 //=============================================================================
 Int parseUseCSF(char *args[], int)
 {
-	g_useStringFile = FALSE;
+	g_useStringFile = false;
 	return 1;
 }
 
@@ -242,7 +242,7 @@ Int parseDebugCRCUntilFrame(char *args[], int argc)
 Int parseKeepCRCSave(char *args[], int argc)
 {
 #ifdef DEBUG_CRC
-	g_keepCRCSaves = TRUE;
+	g_keepCRCSaves = true;
 #endif
 	return 1;
 }
@@ -254,7 +254,7 @@ Int parseSaveDebugCRCPerFrame(char* args[], int argc)
 #ifdef DEBUG_CRC
 	if (argc > 1)
 	{
-		g_saveDebugCRCPerFrame = TRUE;
+		g_saveDebugCRCPerFrame = true;
 		g_saveDebugCRCPerFrameDir = args[1];
 		if (TheCRCFirstFrameToLog == -1)
 			TheCRCFirstFrameToLog = 0;
@@ -268,7 +268,7 @@ Int parseSaveDebugCRCPerFrame(char* args[], int argc)
 Int parseCRCLogicModuleData(char *args[], int argc)
 {
 #ifdef DEBUG_CRC
-	g_crcModuleDataFromLogic = TRUE;
+	g_crcModuleDataFromLogic = true;
 #endif
 	return 1;
 }
@@ -278,7 +278,7 @@ Int parseCRCLogicModuleData(char *args[], int argc)
 Int parseCRCClientModuleData(char *args[], int argc)
 {
 #ifdef DEBUG_CRC
-	g_crcModuleDataFromClient = TRUE;
+	g_crcModuleDataFromClient = true;
 #endif
 	return 1;
 }
@@ -288,7 +288,7 @@ Int parseCRCClientModuleData(char *args[], int argc)
 Int parseClientDeepCRC(char *args[], int argc)
 {
 #ifdef DEBUG_CRC
-	g_clientDeepCRC = TRUE;
+	g_clientDeepCRC = true;
 #endif
 	return 1;
 }
@@ -298,7 +298,7 @@ Int parseClientDeepCRC(char *args[], int argc)
 Int parseVerifyClientCRC(char *args[], int argc)
 {
 #ifdef DEBUG_CRC
-	g_verifyClientCRC = TRUE;
+	g_verifyClientCRC = true;
 #endif
 	return 1;
 }
@@ -308,7 +308,7 @@ Int parseVerifyClientCRC(char *args[], int argc)
 Int parseLogObjectCRCs(char *args[], int argc)
 {
 #ifdef DEBUG_CRC
-	g_logObjectCRCs = TRUE;
+	g_logObjectCRCs = true;
 #endif
 	return 1;
 }
@@ -413,9 +413,9 @@ Int parseMapName(char *args[], int num)
 
 Int parseHeadless(char *args[], int num)
 {
-	TheWritableGlobalData->m_headless = TRUE;
-	TheWritableGlobalData->m_playIntro = FALSE;
-	TheWritableGlobalData->m_playSizzle = FALSE;
+	TheWritableGlobalData->m_headless = true;
+	TheWritableGlobalData->m_playIntro = false;
+	TheWritableGlobalData->m_playSizzle = false;
 
 	// TheSuperHackers @fix bobtista 03/02/2026 Set DX8Wrapper_IsWindowed to false in headless
 	// mode so that ignoringAsserts() works correctly throughout the entire process lifetime,
@@ -432,12 +432,12 @@ Int parseReplay(char *args[], int num)
 	{
 		TheWritableGlobalData->m_simulateReplays.push_back(args[1]);
 
-		TheWritableGlobalData->m_playIntro = FALSE;
-		TheWritableGlobalData->m_playSizzle = FALSE;
-		TheWritableGlobalData->m_shellMapOn = FALSE;
+		TheWritableGlobalData->m_playIntro = false;
+		TheWritableGlobalData->m_playSizzle = false;
+		TheWritableGlobalData->m_shellMapOn = false;
 
 		// Make replay playback possible while other clients (possible retail) are running
-		rts::ClientInstance::setMultiInstance(TRUE);
+		rts::ClientInstance::setMultiInstance(true);
 		rts::ClientInstance::skipPrimaryInstance();
 
 		return 2;
@@ -586,7 +586,7 @@ Int parseLowDetail(char *args[], int num)
 //=============================================================================
 Int parseNoDynamicLOD(char *args[], int num)
 {
-	TheWritableGlobalData->m_enableDynamicLOD = FALSE;
+	TheWritableGlobalData->m_enableDynamicLOD = false;
 
 	return 1;
 }
@@ -595,7 +595,7 @@ Int parseNoDynamicLOD(char *args[], int num)
 //=============================================================================
 Int parseNoStaticLOD(char *args[], int num)
 {
-	TheWritableGlobalData->m_enableStaticLOD = FALSE;
+	TheWritableGlobalData->m_enableStaticLOD = false;
 
 	return 1;
 }
@@ -614,56 +614,56 @@ Int parseFPSLimit(char *args[], int num)
 //=============================================================================
 Int parseNoViewLimit(char *args[], int)
 {
-	TheWritableGlobalData->m_useCameraConstraints = FALSE;
+	TheWritableGlobalData->m_useCameraConstraints = false;
 
 	return 1;
 }
 
 Int parseWireframe(char *args[], int)
 {
-	TheWritableGlobalData->m_wireframe = TRUE;
+	TheWritableGlobalData->m_wireframe = true;
 
 	return 1;
 }
 
 Int parseShowCollision(char *args[], int)
 {
-	TheWritableGlobalData->m_showCollisionExtents = TRUE;
+	TheWritableGlobalData->m_showCollisionExtents = true;
 
 	return 1;
 }
 
 Int parseNoShowClientPhysics(char *args[], int)
 {
-	TheWritableGlobalData->m_showClientPhysics = FALSE;
+	TheWritableGlobalData->m_showClientPhysics = false;
 
 	return 1;
 }
 
 Int parseShowTerrainNormals(char *args[], int)
 {
-	TheWritableGlobalData->m_showTerrainNormals = TRUE;
+	TheWritableGlobalData->m_showTerrainNormals = true;
 
 	return 1;
 }
 
 Int parseStateMachineDebug(char *args[], int)
 {
-	TheWritableGlobalData->m_stateMachineDebug = TRUE;
+	TheWritableGlobalData->m_stateMachineDebug = true;
 
 	return 1;
 }
 
 Int parseJabber(char *args[], int)
 {
-	TheWritableGlobalData->m_jabberOn = TRUE;
+	TheWritableGlobalData->m_jabberOn = true;
 
 	return 1;
 }
 
 Int parseMunkee(char *args[], int)
 {
-	TheWritableGlobalData->m_munkeeOn = TRUE;
+	TheWritableGlobalData->m_munkeeOn = true;
 
 	return 1;
 }
@@ -671,17 +671,17 @@ Int parseMunkee(char *args[], int)
 
 Int parseScriptDebug(char *args[], int)
 {
-	TheWritableGlobalData->m_scriptDebug = TRUE;
-	TheWritableGlobalData->m_winCursors = TRUE;
+	TheWritableGlobalData->m_scriptDebug = true;
+	TheWritableGlobalData->m_winCursors = true;
 
 	return 1;
 }
 
 Int parseParticleEdit(char *args[], int)
 {
-	TheWritableGlobalData->m_particleEdit = TRUE;
-	TheWritableGlobalData->m_winCursors = TRUE;
-	TheWritableGlobalData->m_windowed = TRUE;
+	TheWritableGlobalData->m_particleEdit = true;
+	TheWritableGlobalData->m_winCursors = true;
+	TheWritableGlobalData->m_windowed = true;
 
 	return 1;
 }
@@ -698,7 +698,7 @@ Int parseBuildMapCache(char *args[], int)
 #if defined(RTS_DEBUG) || defined(_ALLOW_DEBUG_CHEATS_IN_RELEASE)
 Int parsePreload( char *args[], int num )
 {
-	TheWritableGlobalData->m_preloadAssets = TRUE;
+	TheWritableGlobalData->m_preloadAssets = true;
 
 	return 1;
 }
@@ -708,12 +708,12 @@ Int parsePreload( char *args[], int num )
 #if defined(RTS_DEBUG)
 Int parseDisplayDebug(char *args[], int)
 {
-	TheWritableGlobalData->m_displayDebug = TRUE;
+	TheWritableGlobalData->m_displayDebug = true;
 
 	return 1;
 }
 
-static Bool s_hasSaveTo = FALSE;
+static Bool s_hasSaveTo = false;
 
 static Bool isReservedSaveFilename(const char *filename)
 {
@@ -732,10 +732,10 @@ static Bool isReservedSaveFilename(const char *filename)
 	{
 		if (baseLength == strlen(reservedNames[i]) && strnicmp(filename, reservedNames[i], baseLength) == 0)
 		{
-			return TRUE;
+			return true;
 		}
 	}
-	return FALSE;
+	return false;
 }
 
 Int parseSaveAtFrame(char *args[], int num)
@@ -791,7 +791,7 @@ Int parseSaveTo(char *args[], int num)
 		filename.concat(".sav");
 	}
 	TheWritableGlobalData->m_saveToFile = filename;
-	s_hasSaveTo = TRUE;
+	s_hasSaveTo = true;
 	return 2;
 }
 
@@ -808,8 +808,8 @@ Int parseFile(char *args[], int num)
 
 Int parsePreloadEverything( char *args[], int num )
 {
-	TheWritableGlobalData->m_preloadAssets = TRUE;
-	TheWritableGlobalData->m_preloadEverything = TRUE;
+	TheWritableGlobalData->m_preloadAssets = true;
+	TheWritableGlobalData->m_preloadEverything = true;
 
 	return 1;
 }
@@ -819,7 +819,7 @@ Int parseLogAssets( char *args[], int num )
 	FILE *logfile=fopen("PreloadedAssets.txt","w");
 	if (logfile)	//clear the file
 		fclose(logfile);
-	TheWritableGlobalData->m_preloadReport = TRUE;
+	TheWritableGlobalData->m_preloadReport = true;
 
 	return 1;
 }
@@ -827,7 +827,7 @@ Int parseLogAssets( char *args[], int num )
 /// begin stuff for VTUNE
 Int parseVTune ( char *args[], int num )
 {
-	TheWritableGlobalData->m_vTune = TRUE;
+	TheWritableGlobalData->m_vTune = true;
 
 	return 1;
 }
@@ -840,9 +840,9 @@ Int parseLoadSave(char *args[], int num)
 	if (num > 1)
 	{
 		TheWritableGlobalData->m_loadSaveGame = args[1];
-		TheWritableGlobalData->m_shellMapOn = FALSE;
-		TheWritableGlobalData->m_playIntro = FALSE;
-		TheWritableGlobalData->m_playSizzle = FALSE;
+		TheWritableGlobalData->m_shellMapOn = false;
+		TheWritableGlobalData->m_playIntro = false;
+		TheWritableGlobalData->m_playSizzle = false;
 
 		return 2;
 	}
@@ -854,9 +854,9 @@ Int parseLoadReplay(char *args[], int num)
 	if (num > 1)
 	{
 		TheWritableGlobalData->m_loadReplayGame = args[1];
-		TheWritableGlobalData->m_shellMapOn = FALSE;
-		TheWritableGlobalData->m_playIntro = FALSE;
-		TheWritableGlobalData->m_playSizzle = FALSE;
+		TheWritableGlobalData->m_shellMapOn = false;
+		TheWritableGlobalData->m_playIntro = false;
+		TheWritableGlobalData->m_playSizzle = false;
 
 		return 2;
 	}
@@ -875,7 +875,7 @@ Int parseIgnoreReplaySyncErrors(char *args[], int)
 
 Int parseNoFX(char *args[], int)
 {
-	TheWritableGlobalData->m_useFX = FALSE;
+	TheWritableGlobalData->m_useFX = false;
 
 	return 1;
 }
@@ -883,7 +883,7 @@ Int parseNoFX(char *args[], int)
 #if defined(RTS_DEBUG) && ENABLE_CONFIGURABLE_SHROUD
 Int parseNoShroud(char *args[], int)
 {
-	TheWritableGlobalData->m_shroudOn = FALSE;
+	TheWritableGlobalData->m_shroudOn = false;
 
 	return 1;
 }
@@ -891,7 +891,7 @@ Int parseNoShroud(char *args[], int)
 
 Int parseForceBenchmark(char *args[], int)
 {
-	TheWritableGlobalData->m_forceBenchmark = TRUE;
+	TheWritableGlobalData->m_forceBenchmark = true;
 
 	return 1;
 }
@@ -924,7 +924,7 @@ Int parseSync(char *args[], int)
 
 Int parseNoShellMap(char *args[], int)
 {
-	TheWritableGlobalData->m_shellMapOn = FALSE;
+	TheWritableGlobalData->m_shellMapOn = false;
 
 	return 1;
 }
@@ -938,8 +938,8 @@ Int parseNoShaders(char *args[], int)
 
 Int parseNoLogo(char *args[], int)
 {
-	TheWritableGlobalData->m_playIntro = FALSE;
-	TheWritableGlobalData->m_playSizzle = FALSE;
+	TheWritableGlobalData->m_playIntro = false;
+	TheWritableGlobalData->m_playSizzle = false;
 
 	return 1;
 }
@@ -955,14 +955,14 @@ Int parseShellMap(char *args[], int num)
 
 Int parseNoWindowAnimation(char *args[], int num)
 {
-	TheWritableGlobalData->m_animateWindows = FALSE;
+	TheWritableGlobalData->m_animateWindows = false;
 
 	return 1;
 }
 
 Int parseWinCursors(char *args[], int num)
 {
-	TheWritableGlobalData->m_winCursors = TRUE;
+	TheWritableGlobalData->m_winCursors = true;
 
 	return 1;
 }
@@ -977,7 +977,7 @@ Int parseQuickStart( char *args[], int num )
 
 Int parseConstantDebug( char *args[], int num )
 {
-	TheWritableGlobalData->m_constantDebugUpdate = TRUE;
+	TheWritableGlobalData->m_constantDebugUpdate = true;
 
 	return 1;
 }
@@ -985,7 +985,7 @@ Int parseConstantDebug( char *args[], int num )
 #if defined(RTS_DEBUG)
 Int parseExtraLogging( char *args[], int num )
 {
-	TheWritableGlobalData->m_extraLogging = TRUE;
+	TheWritableGlobalData->m_extraLogging = true;
 
 	return 1;
 }
@@ -1003,7 +1003,7 @@ Int parseAllAdvice( char *args[], int num )
 
 Int parseShowTeamDot( char *args[], int num )
 {
-	TheWritableGlobalData->m_showTeamDot = TRUE;
+	TheWritableGlobalData->m_showTeamDot = true;
 
 	return 1;
 }
@@ -1012,7 +1012,7 @@ Int parseShowTeamDot( char *args[], int num )
 #if defined(RTS_DEBUG)
 Int parseSelectAll( char *args[], int num )
 {
-	TheWritableGlobalData->m_allowUnselectableSelection = TRUE;
+	TheWritableGlobalData->m_allowUnselectableSelection = true;
 
 	return 1;
 }
@@ -1030,7 +1030,7 @@ Int parseSeed(char *args[], int num)
 
 Int parseIncrAGPBuf(char *args[], int num)
 {
-	TheWritableGlobalData->m_incrementalAGPBuf = TRUE;
+	TheWritableGlobalData->m_incrementalAGPBuf = true;
 
 	return 1;
 }
@@ -1055,7 +1055,7 @@ Int parsePlayStats(char *args[], int num)
 
 Int parseDemoLoadScreen(char *args[], int num)
 {
-	TheWritableGlobalData->m_loadScreenDemo = TRUE;
+	TheWritableGlobalData->m_loadScreenDemo = true;
 
 	return 1;
 }
@@ -1065,7 +1065,7 @@ Int parseSaveStats(char *args[], int num)
 {
 	if (num > 1)
 	{
-		TheWritableGlobalData->m_saveStats = TRUE;
+		TheWritableGlobalData->m_saveStats = true;
 		TheWritableGlobalData->m_baseStatsDir = args[1];
 	}
 	return 2;
@@ -1077,9 +1077,9 @@ Int parseSaveAllStats(char *args[], int num)
 {
 	if (num > 1)
 	{
-		TheWritableGlobalData->m_saveStats = TRUE;
+		TheWritableGlobalData->m_saveStats = true;
 		TheWritableGlobalData->m_baseStatsDir = args[1];
-		TheWritableGlobalData->m_saveAllStats = TRUE;
+		TheWritableGlobalData->m_saveAllStats = true;
 	}
 	return 2;
 }
@@ -1090,7 +1090,7 @@ Int parseLocalMOTD(char *args[], int num)
 {
 	if (num > 1)
 	{
-		TheWritableGlobalData->m_useLocalMOTD = TRUE;
+		TheWritableGlobalData->m_useLocalMOTD = true;
 		TheWritableGlobalData->m_MOTDPath = args[1];
 	}
 	return 2;
@@ -1100,7 +1100,7 @@ Int parseLocalMOTD(char *args[], int num)
 #if defined(RTS_DEBUG)
 Int parseCameraDebug(char *args[], int num)
 {
-	TheWritableGlobalData->m_debugCamera = TRUE;
+	TheWritableGlobalData->m_debugCamera = true;
 
 	return 1;
 }
@@ -1124,7 +1124,7 @@ Int parseStats(char *args[], int num)
 {
 	if (num > 1)
 	{
-		TheWritableGlobalData->m_dumpStatsAtInterval = TRUE;
+		TheWritableGlobalData->m_dumpStatsAtInterval = true;
 		TheWritableGlobalData->m_statsInterval  = atoi(args[1]);
 	}
 	return 2;
@@ -1182,7 +1182,7 @@ Int parseJumpToFrame(char *args[], int num)
 
 Int parseUpdateImages(char *args[], int num)
 {
-	TheWritableGlobalData->m_shouldUpdateTGAToDDS = TRUE;
+	TheWritableGlobalData->m_shouldUpdateTGAToDDS = true;
 
 	return 1;
 }
@@ -1496,7 +1496,7 @@ static void parseCommandLine(const CommandLineParam* params, int numParams, Bool
 		argv += 1;
 	}
 	// Preserve arguments recorded by the earlier parsing phase.
-	parsedArguments.resize(argc, FALSE);
+	parsedArguments.resize(argc, false);
 
 #ifdef DEBUG_LOGGING
 	DEBUG_LOG(("Command-line args:"));
@@ -1526,7 +1526,7 @@ static void parseCommandLine(const CommandLineParam* params, int numParams, Bool
 
 			parsedArgCount = params[param].func(argv + arg, argc - arg);
 			for (int i = 0; i < parsedArgCount && arg + i < argc; ++i)
-				parsedArguments[arg + i] = TRUE;
+				parsedArguments[arg + i] = true;
 			break;
 		}
 	}

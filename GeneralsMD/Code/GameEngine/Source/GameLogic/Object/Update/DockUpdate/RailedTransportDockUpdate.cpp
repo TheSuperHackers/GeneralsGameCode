@@ -128,7 +128,7 @@ Bool RailedTransportDockUpdate::action( Object *docker, Object *drone )
 
 	// sanity
 	if( docker == nullptr )
-		return FALSE;
+		return false;
 
 	// set this object as docking with us if not already done so
 	if( m_dockingObjectID != docker->getID() )
@@ -154,7 +154,7 @@ Bool RailedTransportDockUpdate::action( Object *docker, Object *drone )
 			m_dockingObjectID = docker->getID();
 
 			// don't let the user interact with this object anymore
-			TheGameLogic->deselectObject(docker, PLAYERMASK_ALL, TRUE);
+			TheGameLogic->deselectObject(docker, PLAYERMASK_ALL, true);
 			docker->setStatus( MAKE_OBJECT_STATUS_MASK( OBJECT_STATUS_UNSELECTABLE ) );
 
 			// hold the object so physics doesn't mess with it anymore
@@ -173,7 +173,7 @@ Bool RailedTransportDockUpdate::action( Object *docker, Object *drone )
 
 	}
 
-	return TRUE;
+	return true;
 
 }
 
@@ -186,15 +186,15 @@ Bool RailedTransportDockUpdate::isClearToEnter( Object const *docker ) const
 
 	// first do base class restrictions
 	Bool clear = DockUpdate::isClearToEnter( docker );
-	if( clear == FALSE )
-		return FALSE;
+	if( clear == false )
+		return false;
 
 	// we have additional requirements, we are a transporting dock so we can't be full
 	ContainModuleInterface *contain = us->getContain();
-	if( contain && contain->isValidContainerFor( docker, TRUE ) == FALSE )
-		return FALSE;
+	if( contain && contain->isValidContainerFor( docker, true ) == false )
+		return false;
 
-	return TRUE;
+	return true;
 
 }
 
@@ -205,9 +205,9 @@ Bool RailedTransportDockUpdate::isLoadingOrUnloading()
 {
 
 	if( m_unloadingObjectID != INVALID_ID || m_dockingObjectID != INVALID_ID )
-		return TRUE;
+		return true;
 
-	return FALSE;
+	return false;
 
 }
 
@@ -471,7 +471,7 @@ void RailedTransportDockUpdate::unloadNext()
 
 	// get the first contained object
 	Object *unloader = nullptr;
-	openContain->iterateContained( getFirstContain, &unloader, FALSE );
+	openContain->iterateContained( getFirstContain, &unloader, false );
 	if( unloader )
 	{
 

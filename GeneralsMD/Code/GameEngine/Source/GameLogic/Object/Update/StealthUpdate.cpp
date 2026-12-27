@@ -82,7 +82,7 @@ StealthUpdateModuleData::StealthUpdateModuleData()
     m_blackMarketCheckFrames = 0;
     m_enemyDetectionEvaEvent = EVA_Invalid;
     m_ownDetectionEvaEvent = EVA_Invalid;
-    m_grantedBySpecialPower = FALSE;
+    m_grantedBySpecialPower = false;
 }
 
 
@@ -157,7 +157,7 @@ StealthUpdate::StealthUpdate( Thing *thing, const ModuleData* moduleData ) : Upd
 	  setWakeFrame( getObject(), UPDATE_SLEEP_NONE );
 
 	// we do not need to restore a disguise
-	m_xferRestoreDisguise = FALSE;
+	m_xferRestoreDisguise = false;
 
 }
 
@@ -185,7 +185,7 @@ void isBlackMarket( Object *obj, void *userData )
 		{
 			return;
 		}
-		*(Bool*)userData = TRUE;
+		*(Bool*)userData = true;
 	}
 }
 
@@ -275,7 +275,7 @@ Bool StealthUpdate::allowedToStealth( Object *stealthOwner ) const
 			if( !sbInterface->areAllSlavesStealthed() )
 			{
 				sbInterface->revealSlaves();
-				return FALSE;
+				return false;
 			}
 		}
 	}
@@ -283,13 +283,13 @@ Bool StealthUpdate::allowedToStealth( Object *stealthOwner ) const
 	if( flags & STEALTH_NOT_WHILE_ATTACKING && self->getStatusBits().test( OBJECT_STATUS_IS_FIRING_WEAPON ) )
 	{
 		//Doesn't stealth while aggressive (includes approaching).
-		return FALSE;
+		return false;
 	}
 
 	if( flags & STEALTH_NOT_WHILE_USING_ABILITY && self->getStatusBits().test( OBJECT_STATUS_IS_USING_ABILITY ) )
 	{
 		//Doesn't stealth while using a special ability (starting with preparation, which takes place after unpacking).
-		return FALSE;
+		return false;
 	}
 
 	if( flags & STEALTH_ONLY_WITH_BLACK_MARKET && m_nextBlackMarketCheckFrame < now )
@@ -298,17 +298,17 @@ Bool StealthUpdate::allowedToStealth( Object *stealthOwner ) const
 		m_nextBlackMarketCheckFrame += data->m_blackMarketCheckFrames + GameLogicRandomValue( 0, 10 );
 
 		//If we can't find an active black market, then we can't stealth.
-		Bool blackMarket = FALSE;
+		Bool blackMarket = false;
 		self->getControllingPlayer()->iterateObjects( isBlackMarket, &blackMarket );
 		if( !blackMarket )
 		{
-			return FALSE;
+			return false;
 		}
 	}
 
 	if( !stealthOwner->getStatusBits().test( OBJECT_STATUS_CAN_STEALTH ) )
 	{
-		return FALSE;
+		return false;
 	}
 
 	const UnsignedInt *lastDamageTimestamp = self->getBodyModule()->getLastDamageTimestamp();
@@ -325,18 +325,18 @@ Bool StealthUpdate::allowedToStealth( Object *stealthOwner ) const
 #endif
 			{
 				//Can't stealth if we just took damage in the last frame or two.
-				return FALSE;
+				return false;
 			}
 		}
 	}
 
 	//We need all required status or else we fail
 	if( !self->getStatusBits().testForAll( data->m_requiredStatus ) )
-		return FALSE;
+		return false;
 
 	//If we have any forbidden statii, then fail
 	if( self->getStatusBits().testForAny( data->m_forbiddenStatus ) )
-		return FALSE;
+		return false;
 
 
 	//Do a quick preliminary test to see if we are restricted by firing particular weapons and we fired a shot last frame or this frame.
@@ -345,7 +345,7 @@ Bool StealthUpdate::allowedToStealth( Object *stealthOwner ) const
 		if( (flags & STEALTH_NOT_WHILE_FIRING_WEAPON) == STEALTH_NOT_WHILE_FIRING_WEAPON )
 		{
 			//Not allowed to stealth while firing ANY weapon!
-			return FALSE;
+			return false;
 		}
 
 		//Now do weapon specific checks.
@@ -358,7 +358,7 @@ Bool StealthUpdate::allowedToStealth( Object *stealthOwner ) const
 			weapon = self->getWeaponInWeaponSlot( PRIMARY_WEAPON );
 			if( weapon && weapon->getLastShotFrame() >= lastFrame )
 			{
-				return FALSE;
+				return false;
 			}
 		}
 		if( flags & STEALTH_NOT_WHILE_FIRING_SECONDARY )
@@ -367,7 +367,7 @@ Bool StealthUpdate::allowedToStealth( Object *stealthOwner ) const
 			weapon = self->getWeaponInWeaponSlot( SECONDARY_WEAPON );
 			if( weapon && weapon->getLastShotFrame() >= lastFrame )
 			{
-				return FALSE;
+				return false;
 			}
 		}
 		if( flags & STEALTH_NOT_WHILE_FIRING_TERTIARY )
@@ -376,7 +376,7 @@ Bool StealthUpdate::allowedToStealth( Object *stealthOwner ) const
 			weapon = self->getWeaponInWeaponSlot( TERTIARY_WEAPON );
 			if( weapon && weapon->getLastShotFrame() >= lastFrame )
 			{
-				return FALSE;
+				return false;
 			}
 		}
 	}
@@ -387,7 +387,7 @@ Bool StealthUpdate::allowedToStealth( Object *stealthOwner ) const
 		ContainModuleInterface *contain = containedBy->getContain();
 		if( contain && !contain->isGarrisonable() )
 		{
-			return FALSE;
+			return false;
 		}
 	}
 
@@ -398,7 +398,7 @@ Bool StealthUpdate::allowedToStealth( Object *stealthOwner ) const
     if ( myContain && myContain->isPassengerAllowedToFire() )
     {
       if ( myContain->isAnyRiderAttacking() )
-        return FALSE;
+        return false;
 
     }
   }
@@ -408,15 +408,15 @@ Bool StealthUpdate::allowedToStealth( Object *stealthOwner ) const
 	const PhysicsBehavior *physics = self->getPhysics();
 	if ((flags & STEALTH_NOT_WHILE_MOVING) && physics != nullptr &&
 					physics->getVelocityMagnitude() > getStealthUpdateModuleData()->m_stealthSpeed)
-		return FALSE;
+		return false;
 
 	if( self->testScriptStatusBit(OBJECT_STATUS_SCRIPT_UNSTEALTHED))
 	{
 		//We can't stealth because a script disabled this ability for this object!
-		return FALSE;
+		return false;
 	}
 
-	return TRUE;
+	return true;
 }
 
 
@@ -588,14 +588,14 @@ UpdateSleepTime StealthUpdate::update()
 {
 
 	// restore disguise if we need to from a game load
-	if( m_xferRestoreDisguise == TRUE )
+	if( m_xferRestoreDisguise == true )
 	{
 		Drawable *draw = getObject()->getDrawable();
-		Bool wasHidden = FALSE;
+		Bool wasHidden = false;
 
 		// hack! if drawable was hidden (such as if we're inside a container) we must keep that state
 		if( draw && draw->isDrawableEffectivelyHidden() )
-			wasHidden = TRUE;
+			wasHidden = true;
 
 		// do the change (we get a new drawable from this)
 		changeVisualDisguise();
@@ -603,7 +603,7 @@ UpdateSleepTime StealthUpdate::update()
 		// restore hidden state in the new drawable
 		draw = getObject()->getDrawable();
 		if( wasHidden && draw )
-			draw->setDrawableHidden( TRUE );
+			draw->setDrawableHidden( true );
 
 	}
 
@@ -727,13 +727,13 @@ UpdateSleepTime StealthUpdate::update()
 			if( ai->getLastCommandSource() == CMD_FROM_PLAYER )
 			{
 				//No exploits :)
-				receiveGrant( FALSE );
+				receiveGrant( false );
 			}
 		}
 		if( m_framesGranted == 0 )
 		{
 			//Disable it now that it has officially expired.
-			receiveGrant( FALSE );
+			receiveGrant( false );
 		}
 	}
 
@@ -774,13 +774,13 @@ UpdateSleepTime StealthUpdate::update()
 		hintDetectableWhileUnstealthed();
 	}
 
-	Bool detectedStatusChangedThisFrame = FALSE;
+	Bool detectedStatusChangedThisFrame = false;
 	if (m_detectionExpiresFrame > now)
 	{
 		// if this is the first time being detected, play stealth off sound
 		if( !self->getStatusBits().test( OBJECT_STATUS_DETECTED ) )
 		{
-			detectedStatusChangedThisFrame = TRUE;
+			detectedStatusChangedThisFrame = true;
 			AudioEventRTS soundEvent = *self->getTemplate()->getSoundStealthOff();
 			soundEvent.setObjectID(self->getID());
 			TheAudio->addAudioEvent( &soundEvent );
@@ -793,7 +793,7 @@ UpdateSleepTime StealthUpdate::update()
 		// if this is the first time your clearing the detected status, play the stealth on sound
 		if( self->getStatusBits().test( OBJECT_STATUS_DETECTED ) )
 		{
-			detectedStatusChangedThisFrame = TRUE;
+			detectedStatusChangedThisFrame = true;
 			//Only play sound effect if the selected object is controllable.
 			if( self->isLocallyControlled() )
 			{
@@ -1117,7 +1117,7 @@ void StealthUpdate::changeVisualDisguise()
 	TheRadar->addObject( self );
 
 	// couldn't possibly need to restore a disguise now :)
-	m_xferRestoreDisguise = FALSE;
+	m_xferRestoreDisguise = false;
 
 }
 
@@ -1173,7 +1173,7 @@ void StealthUpdate::xfer( Xfer *xfer )
 	{
 
 		m_disguiseAsTemplate = nullptr;
-		if( name.isEmpty() == FALSE )
+		if( name.isEmpty() == false )
 		{
 
 			m_disguiseAsTemplate = TheThingFactory->findTemplate( name );
@@ -1225,6 +1225,6 @@ void StealthUpdate::loadPostProcess()
 	// may be pointing at it etc.
 	//
 	if( isDisguised() )
-		m_xferRestoreDisguise = TRUE;
+		m_xferRestoreDisguise = true;
 
 }

@@ -85,9 +85,9 @@ void ShowReplaySavedPopup(Bool show)
 {
 	if (replaySavedParent != nullptr) {
 		if (show) {
-			replaySavedParent->winHide(FALSE);
+			replaySavedParent->winHide(false);
 		} else {
-			replaySavedParent->winHide(TRUE);
+			replaySavedParent->winHide(true);
 		}
 	}
 }
@@ -100,7 +100,7 @@ static void closeSaveMenu( GameWindow *window )
 	WindowLayout *layout = window->winGetLayout();
 
 	if( layout )
-		layout->hide( TRUE );
+		layout->hide( true );
 
 }
 
@@ -127,11 +127,11 @@ void PopupReplayInit( WindowLayout *layout, void *userData )
 		DEBUG_CRASH(("replaySavedParent == nullptr"));
 	}
 
-	ShowReplaySavedPopup(FALSE);
+	ShowReplaySavedPopup(false);
 
 	// enable the menu action buttons
 	GameWindow *buttonFrame = TheWindowManager->winGetWindowFromId( parent, NAMEKEY( "PopupReplay.wnd:MenuButtonFrame" ) );
-	buttonFrame->winEnable( TRUE );
+	buttonFrame->winEnable( true );
 
 	// get the listbox that will have the save games in it
 	GameWindow *listboxGames = TheWindowManager->winGetWindowFromId( nullptr, listboxGamesKey );
@@ -148,7 +148,7 @@ void PopupReplayInit( WindowLayout *layout, void *userData )
 	GameWindow *control = TheWindowManager->winGetWindowFromId( parent, buttonSaveKey );
 	if( control )
 	{
-		control->winEnable( FALSE );
+		control->winEnable( false );
 	}
 
 }
@@ -174,11 +174,11 @@ void PopupReplayUpdate( WindowLayout *layout, void *userData )
 		// check to see if its time to take it down.
 		if ((timeGetTime() - s_fileSavePopupStartTime) >= s_fileSavePopupDuration)
 		{
-			ShowReplaySavedPopup(FALSE);
+			ShowReplaySavedPopup(false);
 
 			// close the save/load menu
 			closeSaveMenu( parent );
-			ScoreScreenEnableControls(TRUE);
+			ScoreScreenEnableControls(true);
 
 			// reset the timer to 0 cause we have to.
 			s_fileSavePopupStartTime = 0;
@@ -328,7 +328,7 @@ void reallySaveReplay()
 	// populate the listbox with the save games on disk
 	PopulateReplayFileListbox(listboxGames);
 
-	ShowReplaySavedPopup(TRUE);
+	ShowReplaySavedPopup(true);
 	s_fileSavePopupStartTime = timeGetTime();
 }
 
@@ -363,7 +363,7 @@ WindowMsgHandledType PopupReplaySystem( GameWindow *window, UnsignedInt msg,
 
 			// if we're givin the opportunity to take the keyboard focus we must say we want it
 			if( mData1 == TRUE )
-				*(Bool *)mData2 = TRUE;
+				*(Bool *)mData2 = true;
 
 			break;
 
@@ -441,7 +441,7 @@ WindowMsgHandledType PopupReplaySystem( GameWindow *window, UnsignedInt msg,
 
 				// close the save/load menu
 				closeSaveMenu( window );
-				ScoreScreenEnableControls(TRUE);
+				ScoreScreenEnableControls(true);
 
 			}
 
@@ -463,11 +463,11 @@ WindowMsgHandledType PopupReplaySystem( GameWindow *window, UnsignedInt msg,
 				{
 					if( filename.isEmpty() )
 					{
-						control->winEnable( FALSE );
+						control->winEnable( false );
 					}
 					else
 					{
-						control->winEnable( TRUE );
+						control->winEnable( true );
 					}
 				}
 			}

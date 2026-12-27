@@ -391,7 +391,7 @@ public:
 		size. It fills in the array to the correct counts. This is handy because we must traverse
 		the team's list-of-objects only once.
 	*/
-	void countObjectsByThingTemplate(Int numTmplates, const ThingTemplate* const* things, Bool ignoreDead, Int *counts, Bool ignoreUnderConstruction = TRUE ) const;
+	void countObjectsByThingTemplate(Int numTmplates, const ThingTemplate* const* things, Bool ignoreDead, Int *counts, Bool ignoreUnderConstruction = true ) const;
 
 
 	/**
@@ -465,7 +465,7 @@ public:
 		deleted on the next update, if it is a deletable team.
 		IgnoreDead lets you not delete people who are dying anyway.  Needed for scripts.
 	*/
-	void deleteTeam(Bool ignoreDead = FALSE);
+	void deleteTeam(Bool ignoreDead = false);
 
 	/**
 		a convenience routine used to estimate the team's position by just returning the position
@@ -552,7 +552,7 @@ public:
 	/**
 		count for all the team instances belonging to this prototype.
 	*/
-	void countObjectsByThingTemplate(Int numTmplates, const ThingTemplate* const* things, Bool ignoreDead, Int *counts, Bool ignoreUnderConstruction = TRUE ) const;
+	void countObjectsByThingTemplate(Int numTmplates, const ThingTemplate* const* things, Bool ignoreDead, Int *counts, Bool ignoreUnderConstruction = true ) const;
 
 	/**
 		count the buildings owned by this Team template

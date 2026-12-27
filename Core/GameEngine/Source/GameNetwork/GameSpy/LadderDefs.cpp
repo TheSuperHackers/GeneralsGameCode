@@ -47,12 +47,12 @@ LadderInfo::LadderInfo()
 	playersPerTeam = 1;
 	minWins = 0;
 	maxWins = 0;
-	randomMaps = TRUE;
-	randomFactions = TRUE;
-	validQM = TRUE;
-	validCustom = FALSE;
+	randomMaps = true;
+	randomFactions = true;
+	validQM = true;
+	validCustom = false;
 	port = 0;
-	submitReplay = FALSE;
+	submitReplay = false;
 	index = -1;
 }
 
@@ -254,9 +254,9 @@ LadderList::LadderList()
 
 	AsciiString rawMotd = TheGameSpyConfig->getLeftoverConfig();
 	AsciiString line;
-	Bool inLadders = FALSE;
-	Bool inSpecialLadders = FALSE;
-	Bool inLadder = FALSE;
+	Bool inLadders = false;
+	Bool inSpecialLadders = false;
+	Bool inLadder = false;
 	LadderInfo *lad = nullptr;
 	Int index = 1;
 	AsciiString rawLadder;
@@ -273,34 +273,34 @@ LadderList::LadderList()
 
 		if (!inLadders && line.compare("<Ladders>") == 0)
 		{
-			inLadders = TRUE;
+			inLadders = true;
 			rawLadder.clear();
 		}
 		else if (inLadders && line.compare("</Ladders>") == 0)
 		{
-			inLadders = FALSE;
+			inLadders = false;
 		}
 		else if (!inSpecialLadders && line.compare("<SpecialLadders>") == 0)
 		{
-			inSpecialLadders = TRUE;
+			inSpecialLadders = true;
 			rawLadder.clear();
 		}
 		else if (inSpecialLadders && line.compare("</SpecialLadders>") == 0)
 		{
-			inSpecialLadders = FALSE;
+			inSpecialLadders = false;
 		}
 		else if (inLadders || inSpecialLadders)
 		{
 			if (line.startsWith("<Ladder ") && !inLadder)
 			{
-				inLadder = TRUE;
+				inLadder = true;
 				rawLadder.clear();
 				rawLadder.concat(line);
 				rawLadder.concat('\n');
 			}
 			else if (line.compare("</Ladder>") == 0 && inLadder)
 			{
-				inLadder = FALSE;
+				inLadder = false;
 				rawLadder.concat(line);
 				rawLadder.concat('\n');
 				if ((lad = parseLadder(rawLadder)) != nullptr)
@@ -444,7 +444,7 @@ void LadderList::loadLocalLadders()
 	AsciiString dirname;
 	dirname.format("%sGeneralsOnline\\Ladders\\", TheGlobalData->getPath_UserData().str());
 	FilenameList filenameList;
-	TheFileSystem->getFileListInDirectory(dirname, "*.ini", filenameList, TRUE);
+	TheFileSystem->getFileListInDirectory(dirname, "*.ini", filenameList, true);
 
 	Int index = -1;
 
@@ -513,8 +513,8 @@ void LadderList::checkLadder( AsciiString fname, Int index )
 	li->index = index;
 
 	// ladders are QM-only at this point, which kinda invalidates the whole concept of local ladders.  Oh well.
-	li->validQM = FALSE; // no local ladders in QM
-	li->validCustom = FALSE;
+	li->validQM = false; // no local ladders in QM
+	li->validCustom = false;
 
 	//for (Int i=0; i<4; ++i)
 	//	fname.removeLastChar(); // remove .lad

@@ -42,7 +42,7 @@ typedef UnsignedByte W3DShroudLevel;
 class W3DShroudMaterialPassClass : public MaterialPassClass
 {
 public:
-	W3DShroudMaterialPassClass() : m_isTransparentObjectPass(FALSE) {}
+	W3DShroudMaterialPassClass() : m_isTransparentObjectPass(false) {}
 	virtual void	Install_Materials() const override;
 	virtual void	UnInstall_Materials() const override;
 	void enableTransparentObjectPass(Bool enable) {m_isTransparentObjectPass = enable;}
@@ -59,7 +59,7 @@ protected:
 class W3DMaskMaterialPassClass : public MaterialPassClass
 {
 public:
-	W3DMaskMaterialPassClass() : m_texture(nullptr), m_allowUninstall(TRUE) {}
+	W3DMaskMaterialPassClass() : m_texture(nullptr), m_allowUninstall(true) {}
 	virtual void	Install_Materials() const override;
 	virtual void	UnInstall_Materials() const override;
 	void	setTexture(TextureClass *texture)	{m_texture=texture;}
@@ -92,7 +92,7 @@ public:
 	Int	 getTextureWidth()		{return m_dstTextureWidth;}	///<internal use by the shader system.
 	Int	 getTextureHeight()		{return m_dstTextureHeight;}
 	W3DShroudLevel getShroudLevel(Int x, Int y);
-	void setShroudLevel(Int x, Int y, W3DShroudLevel,Bool textureOnly=FALSE);
+	void setShroudLevel(Int x, Int y, W3DShroudLevel,Bool textureOnly=false);
 	void setShroudFilter(Bool enable);	///<turns on bilinear filtering of shroud cells.
 	void setBorderShroudLevel(W3DShroudLevel level);	///<color that will appear in unused border terrain.
 	Real	getDrawOriginX()	{return m_drawOriginX;}	///<returns ws origin of first pixel in shroud texture.

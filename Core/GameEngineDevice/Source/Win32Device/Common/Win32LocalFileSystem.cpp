@@ -71,7 +71,7 @@ File * Win32LocalFileSystem::openFile(const Char *filename, Int access, size_t b
 	// TheSuperHackers @fix Mauller 21/04/2025 Create new file handle when necessary to prevent memory leak
 	Win32LocalFile *file = newInstance( Win32LocalFile );
 
-	if (file->open(filename, access, bufferSize) == FALSE) {
+	if (file->open(filename, access, bufferSize) == false) {
 		deleteInstance(file);
 		file = nullptr;
 	} else {
@@ -117,10 +117,10 @@ Bool Win32LocalFileSystem::doesFileExist(const Char *filename) const
 {
 	//USE_PERF_TIMER(Win32LocalFileSystem_doesFileExist)
 	if (_access(filename, 0) == 0) {
-		return TRUE;
+		return true;
 	}
 
-	return FALSE;
+	return false;
 }
 
 void Win32LocalFileSystem::getFileListInDirectory(const AsciiString& currentDirectory, const AsciiString& originalDirectory, const AsciiString& searchName, FilenameList & filenameList, Bool searchSubdirectories) const
@@ -181,7 +181,7 @@ Bool Win32LocalFileSystem::getFileInfo(const AsciiString& filename, FileInfo *fi
 	findHandle = FindFirstFile(filename.str(), &findData);
 
 	if (findHandle == INVALID_HANDLE_VALUE) {
-		return FALSE;
+		return false;
 	}
 
 	fileInfo->sizeHigh = findData.nFileSizeHigh;
@@ -191,7 +191,7 @@ Bool Win32LocalFileSystem::getFileInfo(const AsciiString& filename, FileInfo *fi
 
 	FindClose(findHandle);
 
-	return TRUE;
+	return true;
 }
 
 Bool Win32LocalFileSystem::createDirectory(AsciiString directory)
@@ -199,7 +199,7 @@ Bool Win32LocalFileSystem::createDirectory(AsciiString directory)
 	if ((!directory.isEmpty()) && (directory.getLength() < _MAX_DIR)) {
 		return (CreateDirectory(directory.str(), nullptr) != 0);
 	}
-	return FALSE;
+	return false;
 }
 
 AsciiString Win32LocalFileSystem::normalizePath(const AsciiString& filePath) const

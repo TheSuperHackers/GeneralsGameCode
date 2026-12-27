@@ -259,7 +259,7 @@ void TunnelTracker::onTunnelDestroyed( const Object *deadTunnel )
 	if( m_tunnelCount == 0 )
 	{
 		// Kill everyone in our contain list.  Cave in!
-		iterateContained( destroyObject, nullptr, FALSE );
+		iterateContained( destroyObject, nullptr, false );
 		m_containList.clear();
 		m_containListSize = 0;
 	}
@@ -299,7 +299,7 @@ void TunnelTracker::onTunnelDestroyed( const Object *deadTunnel )
 	if( m_tunnelIDs.empty() )
 	{
 		// Kill everyone in our contain list.  Cave in!
-		iterateContained( destroyObject, nullptr, FALSE );
+		iterateContained( destroyObject, nullptr, false );
 		m_containList.clear();
 		m_containListSize = 0;
 	}
@@ -335,7 +335,7 @@ void TunnelTracker::destroyObject( Object *obj, void * )
 #if RETAIL_COMPATIBLE_CRC || PRESERVE_TUNNEL_HEAL_STACKING
 void TunnelTracker::healObjects(Real frames)
 {
-	iterateContained(healObject, &frames, FALSE);
+	iterateContained(healObject, &frames, false);
 }
 #else
 void TunnelTracker::healObjects()
@@ -346,7 +346,7 @@ void TunnelTracker::healObjects()
 		m_needsFullHealTimeUpdate = false;
 	}
 
-	iterateContained(healObject, &m_framesForFullHeal, FALSE);
+	iterateContained(healObject, &m_framesForFullHeal, false);
 }
 #endif
 

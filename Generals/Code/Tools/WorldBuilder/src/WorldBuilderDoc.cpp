@@ -247,7 +247,7 @@ public:
 		Dict *worldDict = MapObject::getWorldDict();
 		if (worldDict)
 		{
-			Bool exists = FALSE;
+			Bool exists = false;
 			compressionToUse = (CompressionType)worldDict->getInt(TheKey_compression, &exists);
 			if (!exists || compressionToUse > COMPRESSION_MAX || compressionToUse < COMPRESSION_MIN)
 				compressionToUse = CompressionManager::getPreferredCompression();

@@ -916,7 +916,7 @@ void TeamPrototype::teamAboutToBeDeleted(Team* team)
 Script *TeamPrototype::getGenericScript(Int scriptToRetrieve)
 {
 	if (!m_retrievedGenericScripts) {
-		m_retrievedGenericScripts = TRUE;	// set this to true so we won't do the lookup again.
+		m_retrievedGenericScripts = true;	// set this to true so we won't do the lookup again.
 		// Go get them from the script engine, and duplicate each one.
 		for (Int i = 0; i < MAX_GENERIC_SCRIPTS; ++i) {
 			const Script *tmpScript = nullptr;
@@ -1316,7 +1316,7 @@ Team::Team(TeamPrototype *proto, TeamID id ) :
 	m_curUnits(0),
 	m_wasIdle(false)
 {
-	m_created = FALSE;
+	m_created = false;
 	m_commonAttackTarget = INVALID_ID;
 	// allocate new relation map pools
 	m_playerRelations = newInstance(PlayerRelationMap);
@@ -2585,7 +2585,7 @@ void Team::xfer( Xfer *xfer )
 	ObjectID memberID;
 	UnsignedShort memberCount = 0;
 	for( DLINK_ITERATOR< Object > objIt = iterate_TeamMemberList();
-			 objIt.done() == FALSE;
+			 objIt.done() == false;
 			 objIt.advance() )
 		memberCount++;
 	xfer->xferUnsignedShort( &memberCount );
@@ -2595,7 +2595,7 @@ void Team::xfer( Xfer *xfer )
 
 		// save all member info
 		for( DLINK_ITERATOR< Object > objIt = iterate_TeamMemberList();
-				 objIt.done() == FALSE;
+				 objIt.done() == false;
 				 objIt.advance() )
 		{
 
@@ -2721,7 +2721,7 @@ void Team::loadPostProcess()
 		// check everything here to make sure that all the objects that should be on the team,
 		// are in fact on the team
 		//
-		if( isInList_TeamMemberList( obj ) == FALSE )
+		if( isInList_TeamMemberList( obj ) == false )
 		{
 
 			DEBUG_CRASH(( "Team::loadPostProcess - Object '%s'(%d) should be in team list but is not",

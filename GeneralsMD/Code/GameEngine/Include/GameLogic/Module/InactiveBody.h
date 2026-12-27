@@ -59,7 +59,7 @@ public:
 
 	virtual void setArmorSetFlag(ArmorSetType ast) override { /* nothing */ }
 	virtual void clearArmorSetFlag(ArmorSetType ast) override { /* nothing */ }
-	virtual Bool testArmorSetFlag(ArmorSetType ast) override { return FALSE; }
+	virtual Bool testArmorSetFlag(ArmorSetType ast) override { return false; }
 
 	virtual void internalChangeHealth( Real delta ) override;
 

@@ -248,7 +248,7 @@ BOOL RoadOptions::OnInitDialog()
 		char				fileBuf[_MAX_PATH];
 
 		FilenameList filenameList;
-		TheFileSystem->getFileListInDirectory(ROAD_DIRECTORY, "*.tga", filenameList, FALSE);
+		TheFileSystem->getFileListInDirectory(ROAD_DIRECTORY, "*.tga", filenameList, false);
 
 		if (!filenameList.empty()) {
 			FilenameList::iterator it = filenameList.begin();
@@ -370,7 +370,7 @@ void RoadOptions::addRoad(char *pPath, Int terrainNdx, HTREEITEM parent)
 {
 	TerrainRoadType *road;
 	char buffer[_MAX_PATH];
-	Bool doAdd = FALSE;
+	Bool doAdd = false;
 
 	// try to find the road in our INI definition
 	road = TheTerrainRoads->findRoadOrBridge( AsciiString( pPath ) );
@@ -378,7 +378,7 @@ void RoadOptions::addRoad(char *pPath, Int terrainNdx, HTREEITEM parent)
 	{
 
 		// roads go in a road tree, bridges in their own tree
-		if( road->isBridge() == TRUE )
+		if( road->isBridge() == true )
 			parent = findOrAdd( parent, "Bridges" );
 		else
 			parent = findOrAdd( parent, "Roads" );
@@ -387,7 +387,7 @@ void RoadOptions::addRoad(char *pPath, Int terrainNdx, HTREEITEM parent)
 		strlcpy(buffer, road->getName().str(), ARRAY_SIZE(buffer));
 
 		// do the add
-		doAdd = TRUE;
+		doAdd = true;
 
 	}
 

@@ -142,7 +142,7 @@ Bool StreamingArchiveFile::open( const Char *filename, Int access, size_t buffer
 
 	if ( file == nullptr )
 	{
-		return FALSE;
+		return false;
 	}
 
 	return open( file );
@@ -154,7 +154,7 @@ Bool StreamingArchiveFile::open( const Char *filename, Int access, size_t buffer
 
 Bool StreamingArchiveFile::open( File *file )
 {
-	return TRUE;
+	return true;
 }
 
 //============================================================================
@@ -164,11 +164,11 @@ Bool StreamingArchiveFile::openFromArchive(File *archiveFile, const AsciiString&
 {
 	//USE_PERF_TIMER(StreamingArchiveFile)
 	if (archiveFile == nullptr) {
-		return FALSE;
+		return false;
 	}
 
-	if (File::open(filename.str(), File::READ | File::BINARY | File::STREAMING) == FALSE) {
-		return FALSE;
+	if (File::open(filename.str(), File::READ | File::BINARY | File::STREAMING) == false) {
+		return false;
 	}
 
 	m_file = archiveFile;
@@ -177,11 +177,11 @@ Bool StreamingArchiveFile::openFromArchive(File *archiveFile, const AsciiString&
 	m_curPos = 0;
 
 	if (m_file->seek(offset, File::START) != offset) {
-		return FALSE;
+		return false;
 	}
 
 	if (m_file->seek(size) != m_startingPos + size) {
-		return FALSE;
+		return false;
 	}
 
 	// We know this will succeed.
@@ -189,7 +189,7 @@ Bool StreamingArchiveFile::openFromArchive(File *archiveFile, const AsciiString&
 
 	m_nameStr = filename;
 
-	return TRUE;
+	return true;
 }
 
 //=================================================================

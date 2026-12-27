@@ -134,9 +134,9 @@ Bool DoesCommandRequireACommandID(NetCommandType type)
 	case NETCOMMANDTYPE_DISCONNECTVOTE:
 	case NETCOMMANDTYPE_DISCONNECTFRAME:
 	case NETCOMMANDTYPE_DISCONNECTSCREENOFF:
-		return TRUE;
+		return true;
 	default:
-		return FALSE;
+		return false;
 	}
 }
 
@@ -156,9 +156,9 @@ Bool IsCommandSynchronized(NetCommandType type)
 	case NETCOMMANDTYPE_PLAYERLEAVE:
 	case NETCOMMANDTYPE_RUNAHEAD:
 	case NETCOMMANDTYPE_DESTROYPLAYER:
-		return TRUE;
+		return true;
 	default:
-		return FALSE;
+		return false;
 	}
 }
 
@@ -180,9 +180,9 @@ Bool CommandRequiresDirectSend(const NetCommandMsg* msg)
 	case NETCOMMANDTYPE_DISCONNECTVOTE:
 	case NETCOMMANDTYPE_DISCONNECTFRAME:
 	case NETCOMMANDTYPE_DISCONNECTSCREENOFF:
-		return TRUE;
+		return true;
 	default:
-		return FALSE;
+		return false;
 	}
 }
 

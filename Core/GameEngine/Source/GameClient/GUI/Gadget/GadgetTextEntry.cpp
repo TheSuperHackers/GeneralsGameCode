@@ -381,7 +381,7 @@ WindowMsgHandledType GadgetTextEntrySystem( GameWindow *window, UnsignedInt msg,
 				BitClear( instData->m_state, WIN_STATE_HILITED );
 
 				if( e->constructList )
-					e->constructList->winHide( TRUE );
+					e->constructList->winHide( true );
 				e->constructText->setText( UnicodeString::TheEmptyString );
 				e->conCharPos = 0;
 				if(TheIMEManager && TheIMEManager->isAttachedTo(window))
@@ -404,7 +404,7 @@ WindowMsgHandledType GadgetTextEntrySystem( GameWindow *window, UnsignedInt msg,
 																					mData1,
 																					window->winGetWindowId() );
 
-			*(Bool*)mData2 = TRUE;
+			*(Bool*)mData2 = true;
 			break;
 
 		default:
@@ -574,7 +574,7 @@ UnicodeString GadgetTextEntryGetText( GameWindow *textentry )
 		return UnicodeString::TheEmptyString;
 
 	// verify that this is a list box
-	if( BitIsSet( textentry->winGetStyle(), GWS_ENTRY_FIELD ) == FALSE )
+	if( BitIsSet( textentry->winGetStyle(), GWS_ENTRY_FIELD ) == false )
 		return UnicodeString::TheEmptyString;
 
 	UnicodeString result;

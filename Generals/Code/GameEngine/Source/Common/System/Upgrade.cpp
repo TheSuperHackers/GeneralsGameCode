@@ -225,7 +225,7 @@ UpgradeCenter::UpgradeCenter()
 
 	m_upgradeList = nullptr;
 	m_nextTemplateMaskBit = 0;
-	buttonImagesCached = FALSE;
+	buttonImagesCached = false;
 
 }
 
@@ -288,7 +288,7 @@ void UpgradeCenter::reset()
 		{
 			upgrade->cacheButtonImage();
 		}
-		buttonImagesCached = TRUE;
+		buttonImagesCached = true;
 	}
 }
 
@@ -439,7 +439,7 @@ Bool UpgradeCenter::canAffordUpgrade( Player *player, const UpgradeTemplate *upg
 
 	// sanity
 	if( player == nullptr || upgradeTemplate == nullptr )
-		return FALSE;
+		return false;
 
 	// money check
 	Money *money = player->getMoney();
@@ -450,12 +450,12 @@ Bool UpgradeCenter::canAffordUpgrade( Player *player, const UpgradeTemplate *upg
 		{
 			TheInGameUI->message( "GUI:NotEnoughMoneyToUpgrade" );
 		}
-		return FALSE;
+		return false;
 	}
 
 	/// @todo maybe have prereq checks for upgrades???
 
-	return TRUE;  // all is well
+	return true;  // all is well
 
 }
 

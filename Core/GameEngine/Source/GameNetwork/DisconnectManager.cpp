@@ -43,7 +43,7 @@ DisconnectManager::DisconnectManager()
 	m_lastFrame = 0;
 	m_lastFrameTime = 0;
 	m_lastKeepAliveSendTime = 0;
-	m_haveNotifiedOtherPlayersOfCurrentFrame = FALSE;
+	m_haveNotifiedOtherPlayersOfCurrentFrame = false;
 	m_timeOfDisconnectScreenOn = 0;
 
 	for( i = 0; i < MAX_SLOTS; ++i) {
@@ -57,7 +57,7 @@ DisconnectManager::DisconnectManager()
 
 	for( i = 0; i < MAX_SLOTS; ++i) {
 		for (Int j = 0; j < MAX_SLOTS; ++j) {
-			m_playerVotes[i][j].vote = FALSE;
+			m_playerVotes[i][j].vote = false;
 			m_playerVotes[i][j].frame = 0;
 		}
 	}
@@ -78,14 +78,14 @@ void DisconnectManager::init() {
 	Int i = 0;
 	for (; i < MAX_SLOTS; ++i) {
 		for (Int j = 0; j < MAX_SLOTS; ++j) {
-			m_playerVotes[i][j].vote = FALSE;
+			m_playerVotes[i][j].vote = false;
 			m_playerVotes[i][j].frame = 0;
 		}
 	}
 
 	for (i = 0; i < MAX_SLOTS; ++i) {
 		m_disconnectFrames[i] = 0;
-		m_disconnectFramesReceived[i] = FALSE;
+		m_disconnectFramesReceived[i] = false;
 	}
 
 	m_pingFrame = 0;
@@ -208,10 +208,10 @@ void DisconnectManager::updateDisconnectStatus(ConnectionManager *conMgr) {
 // if someone is more than 2/3 timed out, lets get our frame numbers sync'd up.  Also if someone is voted out
 // lets do the same thing.
 
-				if (m_haveNotifiedOtherPlayersOfCurrentFrame == FALSE) {
-					if ((newTime < TheGlobalData->m_networkPlayerTimeoutTime / 3) || (isPlayerVotedOut(slot, conMgr) == TRUE)) {
+				if (m_haveNotifiedOtherPlayersOfCurrentFrame == false) {
+					if ((newTime < TheGlobalData->m_networkPlayerTimeoutTime / 3) || (isPlayerVotedOut(slot, conMgr) == true)) {
 						TheNetwork->notifyOthersOfCurrentFrame();
-						m_haveNotifiedOtherPlayersOfCurrentFrame = TRUE;
+						m_haveNotifiedOtherPlayersOfCurrentFrame = true;
 					}
 
 					DEBUG_LOG(("DisconnectManager::updateDisconnectStatus - curTime = %d, m_timeOfDisconnectScreenOn = %d, curTime - m_timeOfDisconnectScreenOn = %d", curTime, m_timeOfDisconnectScreenOn, curTime - m_timeOfDisconnectScreenOn));
@@ -219,17 +219,17 @@ void DisconnectManager::updateDisconnectStatus(ConnectionManager *conMgr) {
 					if (m_timeOfDisconnectScreenOn != 0) {
 						if ((curTime - m_timeOfDisconnectScreenOn) > TheGlobalData->m_networkDisconnectScreenNotifyTime) {
 							TheNetwork->notifyOthersOfCurrentFrame();
-							m_haveNotifiedOtherPlayersOfCurrentFrame = TRUE;
+							m_haveNotifiedOtherPlayersOfCurrentFrame = true;
 						}
 					}
 				}
 
-				if ((newTime < 0) || (isPlayerVotedOut(slot, conMgr) == TRUE)) {
+				if ((newTime < 0) || (isPlayerVotedOut(slot, conMgr) == true)) {
 					newTime = 0;
 					DEBUG_LOG(("DisconnectManager::updateDisconnectStatus - player %d(translated slot %d) has been voted out or timed out", i, slot));
-					if (allOnSameFrame(conMgr) == TRUE) {
+					if (allOnSameFrame(conMgr) == true) {
 						DEBUG_LOG(("DisconnectManager::updateDisconnectStatus - all on same frame"));
-						if (isLocalPlayerNextPacketRouter(conMgr) == TRUE) {
+						if (isLocalPlayerNextPacketRouter(conMgr) == true) {
 							DEBUG_LOG(("DisconnectManager::updateDisconnectStatus - local player is next packet router"));
 							DEBUG_LOG(("DisconnectManager::updateDisconnectStatus - about to do the disconnect procedure for player %d", i));
 							sendDisconnectCommand(i, conMgr);
@@ -323,7 +323,7 @@ void DisconnectManager::processPacketRouterQuery(NetCommandMsg *msg, ConnectionM
 	if (conMgr->getPacketRouterSlot() == conMgr->getLocalPlayerID()) {
 		NetPacketRouterAckCommandMsg *ackmsg = newInstance(NetPacketRouterAckCommandMsg);
 		ackmsg->setPlayerID(conMgr->getLocalPlayerID());
-		if (DoesCommandRequireACommandID(ackmsg->getNetCommandType()) == TRUE) {
+		if (DoesCommandRequireACommandID(ackmsg->getNetCommandType()) == true) {
 			ackmsg->setID(GenerateNextCommandID());
 		}
 		DEBUG_LOG(("DisconnectManager::processPacketRouterQuery - We are the new packet router, responding with an packet router ack. Local player is %d", ackmsg->getPlayerID()));
@@ -366,7 +366,7 @@ void DisconnectManager::processDisconnectVote(NetCommandMsg *msg, ConnectionMana
 
 	Int transSlot = translatedSlotPosition(msg->getPlayerID(), conMgr->getLocalPlayerID());
 
-	if (isPlayerInGame(transSlot, conMgr) == FALSE) {
+	if (isPlayerInGame(transSlot, conMgr) == false) {
 		// if they've been timed out, voted out, disconnected, don't count their vote.
 		return;
 	}
@@ -386,7 +386,7 @@ void DisconnectManager::processDisconnectFrame(NetCommandMsg *msg, ConnectionMan
 		return;
 	}
 
-	if (m_disconnectFramesReceived[playerID] == TRUE) {
+	if (m_disconnectFramesReceived[playerID] == true) {
 		DEBUG_LOG(("DisconnectManager::processDisconnectFrame - Got two disconnect frames without an intervening disconnect screen off command from player %d. Frames are %d and %d", playerID, m_disconnectFrames[playerID], cmdMsg->getDisconnectFrame()));
 	}
 
@@ -394,7 +394,7 @@ void DisconnectManager::processDisconnectFrame(NetCommandMsg *msg, ConnectionMan
 	resetPlayersVotes(playerID, cmdMsg->getDisconnectFrame()-1, conMgr);
 
 	m_disconnectFrames[playerID] = cmdMsg->getDisconnectFrame();
-	m_disconnectFramesReceived[playerID] = TRUE;
+	m_disconnectFramesReceived[playerID] = true;
 	DEBUG_LOG(("DisconnectManager::processDisconnectFrame - Got a disconnect frame for player %d, frame = %d, local player is %d, local disconnect frame = %d, command id = %d", cmdMsg->getPlayerID(), cmdMsg->getDisconnectFrame(), conMgr->getLocalPlayerID(), m_disconnectFrames[conMgr->getLocalPlayerID()], cmdMsg->getID()));
 
 	if (playerID == conMgr->getLocalPlayerID()) {
@@ -404,15 +404,15 @@ void DisconnectManager::processDisconnectFrame(NetCommandMsg *msg, ConnectionMan
 		for (Int i = 0; i < MAX_SLOTS; ++i) {
 			if (i != playerID) {
 				Int transSlot = translatedSlotPosition(i, conMgr->getLocalPlayerID());
-				if (isPlayerInGame(transSlot, conMgr) == TRUE) {
-					if ((m_disconnectFrames[i] < m_disconnectFrames[playerID]) && (m_disconnectFramesReceived[i] == TRUE)) {
+				if (isPlayerInGame(transSlot, conMgr) == true) {
+					if ((m_disconnectFrames[i] < m_disconnectFrames[playerID]) && (m_disconnectFramesReceived[i] == true)) {
 						DEBUG_LOG(("DisconnectManager::processDisconnectFrame - I have more frames than player %d, my frame = %d, their frame = %d", i, m_disconnectFrames[conMgr->getLocalPlayerID()], m_disconnectFrames[i]));
 						conMgr->sendFrameDataToPlayer(i, m_disconnectFrames[i]);
 					}
 				}
 			}
 		}
-	} else if ((m_disconnectFrames[playerID] < m_disconnectFrames[conMgr->getLocalPlayerID()]) && (m_disconnectFramesReceived[playerID] == TRUE)) {
+	} else if ((m_disconnectFrames[playerID] < m_disconnectFrames[conMgr->getLocalPlayerID()]) && (m_disconnectFramesReceived[playerID] == true)) {
 		DEBUG_LOG(("DisconnectManager::processDisconnectFrame - I have more frames than player %d, my frame = %d, their frame = %d", playerID, m_disconnectFrames[conMgr->getLocalPlayerID()], m_disconnectFrames[playerID]));
 		conMgr->sendFrameDataToPlayer(playerID, m_disconnectFrames[playerID]);
 	}
@@ -431,7 +431,7 @@ void DisconnectManager::processDisconnectScreenOff(NetCommandMsg *msg, Connectio
 	UnsignedInt newFrame = cmdMsg->getNewFrame();
 	if (newFrame >= m_disconnectFrames[playerID]) {
 		DEBUG_LOG(("DisconnectManager::processDisconnectScreenOff - resetting the disconnect screen status for player %d", playerID));
-		m_disconnectFramesReceived[playerID] = FALSE;
+		m_disconnectFramesReceived[playerID] = false;
 		m_disconnectFrames[playerID] = newFrame; // just in case we get packets out of order and the disconnect screen off message gets here before the disconnect frame message.
 
 		DEBUG_LOG(("DisconnectManager::processDisconnectScreenOff - about to call resetPlayersVotes for player %d", playerID));
@@ -440,7 +440,7 @@ void DisconnectManager::processDisconnectScreenOff(NetCommandMsg *msg, Connectio
 }
 
 void DisconnectManager::applyDisconnectVote(Int slot, UnsignedInt frame, Int fromSlot, ConnectionManager *conMgr) {
-	m_playerVotes[slot][fromSlot].vote = TRUE;
+	m_playerVotes[slot][fromSlot].vote = true;
 	m_playerVotes[slot][fromSlot].frame = frame;
 	Int numVotes = countVotesForPlayer(slot);
 	DEBUG_LOG(("DisconnectManager::applyDisconnectVote - added a vote to disconnect slot %d, from slot %d, for frame %d, current votes are %d", slot, fromSlot, frame, numVotes));
@@ -466,7 +466,7 @@ void DisconnectManager::allCommandsReady(UnsignedInt frame, ConnectionManager *c
 
 			// reset the votes since we're moving to a new frame.
 			for (Int i = 0; i < MAX_SLOTS; ++i) {
-				m_playerVotes[i][conMgr->getLocalPlayerID()].vote = FALSE;
+				m_playerVotes[i][conMgr->getLocalPlayerID()].vote = false;
 			}
 
 			DEBUG_LOG(("DisconnectManager::allCommandsReady - resetting m_timeOfDisconnectScreenOn"));
@@ -476,9 +476,9 @@ void DisconnectManager::allCommandsReady(UnsignedInt frame, ConnectionManager *c
 
 Bool DisconnectManager::allowedToContinue() {
 	if (m_disconnectState != DISCONNECTSTATETYPE_SCREENOFF) {
-		return FALSE;
+		return false;
 	}
-	return TRUE;
+	return true;
 }
 
 void DisconnectManager::sendKeepAlive(ConnectionManager *conMgr) {
@@ -487,7 +487,7 @@ void DisconnectManager::sendKeepAlive(ConnectionManager *conMgr) {
 	if (((curTime - m_lastKeepAliveSendTime) > 500) || (m_lastKeepAliveSendTime == -1)) {
 		NetDisconnectKeepAliveCommandMsg *msg = newInstance(NetDisconnectKeepAliveCommandMsg);
 		msg->setPlayerID(conMgr->getLocalPlayerID());
-		if (DoesCommandRequireACommandID(msg->getNetCommandType()) == TRUE) {
+		if (DoesCommandRequireACommandID(msg->getNetCommandType()) == true) {
 			msg->setID(GenerateNextCommandID());
 		}
 		conMgr->sendLocalCommandDirect(msg, ALL_SLOTS ^ (1 << msg->getPlayerID()));
@@ -561,7 +561,7 @@ void DisconnectManager::turnOnScreen(ConnectionManager *conMgr) {
 	resetPlayerTimeouts(conMgr);
 	TheDisconnectMenu->hidePacketRouterTimeout();
 
-	m_haveNotifiedOtherPlayersOfCurrentFrame = FALSE;
+	m_haveNotifiedOtherPlayersOfCurrentFrame = false;
 
 	m_timeOfDisconnectScreenOn = timeGetTime();
 	DEBUG_LOG(("DisconnectManager::turnOnScreen - turned on screen at time %d", m_timeOfDisconnectScreenOn));
@@ -635,7 +635,7 @@ void DisconnectManager::sendVoteCommand(Int slot, ConnectionManager *conMgr) {
 	msg->setPlayerID(conMgr->getLocalPlayerID());
 	msg->setSlot(slot);
 	msg->setVoteFrame(TheGameLogic->getFrame());
-	if (DoesCommandRequireACommandID(msg->getNetCommandType()) == TRUE) {
+	if (DoesCommandRequireACommandID(msg->getNetCommandType()) == true) {
 		msg->setID(GenerateNextCommandID());
 	}
 
@@ -647,8 +647,8 @@ void DisconnectManager::sendVoteCommand(Int slot, ConnectionManager *conMgr) {
 void DisconnectManager::voteForPlayerDisconnect(Int slot, ConnectionManager *conMgr) {
 	Int transSlot = untranslatedSlotPosition(slot, conMgr->getLocalPlayerID());
 
-	if (m_playerVotes[transSlot][conMgr->getLocalPlayerID()].vote == FALSE) {
-		m_playerVotes[transSlot][conMgr->getLocalPlayerID()].vote = TRUE;
+	if (m_playerVotes[transSlot][conMgr->getLocalPlayerID()].vote == false) {
+		m_playerVotes[transSlot][conMgr->getLocalPlayerID()].vote = true;
 
 		sendVoteCommand(transSlot, conMgr);
 
@@ -667,21 +667,21 @@ void DisconnectManager::recalculatePacketRouterIndex(ConnectionManager *conMgr) 
 }
 
 Bool DisconnectManager::allOnSameFrame(ConnectionManager *conMgr) {
-	Bool retval = TRUE;
-	for (Int i = 0; (i < MAX_SLOTS) && (retval == TRUE); ++i) {
+	Bool retval = true;
+	for (Int i = 0; (i < MAX_SLOTS) && (retval == true); ++i) {
 		Int transSlot = translatedSlotPosition(i, conMgr->getLocalPlayerID());
 		if (transSlot == -1) {
 			continue;
 		}
-		if ((conMgr->isPlayerConnected(i) == TRUE) && (isPlayerInGame(transSlot, conMgr) == TRUE)) {
+		if ((conMgr->isPlayerConnected(i) == true) && (isPlayerInGame(transSlot, conMgr) == true)) {
 			// ok, i is someone who is in the game and hasn't timed out yet or been voted out.
-			if (m_disconnectFramesReceived[i] == FALSE) {
+			if (m_disconnectFramesReceived[i] == false) {
 				// we don't know what frame they are on yet.
-				retval = FALSE;
+				retval = false;
 			}
-			if ((m_disconnectFramesReceived[i] == TRUE) && (m_disconnectFrames[conMgr->getLocalPlayerID()] != m_disconnectFrames[i])) {
+			if ((m_disconnectFramesReceived[i] == true) && (m_disconnectFrames[conMgr->getLocalPlayerID()] != m_disconnectFrames[i])) {
 				// We know their frame, but they aren't on the same frame as us.
-				retval = FALSE;
+				retval = false;
 			}
 		}
 	}
@@ -694,35 +694,35 @@ Bool DisconnectManager::isLocalPlayerNextPacketRouter(ConnectionManager *conMgr)
 	Int transSlot = translatedSlotPosition(packetRouterSlot, localSlot);
 
 	// stop when we have found a packet router that is connected
-	while ((transSlot != -1) && (isPlayerInGame(transSlot, conMgr) == FALSE)) {
+	while ((transSlot != -1) && (isPlayerInGame(transSlot, conMgr) == false)) {
 		packetRouterSlot = conMgr->getNextPacketRouterSlot(packetRouterSlot);
 		if ((packetRouterSlot >= MAX_SLOTS) || (packetRouterSlot < 0)) {
 			// don't know who the next packet router is going to be,
 			// so this game is not going to go anywhere anymore.
 			DEBUG_CRASH(("no more players left to be the packet router, this shouldn't happen."));
-			return FALSE;
+			return false;
 		}
 		transSlot = translatedSlotPosition(packetRouterSlot, localSlot);
 	}
 
 	if (packetRouterSlot == localSlot) {
-		return TRUE;
+		return true;
 	}
 
-	return FALSE;
+	return false;
 }
 
 Bool DisconnectManager::hasPlayerTimedOut(Int slot) {
 	if (slot == -1) {
-		return FALSE;
+		return false;
 	}
 
 	time_t newTime = TheGlobalData->m_networkPlayerTimeoutTime - (timeGetTime() - m_playerTimeouts[slot]);
 	if (newTime <= 0) {
-		return TRUE;
+		return true;
 	}
 
-	return FALSE;
+	return false;
 }
 
 // this function assumes that we are the packet router. (or at least that
@@ -751,14 +751,14 @@ void DisconnectManager::sendPlayerDestruct(Int slot, ConnectionManager *conMgr) 
 Bool DisconnectManager::isPlayerVotedOut(Int slot, ConnectionManager *conMgr) {
 	if (slot == -1) {
 		// we can't vote out ourselves.
-		return FALSE;
+		return false;
 	}
 	Int transSlot = untranslatedSlotPosition(slot, conMgr->getLocalPlayerID());
 	Int numVotes = countVotesForPlayer(transSlot);
 	if (numVotes >= (conMgr->getNumPlayers() - 1)) {
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 UnsignedInt DisconnectManager::getMaxDisconnectFrame() {
@@ -774,26 +774,26 @@ UnsignedInt DisconnectManager::getMaxDisconnectFrame() {
 Bool DisconnectManager::isPlayerInGame(Int slot, ConnectionManager *conMgr) {
 	Int transSlot = untranslatedSlotPosition(slot, conMgr->getLocalPlayerID());
 	DEBUG_ASSERTCRASH((transSlot >= 0) && (transSlot < MAX_SLOTS), ("invalid slot number"));
-	if (((transSlot < 0) || (transSlot >= MAX_SLOTS)) || conMgr->isPlayerConnected(transSlot) == FALSE) {
-		return FALSE;
+	if (((transSlot < 0) || (transSlot >= MAX_SLOTS)) || conMgr->isPlayerConnected(transSlot) == false) {
+		return false;
 	}
 
-	if (isPlayerVotedOut(slot, conMgr) == TRUE) {
-		return FALSE;
+	if (isPlayerVotedOut(slot, conMgr) == true) {
+		return false;
 	}
 
-	if (hasPlayerTimedOut(slot) == TRUE) {
-		return FALSE;
+	if (hasPlayerTimedOut(slot) == true) {
+		return false;
 	}
 
-	return TRUE;
+	return true;
 }
 
 void DisconnectManager::playerHasAdvancedAFrame(Int slot, UnsignedInt frame) {
 	// if they have advanced beyond the frame they had been previously disconnecting on.
 	if (frame >= m_disconnectFrames[slot]) {
 		m_disconnectFrames[slot] = frame; // just in case we get a disconnect frame command after this is called.
-		m_disconnectFramesReceived[slot] = FALSE;
+		m_disconnectFramesReceived[slot] = false;
 	}
 }
 
@@ -805,7 +805,7 @@ Int DisconnectManager::countVotesForPlayer(Int slot) {
 	Int retval = 0;
 	for (Int i = 0; i < MAX_SLOTS; ++i) {
 		// using TheGameLogic->getFrame() cause we might not have sent our disconnect frame yet.
-		if ((m_playerVotes[slot][i].vote == TRUE) && (m_playerVotes[slot][i].frame == TheGameLogic->getFrame())) {
+		if ((m_playerVotes[slot][i].vote == true) && (m_playerVotes[slot][i].frame == TheGameLogic->getFrame())) {
 			++retval;
 		}
 	}
@@ -820,7 +820,7 @@ void DisconnectManager::resetPlayersVotes(Int playerID, UnsignedInt frame, Conne
 	for(Int i = 0; i < MAX_SLOTS; ++i) {
 		if (m_playerVotes[i][playerID].frame <= frame) {
 			DEBUG_LOG(("DisconnectManager::resetPlayersVotes - resetting player %d's vote for player %d from frame %d on frame %d", playerID, i, m_playerVotes[i][playerID].frame, frame));
-			m_playerVotes[i][playerID].vote = FALSE;
+			m_playerVotes[i][playerID].vote = false;
 		}
 	}
 

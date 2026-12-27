@@ -357,7 +357,7 @@ void PopupHostGameInit( WindowLayout *layout, void *userData )
   checkBoxLimitArmiesID = TheNameKeyGenerator->nameToKey("PopupHostGame.wnd:CheckBoxLimitArmies");
   checkBoxLimitArmies = TheWindowManager->winGetWindowFromId(parentPopup, checkBoxLimitArmiesID);
 	checkBoxLimitArmies->winEnable(! usingStats );
-  GadgetCheckBoxSetChecked( checkBoxLimitArmies, usingStats? FALSE : customPref.getFactionsLimited() );
+  GadgetCheckBoxSetChecked( checkBoxLimitArmies, usingStats? false : customPref.getFactionsLimited() );
 
 	TheWindowManager->winSetFocus( parentPopup );
 	TheWindowManager->winSetModal( parentPopup );
@@ -372,12 +372,12 @@ void PopupHostGameUpdate( WindowLayout * layout, void *userData)
 {
 	if (GadgetCheckBoxIsChecked( checkBoxUseStats ))
 	{
-		checkBoxLimitArmies->winEnable( FALSE );
-		GadgetCheckBoxSetChecked( checkBoxLimitArmies, FALSE );
+		checkBoxLimitArmies->winEnable( false );
+		GadgetCheckBoxSetChecked( checkBoxLimitArmies, false );
 	}
 	else
 	{
-		checkBoxLimitArmies->winEnable( TRUE );
+		checkBoxLimitArmies->winEnable( true );
 	}
 }
 
@@ -461,7 +461,7 @@ WindowMsgHandledType PopupHostGameSystem( GameWindow *window, UnsignedInt msg, W
 
 			// if we're givin the opportunity to take the keyboard focus we must say we want it
 			if( mData1 == TRUE )
-				*(Bool *)mData2 = TRUE;
+				*(Bool *)mData2 = true;
 
 			break;
 
@@ -530,7 +530,7 @@ WindowMsgHandledType PopupHostGameSystem( GameWindow *window, UnsignedInt msg, W
 			{
 				parentPopup = nullptr;
 				GameSpyCloseOverlay(GSOVERLAY_GAMEOPTIONS);
-				SetLobbyAttemptHostJoin( FALSE );
+				SetLobbyAttemptHostJoin( false );
 			}
 			else if( controlID == buttonCreateGameID)
 			{

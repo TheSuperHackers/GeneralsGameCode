@@ -41,7 +41,7 @@ HRESULT MakeEscapedURL( LPWSTR pszInURL, LPWSTR *ppszOutURL )
     LPWSTR pszTemp = pszInURL;
     DWORD cEscapees = 0;
 
-    while( TRUE )
+    while( true )
     {
         LPWSTR pchToEscape = wcspbrk( pszTemp, L" #$%&\\+,;=@[]^{}" );
 
@@ -85,7 +85,7 @@ HRESULT MakeEscapedURL( LPWSTR pszInURL, LPWSTR *ppszOutURL )
         pchNext += wcslen( FILE_PREFIX );
     }
 
-    while( TRUE )
+    while( true )
     {
         LPWSTR pchToEscape = wcspbrk( pszTemp, L" #$%&\\+,;=@[]^{}" );
 
@@ -178,7 +178,7 @@ HRESULT GetShellOpenCommand( LPTSTR ptszShellOpenCommand, DWORD cbShellOpenComma
             fFoundExtensionCommand = TRUE;
         }
     }
-    while( FALSE );
+    while( false );
 
     //
     // If there was no application associated with .html files by extension, look for
@@ -207,7 +207,7 @@ HRESULT GetShellOpenCommand( LPTSTR ptszShellOpenCommand, DWORD cbShellOpenComma
 
             lResult = RegQueryValueEx( hKey, nullptr, 0, nullptr, (BYTE *)ptszShellOpenCommand, &dwLength );
         }
-        while( FALSE );
+        while( false );
     }
 
     if( nullptr != hKey )

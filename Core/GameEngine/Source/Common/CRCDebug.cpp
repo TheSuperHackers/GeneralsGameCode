@@ -126,7 +126,7 @@ void CRCDebugStartNewGame()
 		FilenameList files;
 		AsciiString dir = g_saveDebugCRCPerFrameDir;
 		dir.concat("/");
-		TheLocalFileSystem->getFileListInDirectory(dir.str(), "", "DebugFrame_*.txt", files, FALSE);
+		TheLocalFileSystem->getFileListInDirectory(dir.str(), "", "DebugFrame_*.txt", files, false);
 		FilenameList::iterator it;
 		for (it = files.begin(); it != files.end(); ++it)
 		{

@@ -224,13 +224,13 @@ Bool NetPacket::addCommand(NetCommandRef *msg) {
 	// This is where the fun begins...
 
 	if (msg == nullptr) {
-		return TRUE; // There was nothing to add, so it was successful.
+		return true; // There was nothing to add, so it was successful.
 	}
 
 	NetCommandMsg *cmdMsg = msg->getCommand();
 
-	Bool ackRepeat = FALSE;
-	Bool frameRepeat = FALSE;
+	Bool ackRepeat = false;
+	Bool frameRepeat = false;
 
 	switch (cmdMsg->getNetCommandType())
 	{
@@ -250,7 +250,7 @@ Bool NetPacket::addCommand(NetCommandRef *msg) {
 	{
 		// Is there enough room in the packet for this message?
 		if (NetPacketRepeatCommand::getSize() > (MAX_PACKET_SIZE - m_packetLen)) {
-			return FALSE;
+			return false;
 		}
 
 		if (frameRepeat)
@@ -276,7 +276,7 @@ Bool NetPacket::addCommand(NetCommandRef *msg) {
 
 		// Is there enough room in the packet for this message?
 		if (msglen > (MAX_PACKET_SIZE - m_packetLen)) {
-			return FALSE;
+			return false;
 		}
 
 		if (select.useCommandType)
@@ -303,39 +303,39 @@ Bool NetPacket::addCommand(NetCommandRef *msg) {
 	m_lastCommand = NEW_NETCOMMANDREF(msg->getCommand());
 	m_lastCommand->setRelay(msg->getRelay());
 
-	return TRUE;
+	return true;
 }
 
 Bool NetPacket::isFrameRepeat(NetCommandRef *msg) {
 	if (m_lastCommand == nullptr) {
-		return FALSE;
+		return false;
 	}
 	if (m_lastCommand->getCommand()->getNetCommandType() != NETCOMMANDTYPE_FRAMEINFO) {
-		return FALSE;
+		return false;
 	}
 	NetFrameCommandMsg *framemsg = (NetFrameCommandMsg *)(msg->getCommand());
 	NetFrameCommandMsg *lastmsg = (NetFrameCommandMsg *)(m_lastCommand->getCommand());
 	if (framemsg->getCommandCount() != 0) {
-		return FALSE;
+		return false;
 	}
 	if (framemsg->getExecutionFrame() != (lastmsg->getExecutionFrame() + 1)) {
-		return FALSE;
+		return false;
 	}
 	if (msg->getRelay() != m_lastCommand->getRelay()) {
-		return FALSE;
+		return false;
 	}
 	if (framemsg->getID() != (lastmsg->getID() + 1)) {
-		return FALSE;
+		return false;
 	}
-	return TRUE;
+	return true;
 }
 
 Bool NetPacket::isAckRepeat(NetCommandRef *msg) {
 	if (m_lastCommand == nullptr) {
-		return FALSE;
+		return false;
 	}
 	if (m_lastCommand->getCommand()->getNetCommandType() != msg->getCommand()->getNetCommandType()) {
-		return FALSE;
+		return false;
 	}
 	if (msg->getCommand()->getNetCommandType() == NETCOMMANDTYPE_ACKBOTH) {
 		return isAckBothRepeat(msg);
@@ -346,52 +346,52 @@ Bool NetPacket::isAckRepeat(NetCommandRef *msg) {
 	if (msg->getCommand()->getNetCommandType() == NETCOMMANDTYPE_ACKSTAGE2) {
 		return isAckStage2Repeat(msg);
 	}
-	return FALSE;
+	return false;
 }
 
 Bool NetPacket::isAckBothRepeat(NetCommandRef *msg) {
 	NetAckBothCommandMsg *ack = (NetAckBothCommandMsg *)(msg->getCommand());
 	NetAckBothCommandMsg *lastAck = (NetAckBothCommandMsg *)(m_lastCommand->getCommand());
 	if (lastAck->getCommandID() != (ack->getCommandID() - 1)) {
-		return FALSE;
+		return false;
 	}
 	if (lastAck->getOriginalPlayerID() != ack->getOriginalPlayerID()) {
-		return FALSE;
+		return false;
 	}
 	if (msg->getRelay() != m_lastCommand->getRelay()) {
-		return FALSE;
+		return false;
 	}
-	return TRUE;
+	return true;
 }
 
 Bool NetPacket::isAckStage1Repeat(NetCommandRef *msg) {
 	NetAckStage2CommandMsg *ack = (NetAckStage2CommandMsg *)(msg->getCommand());
 	NetAckStage2CommandMsg *lastAck = (NetAckStage2CommandMsg *)(m_lastCommand->getCommand());
 	if (lastAck->getCommandID() != (ack->getCommandID() - 1)) {
-		return FALSE;
+		return false;
 	}
 	if (lastAck->getOriginalPlayerID() != ack->getOriginalPlayerID()) {
-		return FALSE;
+		return false;
 	}
 	if (msg->getRelay() != m_lastCommand->getRelay()) {
-		return FALSE;
+		return false;
 	}
-	return TRUE;
+	return true;
 }
 
 Bool NetPacket::isAckStage2Repeat(NetCommandRef *msg) {
 	NetAckStage2CommandMsg *ack = (NetAckStage2CommandMsg *)(msg->getCommand());
 	NetAckStage2CommandMsg *lastAck = (NetAckStage2CommandMsg *)(m_lastCommand->getCommand());
 	if (lastAck->getCommandID() != (ack->getCommandID() - 1)) {
-		return FALSE;
+		return false;
 	}
 	if (lastAck->getOriginalPlayerID() != ack->getOriginalPlayerID()) {
-		return FALSE;
+		return false;
 	}
 	if (msg->getRelay() != m_lastCommand->getRelay()) {
-		return FALSE;
+		return false;
 	}
-	return TRUE;
+	return true;
 }
 
 /**

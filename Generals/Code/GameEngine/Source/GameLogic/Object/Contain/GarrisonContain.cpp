@@ -69,7 +69,7 @@ GarrisonContainModuleData::GarrisonContainModuleData()
 	//
 	m_allowInsideKindOf = MAKE_KINDOF_MASK( KINDOF_INFANTRY );
 
-	m_mobileGarrison = FALSE;
+	m_mobileGarrison = false;
 	m_doIHealObjects = false;			///< if T, then I heal objects that are inside of me
 	m_framesForFullHeal = 1.0f;		///< the number of frames something inside of me takes to heal
 	m_immuneToClearBuildingAttacks = false;
@@ -282,7 +282,7 @@ Bool GarrisonContain::calcBestGarrisonPosition( Coord3D *sourcePos, const Coord3
 {
 	// sanity
 	if( !sourcePos || !targetPos )
-		return FALSE;
+		return false;
 
 	// find which garrison point position array we will used based on body condition
 	Int conditionIndex = findConditionIndex();
@@ -292,11 +292,11 @@ Bool GarrisonContain::calcBestGarrisonPosition( Coord3D *sourcePos, const Coord3
 	if( placeIndex == GARRISON_INDEX_INVALID )
 	{
 		DEBUG_CRASH( ("GarrisonContain::calcBestGarrisonPosition - Unable to find suitable garrison point.") );
-		return FALSE;
+		return false;
 	}
 
 	sourcePos->set( m_garrisonPoint[ conditionIndex ][ placeIndex ] );
-	return TRUE;
+	return true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -308,7 +308,7 @@ Bool GarrisonContain::attemptBestFirePointPosition( Object *source, Weapon *weap
 	//Sanity
 	if( !source || !victim || !weapon )
 	{
-		return FALSE;
+		return false;
 	}
 
 	//If this object is already at a garrison point, remove him.
@@ -324,7 +324,7 @@ Bool GarrisonContain::attemptBestFirePointPosition( Object *source, Weapon *weap
 	//Now check if we are able to fire on our victim.
 	if( weapon->isWithinAttackRange( source, victim ) )
 	{
-		return TRUE;
+		return true;
 	}
 
 	//Crap, we failed... so remove the object from the garrison point.
@@ -333,7 +333,7 @@ Bool GarrisonContain::attemptBestFirePointPosition( Object *source, Weapon *weap
 	{
 		removeObjectFromGarrisonPoint( source, existingIndex );
 	}
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -345,7 +345,7 @@ Bool GarrisonContain::attemptBestFirePointPosition( Object *source, Weapon *weap
 	//Sanity
 	if( !source || !targetPos || !weapon )
 	{
-		return FALSE;
+		return false;
 	}
 
 	//If this object is already at a garrison point, remove him.
@@ -361,7 +361,7 @@ Bool GarrisonContain::attemptBestFirePointPosition( Object *source, Weapon *weap
 	//Now check if we are able to fire on our targetPos.
 	if( weapon->isWithinAttackRange( source, targetPos ) )
 	{
-		return TRUE;
+		return true;
 	}
 
 	//Crap, we failed... so remove the object from the garrison point.
@@ -370,7 +370,7 @@ Bool GarrisonContain::attemptBestFirePointPosition( Object *source, Weapon *weap
 	{
 		removeObjectFromGarrisonPoint( source, existingIndex );
 	}
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -482,9 +482,9 @@ GarrisonContain::GarrisonContain( Thing *thing, const ModuleData *moduleData ) :
 	Int i, j;
 
 	m_originalTeam = nullptr;
-	m_hideGarrisonedStateFromNonallies = FALSE;
+	m_hideGarrisonedStateFromNonallies = false;
 	m_garrisonPointsInUse = 0;
-	m_garrisonPointsInitialized = FALSE;
+	m_garrisonPointsInitialized = false;
 
 	for( i = 0; i < MAX_GARRISON_POINTS; i++ )
 	{
@@ -500,7 +500,7 @@ GarrisonContain::GarrisonContain( Thing *thing, const ModuleData *moduleData ) :
 
 	}
 
-	m_rallyValid = FALSE;
+	m_rallyValid = false;
 	m_exitRallyPoint.zero();
 
 }
@@ -889,14 +889,14 @@ UpdateSleepTime GarrisonContain::update()
 
 	healObjects();
 
-	if (modData->m_mobileGarrison && (getObject()->isMobile() == TRUE) )
+	if (modData->m_mobileGarrison && (getObject()->isMobile() == true) )
 	{
 		moveObjectsWithMe();
 	}
 	else
 	{
 		// sanity information
-		DEBUG_ASSERTCRASH( getObject()->isMobile() == FALSE,
+		DEBUG_ASSERTCRASH( getObject()->isMobile() == false,
 		 ("GarrisonContain::update - Objects with garrison contain can be spec'd as 'mobile' in the INI. Do you really want to do this?") );
 	}
 
@@ -1024,7 +1024,7 @@ void GarrisonContain::recalcApparentControllingPlayer()
 	Drawable *draw = getObject()->getDrawable();
 	if( draw )
 	{
-		Bool setModelGarrisoned = FALSE;
+		Bool setModelGarrisoned = false;
 
 
 		if ( getContainCount() > 0 )
@@ -1035,7 +1035,7 @@ void GarrisonContain::recalcApparentControllingPlayer()
 
 			if( detected || (getApparentControllingPlayer(ThePlayerList->getLocalPlayer()) == getObject()->getControllingPlayer()) )
 			{
-				setModelGarrisoned = TRUE;
+				setModelGarrisoned = true;
 			}
 
 		}
@@ -1059,7 +1059,7 @@ void GarrisonContain::recalcApparentControllingPlayer()
 
 		// now that we have an object inside us, we need to get all the garrison point positions
 		// if we don't already have them.
-		if( getContainCount() > 0 && m_garrisonPointsInitialized == FALSE )
+		if( getContainCount() > 0 && m_garrisonPointsInitialized == false )
 		{
 			loadGarrisonPoints();
 		}
@@ -1075,7 +1075,7 @@ void GarrisonContain::loadGarrisonPoints()
 
 	Object *structure = getObject();
 	Int i, j;
-	Bool gBonesFound = FALSE;
+	Bool gBonesFound = false;
 
 	//
 	// initialize all the garrison points to the center of the object, this assumes that we
@@ -1116,7 +1116,7 @@ void GarrisonContain::loadGarrisonPoints()
 
 		count = structure->getMultiLogicalBonePosition("FIREPOINT", MAX_GARRISON_POINTS, m_garrisonPoint[ conditionIndex ], nullptr);
 
-		if ( count > 0) gBonesFound = TRUE;
+		if ( count > 0) gBonesFound = true;
 
 		// damaged garrisoned
 		clearFlags.clear();
@@ -1130,7 +1130,7 @@ void GarrisonContain::loadGarrisonPoints()
 
 		count = structure->getMultiLogicalBonePosition("FIREPOINT", MAX_GARRISON_POINTS, m_garrisonPoint[ conditionIndex ], nullptr);
 
-		if ( count > 0) gBonesFound = TRUE;
+		if ( count > 0) gBonesFound = true;
 
 		// really damaged garrisoned
 		clearFlags.clear();
@@ -1144,7 +1144,7 @@ void GarrisonContain::loadGarrisonPoints()
 
 		count = structure->getMultiLogicalBonePosition("FIREPOINT", MAX_GARRISON_POINTS, m_garrisonPoint[ conditionIndex ], nullptr);
 
-		if ( count > 0) gBonesFound = TRUE;
+		if ( count > 0) gBonesFound = true;
 
 		// restore the original condition flags
 		draw->replaceModelConditionFlags( originalFlags );
@@ -1152,13 +1152,13 @@ void GarrisonContain::loadGarrisonPoints()
 	}
 
 	// garrison points are now initialized
-	m_garrisonPointsInitialized = TRUE;
+	m_garrisonPointsInitialized = true;
 
 
 
-	if (gBonesFound && modData->m_mobileGarrison && (getObject()->isMobile() == TRUE) )
+	if (gBonesFound && modData->m_mobileGarrison && (getObject()->isMobile() == true) )
 	{
-		DEBUG_ASSERTCRASH( getObject()->isMobile() == FALSE,
+		DEBUG_ASSERTCRASH( getObject()->isMobile() == false,
 		 ("GarrisonContain::update - You have specified this garrisonContain as mobile,\n yet you want garrison point placement bones... \n what are you thinking?") );
 	}
 
@@ -1174,7 +1174,7 @@ void GarrisonContain::validateRallyPoint()
 {
 
 	// if we have a rally point already picked, make sure it's valid
-	if( m_rallyValid == TRUE )
+	if( m_rallyValid == true )
 	{
 		Coord3D result;
 		FindPositionOptions options;
@@ -1185,13 +1185,13 @@ void GarrisonContain::validateRallyPoint()
 		options.maxRadius = 0.0f;
 		options.ignoreObject = getObject();
 		options.relationshipObject = getObject();
-		if( ThePartitionManager->findPositionAround( &m_exitRallyPoint, &options, &result ) == FALSE )
-			m_rallyValid = FALSE;
+		if( ThePartitionManager->findPositionAround( &m_exitRallyPoint, &options, &result ) == false )
+			m_rallyValid = false;
 
 	}
 
 	// if no rally point is present, try to find one
-	if( m_rallyValid == FALSE )
+	if( m_rallyValid == false )
 	{
 		FindPositionOptions options;
 
@@ -1388,7 +1388,7 @@ void GarrisonContain::onRemoving( Object *obj )
 Bool GarrisonContain::isPassengerAllowedToFire() const
 {
 
-	return TRUE;
+	return true;
 
 }
 

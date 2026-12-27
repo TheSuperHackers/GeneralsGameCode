@@ -263,7 +263,7 @@ Bool QuickMatchPreferences::isMapSelected(const AsciiString& mapName)
 	QuickMatchPreferences::const_iterator it = find(AsciiStringToQuotedPrintable(mapName));
 	if (it == end())
 	{
-		return TRUE;
+		return true;
 	}
 
 	ret = atoi(it->second.str());
@@ -537,9 +537,9 @@ Int CustomMatchPreferences::getPreferredFaction()
 			// Prevent from loading the disabled Generals, in case you had previously selected one as your preferred faction.
 			// This is also enforced at GUI setup (GUIUtil.cpp and GameLogic.cpp).
 			// @todo: unlock these when something rad happens
-			Bool disallowLockedGenerals = TRUE;
+			Bool disallowLockedGenerals = true;
 			const GeneralPersona *general = TheChallengeGenerals->getGeneralByTemplateName(fac->getName());
-			Bool startsLocked = general ? !general->isStartingEnabled() : FALSE;
+			Bool startsLocked = general ? !general->isStartingEnabled() : false;
 			if (disallowLockedGenerals && startsLocked)
 				ret = PLAYERTEMPLATE_RANDOM;
 		}
@@ -559,12 +559,12 @@ Bool CustomMatchPreferences::usesSystemMapDir()
 {
 	CustomMatchPreferences::const_iterator it = find("UseSystemMapDir");
 	if (it == end())
-		return TRUE;
+		return true;
 
 	if (stricmp(it->second.str(), "1") == 0) {
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 void CustomMatchPreferences::setUsesSystemMapDir(Bool val)
@@ -576,15 +576,15 @@ void CustomMatchPreferences::setUsesSystemMapDir(Bool val)
 
 Bool CustomMatchPreferences::usesLongGameList()
 {
-	return TRUE;
+	return true;
 	CustomMatchPreferences::const_iterator it = find("UseLongGameList");
 	if (it == end())
-		return FALSE;
+		return false;
 
 	if (stricmp(it->second.str(), "1") == 0) {
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 void CustomMatchPreferences::setUsesLongGameList(Bool val)
@@ -598,12 +598,12 @@ Bool CustomMatchPreferences::allowsObservers()
 {
 	CustomMatchPreferences::const_iterator it = find("AllowObservers");
 	if (it == end())
-		return TRUE;
+		return true;
 
 	if (stricmp(it->second.str(), "1") == 0) {
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 void CustomMatchPreferences::setAllowsObserver(Bool val)
@@ -621,15 +621,15 @@ Bool CustomMatchPreferences::getDisallowAsianText()
 		// since English Win98 machines don't have a Unicode font installed by default,
 		// we're forced to disable asian chat by default for English builds.
 		if (GetRegistryLanguage().compareNoCase("chinese") == 0 || GetRegistryLanguage().compareNoCase("korean") == 0 )
-			return FALSE;
+			return false;
 		else
-			return TRUE;
+			return true;
 	}
 
 	if (stricmp(it->second.str(), "1") == 0) {
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 void CustomMatchPreferences::setDisallowAsianText(Bool val)
@@ -644,12 +644,12 @@ Bool CustomMatchPreferences::getDisallowNonAsianText()
 {
 	CustomMatchPreferences::const_iterator it = find("DisallowNonAsianText");
 	if (it == end())
-		return FALSE;
+		return false;
 
 	if (stricmp(it->second.str(), "1") == 0) {
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 void CustomMatchPreferences::setDisallowNonAsianText( Bool val )
@@ -672,7 +672,7 @@ AsciiString CustomMatchPreferences::getPreferredMap()
 
 	ret = FileSystem::normalizePathSeparators(QuotedPrintableToAsciiString(it->second));
 	ret.trim();
-	if (ret.isEmpty() || !isValidMap(ret, TRUE))
+	if (ret.isEmpty() || !isValidMap(ret, true))
 	{
 		//map is invalid, use default instead
 		ret = getDefaultOfficialMap();
@@ -719,7 +719,7 @@ Money CustomMatchPreferences::getStartingCash() const
   }
 
   Money money;
-  money.deposit( strtoul( it->second.str(), nullptr, 10 ), FALSE, FALSE );
+  money.deposit( strtoul( it->second.str(), nullptr, 10 ), false, false );
 
   return money;
 }
@@ -810,7 +810,7 @@ void GameSpyMiscPreferences::setCachedStats( AsciiString val )
 
 Bool GameSpyMiscPreferences::getQuickMatchResLocked()
 {
-	return getBool("QMResLock", FALSE);
+	return getBool("QMResLock", false);
 }
 
 Int GameSpyMiscPreferences::getMaxMessagesPerUpdate()

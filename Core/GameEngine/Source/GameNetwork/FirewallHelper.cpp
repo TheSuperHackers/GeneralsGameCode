@@ -134,12 +134,12 @@ Bool FirewallHelperClass::detectFirewall()
 	if (TheWritableGlobalData->m_firewallBehavior == FIREWALL_TYPE_UNKNOWN) {
 		detectFirewallBehavior();
 
-		return FALSE;
+		return false;
 	} else {
 		DEBUG_LOG(("FirewallHelperClass::detectFirewall - firewall behavior already specified as %d, port allocation delta is %d, skipping detection.", TheWritableGlobalData->m_firewallBehavior, TheWritableGlobalData->m_firewallPortAllocationDelta));
 	}
 
-	return TRUE;
+	return true;
 }
 
 
@@ -147,10 +147,10 @@ Bool FirewallHelperClass::behaviorDetectionUpdate()
 {
 	switch (m_currentState) {
 		case DETECTIONSTATE_IDLE:
-			return FALSE;
+			return false;
 			
 		case DETECTIONSTATE_DONE:
-			return TRUE;
+			return true;
 			
 		case DETECTIONSTATE_BEGIN:
 			return detectionBeginUpdate();
@@ -177,7 +177,7 @@ Bool FirewallHelperClass::behaviorDetectionUpdate()
 			return detectionTest5Update();
 			
 		default:
-			return TRUE;
+			return true;
 	}
 }
 
@@ -279,12 +279,12 @@ Bool FirewallHelperClass::sendToManglerFromPort(UnsignedInt address, UnsignedSho
 	if (spareSocket == nullptr) {
 		DEBUG_ASSERTCRASH(spareSocket != nullptr, ("Could not find spare socket for send."));
 		DEBUG_LOG(("FirewallHelperClass::sendToManglerFromPort - failed to find the spare socket for port %d", port));
-		return FALSE;
+		return false;
 	}
 
 	spareSocket->udp->Write((UnsignedByte *) &packet, sizeof(ManglerData), address, MANGLER_PORT);
 
-	return(TRUE);
+	return(true);
 }
 
 
@@ -477,7 +477,7 @@ Bool FirewallHelperClass::detectionBeginUpdate() {
 		DEBUG_LOG(("Source port %d specified by user", TheGlobalData->m_firewallPortOverride));
 
 		m_currentState = DETECTIONSTATE_DONE;
-		return TRUE;
+		return true;
 	}
 
 
@@ -522,10 +522,10 @@ Bool FirewallHelperClass::detectionBeginUpdate() {
 		/*
 		** See if we already have that address in the list.
 		*/
-		Bool found = FALSE;
+		Bool found = false;
 		for (Int i=0 ; i<m_numManglers; i++) {
 			if (memcmp(mangler_addresses[i], &host_info->h_addr_list[0][0], 4) == 0) {
-				found = TRUE;
+				found = true;
 				break;
 			}
 		}
@@ -544,7 +544,7 @@ Bool FirewallHelperClass::detectionBeginUpdate() {
 	DEBUG_ASSERTCRASH(m_numManglers > 2, ("not enough mangler addresses found."));
 	if (m_numManglers < 3) {
 		m_currentState = DETECTIONSTATE_DONE;
-		return TRUE;
+		return true;
 	}
 
 	for (Int i=0 ; i<m_numManglers ; i++) {
@@ -573,7 +573,7 @@ Bool FirewallHelperClass::detectionBeginUpdate() {
 	m_sparePorts[0] = getNextTemporarySourcePort(0);
 	if (!openSpareSocket(m_sparePorts[0])) {
 		m_currentState = DETECTIONSTATE_DONE;
-		return TRUE;
+		return true;
 	}
 
 	/*
@@ -584,7 +584,7 @@ Bool FirewallHelperClass::detectionBeginUpdate() {
 
 	sendToManglerFromPort(m_manglers[0], m_sparePorts[0], m_packetID);
 	m_currentState = DETECTIONSTATE_TEST1;
-	return FALSE;
+	return false;
 }
 
 
@@ -603,7 +603,7 @@ Bool FirewallHelperClass::detectionTest1Update() {
 		if ((m_mangledPorts[0] == 0) && ((timeGetTime() - m_timeoutStart) < m_timeoutLength)) {
 			// we are still waiting for a response and haven't timed out yet.
 			DEBUG_LOG(("FirewallHelperClass::detectionTest1Update - waiting for response from mangler."));
-			return FALSE;
+			return false;
 		}
 		if ((m_mangledPorts[0] == 0) && ((timeGetTime() - m_timeoutStart) >= m_timeoutLength)) {
 			// we are still waiting for a response and we timed out.
@@ -613,7 +613,7 @@ Bool FirewallHelperClass::detectionTest1Update() {
 		closeSpareSocket(m_sparePorts[0]);
 
 		m_currentState = DETECTIONSTATE_DONE;
-		return TRUE;
+		return true;
 	}
 
 	DEBUG_LOG(("FirewallHelperClass::detectionTest1Update - test 1 complete"));
@@ -635,7 +635,7 @@ Bool FirewallHelperClass::detectionTest1Update() {
 	sendToManglerFromPort(m_manglers[1], m_sparePorts[0], m_packetID+1);
 
 	m_currentState = DETECTIONSTATE_TEST2;
-	return FALSE;
+	return false;
 }
 
 Bool FirewallHelperClass::detectionTest2Update() {
@@ -644,11 +644,11 @@ Bool FirewallHelperClass::detectionTest2Update() {
 
 	if (m_mangledPorts[1] == 0) {
 		if ((timeGetTime() - m_timeoutStart) <= m_timeoutLength) {
-			return FALSE;
+			return false;
 		}
 		DEBUG_LOG(("FirewallHelperClass::detectionTest2Update - timed out waiting for mangler response"));
 		m_currentState = DETECTIONSTATE_DONE;
-		return TRUE;
+		return true;
 	}
 
 	/*
@@ -671,7 +671,7 @@ Bool FirewallHelperClass::detectionTest2Update() {
 			DEBUG_LOG(("FirewallHelperClass::detectionTest2Update - got a mangler response, no port mangling"));
 		}
 		DEBUG_LOG(("FirewallHelperClass::detectionTest2Update - Setting behavior to SIMPLE, done testing"));
-		return TRUE;
+		return true;
 	}
 
 	if (m_mangledPorts[0] == m_mangledPorts[1]) {
@@ -703,7 +703,7 @@ Bool FirewallHelperClass::detectionTest2Update() {
 	DEBUG_LOG(("FirewallHelperClass::detectionTest2Update - moving on to 3rd test"));
 
 	m_currentState = DETECTIONSTATE_TEST3;
-	return FALSE;
+	return false;
 }
 
 Bool FirewallHelperClass::detectionTest3Update() {
@@ -734,7 +734,7 @@ Bool FirewallHelperClass::detectionTest3Update() {
 				}
 				DEBUG_LOG(("FirewallHelperClass::detectionTest3Update - Failed to open all the spare sockets, bailing test"));
 				m_currentState = DETECTIONSTATE_DONE;
-				return TRUE;
+				return true;
 			}
 		}
 
@@ -758,12 +758,12 @@ Bool FirewallHelperClass::detectionTest3Update() {
 
 		m_currentState = DETECTIONSTATE_TEST3_WAITFORRESPONSES;
 		DEBUG_LOG(("FirewallHelperClass::detectionTest3Update - Waiting for mangler responses"));
-		return FALSE;
+		return false;
 	}
 
 	DEBUG_LOG(("FirewallHelperClass::detectionTest3Update - Failed to complete test, quitting"));
 	m_currentState = DETECTIONSTATE_DONE;
-	return TRUE;
+	return true;
 }
 
 Bool FirewallHelperClass::detectionTest3WaitForResponsesUpdate() {
@@ -789,9 +789,9 @@ Bool FirewallHelperClass::detectionTest3WaitForResponsesUpdate() {
 			}
 			DEBUG_LOG(("FirewallHelperClass::detectionTest3WaitForResponsesUpdate - timed out waiting, bailing test"));
 			m_currentState = DETECTIONSTATE_DONE;
-			return TRUE;
+			return true;
 		}
-		return FALSE;
+		return false;
 	}
 
 	/*
@@ -815,12 +815,12 @@ Bool FirewallHelperClass::detectionTest3WaitForResponsesUpdate() {
 		}
 		DEBUG_LOG(("FirewallHelperClass::detectionTest3WaitForResponsesUpdate - didn't get enough responses, using %d as the source port allocation delta, finished test", m_sourcePortAllocationDelta));
 		m_currentState = DETECTIONSTATE_DONE;
-		return TRUE;
+		return true;
 	}
 
 
-	Bool relative_delta = FALSE;
-	Bool looks_good = FALSE;
+	Bool relative_delta = false;
+	Bool looks_good = false;
 	Int delta = getNATPortAllocationScheme(m_numResponses, m_sparePorts, m_mangledPorts, relative_delta, looks_good);
 	DEBUG_LOG(("FirewallHelperClass::detectionTest3WaitForResponsesUpdate - getNATPortAllocationScheme returned %d", delta));
 
@@ -853,7 +853,7 @@ Bool FirewallHelperClass::detectionTest3WaitForResponsesUpdate() {
 		}
 		++m_currentTry;
 		m_currentState = DETECTIONSTATE_TEST3;
-		return FALSE;
+		return false;
 	}
 
 	DEBUG_LOG(("FirewallHelperClass::detectionTest3WaitForResponsesUpdate - starting 4th test"));
@@ -875,7 +875,7 @@ Bool FirewallHelperClass::detectionTest3WaitForResponsesUpdate() {
 			if (!openSpareSocket(m_sparePorts[0])) {
 				m_currentState = DETECTIONSTATE_DONE;
 				DEBUG_LOG(("FirewallHelperClass::detectionTest3WaitForResponsesUpdate - Failed to open first spare port, bailing"));
-				return TRUE;
+				return true;
 			}
 
 			m_sparePorts[1] = getNextTemporarySourcePort(0);
@@ -883,7 +883,7 @@ Bool FirewallHelperClass::detectionTest3WaitForResponsesUpdate() {
 				closeSpareSocket(m_sparePorts[0]);
 				m_currentState = DETECTIONSTATE_DONE;
 				DEBUG_LOG(("FirewallHelperClass::detectionTest3WaitForResponsesUpdate - Failed to open second spare port, bailing"));
-				return TRUE;
+				return true;
 			}
 
 			/*
@@ -900,7 +900,7 @@ Bool FirewallHelperClass::detectionTest3WaitForResponsesUpdate() {
 			sendToManglerFromPort(m_manglers[0], m_sparePorts[0], m_packetID);
 
 			m_currentState = DETECTIONSTATE_TEST4_1;
-			return FALSE;
+			return false;
 		} else {
 			/*
 			** NAT32 uses different mangled source ports for different destination ports.
@@ -919,7 +919,7 @@ Bool FirewallHelperClass::detectionTest3WaitForResponsesUpdate() {
 	DEBUG_LOG(("FirewallHelperClass::detectionTest3WaitForResponsesUpdate - entering test 5"));
 
 	m_currentState = DETECTIONSTATE_TEST5;
-	return FALSE;
+	return false;
 }
 
 
@@ -933,9 +933,9 @@ Bool FirewallHelperClass::detectionTest4Stage1Update() {
 			closeSpareSocket(m_sparePorts[1]);
 			m_currentState = DETECTIONSTATE_DONE;
 			DEBUG_LOG(("FirewallHelperClass::detectionTest4Stage1Update - timed out waiting for mangler response, quitting"));
-			return TRUE;
+			return true;
 		}
-		return FALSE;
+		return false;
 	}
 
 	/*
@@ -960,7 +960,7 @@ Bool FirewallHelperClass::detectionTest4Stage1Update() {
 	sendToManglerFromPort(m_manglers[0], m_sparePorts[1], m_packetID);
 
 	m_currentState = DETECTIONSTATE_TEST4_2;
-	return FALSE;
+	return false;
 }
 
 Bool FirewallHelperClass::detectionTest4Stage2Update() {
@@ -972,9 +972,9 @@ Bool FirewallHelperClass::detectionTest4Stage2Update() {
 			closeSpareSocket(m_sparePorts[1]);
 			m_currentState = DETECTIONSTATE_DONE;
 			DEBUG_LOG(("FirewallHelperClass::detectionTest4Stage2Update - timed out waiting for the second mangler response, quitting"));
-			return TRUE;
+			return true;
 		}
-		return FALSE;
+		return false;
 	}
 
 	if (m_mangledPorts[1] != m_mangledPorts[0] + m_sourcePortAllocationDelta) {
@@ -1028,7 +1028,7 @@ Bool FirewallHelperClass::detectionTest5Update() {
 	DEBUG_LOG_RAW(("\n"));
 
 	m_currentState = DETECTIONSTATE_DONE;
-	return TRUE;
+	return true;
 }
 
 
@@ -1067,8 +1067,8 @@ Int FirewallHelperClass::getNATPortAllocationScheme(Int numPorts, UnsignedShort 
 		if (mangledPorts[2] - mangledPorts[1] == 1) {
 			if (mangledPorts[3] - mangledPorts[2] == 1) {
 				DEBUG_LOG(("Incremental port allocation detected"));
-				relativeDelta = FALSE;
-				looksGood = TRUE;
+				relativeDelta = false;
+				looksGood = true;
 				return(1);
 			}
 		}
@@ -1081,8 +1081,8 @@ Int FirewallHelperClass::getNATPortAllocationScheme(Int numPorts, UnsignedShort 
 		if (mangledPorts[2] - mangledPorts[1] == 2) {
 			if (mangledPorts[3] - mangledPorts[2] == 2) {
 				DEBUG_LOG(("Semi-incremental port allocation detected"));
-				relativeDelta = FALSE;
-				looksGood = TRUE;
+				relativeDelta = false;
+				looksGood = true;
 				return(2);
 			}
 		}
@@ -1098,22 +1098,22 @@ Int FirewallHelperClass::getNATPortAllocationScheme(Int numPorts, UnsignedShort 
 	*/
 	if (diff1 == diff2 && diff2 == diff3) {
 		DEBUG_LOG(("Looks good for absolute allocation sequence delta of %d", diff1));
-		relativeDelta = FALSE;
-		looksGood = TRUE;
+		relativeDelta = false;
+		looksGood = true;
 		return(diff1);
 	}
 
 	if (diff1 == diff2) {
 		DEBUG_LOG(("Probable absolute allocation sequence delta of %d", diff1));
-		relativeDelta = FALSE;
-		looksGood = FALSE;
+		relativeDelta = false;
+		looksGood = false;
 		return(diff1);
 	}
 
 	if (diff2 == diff3) {
 		DEBUG_LOG(("Probable absolute allocation sequence delta of %d", diff2));
-		relativeDelta = FALSE;
-		looksGood = FALSE;
+		relativeDelta = false;
+		looksGood = false;
 		return(diff2);
 	}
 
@@ -1146,8 +1146,8 @@ Int FirewallHelperClass::getNATPortAllocationScheme(Int numPorts, UnsignedShort 
 		** Return a -ve result to indicate that port mangling is relative.
 		*/
 		DEBUG_LOG(("Looks good for a relative port range delta of %d", diff1));
-		relativeDelta = TRUE;
-		looksGood = TRUE;
+		relativeDelta = true;
+		looksGood = true;
 		return(diff1);
 	}
 
@@ -1156,15 +1156,15 @@ Int FirewallHelperClass::getNATPortAllocationScheme(Int numPorts, UnsignedShort 
 	*/
 	if (diff1 == diff2 || diff1 == diff3) {
 		DEBUG_LOG(("Detected probable broken relative port range delta of %d", diff1));
-		relativeDelta = TRUE;
-		looksGood = FALSE;
+		relativeDelta = true;
+		looksGood = false;
 		return(diff1);
 	}
 
 	if (diff2 == diff3) {
 		DEBUG_LOG(("Detected probable broken relative port range delta of %d", diff2));
-		relativeDelta = TRUE;
-		looksGood = FALSE;
+		relativeDelta = true;
+		looksGood = false;
 		return(diff2);
 	}
 
@@ -1172,8 +1172,8 @@ Int FirewallHelperClass::getNATPortAllocationScheme(Int numPorts, UnsignedShort 
 	/*
 	** Aw hell, I don't know what it is.
 	*/
-	looksGood = FALSE;
-	relativeDelta = FALSE;
+	looksGood = false;
+	relativeDelta = false;
 	return(0);
 }
 
@@ -1265,25 +1265,25 @@ Bool FirewallHelperClass::openSpareSocket(UnsignedShort port) {
 	// don't have room for any more spare sockets.  Fail.
 	if (i == MAX_SPARE_SOCKETS) {
 		DEBUG_ASSERTCRASH(i < MAX_SPARE_SOCKETS, ("Ran out of spare sockets."));
-		return FALSE;
+		return false;
 	}
 
 	m_spareSockets[i].udp = NEW UDP();
 	if (m_spareSockets[i].udp == nullptr) {
 		DEBUG_LOG(("FirewallHelperClass::openSpareSocket - failed to create UDP object"));
-		return FALSE;
+		return false;
 	}
 
 	if (m_spareSockets[i].udp->Bind((UnsignedInt)0, port) != 0) {
 		DEBUG_CRASH(("FirewallHelperClass::openSpareSocket - Failed to init spare socket"));
 		delete m_spareSockets[i].udp;
 		m_spareSockets[i].udp = nullptr;
-		return FALSE;
+		return false;
 	}
 
 	m_spareSockets[i].port = port;
 	DEBUG_LOG(("FirewallHelperClass::openSpareSocket - port %d is open for send", port));
-	return TRUE;
+	return true;
 }
 
 /*

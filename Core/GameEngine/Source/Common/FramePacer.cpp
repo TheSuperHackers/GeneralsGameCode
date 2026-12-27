@@ -41,10 +41,10 @@ FramePacer::FramePacer()
 	m_logicTimeScaleFPS = LOGICFRAMES_PER_SECOND;
 	m_updateTime = 1.0f / (Real)BaseFps; // initialized to something to avoid division by zero on first use
 	m_logicFramePhase = 1.0f;
-	m_enableFpsLimit = FALSE;
-	m_enableLogicTimeScale = FALSE;
-	m_isTimeFrozen = FALSE;
-	m_isGameHalted = FALSE;
+	m_enableFpsLimit = false;
+	m_enableLogicTimeScale = false;
+	m_isTimeFrozen = false;
+	m_isGameHalted = false;
 }
 
 FramePacer::~FramePacer()

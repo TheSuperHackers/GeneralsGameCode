@@ -68,7 +68,7 @@ void WOLQMScoreScreenInit( WindowLayout *layout, void *userData )
 	buttonQuickmatch = TheWindowManager->winGetWindowFromId( nullptr,  buttonQuickmatchID);
 
 	// Show Menu
-	layout->hide( FALSE );
+	layout->hide( false );
 
 	// Set Keyboard to Main Parent
 	TheWindowManager->winSetFocus( parentWOLQMScore );
@@ -84,7 +84,7 @@ void WOLQMScoreScreenShutdown( WindowLayout *layout, void *userData )
 {
 
 	// hide menu
-	layout->hide( TRUE );
+	layout->hide( true );
 
 	// our shutdown is complete
 	TheShell->shutdownComplete( layout );
@@ -175,7 +175,7 @@ WindowMsgHandledType WOLQMScoreScreenSystem( GameWindow *window, UnsignedInt msg
 			{
 				// if we're given the opportunity to take the keyboard focus we must say we want it
 				if( mData1 == TRUE )
-					*(Bool *)mData2 = TRUE;
+					*(Bool *)mData2 = true;
 
 				return MSG_HANDLED;
 			}

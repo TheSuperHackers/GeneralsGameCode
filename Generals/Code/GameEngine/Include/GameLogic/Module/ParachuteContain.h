@@ -63,7 +63,7 @@ public:
 	virtual void onDrawableBoundToObject() override;
 
 	virtual Bool isValidContainerFor( const Object* obj, bool checkCapacity) const override;
-	virtual Bool isEnclosingContainerFor( const Object *obj ) const override { return FALSE; }	///< Does this type of Contain Visibly enclose its contents?
+	virtual Bool isEnclosingContainerFor( const Object *obj ) const override { return false; }	///< Does this type of Contain Visibly enclose its contents?
 	virtual Bool isSpecialZeroSlotContainer() const override { return true; }
 
 	virtual void onContaining( Object *obj ) override;		///< object now contains 'obj'

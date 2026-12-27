@@ -188,7 +188,7 @@ UpdateSleepTime FiringTracker::update()
  	// I have been idle long enough that I should reload, so I do not hang around with a near empty clip forever.
  	if( m_frameToForceReload != 0  &&  now >= m_frameToForceReload )
  	{
- 		getObject()->reloadAllAmmo(TRUE);
+ 		getObject()->reloadAllAmmo(true);
  		m_frameToForceReload = 0;
  	}
 

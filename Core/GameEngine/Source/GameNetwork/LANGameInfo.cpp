@@ -236,7 +236,7 @@ void LANDisplayGameList( GameWindow *gameListbox, LANGameInfo *gameList )
 		if (indexToSelect >= 0)
 			GadgetListBoxSetSelected(gameListbox, indexToSelect);
 		else
-			HideGameInfoWindow(TRUE);
+			HideGameInfoWindow(true);
 	}
 }
 

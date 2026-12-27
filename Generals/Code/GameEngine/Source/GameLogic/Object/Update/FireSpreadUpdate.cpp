@@ -63,12 +63,12 @@ Bool PartitionFilterFlammable::allow(Object *objOther)
 	static NameKeyType key_FlammableUpdate = NAMEKEY("FlammableUpdate");
 	FlammableUpdate* fu = (FlammableUpdate*)objOther->findUpdateModule(key_FlammableUpdate);
 	if (fu == nullptr)
-		return FALSE;
+		return false;
 
 	if( ! fu->wouldIgnite() )
-		return FALSE;
+		return false;
 
-	return TRUE;
+	return true;
 }
 
 //-------------------------------------------------------------------------------------------------

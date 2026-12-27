@@ -426,7 +426,7 @@ void VideoStream::close()
 
 Bool VideoStream::isFrameReady()
 {
-	return TRUE;
+	return true;
 }
 
 //============================================================================

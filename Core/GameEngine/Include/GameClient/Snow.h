@@ -61,8 +61,8 @@ class WeatherSetting : public Overridable
 			m_snowBoxDimensions=200;
 			m_snowBoxDensity=1;
 			m_snowVelocity=4;
-			m_usePointSprites=TRUE;
-			m_snowEnabled=FALSE;
+			m_usePointSprites=true;
+			m_snowEnabled=false;
 			m_snowMaxPointSize=64.0f;
 			m_snowMinPointSize=0.0f;
 		}

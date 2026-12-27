@@ -3740,7 +3740,7 @@ void Pathfinder::processHierarchicalCell( const ICoord2D &scanCell, const ICoord
 Path *Pathfinder::findHierarchicalPath( Bool isHuman, const LocomotorSet& locomotorSet, const Coord3D *from,
 													 const Coord3D *to, Bool crusher)
 {
-	return internal_findHierarchicalPath(isHuman, locomotorSet.getValidSurfaces(), from, to, crusher, FALSE);
+	return internal_findHierarchicalPath(isHuman, locomotorSet.getValidSurfaces(), from, to, crusher, false);
 }
 
 
@@ -3751,7 +3751,7 @@ Path *Pathfinder::findHierarchicalPath( Bool isHuman, const LocomotorSet& locomo
 Path *Pathfinder::findClosestHierarchicalPath( Bool isHuman, const LocomotorSet& locomotorSet, const Coord3D *from,
 													 const Coord3D *to, Bool crusher)
 {
-	return internal_findHierarchicalPath(isHuman, locomotorSet.getValidSurfaces(), from, to, crusher, TRUE);
+	return internal_findHierarchicalPath(isHuman, locomotorSet.getValidSurfaces(), from, to, crusher, true);
 }
 
 
@@ -4437,7 +4437,7 @@ Bool Pathfinder::clientSafeQuickDoesPathExist( const LocomotorSet& locomotorSet,
 		// There is not terrain blocking the from & to.
 		return true;
 	}
-	return FALSE;  // no path exists
+	return false;  // no path exists
 
 }
 
@@ -4494,7 +4494,7 @@ Bool Pathfinder::clientSafeQuickDoesPathExistForUI( const LocomotorSet& locomoto
 		// There is not terrain blocking the from & to.
 		return true;
 	}
-	return FALSE;  // no path exists
+	return false;  // no path exists
 
 }
 
@@ -6429,7 +6429,7 @@ if (g_UT_startTiming) return false;
 	if (!obj->isKindOf(KINDOF_DOZER) && !obj->isKindOf(KINDOF_HARVESTER)) {
 		// Harvesters & dozers want a clear path.
 		if (!path->getBlockedByAlly()) {
-			return FALSE; // Only move units if it is required.
+			return false; // Only move units if it is required.
 		}
 	}
 	LatchRestore<Int> recursiveDepth(m_moveAlliesDepth, m_moveAlliesDepth+1);

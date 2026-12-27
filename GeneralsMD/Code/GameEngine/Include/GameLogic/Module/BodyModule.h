@@ -222,7 +222,7 @@ public:
 
 	virtual UnsignedInt getSubdualDamageHealRate() const override {return 0;}
 	virtual Real getSubdualDamageHealAmount() const override {return 0.0f;}
-	virtual Bool hasAnySubdualDamage() const override {return FALSE;}
+	virtual Bool hasAnySubdualDamage() const override {return false;}
 	virtual Real getCurrentSubdualDamageAmount() const override { return 0.0f; }
 
 	virtual Real getInitialHealth() const override {return 0.0f;}  // return initial health
@@ -259,7 +259,7 @@ public:
 
 
 	virtual void setIndestructible( Bool indestructible ) override { }
-	virtual Bool isIndestructible() const override { return TRUE; }
+	virtual Bool isIndestructible() const override { return true; }
 
 	//Allows outside systems to apply defensive bonuses or penalties (they all stack as a multiplier!)
 	virtual void applyDamageScalar( Real scalar ) override { m_damageScalar *= scalar; }

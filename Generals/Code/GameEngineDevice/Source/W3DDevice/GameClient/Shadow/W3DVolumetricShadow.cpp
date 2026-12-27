@@ -513,9 +513,9 @@ Bool isPatchShadowed(W3DShadowGeometryHeightmapMesh	*hm_mesh)
 //		if (testVisible ^ firstVisible)
 //			return TRUE;	//found polys facing different directions to sun, will cast shadow
 		if (!testVisible)
-			return TRUE;	//some part of mesh not facing light, so it could cast a shadow
+			return true;	//some part of mesh not facing light, so it could cast a shadow
 	}
-	return FALSE;
+	return false;
 }
 
 #define SV_MAX_TERRAIN_MESHES	16
@@ -843,7 +843,7 @@ void W3DShadowGeometryMesh::buildPolygonNeighbors()
 		deleteNeighbors();
 
 		// allocate a new pool for neighbor information
-		if( allocateNeighbors( numPolys ) == FALSE )
+		if( allocateNeighbors( numPolys ) == false )
 			return;
 
 	}
@@ -1004,14 +1004,14 @@ Bool W3DShadowGeometryMesh::allocateNeighbors( Int numPolys )
 
 //		DBGPRINTF(( "Unable to allocate polygon neighbors\n" ));
 		assert( 0 );
-		return FALSE;
+		return false;
 
 	}
 
 	// list is now actually allocated
 	m_numPolyNeighbors = numPolys;
 
-	return TRUE;  // success!
+	return true;  // success!
 
 }
 
@@ -1557,8 +1557,8 @@ W3DVolumetricShadow::W3DVolumetricShadow()
 	m_shadowLengthScale = 0.0f;
 	m_extraExtrusionPadding = 0.0f;
 	m_robj = nullptr;
-	m_isEnabled = TRUE;
-	m_isInvisibleEnabled = FALSE;
+	m_isEnabled = true;
+	m_isInvisibleEnabled = false;
 
 	for (j=0; j < MAX_SHADOW_CASTER_MESHES; j++)
 	{	m_numSilhouetteIndices[j] = 0;
@@ -1647,7 +1647,7 @@ void W3DVolumetricShadow::SetGeometry( W3DShadowGeometry *geometry )
 		{
 
 			deleteSilhouette(i);
-			if( allocateSilhouette(i, numNewVertices ) == FALSE )
+			if( allocateSilhouette(i, numNewVertices ) == false )
 				return;
 
 		}
@@ -2206,7 +2206,7 @@ void W3DVolumetricShadow::addNeighborlessEdges(Int meshIndex, PolyNeighbor *us )
 			edgeEnd = vertexIndexList[ i + 1 ];
 
 		// do these two vertices appear in a neighbor list of the poly?
-		addEdge = TRUE;
+		addEdge = true;
 		for( j = 0; j < MAX_POLYGON_NEIGHBORS; j++ )
 		{
 
@@ -2219,7 +2219,7 @@ void W3DVolumetricShadow::addNeighborlessEdges(Int meshIndex, PolyNeighbor *us )
 						 us->neighbor[ j ].neighborEdgeIndex[ 0 ] == edgeEnd) )
 				{
 
-					addEdge = FALSE;
+					addEdge = false;
 					break;  // exit for j, no need to search on
 
 				}
@@ -2229,7 +2229,7 @@ void W3DVolumetricShadow::addNeighborlessEdges(Int meshIndex, PolyNeighbor *us )
 		}
 
 		// add the edge if no neighbors have that edge
-		if( addEdge == TRUE )
+		if( addEdge == true )
 		{
 
 			addSilhouetteIndices(meshIndex, edgeStart, edgeEnd );
@@ -2335,7 +2335,7 @@ void W3DVolumetricShadow::buildSilhouette(Int meshIndex, Vector3 *lightPosObject
 		polyNeighbor = geomMesh->GetPolyNeighbor( i );
 
 		// initialize ourselves to not be a visible edge
-		visibleNeighborless = FALSE;
+		visibleNeighborless = false;
 
 		// check our 3 potential neighbors
 		for( j = 0; j < MAX_POLYGON_NEIGHBORS; j++ )
@@ -2377,10 +2377,10 @@ void W3DVolumetricShadow::buildSilhouette(Int meshIndex, Vector3 *lightPosObject
 				if( otherNeighbor == nullptr )
 				{
 
-					visibleNeighborless = TRUE;
+					visibleNeighborless = true;
 
 				}
-				else if( BitIsSet( otherNeighbor->status, POLY_VISIBLE ) == FALSE )
+				else if( BitIsSet( otherNeighbor->status, POLY_VISIBLE ) == false )
 				{
 
 					// "we" are visible and "they" are not
@@ -2404,7 +2404,7 @@ void W3DVolumetricShadow::buildSilhouette(Int meshIndex, Vector3 *lightPosObject
 		// if this polygon is visible, add any edges that are not
 		// neighbors of adjacent polygons.
 		//
-		if( visibleNeighborless == TRUE )
+		if( visibleNeighborless == true )
 		{
 
 			addNeighborlessEdges(meshIndex, polyNeighbor );
@@ -3039,7 +3039,7 @@ Bool W3DVolumetricShadow::allocateShadowVolume( Int volumeIndex, Int meshIndex )
 
 //		DBGPRINTF(( "Illegal allocate shadow volume index '%d'\n", volumeIndex ));
 		assert( 0 );
-		return FALSE;
+		return false;
 
 	}
 
@@ -3058,7 +3058,7 @@ Bool W3DVolumetricShadow::allocateShadowVolume( Int volumeIndex, Int meshIndex )
 		assert( 0 );
 		// we now have one more valid geometry volume
 		m_shadowVolumeCount[meshIndex]--;
-		return FALSE;
+		return false;
 
 	}
 
@@ -3101,12 +3101,12 @@ Bool W3DVolumetricShadow::allocateShadowVolume( Int volumeIndex, Int meshIndex )
 	//		DBGPRINTF(( "Unable to create shadow volume\n" ));
 			assert( 0 );
 			delete shadowVolume;
-			return FALSE;
+			return false;
 
 		}
 	}
 
-	return TRUE;  // success
+	return true;  // success
 
 }
 
@@ -3202,7 +3202,7 @@ Bool W3DVolumetricShadow::allocateSilhouette(Int meshIndex, Int numVertices )
 
 //		DBGPRINTF(( "Unable to allocate silhouette storage '%d'\n", numEntries ));
 		assert( 0 );
-		return FALSE;
+		return false;
 
 	}
 
@@ -3212,7 +3212,7 @@ Bool W3DVolumetricShadow::allocateSilhouette(Int meshIndex, Int numVertices )
 	// save the size of our silhouette list
 	m_maxSilhouetteEntries[meshIndex] = numEntries;
 
-	return TRUE;  // success
+	return true;  // success
 
 }
 
@@ -3321,7 +3321,7 @@ void W3DVolumetricShadowManager::renderShadows( Bool forceStencilFill )
  	//so much tighter fitting volume than what's actually visible.  This will cull
  	//particles falling under the ground.
 
- 	TheTerrainRenderObject->getMaximumVisibleBox(*shadowCameraFrustum, &bbox, TRUE);
+ 	TheTerrainRenderObject->getMaximumVisibleBox(*shadowCameraFrustum, &bbox, true);
 
  	bcX = bbox.Center.X;
  	bcY = bbox.Center.Y;
@@ -3667,7 +3667,7 @@ Bool W3DVolumetricShadowManager::ReAcquireResources()
 		D3DPOOL_DEFAULT,
 		&shadowIndexBufferD3D
 	)))
-		return FALSE;
+		return false;
 
 	if (shadowVertexBufferD3D == nullptr)
 	{
@@ -3681,14 +3681,14 @@ Bool W3DVolumetricShadowManager::ReAcquireResources()
 			D3DPOOL_DEFAULT,
 			&shadowVertexBufferD3D
 		)))
-			return FALSE;
+			return false;
 	}
 
 	if (TheW3DBufferManager)
 		if (!TheW3DBufferManager->ReAcquireResources())
-			return FALSE;
+			return false;
 
-	return TRUE;
+	return true;
 }
 
 // Init =======================================================================
@@ -3696,7 +3696,7 @@ Bool W3DVolumetricShadowManager::ReAcquireResources()
 // ============================================================================
 Bool W3DVolumetricShadowManager::init()
 {
-	return TRUE;
+	return true;
 }
 
 // Reset ======================================================================
@@ -3912,7 +3912,7 @@ Bool	W3DShadowGeometryManager::Is_Missing( const char * name )
 /** Create shadow geometry from a reference W3D RenderObject*/
 int W3DShadowGeometryManager::Load_Geom(RenderObjClass *robj, const char *name)
 {
-	Bool res=FALSE;
+	Bool res=false;
 
 	W3DShadowGeometry * newgeom = NEW W3DShadowGeometry;
 
@@ -3936,7 +3936,7 @@ int W3DShadowGeometryManager::Load_Geom(RenderObjClass *robj, const char *name)
 			break;	//unknown render object type
 	};
 
-	if (res != TRUE)
+	if (res != true)
 	{
 		// load failed!
 		newgeom->Release_Ref();

@@ -56,9 +56,9 @@ RadarUpdate::RadarUpdate( Thing *thing, const ModuleData *moduleData )
 												: UpdateModule( thing, moduleData )
 {
 
-	m_radarActive = FALSE;
+	m_radarActive = false;
 	m_extendDoneFrame = 0;
-	m_extendComplete = FALSE;
+	m_extendComplete = false;
 
 }
 
@@ -99,7 +99,7 @@ UpdateSleepTime RadarUpdate::update()
 		return UPDATE_SLEEP_NONE;
 
 	// check to see if our extension is already done
-	if( m_extendComplete == TRUE )
+	if( m_extendComplete == true )
 		return UPDATE_SLEEP_NONE;
 
 	// see if it's time to stop the extension
@@ -107,7 +107,7 @@ UpdateSleepTime RadarUpdate::update()
 	{
 
 		// mark extend as done
-		m_extendComplete = TRUE;
+		m_extendComplete = true;
 		m_extendDoneFrame = 0;  // just to be clean
 
 		// remove the extending condition and set the extended condition

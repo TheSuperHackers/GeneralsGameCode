@@ -1032,13 +1032,13 @@ void W3DBridgeBuffer::worldBuilderUpdateBridgeTowers( W3DAssetManager *assetMana
 					{
 
 						// create render object if needed
-						created = FALSE;
+						created = false;
 						towerRenderObj = pMapObj->getBridgeRenderObject( (BridgeTowerType)j );
 						if( towerRenderObj == nullptr )
 						{
 
 							towerRenderObj = createTower( scene, assetManager, pMapObj, (BridgeTowerType)j, &bridgeInfo );
-							created = TRUE;
+							created = true;
 
 						}
 
@@ -1202,7 +1202,7 @@ void W3DBridgeBuffer::drawBridges(CameraClass * camera, Bool wireframe, TextureC
 		for (curBridge=0; curBridge<m_numBridges; curBridge++) {
 			if (m_bridges[curBridge].isEnabled() && m_bridges[curBridge].isVisible()) {
 				//Pretend we're in wireframe so function doesn't reset the shroud texture.
-				m_bridges[curBridge].renderBridge(TRUE);
+				m_bridges[curBridge].renderBridge(true);
 			}
 		}
 		W3DShaderManager::resetShader(W3DShaderManager::ST_SHROUD_TEXTURE);

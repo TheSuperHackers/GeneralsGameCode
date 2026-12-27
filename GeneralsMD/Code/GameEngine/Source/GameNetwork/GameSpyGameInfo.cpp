@@ -416,8 +416,8 @@ Bool GetLocalChatConnectionAddress(AsciiString serverName, UnsignedShort serverP
 
 GameSpyGameInfo::GameSpyGameInfo()
 {
-	m_isQM = FALSE;
-	m_hasBeenQueried = FALSE;
+	m_isQM = false;
+	m_hasBeenQueried = false;
 	for (Int i = 0; i< MAX_SLOTS; ++i)
 		setSlotPointer(i, &m_GameSpySlot[i]);
 

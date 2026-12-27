@@ -272,11 +272,11 @@ Bool UpgradeMuxData::isTriggeredBy(const std::string &upgrade) const
 		const AsciiString &trigger = *it;
 		if (stricmp(trigger.str(), upgrade.c_str()) == 0)
 		{
-			return TRUE;
+			return true;
 		}
 	}
 
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------

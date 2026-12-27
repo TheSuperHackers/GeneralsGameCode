@@ -62,7 +62,7 @@
 
 // PRIVATE DATA ///////////////////////////////////////////////////////////////////////////////////
 static GameWindow *commandWindows[ MAX_COMMANDS_PER_SET ];
-Bool commandWindowsInitialized = FALSE;
+Bool commandWindowsInitialized = false;
 static Color BuildClockColor = GameMakeColor(0,0,0,100);
 // STATIC DATA STORAGE ////////////////////////////////////////////////////////////////////////////
 ControlBar::ContainEntry ControlBar::m_containData[ MAX_COMMANDS_PER_SET ];
@@ -124,7 +124,7 @@ void ControlBar::populateInvDataCallback( Object *obj, void *userData )
 	GadgetButtonDrawOverlayImage( control, image );
 
 	// enable the control
-	control->winEnable( TRUE );
+	control->winEnable( true );
 
 }
 
@@ -198,8 +198,8 @@ void ControlBar::doTransportInventoryUI( Object *transport, const CommandSet *co
 			inventoryCommandCount++;
 
 			// show the window, but disable by default unless something is actually loaded in there
-			m_commandWindows[ i ]->winHide( FALSE );
-			m_commandWindows[ i ]->winEnable( FALSE );
+			m_commandWindows[ i ]->winHide( false );
+			m_commandWindows[ i ]->winEnable( false );
 
 			//Clear any potential veterancy rank, or else we'll see it when it's empty!
 			GadgetButtonDrawOverlayImage( m_commandWindows[ i ], nullptr );
@@ -207,7 +207,7 @@ void ControlBar::doTransportInventoryUI( Object *transport, const CommandSet *co
 			//Unmanned vehicles don't have any commands available -- in fact they are hidden!
  			if( transport->isDisabledByType( DISABLED_UNMANNED ) )
  			{
- 				m_commandWindows[ i ]->winHide( TRUE );
+ 				m_commandWindows[ i ]->winHide( true );
  			}
 
 
@@ -215,7 +215,7 @@ void ControlBar::doTransportInventoryUI( Object *transport, const CommandSet *co
 
 			// if we've counted more UI spots than the transport can hold, hide this command window
 			if( inventoryCommandCount > transportMax )
-				m_commandWindows[ i ]->winHide( TRUE );
+				m_commandWindows[ i ]->winHide( true );
 
 			//
 			// set the inventory exit command into the window (even if it's one of the hidden ones
@@ -244,7 +244,7 @@ void ControlBar::doTransportInventoryUI( Object *transport, const CommandSet *co
 		data.currIndex = firstInventoryIndex;
 		data.maxIndex = lastInventoryIndex;
 		data.transport = transport;
-		contain->iterateContained( populateInvDataCallback, &data, FALSE );
+		contain->iterateContained( populateInvDataCallback, &data, false );
 
 	}
 
@@ -281,7 +281,7 @@ void ControlBar::populateCommand( Object *obj )
 		for( i = 0; i < MAX_COMMANDS_PER_SET; i++ )
 			if (m_commandWindows[ i ])
 			{
-				m_commandWindows[ i ]->winHide( TRUE );
+				m_commandWindows[ i ]->winHide( true );
 			}
 
 		// nothing left to do
@@ -308,7 +308,7 @@ void ControlBar::populateCommand( Object *obj )
 		{
 
 			// hide window on interface
-			m_commandWindows[ i ]->winHide( TRUE );
+			m_commandWindows[ i ]->winHide( true );
 
 		}
 		else
@@ -317,7 +317,7 @@ void ControlBar::populateCommand( Object *obj )
 			//Script only command -- don't show it in the UI.
 			if( BitIsSet( commandButton->getOptions(), SCRIPT_ONLY ) )
 			{
-				m_commandWindows[ i ]->winHide( TRUE );
+				m_commandWindows[ i ]->winHide( true );
 				continue;
 			}
 			//
@@ -329,10 +329,10 @@ void ControlBar::populateCommand( Object *obj )
 			{
 
 				// make sure the window is not hidden
-				m_commandWindows[ i ]->winHide( FALSE );
+				m_commandWindows[ i ]->winHide( false );
 
 				// enable by default
-				m_commandWindows[ i ]->winEnable( TRUE );
+				m_commandWindows[ i ]->winEnable( true );
 
 				// populate the visible button with data from the command button
 				setControlCommand( m_commandWindows[ i ], commandButton );
@@ -351,10 +351,10 @@ void ControlBar::populateCommand( Object *obj )
 								commandButton->getCommandType() != GUI_COMMAND_PLAYER_UPGRADE &&
 								commandButton->getCommandType() != GUI_COMMAND_OBJECT_UPGRADE )
 						{
-							if( player->hasScience( power->getRequiredScience() ) == FALSE )
+							if( player->hasScience( power->getRequiredScience() ) == false )
 							{
 								//Hide the power
-								m_commandWindows[ i ]->winHide( TRUE );
+								m_commandWindows[ i ]->winHide( true );
 							}
 							else
 							{
@@ -405,7 +405,7 @@ void ControlBar::populateCommand( Object *obj )
 										continue;
 									}
 
-									Bool found = FALSE;
+									Bool found = false;
 									for( i = 0; !found && i < MAX_PURCHASE_SCIENCE_RANK_1; i++ )
 									{
 										const CommandButton *command = commandSet1->getCommandButton( i );
@@ -418,9 +418,9 @@ void ControlBar::populateCommand( Object *obj )
 											}
 											else if( command->getScienceVec()[0] == science )
 											{
-												commandButton->copyImagesFrom( command, TRUE );
-												commandButton->copyButtonTextFrom( command, FALSE, TRUE );
-												found = TRUE;
+												commandButton->copyImagesFrom( command, true );
+												commandButton->copyButtonTextFrom( command, false, true );
+												found = true;
 												break;
 											}
 										}
@@ -437,9 +437,9 @@ void ControlBar::populateCommand( Object *obj )
 											}
 											else if( command->getScienceVec()[0] == science )
 											{
-												commandButton->copyImagesFrom( command, TRUE );
-												commandButton->copyButtonTextFrom( command, FALSE, TRUE );
-												found = TRUE;
+												commandButton->copyImagesFrom( command, true );
+												commandButton->copyButtonTextFrom( command, false, true );
+												found = true;
 												break;
 											}
 										}
@@ -456,9 +456,9 @@ void ControlBar::populateCommand( Object *obj )
 											}
 											else if( command->getScienceVec()[0] == science )
 											{
-												commandButton->copyImagesFrom( command, TRUE );
-												commandButton->copyButtonTextFrom( command, FALSE, TRUE );
-												found = TRUE;
+												commandButton->copyImagesFrom( command, true );
+												commandButton->copyButtonTextFrom( command, false, true );
+												found = true;
 												break;
 											}
 										}
@@ -550,14 +550,14 @@ void ControlBar::populateBuildQueue( Object *producer )
 /// @todo srj -- remove hard-coding here, please
 	static const CommandButton *cancelUpgradeCommand = findCommandButton( "Command_CancelUpgradeCreate" );
 	static NameKeyType buildQueueIDs[ MAX_BUILD_QUEUE_BUTTONS ];
-	static Bool idsInitialized = FALSE;
+	static Bool idsInitialized = false;
 	Int i;
 
 	// reset the build queue data
 	resetBuildQueueData();
 
 	// get name key ids for the build queue buttons
-	if( idsInitialized == FALSE )
+	if( idsInitialized == false )
 	{
 		AsciiString buttonName;
 
@@ -569,7 +569,7 @@ void ControlBar::populateBuildQueue( Object *producer )
 
 		}
 
-		idsInitialized = TRUE;
+		idsInitialized = true;
 
 	}
 
@@ -582,7 +582,7 @@ void ControlBar::populateBuildQueue( Object *producer )
 																																		 buildQueueIDs[ i ] );
 
 		// disable window by default
-		m_queueData[ i ].control->winEnable( FALSE );
+		m_queueData[ i ].control->winEnable( false );
 
 		//Clear the status because this button doesn't use it -- and if it's set, it'll
 		//become invisible meaning the image that was there will be showed.
@@ -622,7 +622,7 @@ void ControlBar::populateBuildQueue( Object *producer )
 			m_queueData[ windowIndex ].productionID = production->getProductionID();
 
 			// set the images
-			m_queueData[ windowIndex ].control->winEnable( TRUE );
+			m_queueData[ windowIndex ].control->winEnable( true );
 			m_queueData[ windowIndex ].control->winSetStatus( WIN_STATUS_USE_OVERLAY_STATES );
 			image = production->getProductionObject()->getButtonImage();
 			GadgetButtonSetEnabledImage( m_queueData[ windowIndex ].control, image );
@@ -655,7 +655,7 @@ void ControlBar::populateBuildQueue( Object *producer )
 			m_queueData[ windowIndex ].upgradeToResearch = production->getProductionUpgrade();
 
 			// set the images
-			m_queueData[ windowIndex ].control->winEnable( TRUE );
+			m_queueData[ windowIndex ].control->winEnable( true );
 			m_queueData[ windowIndex ].control->winSetStatus( WIN_STATUS_USE_OVERLAY_STATES );
 			image = ut->getButtonImage();
 			GadgetButtonSetEnabledImage( m_queueData[ windowIndex ].control, image );
@@ -725,7 +725,7 @@ void ControlBar::updateContextCommand()
 	// the queue is visible we need to check to see if we should hide it and show the portrait,
 	// and if the queue is hidden, we need to check and see if it should become shown
 	//
-	if( m_contextParent[ CP_BUILD_QUEUE ]->winIsHidden() == TRUE )
+	if( m_contextParent[ CP_BUILD_QUEUE ]->winIsHidden() == true )
 	{
 
 		if( pu && pu->firstProduction() != nullptr )
@@ -735,7 +735,7 @@ void ControlBar::updateContextCommand()
 			setPortraitByObject( nullptr );
 
 			// show the build queue
-			m_contextParent[ CP_BUILD_QUEUE ]->winHide( FALSE );
+			m_contextParent[ CP_BUILD_QUEUE ]->winHide( false );
 			populateBuildQueue( obj );
 
 		}
@@ -748,7 +748,7 @@ void ControlBar::updateContextCommand()
 		{
 
 			// hide the build queue
-			m_contextParent[ CP_BUILD_QUEUE ]->winHide( TRUE );
+			m_contextParent[ CP_BUILD_QUEUE ]->winHide( true );
 
 			// show the portrait image
 			setPortraitByObject( obj );
@@ -758,7 +758,7 @@ void ControlBar::updateContextCommand()
 	}
 
 	// update a visible production queue
-	if( m_contextParent[ CP_BUILD_QUEUE ]->winIsHidden() == FALSE )
+	if( m_contextParent[ CP_BUILD_QUEUE ]->winIsHidden() == false )
 	{
 
 		// when the build queue is enabled, the selected portrait cannot be shown
@@ -815,7 +815,7 @@ void ControlBar::updateContextCommand()
 		// only consider commands for windows that are actually shown
 		//`tbd: fix the bug here, that is that if we don't change the unit, we won't attempt to show
 		// these.
-		if( win->winIsHidden() == TRUE )
+		if( win->winIsHidden() == true )
 			continue;
 
 		// get the command from the control
@@ -847,21 +847,21 @@ void ControlBar::updateContextCommand()
 		switch( availability )
 		{
 			case COMMAND_HIDDEN:
-				win->winHide( TRUE );
+				win->winHide( true );
 				break;
 			case COMMAND_RESTRICTED:
-				win->winEnable( FALSE );
+				win->winEnable( false );
 				break;
 			case COMMAND_NOT_READY:
-				win->winEnable( FALSE );
+				win->winEnable( false );
 				win->winSetStatus( WIN_STATUS_NOT_READY );
 				break;
 			case COMMAND_CANT_AFFORD:
-				win->winEnable( FALSE );
+				win->winEnable( false );
 				win->winSetStatus( WIN_STATUS_ALWAYS_COLOR );
 				break;
 			default:
-				win->winEnable( TRUE );
+				win->winEnable( true );
 				break;
 		}
 
@@ -887,9 +887,9 @@ void ControlBar::updateContextCommand()
 												 command->getName().str()) );
 
 			if( availability == COMMAND_ACTIVE )
-				GadgetCheckLikeButtonSetVisualCheck( win, TRUE );
+				GadgetCheckLikeButtonSetVisualCheck( win, true );
 			else
-				GadgetCheckLikeButtonSetVisualCheck( win, FALSE );
+				GadgetCheckLikeButtonSetVisualCheck( win, false );
 
 		}
 
@@ -1084,7 +1084,7 @@ CommandAvailability ControlBar::getCommandAvailability( const CommandButton *com
 				commandType != GUI_COMMAND_STOP &&
 				commandType != GUI_COMMAND_SWITCH_WEAPON )
 		{
-			if( getCommandAvailability( command, obj, win, applyToWin, TRUE ) == COMMAND_HIDDEN )
+			if( getCommandAvailability( command, obj, win, applyToWin, true ) == COMMAND_HIDDEN )
 			{
 				return COMMAND_HIDDEN;
 			}
@@ -1101,11 +1101,11 @@ CommandAvailability ControlBar::getCommandAvailability( const CommandButton *com
 			// upgrades come in the form of player upgrades and object upgrades
 			if( upgradeT->getUpgradeType() == UPGRADE_TYPE_PLAYER )
 			{
-				if( player->hasUpgradeComplete( upgradeT ) == FALSE )
+				if( player->hasUpgradeComplete( upgradeT ) == false )
 					return COMMAND_RESTRICTED;
 			}
 			else if( upgradeT->getUpgradeType() == UPGRADE_TYPE_OBJECT &&
-							 obj->hasUpgrade( upgradeT ) == FALSE )
+							 obj->hasUpgrade( upgradeT ) == false )
 			{
 				return COMMAND_RESTRICTED;
 			}
@@ -1120,7 +1120,7 @@ CommandAvailability ControlBar::getCommandAvailability( const CommandButton *com
 		return COMMAND_RESTRICTED;
 	}
 
-	Bool queueMaxed = pu ? ( pu->getProductionCount() == MAX_BUILD_QUEUE_BUTTONS ) : FALSE;
+	Bool queueMaxed = pu ? ( pu->getProductionCount() == MAX_BUILD_QUEUE_BUTTONS ) : false;
 
 	switch( command->getCommandType() )
 	{
@@ -1137,7 +1137,7 @@ CommandAvailability ControlBar::getCommandAvailability( const CommandButton *com
 			}
 
 			// sanity, non dozer object
-			if( obj->isKindOf( KINDOF_DOZER ) == FALSE )
+			if( obj->isKindOf( KINDOF_DOZER ) == false )
 				return COMMAND_RESTRICTED;
 
 			// get the dozer ai update interface
@@ -1152,11 +1152,11 @@ CommandAvailability ControlBar::getCommandAvailability( const CommandButton *com
 				return COMMAND_RESTRICTED;
 
 			// if building anything at all right now we can't build another
-			if( dozerAI->isTaskPending( DOZER_TASK_BUILD ) == TRUE )
+			if( dozerAI->isTaskPending( DOZER_TASK_BUILD ) == true )
 				return COMMAND_RESTRICTED;
 
 			// return whether or not the player can build this thing
-			if( player->canBuild( whatToBuild ) == FALSE )
+			if( player->canBuild( whatToBuild ) == false )
 				return COMMAND_RESTRICTED;
 
 			if( !player->canAffordBuild( whatToBuild ) )
@@ -1198,7 +1198,7 @@ CommandAvailability ControlBar::getCommandAvailability( const CommandButton *com
 
 			// return whether or not the player can build this thing
 			//NOTE: Player::canBuild() only checks prerequisites!
-			if( player->canBuild( command->getThingTemplate() ) == FALSE )
+			if( player->canBuild( command->getThingTemplate() ) == false )
 				return COMMAND_RESTRICTED;
 
 			CanMakeType makeType = TheBuildAssistant->canMakeUnit( obj, command->getThingTemplate() );
@@ -1222,12 +1222,12 @@ CommandAvailability ControlBar::getCommandAvailability( const CommandButton *com
 				return COMMAND_RESTRICTED;
 			}
 			// if we can build it, we must also NOT already have it or be building it
-			if( player->hasUpgradeComplete( command->getUpgradeTemplate() ) == TRUE ||
-					player->hasUpgradeInProduction( command->getUpgradeTemplate() ) == TRUE )
+			if( player->hasUpgradeComplete( command->getUpgradeTemplate() ) == true ||
+					player->hasUpgradeInProduction( command->getUpgradeTemplate() ) == true )
 				return COMMAND_CANT_AFFORD;//COMMAND_RESTRICTED;
 
 			// if this is an upgrade create we must be able to build it.
-			if( TheUpgradeCenter->canAffordUpgrade( player, command->getUpgradeTemplate() ) == FALSE )
+			if( TheUpgradeCenter->canAffordUpgrade( player, command->getUpgradeTemplate() ) == false )
 				return COMMAND_RESTRICTED;//COMMAND_CANT_AFFORD;
 
 			for( size_t i = 0; i < command->getScienceVec().size(); i++ )
@@ -1258,12 +1258,12 @@ CommandAvailability ControlBar::getCommandAvailability( const CommandButton *com
 			// if this object already has this upgrade, or is researching it already in the queue
 			// we will disable the button so you can't build another one
 			//
-			if( obj->hasUpgrade( command->getUpgradeTemplate() ) == TRUE ||
-					pu->isUpgradeInQueue( command->getUpgradeTemplate() ) == TRUE ||
-					obj->affectedByUpgrade( command->getUpgradeTemplate() ) == FALSE )
+			if( obj->hasUpgrade( command->getUpgradeTemplate() ) == true ||
+					pu->isUpgradeInQueue( command->getUpgradeTemplate() ) == true ||
+					obj->affectedByUpgrade( command->getUpgradeTemplate() ) == false )
 				return COMMAND_CANT_AFFORD;//COMMAND_RESTRICTED;
 
-			if( TheUpgradeCenter->canAffordUpgrade( player, command->getUpgradeTemplate() ) == FALSE )
+			if( TheUpgradeCenter->canAffordUpgrade( player, command->getUpgradeTemplate() ) == false )
 				return COMMAND_RESTRICTED;//COMMAND_CANT_AFFORD;
 
 			for( size_t i = 0; i < command->getScienceVec().size(); i++ )
@@ -1390,7 +1390,7 @@ CommandAvailability ControlBar::getCommandAvailability( const CommandButton *com
 			DockUpdateInterface *dui = obj->getDockUpdateInterface();
 
 			// if the dock is closed or not present this command is invalid
-			if( dui == nullptr || dui->isDockOpen() == FALSE )
+			if( dui == nullptr || dui->isDockOpen() == false )
 				return COMMAND_RESTRICTED;
 			break;
 		}
@@ -1413,7 +1413,7 @@ CommandAvailability ControlBar::getCommandAvailability( const CommandButton *com
 				DEBUG_CRASH(( "Object %s does not contain special power module (%s) to execute.  Did you forget to add it to the object INI?",
 											obj->getTemplate()->getName().str(), command->getSpecialPowerTemplate()->getName().str() ));
 			}
-			else if( mod->isReady() == FALSE )
+			else if( mod->isReady() == false )
 			{
 				Int percent =  mod->getPercentReady() * 100;
 

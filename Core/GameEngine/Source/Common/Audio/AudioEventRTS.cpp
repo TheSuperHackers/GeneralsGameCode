@@ -78,7 +78,7 @@ AudioEventRTS::AudioEventRTS()
 										m_allCount(0),
 										m_playerIndex(-1),
 										m_delay(0.0f),
-										m_uninterruptible(FALSE)
+										m_uninterruptible(false)
 {
 	m_attackName.clear();
 	m_decayName.clear();
@@ -105,7 +105,7 @@ AudioEventRTS::AudioEventRTS( const AsciiString& eventName )
 										m_allCount(0),
 										m_playerIndex(-1),
 										m_delay(0.0f),
-										m_uninterruptible(FALSE)
+										m_uninterruptible(false)
 {
 	m_attackName.clear();
 	m_decayName.clear();
@@ -133,7 +133,7 @@ AudioEventRTS::AudioEventRTS( const AsciiString& eventName, ObjectID ownerID )
 										m_allCount(0),
 										m_playerIndex(-1),
 										m_delay(0.0f),
-										m_uninterruptible(FALSE)
+										m_uninterruptible(false)
 {
 	m_attackName.clear();
 	m_decayName.clear();
@@ -169,7 +169,7 @@ AudioEventRTS::AudioEventRTS( const AsciiString& eventName, DrawableID drawableI
 										m_allCount(0),
 										m_playerIndex(-1),
 										m_delay(0.0f),
-										m_uninterruptible(FALSE)
+										m_uninterruptible(false)
 {
 	m_attackName.clear();
 	m_decayName.clear();
@@ -204,7 +204,7 @@ AudioEventRTS::AudioEventRTS( const AsciiString& eventName, const Coord3D *posit
 										m_allCount(0),
 										m_playerIndex(-1),
 										m_delay(0.0f),
-										m_uninterruptible(FALSE)
+										m_uninterruptible(false)
 {
 	m_positionOfAudio.set( *positionOfAudio );
 	m_attackName.clear();
@@ -416,7 +416,7 @@ void AudioEventRTS::generatePlayInfo()
 		adjustForLocalization(m_decayName);
 	}
 
-	m_isLogicalAudio = FALSE;
+	m_isLogicalAudio = false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -669,17 +669,17 @@ Bool AudioEventRTS::isPositionalAudio() const
 	{
 		if( !BitIsSet( m_eventInfo->m_type, ST_WORLD ) )
 		{
-			return FALSE;
+			return false;
 		}
 	}
 	if( m_ownerType != OT_INVALID )
 	{
 		if( m_drawableID != INVALID_DRAWABLE_ID || m_objectID != INVALID_ID || m_ownerType == OT_Positional )
 		{
-			return TRUE;
+			return true;
 		}
 	}
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -800,7 +800,7 @@ void AudioEventRTS::adjustForLocalization(AsciiString &strToAdjust)
 
 	// try the localized version first so that we're guaranteed to get it
 	// even if the generic data directory holds a version of the file
-	AsciiString localizedFilePath = generateFilenamePrefix(m_eventInfo->m_soundType, TRUE);
+	AsciiString localizedFilePath = generateFilenamePrefix(m_eventInfo->m_soundType, true);
 	localizedFilePath.concat(filename);
 
 	if (TheFileSystem->doesFileExist(localizedFilePath.str())) {

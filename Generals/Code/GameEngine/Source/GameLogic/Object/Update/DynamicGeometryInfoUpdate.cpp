@@ -52,7 +52,7 @@ DynamicGeometryInfoUpdateModuleData::DynamicGeometryInfoUpdateModuleData()
 	m_finalMinorRadius = 0;
 
 	m_transitionTime = 1;
-	m_reverseAtTransitionTime = FALSE;
+	m_reverseAtTransitionTime = false;
 
 }
 
@@ -91,11 +91,11 @@ DynamicGeometryInfoUpdate::DynamicGeometryInfoUpdate( Thing *thing, const Module
 	m_startingDelayCountdown = std::max( 1u, m_startingDelayCountdown );
 	m_timeActive = 0;
 
-	m_started = FALSE;
-	m_finished = FALSE;
+	m_started = false;
+	m_finished = false;
 
 	m_reverseAtTransitionTime = modData->m_reverseAtTransitionTime;
-	m_switchedDirections = FALSE;
+	m_switchedDirections = false;
 
 	// record in our instance what initial and final height are
 	m_initialHeight = modData->m_initialHeight;
@@ -129,7 +129,7 @@ UpdateSleepTime DynamicGeometryInfoUpdate::update()
 		if( m_startingDelayCountdown > 0 )
 			return UPDATE_SLEEP_NONE;
 
-		m_started = TRUE;
+		m_started = true;
 
 	}
 
@@ -157,13 +157,13 @@ UpdateSleepTime DynamicGeometryInfoUpdate::update()
 	{
 
 		// if we're supposed to reverse at transition time do so now if we haven't already
-		if( m_reverseAtTransitionTime == TRUE )
+		if( m_reverseAtTransitionTime == true )
 		{
 
 			// switch directions, reset time active, and turn off the switch at transition time
-			m_switchedDirections = TRUE;
+			m_switchedDirections = true;
 			m_timeActive = 0;
-			m_reverseAtTransitionTime = FALSE;
+			m_reverseAtTransitionTime = false;
 
 			// swap the initial and final values
 			m_initialHeight = data->m_finalHeight;
@@ -178,7 +178,7 @@ UpdateSleepTime DynamicGeometryInfoUpdate::update()
 		{
 
 			// no switch needed ... we're all done
-			m_finished = TRUE;
+			m_finished = true;
 
 		}
 

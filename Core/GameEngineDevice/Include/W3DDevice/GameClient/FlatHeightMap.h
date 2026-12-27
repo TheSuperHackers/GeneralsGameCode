@@ -64,7 +64,7 @@ public:
 	virtual void					On_Frame_Update() override;
 
 	///allocate resources needed to render heightmap
-	virtual int initHeightData(Int width, Int height, WorldHeightMap *pMap, RefRenderObjListIterator *pLightsIterator,Bool updateExtraPassTiles=TRUE) override;
+	virtual int initHeightData(Int width, Int height, WorldHeightMap *pMap, RefRenderObjListIterator *pLightsIterator,Bool updateExtraPassTiles=true) override;
 	virtual Int freeMapResources() override;	///< free resources used to render heightmap
 	virtual void updateCenter(CameraClass *camera, const Vector3 *cameraPivot, RefRenderObjListIterator *pLightsIterator) override;
  	virtual void adjustTerrainLOD(Int adj) override;

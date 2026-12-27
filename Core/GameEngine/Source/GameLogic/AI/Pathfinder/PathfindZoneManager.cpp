@@ -342,16 +342,16 @@ void PathfindZoneManager::calculateZones( PathfindCell **map, PathfindLayer laye
 				if (r_thisCell.getType() == r_leftCell.getType())
 					ZoneBlock::applyZone(r_thisCell, r_leftCell, m_hierarchicalZones, m_maxZone);
 				else {
-					Bool notTerrainOrCrusher = TRUE; // if this is false, skip the if-else-ladder below
+					Bool notTerrainOrCrusher = true; // if this is false, skip the if-else-ladder below
 
 					if (PathfindCell::terrain(r_thisCell, r_leftCell)) {
 						ZoneBlock::applyZone(r_thisCell, r_leftCell, m_terrainZones, m_maxZone);
-						notTerrainOrCrusher = FALSE;
+						notTerrainOrCrusher = false;
 					}
 
 					if (PathfindCell::crusherGround(r_thisCell, r_leftCell)) {
 						ZoneBlock::applyZone(r_thisCell, r_leftCell, m_crusherZones, m_maxZone);
-						notTerrainOrCrusher = FALSE;
+						notTerrainOrCrusher = false;
 					}
 
 					if ( notTerrainOrCrusher ) {
@@ -395,16 +395,16 @@ void PathfindZoneManager::calculateZones( PathfindCell **map, PathfindLayer laye
 				if (r_thisCell.getType() == r_topCell.getType())
 					ZoneBlock::applyZone(r_thisCell, r_topCell, m_hierarchicalZones, m_maxZone);
 				else {
-					Bool notTerrainOrCrusher = TRUE; // if this is false, skip the if-else-ladder below
+					Bool notTerrainOrCrusher = true; // if this is false, skip the if-else-ladder below
 
 					if (PathfindCell::terrain(r_thisCell, r_topCell)) {
 						ZoneBlock::applyZone(r_thisCell, r_topCell, m_terrainZones, m_maxZone);
-						notTerrainOrCrusher = FALSE;
+						notTerrainOrCrusher = false;
 					}
 
 					if (PathfindCell::crusherGround(r_thisCell, r_topCell)) {
 						ZoneBlock::applyZone(r_thisCell, r_topCell, m_crusherZones, m_maxZone);
-						notTerrainOrCrusher = FALSE;
+						notTerrainOrCrusher = false;
 					}
 
 					if (notTerrainOrCrusher) {

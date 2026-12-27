@@ -76,7 +76,7 @@ static char statsDir[255] = "Stats\\";
 //=============================================================================
 StatsCollector::StatsCollector()
 {
-	m_isScrolling = FALSE;
+	m_isScrolling = false;
 	m_scrollBeginTime = 0;
 	m_scrollTime = 0;
 	m_timeCount = 0;
@@ -264,7 +264,7 @@ void StatsCollector::writeFileEnd()
 
 void StatsCollector::startScrollTime()
 {
-	m_isScrolling = TRUE;
+	m_isScrolling = true;
 	m_scrollBeginTime = TheGameLogic->getFrame();
 	++m_scrollMapCommands;
 }
@@ -274,7 +274,7 @@ void StatsCollector::endScrollTime()
 	if(!m_isScrolling)
 		return;
 
-	m_isScrolling = FALSE;
+	m_isScrolling = false;
 
 	m_scrollTime += TheGameLogic->getFrame() - m_scrollBeginTime;
 }

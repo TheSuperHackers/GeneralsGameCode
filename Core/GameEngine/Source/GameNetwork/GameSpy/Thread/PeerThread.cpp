@@ -81,7 +81,7 @@ static LogClass s_stateChangedLog("StateChanged.txt");
 
 int isThreadHosting = 0;
 static UnsignedInt s_lastStateChangedHeartbeat = 0;
-static Bool s_wantStateChangedHeartbeat = FALSE;
+static Bool s_wantStateChangedHeartbeat = false;
 static UnsignedInt s_heartbeatInterval = 10000;
 
 static SOCKET qr2Sock = INVALID_SOCKET;
@@ -179,8 +179,8 @@ class PeerThreadClass : public ThreadClass
 public:
 	PeerThreadClass() : ThreadClass()
 	{
-		m_roomJoined = m_allowObservers = m_hasPassword = FALSE;
-		m_useStats = TRUE;
+		m_roomJoined = m_allowObservers = m_hasPassword = false;
+		m_useStats = true;
 		m_exeCRC = m_iniCRC = 0;
 		m_gameVersion = 0;
 		m_ladderPort = 0;
@@ -189,8 +189,8 @@ public:
 		m_numObservers = 0;
 		m_maxPlayers = 0;
 		m_qmGroupRoom = 0;
-		m_sawEndOfEnumPlayers = m_sawMatchbot = FALSE;
-		m_sawCompleteGameList = FALSE;
+		m_sawEndOfEnumPlayers = m_sawMatchbot = false;
+		m_sawCompleteGameList = false;
 		m_isConnecting = m_isConnected = false;
 		m_groupRoomID = m_profileID = 0;
 		m_nextStagingServer = 1;
@@ -498,7 +498,7 @@ Int PeerThreadClass::findServer( SBServer server )
 		resp.peerResponseType = PeerResponse::PEERRESPONSE_STAGINGROOM;
 		resp.stagingRoom.id = removeServerFromMap( serverToRemove );
 		resp.stagingRoom.action = PEER_REMOVE;
-		resp.stagingRoom.isStaging = TRUE;
+		resp.stagingRoom.isStaging = true;
 		resp.stagingRoom.percentComplete = -1;
 		TheGameSpyPeerMessageQueue->addResponse(resp);
 	}
@@ -1015,7 +1015,7 @@ void PeerThreadClass::stopHostingAlready(PEER peer)
 {
 	isThreadHosting = 0; // debugging
 	s_lastStateChangedHeartbeat = 0;
-	s_wantStateChangedHeartbeat = FALSE;
+	s_wantStateChangedHeartbeat = false;
 	peerStopGame(peer);
 	if (qr2Sock != INVALID_SOCKET)
 	{
@@ -1406,7 +1406,7 @@ void PeerThreadClass::Thread_Function()
 				m_groupRoomID = incomingRequest.groupRoom.id;
 				isThreadHosting = 0; // debugging
 				s_lastStateChangedHeartbeat = 0;
-				s_wantStateChangedHeartbeat = FALSE;
+				s_wantStateChangedHeartbeat = false;
 				peerStopGame( peer );
 				peerLeaveRoom( peer, GroupRoom, nullptr );
 				peerLeaveRoom( peer, StagingRoom, nullptr );
@@ -1448,7 +1448,7 @@ void PeerThreadClass::Thread_Function()
 						PeerResponse resp;
 						resp.peerResponseType = PeerResponse::PEERRESPONSE_JOINSTAGINGROOM;
 						resp.joinStagingRoom.id = incomingRequest.stagingRoom.id;
-						resp.joinStagingRoom.ok = FALSE;
+						resp.joinStagingRoom.ok = false;
 						resp.joinStagingRoom.result = PEERJoinFailed;
 						TheGameSpyPeerMessageQueue->addResponse(resp);
 					}
@@ -1462,7 +1462,7 @@ void PeerThreadClass::Thread_Function()
 				peerLeaveRoom( peer, StagingRoom, nullptr );
 				isThreadHosting = 0; // debugging
 				s_lastStateChangedHeartbeat = 0;
-				s_wantStateChangedHeartbeat = FALSE;
+				s_wantStateChangedHeartbeat = false;
 				if (m_isHosting)
 				{
 					peerStopGame( peer );
@@ -1549,7 +1549,7 @@ void PeerThreadClass::Thread_Function()
 						m_playerColors[i] = incomingRequest.gameOptions.color[i];
 					}
 
-					s_wantStateChangedHeartbeat = TRUE;
+					s_wantStateChangedHeartbeat = true;
 
 					/*
 					peerStateChanged( peer );
@@ -1592,7 +1592,7 @@ void PeerThreadClass::Thread_Function()
 						peerLeaveRoom( peer, GroupRoom, nullptr );
 						peerLeaveRoom( peer, StagingRoom, nullptr );
 					}
-					m_isHosting = TRUE;
+					m_isHosting = true;
 
 					Int res = PEERJoinFailed;
 					if (qr2Sock == INVALID_SOCKET)
@@ -1648,7 +1648,7 @@ void PeerThreadClass::Thread_Function()
 						{
 							peerJoinGroupRoom( peer, oldGroupID, joinRoomCallback, (void *)this, PEERTrue );
 						}
-						m_isHosting = FALSE;
+						m_isHosting = false;
 						m_localStagingServerName = L"";
 						m_playerNames[0] = "";
 					}
@@ -1660,8 +1660,8 @@ void PeerThreadClass::Thread_Function()
 						}
 						isThreadHosting = 1; // debugging
 						s_lastStateChangedHeartbeat = timeGetTime(); // wait the full interval before updating state
-						s_wantStateChangedHeartbeat = FALSE;
-						m_isHosting = TRUE;
+						s_wantStateChangedHeartbeat = false;
+						m_isHosting = true;
 						m_allowObservers = incomingRequest.stagingRoomCreation.allowObservers;
             m_useStats = incomingRequest.stagingRoomCreation.useStats;
 						m_mapName = "";
@@ -1699,11 +1699,11 @@ void PeerThreadClass::Thread_Function()
 
 			case PeerRequest::PEERREQUEST_STARTGAMELIST:
 				{
-					m_sawCompleteGameList = FALSE;
+					m_sawCompleteGameList = false;
 					PeerResponse resp;
 					resp.peerResponseType = PeerResponse::PEERRESPONSE_STAGINGROOM;
 					resp.stagingRoom.action = PEER_CLEAR;
-					resp.stagingRoom.isStaging = TRUE;
+					resp.stagingRoom.isStaging = true;
 					resp.stagingRoom.percentComplete = 0;
 					clearServers();
 					TheGameSpyPeerMessageQueue->addResponse(resp);
@@ -1754,7 +1754,7 @@ void PeerThreadClass::Thread_Function()
 			if (now > s_lastStateChangedHeartbeat + s_heartbeatInterval)
 			{
 				s_lastStateChangedHeartbeat = now;
-				s_wantStateChangedHeartbeat = FALSE;
+				s_wantStateChangedHeartbeat = false;
 				peerStateChanged( peer );
 
 #ifdef DEBUG_LOGGING
@@ -2131,7 +2131,7 @@ static void stagingRoomPlayerEnum( PEER peer, PEERBool success, RoomType roomTyp
 	PeerResponse *resp = (PeerResponse *)param;
 	if (flags & PEER_FLAG_OP)
 	{
-		resp->joinStagingRoom.isHostPresent = TRUE;
+		resp->joinStagingRoom.isHostPresent = true;
 	}
 	if (index < MAX_SLOTS)
 	{
@@ -2202,7 +2202,7 @@ static void joinRoomCallback(PEER peer, PEERBool success, PEERJoinResult result,
 					updateBuddyStatus( BUDDY_STAGING, 0, WideCharStringToMultiByte(t->getLocalStagingServerName().c_str()) );
 				}
 
-				resp.joinStagingRoom.isHostPresent = FALSE;
+				resp.joinStagingRoom.isHostPresent = false;
 				DEBUG_LOG(("Enum of staging room players"));
 				peerEnumPlayers(peer, StagingRoom, stagingRoomPlayerEnum, &resp);
 				DEBUG_LOG(("Host %s present", (resp.joinStagingRoom.isHostPresent)?"is":"is not"));
@@ -2388,7 +2388,7 @@ void roomMessageCallback(PEER peer, RoomType roomType, const char * nick, const 
 	resp.peerResponseType = PeerResponse::PEERRESPONSE_MESSAGE;
 	resp.nick = nick;
 	resp.text = MultiByteToWideCharSingleLine(message);
-	resp.message.isPrivate = FALSE;
+	resp.message.isPrivate = false;
 	resp.message.isAction = (messageType == ActionMessage);
 	TheGameSpyPeerMessageQueue->addResponse(resp);
 	DEBUG_LOG(("Saw text [%hs] (%ls) %d chars Orig was %s (%d chars)", nick, resp.text.c_str(), resp.text.length(), message, strlen(message)));
@@ -2449,7 +2449,7 @@ void playerMessageCallback(PEER peer, const char * nick, const char * message, M
 	resp.peerResponseType = PeerResponse::PEERRESPONSE_MESSAGE;
 	resp.nick = nick;
 	resp.text = MultiByteToWideCharSingleLine(message);
-	resp.message.isPrivate = TRUE;
+	resp.message.isPrivate = true;
 	resp.message.isAction = (messageType == ActionMessage);
 	UnsignedInt IP;
 	peerGetPlayerInfoNoWait(peer, nick, &IP, &resp.message.profileID);
@@ -2866,7 +2866,7 @@ static void listingGamesCallback(PEER peer, PEERBool success, const char * name,
 	{
 		if (!t->getSawCompleteGameList())
 		{
-			t->setSawCompleteGameList(TRUE);
+			t->setSawCompleteGameList(true);
 			PeerResponse completeResp;
 			completeResp.peerResponseType = PeerResponse::PEERRESPONSE_STAGINGROOMLISTCOMPLETE;
 			TheGameSpyPeerMessageQueue->addResponse(completeResp);

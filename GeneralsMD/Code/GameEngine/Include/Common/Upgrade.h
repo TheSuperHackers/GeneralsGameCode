@@ -246,7 +246,7 @@ public:
 	UpgradeTemplate *newUpgrade( const AsciiString& name );				///< allocate, link, and return new upgrade
 
 	/// does this player have all the necessary things to make this upgrade
-	Bool canAffordUpgrade( Player *player, const UpgradeTemplate *upgradeTemplate, Bool displayReason = FALSE ) const;
+	Bool canAffordUpgrade( Player *player, const UpgradeTemplate *upgradeTemplate, Bool displayReason = false ) const;
 	std::vector<AsciiString> getUpgradeNames() const;	// For WorldBuilder only!!!
 
 	static void parseUpgradeDefinition( INI *ini );

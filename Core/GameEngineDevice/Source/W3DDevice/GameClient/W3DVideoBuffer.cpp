@@ -129,26 +129,26 @@ Bool W3DVideoBuffer::allocate( UnsignedInt width, UnsignedInt height )
 
 	if ( w3dFormat == WW3D_FORMAT_UNKNOWN )
 	{
-		return FALSE;
+		return false;
 	}
 
 	m_texture  = MSGNEW("TextureClass") TextureClass ( m_textureWidth, m_textureHeight, w3dFormat, MIP_LEVELS_1 );
 
 	if ( m_texture == nullptr )
 	{
-		return FALSE;
+		return false;
 	}
 
 	if ( lock() == nullptr )
 	{
 		free();
-		return FALSE;
+		return false;
 	}
 
 	unlock();
 
 
-	return TRUE;
+	return true;
 }
 
 //============================================================================

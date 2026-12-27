@@ -294,7 +294,7 @@ static LRESULT CALLBACK layoutSchemeCallback( HWND hWndDialog,
 	// let the default handle code work here too
 	//
 	if( HandleCommonDialogMessages( hWndDialog, message,
-																	wParam, lParam, &returnCode ) == TRUE )
+																	wParam, lParam, &returnCode ) == true )
 		return returnCode;
 
 	switch( message )
@@ -1461,7 +1461,7 @@ void LayoutScheme::applyPropertyTablesToWindow( GameWindow *root )
 	// apply changes to children of this window, unless this
 	// window is a gadget itself, those are "atomic" units remember ;)
 	//
-	if( TheEditor->windowIsGadget( root ) == FALSE )
+	if( TheEditor->windowIsGadget( root ) == false )
 		applyPropertyTablesToWindow( root->winGetChild() );
 
 	// on to the next window
@@ -2149,7 +2149,7 @@ void LayoutScheme::init()
 	m_hiliteText.borderColor = darkBlue;
 
 	// default font
-	m_font = TheWindowManager->winFindFont( "Times New Roman", 14, FALSE );
+	m_font = TheWindowManager->winFindFont( "Times New Roman", 14, false );
 }
 
 // LayoutScheme::openDialog ===================================================
@@ -2266,7 +2266,7 @@ Bool LayoutScheme::saveScheme( char *filename )
 		DEBUG_LOG(( "saveScheme: Unable to open file '%s'", filename ));
 		MessageBox( TheEditor->getWindowHandle(),
 								"Unable to open scheme for for saving.  Read only?", "Save Error", MB_OK );
-		return FALSE;
+		return false;
 
 	}
 
@@ -2327,7 +2327,7 @@ Bool LayoutScheme::saveScheme( char *filename )
 	// close the file
 	fclose( fp );
 
-	return TRUE;
+	return true;
 
 }
 
@@ -2343,7 +2343,7 @@ Bool LayoutScheme::loadScheme( char *filename )
 	// open the file
 	fp = fopen( filename, "r" );
 	if( fp == nullptr )
-		return FALSE;
+		return false;
 
 	// save the filename we're using now
 	setSchemeFilename( filename );
@@ -2358,7 +2358,7 @@ Bool LayoutScheme::loadScheme( char *filename )
 			DEBUG_LOG(( "loadScheme: Old layout file version '%d'", version ));
 			MessageBox( TheEditor->getWindowHandle(),
 									"Old layout version, cannot open.", "Old File", MB_OK );
-			return FALSE;
+			return false;
 
 		}
 	}
@@ -2445,7 +2445,7 @@ Bool LayoutScheme::loadScheme( char *filename )
 	// close the file
 	fclose( fp );
 
-	return TRUE;
+	return true;
 
 }
 

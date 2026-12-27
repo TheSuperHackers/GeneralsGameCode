@@ -200,7 +200,7 @@ public:
 
 	void exitGame();
 	void quit(Bool toDesktop);
-	void clearGameData(Bool showScoreScreen = TRUE);														///< Clear the game data
+	void clearGameData(Bool showScoreScreen = true);														///< Clear the game data
 	void closeWindows();
 
 	void sendObjectCreated( Object *obj );
@@ -210,7 +210,7 @@ public:
 
 	void setGamePausedInFrame( UnsignedInt frame, Bool disableLogicTimeScale );
 	UnsignedInt getGamePauseFrame() const { return m_pauseFrame; }
-	void setGamePaused( Bool paused, Bool pauseMusic = TRUE, Bool pauseInput = TRUE );
+	void setGamePaused( Bool paused, Bool pauseMusic = true, Bool pauseInput = true );
 	Bool isGamePaused();
 	Bool getInputEnabledMemory() const { return m_inputEnabledMemory; }
 
@@ -244,8 +244,8 @@ public:
 	// NOTE: selectObject and deselectObject should be called *only* by logical things, NEVER by the
 	// client. These will cause the client to select or deselect the object, if affectClient is true.
 	// If createToSelection is TRUE, this object causes a new group to be selected.
-	void selectObject(Object *obj, Bool createNewSelection, PlayerMaskType playerMask, Bool affectClient = FALSE);
-	void deselectObject(Object *obj, PlayerMaskType playerMask, Bool affectClient = FALSE);
+	void selectObject(Object *obj, Bool createNewSelection, PlayerMaskType playerMask, Bool affectClient = false);
+	void deselectObject(Object *obj, PlayerMaskType playerMask, Bool affectClient = false);
 
 	// this should be called only by UpdateModule, thanks.
 	void friend_awakenUpdateModule(Object* obj, UpdateModulePtr update, UnsignedInt whenToWakeUp);

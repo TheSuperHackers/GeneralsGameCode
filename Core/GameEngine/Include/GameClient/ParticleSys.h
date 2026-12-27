@@ -583,7 +583,7 @@ public:
 	const AsciiString& getName() const { return m_name; }
 
 	// This function was made const because of update modules' module data being all const.
-	ParticleSystem *createSlaveSystem( Bool createSlaves = TRUE ) const ;					///< if returns non-null, it is a slave system for use
+	ParticleSystem *createSlaveSystem( Bool createSlaves = true ) const ;					///< if returns non-null, it is a slave system for use
 
 	const FieldParse *getFieldParse() const { return m_fieldParseTable; }	///< Parsing from INI access
 	static void parseRGBColorKeyframe( INI* ini, void *instance, void *store, const void* /*userData*/ );
@@ -748,7 +748,7 @@ protected:
 
 	virtual Particle *createParticle( const ParticleInfo *data,
 																		ParticlePriorityType priority,
-																		Bool forceCreate = FALSE );	///< factory method for particles
+																		Bool forceCreate = false );	///< factory method for particles
 
 	void updateTransform();
 	void applyParentTransform(const Matrix3D &parentXfrm);
@@ -857,9 +857,9 @@ public:
 
 	/// given a template, instantiate a particle system
 #if RETAIL_COMPATIBLE_CRC
-	virtual ParticleSystem *createParticleSystem( const ParticleSystemTemplate *sysTemplate, Bool createSlaves = TRUE );
+	virtual ParticleSystem *createParticleSystem( const ParticleSystemTemplate *sysTemplate, Bool createSlaves = true );
 #else
-	ParticleSystem* createParticleSystem(const ParticleSystemTemplate* sysTemplate, Bool createSlaves = TRUE);
+	ParticleSystem* createParticleSystem(const ParticleSystemTemplate* sysTemplate, Bool createSlaves = true);
 #endif
 
 	/** given a template, instantiate a particle system.
@@ -868,7 +868,7 @@ public:
 	*/
 	ParticleSystemID createAttachedParticleSystemID( const ParticleSystemTemplate *sysTemplate,
 																				Object* attachTo,
-																				Bool createSlaves = TRUE );
+																				Bool createSlaves = true );
 
 	/// find a particle system given a unique system identifier
 	ParticleSystem *findParticleSystem( ParticleSystemID id );
@@ -946,7 +946,7 @@ public:
 #if RETAIL_COMPATIBLE_CRC
 	// The creation of particle systems needs to be handled explicitly,
 	// because they're not destroyed in the update function anymore.
-	virtual ParticleSystem* createParticleSystem(const ParticleSystemTemplate* sysTemplate, Bool createSlaves = TRUE) override { return nullptr; }
+	virtual ParticleSystem* createParticleSystem(const ParticleSystemTemplate* sysTemplate, Bool createSlaves = true) override { return nullptr; }
 
 	// Must not overload init to keep loading the particle system templates,
 	// which are unfortunately needed to preserve the correct logic crc.
@@ -959,7 +959,7 @@ public:
 
 	virtual Bool isDummy() const override { return true; }
 
-	virtual Bool isXferEnabled() const override { return FALSE; }
+	virtual Bool isXferEnabled() const override { return false; }
 
 	virtual Int getOnScreenParticleCount() override { return 0; }
 	virtual void doParticles(RenderInfoClass &rinfo) override {}

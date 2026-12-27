@@ -143,7 +143,7 @@ void NeutronBlastBehavior::neutronBlastToObject( Object *obj )
       if ( obj->getAI() )
         obj->getAI()->aiIdle( CMD_FROM_AI );
 
-			TheGameLogic->deselectObject(obj, PLAYERMASK_ALL, TRUE);
+			TheGameLogic->deselectObject(obj, PLAYERMASK_ALL, true);
 
 			// Clear any terrain decals here
 			Drawable* draw = obj->getDrawable();

@@ -73,7 +73,7 @@
 #include "Common/MiniLog.h"
 //#define PERF_TEST
 static LogClass s_perfLog("QMPerf.txt");
-static Bool s_inQM = FALSE;
+static Bool s_inQM = false;
 #define PERF_LOG(x) s_perfLog.log x
 #else // DEBUG_LOGGING
 #define PERF_LOG(x)
@@ -129,7 +129,7 @@ static Bool isShuttingDown = false;
 static Bool buttonPushed = false;
 static const char *nextScreen = nullptr;
 static Bool raiseMessageBoxes = false;
-static Bool isInInit = FALSE;
+static Bool isInInit = false;
 static const Image *selectedImage = nullptr;
 static const Image *unselectedImage = nullptr;
 
@@ -161,7 +161,7 @@ static Bool isInfoShown()
 	GameWindow *parentStats = TheWindowManager->winGetWindowFromId( parentWOLQuickMatch, parentStatsID );
 	if (parentStats)
 		return !parentStats->winIsHidden();
-	return FALSE;
+	return false;
 }
 
 static void hideInfoGadgets(Bool doIt)
@@ -218,7 +218,7 @@ static void enableOptionsGadgets(Bool doIt)
 		if (comboBoxLadder)
 			comboBoxLadder->winEnable(doIt);
 		if (comboBoxDisabledLadder)
-			comboBoxDisabledLadder->winEnable(FALSE);
+			comboBoxDisabledLadder->winEnable(false);
 		if (comboBoxMaxPing)
 			comboBoxMaxPing->winEnable(doIt);
 		if (comboBoxMaxDisconnects)
@@ -257,7 +257,7 @@ void UpdateStartButton()
 	const LadderInfo *li = TheLadderList->findLadderByIndex( index );
 	if (li)
 	{
-		buttonStart->winEnable(TRUE);
+		buttonStart->winEnable(true);
 		return;
 	}
 
@@ -266,11 +266,11 @@ void UpdateStartButton()
 	{
 		if ((Bool)GadgetListBoxGetItemData(listboxMapSelect, i, 0))
 		{
-			buttonStart->winEnable(TRUE);
+			buttonStart->winEnable(true);
 			return;
 		}
 	}
-	buttonStart->winEnable(FALSE);
+	buttonStart->winEnable(false);
 }
 
 // -----------------------------------------------------------------------------
@@ -348,9 +348,9 @@ static void populateQMSideComboBox(Int favSide, const LadderInfo *li = nullptr)
 
 	GadgetComboBoxSetSelectedPos(comboBoxSide, entryToSelect);
 	if (li && li->randomFactions)
-		comboBoxSide->winEnable(FALSE);
+		comboBoxSide->winEnable(false);
 	else
-		comboBoxSide->winEnable(TRUE);
+		comboBoxSide->winEnable(true);
 }
 
 void HandleQMLadderSelection(Int ladderID)
@@ -395,11 +395,11 @@ static inline Bool isValidLadder( const LadderInfo *lad )
 		{
 			if (!lad->minWins || lad->minWins<=numWins)
 			{
-				return TRUE;
+				return true;
 			}
 		}
 	}
-	return FALSE;
+	return false;
 }
 
 void PopulateQMLadderListBox( GameWindow *win )
@@ -530,11 +530,11 @@ void PopulateQMLadderComboBox()
 
 		// we selected a ladder?  No game size choice for us...
 		GadgetComboBoxSetSelectedPos(comboBoxNumPlayers, info->playersPerTeam-1);
-		comboBoxNumPlayers->winEnable( FALSE );
+		comboBoxNumPlayers->winEnable( false );
 	}
 	else
 	{
-		comboBoxNumPlayers->winEnable( TRUE );
+		comboBoxNumPlayers->winEnable( true );
 	}
 
 	LadderPreferences ladPref;
@@ -606,7 +606,7 @@ static void populateQuickMatchMapSelectListbox( QuickMatchPreferences& pref )
 			displayName = md->m_displayName;
 			Bool isSelected = pref.isMapSelected(theMap);
 			if (li && li->randomMaps)
-				isSelected = TRUE;
+				isSelected = true;
 			Int width = 10;
 			Int height = 10;
 			const Image *img = (isSelected)?selectedImage:unselectedImage;
@@ -720,10 +720,10 @@ static void saveQuickMatchOptions()
 //-------------------------------------------------------------------------------------------------
 void WOLQuickMatchMenuInit( WindowLayout *layout, void *userData )
 {
-	isInInit = TRUE;
+	isInInit = true;
 	if (TheGameSpyGame && TheGameSpyGame->isGameInProgress())
 	{
-		TheGameSpyGame->setGameInProgress(FALSE);
+		TheGameSpyGame->setGameInProgress(false);
 
 		// check if we were disconnected
 		Int disconReason;
@@ -801,7 +801,7 @@ void WOLQuickMatchMenuInit( WindowLayout *layout, void *userData )
 		comboBoxDisabledLadder = comboBoxLadder;
 		comboBoxLadder = nullptr;
 
-		isPopulatingLadderBox = TRUE;
+		isPopulatingLadderBox = true;
 
 		Color normalColor = GameSpyColor[GSCOLOR_MAP_UNSELECTED];
 		Int index;
@@ -810,7 +810,7 @@ void WOLQuickMatchMenuInit( WindowLayout *layout, void *userData )
 		GadgetComboBoxSetItemData( comboBoxDisabledLadder, index, nullptr );
 		GadgetComboBoxSetSelectedPos( comboBoxDisabledLadder, index );
 
-		isPopulatingLadderBox = FALSE;
+		isPopulatingLadderBox = false;
 
 		/** This code would actually *hide* the combo box, but it doesn't look as good.  Left here since someone will want to
 		 ** see it at some point.  :P
@@ -829,7 +829,7 @@ void WOLQuickMatchMenuInit( WindowLayout *layout, void *userData )
 
 	GameWindow *buttonBuddies = TheWindowManager->winGetWindowFromId(nullptr, buttonBuddiesID);
 	if (buttonBuddies)
-		buttonBuddies->winEnable(TRUE);
+		buttonBuddies->winEnable(true);
 
 	GameWindow *staticTextTitle = TheWindowManager->winGetWindowFromId( parentWOLQuickMatch,
 		NAMEKEY("WOLQuickMatchMenu.wnd:StaticTextTitle") );
@@ -841,14 +841,14 @@ void WOLQuickMatchMenuInit( WindowLayout *layout, void *userData )
 	}
 
 	// QM is not going yet, so disable the Widen Search button
-	buttonWiden->winEnable( FALSE );
-	buttonStop->winHide( TRUE );
-	buttonStart->winHide( FALSE );
+	buttonWiden->winEnable( false );
+	buttonStop->winHide( true );
+	buttonStart->winHide( false );
 	GadgetListBoxReset(quickmatchTextWindow);
-	enableOptionsGadgets(TRUE);
+	enableOptionsGadgets(true);
 
 	// Show Menu
-	layout->hide( FALSE );
+	layout->hide( false );
 
 	// Set Keyboard to Main Parent
 	TheWindowManager->winSetFocus( parentWOLQuickMatch );
@@ -911,7 +911,7 @@ void WOLQuickMatchMenuInit( WindowLayout *layout, void *userData )
 	populateQMSideComboBox(pref.getSide(), getLadderInfo());
 
 	PopulateQMLadderComboBox();
-	TheShell->showShellMap(TRUE);
+	TheShell->showShellMap(true);
 	TheGameSpyGame->reset();
 
 	GadgetListBoxReset(listboxMapSelect);
@@ -920,7 +920,7 @@ void WOLQuickMatchMenuInit( WindowLayout *layout, void *userData )
 	UpdateLocalPlayerStats();
 	UpdateStartButton();
 	TheTransitionHandler->setGroup("WOLQuickMatchMenuFade");
-	isInInit= FALSE;
+	isInInit= false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -932,7 +932,7 @@ static void shutdownComplete( WindowLayout *layout )
 	isShuttingDown = false;
 
 	// hide the layout
-	layout->hide( TRUE );
+	layout->hide( true );
 
 	// our shutdown is complete
 	TheShell->shutdownComplete( layout, (nextScreen != nullptr) );
@@ -1063,7 +1063,7 @@ void WOLQuickMatchMenuUpdate( WindowLayout * layout, void *userData)
 			}
 
 			Int allowedMessages = TheGameSpyInfo->getMaxMessagesPerUpdate();
-			Bool sawImportantMessage = FALSE;
+			Bool sawImportantMessage = false;
 			PeerResponse resp;
 			while (allowedMessages-- && !sawImportantMessage && TheGameSpyPeerMessageQueue->getResponse( resp ))
 			{
@@ -1071,7 +1071,7 @@ void WOLQuickMatchMenuUpdate( WindowLayout * layout, void *userData)
 				{
 				case PeerResponse::PEERRESPONSE_DISCONNECT:
 					{
-						sawImportantMessage = TRUE;
+						sawImportantMessage = true;
 						AsciiString disconMunkee;
 						disconMunkee.format("GUI:GSDisconReason%d", resp.discon.reason);
 
@@ -1128,7 +1128,7 @@ void WOLQuickMatchMenuUpdate( WindowLayout * layout, void *userData)
 #endif // PERF_TEST
 
 		Int allowedMessages = TheGameSpyInfo->getMaxMessagesPerUpdate();
-		Bool sawImportantMessage = FALSE;
+		Bool sawImportantMessage = false;
 		PeerResponse resp;
 		while (allowedMessages-- && !sawImportantMessage && TheGameSpyPeerMessageQueue->getResponse( resp ))
 		{
@@ -1171,7 +1171,7 @@ void WOLQuickMatchMenuUpdate( WindowLayout * layout, void *userData)
 					Int slotNum = TheGameSpyGame->getSlotNum(resp.nick.c_str());
 					if ((slotNum >= 0) && (slotNum < MAX_SLOTS) && (stricmp(resp.command.c_str(), "NAT") == 0)) {
 						// this is a command for NAT negotiations, pass if off to TheNAT
-						sawImportantMessage = TRUE;
+						sawImportantMessage = true;
 						if (TheNAT != nullptr) {
 							TheNAT->processGlobalMessage(slotNum, resp.commandOptions.c_str());
 						}
@@ -1197,7 +1197,7 @@ void WOLQuickMatchMenuUpdate( WindowLayout * layout, void *userData)
 
 			case PeerResponse::PEERRESPONSE_DISCONNECT:
 				{
-					sawImportantMessage = TRUE;
+					sawImportantMessage = true;
 					UnicodeString title, body;
 					AsciiString disconMunkee;
 					disconMunkee.format("GUI:GSDisconReason%d", resp.discon.reason);
@@ -1210,7 +1210,7 @@ void WOLQuickMatchMenuUpdate( WindowLayout * layout, void *userData)
 				}
 			case PeerResponse::PEERRESPONSE_QUICKMATCHSTATUS:
 				{
-					sawImportantMessage = TRUE;
+					sawImportantMessage = true;
 					switch( resp.qmStatus.status )
 					{
 					case QM_IDLE:
@@ -1231,7 +1231,7 @@ void WOLQuickMatchMenuUpdate( WindowLayout * layout, void *userData)
 							s.format(TheGameText->fetch("QM:WORKING"), resp.qmStatus.poolSize);
 							TheGameSpyInfo->addText(s, GameSpyColor[GSCOLOR_DEFAULT], quickmatchTextWindow);
 						}
-						buttonWiden->winEnable( TRUE );
+						buttonWiden->winEnable( true );
 						break;
 					case QM_POOLSIZE:
 						{
@@ -1242,12 +1242,12 @@ void WOLQuickMatchMenuUpdate( WindowLayout * layout, void *userData)
 						break;
 					case QM_WIDENINGSEARCH:
 						TheGameSpyInfo->addText(TheGameText->fetch("QM:WIDENINGSEARCH"), GameSpyColor[GSCOLOR_DEFAULT], quickmatchTextWindow);
-						buttonWiden->winEnable( FALSE );
+						buttonWiden->winEnable( false );
 						break;
 					case QM_MATCHED:
 						{
 							TheGameSpyInfo->addText(TheGameText->fetch("QM:MATCHED"), GameSpyColor[GSCOLOR_DEFAULT], quickmatchTextWindow);
-							buttonWiden->winEnable( FALSE );
+							buttonWiden->winEnable( false );
 
 							TheGameSpyGame->enterGame();
 							TheGameSpyGame->setSeed(resp.qmStatus.seed);
@@ -1334,7 +1334,7 @@ void WOLQuickMatchMenuUpdate( WindowLayout * layout, void *userData)
 							TheGameSpyGame->startGame(0);
 							GameWindow *buttonBuddies = TheWindowManager->winGetWindowFromId(nullptr, buttonBuddiesID);
 							if (buttonBuddies)
-								buttonBuddies->winEnable(FALSE);
+								buttonBuddies->winEnable(false);
 							GameSpyCloseOverlay(GSOVERLAY_BUDDY);
 						}
 						break;
@@ -1349,31 +1349,31 @@ void WOLQuickMatchMenuUpdate( WindowLayout * layout, void *userData)
 						break;
 					case QM_COULDNOTFINDBOT:
 						TheGameSpyInfo->addText(TheGameText->fetch("QM:COULDNOTFINDBOT"), GameSpyColor[GSCOLOR_DEFAULT], quickmatchTextWindow);
-						buttonWiden->winEnable( FALSE );
-						buttonStart->winHide( FALSE );
-						buttonStop->winHide( TRUE );
-						enableOptionsGadgets(TRUE);
+						buttonWiden->winEnable( false );
+						buttonStart->winHide( false );
+						buttonStop->winHide( true );
+						enableOptionsGadgets(true);
 						break;
 					case QM_COULDNOTFINDCHANNEL:
 						TheGameSpyInfo->addText(TheGameText->fetch("QM:COULDNOTFINDCHANNEL"), GameSpyColor[GSCOLOR_DEFAULT], quickmatchTextWindow);
-						buttonWiden->winEnable( FALSE );
-						buttonStart->winHide( FALSE );
-						buttonStop->winHide( TRUE );
-						enableOptionsGadgets(TRUE);
+						buttonWiden->winEnable( false );
+						buttonStart->winHide( false );
+						buttonStop->winHide( true );
+						enableOptionsGadgets(true);
 						break;
 					case QM_COULDNOTNEGOTIATEFIREWALLS:
 						TheGameSpyInfo->addText(TheGameText->fetch("QM:COULDNOTNEGOTIATEFIREWALLS"), GameSpyColor[GSCOLOR_DEFAULT], quickmatchTextWindow);
-						buttonWiden->winEnable( FALSE );
-						buttonStart->winHide( FALSE );
-						buttonStop->winHide( TRUE );
-						enableOptionsGadgets(TRUE);
+						buttonWiden->winEnable( false );
+						buttonStart->winHide( false );
+						buttonStop->winHide( true );
+						enableOptionsGadgets(true);
 						break;
 					case QM_STOPPED:
 						TheGameSpyInfo->addText(TheGameText->fetch("QM:STOPPED"), GameSpyColor[GSCOLOR_DEFAULT], quickmatchTextWindow);
-						buttonWiden->winEnable( FALSE );
-						buttonStart->winHide( FALSE );
-						buttonStop->winHide( TRUE );
-						enableOptionsGadgets(TRUE);
+						buttonWiden->winEnable( false );
+						buttonStart->winHide( false );
+						buttonStop->winHide( true );
+						enableOptionsGadgets(true);
 						break;
 					}
 				}
@@ -1478,7 +1478,7 @@ WindowMsgHandledType WOLQuickMatchMenuSystem( GameWindow *window, UnsignedInt ms
 			{
 				// if we're givin the opportunity to take the keyboard focus we must say we want it
 				if( mData1 == TRUE )
-					*(Bool *)mData2 = TRUE;
+					*(Bool *)mData2 = true;
 
 				return MSG_HANDLED;
 			}
@@ -1503,7 +1503,7 @@ WindowMsgHandledType WOLQuickMatchMenuSystem( GameWindow *window, UnsignedInt ms
 						{
 							// no ladder selected - enable buttons
 							GadgetComboBoxSetSelectedPos(comboBoxNumPlayers, std::max(pref.getNumPlayers()/2-1, 0));
-							comboBoxNumPlayers->winEnable( TRUE );
+							comboBoxNumPlayers->winEnable( true );
 							populateQMSideComboBox(pref.getSide()); // this will set side to random and disable if necessary
 						}
 						else if (ladderID > 0)
@@ -1514,7 +1514,7 @@ WindowMsgHandledType WOLQuickMatchMenuSystem( GameWindow *window, UnsignedInt ms
 								GadgetComboBoxSetSelectedPos(comboBoxNumPlayers, li->playersPerTeam-1);
 							else
 								GadgetComboBoxSetSelectedPos(comboBoxNumPlayers, 0);
-							comboBoxNumPlayers->winEnable( FALSE );
+							comboBoxNumPlayers->winEnable( false );
 
 							populateQMSideComboBox(pref.getSide(), li); // this will set side to random and disable if necessary
 						}
@@ -1548,10 +1548,10 @@ WindowMsgHandledType WOLQuickMatchMenuSystem( GameWindow *window, UnsignedInt ms
 					PeerRequest req;
 					req.peerRequestType = PeerRequest::PEERREQUEST_STOPQUICKMATCH;
 					TheGameSpyPeerMessageQueue->addRequest(req);
-					buttonWiden->winEnable( FALSE );
-					buttonStart->winHide( FALSE );
-					buttonStop->winHide( TRUE );
-					enableOptionsGadgets(TRUE);
+					buttonWiden->winEnable( false );
+					buttonStart->winHide( false );
+					buttonStop->winHide( true );
+					enableOptionsGadgets(true);
 					TheGameSpyInfo->addText(TheGameText->fetch("GUI:QMAborted"), GameSpyColor[GSCOLOR_DEFAULT], quickmatchTextWindow);
 				}
 				else if ( controlID == buttonOptionsID )
@@ -1559,14 +1559,14 @@ WindowMsgHandledType WOLQuickMatchMenuSystem( GameWindow *window, UnsignedInt ms
 					GameWindow *win =TheWindowManager->winGetWindowFromId(parentWOLQuickMatch,buttonOptionsID);
 					if (isInfoShown())
 					{
-						hideInfoGadgets(TRUE);
-						hideOptionsGadgets(FALSE);
+						hideInfoGadgets(true);
+						hideOptionsGadgets(false);
 						GadgetButtonSetText(win, TheGameText->fetch("GUI:PlayerInfo"));
 					}
 					else
 					{
-						hideInfoGadgets(FALSE);
-						hideOptionsGadgets(TRUE);
+						hideInfoGadgets(false);
+						hideOptionsGadgets(true);
 						GadgetButtonSetText(win, TheGameText->fetch("GUI:Setup"));
 					}
 				}
@@ -1575,7 +1575,7 @@ WindowMsgHandledType WOLQuickMatchMenuSystem( GameWindow *window, UnsignedInt ms
 					PeerRequest req;
 					req.peerRequestType = PeerRequest::PEERREQUEST_WIDENQUICKMATCHSEARCH;
 					TheGameSpyPeerMessageQueue->addRequest(req);
-					buttonWiden->winEnable( FALSE );
+					buttonWiden->winEnable( false );
 				}
 				else if ( controlID == buttonStartID )
 				{
@@ -1734,10 +1734,10 @@ WindowMsgHandledType WOLQuickMatchMenuSystem( GameWindow *window, UnsignedInt ms
 					req.QM.iniCRC = TheGlobalData->m_iniCRC;
 
 					TheGameSpyPeerMessageQueue->addRequest(req);
-					buttonWiden->winEnable( FALSE );
-					buttonStart->winHide( TRUE );
-					buttonStop->winHide( FALSE );
-					enableOptionsGadgets(FALSE);
+					buttonWiden->winEnable( false );
+					buttonStart->winHide( true );
+					buttonStop->winHide( false );
+					enableOptionsGadgets(false);
 
 					if (ladderIndex > 0)
 					{

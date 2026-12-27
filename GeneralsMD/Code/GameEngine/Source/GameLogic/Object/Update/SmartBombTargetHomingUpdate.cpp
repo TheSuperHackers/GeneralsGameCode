@@ -41,7 +41,7 @@
 //-------------------------------------------------------------------------------------------------
 SmartBombTargetHomingUpdate::SmartBombTargetHomingUpdate( Thing *thing, const ModuleData* moduleData ) : UpdateModule( thing, moduleData )
 {
-  m_targetReceived = FALSE;
+  m_targetReceived = false;
   m_target.zero();
 	setWakeFrame( getObject(), UPDATE_SLEEP_NONE );
 }
@@ -68,7 +68,7 @@ void SmartBombTargetHomingUpdate::SetTargetPosition( const Coord3D& target )
   m_target.y = target.y;
   m_target.z = target.z;
 
-  m_targetReceived = TRUE;
+  m_targetReceived = true;
 
 }
 

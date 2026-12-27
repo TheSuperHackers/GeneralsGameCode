@@ -1680,7 +1680,7 @@ Bool Condition::ParseConditionDataChunk(DataChunkInput &file, DataChunkInfo *inf
 		NameKeyType key = file.readNameKey();
 		Bool match = false;
 		if (ct && ct->m_internalNameKey == key) {
-			match = TRUE; // All good. jba. [3/20/2003]
+			match = true; // All good. jba. [3/20/2003]
 		}
 		if (!match) {
 			//  name and id don't match.  Find the name [3/20/2003]
@@ -2446,7 +2446,7 @@ ScriptAction *ScriptAction::ParseAction(DataChunkInput &file, DataChunkInfo *inf
 		NameKeyType key = file.readNameKey();
 		Bool match = false;
 		if (at && at->m_internalNameKey == key) {
-			match = TRUE; // All good. jba. [3/20/2003]
+			match = true; // All good. jba. [3/20/2003]
 		}
 		if (!match) {
 			//  name and id don't match.  Find the name [3/20/2003]

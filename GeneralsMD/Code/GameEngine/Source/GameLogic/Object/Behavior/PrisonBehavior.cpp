@@ -92,7 +92,7 @@ PrisonVisual::~PrisonVisual()
 PrisonBehaviorModuleData::PrisonBehaviorModuleData()
 {
 
-	m_showPrisoners = FALSE;
+	m_showPrisoners = false;
 
 }
 
@@ -266,7 +266,7 @@ void PrisonBehavior::pickVisualLocation( Coord3D *pos )
 			loc.z = pickedLocation.z;
 
 			// must be inside the yard polygon
-			if( PointInsideArea2D( &loc, yardPositions, yardBones ) == TRUE )
+			if( PointInsideArea2D( &loc, yardPositions, yardBones ) == true )
 			{
 
 				// use this location, leave Z alone as the center of the prison

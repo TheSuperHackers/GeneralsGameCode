@@ -131,7 +131,7 @@ void AutoHealBehavior::stopHealing()
 void AutoHealBehavior::undoUpgrade()
 {
 	m_soonestHealFrame = 0;
-	setUpgradeExecuted( FALSE );
+	setUpgradeExecuted( false );
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -253,7 +253,7 @@ UpdateSleepTime AutoHealBehavior::update()
 
 						if( d->m_singleBurst && TheGameLogic->getDrawIconUI() )
 						{
-							if( TheAnim2DCollection && TheGlobalData->m_getHealedAnimationName.isEmpty() == FALSE )
+							if( TheAnim2DCollection && TheGlobalData->m_getHealedAnimationName.isEmpty() == false )
 							{
 								Anim2DTemplate *animTemplate = TheAnim2DCollection->findTemplate( TheGlobalData->m_getHealedAnimationName );
 

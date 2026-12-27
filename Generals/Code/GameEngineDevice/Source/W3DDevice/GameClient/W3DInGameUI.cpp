@@ -629,7 +629,7 @@ void W3DInGameUI::drawPlaceAngle( View *view )
 	Bool arrowInScene	 = m_buildingPlacementArrow->Peek_Scene() != nullptr;
 
 	// get out of here if this display isn't up anyway
-	if( isPlacementAnchored() == FALSE )
+	if( isPlacementAnchored() == false )
 	{
 		if( anchorInScene )
 		{
@@ -669,7 +669,7 @@ void W3DInGameUI::drawPlaceAngle( View *view )
 		if( !arrowInScene )
 		{
 			W3DDisplay::m_3DScene->Add_Render_Object( m_buildingPlacementArrow );
-			arrowInScene = TRUE;
+			arrowInScene = true;
 		}
 	}
 	else
@@ -682,7 +682,7 @@ void W3DInGameUI::drawPlaceAngle( View *view )
 		if( !anchorInScene )
 		{
 			W3DDisplay::m_3DScene->Add_Render_Object( m_buildingPlacementAnchor );
-			anchorInScene = TRUE;
+			anchorInScene = true;
 		}
 	}
 

@@ -111,20 +111,20 @@ Bool FireWeaponUpdate::isOkayToFire()
 	const FireWeaponUpdateModuleData *data = getFireWeaponUpdateModuleData();
 
 	if( m_weapon == nullptr )
-		return FALSE;
+		return false;
 
 	// Weapon is reloading
 	if( m_weapon->getStatus() != READY_TO_FIRE )
-		return FALSE;
+		return false;
 
 	if( me->testStatus(OBJECT_STATUS_UNDER_CONSTRUCTION) )
-		return FALSE; // no hitting with a 0% building, cheater
+		return false; // no hitting with a 0% building, cheater
 
 	// Firing a real weapon suppresses this module
 	if( data->m_exclusiveWeaponDelay > 0  &&  ( TheGameLogic->getFrame() < (me->getLastShotFiredFrame() + data->m_exclusiveWeaponDelay) ) )
-		return FALSE;
+		return false;
 
-	return TRUE;
+	return true;
 }
 
 // ------------------------------------------------------------------------------------------------

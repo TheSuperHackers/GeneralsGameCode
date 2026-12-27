@@ -68,8 +68,8 @@
 #include <Utility/algorithm_adapter.h>
 
 // PRIVATE DATA ///////////////////////////////////////////////////////////////////////////////////
-static Bool isShuttingDown = FALSE;
-static Bool buttonPushed = FALSE;
+static Bool isShuttingDown = false;
+static Bool buttonPushed = false;
 static const char *nextScreen = nullptr;
 
 // window ids ------------------------------------------------------------------------------
@@ -133,10 +133,10 @@ static void enableControls( Bool state )
 static void shutdownComplete( WindowLayout *layout )
 {
 
-	isShuttingDown = FALSE;
+	isShuttingDown = false;
 
 	// hide the layout
-	layout->hide( TRUE );
+	layout->hide( true );
 
 	// our shutdown is complete
 	TheShell->shutdownComplete( layout, (nextScreen != nullptr) );
@@ -340,15 +340,15 @@ void UpdateLocalPlayerStats()
 	}
 }
 
-static Bool raiseMessageBoxes = FALSE;
+static Bool raiseMessageBoxes = false;
 //-------------------------------------------------------------------------------------------------
 /** Initialize the WOL Welcome Menu */
 //-------------------------------------------------------------------------------------------------
 void WOLWelcomeMenuInit( WindowLayout *layout, void *userData )
 {
 	nextScreen = nullptr;
-	buttonPushed = FALSE;
-	isShuttingDown = FALSE;
+	buttonPushed = false;
+	isShuttingDown = false;
 
 	welcomeLayout = layout;
 
@@ -435,7 +435,7 @@ void WOLWelcomeMenuInit( WindowLayout *layout, void *userData )
 	if (TheFirewallHelper == nullptr) {
 		TheFirewallHelper = createFirewallHelper();
 	}
-	if (TheFirewallHelper->detectFirewall() == TRUE) {
+	if (TheFirewallHelper->detectFirewall() == true) {
 		// don't need to detect firewall, already been done.
 		delete TheFirewallHelper;
 		TheFirewallHelper = nullptr;
@@ -465,13 +465,13 @@ void WOLWelcomeMenuInit( WindowLayout *layout, void *userData )
 //	TheShell->registerWithAnimateManager(buttonBack, WIN_ANIMATION_SLIDE_BOTTOM, TRUE, 1);
 
 	// Show Menu
-	layout->hide( FALSE );
+	layout->hide( false );
 
 	// Set Keyboard to Main Parent
 	TheWindowManager->winSetFocus( parentWOLWelcome );
 
 	enableControls( TheGameSpyInfo->gotGroupRoomList() );
-	TheShell->showShellMap(TRUE);
+	TheShell->showShellMap(true);
 
 	updateNumPlayersOnline();
 	updateOverallStats();
@@ -484,7 +484,7 @@ void WOLWelcomeMenuInit( WindowLayout *layout, void *userData )
 		GameSpyOpenOverlay(GSOVERLAY_LOCALESELECT);
 	}
 
-	raiseMessageBoxes = TRUE;
+	raiseMessageBoxes = true;
 	TheTransitionHandler->setGroup("WOLWelcomeMenuFade");
 
 }
@@ -499,7 +499,7 @@ void WOLWelcomeMenuShutdown( WindowLayout *layout, void *userData )
 	delete TheFirewallHelper;
 	TheFirewallHelper = nullptr;
 
-	isShuttingDown = TRUE;
+	isShuttingDown = true;
 
 	// if we are shutting down for an immediate pop, skip the animations
 	Bool popImmediate = *(Bool *)userData;
@@ -531,7 +531,7 @@ void WOLWelcomeMenuUpdate( WindowLayout * layout, void *userData)
 	if (raiseMessageBoxes)
 	{
 		RaiseGSMessageBox();
-		raiseMessageBoxes = FALSE;
+		raiseMessageBoxes = false;
 	}
 
 	if (TheFirewallHelper != nullptr)
@@ -542,7 +542,7 @@ void WOLWelcomeMenuUpdate( WindowLayout * layout, void *userData)
 
 			TheFirewallHelper->writeFirewallBehavior();
 
-			TheFirewallHelper->flagNeedToRefresh(FALSE); // 2/19/03 BGC, we're done, so we don't need to refresh the NAT anymore.
+			TheFirewallHelper->flagNeedToRefresh(false); // 2/19/03 BGC, we're done, so we don't need to refresh the NAT anymore.
 
 			// we are now done with the firewall helper
 			delete TheFirewallHelper;
@@ -556,7 +556,7 @@ void WOLWelcomeMenuUpdate( WindowLayout * layout, void *userData)
 		HandlePersistentStorageResponses();
 
 		Int allowedMessages = TheGameSpyInfo->getMaxMessagesPerUpdate();
-		Bool sawImportantMessage = FALSE;
+		Bool sawImportantMessage = false;
 		PeerResponse resp;
 		while (allowedMessages-- && !sawImportantMessage && TheGameSpyPeerMessageQueue->getResponse( resp ))
 		{
@@ -575,21 +575,21 @@ void WOLWelcomeMenuUpdate( WindowLayout * layout, void *userData)
 					TheGameSpyInfo->addGroupRoom( room );
 					if (room.m_groupID == 0)
 					{
-						enableControls( TRUE );
+						enableControls( true );
 					}
 				}
 				break;
 			case PeerResponse::PEERRESPONSE_JOINGROUPROOM:
 				{
-					sawImportantMessage = TRUE;
-					enableControls( TRUE );
+					sawImportantMessage = true;
+					enableControls( true );
 					if (resp.joinGroupRoom.ok)
 					{
 						//buttonPushed = TRUE;
 						TheGameSpyInfo->setCurrentGroupRoom(resp.joinGroupRoom.id);
 						//GSMessageBoxOk( TheGameText->fetch("GUI:GSErrorTitle"), TheGameText->fetch("GUI:GSGroupRoomJoinOK") );
 
-						buttonPushed = TRUE;
+						buttonPushed = true;
 						nextScreen = "Menus/WOLCustomLobby.wnd";
 						TheShell->pop();
 						//TheShell->push( "Menus/WOLCustomLobby.wnd" );
@@ -602,7 +602,7 @@ void WOLWelcomeMenuUpdate( WindowLayout * layout, void *userData)
 				break;
 			case PeerResponse::PEERRESPONSE_DISCONNECT:
 				{
-					sawImportantMessage = TRUE;
+					sawImportantMessage = true;
 					UnicodeString title, body;
 					AsciiString disconMunkee;
 					disconMunkee.format("GUI:GSDisconReason%d", resp.discon.reason);
@@ -695,7 +695,7 @@ WindowMsgHandledType WOLWelcomeMenuSystem( GameWindow *window, UnsignedInt msg,
 			{
 				// if we're givin the opportunity to take the keyboard focus we must say we want it
 				if( mData1 == TRUE )
-					*(Bool *)mData2 = TRUE;
+					*(Bool *)mData2 = true;
 
 				return MSG_HANDLED;
 			}
@@ -730,7 +730,7 @@ WindowMsgHandledType WOLWelcomeMenuSystem( GameWindow *window, UnsignedInt msg,
 					}
 					*/
 
-					buttonPushed = TRUE;
+					buttonPushed = true;
 
 					TheShell->pop();
 
@@ -749,7 +749,7 @@ WindowMsgHandledType WOLWelcomeMenuSystem( GameWindow *window, UnsignedInt msg,
 					}
 					else
 					{
-						buttonPushed = TRUE;
+						buttonPushed = true;
 						nextScreen = "Menus/WOLQuickMatchMenu.wnd";
 						TheShell->pop();
 					}
@@ -764,7 +764,7 @@ WindowMsgHandledType WOLWelcomeMenuSystem( GameWindow *window, UnsignedInt msg,
 					//TheGameSpyChat->clearGroupRoomList();
 					//peerListGroupRooms(TheGameSpyChat->getPeer(), ListGroupRoomsCallback, nullptr, PEERTrue);
 					TheGameSpyInfo->joinBestGroupRoom();
-					enableControls( FALSE );
+					enableControls( false );
 				}
 				else if (controlID == buttonBuddiesID)
 				{

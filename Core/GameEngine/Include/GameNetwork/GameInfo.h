@@ -120,7 +120,7 @@ public:
 	Bool isOpen() const;
 
 	void setLastFrameInGame( UnsignedInt frame ) { m_lastFrameInGame = frame; }
-	void markAsDisconnected() { m_disconnected = TRUE; }
+	void markAsDisconnected() { m_disconnected = true; }
 	UnsignedInt lastFrameInGame() const { return m_lastFrameInGame; }
 	Bool disconnected() const { return isHuman() && m_disconnected; }
 
@@ -221,7 +221,7 @@ public:
 	Int getCRCInterval() const { return m_crcInterval; }
 
 	Bool haveWeSurrendered() { return m_surrendered; }
-	void markAsSurrendered() { m_surrendered = TRUE; }
+	void markAsSurrendered() { m_surrendered = true; }
 
 	Bool isSkirmish(); // TRUE if 1 human & 1+ AI are present && !isSandbox()
 	Bool isMultiPlayer(); // TRUE if 2+ human are present

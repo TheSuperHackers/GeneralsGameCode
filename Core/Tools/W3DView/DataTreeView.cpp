@@ -292,7 +292,7 @@ CDataTreeView::LoadAssetsIntoTree ()
 
 		// Loop through all the assets in the manager
 		for (pObjEnum->First ();
-			  pObjEnum->Is_Done () == FALSE;
+			  pObjEnum->Is_Done () == false;
 			  pObjEnum->Next ()) {
 
 			// Does this render obj really exist?
@@ -442,7 +442,7 @@ CDataTreeView::LoadAnimationsIntoTree ()
     {
         // Loop through all the animations in the manager
         for (pAnimEnum->First ();
-             (pAnimEnum->Is_Done () == FALSE);
+             (pAnimEnum->Is_Done () == false);
              pAnimEnum->Next ())
         {
             LPCTSTR pszAnimName = pAnimEnum->Current_Item_Name ();
@@ -540,7 +540,7 @@ CDataTreeView::LoadAnimationsIntoTree (HTREEITEM hItem)
     {
         // Loop through all the animations in the manager
         for (pAnimEnum->First ();
-             (pAnimEnum->Is_Done () == FALSE);
+             (pAnimEnum->Is_Done () == false);
              pAnimEnum->Next ())
         {
             LPCTSTR pszAnimName = pAnimEnum->Current_Item_Name ();

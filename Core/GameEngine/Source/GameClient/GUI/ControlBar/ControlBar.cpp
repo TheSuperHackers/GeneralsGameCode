@@ -135,7 +135,7 @@ static void commandButtonTooltip(GameWindow *window,
 /// mark the UI as dirty so the context of everything is re-evaluated
 void ControlBar::markUIDirty()
 {
-  m_UIDirty = TRUE;
+  m_UIDirty = true;
 
 #if defined(RTS_DEBUG)
 	UnsignedInt now = TheGameLogic->getFrame();
@@ -198,15 +198,15 @@ void ControlBar::populatePurchaseScience( Player* player )
 
 	for( i = 0; i < MAX_PURCHASE_SCIENCE_RANK_1; i++ )
 		if (m_sciencePurchaseWindowsRank1[i] != nullptr)
-			m_sciencePurchaseWindowsRank1[i]->winHide(TRUE);
+			m_sciencePurchaseWindowsRank1[i]->winHide(true);
 
 	for( i = 0; i < MAX_PURCHASE_SCIENCE_RANK_3; i++ )
 		if (m_sciencePurchaseWindowsRank3[i] != nullptr)
-			m_sciencePurchaseWindowsRank3[i]->winHide(TRUE);
+			m_sciencePurchaseWindowsRank3[i]->winHide(true);
 
 	for( i = 0; i < MAX_PURCHASE_SCIENCE_RANK_8; i++ )
 		if (m_sciencePurchaseWindowsRank8[i] != nullptr)
-			m_sciencePurchaseWindowsRank8[i]->winHide(TRUE);
+			m_sciencePurchaseWindowsRank8[i]->winHide(true);
 
 	// if no command set match is found hide all the buttons
 	if( commandSet1 == nullptr ||
@@ -228,15 +228,15 @@ void ControlBar::populatePurchaseScience( Player* player )
 		if( commandButton == nullptr || BitIsSet( commandButton->getOptions(), SCRIPT_ONLY ) )
 		{
 			// hide window on interface
-			m_sciencePurchaseWindowsRank1[ i ]->winHide( TRUE );
+			m_sciencePurchaseWindowsRank1[ i ]->winHide( true );
 		}
 		else
 		{
 			// make sure the window is not hidden
-			m_sciencePurchaseWindowsRank1[ i ]->winHide( FALSE );
+			m_sciencePurchaseWindowsRank1[ i ]->winHide( false );
 
 			// Disable by default
-			m_sciencePurchaseWindowsRank1[ i ]->winEnable( FALSE );
+			m_sciencePurchaseWindowsRank1[ i ]->winEnable( false );
 
 			// populate the visible button with data from the command button
 
@@ -248,19 +248,19 @@ void ControlBar::populatePurchaseScience( Player* player )
 				if( player->isScienceDisabled( st ) )
 				{
 					//A script has deemed this science disabled.
-					m_sciencePurchaseWindowsRank1[ i ]->winEnable( FALSE );
+					m_sciencePurchaseWindowsRank1[ i ]->winEnable( false );
 				}
 				else if( player->isScienceHidden( st ) )
 				{
 					//A script has deemed this science unavailable, thus hidden
-					m_sciencePurchaseWindowsRank1[ i ]->winHide( TRUE );
+					m_sciencePurchaseWindowsRank1[ i ]->winHide( true );
 				}
 				else
 				{
 					//Handle normal game logic cases!
 					if(!player->hasScience(st) && TheScienceStore->playerHasPrereqsForScience(player, st) && TheScienceStore->getSciencePurchaseCost(st) <= player->getSciencePurchasePoints())
 					{
-						m_sciencePurchaseWindowsRank1[ i ]->winEnable( TRUE );
+						m_sciencePurchaseWindowsRank1[ i ]->winEnable( true );
 					}
 					if(player->hasScience(st))
 					{
@@ -271,7 +271,7 @@ void ControlBar::populatePurchaseScience( Player* player )
 						m_sciencePurchaseWindowsRank1[ i ]->winClearStatus(WIN_STATUS_ALWAYS_COLOR);
 					}
 					if(!TheScienceStore->playerHasRootPrereqsForScience(player, st))
-						m_sciencePurchaseWindowsRank1[ i ]->winHide(TRUE);
+						m_sciencePurchaseWindowsRank1[ i ]->winHide(true);
 				}
 			}
 		}
@@ -290,15 +290,15 @@ void ControlBar::populatePurchaseScience( Player* player )
 		if( commandButton == nullptr || BitIsSet( commandButton->getOptions(), SCRIPT_ONLY ) )
 		{
 			// hide window on interface
-			m_sciencePurchaseWindowsRank3[ i ]->winHide( TRUE );
+			m_sciencePurchaseWindowsRank3[ i ]->winHide( true );
 		}
 		else
 		{
 			// make sure the window is not hidden
-			m_sciencePurchaseWindowsRank3[ i ]->winHide( FALSE );
+			m_sciencePurchaseWindowsRank3[ i ]->winHide( false );
 
 			// Disable by default
-			m_sciencePurchaseWindowsRank3[ i ]->winEnable( FALSE );
+			m_sciencePurchaseWindowsRank3[ i ]->winEnable( false );
 
 			// populate the visible button with data from the command button
 
@@ -313,19 +313,19 @@ void ControlBar::populatePurchaseScience( Player* player )
 			if( player->isScienceDisabled( st ) )
 			{
 				//A script has deemed this science disabled.
-				m_sciencePurchaseWindowsRank3[ i ]->winEnable( FALSE );
+				m_sciencePurchaseWindowsRank3[ i ]->winEnable( false );
 			}
 			else if( player->isScienceHidden( st ) )
 			{
 				//A script has deemed this science unavailable, thus hidden
-				m_sciencePurchaseWindowsRank3[ i ]->winHide( TRUE );
+				m_sciencePurchaseWindowsRank3[ i ]->winHide( true );
 			}
 			else
 			{
 				//Handle normal game logic cases!
 				if(!player->hasScience(st) && TheScienceStore->playerHasPrereqsForScience(player, st) && TheScienceStore->getSciencePurchaseCost(st) <= player->getSciencePurchasePoints())
 				{
-					m_sciencePurchaseWindowsRank3[ i ]->winEnable( TRUE );
+					m_sciencePurchaseWindowsRank3[ i ]->winEnable( true );
 				}
 				if(player->hasScience(st))
 				{
@@ -336,7 +336,7 @@ void ControlBar::populatePurchaseScience( Player* player )
 					m_sciencePurchaseWindowsRank3[ i ]->winClearStatus(WIN_STATUS_ALWAYS_COLOR);
 				}
 				if(!TheScienceStore->playerHasRootPrereqsForScience(player, st))
-					m_sciencePurchaseWindowsRank3[ i ]->winHide(TRUE);
+					m_sciencePurchaseWindowsRank3[ i ]->winHide(true);
 			}
 
 		}
@@ -355,15 +355,15 @@ void ControlBar::populatePurchaseScience( Player* player )
 		if( commandButton == nullptr || BitIsSet( commandButton->getOptions(), SCRIPT_ONLY ) )
 		{
 			// hide window on interface
-			m_sciencePurchaseWindowsRank8[ i ]->winHide( TRUE );
+			m_sciencePurchaseWindowsRank8[ i ]->winHide( true );
 		}
 		else
 		{
 			// make sure the window is not hidden
-			m_sciencePurchaseWindowsRank8[ i ]->winHide( FALSE );
+			m_sciencePurchaseWindowsRank8[ i ]->winHide( false );
 
 			// Disable by default
-			m_sciencePurchaseWindowsRank8[ i ]->winEnable( FALSE );
+			m_sciencePurchaseWindowsRank8[ i ]->winEnable( false );
 
 			// populate the visible button with data from the command button
 
@@ -373,19 +373,19 @@ void ControlBar::populatePurchaseScience( Player* player )
 			if( player->isScienceDisabled( st ) )
 			{
 				//A script has deemed this science disabled.
-				m_sciencePurchaseWindowsRank8[ i ]->winEnable( FALSE );
+				m_sciencePurchaseWindowsRank8[ i ]->winEnable( false );
 			}
 			else if( player->isScienceHidden( st ) )
 			{
 				//A script has deemed this science unavailable, thus hidden
-				m_sciencePurchaseWindowsRank8[ i ]->winHide( TRUE );
+				m_sciencePurchaseWindowsRank8[ i ]->winHide( true );
 			}
 			else
 			{
 				//Handle normal game logic cases!
 				if(!player->hasScience(st) && TheScienceStore->playerHasPrereqsForScience(player, st) && TheScienceStore->getSciencePurchaseCost(st) <= player->getSciencePurchasePoints())
 				{
-					m_sciencePurchaseWindowsRank8[ i ]->winEnable( TRUE );
+					m_sciencePurchaseWindowsRank8[ i ]->winEnable( true );
 				}
 				if(player->hasScience(st))
 				{
@@ -396,7 +396,7 @@ void ControlBar::populatePurchaseScience( Player* player )
 					m_sciencePurchaseWindowsRank8[ i ]->winClearStatus(WIN_STATUS_ALWAYS_COLOR);
 				}
 				if(!TheScienceStore->playerHasRootPrereqsForScience(player, st))
-					m_sciencePurchaseWindowsRank8[ i ]->winHide(TRUE);
+					m_sciencePurchaseWindowsRank8[ i ]->winHide(true);
 			}
 
 		}
@@ -775,14 +775,14 @@ void CommandButton::copyButtonTextFrom( const CommandButton *button, Bool shortc
 {
 	//This function was added to change the strings when you upgrade from a DaisyCutter to a MOAB. All other special
 	//powers are the same.
-	Bool change = FALSE;
+	Bool change = false;
 	if( shortcutButton )
 	{
 		//Not the best code, but conflicting label means shortcut label (most won't have any string specified).
 		if( button->getConflictingLabel().isNotEmpty() && m_textLabel.compare( button->getConflictingLabel() ) )
 		{
 			m_textLabel = button->getConflictingLabel();
-			change = TRUE;
+			change = true;
 		}
 	}
 	else
@@ -791,13 +791,13 @@ void CommandButton::copyButtonTextFrom( const CommandButton *button, Bool shortc
 		if( button->getTextLabel().isNotEmpty() && m_textLabel.compare( button->getTextLabel() ) )
 		{
 			m_textLabel = button->getTextLabel();
-			change = TRUE;
+			change = true;
 		}
 	}
 	if( button->getDescriptionLabel().isNotEmpty() && m_descriptionLabel.compare( button->getDescriptionLabel() ) )
 	{
 		m_descriptionLabel = button->getDescriptionLabel();
-		change = TRUE;
+		change = true;
 	}
 	if( markUIDirtyIfChanged && change )
 	{
@@ -885,11 +885,11 @@ ControlBar::ControlBar()
 	m_commandButtons = nullptr;
 	m_commandSets = nullptr;
 	m_controlBarSchemeManager = nullptr;
-	m_isObserverCommandBar = FALSE;
+	m_isObserverCommandBar = false;
 	m_observerLookAtPlayer = nullptr;
 	m_observedPlayer = nullptr;
 	m_buildToolTipLayout = nullptr;
-	m_showBuildToolTipLayout = FALSE;
+	m_showBuildToolTipLayout = false;
 
 	m_animateDownWin1Pos.x = m_animateDownWin1Pos.y = 0;
 	m_animateDownWin1Size.x = m_animateDownWin1Size.y = 0;
@@ -906,11 +906,11 @@ ControlBar::ControlBar()
 
 	m_currContext = CB_CONTEXT_NONE;
 	m_defaultControlBarPosition.x = m_defaultControlBarPosition.y = 0;
-	m_genStarFlash = FALSE;
+	m_genStarFlash = false;
 	m_genStarFlashTimeAccumulator = 0.0f;
 	m_genStarOff = nullptr;
 	m_genStarOn  = nullptr;
-	m_UIDirty    = FALSE;
+	m_UIDirty    = false;
 	//	m_controlBarResizer = nullptr;
 	m_buildUpClockColor = GameMakeColor(0,0,0,100);
 	m_commandBarBorderColor = GameMakeColor(0,0,0,100);
@@ -970,10 +970,10 @@ ControlBar::ControlBar()
 	m_generalButtonEnable = nullptr;
 	m_generalButtonHighlight = nullptr;
 	m_genArrow = nullptr;
-	m_sideSelectAnimateDown = FALSE;
+	m_sideSelectAnimateDown = false;
 	updateCommandBarBorderColors(GAME_COLOR_UNDEFINED,GAME_COLOR_UNDEFINED,GAME_COLOR_UNDEFINED,GAME_COLOR_UNDEFINED);
 
-	m_radarAttackGlowOn = FALSE;
+	m_radarAttackGlowOn = false;
 	m_remainingRadarAttackGlowFrames = 0;
 	m_radarAttackGlowWindow = nullptr;
 
@@ -1065,7 +1065,7 @@ void ControlBarPopupDescriptionUpdateFunc( WindowLayout *layout, void *param );
 void ControlBar::init()
 {
 	INI ini;
-	m_sideSelectAnimateDown = FALSE;
+	m_sideSelectAnimateDown = false;
 	// load the command buttons
 	ini.loadFileDirectory( "Data\\INI\\Default\\CommandButton", INI_LOAD_OVERWRITE, nullptr );
 	ini.loadFileDirectory( "Data\\INI\\CommandButton", INI_LOAD_OVERWRITE, nullptr );
@@ -1095,7 +1095,7 @@ void ControlBar::init()
 	m_contextParent[ CP_MASTER ]->winGetPosition(&m_defaultControlBarPosition.x, &m_defaultControlBarPosition.y);
 
 		m_scienceLayout = TheWindowManager->winCreateLayout("GeneralsExpPoints.wnd");
-		m_scienceLayout->hide(TRUE);
+		m_scienceLayout->hide(true);
 		id = TheNameKeyGenerator->nameToKey( "GeneralsExpPoints.wnd:GenExpParent" );
 
 		m_contextParent[ CP_PURCHASE_SCIENCE ] = TheWindowManager->winGetWindowFromId( nullptr, id );//m_scienceLayout->getFirstWindow();
@@ -1277,13 +1277,13 @@ void ControlBar::init()
 		m_buildToolTipLayout = TheWindowManager->winCreateLayout( "ControlBarPopupDescription.wnd" );
 		if(m_buildToolTipLayout)
 		{
-			m_buildToolTipLayout->hide(TRUE);
+			m_buildToolTipLayout->hide(true);
 			m_buildToolTipLayout->setUpdate(ControlBarPopupDescriptionUpdateFunc);
 		}
 
 		m_genStarOn = TheMappedImageCollection ? (Image *)TheMappedImageCollection->findImageByName("BarButtonGenStarON") : nullptr;
 		m_genStarOff = TheMappedImageCollection ? (Image *)TheMappedImageCollection->findImageByName("BarButtonGenStarOFF") : nullptr;
-		m_genStarFlash = TRUE;
+		m_genStarFlash = true;
 		m_lastFlashedAtPointValue = -1;
 
 		m_rankVeteranIcon = TheMappedImageCollection ? TheMappedImageCollection->findImageByName( "SSChevron1L" ) : nullptr;
@@ -1315,20 +1315,20 @@ void ControlBar::reset()
 	// do not destroy the rally drawable, it will get destroyed with everything else during a reset
 	m_rallyPointDrawableID = INVALID_DRAWABLE_ID;
 	if(m_radarAttackGlowWindow)
-		m_radarAttackGlowWindow->winEnable(TRUE);
-	m_radarAttackGlowOn = FALSE;
+		m_radarAttackGlowWindow->winEnable(true);
+	m_radarAttackGlowOn = false;
 	m_remainingRadarAttackGlowFrames = 0;
 
 	m_displayedConstructPercent = -1.0f;
 	m_displayedOCLTimerSeconds = 0;
 
-	m_isObserverCommandBar = FALSE; // reset us to use a normal command bar
+	m_isObserverCommandBar = false; // reset us to use a normal command bar
 	m_observerLookAtPlayer = nullptr;
 	m_observedPlayer = nullptr;
 
 	if(m_buildToolTipLayout)
-		m_buildToolTipLayout->hide(TRUE);
-	m_showBuildToolTipLayout = FALSE;
+		m_buildToolTipLayout->hide(true);
+	m_showBuildToolTipLayout = false;
 
 	if(m_animateWindowManager)
 		m_animateWindowManager->reset();
@@ -1345,7 +1345,7 @@ void ControlBar::reset()
 
 	// go back to default context
 	switchToContext( CB_CONTEXT_NONE, nullptr );
-	m_sideSelectAnimateDown = FALSE;
+	m_sideSelectAnimateDown = false;
 	if(m_animateDownWindow)
 	{
 		TheWindowManager->winDestroy( m_animateDownWindow );
@@ -1364,10 +1364,10 @@ void ControlBar::reset()
 	CommandSet *set, *nextSet;
 	set = m_commandSets;
 	while (set) {
-		Bool possibleAdjustment = FALSE;
+		Bool possibleAdjustment = false;
 		nextSet = set->friend_getNext();
 		if (set == m_commandSets) {
-			possibleAdjustment = TRUE;
+			possibleAdjustment = true;
 		}
 
 		Overridable *stillValid = set->deleteOverrides();
@@ -1382,10 +1382,10 @@ void ControlBar::reset()
 	CommandButton *button, *nextButton;
 	button = m_commandButtons;
 	while (button) {
-		Bool possibleAdjustment = FALSE;
+		Bool possibleAdjustment = false;
 		nextButton = button->friend_getNext();
 		if (button == m_commandButtons) {
-			possibleAdjustment = TRUE;
+			possibleAdjustment = true;
 		}
 
 		button->setFlashCount(0);
@@ -1402,7 +1402,7 @@ void ControlBar::reset()
 	m_genArrow = nullptr;
 
 	m_lastFlashedAtPointValue = -1;
-	m_genStarFlash = TRUE;
+	m_genStarFlash = true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1432,7 +1432,7 @@ void ControlBar::update()
 				Int id = (Int)TheNameKeyGenerator->nameToKey("ControlBar.wnd:ControlBarParent");
 				GameWindow *window = TheWindowManager->winGetWindowFromId(nullptr, id);
 				if (window && !window->winIsHidden())
-					window->winHide(TRUE);
+					window->winHide(true);
 			}
 		}
 
@@ -1443,7 +1443,7 @@ void ControlBar::update()
 			if (m_animateWindowManagerForGenShortcuts->isFinished() && m_animateWindowManagerForGenShortcuts->isReversed())
 			{
 				if (m_specialPowerShortcutParent && !m_specialPowerShortcutParent->winIsHidden())
-					m_specialPowerShortcutParent->winHide(TRUE);
+					m_specialPowerShortcutParent->winHide(true);
 			}
 		}
 
@@ -1452,7 +1452,7 @@ void ControlBar::update()
 	if( !m_buildToolTipLayout->isHidden())
 	{
 		m_buildToolTipLayout->runUpdate();
-		m_showBuildToolTipLayout = FALSE;
+		m_showBuildToolTipLayout = false;
 	}
 /*
 	else if( m_buildToolTipLayout )
@@ -1560,11 +1560,11 @@ void ControlBar::update()
 		{
 			if (count < TheMultiplayerSettings->getMaxBeaconsPerPlayer())
 			{
-				win->winEnable(TRUE);
+				win->winEnable(true);
 			}
 			else
 			{
-				win->winEnable(FALSE);
+				win->winEnable(false);
 			}
 		}
 	}
@@ -1686,7 +1686,7 @@ void ControlBar::onDrawableDeselected( Drawable *draw )
 const Image *ControlBar::getStarImage()
 {
 	if(m_lastFlashedAtPointValue > ThePlayerList->getLocalPlayer()->getSciencePurchasePoints() || ThePlayerList->getLocalPlayer()->getSciencePurchasePoints() <= 0)
-		m_genStarFlash = FALSE;
+		m_genStarFlash = false;
 	else
 		m_lastFlashedAtPointValue = ThePlayerList->getLocalPlayer()->getSciencePurchasePoints();
 
@@ -1731,7 +1731,7 @@ void ControlBar::onPlayerRankChanged(const Player *p)
 			TheTransitionHandler->setGroup("ControlBarArrow");
 	}
 //	populateSpecialPowerShortcut((Player *)p);
-	m_genStarFlash = TRUE;
+	m_genStarFlash = true;
 	/// @todo implement me
 	markUIDirty();
 }
@@ -1748,7 +1748,7 @@ void ControlBar::onPlayerSciencePurchasePointsChanged(const Player *p)
 			TheTransitionHandler->setGroup("ControlBarArrow");
 	}
 //	populateSpecialPowerShortcut((Player *)p);
-	m_genStarFlash = TRUE;
+	m_genStarFlash = true;
 	/// @todo implement me
 	markUIDirty();
 }
@@ -1765,7 +1765,7 @@ void ControlBar::evaluateContextUI()
 	// the UI has been "evaluated" and is now displaying the most current and correct
 	// information to the player
 	//
-	m_UIDirty = FALSE;
+	m_UIDirty = false;
 
 	// if our purchase science window is up, we will want to update it by repopulating it.
 	if(!m_contextParent[ CP_PURCHASE_SCIENCE ]->winIsHidden())
@@ -1782,7 +1782,7 @@ void ControlBar::evaluateContextUI()
 	const DrawableList *selectedDrawables = TheInGameUI->getAllSelectedDrawables();
 
 	// sanity
-	if( selectedDrawables->empty() == TRUE )
+	if( selectedDrawables->empty() == true )
 		return;
 
 	//Make sure the selected objects are in fact, controllable! If not, then
@@ -1857,7 +1857,7 @@ void ControlBar::evaluateContextUI()
 
 
 	Drawable *drawToEvaluateFor = nullptr;
-	Bool multiSelect = FALSE;
+	Bool multiSelect = false;
 
 
 	if( TheInGameUI->getSelectCount() > 1 )
@@ -1907,17 +1907,17 @@ void ControlBar::evaluateContextUI()
 		// the side select interface for command centers only, but note how under construction is
 		// more important than anything
 		//
-		Bool contextSelected = FALSE;
+		Bool contextSelected = false;
 		if( obj->getStatusBits().test( OBJECT_STATUS_UNDER_CONSTRUCTION ) )
 		{
 
 			switchToContext( CB_CONTEXT_UNDER_CONSTRUCTION, drawToEvaluateFor );
-			contextSelected = TRUE;
+			contextSelected = true;
 
 		}
 
 		// check for a regular switch to the appropriate context
-		if( contextSelected == FALSE )
+		if( contextSelected == false )
 		{
 			ContainModuleInterface *cmi = obj->getContain();
 
@@ -1933,7 +1933,7 @@ void ControlBar::evaluateContextUI()
 
 				// we cannot select objects that are controlled by our enemies
 				relationship = localPlayer->getRelationship( obj->getTeam() );
-				if( obj->isLocallyControlled() == TRUE || relationship == NEUTRAL )
+				if( obj->isLocallyControlled() == true || relationship == NEUTRAL )
 					switchToContext( CB_CONTEXT_STRUCTURE_INVENTORY, drawToEvaluateFor );
 
 			}
@@ -1941,7 +1941,7 @@ void ControlBar::evaluateContextUI()
 			{
 				switchToContext( CB_CONTEXT_OCL_TIMER, drawToEvaluateFor );
 			}
-			else if( obj->getCommandSetString().isEmpty() == FALSE )
+			else if( obj->getCommandSetString().isEmpty() == false )
 			{
 
 				switchToContext( CB_CONTEXT_COMMAND, drawToEvaluateFor );
@@ -2186,7 +2186,7 @@ void ControlBar::switchToContext( ControlBarContext context, Drawable *draw )
 	// save a pointer for the currently selected drawable
 	m_currentSelectedDrawable = draw;
 
-	if (IsInGameChatActive() == FALSE && TheGameLogic && !TheGameLogic->isInShellGame()) {
+	if (IsInGameChatActive() == false && TheGameLogic && !TheGameLogic->isInShellGame()) {
 		TheWindowManager->winSetFocus( nullptr );
 	}
 
@@ -2200,13 +2200,13 @@ void ControlBar::switchToContext( ControlBarContext context, Drawable *draw )
 
 			// show or hide the right window groups
 			//m_contextParent[ CP_PURCHASE_SCIENCE ]->winHide( TRUE );
-			m_contextParent[ CP_COMMAND ]->winHide( TRUE );
-			m_contextParent[ CP_BUILD_QUEUE ]->winHide( TRUE );
-			m_contextParent[ CP_BEACON ]->winHide( TRUE );
-			m_contextParent[ CP_UNDER_CONSTRUCTION ]->winHide( TRUE );
-			m_contextParent[ CP_OCL_TIMER ]->winHide( TRUE );
-			m_contextParent[ CP_OBSERVER_INFO ]->winHide( TRUE );
-			m_contextParent[ CP_OBSERVER_LIST ]->winHide( TRUE );
+			m_contextParent[ CP_COMMAND ]->winHide( true );
+			m_contextParent[ CP_BUILD_QUEUE ]->winHide( true );
+			m_contextParent[ CP_BEACON ]->winHide( true );
+			m_contextParent[ CP_UNDER_CONSTRUCTION ]->winHide( true );
+			m_contextParent[ CP_OCL_TIMER ]->winHide( true );
+			m_contextParent[ CP_OBSERVER_INFO ]->winHide( true );
+			m_contextParent[ CP_OBSERVER_LIST ]->winHide( true );
 
 			//Clear any potentially flashing buttons!
 			for( int i = 0; i < MAX_COMMANDS_PER_SET; i++ )
@@ -2251,13 +2251,13 @@ void ControlBar::switchToContext( ControlBarContext context, Drawable *draw )
 
 			// show or hide the right window groups
 			//m_contextParent[ CP_PURCHASE_SCIENCE ]->winHide( TRUE );
-			m_contextParent[ CP_COMMAND ]->winHide( FALSE );
-			m_contextParent[ CP_BUILD_QUEUE ]->winHide( TRUE );
-			m_contextParent[ CP_BEACON ]->winHide( TRUE );
-			m_contextParent[ CP_UNDER_CONSTRUCTION ]->winHide( TRUE );
-			m_contextParent[ CP_OCL_TIMER ]->winHide( TRUE );
-			m_contextParent[ CP_OBSERVER_INFO ]->winHide( TRUE );
-			m_contextParent[ CP_OBSERVER_LIST ]->winHide( TRUE );
+			m_contextParent[ CP_COMMAND ]->winHide( false );
+			m_contextParent[ CP_BUILD_QUEUE ]->winHide( true );
+			m_contextParent[ CP_BEACON ]->winHide( true );
+			m_contextParent[ CP_UNDER_CONSTRUCTION ]->winHide( true );
+			m_contextParent[ CP_OCL_TIMER ]->winHide( true );
+			m_contextParent[ CP_OBSERVER_INFO ]->winHide( true );
+			m_contextParent[ CP_OBSERVER_LIST ]->winHide( true );
 
 			// fill the specific UI info
 			populateCommand( draw->getObject() );
@@ -2273,7 +2273,7 @@ void ControlBar::switchToContext( ControlBarContext context, Drawable *draw )
 				if( pu && pu->firstProduction() != nullptr )
 				{
 
-					m_contextParent[ CP_BUILD_QUEUE ]->winHide( FALSE );
+					m_contextParent[ CP_BUILD_QUEUE ]->winHide( false );
 					populateBuildQueue( obj );
 					setPortraitByObject( nullptr );
 				}
@@ -2294,13 +2294,13 @@ void ControlBar::switchToContext( ControlBarContext context, Drawable *draw )
 
 			// show or hide the right window groups
 			//m_contextParent[ CP_PURCHASE_SCIENCE ]->winHide( TRUE );
-			m_contextParent[ CP_COMMAND ]->winHide( FALSE );
-			m_contextParent[ CP_BUILD_QUEUE ]->winHide( TRUE );
-			m_contextParent[ CP_BEACON ]->winHide( TRUE );
-			m_contextParent[ CP_UNDER_CONSTRUCTION ]->winHide( TRUE );
-			m_contextParent[ CP_OCL_TIMER ]->winHide( TRUE );
-			m_contextParent[ CP_OBSERVER_INFO ]->winHide( TRUE );
-			m_contextParent[ CP_OBSERVER_LIST ]->winHide( TRUE );
+			m_contextParent[ CP_COMMAND ]->winHide( false );
+			m_contextParent[ CP_BUILD_QUEUE ]->winHide( true );
+			m_contextParent[ CP_BEACON ]->winHide( true );
+			m_contextParent[ CP_UNDER_CONSTRUCTION ]->winHide( true );
+			m_contextParent[ CP_OCL_TIMER ]->winHide( true );
+			m_contextParent[ CP_OBSERVER_INFO ]->winHide( true );
+			m_contextParent[ CP_OBSERVER_LIST ]->winHide( true );
 
 			// fill the specific UI info
 			populateStructureInventory( draw->getObject() );
@@ -2315,13 +2315,13 @@ void ControlBar::switchToContext( ControlBarContext context, Drawable *draw )
 
 			// show or hide the right window groups
 			//m_contextParent[ CP_PURCHASE_SCIENCE ]->winHide( TRUE );
-			m_contextParent[ CP_COMMAND ]->winHide( TRUE );
-			m_contextParent[ CP_BUILD_QUEUE ]->winHide( TRUE );
-			m_contextParent[ CP_BEACON ]->winHide( FALSE );
-			m_contextParent[ CP_UNDER_CONSTRUCTION ]->winHide( TRUE );
-			m_contextParent[ CP_OCL_TIMER ]->winHide( TRUE );
-			m_contextParent[ CP_OBSERVER_INFO ]->winHide( TRUE );
-			m_contextParent[ CP_OBSERVER_LIST ]->winHide( TRUE );
+			m_contextParent[ CP_COMMAND ]->winHide( true );
+			m_contextParent[ CP_BUILD_QUEUE ]->winHide( true );
+			m_contextParent[ CP_BEACON ]->winHide( false );
+			m_contextParent[ CP_UNDER_CONSTRUCTION ]->winHide( true );
+			m_contextParent[ CP_OCL_TIMER ]->winHide( true );
+			m_contextParent[ CP_OBSERVER_INFO ]->winHide( true );
+			m_contextParent[ CP_OBSERVER_LIST ]->winHide( true );
 
 
 			// fill the specific UI info
@@ -2337,13 +2337,13 @@ void ControlBar::switchToContext( ControlBarContext context, Drawable *draw )
 
 			// show or hide the right window groups
 			//m_contextParent[ CP_PURCHASE_SCIENCE ]->winHide( TRUE );
-			m_contextParent[ CP_COMMAND ]->winHide( TRUE );
-			m_contextParent[ CP_BUILD_QUEUE ]->winHide( TRUE );
-			m_contextParent[ CP_BEACON ]->winHide( TRUE );
-			m_contextParent[ CP_UNDER_CONSTRUCTION ]->winHide( FALSE );
-			m_contextParent[ CP_OCL_TIMER ]->winHide( TRUE );
-			m_contextParent[ CP_OBSERVER_INFO ]->winHide( TRUE );
-			m_contextParent[ CP_OBSERVER_LIST ]->winHide( TRUE );
+			m_contextParent[ CP_COMMAND ]->winHide( true );
+			m_contextParent[ CP_BUILD_QUEUE ]->winHide( true );
+			m_contextParent[ CP_BEACON ]->winHide( true );
+			m_contextParent[ CP_UNDER_CONSTRUCTION ]->winHide( false );
+			m_contextParent[ CP_OCL_TIMER ]->winHide( true );
+			m_contextParent[ CP_OBSERVER_INFO ]->winHide( true );
+			m_contextParent[ CP_OBSERVER_LIST ]->winHide( true );
 
 			// fill the specific UI info
 			populateUnderConstruction( draw->getObject() );
@@ -2358,13 +2358,13 @@ void ControlBar::switchToContext( ControlBarContext context, Drawable *draw )
 
 			// show or hide the right window groups
 //			m_contextParent[ CP_PURCHASE_SCIENCE ]->winHide( TRUE );
-			m_contextParent[ CP_COMMAND ]->winHide( TRUE );
-			m_contextParent[ CP_BUILD_QUEUE ]->winHide( TRUE );
-			m_contextParent[ CP_BEACON ]->winHide( TRUE );
-			m_contextParent[ CP_UNDER_CONSTRUCTION ]->winHide( TRUE );
-			m_contextParent[ CP_OCL_TIMER ]->winHide( FALSE );
-			m_contextParent[ CP_OBSERVER_INFO ]->winHide( TRUE );
-			m_contextParent[ CP_OBSERVER_LIST ]->winHide( TRUE );
+			m_contextParent[ CP_COMMAND ]->winHide( true );
+			m_contextParent[ CP_BUILD_QUEUE ]->winHide( true );
+			m_contextParent[ CP_BEACON ]->winHide( true );
+			m_contextParent[ CP_UNDER_CONSTRUCTION ]->winHide( true );
+			m_contextParent[ CP_OCL_TIMER ]->winHide( false );
+			m_contextParent[ CP_OBSERVER_INFO ]->winHide( true );
+			m_contextParent[ CP_OBSERVER_LIST ]->winHide( true );
 
 			// fill the specific UI info
 			populateOCLTimer( draw->getObject() );
@@ -2379,13 +2379,13 @@ void ControlBar::switchToContext( ControlBarContext context, Drawable *draw )
 
 			// show or hide the right window groups
 //			m_contextParent[ CP_PURCHASE_SCIENCE ]->winHide( TRUE );
-			m_contextParent[ CP_COMMAND ]->winHide( FALSE );		// multi select shows common commands
-			m_contextParent[ CP_BUILD_QUEUE ]->winHide( TRUE );
-			m_contextParent[ CP_BEACON ]->winHide( TRUE );
-			m_contextParent[ CP_UNDER_CONSTRUCTION ]->winHide( TRUE );
-			m_contextParent[ CP_OCL_TIMER ]->winHide( TRUE );
-			m_contextParent[ CP_OBSERVER_INFO ]->winHide( TRUE );
-			m_contextParent[ CP_OBSERVER_LIST ]->winHide( TRUE );
+			m_contextParent[ CP_COMMAND ]->winHide( false );		// multi select shows common commands
+			m_contextParent[ CP_BUILD_QUEUE ]->winHide( true );
+			m_contextParent[ CP_BEACON ]->winHide( true );
+			m_contextParent[ CP_UNDER_CONSTRUCTION ]->winHide( true );
+			m_contextParent[ CP_OCL_TIMER ]->winHide( true );
+			m_contextParent[ CP_OBSERVER_INFO ]->winHide( true );
+			m_contextParent[ CP_OBSERVER_LIST ]->winHide( true );
 
 
 			// fill the specific UI info
@@ -2399,13 +2399,13 @@ void ControlBar::switchToContext( ControlBarContext context, Drawable *draw )
 
 			// show or hide the right window groups
 //			m_contextParent[ CP_PURCHASE_SCIENCE ]->winHide( TRUE );
-			m_contextParent[ CP_COMMAND ]->winHide( TRUE );
-			m_contextParent[ CP_BUILD_QUEUE ]->winHide( TRUE );
-			m_contextParent[ CP_BEACON ]->winHide( TRUE );
-			m_contextParent[ CP_UNDER_CONSTRUCTION ]->winHide( TRUE );
-			m_contextParent[ CP_OCL_TIMER ]->winHide( TRUE );
-			m_contextParent[ CP_OBSERVER_INFO ]->winHide( TRUE );
-			m_contextParent[ CP_OBSERVER_LIST ]->winHide( FALSE );
+			m_contextParent[ CP_COMMAND ]->winHide( true );
+			m_contextParent[ CP_BUILD_QUEUE ]->winHide( true );
+			m_contextParent[ CP_BEACON ]->winHide( true );
+			m_contextParent[ CP_UNDER_CONSTRUCTION ]->winHide( true );
+			m_contextParent[ CP_OCL_TIMER ]->winHide( true );
+			m_contextParent[ CP_OBSERVER_INFO ]->winHide( true );
+			m_contextParent[ CP_OBSERVER_LIST ]->winHide( false );
 
 
 			// fill the specific UI info
@@ -2464,7 +2464,7 @@ void ControlBar::setCommandBarBorder( GameWindow *button, CommandButtonMappedBor
 		//-------------------------------------------------------------------------------------------------
 		case COMMAND_BUTTON_BORDER_NONE:
 		default:
-			GadgetButtonSetBorder(button, GAME_COLOR_UNDEFINED, FALSE);
+			GadgetButtonSetBorder(button, GAME_COLOR_UNDEFINED, false);
 	}
 }
 
@@ -2498,9 +2498,9 @@ void ControlBar::setControlCommand( GameWindow *button, const CommandButton *com
 	// the command says it needs one
 	//
 	if( BitIsSet( commandButton->getOptions(), CHECK_LIKE ))
-		GadgetButtonEnableCheckLike( button, TRUE, FALSE );
+		GadgetButtonEnableCheckLike( button, true, false );
 	else
-		GadgetButtonEnableCheckLike( button, FALSE, FALSE );
+		GadgetButtonEnableCheckLike( button, false, false );
 
 	//
 	// set the imagry ... note that for 99% of the command buttons it's sufficient to specify
@@ -2528,7 +2528,7 @@ void ControlBar::setControlCommand( GameWindow *button, const CommandButton *com
 	//}  // end if
 
 	// set the text
-	if( commandButton->getTextLabel().isEmpty() == FALSE || !commandButton->getScienceVec().empty())
+	if( commandButton->getTextLabel().isEmpty() == false || !commandButton->getScienceVec().empty())
 	{
 		button->winSetTooltipFunc(commandButtonTooltip);
 	}
@@ -2608,22 +2608,22 @@ void ControlBar::setPortraitByImage( const Image *image )
 
 	if( image )
 	{
-		m_rightHUDUnitSelectParent->winHide(FALSE);
+		m_rightHUDUnitSelectParent->winHide(false);
 		m_rightHUDCameoWindow->winSetEnabledImage( 0, image );
 		//m_rightHUDWindow->winSetEnabledImage( 0, image );
 		m_rightHUDWindow->winClearStatus( WIN_STATUS_IMAGE );
 		m_rightHUDCameoWindow->winSetStatus( WIN_STATUS_IMAGE );
 		for(Int i = 0; i < MAX_UPGRADE_CAMEO_UPGRADES; ++i)
-			m_rightHUDUpgradeCameos[i]->winHide(TRUE);
+			m_rightHUDUpgradeCameos[i]->winHide(true);
 
 	}
 	else
 	{
 		m_rightHUDWindow->winSetStatus( WIN_STATUS_IMAGE );
 		m_rightHUDCameoWindow->winClearStatus( WIN_STATUS_IMAGE );
-		m_rightHUDUnitSelectParent->winHide(TRUE);
+		m_rightHUDUnitSelectParent->winHide(true);
 		for(Int i = 0; i < MAX_UPGRADE_CAMEO_UPGRADES; ++i)
-			m_rightHUDUpgradeCameos[i]->winHide(TRUE);
+			m_rightHUDUpgradeCameos[i]->winHide(true);
 		//m_rightHUDWindow->winSetEnabledImage( 0, image );
 		//m_rightHUDWindow->winSetStatus( WIN_STATUS_IMAGE );
 
@@ -2672,7 +2672,7 @@ void ControlBar::setPortraitByObject( Object *obj )
 
 		const Image* portrait = thing->getSelectedPortraitImage();
 
-		m_rightHUDUnitSelectParent->winHide(FALSE);
+		m_rightHUDUnitSelectParent->winHide(false);
 		// enable the window window as an image window and set the image
 		m_rightHUDCameoWindow->winSetEnabledImage( 0, portrait );
 
@@ -2689,32 +2689,32 @@ void ControlBar::setPortraitByObject( Object *obj )
 			AsciiString upgradeName = thing->getUpgradeCameoName(i);
 			if(upgradeName.isEmpty())
 			{
-				m_rightHUDUpgradeCameos[i]->winHide(TRUE);
+				m_rightHUDUpgradeCameos[i]->winHide(true);
 				continue;
 			}
 			const UpgradeTemplate *ut =  TheUpgradeCenter->findUpgrade(upgradeName);
 			if(!ut)
 			{
-				m_rightHUDUpgradeCameos[i]->winHide(TRUE);
+				m_rightHUDUpgradeCameos[i]->winHide(true);
 				continue;
 			}
 
-			m_rightHUDUpgradeCameos[i]->winHide(FALSE);
+			m_rightHUDUpgradeCameos[i]->winHide(false);
 			m_rightHUDUpgradeCameos[i]->winSetEnabledImage( 0, ut->getButtonImage() );
 			if( obj->hasUpgrade(ut) )
 			{
 				//Object level upgrades
-				m_rightHUDUpgradeCameos[i]->winEnable( TRUE );
+				m_rightHUDUpgradeCameos[i]->winEnable( true );
 			}
 			else if( player && player->hasUpgradeComplete( ut ) )
 			{
 				//Player level upgrades
-				m_rightHUDUpgradeCameos[i]->winEnable( TRUE );
+				m_rightHUDUpgradeCameos[i]->winEnable( true );
 			}
 			else
 			{
 				//Failure
-				m_rightHUDUpgradeCameos[i]->winEnable( FALSE );
+				m_rightHUDUpgradeCameos[i]->winEnable( false );
 			}
 		}
 
@@ -2722,11 +2722,11 @@ void ControlBar::setPortraitByObject( Object *obj )
 	}
 	else
 	{
-		m_rightHUDUnitSelectParent->winHide(TRUE);
+		m_rightHUDUnitSelectParent->winHide(true);
 		m_rightHUDWindow->winSetStatus( WIN_STATUS_IMAGE );
 		m_rightHUDCameoWindow->winClearStatus( WIN_STATUS_IMAGE );
 		for(Int i = 0; i < MAX_UPGRADE_CAMEO_UPGRADES; ++i)
-			m_rightHUDUpgradeCameos[i]->winHide(TRUE);
+			m_rightHUDUpgradeCameos[i]->winHide(true);
 
 		//Clear any overlay the portrait had on it.
 		GadgetButtonDrawOverlayImage( m_rightHUDCameoWindow, nullptr );
@@ -2806,32 +2806,32 @@ void ControlBar::setControlBarSchemeByPlayer(Player *p)
 
 	if( !p->isPlayerActive() )
 	{
-		m_isObserverCommandBar = TRUE;
+		m_isObserverCommandBar = true;
 		switchToContext( CB_CONTEXT_OBSERVER_LIST, nullptr );
 		DEBUG_LOG(("We're loading the Observer Command Bar"));
 
 		if (buttonPlaceBeacon)
-			buttonPlaceBeacon->winHide(TRUE);
+			buttonPlaceBeacon->winHide(true);
 		if (buttonIdleWorker)
-			buttonIdleWorker->winHide(TRUE);
+			buttonIdleWorker->winHide(true);
 		if (buttonGeneral)
-			buttonGeneral->winEnable(FALSE);
+			buttonGeneral->winEnable(false);
 	}
 	else
 	{
 		switchToContext( CB_CONTEXT_NONE, nullptr );
-		m_isObserverCommandBar = FALSE;
+		m_isObserverCommandBar = false;
 
 		if (buttonPlaceBeacon)
 			buttonPlaceBeacon->winHide(
 			(TheGameLogic->getGameMode() != GAME_LAN && TheGameLogic->getGameMode() != GAME_INTERNET) ||
 			!TheGameInfo->isMultiPlayer());
 		if (buttonIdleWorker)
-			buttonIdleWorker->winHide(FALSE);
+			buttonIdleWorker->winHide(false);
 		if (buttonGeneral)
 		{
-			buttonGeneral->winHide(FALSE);
-			buttonGeneral->winEnable(TRUE);
+			buttonGeneral->winHide(false);
+			buttonGeneral->winEnable(true);
 		}
 	}
 	switchControlBarStage(CONTROL_BAR_STAGE_DEFAULT);
@@ -2851,32 +2851,32 @@ void ControlBar::setControlBarSchemeByPlayerTemplate( const PlayerTemplate *pt)
 
 	if(pt == ThePlayerTemplateStore->findPlayerTemplate(TheNameKeyGenerator->nameToKey("FactionObserver")))
 	{
-		m_isObserverCommandBar = TRUE;
+		m_isObserverCommandBar = true;
 		switchToContext( CB_CONTEXT_OBSERVER_LIST, nullptr );
 		DEBUG_LOG(("We're loading the Observer Command Bar"));
 
 		if (buttonPlaceBeacon)
-			buttonPlaceBeacon->winHide(TRUE);
+			buttonPlaceBeacon->winHide(true);
 		if (buttonIdleWorker)
-			buttonIdleWorker->winHide(TRUE);
+			buttonIdleWorker->winHide(true);
 		if (buttonGeneral)
-			buttonGeneral->winEnable(FALSE);
+			buttonGeneral->winEnable(false);
 	}
 	else
 	{
 		switchToContext( CB_CONTEXT_NONE, nullptr );
-		m_isObserverCommandBar = FALSE;
+		m_isObserverCommandBar = false;
 
 		if (buttonPlaceBeacon)
 			buttonPlaceBeacon->winHide(
 			(TheGameLogic->getGameMode() != GAME_LAN && TheGameLogic->getGameMode() != GAME_INTERNET) ||
 			!TheGameInfo->isMultiPlayer());
 		if (buttonIdleWorker)
-			buttonIdleWorker->winHide(FALSE);
+			buttonIdleWorker->winHide(false);
 		if (buttonGeneral)
 		{
-			buttonGeneral->winHide(FALSE);
-			buttonGeneral->winEnable(TRUE);
+			buttonGeneral->winHide(false);
+			buttonGeneral->winEnable(true);
 		}
 	}
 	switchControlBarStage(CONTROL_BAR_STAGE_DEFAULT);
@@ -2904,11 +2904,11 @@ void ControlBar::updateBuildQueueDisabledImages( const Image *image )
 		return;
 	// We have to do this because the build queue data might have been reset
 	static NameKeyType buildQueueIDs[ MAX_BUILD_QUEUE_BUTTONS ];
-	static Bool idsInitialized = FALSE;
+	static Bool idsInitialized = false;
 	Int i;
 
 	// get name key ids for the build queue buttons
-	if( idsInitialized == FALSE )
+	if( idsInitialized == false )
 	{
 		AsciiString buttonName;
 
@@ -2920,7 +2920,7 @@ void ControlBar::updateBuildQueueDisabledImages( const Image *image )
 
 		}
 
-		idsInitialized = TRUE;
+		idsInitialized = true;
 
 	}
 
@@ -2990,11 +2990,11 @@ void ControlBar::showPurchaseScience()
 	if(TheScriptEngine->isGameEnding())
 		return;
 	populatePurchaseScience(ThePlayerList->getLocalPlayer());
-	m_genStarFlash = FALSE;
+	m_genStarFlash = false;
 	if(!m_contextParent[ CP_PURCHASE_SCIENCE ]->winIsHidden())
 		return;
 	//switchToContext(CB_CONTEXT_PURCHASE_SCIENCE, nullptr);
-	m_contextParent[ CP_PURCHASE_SCIENCE ]->winHide(FALSE);
+	m_contextParent[ CP_PURCHASE_SCIENCE ]->winHide(false);
 	if (TheGlobalData->m_animateWindows)
 		TheTransitionHandler->setGroup("GenExpFade");
 		//m_generalsScreenAnimate->registerGameWindow( m_contextParent[ CP_PURCHASE_SCIENCE ], WIN_ANIMATION_SLIDE_TOP, TRUE, 200 );
@@ -3008,7 +3008,7 @@ void ControlBar::hidePurchaseScience()
 
 	if( m_contextParent[ CP_PURCHASE_SCIENCE ] )
 	{
-		m_contextParent[ CP_PURCHASE_SCIENCE ]->winHide( TRUE );
+		m_contextParent[ CP_PURCHASE_SCIENCE ]->winHide( true );
 	}
 //	if (!TheGlobalData->m_animateWindows)
 //		{
@@ -3075,7 +3075,7 @@ void ControlBar::setDefaultControlBarConfig()
 	m_currentControlBarStage = CONTROL_BAR_STAGE_DEFAULT;
 	setScaledViewportHeight();
 	m_contextParent[ CP_MASTER ]->winSetPosition(m_defaultControlBarPosition.x, m_defaultControlBarPosition.y);
-	m_contextParent[ CP_MASTER ]->winHide(FALSE);
+	m_contextParent[ CP_MASTER ]->winHide(false);
 	repopulateBuildTooltipLayout();
 	setUpDownImages();
 
@@ -3091,7 +3091,7 @@ void ControlBar::setSquishedControlBarConfig()
 //	m_controlBarResizer->sizeWindowsAlt();
 	repopulateBuildTooltipLayout();
 	setFullViewportHeight();
-	m_controlBarSchemeManager->setControlBarSchemeByPlayerTemplate(ThePlayerList->getLocalPlayer()->getPlayerTemplate(), TRUE);
+	m_controlBarSchemeManager->setControlBarSchemeByPlayerTemplate(ThePlayerList->getLocalPlayer()->getPlayerTemplate(), true);
 }
 
 void ControlBar::setLowControlBarConfig()
@@ -3108,7 +3108,7 @@ void ControlBar::setLowControlBarConfig()
 	pos.y = TheDisplay->getHeight() - .1 * TheDisplay->getHeight();
 	setFullViewportHeight();
 	m_contextParent[ CP_MASTER ]->winSetPosition(pos.x, pos.y);
-	m_contextParent[ CP_MASTER ]->winHide(FALSE);
+	m_contextParent[ CP_MASTER ]->winHide(false);
 	setUpDownImages();
 
 }
@@ -3116,7 +3116,7 @@ void ControlBar::setLowControlBarConfig()
 void ControlBar::setHiddenControlBar()
 {
 	m_currentControlBarStage = CONTROL_BAR_STAGE_HIDDEN;
-	m_contextParent[ CP_MASTER ]->winHide(TRUE);
+	m_contextParent[ CP_MASTER ]->winHide(true);
 }
 // removed from multiplayer test
 //void ControlBar::showCommandMarkers()
@@ -3237,10 +3237,10 @@ void ControlBar::triggerRadarAttackGlow()
 {
 	if(!m_radarAttackGlowWindow)
 		return;
-	m_radarAttackGlowOn = TRUE;
+	m_radarAttackGlowOn = true;
 	m_remainingRadarAttackGlowFrames = RADAR_ATTACK_GLOW_FRAMES;
-	if(BitIsSet(m_radarAttackGlowWindow->winGetStatus(),WIN_STATUS_ENABLED) == TRUE)
-		m_radarAttackGlowWindow->winEnable(FALSE);
+	if(BitIsSet(m_radarAttackGlowWindow->winGetStatus(),WIN_STATUS_ENABLED) == true)
+		m_radarAttackGlowWindow->winEnable(false);
 }
 
 void ControlBar::updateRadarAttackGlow ()
@@ -3250,8 +3250,8 @@ void ControlBar::updateRadarAttackGlow ()
 	m_remainingRadarAttackGlowFrames--;
 	if(m_remainingRadarAttackGlowFrames <= 0)
 	{
-		m_radarAttackGlowOn = FALSE;
-		m_radarAttackGlowWindow->winEnable(TRUE);
+		m_radarAttackGlowOn = false;
+		m_radarAttackGlowWindow->winEnable(true);
 		return;
 	}
 
@@ -3290,7 +3290,7 @@ void ControlBar::initSpecialPowershortcutBar( Player *player)
 	AsciiString layoutName, tempName, windowName, parentName;
 	layoutName = pt->getSpecialPowerShortcutWinName();
 	m_specialPowerLayout = TheWindowManager->winCreateLayout(layoutName);
-	m_specialPowerLayout->hide(TRUE);
+	m_specialPowerLayout->hide(true);
 
 	tempName = layoutName;
 	tempName.concat(":GenPowersShortcutBarParent");
@@ -3335,9 +3335,9 @@ void ControlBar::populateSpecialPowerShortcut( Player *player)
 	for( i = 0; i < MAX_SPECIAL_POWER_SHORTCUTS; ++i )
 	{
 		if (m_specialPowerShortcutButtons[i])
-			m_specialPowerShortcutButtons[i]->winHide(TRUE);
+			m_specialPowerShortcutButtons[i]->winHide(true);
 		if (m_specialPowerShortcutButtonParents[i])
-			m_specialPowerShortcutButtonParents[i]->winHide(TRUE);
+			m_specialPowerShortcutButtonParents[i]->winHide(true);
 
 	}
 
@@ -3402,7 +3402,7 @@ void ControlBar::populateSpecialPowerShortcut( Player *player)
 
 				if( power->getRequiredScience() != SCIENCE_INVALID )
 				{
-					if( player->hasScience( power->getRequiredScience() ) == FALSE )
+					if( player->hasScience( power->getRequiredScience() ) == false )
 					{
 						//Hide the power
 						//m_specialPowerShortcutButtons[ i ]->winHide( TRUE );
@@ -3457,7 +3457,7 @@ void ControlBar::populateSpecialPowerShortcut( Player *player)
 								continue;
 							}
 
-							Bool found = FALSE;
+							Bool found = false;
 							for( i = 0; !found && i < MAX_PURCHASE_SCIENCE_RANK_1; i++ )
 							{
 								const CommandButton *command = commandSet1->getCommandButton( i );
@@ -3470,9 +3470,9 @@ void ControlBar::populateSpecialPowerShortcut( Player *player)
 									}
 									else if( command->getScienceVec()[0] == science )
 									{
-										commandButton->copyImagesFrom( command, TRUE );
-										commandButton->copyButtonTextFrom( command, TRUE, TRUE );
-										found = TRUE;
+										commandButton->copyImagesFrom( command, true );
+										commandButton->copyButtonTextFrom( command, true, true );
+										found = true;
 										break;
 									}
 								}
@@ -3489,9 +3489,9 @@ void ControlBar::populateSpecialPowerShortcut( Player *player)
 									}
 									else if( command->getScienceVec()[0] == science )
 									{
-										commandButton->copyImagesFrom( command, TRUE );
-										commandButton->copyButtonTextFrom( command, TRUE, TRUE );
-										found = TRUE;
+										commandButton->copyImagesFrom( command, true );
+										commandButton->copyButtonTextFrom( command, true, true );
+										found = true;
 										break;
 									}
 								}
@@ -3508,9 +3508,9 @@ void ControlBar::populateSpecialPowerShortcut( Player *player)
 									}
 									else if( command->getScienceVec()[0] == science )
 									{
-										commandButton->copyImagesFrom( command, TRUE );
-										commandButton->copyButtonTextFrom( command, TRUE, TRUE );
-										found = TRUE;
+										commandButton->copyImagesFrom( command, true );
+										commandButton->copyButtonTextFrom( command, true, true );
+										found = true;
 										break;
 									}
 								}
@@ -3533,11 +3533,11 @@ void ControlBar::populateSpecialPowerShortcut( Player *player)
 			DEBUG_ASSERTCRASH(m_specialPowerShortcutButtonParents[ currentButton ] != nullptr, ("m_specialPowerShortcutButtonParents[%d] is null", currentButton));
 
 			// make sure the window is not hidden
-			m_specialPowerShortcutButtons[ currentButton ]->winHide( FALSE );
-			m_specialPowerShortcutButtonParents[ currentButton ]->winHide( FALSE );
+			m_specialPowerShortcutButtons[ currentButton ]->winHide( false );
+			m_specialPowerShortcutButtonParents[ currentButton ]->winHide( false );
 			// enable by default
-			m_specialPowerShortcutButtons[ currentButton ]->winEnable( TRUE );
-			m_specialPowerShortcutButtonParents[ currentButton ]->winEnable( TRUE );
+			m_specialPowerShortcutButtons[ currentButton ]->winEnable( true );
+			m_specialPowerShortcutButtonParents[ currentButton ]->winEnable( true );
 
 			// populate the visible button with data from the command button
 			setControlCommand( m_specialPowerShortcutButtons[ currentButton ], commandButton );
@@ -3550,7 +3550,7 @@ void ControlBar::populateSpecialPowerShortcut( Player *player)
 	if(m_contextParent[ CP_MASTER ] && !m_contextParent[ CP_MASTER ]->winIsHidden() && m_specialPowerShortcutParent->winIsHidden())
 	{
 		showSpecialPowerShortcut();
-		animateSpecialPowerShortcut(TRUE);
+		animateSpecialPowerShortcut(true);
 	}
 	updateSpecialPowerShortcut();
 }
@@ -3564,7 +3564,7 @@ Bool ControlBar::hasAnyShortcutSelection() const
 		const CommandButton *command;
 
 		win = m_specialPowerShortcutButtons[ i ];
-		if( win->winIsHidden() == TRUE )
+		if( win->winIsHidden() == true )
 			continue;
 
 		// get the command from the control
@@ -3575,10 +3575,10 @@ Bool ControlBar::hasAnyShortcutSelection() const
 		if( command->getCommandType() == GUI_COMMAND_SELECT_ALL_UNITS_OF_TYPE )
 		{
 			//We found one, so we'll always show shortcuts!
-			return TRUE;
+			return true;
 		}
 	}
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -3615,14 +3615,14 @@ void ControlBar::updateSpecialPowerShortcut()
 			!m_contextParent[ CP_MASTER ]->winIsHidden() )
 	{
 		showSpecialPowerShortcut();
-		animateSpecialPowerShortcut(TRUE);
+		animateSpecialPowerShortcut(true);
 	}
 	else if( !hasValidShortcutButton &&
 					 !m_specialPowerShortcutParent->winIsHidden() &&
 					 m_animateWindowManagerForGenShortcuts &&
 					 m_animateWindowManagerForGenShortcuts->isFinished() )
 	{
-		animateSpecialPowerShortcut(FALSE);
+		animateSpecialPowerShortcut(false);
 	}
 
 	if(m_specialPowerShortcutParent->winIsHidden())
@@ -3643,7 +3643,7 @@ void ControlBar::updateSpecialPowerShortcut()
 		// get the window
 		win = m_specialPowerShortcutButtons[ i ];
 
-		if( win->winIsHidden() == TRUE )
+		if( win->winIsHidden() == true )
 			continue;
 		// get the command from the control
 		command = (const CommandButton *)GadgetButtonGetData(win);
@@ -3705,21 +3705,21 @@ void ControlBar::updateSpecialPowerShortcut()
 		switch( availability )
 		{
 			case COMMAND_HIDDEN:
-				win->winHide( TRUE );
+				win->winHide( true );
 				break;
 			case COMMAND_RESTRICTED:
-				win->winEnable( FALSE );
+				win->winEnable( false );
 				break;
 			case COMMAND_NOT_READY:
-				win->winEnable( FALSE );
+				win->winEnable( false );
 				win->winSetStatus( WIN_STATUS_NOT_READY );
 				break;
 			case COMMAND_CANT_AFFORD:
-				win->winEnable( FALSE );
+				win->winEnable( false );
 				win->winSetStatus( WIN_STATUS_ALWAYS_COLOR );
 				break;
 			default:
-				win->winEnable( TRUE );
+				win->winEnable( true );
 				break;
 		}
 	}
@@ -3735,7 +3735,7 @@ void ControlBar::drawSpecialPowerShortcutMultiplierText()
 		// get the window
 		win = m_specialPowerShortcutButtons[ i ];
 
-		if( win->winIsHidden() == TRUE )
+		if( win->winIsHidden() == true )
 			continue;
 		// get the command from the control
 		command = (const CommandButton *)GadgetButtonGetData(win);
@@ -3783,12 +3783,12 @@ void ControlBar::animateSpecialPowerShortcut( Bool isOn )
 {
 	if(!m_specialPowerShortcutParent || !m_animateWindowManagerForGenShortcuts || !m_currentlyUsedSpecialPowersButtons)
 		return;
-	Bool dontAnimate = TRUE;
+	Bool dontAnimate = true;
 	for( Int i = 0; i < m_currentlyUsedSpecialPowersButtons; ++i )
 	{
 		if (m_specialPowerShortcutButtons[i]->winGetUserData())
 		{
-			dontAnimate = FALSE;
+			dontAnimate = false;
 			break;
 		}
 	}
@@ -3798,7 +3798,7 @@ void ControlBar::animateSpecialPowerShortcut( Bool isOn )
 	if(isOn)
 	{
 		m_animateWindowManagerForGenShortcuts->reset();
-		m_animateWindowManagerForGenShortcuts->registerGameWindow(m_specialPowerShortcutParent,WIN_ANIMATION_SLIDE_RIGHT,TRUE,500,0);
+		m_animateWindowManagerForGenShortcuts->registerGameWindow(m_specialPowerShortcutParent,WIN_ANIMATION_SLIDE_RIGHT,true,500,0);
 	}
 	else
 	{
@@ -3811,18 +3811,18 @@ void ControlBar::showSpecialPowerShortcut()
 	if(TheScriptEngine->isGameEnding() || !m_specialPowerShortcutParent ||
 		!m_specialPowerShortcutButtons || !ThePlayerList || !ThePlayerList->getLocalPlayer())
 		return;
-	Bool dontAnimate = TRUE;
+	Bool dontAnimate = true;
 	for( Int i = 0; i < m_currentlyUsedSpecialPowersButtons; ++i )
 	{
 		if (m_specialPowerShortcutButtons[i]->winGetUserData())
 		{
-			dontAnimate = FALSE;
+			dontAnimate = false;
 			break;
 		}
 	}
 	if( dontAnimate || !canShowSpecialPowerShortcut() )
 		return;
-	m_specialPowerShortcutParent->winHide(FALSE);
+	m_specialPowerShortcutParent->winHide(false);
 	populateSpecialPowerShortcut(ThePlayerList->getLocalPlayer());
 
 }
@@ -3832,7 +3832,7 @@ void ControlBar::hideSpecialPowerShortcut()
 	if(!m_specialPowerShortcutParent)
 		return;
 
-	m_specialPowerShortcutParent->winHide(TRUE);
+	m_specialPowerShortcutParent->winHide(true);
 
 }
 

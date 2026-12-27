@@ -86,8 +86,8 @@ enum
 	DROPDOWN_COUNT
 };
 
-static Bool raiseMessageBoxes = TRUE;
-static Bool campaignSelected = FALSE;
+static Bool raiseMessageBoxes = true;
+static Bool campaignSelected = false;
 #if defined(RTS_DEBUG)
 static NameKeyType campaignID = NAMEKEY_INVALID;
 static GameWindow *buttonCampaign = nullptr;
@@ -165,9 +165,9 @@ static GameWindow *buttonHard = nullptr;
 static GameWindow *buttonDiffBack = nullptr;
 static GameWindow *dropDownWindows[DROPDOWN_COUNT];
 
-static Bool buttonPushed = FALSE;
-static Bool isShuttingDown = FALSE;
-static Bool startGame = FALSE;
+static Bool buttonPushed = false;
+static Bool isShuttingDown = false;
+static Bool startGame = false;
 static Int	initialGadgetDelay = 210;
 enum
 {
@@ -184,16 +184,16 @@ static Int showFade = FALSE;
 static Int dropDown = DROPDOWN_NONE;
 static Int pendingDropDown = DROPDOWN_NONE;
 static AnimateWindowManager *localAnimateWindowManager = nullptr;
-static Bool notShown = TRUE;
-static Bool FirstTimeRunningTheGame = TRUE;
+static Bool notShown = true;
+static Bool FirstTimeRunningTheGame = true;
 
-static Bool showLogo = FALSE;
+static Bool showLogo = false;
 static Int  showFrames = 0;
 static Int  showSide = SHOW_NONE;
-static Bool logoIsShown = FALSE;
-static Bool justEntered = FALSE;
+static Bool logoIsShown = false;
+static Bool justEntered = false;
 
-static Bool dontAllowTransitions = FALSE;
+static Bool dontAllowTransitions = false;
 
 const Int /*TIME_OUT = 15,*/ CORNER = 10;
 void AcceptResolution();
@@ -206,10 +206,10 @@ extern Bool dispChanged;
 void diffReverseSide();
 void HandleCanceledDownload( Bool resetDropDown )
 {
-	buttonPushed = FALSE;
+	buttonPushed = false;
 	if (resetDropDown)
 	{
-		dropDownWindows[DROPDOWN_MAIN]->winHide(FALSE);
+		dropDownWindows[DROPDOWN_MAIN]->winHide(false);
 		TheTransitionHandler->setGroup("MainMenuDefaultMenuLogoFade");
 	}
 }
@@ -230,10 +230,10 @@ static void showSelectiveButtons( Int show )
 
 static void quitCallback()
 {
-	buttonPushed = TRUE;
+	buttonPushed = true;
 	TheScriptEngine->signalUIInteract(TheShellHookNames[SHELL_SCRIPT_HOOK_MAIN_MENU_EXIT_SELECTED]);
 	TheShell->pop();
-	TheGameEngine->setQuitting( TRUE );
+	TheGameEngine->setQuitting( true );
 
 	if (TheGameLogic->isInGame())
 		TheGameLogic->exitGame();
@@ -242,7 +242,7 @@ static void quitCallback()
 
 void setupGameStart(AsciiString mapName, GameDifficulty diff)
 {
-	startGame = TRUE;
+	startGame = true;
 	TheCampaignManager->setGameDifficulty(diff);
 	TheWritableGlobalData->m_pendingFile = mapName;
 	TheShell->reverseAnimatewindow();
@@ -251,20 +251,20 @@ void setupGameStart(AsciiString mapName, GameDifficulty diff)
 
 void prepareCampaignGame(GameDifficulty diff)
 {
-	dontAllowTransitions = TRUE;
+	dontAllowTransitions = true;
 	OptionPreferences pref;
 	pref.setCampaignDifficulty(diff);
 	pref.write();
 	TheScriptEngine->setGlobalDifficulty(diff);
 
-	buttonPushed = FALSE;
+	buttonPushed = false;
 	TheTransitionHandler->reverse("MainMenuDifficultyMenuBack");
 	setupGameStart(TheCampaignManager->getCurrentMap(), diff );
 }
 
 static void doGameStart()
 {
-	startGame = FALSE;
+	startGame = false;
 
 	if (TheGameLogic->isInGame())
 		TheGameLogic->clearGameData();
@@ -276,15 +276,15 @@ static void doGameStart()
 	msg->appendIntegerArgument(TheCampaignManager->getRankPoints());
 	InitRandom(0);
 
-	isShuttingDown = TRUE;
+	isShuttingDown = true;
 }
 
 static void shutdownComplete( WindowLayout *layout )
 {
-	isShuttingDown = FALSE;
+	isShuttingDown = false;
 
 	// hide the layout
-	layout->hide( TRUE );
+	layout->hide( true );
 
 	// our shutdown is complete
 	TheShell->shutdownComplete( layout );
@@ -307,65 +307,65 @@ void initialHide()
 GameWindow *win = nullptr;
 	win = TheWindowManager->winGetWindowFromId(parentMainMenu, TheNameKeyGenerator->nameToKey("MainMenu.wnd:WinFactionGLA"));
 	if(win)
-		win->winHide(TRUE);
+		win->winHide(true);
 	win = TheWindowManager->winGetWindowFromId(parentMainMenu, TheNameKeyGenerator->nameToKey("MainMenu.wnd:WinFactionChina"));
 	if(win)
-		win->winHide(TRUE);
+		win->winHide(true);
 	win = TheWindowManager->winGetWindowFromId(parentMainMenu, TheNameKeyGenerator->nameToKey("MainMenu.wnd:WinFactionUS"));
 	if(win)
-		win->winHide(TRUE);
+		win->winHide(true);
 	win = TheWindowManager->winGetWindowFromId(parentMainMenu, TheNameKeyGenerator->nameToKey("MainMenu.wnd:WinGrowMarker"));
 	if(win)
-		win->winHide(TRUE);
+		win->winHide(true);
 	win = TheWindowManager->winGetWindowFromId(parentMainMenu, TheNameKeyGenerator->nameToKey("MainMenu.wnd:WinFactionTraining"));
 	if(win)
-		win->winHide(TRUE);
+		win->winHide(true);
 	win = TheWindowManager->winGetWindowFromId(parentMainMenu, TheNameKeyGenerator->nameToKey("MainMenu.wnd:WinFactionTrainingSmall"));
 	if(win)
-		win->winHide(TRUE);
+		win->winHide(true);
 	win = TheWindowManager->winGetWindowFromId(parentMainMenu, TheNameKeyGenerator->nameToKey("MainMenu.wnd:WinFactionTrainingMedium"));
 	if(win)
-		win->winHide(TRUE);
+		win->winHide(true);
 
 	win = TheWindowManager->winGetWindowFromId(parentMainMenu, TheNameKeyGenerator->nameToKey("MainMenu.wnd:WinFactionSkirmish"));
 	if(win)
-		win->winHide(TRUE);
+		win->winHide(true);
 	win = TheWindowManager->winGetWindowFromId(parentMainMenu, TheNameKeyGenerator->nameToKey("MainMenu.wnd:WinFactionSkirmishSmall"));
 	if(win)
-		win->winHide(TRUE);
+		win->winHide(true);
 	win = TheWindowManager->winGetWindowFromId(parentMainMenu, TheNameKeyGenerator->nameToKey("MainMenu.wnd:WinFactionSkirmishMedium"));
 	if(win)
-		win->winHide(TRUE);
+		win->winHide(true);
 
 	win = TheWindowManager->winGetWindowFromId(parentMainMenu, TheNameKeyGenerator->nameToKey("MainMenu.wnd:WinFactionUS"));
 	if(win)
-		win->winHide(TRUE);
+		win->winHide(true);
 	win = TheWindowManager->winGetWindowFromId(parentMainMenu, TheNameKeyGenerator->nameToKey("MainMenu.wnd:WinFactionUSSmall"));
 	if(win)
-		win->winHide(TRUE);
+		win->winHide(true);
 	win = TheWindowManager->winGetWindowFromId(parentMainMenu, TheNameKeyGenerator->nameToKey("MainMenu.wnd:WinFactionUSMedium"));
 	if(win)
-		win->winHide(TRUE);
+		win->winHide(true);
 
 	win = TheWindowManager->winGetWindowFromId(parentMainMenu, TheNameKeyGenerator->nameToKey("MainMenu.wnd:WinFactionGLA"));
 	if(win)
-		win->winHide(TRUE);
+		win->winHide(true);
 	win = TheWindowManager->winGetWindowFromId(parentMainMenu, TheNameKeyGenerator->nameToKey("MainMenu.wnd:WinFactionGLASmall"));
 	if(win)
-		win->winHide(TRUE);
+		win->winHide(true);
 	win = TheWindowManager->winGetWindowFromId(parentMainMenu, TheNameKeyGenerator->nameToKey("MainMenu.wnd:WinFactionGLAMedium"));
 	if(win)
-		win->winHide(TRUE);
+		win->winHide(true);
 
 	win = TheWindowManager->winGetWindowFromId(parentMainMenu, TheNameKeyGenerator->nameToKey("MainMenu.wnd:WinFactionChina"));
 	if(win)
-		win->winHide(TRUE);
+		win->winHide(true);
 	win = TheWindowManager->winGetWindowFromId(parentMainMenu, TheNameKeyGenerator->nameToKey("MainMenu.wnd:WinFactionChinaSmall"));
 	if(win)
-		win->winHide(TRUE);
+		win->winHide(true);
 	win = TheWindowManager->winGetWindowFromId(parentMainMenu, TheNameKeyGenerator->nameToKey("MainMenu.wnd:WinFactionChinaMedium"));
 	if(win)
-		win->winHide(TRUE);
+		win->winHide(true);
 
 }
 
@@ -385,7 +385,7 @@ static void initLabelVersion()
 		}
 		else
 		{
-			labelVersion->winHide( TRUE );
+			labelVersion->winHide( true );
 		}
 	}
 }
@@ -395,14 +395,14 @@ static void initLabelVersion()
 //-------------------------------------------------------------------------------------------------
 void MainMenuInit( WindowLayout *layout, void *userData )
 {
-	TheWritableGlobalData->m_breakTheMovie = FALSE;
+	TheWritableGlobalData->m_breakTheMovie = false;
 
-	TheShell->showShellMap(TRUE);
-	TheMouse->setVisibility(TRUE);
+	TheShell->showShellMap(true);
+	TheMouse->setVisibility(true);
 	//winVidManager = NEW WindowVideoManager;
-	buttonPushed = FALSE;
-	isShuttingDown = FALSE;
-	startGame = FALSE;
+	buttonPushed = false;
+	isShuttingDown = false;
+	startGame = false;
 	dropDown = DROPDOWN_NONE;
 	pendingDropDown = DROPDOWN_NONE;
 	Int i = 0;
@@ -485,7 +485,7 @@ void MainMenuInit( WindowLayout *layout, void *userData )
 	dropDownWindows[DROPDOWN_LOADREPLAY] = TheWindowManager->winGetWindowFromId( parentMainMenu, TheNameKeyGenerator->nameToKey( "MainMenu.wnd:MapBorder3" ) );
 	dropDownWindows[DROPDOWN_DIFFICULTY] = TheWindowManager->winGetWindowFromId( parentMainMenu, TheNameKeyGenerator->nameToKey( "MainMenu.wnd:MapBorder4" ) );
 	for(i = 1; i < DROPDOWN_COUNT; ++i)
-		dropDownWindows[i]->winHide(TRUE);
+		dropDownWindows[i]->winHide(true);
 
 	initialHide();
 
@@ -502,7 +502,7 @@ void MainMenuInit( WindowLayout *layout, void *userData )
 																									 WIN_STATUS_ENABLED | WIN_STATUS_IMAGE,
 																									 25, 175,
 																									 400, 400,
-																									 &instData, nullptr, TRUE );
+																									 &instData, nullptr, true );
 #endif // TEST_COMPRESSION
 
 	instData.init();
@@ -514,7 +514,7 @@ void MainMenuInit( WindowLayout *layout, void *userData )
 																									 WIN_STATUS_ENABLED,
 																									 25, 54,
 																									 180, 26,
-																									 &instData, nullptr, TRUE );
+																									 &instData, nullptr, true );
 #endif
 
 	initLabelVersion();
@@ -526,7 +526,7 @@ void MainMenuInit( WindowLayout *layout, void *userData )
 //	TheShell->registerWithAnimateManager(buttonOptions, WIN_ANIMATION_SLIDE_LEFT, TRUE, 1);
 //	TheShell->registerWithAnimateManager(buttonExit, WIN_ANIMATION_SLIDE_RIGHT, TRUE, 1);
 //
-	layout->hide( FALSE );
+	layout->hide( false );
 
 	/*
 	if (!checkedForUpdate)
@@ -566,7 +566,7 @@ void MainMenuInit( WindowLayout *layout, void *userData )
 	*/
 
 	TheShell->loadScheme("MainMenu");
-	raiseMessageBoxes = TRUE;
+	raiseMessageBoxes = true;
 
 //	if(!localAnimateWindowManager)
 //		localAnimateWindowManager = NEW AnimateWindowManager;
@@ -576,23 +576,23 @@ void MainMenuInit( WindowLayout *layout, void *userData )
 
 	GameWindow *rule = TheWindowManager->winGetWindowFromId( parentMainMenu, TheNameKeyGenerator->nameToKey( "MainMenu.wnd:MainMenuRuler" ) );
 	if(rule)
-		rule->winHide(TRUE);
-	campaignSelected = FALSE;
+		rule->winHide(true);
+	campaignSelected = false;
 //	dropDownWindows[DROPDOWN_MAIN]->winHide(FALSE);
 	if(FirstTimeRunningTheGame)
 	{
-		TheMouse->setVisibility(FALSE);
+		TheMouse->setVisibility(false);
 
 		TheTransitionHandler->reverse("FadeWholeScreen");
-		FirstTimeRunningTheGame  = FALSE;
+		FirstTimeRunningTheGame  = false;
 	}
 	else
 	{
 		showFade = TRUE;
-		justEntered = TRUE;
+		justEntered = true;
 		initialGadgetDelay = 2;
 		if(rule)
-		rule->winHide(FALSE);
+		rule->winHide(false);
 	}
 
 	layout->bringForward();
@@ -608,7 +608,7 @@ void MainMenuInit( WindowLayout *layout, void *userData )
 void MainMenuShutdown( WindowLayout *layout, void *userData )
 {
 	if (!startGame)
-		isShuttingDown = TRUE;
+		isShuttingDown = true;
 
 	CancelPatchCheckCallback();
 
@@ -654,7 +654,7 @@ void AcceptResolution()
 	//Keep new settings and bail with setting the display changed flag
 	//set to off
 	oldDispSettings = newDispSettings;
-	dispChanged = FALSE;
+	dispChanged = false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -668,7 +668,7 @@ void DeclineResolution()
 	if (TheDisplay->setDisplayMode(oldDispSettings.xRes, oldDispSettings.yRes,
 										oldDispSettings.bitDepth, oldDispSettings.windowed))
 	{
-		dispChanged = FALSE;
+		dispChanged = false;
 		newDispSettings = oldDispSettings;
 
 		TheWritableGlobalData->m_xResolution = newDispSettings.xRes;
@@ -752,7 +752,7 @@ void MainMenuUpdate( WindowLayout *layout, void *userData )
 		return;
 	}
 	if(DontShowMainMenu && justEntered)
-		justEntered = FALSE;
+		justEntered = false;
 
 	if (TheDownloadManager && !TheDownloadManager->isDone())
 	{
@@ -775,16 +775,16 @@ void MainMenuUpdate( WindowLayout *layout, void *userData )
 			TheTransitionHandler->setGroup("MainMenuDefaultMenuLogoFade");
 			TheWindowManager->winSetFocus( parentMainMenu );
 			initialGadgetDelay = 2;
-			justEntered = FALSE;
+			justEntered = false;
 		}
 		else
 			initialGadgetDelay--;
 	}
 
 	if(dontAllowTransitions && TheTransitionHandler->isFinished())
-		dontAllowTransitions = FALSE;
+		dontAllowTransitions = false;
 
-	if(showLogo && dontAllowTransitions == FALSE)
+	if(showLogo && dontAllowTransitions == false)
 	{
 //		if(showFrames == SHOW_FRAMES_LIMIT)
 //		{
@@ -806,7 +806,7 @@ void MainMenuUpdate( WindowLayout *layout, void *userData )
 				TheTransitionHandler->setGroup("MainMenuFactionSkirmish");
 				break;
 			}
-			showLogo = FALSE;
+			showLogo = false;
 //			showFrames = 0;
 //			logoIsShown = TRUE;
 //		}
@@ -838,7 +838,7 @@ void MainMenuUpdate( WindowLayout *layout, void *userData )
 	if (raiseMessageBoxes)
 	{
 		RaiseGSMessageBox();
-		raiseMessageBoxes = FALSE;
+		raiseMessageBoxes = false;
 	}
 
 	HTTPThinkWrapper();
@@ -920,11 +920,11 @@ WindowMsgHandledType MainMenuInput( GameWindow *window, UnsignedInt msg,
 			if (doShow)
 			{
 				initialGadgetDelay = 1;
-				dropDownWindows[DROPDOWN_MAIN]->winHide(FALSE);
-				TheTransitionHandler->setGroup("MainMenuFade", TRUE);
+				dropDownWindows[DROPDOWN_MAIN]->winHide(false);
+				TheTransitionHandler->setGroup("MainMenuFade", true);
 				TheTransitionHandler->setGroup("MainMenuDefaultMenu");
-				TheMouse->setVisibility(TRUE);
-				notShown = FALSE;
+				TheMouse->setVisibility(true);
+				notShown = false;
 				return MSG_HANDLED;
 			}
 
@@ -935,11 +935,11 @@ WindowMsgHandledType MainMenuInput( GameWindow *window, UnsignedInt msg,
 		case GWM_CHAR:
 		{
 			initialGadgetDelay = 1;
-			dropDownWindows[DROPDOWN_MAIN]->winHide(FALSE);
-			TheTransitionHandler->setGroup("MainMenuFade", TRUE);
+			dropDownWindows[DROPDOWN_MAIN]->winHide(false);
+			TheTransitionHandler->setGroup("MainMenuFade", true);
 			TheTransitionHandler->setGroup("MainMenuDefaultMenu");
-			TheMouse->setVisibility(TRUE);
-			notShown = FALSE;
+			TheMouse->setVisibility(true);
+			notShown = false;
 			return MSG_HANDLED;
 		}
 	}
@@ -954,8 +954,8 @@ void PrintOffsetsFromControlBarParent();
 WindowMsgHandledType MainMenuSystem( GameWindow *window, UnsignedInt msg,
 										 WindowMsgData mData1, WindowMsgData mData2 )
 {
-	static Bool triedToInitWOLAPI = FALSE;
-	static Bool canInitWOLAPI = FALSE;
+	static Bool triedToInitWOLAPI = false;
+	static Bool canInitWOLAPI = false;
 
 	switch( msg )
 	{
@@ -984,7 +984,7 @@ WindowMsgHandledType MainMenuSystem( GameWindow *window, UnsignedInt msg,
 
 			// if we're givin the opportunity to take the keyboard focus we must say we want it
 			if( mData1 == TRUE )
-				*(Bool *)mData2 = TRUE;
+				*(Bool *)mData2 = true;
 
 			break;
 
@@ -1015,7 +1015,7 @@ WindowMsgHandledType MainMenuSystem( GameWindow *window, UnsignedInt msg,
 			{
 				if(dontAllowTransitions && !campaignSelected)
 				{
-					showLogo = TRUE;
+					showLogo = true;
 					showSide = SHOW_TRAINING;
 				}
 
@@ -1031,7 +1031,7 @@ WindowMsgHandledType MainMenuSystem( GameWindow *window, UnsignedInt msg,
 			{
 				if(dontAllowTransitions && !campaignSelected)
 				{
-					showLogo = TRUE;
+					showLogo = true;
 					showSide = SHOW_SKIRMISH;
 				}
 
@@ -1047,7 +1047,7 @@ WindowMsgHandledType MainMenuSystem( GameWindow *window, UnsignedInt msg,
 			{
 				if(dontAllowTransitions && !campaignSelected)
 				{
-					showLogo = TRUE;
+					showLogo = true;
 					showSide = SHOW_USA;
 				}
 
@@ -1065,7 +1065,7 @@ WindowMsgHandledType MainMenuSystem( GameWindow *window, UnsignedInt msg,
 			{
 				if(dontAllowTransitions && !campaignSelected)
 				{
-					showLogo = TRUE;
+					showLogo = true;
 					showSide = SHOW_GLA;
 				}
 
@@ -1081,7 +1081,7 @@ WindowMsgHandledType MainMenuSystem( GameWindow *window, UnsignedInt msg,
 			{
 				if(dontAllowTransitions && !campaignSelected)
 				{
-					showLogo = TRUE;
+					showLogo = true;
 					showSide = SHOW_CHINA;
 				}
 				if(campaignSelected || dontAllowTransitions)
@@ -1122,7 +1122,7 @@ WindowMsgHandledType MainMenuSystem( GameWindow *window, UnsignedInt msg,
 
 				if(dontAllowTransitions && !campaignSelected && showLogo)
 				{
-					showLogo = FALSE;
+					showLogo = false;
 					showSide = SHOW_NONE;
 				}
 
@@ -1136,7 +1136,7 @@ WindowMsgHandledType MainMenuSystem( GameWindow *window, UnsignedInt msg,
 			{
 				if(dontAllowTransitions && !campaignSelected && showLogo)
 				{
-					showLogo = FALSE;
+					showLogo = false;
 					showSide = SHOW_NONE;
 				}
 				if(campaignSelected || dontAllowTransitions)
@@ -1148,7 +1148,7 @@ WindowMsgHandledType MainMenuSystem( GameWindow *window, UnsignedInt msg,
 			{
 				if(dontAllowTransitions && !campaignSelected && showLogo)
 				{
-					showLogo = FALSE;
+					showLogo = false;
 					showSide = SHOW_NONE;
 				}
 				if(campaignSelected || dontAllowTransitions)
@@ -1161,7 +1161,7 @@ WindowMsgHandledType MainMenuSystem( GameWindow *window, UnsignedInt msg,
 			{
 				if(dontAllowTransitions && !campaignSelected && showLogo)
 				{
-					showLogo = FALSE;
+					showLogo = false;
 					showSide = SHOW_NONE;
 				}
 				if(campaignSelected || dontAllowTransitions)
@@ -1173,7 +1173,7 @@ WindowMsgHandledType MainMenuSystem( GameWindow *window, UnsignedInt msg,
 			{
 				if(dontAllowTransitions && !campaignSelected && showLogo)
 				{
-					showLogo = FALSE;
+					showLogo = false;
 					showSide = SHOW_NONE;
 				}
 				if(campaignSelected || dontAllowTransitions)
@@ -1195,7 +1195,7 @@ WindowMsgHandledType MainMenuSystem( GameWindow *window, UnsignedInt msg,
 #if defined(RTS_DEBUG)
 			if( control == buttonCampaign )
 			{
-				buttonPushed = TRUE;
+				buttonPushed = true;
 				TheShell->push("Menus/MapSelectMenu.wnd");
 				// As soon as we have a campaign, add it in here!;
 			}
@@ -1211,10 +1211,10 @@ WindowMsgHandledType MainMenuSystem( GameWindow *window, UnsignedInt msg,
 			{
 				if(dontAllowTransitions)
 					break;
-				dontAllowTransitions = TRUE;
+				dontAllowTransitions = true;
 				//buttonPushed = TRUE;
-				buttonPushed = FALSE;
-				dropDownWindows[DROPDOWN_SINGLE]->winHide(FALSE);
+				buttonPushed = false;
+				dropDownWindows[DROPDOWN_SINGLE]->winHide(false);
 				TheTransitionHandler->remove("MainMenuDefaultMenu");
 				TheTransitionHandler->reverse("MainMenuDefaultMenuBack");
 				TheTransitionHandler->setGroup("MainMenuSinglePlayerMenu");
@@ -1223,20 +1223,20 @@ WindowMsgHandledType MainMenuSystem( GameWindow *window, UnsignedInt msg,
 			{
 				if(campaignSelected || dontAllowTransitions)
 					break;
-				buttonPushed = FALSE;
-				dropDownWindows[DROPDOWN_MAIN]->winHide(FALSE);
+				buttonPushed = false;
+				dropDownWindows[DROPDOWN_MAIN]->winHide(false);
 				TheTransitionHandler->remove("MainMenuSinglePlayerMenu");
 				TheTransitionHandler->reverse("MainMenuSinglePlayerMenuBack");
 				TheTransitionHandler->setGroup("MainMenuDefaultMenu");
-				dontAllowTransitions = TRUE;
+				dontAllowTransitions = true;
 			}
 			else if( controlID == buttonMultiBackID )
 			{
 				if(dontAllowTransitions)
 					break;
-				dontAllowTransitions = TRUE;
-				buttonPushed = FALSE;
-				dropDownWindows[DROPDOWN_MAIN]->winHide(FALSE);
+				dontAllowTransitions = true;
+				buttonPushed = false;
+				dropDownWindows[DROPDOWN_MAIN]->winHide(false);
 				TheTransitionHandler->remove("MainMenuMultiPlayerMenu");
 				TheTransitionHandler->reverse("MainMenuMultiPlayerMenuReverse");
 				TheTransitionHandler->setGroup("MainMenuDefaultMenu");
@@ -1245,9 +1245,9 @@ WindowMsgHandledType MainMenuSystem( GameWindow *window, UnsignedInt msg,
 			{
 				if(dontAllowTransitions)
 					break;
-				dontAllowTransitions = TRUE;
-				buttonPushed = FALSE;
-				dropDownWindows[DROPDOWN_MAIN]->winHide(FALSE);
+				dontAllowTransitions = true;
+				buttonPushed = false;
+				dropDownWindows[DROPDOWN_MAIN]->winHide(false);
 				TheTransitionHandler->remove("MainMenuLoadReplayMenu");
 				TheTransitionHandler->reverse("MainMenuLoadReplayMenuBack");
 				TheTransitionHandler->setGroup("MainMenuDefaultMenu");
@@ -1257,20 +1257,20 @@ WindowMsgHandledType MainMenuSystem( GameWindow *window, UnsignedInt msg,
 			{
 				if(dontAllowTransitions)
 					break;
-				dontAllowTransitions = TRUE;
-				buttonPushed = TRUE;
+				dontAllowTransitions = true;
+				buttonPushed = true;
 				TheShell->push("Menus/CreditsMenu.wnd" );
-				dropDownWindows[DROPDOWN_MAIN]->winHide(FALSE);
+				dropDownWindows[DROPDOWN_MAIN]->winHide(false);
 				TheTransitionHandler->reverse("MainMenuDefaultMenu");
 			}
 			else if( controlID == buttonMultiPlayerID)
 			{
 				if(dontAllowTransitions)
 					break;
-				dontAllowTransitions = TRUE;
+				dontAllowTransitions = true;
 				//buttonPushed = TRUE;
-				buttonPushed = FALSE;
-				dropDownWindows[DROPDOWN_MULTIPLAYER]->winHide(FALSE);
+				buttonPushed = false;
+				dropDownWindows[DROPDOWN_MULTIPLAYER]->winHide(false);
 				TheTransitionHandler->remove("MainMenuDefaultMenu");
 				TheTransitionHandler->reverse("MainMenuDefaultMenuBack");
 				TheTransitionHandler->setGroup("MainMenuMultiPlayerMenu");
@@ -1279,10 +1279,10 @@ WindowMsgHandledType MainMenuSystem( GameWindow *window, UnsignedInt msg,
 			{
 				if(dontAllowTransitions)
 					break;
-				dontAllowTransitions = TRUE;
+				dontAllowTransitions = true;
 				//buttonPushed = TRUE;
-				buttonPushed = FALSE;
-				dropDownWindows[DROPDOWN_LOADREPLAY]->winHide(FALSE);
+				buttonPushed = false;
+				dropDownWindows[DROPDOWN_LOADREPLAY]->winHide(false);
 				TheTransitionHandler->remove("MainMenuDefaultMenu");
 				TheTransitionHandler->reverse("MainMenuDefaultMenuBack");
 				TheTransitionHandler->setGroup("MainMenuLoadReplayMenu");
@@ -1291,15 +1291,15 @@ WindowMsgHandledType MainMenuSystem( GameWindow *window, UnsignedInt msg,
 			{
 				if(dontAllowTransitions)
 					break;
-				dontAllowTransitions = TRUE;
+				dontAllowTransitions = true;
 //				SaveLoadLayoutType layoutType = SLLT_LOAD_ONLY;
 //        WindowLayout *saveLoadMenuLayout = TheShell->getSaveLoadMenuLayout();
 //				DEBUG_ASSERTCRASH( saveLoadMenuLayout, ("Unable to get save load menu layout.") );
 //				saveLoadMenuLayout->runInit( &layoutType );
 //				saveLoadMenuLayout->hide( FALSE );
 //				saveLoadMenuLayout->bringForward();
-				buttonPushed = TRUE;
-				dropDownWindows[DROPDOWN_LOADREPLAY]->winHide(FALSE);
+				buttonPushed = true;
+				dropDownWindows[DROPDOWN_LOADREPLAY]->winHide(false);
 				TheTransitionHandler->reverse("MainMenuLoadReplayMenuBackTransition");
 				TheShell->push("Menus/SaveLoad.wnd");
 
@@ -1308,9 +1308,9 @@ WindowMsgHandledType MainMenuSystem( GameWindow *window, UnsignedInt msg,
 			{
 				if(dontAllowTransitions)
 					break;
-				dontAllowTransitions = TRUE;
-				buttonPushed = TRUE;
-				dropDownWindows[DROPDOWN_LOADREPLAY]->winHide(FALSE);
+				dontAllowTransitions = true;
+				buttonPushed = true;
+				dropDownWindows[DROPDOWN_LOADREPLAY]->winHide(false);
 				TheTransitionHandler->reverse("MainMenuLoadReplayMenuBackTransition");
 				TheShell->push("Menus/ReplayMenu.wnd");
 			}
@@ -1318,9 +1318,9 @@ WindowMsgHandledType MainMenuSystem( GameWindow *window, UnsignedInt msg,
 			{
 				if(campaignSelected || dontAllowTransitions)
 					break;
-				buttonPushed = TRUE;
-				campaignSelected = TRUE;
-				dropDownWindows[DROPDOWN_SINGLE]->winHide(FALSE);
+				buttonPushed = true;
+				campaignSelected = true;
+				dropDownWindows[DROPDOWN_SINGLE]->winHide(false);
 				TheTransitionHandler->remove("MainMenuFactionSkirmish");
 
 				TheTransitionHandler->reverse("MainMenuSinglePlayerMenuBackSkirmish");
@@ -1331,9 +1331,9 @@ WindowMsgHandledType MainMenuSystem( GameWindow *window, UnsignedInt msg,
 			{
 				if(dontAllowTransitions)
 					break;
-				dontAllowTransitions = TRUE;
-				buttonPushed = TRUE;
-				dropDownWindows[DROPDOWN_MULTIPLAYER]->winHide(FALSE);
+				dontAllowTransitions = true;
+				buttonPushed = true;
+				dropDownWindows[DROPDOWN_MULTIPLAYER]->winHide(false);
 				TheTransitionHandler->reverse("MainMenuMultiPlayerMenuTransitionToNext");
 
 				StartPatchCheck();
@@ -1345,9 +1345,9 @@ WindowMsgHandledType MainMenuSystem( GameWindow *window, UnsignedInt msg,
 			{
 				if(dontAllowTransitions)
 					break;
-				dontAllowTransitions = TRUE;
-				buttonPushed = TRUE;
-				dropDownWindows[DROPDOWN_MULTIPLAYER]->winHide(FALSE);
+				dontAllowTransitions = true;
+				buttonPushed = true;
+				dropDownWindows[DROPDOWN_MULTIPLAYER]->winHide(false);
 				TheTransitionHandler->reverse("MainMenuMultiPlayerMenuTransitionToNext");
 				TheShell->push( "Menus/LanLobbyMenu.wnd" );
 
@@ -1357,15 +1357,15 @@ WindowMsgHandledType MainMenuSystem( GameWindow *window, UnsignedInt msg,
 			{
 				if(dontAllowTransitions)
 					break;
-				dontAllowTransitions = TRUE;
+				dontAllowTransitions = true;
 				//buttonPushed = TRUE;
 				TheScriptEngine->signalUIInteract(TheShellHookNames[SHELL_SCRIPT_HOOK_MAIN_MENU_OPTIONS_SELECTED]);
 
 				// load the options menu
-				WindowLayout *optLayout = TheShell->getOptionsLayout(TRUE);
+				WindowLayout *optLayout = TheShell->getOptionsLayout(true);
 				DEBUG_ASSERTCRASH(optLayout != nullptr, ("unable to get options menu layout"));
 				optLayout->runInit();
-				optLayout->hide(FALSE);
+				optLayout->hide(false);
 				optLayout->bringForward();
 			}
 			else if( controlID == worldBuilderID )
@@ -1404,14 +1404,14 @@ WindowMsgHandledType MainMenuSystem( GameWindow *window, UnsignedInt msg,
 					break;
 				TheCampaignManager->setCampaign( "TRAINING" );
 				TheTransitionHandler->setGroup("MainMenuFactionTraining");
-				TheTransitionHandler->remove("MainMenuFactionTraining", TRUE);
+				TheTransitionHandler->remove("MainMenuFactionTraining", true);
 				GameWindow *win = TheWindowManager->winGetWindowFromId(parentMainMenu, TheNameKeyGenerator->nameToKey("MainMenu.wnd:WinFactionTraining"));
 				if(win)
-					win->winHide(TRUE);
+					win->winHide(true);
 				TheTransitionHandler->reverse("MainMenuSinglePlayerMenuBackTraining");
 				TheTransitionHandler->setGroup("MainMenuDifficultyMenuTraining");
-				campaignSelected = TRUE;
-				showLogo = FALSE;
+				campaignSelected = true;
+				showLogo = false;
 				showSide = SHOW_TRAINING;
 
 //				setupGameStart(TheCampaignManager->getCurrentMap());
@@ -1422,15 +1422,15 @@ WindowMsgHandledType MainMenuSystem( GameWindow *window, UnsignedInt msg,
 					break;
 				TheCampaignManager->setCampaign( "USA" );
 				TheTransitionHandler->setGroup("MainMenuFactionUS");
-				TheTransitionHandler->remove("MainMenuFactionUS", TRUE);
+				TheTransitionHandler->remove("MainMenuFactionUS", true);
 				GameWindow *win = TheWindowManager->winGetWindowFromId(parentMainMenu, TheNameKeyGenerator->nameToKey("MainMenu.wnd:WinFactionUS"));
 				if(win)
-					win->winHide(TRUE);
+					win->winHide(true);
 				TheTransitionHandler->reverse("MainMenuSinglePlayerMenuBackUS");
 				TheTransitionHandler->setGroup("MainMenuDifficultyMenuUS");
-				campaignSelected = TRUE;
-				logoIsShown = FALSE;
-				showLogo = FALSE;
+				campaignSelected = true;
+				logoIsShown = false;
+				showLogo = false;
 				showSide = SHOW_USA;
 //				WindowLayout *layout = nullptr;
 //				layout = TheWindowManager->winCreateLayout( "Menus/DifficultySelect.wnd" );
@@ -1446,15 +1446,15 @@ WindowMsgHandledType MainMenuSystem( GameWindow *window, UnsignedInt msg,
 					break;
 				TheCampaignManager->setCampaign( "GLA" );
 				TheTransitionHandler->setGroup("MainMenuFactionGLA");
-				TheTransitionHandler->remove("MainMenuFactionGLA", TRUE);
+				TheTransitionHandler->remove("MainMenuFactionGLA", true);
 				GameWindow *win = TheWindowManager->winGetWindowFromId(parentMainMenu, TheNameKeyGenerator->nameToKey("MainMenu.wnd:WinFactionGLA"));
 				if(win)
-					win->winHide(TRUE);
+					win->winHide(true);
 				TheTransitionHandler->reverse("MainMenuSinglePlayerMenuBackGLA");
 				TheTransitionHandler->setGroup("MainMenuDifficultyMenuGLA");
-				campaignSelected = TRUE;
-				logoIsShown = FALSE;
-				showLogo = FALSE;
+				campaignSelected = true;
+				logoIsShown = false;
+				showLogo = false;
 				showSide = SHOW_GLA;
 //				WindowLayout *layout = nullptr;
 //				layout = TheWindowManager->winCreateLayout( "Menus/DifficultySelect.wnd" );
@@ -1470,15 +1470,15 @@ WindowMsgHandledType MainMenuSystem( GameWindow *window, UnsignedInt msg,
 					break;
 				TheCampaignManager->setCampaign( "China" );
 				TheTransitionHandler->setGroup("MainMenuFactionChina");
-				TheTransitionHandler->remove("MainMenuFactionChina", TRUE);
+				TheTransitionHandler->remove("MainMenuFactionChina", true);
 				GameWindow *win = TheWindowManager->winGetWindowFromId(parentMainMenu, TheNameKeyGenerator->nameToKey("MainMenu.wnd:WinFactionChina"));
 				if(win)
-					win->winHide(TRUE);
+					win->winHide(true);
 				TheTransitionHandler->reverse("MainMenuSinglePlayerMenuBackChina");
 				TheTransitionHandler->setGroup("MainMenuDifficultyMenuChina");
-				campaignSelected = TRUE;
-				logoIsShown = FALSE;
-				showLogo = FALSE;
+				campaignSelected = true;
+				logoIsShown = false;
+				showLogo = false;
 				showSide = SHOW_CHINA;
 
 //				WindowLayout *layout = nullptr;
@@ -1514,10 +1514,10 @@ WindowMsgHandledType MainMenuSystem( GameWindow *window, UnsignedInt msg,
 			{
 				if(dontAllowTransitions)
 					break;
-				dontAllowTransitions = TRUE;
+				dontAllowTransitions = true;
 				TheCampaignManager->setCampaign( AsciiString::TheEmptyString );
 				diffReverseSide();
-				campaignSelected = FALSE;
+				campaignSelected = false;
 			}
 
 

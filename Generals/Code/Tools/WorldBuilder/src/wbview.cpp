@@ -45,7 +45,7 @@ WbView::WbView() :
 	m_centerPt(15,40,0),
 	m_hysteresis(0),
 	m_lockAngle(false),
-	m_doLightFeedback(FALSE),
+	m_doLightFeedback(false),
 	m_pickConstraint(ES_NONE)
 {
 	Int showWay = ::AfxGetApp()->GetProfileInt(MAIN_FRAME_SECTION, "ShowWaypoints", 1);

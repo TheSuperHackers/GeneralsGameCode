@@ -126,7 +126,7 @@ HordeUpdateModuleData::HordeUpdateModuleData()
 	, m_rubOffRadius(20.0f)
 	, m_alliesOnly(true)
 	, m_exactMatch(false)
-	, m_allowedNationalism(TRUE)
+	, m_allowedNationalism(true)
 	, m_action(HORDEACTION_DEFAULT)
 {
 }
@@ -160,10 +160,10 @@ HordeUpdateModuleData::HordeUpdateModuleData()
 //-------------------------------------------------------------------------------------------------
 HordeUpdate::HordeUpdate( Thing *thing, const ModuleData* moduleData ) : UpdateModule( thing, moduleData )
 {
-	m_inHorde = FALSE;
-	m_hasFlag = FALSE;
+	m_inHorde = false;
+	m_hasFlag = false;
 	m_lastHordeRefreshFrame = TheGameLogic->getFrame();
-	m_trueHordeMember = FALSE;
+	m_trueHordeMember = false;
 
 	UnsignedInt delay = getHordeUpdateModuleData()->m_updateRate;
 	setWakeFrame(getObject(), UPDATE_SLEEP(GameLogicRandomValue(1, delay)));
@@ -236,7 +236,7 @@ void HordeUpdate::showHideFlag(Bool show)
 void HordeUpdate::onDrawableBoundToObject()
 {
 	/////////////showHideFlag(m_hasFlag);
-	showHideFlag(FALSE);//hide the flag
+	showHideFlag(false);//hide the flag
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -269,13 +269,13 @@ UpdateSleepTime HordeUpdate::update()
 
 		if ((iter->getCount() >= md->m_minCount - 1) )//we really are in the thick part of the horde
 		{
-			m_inHorde = TRUE;
-			m_trueHordeMember = TRUE;
+			m_inHorde = true;
+			m_trueHordeMember = true;
 		}
 		else
 		{
-			m_inHorde = FALSE;
-			m_trueHordeMember = FALSE;/// unless...
+			m_inHorde = false;
+			m_trueHordeMember = false;/// unless...
 
 			Real rubOffRadiusSq = sqr(md->m_rubOffRadius);
 			for (Object* other = iter->first(); other; other = iter->next())
@@ -287,7 +287,7 @@ UpdateSleepTime HordeUpdate::update()
 
 					if (dist <= rubOffRadiusSq )
 					{
-						m_inHorde = TRUE;
+						m_inHorde = true;
 						break;
 					}
 
@@ -326,9 +326,9 @@ UpdateSleepTime HordeUpdate::update()
 
 				if ( isInfantry )
 				{
-					if( obj->testWeaponBonusCondition( WEAPONBONUSCONDITION_NATIONALISM ) == TRUE )
+					if( obj->testWeaponBonusCondition( WEAPONBONUSCONDITION_NATIONALISM ) == true )
           {
-            if ( obj->testWeaponBonusCondition( WEAPONBONUSCONDITION_FANATICISM ) == TRUE )
+            if ( obj->testWeaponBonusCondition( WEAPONBONUSCONDITION_FANATICISM ) == true )
   						nuType = ( TERRAIN_DECAL_HORDE_WITH_FANATICISM_UPGRADE );
             else
   						nuType = ( TERRAIN_DECAL_HORDE_WITH_NATIONALISM_UPGRADE );
@@ -344,9 +344,9 @@ UpdateSleepTime HordeUpdate::update()
 					Real size = 3.5f * obj->getGeometryInfo().getMajorRadius();
 					draw->setTerrainDecalSize( size, size );
 
-					if( obj->testWeaponBonusCondition( WEAPONBONUSCONDITION_NATIONALISM ) == TRUE )
+					if( obj->testWeaponBonusCondition( WEAPONBONUSCONDITION_NATIONALISM ) == true )
           {
-            if ( obj->testWeaponBonusCondition( WEAPONBONUSCONDITION_FANATICISM ) == TRUE )
+            if ( obj->testWeaponBonusCondition( WEAPONBONUSCONDITION_FANATICISM ) == true )
   						nuType = ( TERRAIN_DECAL_HORDE_WITH_FANATICISM_UPGRADE );
             else
   						nuType = ( TERRAIN_DECAL_HORDE_WITH_NATIONALISM_UPGRADE );

@@ -112,14 +112,14 @@ public:
 	virtual ExitInterface* getUpdateExitInterface() override { return this; }
 
 	// ExitInterface
-	virtual Bool isExitBusy() const override {return FALSE;}	///< Contain style exiters are getting the ability to space out exits, so ask this before reserveDoor as a kind of no-commitment check.
+	virtual Bool isExitBusy() const override {return false;}	///< Contain style exiters are getting the ability to space out exits, so ask this before reserveDoor as a kind of no-commitment check.
 	virtual ExitDoorType reserveDoorForExit( const ThingTemplate* objType, Object *specificObject ) override;
 	virtual void exitObjectViaDoor( Object *newObj, ExitDoorType exitDoor ) override;
 	virtual void unreserveDoorForExit( ExitDoorType exitDoor ) override;
 	virtual void exitObjectByBudding( Object *newObj, Object *budHost ) override { return; }
 
 	virtual Bool getExitPosition( Coord3D& rallyPoint ) const override;
-	virtual Bool getNaturalRallyPoint( Coord3D& rallyPoint, Bool offset = TRUE ) const override;
+	virtual Bool getNaturalRallyPoint( Coord3D& rallyPoint, Bool offset = true ) const override;
 	virtual void setRallyPoint( const Coord3D *pos ) override;			///< define a "rally point" for units to move towards
 	virtual const Coord3D *getRallyPoint() const override;			///< define a "rally point" for units to move towards
 
@@ -148,7 +148,7 @@ public:
 	virtual void setHealee(Object* healee, Bool add) override;
 	virtual void killAllParkedUnits() override;
 	virtual void defectAllParkedUnits(Team* newTeam, UnsignedInt detectionTime) override;
-	virtual Bool calcBestParkingAssignment( ObjectID id, Coord3D *pos, Int *oldIndex = nullptr, Int *newIndex = nullptr ) override { return FALSE; }
+	virtual Bool calcBestParkingAssignment( ObjectID id, Coord3D *pos, Int *oldIndex = nullptr, Int *newIndex = nullptr ) override { return false; }
 	virtual const std::vector<Coord3D>* getTaxiLocations( ObjectID id ) const override { return nullptr; }
 	virtual const std::vector<Coord3D>* getCreationLocations( ObjectID id ) const override { return nullptr; }
 

@@ -56,15 +56,15 @@ TransportContainModuleData::TransportContainModuleData()
 	m_scatterNearbyOnExit = true;
 	m_orientLikeContainerOnExit = false;
 	m_keepContainerVelocityOnExit = false;
-	m_goAggressiveOnExit = FALSE;
-  m_armedRidersUpgradeWeaponSet = FALSE;
+	m_goAggressiveOnExit = false;
+  m_armedRidersUpgradeWeaponSet = false;
 	m_resetMoodCheckTimeOnExit = true;
 	m_destroyRidersWhoAreNotFreeToExit = false;
 	m_exitPitchRate = 0.0f;
 	m_initialPayload.count = 0;
 	m_healthRegen = 0.0f;
 	m_exitDelay = 0;
-	m_isDelayExitInAir = FALSE;
+	m_isDelayExitInAir = false;
 
 	//
 	// by default we say that transports can have infantry inside them, this will be totally
@@ -227,7 +227,7 @@ void TransportContain::letRidersUpgradeWeaponSet()
   if ( self == nullptr )
     return;
 
-  Bool anyRiderHasViableWeapon = FALSE;
+  Bool anyRiderHasViableWeapon = false;
 
 	const ContainedItemsList* riderList = getContainedItemsList();
 	if( riderList )
@@ -252,9 +252,9 @@ void TransportContain::letRidersUpgradeWeaponSet()
           weapon = rider->getWeaponInWeaponSlot( (WeaponSlotType)w );
           if ( weapon )
           {
-            if ( weapon->getTemplate()->isContactWeapon() == FALSE && weapon->isDamageWeapon() == TRUE ) // THIS MAY NEED TO CHECK MORE WEAPON ATTRIBUTES TO WORK BEST
+            if ( weapon->getTemplate()->isContactWeapon() == false && weapon->isDamageWeapon() == true ) // THIS MAY NEED TO CHECK MORE WEAPON ATTRIBUTES TO WORK BEST
             {
-              anyRiderHasViableWeapon = TRUE;
+              anyRiderHasViableWeapon = true;
               break;
             }
           }
@@ -442,7 +442,7 @@ void TransportContain::createPayload()
 
 	if( contain )
 	{
-		contain->enableLoadSounds( FALSE );
+		contain->enableLoadSounds( false );
 		for( int i = 0; i < count; i++ )
 		{
 			//We are creating a transport that comes with a initial payload, so add it now!
@@ -456,10 +456,10 @@ void TransportContain::createPayload()
 				DEBUG_CRASH( ( "DeliverPayload: PutInContainer %s is full, or not valid for the payload %s!", object->getName().str(), self->m_initialPayload.name.str() ) );
 			}
 		}
-		contain->enableLoadSounds( TRUE );
+		contain->enableLoadSounds( true );
 	}
 
-	m_payloadCreated = TRUE;
+	m_payloadCreated = true;
 
 }
 
@@ -469,7 +469,7 @@ UpdateSleepTime TransportContain::update()
 {
 	const TransportContainModuleData *moduleData = getTransportContainModuleData();
 
-	if (m_payloadCreated == FALSE)
+	if (m_payloadCreated == false)
 	{
 #if RETAIL_COMPATIBLE_CRC
 		createPayload();
@@ -566,7 +566,7 @@ void TransportContain::killRidersWhoAreNotFreeToExit()
 Bool TransportContain::isSpecificRiderFreeToExit(Object* specificObject)
 {
 	if( specificObject == nullptr )
-		return TRUE;	// I can, in general, exit people.
+		return true;	// I can, in general, exit people.
 
 	// This is a override, not an extend.  I will check for game legality for
 	// okaying the call to exitObjectViaDoor.
@@ -576,34 +576,34 @@ Bool TransportContain::isSpecificRiderFreeToExit(Object* specificObject)
 	// allowing people to exit...
 	const AIUpdateInterface* ai = me->getAIUpdateInterface();
 	if (ai && ai->getAiFreeToExit(specificObject) != FREE_TO_EXIT)
-		return FALSE;
+		return false;
 
 #if !RETAIL_COMPATIBLE_CRC
 	// TheSuperHackers @bugfix Stubbjax/bobtista 01/08/2026 If our container is itself contained,
 	// then we are not free to exit.
 	if (me->isContained())
 	{
-		return FALSE;
+		return false;
 	}
 #endif
 
   // I can always kick people out if I am in the air, I know what I'm doing
   if (me->isUsingAirborneLocomotor())
-   	return TRUE;
+   	return true;
 
   const Coord3D *myPosition = me->getPosition();
  	if (!specificObject->getAIUpdateInterface())
-		return FALSE;
+		return false;
 
 	const Locomotor *hisLocomotor = specificObject->getAIUpdateInterface()->getCurLocomotor();
 	if( hisLocomotor == nullptr )
-   	return FALSE;
+   	return false;
 
   // He can't get to this spot naturally, so I can't force him there.  (amphib transport)
   if (!TheAI->pathfinder()->validMovementTerrain(me->getLayer(), hisLocomotor, myPosition))
-   	return FALSE;
+   	return false;
 
-  return TRUE;
+  return true;
 }
 
 Bool TransportContain::isPassengerAllowedToFire( ObjectID id ) const
@@ -613,12 +613,12 @@ Bool TransportContain::isPassengerAllowedToFire( ObjectID id ) const
 	if( passenger != nullptr )
 	{
 		//only allow infantry, and turrets and such.  no vehicles.
-		if( passenger->isKindOf(KINDOF_INFANTRY) == FALSE )
-			return FALSE;
+		if( passenger->isKindOf(KINDOF_INFANTRY) == false )
+			return false;
 	}
 
   if ( ! getObject() )
-    return FALSE;
+    return false;
 
   // but wait! I may be riding on an Overlord
   // This code detects the case of whether the contained passenger is in a bunker riding on an overlord, inside a helix!
@@ -650,7 +650,7 @@ Bool TransportContain::isExitBusy() const	///< Contain style exiters are getting
 {
 	const TransportContainModuleData *data = getTransportContainModuleData();
 	if( data->m_isDelayExitInAir && getObject()->isAboveTerrain() )
-		return TRUE;
+		return true;
 
 	return TheGameLogic->getFrame() < m_frameExitNotBusy;
 }
@@ -670,11 +670,11 @@ void TransportContain::onCapture( Player *oldOwner, Player *newOwner )
 		{
 			//Use standard
 #if RETAIL_COMPATIBLE_CRC
-			orderAllPassengersToExit( CMD_FROM_AI, FALSE );
+			orderAllPassengersToExit( CMD_FROM_AI, false );
 #else
       // TheSuperHackers @bugfix Stubbjax 20/11/2025 Only eject passengers if the new owner is not allied with the old owner.
 			if (oldOwner->getRelationship(newOwner->getDefaultTeam()) != ALLIES)
-				orderAllPassengersToExit(CMD_FROM_AI, FALSE);
+				orderAllPassengersToExit(CMD_FROM_AI, false);
 #endif
 		}
 	}

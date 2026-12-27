@@ -58,9 +58,9 @@ TerrainType::TerrainType()
 
 	m_name.clear();
 	m_texture.clear();
-	m_blendEdgeTexture = FALSE;
+	m_blendEdgeTexture = false;
 	m_class = TERRAIN_NONE;
-	m_restrictConstruction = FALSE;
+	m_restrictConstruction = false;
 	m_next = nullptr;
 
 }

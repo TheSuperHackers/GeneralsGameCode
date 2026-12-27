@@ -104,7 +104,7 @@ void setUnignoreText( WindowLayout *layout, AsciiString nick, GPProfile id);
 void refreshIgnoreList();
 void showNotificationBox( AsciiString nick, UnicodeString message);
 void deleteNotificationBox();
-static Bool lastNotificationWasStatus = FALSE;
+static Bool lastNotificationWasStatus = false;
 static Int numOnlineInNotification = 0;
 
 class BuddyControls
@@ -131,7 +131,7 @@ BuddyControls::BuddyControls(	)
 	listboxBuddiesID = NAMEKEY_INVALID;
 	textEntryEdit = nullptr;
 	textEntryEditID = NAMEKEY_INVALID;
-	isInit = FALSE;
+	isInit = false;
 }
 // At this point I don't give a damn about how good this way is.  I'm doing it anyway.
 enum
@@ -152,7 +152,7 @@ void InitBuddyControls(Int type)
 		buddyControls.listboxChatID = NAMEKEY_INVALID;
 		buddyControls.listboxBuddies = nullptr;
 		buddyControls.listboxChat = nullptr;
-		buddyControls.isInit = FALSE;
+		buddyControls.isInit = false;
 		return;
 	}
 	switch (type) {
@@ -163,7 +163,7 @@ void InitBuddyControls(Int type)
 		buddyControls.listboxChatID = NAMEKEY_INVALID;
 		buddyControls.listboxBuddies = nullptr;
 		buddyControls.listboxChat = nullptr;
-		buddyControls.isInit = FALSE;
+		buddyControls.isInit = false;
 	break;
 	case BUDDY_WINDOW_BUDDIES:
 		buddyControls.textEntryEditID = TheNameKeyGenerator->nameToKey( "WOLBuddyOverlay.wnd:TextEntryChat" );
@@ -173,7 +173,7 @@ void InitBuddyControls(Int type)
 		buddyControls.listboxBuddies = TheWindowManager->winGetWindowFromId( nullptr,  buddyControls.listboxBuddiesID );
 		buddyControls.listboxChat = TheWindowManager->winGetWindowFromId( nullptr,  buddyControls.listboxChatID);
 		GadgetTextEntrySetText(buddyControls.textEntryEdit, UnicodeString::TheEmptyString);
-		buddyControls.isInit = TRUE;
+		buddyControls.isInit = true;
 		break;
 	case BUDDY_WINDOW_DIPLOMACY:
 		buddyControls.textEntryEditID = TheNameKeyGenerator->nameToKey( "Diplomacy.wnd:TextEntryChat" );
@@ -183,7 +183,7 @@ void InitBuddyControls(Int type)
 		buddyControls.listboxBuddies = TheWindowManager->winGetWindowFromId( nullptr,  buddyControls.listboxBuddiesID );
 		buddyControls.listboxChat = TheWindowManager->winGetWindowFromId( nullptr,  buddyControls.listboxChatID);
 		GadgetTextEntrySetText(buddyControls.textEntryEdit, UnicodeString::TheEmptyString);
-		buddyControls.isInit = TRUE;
+		buddyControls.isInit = true;
 		break;
 	case BUDDY_WINDOW_WELCOME_SCREEN:
 		break;
@@ -229,7 +229,7 @@ WindowMsgHandledType BuddyControlSystem( GameWindow *window, UnsignedInt msg,
 					rcMenu = rcLayout->getFirstWindow();
 					rcMenu->winGetLayout()->runInit();
 					rcMenu->winBringToTop();
-					rcMenu->winHide(FALSE);
+					rcMenu->winHide(false);
 
 
 					ICoord2D rcSize, rcPos;
@@ -501,7 +501,7 @@ void HandleBuddyResponses()
 				break;
 			case BuddyResponse::BUDDYRESPONSE_DISCONNECT:
 				{
-					lastNotificationWasStatus = FALSE;
+					lastNotificationWasStatus = false;
 					numOnlineInNotification = 0;
 					showNotificationBox(AsciiString::TheEmptyString, TheGameText->fetch("Buddy:MessageDisconnected"));
 				}
@@ -552,7 +552,7 @@ void HandleBuddyResponses()
 					snippet.truncateTo(11);
 					UnicodeString s;
 					s.format(TheGameText->fetch("Buddy:MessageNotification"), nick.str(), snippet.str());
-					lastNotificationWasStatus = FALSE;
+					lastNotificationWasStatus = false;
 					numOnlineInNotification = 0;
 					showNotificationBox(AsciiString::TheEmptyString, s);
 				}
@@ -573,7 +573,7 @@ void HandleBuddyResponses()
 					// TODO: put request on screen
 					updateBuddyInfo();
 					// insert status into box
-					lastNotificationWasStatus = FALSE;
+					lastNotificationWasStatus = false;
 					numOnlineInNotification = 0;
 					showNotificationBox(info.m_name, TheGameText->fetch("Buddy:AddNotification"));
 				}
@@ -582,12 +582,12 @@ void HandleBuddyResponses()
 				{
 					BuddyInfoMap *m = TheGameSpyInfo->getBuddyMap();
 					BuddyInfoMap::const_iterator bit = m->find(resp.profile);
-					Bool seenPreviously = FALSE;
+					Bool seenPreviously = false;
 					GPEnum oldStatus = GP_OFFLINE;
 					GPEnum newStatus = resp.arg.status.status;
 					if (bit != m->end())
 					{
-						seenPreviously = TRUE;
+						seenPreviously = true;
 						oldStatus = (*m)[resp.profile].m_status;
 					}
 					BuddyInfo info;
@@ -612,7 +612,7 @@ void HandleBuddyResponses()
 						AsciiString marker;
 						marker.format("Buddy:%lsNotification", info.m_statusString.str());
 
-						lastNotificationWasStatus = TRUE;
+						lastNotificationWasStatus = true;
 						if (newStatus != GP_OFFLINE)
 							++numOnlineInNotification;
 
@@ -620,7 +620,7 @@ void HandleBuddyResponses()
 					}
 					else if( newStatus == GP_RECV_GAME_INVITE && !seenPreviously)
 					{
-						lastNotificationWasStatus = TRUE;
+						lastNotificationWasStatus = true;
 						if (newStatus != GP_OFFLINE)
 							++numOnlineInNotification;
 
@@ -647,7 +647,7 @@ void showNotificationBox( AsciiString nick, UnicodeString message)
 //		return;
 	if( !noticeLayout )
 		noticeLayout = TheWindowManager->winCreateLayout( "Menus/PopupBuddyListNotification.wnd" );
-	noticeLayout->hide( FALSE );
+	noticeLayout->hide( false );
 	if (buttonNotificationID == NAMEKEY_INVALID)
 	{
 		buttonNotificationID = TheNameKeyGenerator->nameToKey("PopupBuddyListNotification.wnd:ButtonNotification");
@@ -682,7 +682,7 @@ void showNotificationBox( AsciiString nick, UnicodeString message)
 
 void deleteNotificationBox()
 {
-	lastNotificationWasStatus = FALSE;
+	lastNotificationWasStatus = false;
 	numOnlineInNotification = 0;
 	if(noticeLayout)
 	{
@@ -741,16 +741,16 @@ void WOLBuddyOverlayInit( WindowLayout *layout, void *userData )
 
 	InitBuddyControls(BUDDY_WINDOW_BUDDIES);
 
-	GadgetRadioSetSelection(radioButtonBuddies,FALSE);
-	parentBuddies->winHide(FALSE);
-	parentIgnore->winHide(TRUE);
+	GadgetRadioSetSelection(radioButtonBuddies,false);
+	parentBuddies->winHide(false);
+	parentIgnore->winHide(true);
 
 	//GadgetTextEntrySetText(textEntry, UnicodeString::TheEmptyString);
 
 	PopulateOldBuddyMessages();
 
 	// Show Menu
-	layout->hide( FALSE );
+	layout->hide( false );
 
 	// Set Keyboard to Main Parent
 	TheWindowManager->winSetFocus( parent );
@@ -768,7 +768,7 @@ void WOLBuddyOverlayShutdown( WindowLayout *layout, void *userData )
 	listboxIgnore = nullptr;
 
 	// hide menu
-	layout->hide( TRUE );
+	layout->hide( true );
 
 	// our shutdown is complete
 	//TheShell->shutdownComplete( layout );
@@ -866,7 +866,7 @@ WindowMsgHandledType WOLBuddyOverlaySystem( GameWindow *window, UnsignedInt msg,
 			{
 				// if we're givin the opportunity to take the keyboard focus we must say we want it
 				if( mData1 == TRUE )
-					*(Bool *)mData2 = TRUE;
+					*(Bool *)mData2 = true;
 
 				return MSG_HANDLED;
 			}
@@ -917,7 +917,7 @@ WindowMsgHandledType WOLBuddyOverlaySystem( GameWindow *window, UnsignedInt msg,
 					rcMenu = rcLayout->getFirstWindow();
 					rcMenu->winGetLayout()->runInit();
 					rcMenu->winBringToTop();
-					rcMenu->winHide(FALSE);
+					rcMenu->winHide(false);
 
 
 
@@ -943,13 +943,13 @@ WindowMsgHandledType WOLBuddyOverlaySystem( GameWindow *window, UnsignedInt msg,
 				}
 				else if (controlID == radioButtonBuddiesID)
 				{
-					parentBuddies->winHide(FALSE);
-					parentIgnore->winHide(TRUE);
+					parentBuddies->winHide(false);
+					parentIgnore->winHide(true);
 				}
 				else if (controlID == radioButtonIgnoreID)
 				{
-					parentBuddies->winHide(TRUE);
-					parentIgnore->winHide(FALSE);
+					parentBuddies->winHide(true);
+					parentIgnore->winHide(false);
 					refreshIgnoreList();
 				}
 				else if (controlID == buttonAddBuddyID)
@@ -1164,7 +1164,7 @@ void RequestBuddyAdd(Int profileID, AsciiString nick)
 	TheGameSpyBuddyMessageQueue->addRequest(req);
 
 	UnicodeString s;
-	Bool exists = TRUE;
+	Bool exists = true;
 	s.format(TheGameText->fetch("Buddy:InviteSent", &exists));
 	if (!exists)
 	{
@@ -1197,7 +1197,7 @@ void RequestBuddyAdd(Int profileID, AsciiString nick)
 		TheAudio->addAudioEvent( &buddyMsgAudio );
 	}
 
-	lastNotificationWasStatus = FALSE;
+	lastNotificationWasStatus = false;
 	numOnlineInNotification = 0;
 	showNotificationBox(AsciiString::TheEmptyString, s);
 }
@@ -1242,9 +1242,9 @@ WindowMsgHandledType WOLBuddyOverlayRCMenuSystem( GameWindow *window, UnsignedIn
 				Bool isBuddy = false, isRequest = false;
 				Bool isGameSpyUser = profileID > 0;
 				if (rcData->m_itemType == ITEM_BUDDY)
-					isBuddy = TRUE;
+					isBuddy = true;
 				else if (rcData->m_itemType == ITEM_REQUEST)
-					isRequest = TRUE;
+					isRequest = true;
 
 				delete rcData;
 				rcData = nullptr;

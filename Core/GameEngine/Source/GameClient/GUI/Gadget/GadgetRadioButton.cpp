@@ -188,7 +188,7 @@ WindowMsgHandledType GadgetRadioButtonInput( GameWindow *window, UnsignedInt msg
 		case GWM_LEFT_UP:
 		{
 
-			if( BitIsSet( instData->getState(), WIN_STATE_SELECTED ) == FALSE )
+			if( BitIsSet( instData->getState(), WIN_STATE_SELECTED ) == false )
 			{
 				RadioButtonData *radioData = (RadioButtonData *)window->winGetUserData();
 
@@ -208,7 +208,7 @@ WindowMsgHandledType GadgetRadioButtonInput( GameWindow *window, UnsignedInt msg
 				BitSet( instData->m_state, WIN_STATE_SELECTED );
 
 			}
-			else if( BitIsSet( instData->getState(), WIN_STATE_HILITED ) == FALSE )
+			else if( BitIsSet( instData->getState(), WIN_STATE_HILITED ) == false )
 			{
 
 				// this up click was not meant for this button
@@ -233,7 +233,7 @@ WindowMsgHandledType GadgetRadioButtonInput( GameWindow *window, UnsignedInt msg
 					if( BitIsSet( mData2, KEY_STATE_DOWN ) )
 					{
 
-						if( BitIsSet( instData->getState(), WIN_STATE_SELECTED ) == FALSE )
+						if( BitIsSet( instData->getState(), WIN_STATE_SELECTED ) == false )
 						{
 							RadioButtonData *radioData = (RadioButtonData *)window->winGetUserData();
 
@@ -324,11 +324,11 @@ WindowMsgHandledType GadgetRadioButtonSystem( GameWindow *window, UnsignedInt ms
 		case GBM_SET_SELECTION:
 		{
 
-			if( BitIsSet( instData->getState(), WIN_STATE_SELECTED ) == FALSE )
+			if( BitIsSet( instData->getState(), WIN_STATE_SELECTED ) == false )
 			{
 
 				// do we want to send a selected message?
-				if( (Bool)mData1 == TRUE )
+				if( (Bool)mData1 == true )
 				{
 
 					TheWindowManager->winSendSystemMsg( window->winGetOwner(),
@@ -390,7 +390,7 @@ WindowMsgHandledType GadgetRadioButtonSystem( GameWindow *window, UnsignedInt ms
 																					mData1,
 																					window->winGetWindowId() );
 
-			*(Bool*)mData2 = TRUE;
+			*(Bool*)mData2 = true;
 			break;
 
 		}

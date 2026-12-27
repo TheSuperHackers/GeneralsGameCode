@@ -224,9 +224,9 @@ GameTextManager::GameTextManager()
 	m_maxLabelLen(0),
 	m_stringInfo(nullptr),
 	m_stringLUT(nullptr),
-	m_initialized(FALSE),
-	m_jabberWockie(FALSE),
-	m_munkee(FALSE),
+	m_initialized(false),
+	m_jabberWockie(false),
+	m_munkee(false),
 	m_noStringList(nullptr),
 	m_useStringFile(TRUE),
 	m_failed(L"***FATAL*** String Manager failed to initialized properly")
@@ -268,11 +268,11 @@ void GameTextManager::init()
 		return;
 	}
 
-	m_initialized = TRUE;
+	m_initialized = true;
 
 	m_maxLabelLen = 0;
-	m_jabberWockie = FALSE;
-	m_munkee = 	FALSE;
+	m_jabberWockie = false;
+	m_munkee = 	false;
 
 	if ( m_useStringFile && getStringCount( realStrFile) )
 	{
@@ -304,7 +304,7 @@ void GameTextManager::init()
 
 	if ( format == STRING_FILE )
 	{
-		if( parseStringFile( realStrFile ) == FALSE )
+		if( parseStringFile( realStrFile ) == false )
 		{
 			deinit();
 			return;
@@ -366,7 +366,7 @@ void GameTextManager::deinit()
 
 	m_noStringList = nullptr;
 
-	m_initialized = FALSE;
+	m_initialized = false;
 }
 
 //============================================================================
@@ -592,7 +592,7 @@ void GameTextManager::reverseWord ( Char *file, Char *lp )
 {
 	Int first = TRUE;
 	Char f, l;
-	Bool ok = TRUE;
+	Bool ok = true;
 
 	while ( ok )
 	{
@@ -631,7 +631,7 @@ void GameTextManager::reverseWord ( Char *file, Char *lp )
 
 void GameTextManager::translateCopy( unichar *outbuf, Char *inbuf )
 {
-	Bool slash = FALSE;
+	Bool slash = false;
 
 	if ( m_jabberWockie )
 	{
@@ -698,9 +698,9 @@ void GameTextManager::translateCopy( unichar *outbuf, Char *inbuf )
 
 	while( *inbuf != '\0' )
 	{
-		if( slash == TRUE )
+		if( slash == true )
 		{
-			slash = FALSE;
+			slash = false;
 
 			switch( *inbuf )
 			{
@@ -743,7 +743,7 @@ void GameTextManager::translateCopy( unichar *outbuf, Char *inbuf )
 			*outbuf++ = *inbuf & 0x00FF;
 		}
 		else
-			slash = TRUE;
+			slash = true;
 
 		inbuf++;
 	}
@@ -756,7 +756,7 @@ void GameTextManager::translateCopy( unichar *outbuf, Char *inbuf )
 
 Bool GameTextManager::getStringCount( char *filename )
 {
-	Bool ok = TRUE;
+	Bool ok = true;
 
 	m_textCount = 0;
 
@@ -764,7 +764,7 @@ Bool GameTextManager::getStringCount( char *filename )
 
 	if ( !file.open( filename, File::READ | File::TEXT ))
 	{
-		return FALSE;
+		return false;
 	}
 
 	while(ok)
@@ -788,7 +788,7 @@ Bool GameTextManager::getStringCount( char *filename )
 
 	m_textCount += 500;
 	file.close();
-	return TRUE;
+	return true;
 }
 
 //============================================================================
@@ -798,7 +798,7 @@ Bool GameTextManager::getStringCount( char *filename )
 Bool GameTextManager::getCSFInfo ( Char *filename )
 {
 	CSFHeader header;
-	Bool ok = FALSE;
+	Bool ok = false;
 	RAMFile file;
 
 	if ( file.open( filename, File::READ | File::BINARY ) )
@@ -809,7 +809,7 @@ Bool GameTextManager::getCSFInfo ( Char *filename )
 			{
 				m_textCount = header.num_labels;
 
-				ok = TRUE;
+				ok = true;
 			}
 		}
 
@@ -829,17 +829,17 @@ Bool GameTextManager::parseCSF( Char *filename )
 	Int id;
 	Int len;
 	Int listCount = 0;
-	Bool ok = FALSE;
+	Bool ok = false;
 	CSFHeader header;
 
 	if ( !file.open( filename, File::READ | File::BINARY ) )
 	{
-		return FALSE;
+		return false;
 	}
 
 	if (  file.read ( &header, sizeof ( CSFHeader)) != sizeof ( CSFHeader) )
 	{
-		return FALSE;
+		return false;
 	}
 
 	while( file.read ( &id, sizeof (id)) == sizeof ( id) )
@@ -933,7 +933,7 @@ Bool GameTextManager::parseCSF( Char *filename )
 		listCount++;
 	}
 
-	ok = TRUE;
+	ok = true;
 
 quit:
 
@@ -950,13 +950,13 @@ quit:
 Bool GameTextManager::parseStringFile( char *filename )
 {
 	Int listCount = 0;
-	Bool ok = TRUE;
+	Bool ok = true;
 
 	RAMFile file;
 
 	if ( !file.open(  filename, File::READ | File::TEXT ) )
 	{
-		return FALSE;
+		return false;
 	}
 
 	while( ok )
@@ -991,13 +991,13 @@ Bool GameTextManager::parseStringFile( char *filename )
 			m_maxLabelLen = len;
 		}
 
-		Bool readString = FALSE;
+		Bool readString = false;
 		while( ok )
 		{
 			if (!readLine ( m_buffer, sizeof(m_buffer)-1, &file ))
 			{
 				DEBUG_ASSERTCRASH (FALSE, ("Unexpected end of string file"));
-				ok = FALSE;
+				ok = false;
 				goto quit;
 			}
 
@@ -1024,7 +1024,7 @@ Bool GameTextManager::parseStringFile( char *filename )
 
 					m_stringInfo[listCount].text = m_tbuffer ;
 					m_stringInfo[listCount].speech = m_buffer3;
-					readString = TRUE;
+					readString = true;
 				}
 			}
 			else if ( stricmp ( m_buffer, "END" ) == 0 )
@@ -1099,11 +1099,11 @@ const unichar * GameTextManager::fetch( const Char *label )
 
 Bool	GameTextManager::readLine( char *buffer, Int max, File *file )
 {
-	Bool ok = FALSE;
+	Bool ok = false;
 
 	while ( max && file->read( buffer, 1 ) == 1 )
 	{
-		ok = TRUE;
+		ok = true;
 
 		if ( *buffer == '\n' )
 		{

@@ -251,22 +251,22 @@ Object* CommandButtonHuntUpdate::scanClosestTarget()
 	// only consider enemies (unless it's convert to carbomb).
 	PartitionFilterRelationship::RelationshipAllowTypes relationship = PartitionFilterRelationship::ALLOW_ENEMIES;
 
-	Bool isEnter = FALSE;
+	Bool isEnter = false;
 	switch( m_commandButton->getCommandType() )
 	{
 		case GUICOMMANDMODE_CONVERT_TO_CARBOMB:
 			relationship = PartitionFilterRelationship::ALLOW_NEUTRAL; //Only neutrals.
-			isEnter = TRUE;
+			isEnter = true;
 			break;
 		case GUICOMMANDMODE_HIJACK_VEHICLE:
 		case GUICOMMANDMODE_SABOTAGE_BUILDING:
-			isEnter = TRUE;
+			isEnter = true;
 			break;
 	}
 
 	PartitionFilterSameMapStatus filterMapStatus(getObject());
 	PartitionFilterRelationship	filterTeam(me, relationship );
-	PartitionFilterStealthedAndUndetected filterStealthed( me, FALSE );
+	PartitionFilterStealthedAndUndetected filterStealthed( me, false );
 
 	PartitionFilter *filters[5];
 	filters[0] = &aliveFilter;
@@ -275,9 +275,9 @@ Object* CommandButtonHuntUpdate::scanClosestTarget()
 	filters[3] = &filterTeam;
 	filters[4] = nullptr;
 
-	Bool isBlackLotusVehicleHack = FALSE;
-	Bool isCaptureBuilding = FALSE;
-	Bool isPlaceExplosive = FALSE;
+	Bool isBlackLotusVehicleHack = false;
+	Bool isCaptureBuilding = false;
+	Bool isPlaceExplosive = false;
  	const SpecialPowerTemplate *spTemplate = m_commandButton->getSpecialPowerTemplate();
 	if( !isEnter )
 	{
@@ -365,7 +365,7 @@ Object* CommandButtonHuntUpdate::scanClosestTarget()
 	}
 	else if( isEnter )
 	{
-		Bool valid = FALSE;
+		Bool valid = false;
 		for( Object *other = iter->first(); other; other = iter->next() )
 		{
 			switch( m_commandButton->getCommandType() )
@@ -429,7 +429,7 @@ void CommandButtonHuntUpdate::xfer( Xfer *xfer )
 		m_commandButton = nullptr;
 
 		// find command button pointer if name is present
-		if( m_commandButtonName.isEmpty() == FALSE )
+		if( m_commandButtonName.isEmpty() == false )
 		{
 			Object *us = getObject();
 			const CommandSet *commandSet = TheControlBar->findCommandSet( us->getCommandSetString() );

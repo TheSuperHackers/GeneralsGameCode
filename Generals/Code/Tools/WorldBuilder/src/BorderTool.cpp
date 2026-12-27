@@ -47,7 +47,7 @@ void BorderTool::setCursor()
 void BorderTool::activate()
 {
 	CMainFrame::GetMainFrame()->showOptionsDialog(IDD_NO_OPTIONS);
-	DrawObject::setDoBoundaryFeedback(TRUE);
+	DrawObject::setDoBoundaryFeedback(true);
 }
 
 void BorderTool::deactivate()

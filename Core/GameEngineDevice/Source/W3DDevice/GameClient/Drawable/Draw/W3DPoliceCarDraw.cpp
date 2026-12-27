@@ -55,7 +55,7 @@ W3DDynamicLight *W3DPoliceCarDraw::createDynamicLight()
 	if( light )
 	{
 
-		light->setEnabled( TRUE );
+		light->setEnabled( true );
 		light->Set_Ambient( Vector3( 0.0f, 0.0f, 0.0f ) );
 		// Use all ambient, and no diffuse.  This produces a circle of light on
 		// even and uneven ground.  Diffuse lighting shows up ground unevenness, which looks

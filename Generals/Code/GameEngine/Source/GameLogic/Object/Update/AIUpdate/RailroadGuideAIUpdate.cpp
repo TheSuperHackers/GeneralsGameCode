@@ -83,7 +83,7 @@ RailroadBehaviorModuleData::RailroadBehaviorModuleData()
 	m_pathPrefixName.clear();
 	m_CrashFXTemplateName.clear();
 
-	m_isLocomotive = FALSE;
+	m_isLocomotive = false;
 	m_runningGarrisonSpeedMax = 1.0f;
 	m_killSpeedMin = 1.0f;
 	m_speedMax = 4;
@@ -145,16 +145,16 @@ RailroadBehavior::RailroadBehavior( Thing *thing, const ModuleData *moduleData )
 
 	m_anchorWaypointID = INVALID_WAYPOINT_ID;
 
-	m_carriagesCreated = FALSE;
-	m_hasEverBeenHitched = FALSE;
-	m_trackDataLoaded = FALSE;
-	m_waitingInWings = TRUE;
-	m_endOfLine = FALSE;
+	m_carriagesCreated = false;
+	m_hasEverBeenHitched = false;
+	m_trackDataLoaded = false;
+	m_waitingInWings = true;
+	m_endOfLine = false;
 	m_isLocomotive = modData->m_isLocomotive;
 	m_isLeadCarriage = m_isLocomotive;  // for now, I am the lead, only if I am the locomotive
 	m_wantsToBeLeadCarriage = FALSE;
-	m_disembark = FALSE;
-	m_inTunnel = FALSE;
+	m_disembark = false;
+	m_inTunnel = false;
 
 
 	m_conductorState = m_isLocomotive ? ACCELERATE : COAST;
@@ -186,20 +186,20 @@ RailroadBehavior::~RailroadBehavior()
 Bool RailroadBehavior::isRailroad() const
 {
 	if ( ! m_track )
-		return FALSE;// I haven't even started yet!
+		return false;// I haven't even started yet!
 
 	if (m_waitingInWings)
-		return FALSE;
+		return false;
 	if (m_endOfLine)
-		return FALSE;
+		return false;
 	if (m_isLeadCarriage)
-		return TRUE;
+		return true;
 	if (m_trailerID==INVALID_ID)
-		return TRUE;
+		return true;
 
 	//Explanation: I return that I am a railroad only if I am at one of the ends, otherwise I refuse to cooperate
 
-	return FALSE;
+	return false;
 }
 
 
@@ -344,7 +344,7 @@ void RailroadBehavior::onCollide( Object *other, const Coord3D *loc, const Coord
 		ContainModuleInterface * contain = obj->getContain();
 		if ( contain )
 		{
-			if (contain->isValidContainerFor( other, FALSE ))
+			if (contain->isValidContainerFor( other, false ))
 			{
 				return; // let them out
 			}
@@ -405,9 +405,9 @@ void RailroadBehavior::onCollide( Object *other, const Coord3D *loc, const Coord
 
 
 
-	theirPhys->setAllowToFall( TRUE );
-	theirPhys->setAllowBouncing( TRUE );
-	theirPhys->setAllowAirborneFriction( TRUE );
+	theirPhys->setAllowToFall( true );
+	theirPhys->setAllowBouncing( true );
+	theirPhys->setAllowAirborneFriction( true );
 
 
 	const Coord3D up = {0,0,1};
@@ -435,7 +435,7 @@ void RailroadBehavior::playImpactSound(Object *victim, const Coord3D *impactPosi
 	//AudioEventRTS *pImpact = &impact;
 	PhysicsBehavior *theirPhys = victim->getPhysics();
 
-	Bool hasBounceSound = FALSE;
+	Bool hasBounceSound = false;
 
 	if ( theirPhys )
 	{
@@ -443,7 +443,7 @@ void RailroadBehavior::playImpactSound(Object *victim, const Coord3D *impactPosi
 		if (bsound)
 		{
 			impact = *bsound;//copy theirs
-			hasBounceSound = TRUE;
+			hasBounceSound = true;
 		}
 	}
 
@@ -577,12 +577,12 @@ void RailroadBehavior::loadTrackData()
 	{
 		trackPoint.m_distanceFromPrev = 0;
 		trackPoint.m_distanceFromFirst = 0;
-		trackPoint.m_isFirstPoint = TRUE;
-		trackPoint.m_isLastPoint = FALSE;
+		trackPoint.m_isFirstPoint = true;
+		trackPoint.m_isLastPoint = false;
 		trackPoint.m_isTunnelOrBridge = scanner->getName().endsWith("Tunnel");
 		trackPoint.m_isStation = scanner->getName().endsWith("Station");
 		trackPoint.m_isDisembark = scanner->getName().endsWith("Disembark");
-		trackPoint.m_isPingPong = FALSE;
+		trackPoint.m_isPingPong = false;
 		trackPoint.m_position.set( *scanner->getLocation() );
 		trackPoint.m_handle = scanner->getID();
 		track->push_back( trackPoint );
@@ -611,7 +611,7 @@ void RailroadBehavior::loadTrackData()
 
 				trackPoint.m_distanceFromPrev = distFromTo;
 				trackPoint.m_distanceFromFirst = m_track->m_length;
-				trackPoint.m_isFirstPoint = FALSE;
+				trackPoint.m_isFirstPoint = false;
 				trackPoint.m_isLastPoint = anotherWaypoint->getLink( 0 ) == nullptr;
 				trackPoint.m_isTunnelOrBridge = anotherWaypoint->getName().endsWith("Tunnel");
 				trackPoint.m_isStation = anotherWaypoint->getName().endsWith("Station");
@@ -632,7 +632,7 @@ void RailroadBehavior::loadTrackData()
 
 		if ( scanner == anchorWaypoint )
 		{
-			m_track->m_isLooping = TRUE;
+			m_track->m_isLooping = true;
 			break; // it must be a looping track. Cool.
 		}
 	}
@@ -648,7 +648,7 @@ UpdateSleepTime RailroadBehavior::update()
 
 
 	// load the waypoint data if not loaded
-	if( m_trackDataLoaded == FALSE && m_isLocomotive )
+	if( m_trackDataLoaded == false && m_isLocomotive )
 	{
 
 		loadTrackData();
@@ -656,7 +656,7 @@ UpdateSleepTime RailroadBehavior::update()
 		if ( m_track )
 		  createCarriages();
 
-		m_trackDataLoaded = TRUE;
+		m_trackDataLoaded = true;
 	}
 
 
@@ -688,7 +688,7 @@ UpdateSleepTime RailroadBehavior::update()
 				if ( m_disembark )
 				{
 					disembark();
-					m_disembark = FALSE;
+					m_disembark = false;
 				}
 			}
 		}
@@ -733,7 +733,7 @@ UpdateSleepTime RailroadBehavior::update()
 
 	if ( m_wantsToBeLeadCarriage > FRAMES_UNPULLED_LONG_ENOUGH_TO_UNHITCH )//if this flag survived until now, I have lost my puller
 	{
-		m_isLeadCarriage = TRUE;
+		m_isLeadCarriage = true;
 	}
 
 	if ( m_isLeadCarriage )
@@ -873,26 +873,26 @@ public:
 
 		// must exist!
 		if ( m_obj == nullptr || objOther == nullptr)
-			return FALSE;
+			return false;
 
 		//must not be me!
 		if (m_obj == objOther)
-			return FALSE;
+			return false;
 		// must have railroady goodness
 		static NameKeyType key_rb = NAMEKEY("RailroadBehavior");
 		RailroadBehavior *rb = (RailroadBehavior*)objOther->findUpdateModule(key_rb);
 		if( ! rb )
-			return FALSE;
+			return false;
 
 		if ( rb->hasEverBeenHitched() )// two of us can't pull you
-			return FALSE;
+			return false;
 
 		// must be our ally (well, maybe)
 		if (m_obj->getRelationship(objOther) != ALLIES)
-			return FALSE;
+			return false;
 
 		// guess it's carriage-worthy!
-		return TRUE;
+		return true;
 	}
 };
 
@@ -983,7 +983,7 @@ void RailroadBehavior::createCarriages()
 			}
 		}
 
-	m_carriagesCreated = TRUE;
+	m_carriagesCreated = true;
 
 }
 
@@ -1007,7 +1007,7 @@ void RailroadBehavior::hitchNewCarriagebyTemplate( ObjectID locoID, const Templa
 	m_track = track;				//ALWAYS INCREFERENCE WHENEVER YOU INHERIT THIS POINTER
 	m_track->incReference();//ALWAYS INCREFERENCE WHENEVER YOU INHERIT THIS POINTER
 
-	m_hasEverBeenHitched = TRUE;// so no other trains try to hitch me onto them
+	m_hasEverBeenHitched = true;// so no other trains try to hitch me onto them
 
 
 	//Okay that's me, now for the next guy
@@ -1065,7 +1065,7 @@ void RailroadBehavior::hitchNewCarriagebyProximity( ObjectID locoID, TrainTrack 
 	m_track = track;				//ALWAYS INCREFERENCE WHENEVER YOU INHERIT THIS POINTER
 	m_track->incReference();//ALWAYS INCREFERENCE WHENEVER YOU INHERIT THIS POINTER
 
-	m_hasEverBeenHitched = TRUE;// so no other trains try to hitch me onto them
+	m_hasEverBeenHitched = true;// so no other trains try to hitch me onto them
 
 
 	//Okay that's me, now for the next guy
@@ -1244,7 +1244,7 @@ void RailroadBehavior::updatePositionTrackDistance( PullInfo *pullerInfo, PullIn
 	Coord3D carPosition;
 	FindPosByPathDistance( &carPosition,
 													myInfo->trackDistance,
-													m_track->m_length, TRUE);
+													m_track->m_length, true);
 
 
 	Coord3D turnPos = *obj->getPosition();
@@ -1332,7 +1332,7 @@ void RailroadBehavior::FindPosByPathDistance( Coord3D *pos, const Real dist, con
 	if ( ! m_track )
 		return;
 
-	m_waitingInWings = FALSE;
+	m_waitingInWings = false;
 
 	Real actualDistance = dist;// WRAP TO NORMALIZE
 
@@ -1353,12 +1353,12 @@ void RailroadBehavior::FindPosByPathDistance( Coord3D *pos, const Real dist, con
 		if ( dist < 0 )
 		{
 			actualDistance = 0;
-			m_waitingInWings = TRUE;
+			m_waitingInWings = true;
 		}
 		else if ( dist >= length )
 		{
 			actualDistance = length;
-			m_endOfLine = TRUE;
+			m_endOfLine = true;
 		}
 
 		actualDistance = std::max(0.0f, std::min(dist, length)); // CLAMP TO NORMALIZE
@@ -1407,20 +1407,20 @@ void RailroadBehavior::FindPosByPathDistance( Coord3D *pos, const Real dist, con
 							if ( thisPoint->m_isStation )
 							{
 								m_conductorState = APPLY_BRAKES;
-								m_disembark = FALSE;
+								m_disembark = false;
 								TheAudio->removeAudioEvent(m_runningSound.getPlayingHandle());
 							}
 							else if ( thisPoint->m_isDisembark )
 							{
 								m_conductorState = APPLY_BRAKES;
-								m_disembark = TRUE;
+								m_disembark = true;
 								TheAudio->removeAudioEvent(m_runningSound.getPlayingHandle());
 							}
 							else if ( thisPoint->m_isPingPong && conductorPullInfo.m_mostRecentSpecialPointHandle != handleFound )
 							{
 								conductorPullInfo.m_mostRecentSpecialPointHandle = handleFound;
 								m_conductorState = APPLY_BRAKES;
-								m_disembark = FALSE;
+								m_disembark = false;
 								TheAudio->removeAudioEvent(m_runningSound.getPlayingHandle());
 								conductorPullInfo.m_direction = -conductorPullInfo.m_direction;
 							}
@@ -1578,7 +1578,7 @@ void RailroadBehavior::loadPostProcess()
 	PhysicsBehavior::loadPostProcess();
 
 	//Bool m_trackDataLoaded; ///< have I TRIED to load track data, yet? I only try once!
-	m_trackDataLoaded = FALSE;
+	m_trackDataLoaded = false;
 
 
 

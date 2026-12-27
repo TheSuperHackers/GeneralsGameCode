@@ -71,9 +71,9 @@ public:
 
 	virtual OpenContain *asOpenContain() override { return this; }  ///< treat as open container
 	virtual Bool isHealContain() const override { return false; } ///< true when container only contains units while healing (not a transport!)
-	virtual Bool isTunnelContain() const override { return FALSE; }
+	virtual Bool isTunnelContain() const override { return false; }
 	virtual Bool isImmuneToClearBuildingAttacks() const override { return true; }
-  virtual Bool isSpecialOverlordStyleContainer() const override {return TRUE;}
+  virtual Bool isSpecialOverlordStyleContainer() const override {return true;}
 
 	virtual void onDie( const DamageInfo *damageInfo ) override;  ///< the die callback
 	virtual void onDelete() override;	///< Last possible moment cleanup
@@ -92,7 +92,7 @@ public:
 	virtual Bool isValidContainerFor(const Object* obj, Bool checkCapacity) const override;
 	virtual void addToContain( Object *obj ) override;				///< add 'obj' to contain list
 	virtual void addToContainList( Object *obj ) override;		///< The part of AddToContain that inheritors can override (Can't do whole thing because of all the private stuff involved)
-	virtual void removeFromContain( Object *obj, Bool exposeStealthUnits = FALSE ) override;	///< remove 'obj' from contain list
+	virtual void removeFromContain( Object *obj, Bool exposeStealthUnits = false ) override;	///< remove 'obj' from contain list
 	//virtual void removeAllContained( Bool exposeStealthUnits = FALSE );				///< remove all objects on contain list
 	virtual Bool isEnclosingContainerFor( const Object *obj ) const override;	///< Does this type of Contain Visibly enclose its contents?
 	virtual Bool isPassengerAllowedToFire(  ObjectID id = INVALID_ID  ) const override;	///< Hey, can I shoot out of this container?
@@ -108,11 +108,11 @@ public:
 
 	virtual Bool getContainerPipsToShow(Int& numTotal, Int& numFull) override
   {
-    if ( getHelixContainModuleData()->m_drawPips == FALSE )
+    if ( getHelixContainModuleData()->m_drawPips == false )
     {
       numTotal = 0;
       numFull = 0;
-      return FALSE;
+      return false;
     }
 
     return ContainModuleInterface::getContainerPipsToShow( numTotal, numFull );

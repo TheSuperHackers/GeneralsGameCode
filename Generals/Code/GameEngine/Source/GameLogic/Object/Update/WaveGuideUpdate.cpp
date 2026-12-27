@@ -121,7 +121,7 @@ WaveGuideUpdate::WaveGuideUpdate( Thing *thing, const ModuleData *moduleData )
 //waveGuide->setDisabled();
 	m_needDisable = true;
 	m_activeFrame = 0;
-	m_initialized = FALSE;
+	m_initialized = false;
 	m_shapePointCount = 0;
 	m_splashSoundFrame = 0;
 	m_finalDestination.zero();
@@ -177,7 +177,7 @@ Bool WaveGuideUpdate::startMoving()
 			{
 
 				DEBUG_CRASH(( "WaveGuideUpdate::startMoving - The waypoint path cannot have multiple link choices at any node" ));
-				return FALSE;
+				return false;
 
 			}
 
@@ -195,7 +195,7 @@ Bool WaveGuideUpdate::startMoving()
 		{
 
 			DEBUG_CRASH(( "WaveGuideUpdate:startMoving - There must be a linked waypoint path to follow" ));
-			return FALSE;
+			return false;
 
 		}
 
@@ -235,7 +235,7 @@ Bool WaveGuideUpdate::startMoving()
 
 	}
 
-	return TRUE;  // all is well
+	return true;  // all is well
 
 }
 
@@ -246,8 +246,8 @@ Bool WaveGuideUpdate::initWaveGuide()
 {
 
 	// start the waveguide movement
-	if( startMoving() == FALSE )
-		return FALSE;  // don't begin moving
+	if( startMoving() == false )
+		return false;  // don't begin moving
 
 	// compute the wave shape points
 	computeWaveShapePoints();
@@ -301,7 +301,7 @@ Bool WaveGuideUpdate::initWaveGuide()
 
 	}
 
-	return TRUE;  // all is well
+	return true;  // all is well
 
 }
 
@@ -483,7 +483,7 @@ void WaveGuideUpdate::doShoreEffects()
 	static const ParticleSystemTemplate *right = TheParticleSystemManager->findTemplate( "WaveSplashRight01" );
 	ParticleSystem *particleSystem;
 	Real terrainZ;
-	Bool underWater = TRUE;
+	Bool underWater = true;
 	Coord3D *point;
 	for( i = 0; i < m_shapePointCount; i++ )
 	{
@@ -502,7 +502,7 @@ void WaveGuideUpdate::doShoreEffects()
 			// if we were previously 'under' we are not any longer, this is a shore
 			// note that we're ignoring the first point i = 0
 			//
-			if( underWater == TRUE && i != 0 )
+			if( underWater == true && i != 0 )
 			{
 				Coord3D *prevPoint = &effectPoints[ i - 1 ];  // the prev point is actually on the water so we'll use it
 
@@ -513,7 +513,7 @@ void WaveGuideUpdate::doShoreEffects()
 			}
 
 			// we are now 'above'
-			underWater = FALSE;
+			underWater = false;
 
 		}
 		else
@@ -523,7 +523,7 @@ void WaveGuideUpdate::doShoreEffects()
 			// if we were previously 'above' we are not any longer, this is a shore
 			// note that we're ignoring the first point i = 0
 			//
-			if( underWater == FALSE && i != 0 )
+			if( underWater == false && i != 0 )
 			{
 
 				particleSystem = TheParticleSystemManager->createParticleSystem( left );
@@ -533,7 +533,7 @@ void WaveGuideUpdate::doShoreEffects()
 			}
 
 			// we are now 'under'
-			underWater = TRUE;
+			underWater = true;
 
 		}
 
@@ -588,7 +588,7 @@ void WaveGuideUpdate::doDamage()
 			// bridges are an exception as their object is raised above the ground, but we'll
 			// say the water is destroying the foundation of it
 			//
-			if( objPos->z > modData->m_preferredHeight && obj->isKindOf( KINDOF_BRIDGE ) == FALSE )
+			if( objPos->z > modData->m_preferredHeight && obj->isKindOf( KINDOF_BRIDGE ) == false )
 				continue;
 
 			// get the vector from us to the object
@@ -666,7 +666,7 @@ void WaveGuideUpdate::doDamage()
 					{
 
 						draw->setModelConditionState( MODELCONDITION_FLOODED );
-						draw->setShadowsEnabled( FALSE );
+						draw->setShadowsEnabled( false );
 
 					}
 
@@ -783,11 +783,11 @@ UpdateSleepTime WaveGuideUpdate::update()
 //	const Coord3D *waveGuidePos = waveGuide->getPosition();
 
 	// when we become enabled we will start particle effects for our wave
-	if( m_initialized == FALSE )
+	if( m_initialized == false )
 	{
 
 		// start the effects we need
-		if( initWaveGuide() == FALSE )
+		if( initWaveGuide() == false )
 		{
 
 			// initialization failed, destroy object and get out of here
@@ -797,7 +797,7 @@ UpdateSleepTime WaveGuideUpdate::update()
 		}
 
 		// we are now in motion
-		m_initialized = TRUE;
+		m_initialized = true;
 
 	}
 

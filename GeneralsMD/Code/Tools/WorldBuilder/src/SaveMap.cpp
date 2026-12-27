@@ -63,12 +63,12 @@ END_MESSAGE_MAP()
 
 void SaveMap::OnSystemMaps()
 {
-	populateMapListbox( TRUE );
+	populateMapListbox( true );
 }
 
 void SaveMap::OnUserMaps()
 {
-	populateMapListbox( FALSE );
+	populateMapListbox( false );
 }
 
 void SaveMap::OnOK()

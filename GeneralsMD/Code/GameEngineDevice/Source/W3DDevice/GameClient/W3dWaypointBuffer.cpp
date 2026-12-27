@@ -264,7 +264,7 @@ void W3DWaypointBuffer::drawWaypoints(RenderInfoClass &rinfo)
 				          Int gpIdx = ai ? ai->friend_getCurrentGoalPathIndex() : 0;
                   if( ai )
                   {
-                    Bool lineExists = FALSE;
+                    Bool lineExists = false;
 
 					          const Coord3D *pos = enemy->getPosition();
 					          points[ numPoints++ ].Set( Vector3( pos->x, pos->y, pos->z ) );
@@ -286,7 +286,7 @@ void W3DWaypointBuffer::drawWaypoints(RenderInfoClass &rinfo)
 
 							            m_waypointNodeRobj->Set_Position(Vector3(waypoint->x,waypoint->y,waypoint->z));
 							            WW3D::Render(*m_waypointNodeRobj,localRinfo);
-                          lineExists = TRUE;
+                          lineExists = true;
 						            }
 					            }
                     }
@@ -298,7 +298,7 @@ void W3DWaypointBuffer::drawWaypoints(RenderInfoClass &rinfo)
 								        points[ numPoints++ ].Set( Vector3( destinationPoint->x, destinationPoint->y, destinationPoint->z ) );
 							          m_waypointNodeRobj->Set_Position(Vector3(destinationPoint->x,destinationPoint->y,destinationPoint->z));
 							          WW3D::Render(*m_waypointNodeRobj,localRinfo);
-                        lineExists = TRUE;
+                        lineExists = true;
                       }
                     }
 
@@ -340,9 +340,9 @@ void W3DWaypointBuffer::drawWaypoints(RenderInfoClass &rinfo)
 					points[ numPoints ].Set( Vector3( exitPoint.x, exitPoint.y, exitPoint.z ) );
 					numPoints++;
 
-					Bool boxWrap = TRUE;
+					Bool boxWrap = true;
 					Coord3D naturalRallyPoint;
-					if (exitInterface->getNaturalRallyPoint(naturalRallyPoint, FALSE))//FALSE means "without the extra offset"
+					if (exitInterface->getNaturalRallyPoint(naturalRallyPoint, false))//FALSE means "without the extra offset"
 					{
 						if( !naturalRallyPoint.equals( exitPoint ) )
 						{
@@ -352,7 +352,7 @@ void W3DWaypointBuffer::drawWaypoints(RenderInfoClass &rinfo)
 						else
 						{
 							//Helipad rally point -- so don't use box wrapping.
-							boxWrap = FALSE;
+							boxWrap = false;
 						}
 					}
 					else

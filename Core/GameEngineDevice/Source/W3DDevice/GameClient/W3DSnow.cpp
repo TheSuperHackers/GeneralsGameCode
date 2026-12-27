@@ -75,7 +75,7 @@ Bool W3DSnowManager::ReAcquireResources()
 	ReleaseResources();
 
 	if (!TheWeatherSetting->m_snowEnabled)
-		return TRUE;	//no need for resources if snow is disabled.
+		return true;	//no need for resources if snow is disabled.
 
 	if (TheWeatherSetting->m_usePointSprites && Renderer::Supports_Point_Sprites())
 	{
@@ -95,7 +95,7 @@ Bool W3DSnowManager::ReAcquireResources()
 				D3DPOOL_DEFAULT,
 				&m_VertexBufferD3D
 			)))
-				return FALSE;
+				return false;
 		}
 	}
 	else
@@ -136,7 +136,7 @@ Bool W3DSnowManager::ReAcquireResources()
 	m_dwDiscard = SNOW_BUFFER_SIZE;
 	m_dwFlush = SNOW_BATCH_SIZE;
 
-	return TRUE;
+	return true;
 }
 
 void W3DSnowManager::updateIniSettings()
@@ -358,7 +358,7 @@ void W3DSnowManager::render(RenderInfoClass &rinfo)
 	//so much tighter fitting volume than what's actually visible.  This will cull
 	//particles falling under the ground.
 
- 	TheTerrainRenderObject->getMaximumVisibleBox(frustum, &bbox, TRUE);
+ 	TheTerrainRenderObject->getMaximumVisibleBox(frustum, &bbox, true);
 
 	//Particles move outside the visible box as a result of local sine movement
 	//so adjust bounding box to include them.

@@ -195,7 +195,7 @@ void TerrainTracksRenderObjClass::addCapEdgeToTrack(Real x, Real y)
 	{
 		//if we only have one edge, then it must be the current anchor edge.
 		//since achnors are caps, there is not point in adding another.
-		m_haveCap=TRUE;
+		m_haveCap=true;
 		m_haveAnchor=false;	//recreate a new anchor when track resumes.
 		return;
 	}
@@ -230,7 +230,7 @@ void TerrainTracksRenderObjClass::addCapEdgeToTrack(Real x, Real y)
 		if (lastAddedEdge < 0)
 			lastAddedEdge = maxEdgeCount-1;
 		m_edges[lastAddedEdge].alpha=0.0f;	//force the last added edge to transparent.
-		m_haveCap=TRUE;
+		m_haveCap=true;
 		m_haveAnchor=false;	//recreate a new anchor when track resumes.
 		return;
 	}
@@ -295,7 +295,7 @@ void TerrainTracksRenderObjClass::addCapEdgeToTrack(Real x, Real y)
 	m_activeEdgeCount++;
 	m_totalEdgesAdded++;
 	m_topIndex++;	//make space for new edge
-	m_haveCap=TRUE;
+	m_haveCap=true;
 	m_haveAnchor=false;
 }
 

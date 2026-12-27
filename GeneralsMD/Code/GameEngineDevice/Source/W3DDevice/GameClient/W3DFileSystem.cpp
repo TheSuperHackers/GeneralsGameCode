@@ -74,7 +74,7 @@ GameFileClass::GameFileClass( char const *filename )
 {
 
 	m_theFile = nullptr;
-	m_fileExists = FALSE;
+	m_fileExists = false;
 	m_filePath[0] = 0;
 	m_filename[0] = 0;
 
@@ -88,7 +88,7 @@ GameFileClass::GameFileClass( char const *filename )
 GameFileClass::GameFileClass()
 {
 
-	m_fileExists = FALSE;
+	m_fileExists = false;
 	m_theFile = nullptr;
 	m_filePath[ 0 ] = 0;
 	m_filename[ 0 ] = 0;
@@ -191,7 +191,7 @@ char const * GameFileClass::Set_Name( char const *filename )
 
 
 	// Now try the main lookup of hitting local files and big files
-	if( m_fileExists == FALSE )
+	if( m_fileExists == false )
 	{
 		// all .w3d files are in W3D_DIR_PATH, all .tga files are in TGA_DIR_PATH
 		if( fileType == FILE_TYPE_W3D )
@@ -221,7 +221,7 @@ char const * GameFileClass::Set_Name( char const *filename )
 
 	// maintain legacy compatibility directories for now
 	#ifdef MAINTAIN_LEGACY_FILES
-	if( m_fileExists == FALSE )
+	if( m_fileExists == false )
 	{
 
 		if( fileType == FILE_TYPE_W3D )
@@ -251,7 +251,7 @@ char const * GameFileClass::Set_Name( char const *filename )
 
 	// if file is still not found, try the test art folders
 	#ifdef LOAD_TEST_ASSETS
-	if( m_fileExists == FALSE )
+	if( m_fileExists == false )
 	{
 
 		if( fileType == FILE_TYPE_W3D )
@@ -278,7 +278,7 @@ char const * GameFileClass::Set_Name( char const *filename )
 	#endif
 
 	// We allow the user to load their own images for various assets (like the control bar)
-	if( m_fileExists == FALSE  && TheGlobalData)
+	if( m_fileExists == false  && TheGlobalData)
 	{
 		if( fileType == FILE_TYPE_W3D )
 		{
@@ -300,7 +300,7 @@ char const * GameFileClass::Set_Name( char const *filename )
 
 
 	// We need to be able to temporarily copy over the map preview for whichever directory it came from
-	if( m_fileExists == FALSE  && TheGlobalData)
+	if( m_fileExists == false  && TheGlobalData)
 	{
 		if( fileType == FILE_TYPE_TGA ) // just TGA, since we don't do dds previews
 		{

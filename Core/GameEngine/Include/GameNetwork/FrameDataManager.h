@@ -47,7 +47,7 @@ public:
 	UnsignedInt getFrameCommandCount(UnsignedInt frame);
 	void zeroFrames(UnsignedInt startingFrame, UnsignedInt numFrames);
 	void destroyGameMessages();
-	void resetFrame(UnsignedInt frame, Bool isAdvancing = TRUE);
+	void resetFrame(UnsignedInt frame, Bool isAdvancing = true);
 	void setQuitFrame(UnsignedInt frame);
 	UnsignedInt getQuitFrame();
 	Bool getIsQuitting();

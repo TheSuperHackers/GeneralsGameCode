@@ -151,7 +151,7 @@ File * StdLocalFileSystem::openFile(const Char *filename, Int access, size_t buf
 
 	StdLocalFile *file = newInstance( StdLocalFile );
 
-	if (file->open(path.string().c_str(), access, bufferSize) == FALSE) {
+	if (file->open(path.string().c_str(), access, bufferSize) == false) {
 		deleteInstance(file);
 		file = nullptr;
 	} else {
@@ -197,7 +197,7 @@ Bool StdLocalFileSystem::doesFileExist(const Char *filename) const
 {
 	std::filesystem::path path = fixFilenameFromWindowsPath(filename, 0);
 	if(path.empty()) {
-		return FALSE;
+		return false;
 	}
 
 	std::error_code ec;
@@ -272,20 +272,20 @@ Bool StdLocalFileSystem::getFileInfo(const AsciiString& filename, FileInfo *file
 	std::filesystem::path path = fixFilenameFromWindowsPath(filename.str(), 0);
 
 	if (path.empty()) {
-		return FALSE;
+		return false;
 	}
 
 	std::error_code ec;
 	auto file_size = std::filesystem::file_size(path, ec);
 	if (ec)
 	{
-		return FALSE;
+		return false;
 	}
 
 	auto write_time = std::filesystem::last_write_time(path, ec);
 	if (ec)
 	{
-		return FALSE;
+		return false;
 	}
 
 	// TODO: fix this to be win compatible (time since 1601)
@@ -295,12 +295,12 @@ Bool StdLocalFileSystem::getFileInfo(const AsciiString& filename, FileInfo *file
 	fileInfo->timestampHigh = time >> 32;
 	fileInfo->timestampLow = time & UINT32_MAX;
 
-	return TRUE;
+	return true;
 }
 
 Bool StdLocalFileSystem::createDirectory(AsciiString directory)
 {
-	bool result = FALSE;
+	bool result = false;
 
 	std::string fixedDirectory(directory.str());
 
@@ -316,7 +316,7 @@ Bool StdLocalFileSystem::createDirectory(AsciiString directory)
 		std::error_code ec;
 		result = std::filesystem::create_directory(path, ec);
 		if (ec) {
-			result = FALSE;
+			result = false;
 		}
 	}
 	return result;

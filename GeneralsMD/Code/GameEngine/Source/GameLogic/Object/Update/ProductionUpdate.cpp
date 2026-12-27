@@ -197,7 +197,7 @@ ProductionUpdate::ProductionUpdate( Thing *thing, const ModuleData* moduleData )
 	m_constructionCompleteFrame = 0;
 	m_clearFlags.clear();
 	m_setFlags.clear();
-	m_flagsDirty = FALSE;
+	m_flagsDirty = false;
 	m_specialPowerConstructionCommandButton = nullptr;
 
 }
@@ -263,27 +263,27 @@ Bool ProductionUpdate::queueUpgrade( const UpgradeTemplate *upgrade )
 
 	// sanity
 	if( upgrade == nullptr )
-		return FALSE;
+		return false;
 
 	// get the player
 	Player *player = getObject()->getControllingPlayer();
 
 	// sanity check to make sure we can build this upgrade
 	if( upgrade->getUpgradeType() == UPGRADE_TYPE_PLAYER &&
-			TheUpgradeCenter->canAffordUpgrade( player, upgrade ) == FALSE )
-		return FALSE;
+			TheUpgradeCenter->canAffordUpgrade( player, upgrade ) == false )
+		return false;
 	else if( upgrade->getUpgradeType() == UPGRADE_TYPE_OBJECT &&
-					 (getObject()->hasUpgrade( upgrade ) == TRUE ||
-					  getObject()->affectedByUpgrade( upgrade ) == FALSE) )
-		return FALSE;
+					 (getObject()->hasUpgrade( upgrade ) == true ||
+					  getObject()->affectedByUpgrade( upgrade ) == false) )
+		return false;
 
 	// you cannot queue the production of an upgrade twice in this queue
-	if( isUpgradeInQueue( upgrade ) == TRUE )
-		return FALSE;
+	if( isUpgradeInQueue( upgrade ) == true )
+		return false;
 
 	// STOP cheaters by making sure they can actually build this
 	if( !getObject()->canProduceUpgrade(upgrade) )
-		return FALSE;
+		return false;
 
 	//
 	// you cannot queue a player upgrade production if you are producing one already somewhere else
@@ -291,12 +291,12 @@ Bool ProductionUpdate::queueUpgrade( const UpgradeTemplate *upgrade )
 	//
 	if( upgrade->getUpgradeType() == UPGRADE_TYPE_PLAYER &&
       (player->hasUpgradeComplete( upgrade ) || player->hasUpgradeInProduction( upgrade )) )
-		return FALSE;
+		return false;
 
 	if (m_productionCount >= getProductionUpdateModuleData()->m_maxQueueEntries)
 	{
 		DEBUG_CRASH(("Production Queue is full... how did we get here?"));
-		return FALSE;
+		return false;
 	}
 
 	// take the cost for the build away from the player
@@ -320,7 +320,7 @@ Bool ProductionUpdate::queueUpgrade( const UpgradeTemplate *upgrade )
 
 
 
-	return TRUE;  // queued
+	return true;  // queued
 
 }
 
@@ -331,7 +331,7 @@ Bool ProductionUpdate::cancelUpgrade( const UpgradeTemplate *upgrade )
 {
 	// sanity
 	if( upgrade == nullptr )
-		return FALSE;
+		return false;
 
 	//
 	// find the production entry for this upgrade in the queue here, there can only be one
@@ -348,7 +348,7 @@ Bool ProductionUpdate::cancelUpgrade( const UpgradeTemplate *upgrade )
 
 	}
 
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -361,7 +361,7 @@ Bool ProductionUpdate::queueCreateUnit( const ThingTemplate *unitType, Productio
 
 	// if we can't create the unit do nothing
 	if( TheBuildAssistant->canMakeUnit( getObject(), unitType ) != CANMAKE_OK )
-		return FALSE;
+		return false;
 
 	ExitDoorType exitDoor = DOOR_NONE_AVAILABLE;
 
@@ -382,7 +382,7 @@ Bool ProductionUpdate::queueCreateUnit( const ThingTemplate *unitType, Productio
 				}
 				if (exitDoor == DOOR_NONE_AVAILABLE)
 				{
-					return FALSE;
+					return false;
 				}
 				break;
 			}
@@ -392,7 +392,7 @@ Bool ProductionUpdate::queueCreateUnit( const ThingTemplate *unitType, Productio
 	if (m_productionCount >= getProductionUpdateModuleData()->m_maxQueueEntries)
 	{
 		DEBUG_CRASH(("Production Queue is full... how did we get here?"));
-		return FALSE;
+		return false;
 	}
 
 	// take the cost for the build away from the player
@@ -428,7 +428,7 @@ Bool ProductionUpdate::queueCreateUnit( const ThingTemplate *unitType, Productio
 	// tie to the end of the production queue
 	addToProductionQueue( production );
 
-	return TRUE;  // unit queued
+	return true;  // unit queued
 
 }
 
@@ -449,7 +449,7 @@ Bool ProductionUpdate::cancelUnitCreate( ProductionID productionID )
 		}
 	}
 
-	return FALSE;
+	return false;
 
 }
 
@@ -519,7 +519,7 @@ void ProductionUpdate::updateDoors()
 				m_setFlags.set( theOpeningFlags[i], false );
 
 				m_setFlags.set( theWaitingOpenFlags[i] );
-				m_flagsDirty = TRUE;
+				m_flagsDirty = true;
 
 			}
 
@@ -539,7 +539,7 @@ void ProductionUpdate::updateDoors()
 				m_setFlags.set( theWaitingOpenFlags[i], false );
 
 				m_setFlags.set( theClosingFlags[i] );
-				m_flagsDirty = TRUE;
+				m_flagsDirty = true;
 
 			}
 
@@ -556,7 +556,7 @@ void ProductionUpdate::updateDoors()
 				// set the flags that will show the difference in the model
 				m_clearFlags.set( theClosingFlags[i], true );
 				m_setFlags.set( theClosingFlags[i], false );
-				m_flagsDirty = TRUE;
+				m_flagsDirty = true;
 
 			}
 
@@ -594,14 +594,14 @@ UpdateSleepTime ProductionUpdate::update()
 			// set the flags that show the difference in the model
 			m_clearFlags.set( MODELCONDITION_CONSTRUCTION_COMPLETE, true );
 			m_setFlags.set( MODELCONDITION_CONSTRUCTION_COMPLETE, false );
-			m_flagsDirty = TRUE;
+			m_flagsDirty = true;
 
 		}
 
 	}
 
 	// if we have dirty bits that need to be set and cleared, do it here all at once
-	if( m_flagsDirty == TRUE )
+	if( m_flagsDirty == true )
 	{
 		Drawable *draw = us->getDrawable();
 
@@ -611,7 +611,7 @@ UpdateSleepTime ProductionUpdate::update()
 		// clear the things we just set and turn off our dirty flag
 		m_clearFlags.clear();
 		m_setFlags.clear();
-		m_flagsDirty = FALSE;
+		m_flagsDirty = false;
 
 	}
 
@@ -651,7 +651,7 @@ UpdateSleepTime ProductionUpdate::update()
 	// in the queue that suddenly can't be build then get rid of it
 	//
 	if( production->getProductionType() == PRODUCTION_UNIT &&
-			player->allowedToBuild( production->getProductionObject() ) == FALSE )
+			player->allowedToBuild( production->getProductionObject() ) == false )
 	{
 
 		// Don't cancel dozers in the queue.  jba.
@@ -729,7 +729,7 @@ UpdateSleepTime ProductionUpdate::update()
 
 								door->m_doorOpenedFrame = now;
 								m_setFlags.set( theOpeningFlags[exitDoor] );
-								m_flagsDirty = TRUE;
+								m_flagsDirty = true;
 
 							}
 							// if the door is waiting-open, keep it there
@@ -751,7 +751,7 @@ UpdateSleepTime ProductionUpdate::update()
 								m_setFlags.set( theClosingFlags[exitDoor], false );
 
 								m_setFlags.set( theWaitingOpenFlags[exitDoor] );
-								m_flagsDirty = TRUE;
+								m_flagsDirty = true;
 
 							}
 
@@ -763,7 +763,7 @@ UpdateSleepTime ProductionUpdate::update()
 
 							m_constructionCompleteFrame = now;
 							m_setFlags.set( MODELCONDITION_CONSTRUCTION_COMPLETE );
-							m_flagsDirty = TRUE;
+							m_flagsDirty = true;
 
 						}
 
@@ -908,7 +908,7 @@ UpdateSleepTime ProductionUpdate::update()
 				us->giveUpgrade( upgrade );
 			}
 
-			player->getAcademyStats()->recordUpgrade( upgrade, FALSE );
+			player->getAcademyStats()->recordUpgrade( upgrade, false );
 
 			//Also mark the UI dirty -- incase object with upgrade cameo is selected.
 			Drawable *draw = TheInGameUI->getFirstSelectedDrawable();
@@ -973,11 +973,11 @@ void ProductionUpdate::addToProductionQueue( ProductionEntry *production )
 	{
 		ModelConditionFlags condition = draw->getModelConditionFlags();
 
-		if( condition.test( MODELCONDITION_ACTIVELY_CONSTRUCTING ) == FALSE )
+		if( condition.test( MODELCONDITION_ACTIVELY_CONSTRUCTING ) == false )
 		{
 
 			m_setFlags.set( MODELCONDITION_ACTIVELY_CONSTRUCTING );
-			m_flagsDirty = TRUE;
+			m_flagsDirty = true;
 
 		}
 
@@ -1021,12 +1021,12 @@ void ProductionUpdate::removeFromProductionQueue( ProductionEntry *production )
 	{
 		ModelConditionFlags condition = draw->getModelConditionFlags();
 
-		if( m_productionCount == 0 && condition.test( MODELCONDITION_ACTIVELY_CONSTRUCTING ) == TRUE )
+		if( m_productionCount == 0 && condition.test( MODELCONDITION_ACTIVELY_CONSTRUCTING ) == true )
 		{
 
 			m_clearFlags.set( MODELCONDITION_ACTIVELY_CONSTRUCTING, true );
 			m_setFlags.set( MODELCONDITION_ACTIVELY_CONSTRUCTING, false );
-			m_flagsDirty = TRUE;
+			m_flagsDirty = true;
 
 		}
 
@@ -1060,12 +1060,12 @@ Bool ProductionUpdate::cancelUpgrade( ProductionEntry *production )
 	const UpgradeTemplate *upgrade = production->getProductionUpgrade();
 
 	// sanity, you can't cancel it if the player isn't actually building one
-	if( upgrade->getUpgradeType() == UPGRADE_TYPE_PLAYER && player->hasUpgradeInProduction( upgrade ) == FALSE )
-		return FALSE;
+	if( upgrade->getUpgradeType() == UPGRADE_TYPE_PLAYER && player->hasUpgradeInProduction( upgrade ) == false )
+		return false;
 
 	// refund money back to the player
 	Money *money = player->getMoney();
-	money->deposit( production->m_upgradeToResearch->calcCostToBuild( player ), TRUE, FALSE );
+	money->deposit( production->m_upgradeToResearch->calcCostToBuild( player ), true, false );
 
 	// remove this production from the queue
 	removeFromProductionQueue( production );
@@ -1080,7 +1080,7 @@ Bool ProductionUpdate::cancelUpgrade( ProductionEntry *production )
 	if( upgrade->getUpgradeType() == UPGRADE_TYPE_PLAYER )
 		player->removeUpgrade( upgrade );
 
-	return TRUE;
+	return true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1094,12 +1094,12 @@ Bool ProductionUpdate::cancelUnitCreate( ProductionEntry *production )
 #if !RETAIL_COMPATIBLE_CRC
 	// TheSuperHackers @bugfix arcticdolphin 07/09/2026 No cancel once the batch has started producing.
 	if( production->getProductionQuantityRemaining() < production->getProductionQuantity() )
-		return FALSE;
+		return false;
 #endif
 
 	// give the player the cost of the object back
 	Money *money = player->getMoney();
-	money->deposit( production->m_objectToProduce->calcCostToBuild( player ), TRUE, FALSE );
+	money->deposit( production->m_objectToProduce->calcCostToBuild( player ), true, false );
 
 	// remove from queue list
 	removeFromProductionQueue( production );
@@ -1107,7 +1107,7 @@ Bool ProductionUpdate::cancelUnitCreate( ProductionEntry *production )
 	// delete the production entry
 	deleteInstance(production);
 
-	return TRUE;
+	return true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1121,9 +1121,9 @@ Bool ProductionUpdate::isUpgradeInQueue( const UpgradeTemplate *upgrade ) const
 	for( production = firstProduction(); production; production = nextProduction( production ) )
 		if( production->getProductionType() == PRODUCTION_UPGRADE &&
 				production->getProductionUpgrade() == upgrade )
-			return TRUE;
+			return true;
 
-	return FALSE;  // not in queue
+	return false;  // not in queue
 
 }
 
@@ -1212,7 +1212,7 @@ void ProductionUpdate::setHoldDoorOpen(ExitDoorType exitDoor, Bool holdIt)
 		{
 			door.m_doorOpenedFrame = TheGameLogic->getFrame();
 			m_setFlags.set( theOpeningFlags[exitDoor] );
-			m_flagsDirty = TRUE;
+			m_flagsDirty = true;
 		}
 	}
 }

@@ -217,12 +217,12 @@ Bool MissileLauncherBuildingUpdate::initiateIntentToDoSpecialPower( const Specia
 #if RETAIL_COMPATIBLE_CRC
 		getObject()->getSpecialPowerModule(specialPowerTemplate)->setReadyFrame(0xFFFFFFFF);
 #endif
-		return FALSE;
+		return false;
 	}
 
 	if( m_specialPowerModule->getSpecialPowerTemplate() != specialPowerTemplate )
 	{
-		return FALSE;
+		return false;
 	}
 
 #if defined(RTS_DEBUG) || defined(_ALLOW_DEBUG_CHEATS_IN_RELEASE)
@@ -231,7 +231,7 @@ Bool MissileLauncherBuildingUpdate::initiateIntentToDoSpecialPower( const Specia
 
 	switchToState(DOOR_WAITING_TO_CLOSE);
 //	getObject()->getControllingPlayer()->getAcademyStats()->recordSpecialPowerUsed( specialPowerTemplate );
-	return TRUE;
+	return true;
 }
 
 //-------------------------------------------------------------------------------------------------

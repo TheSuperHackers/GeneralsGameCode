@@ -210,7 +210,7 @@ CampaignManager::CampaignManager()
 	m_campaignList.clear();
 	m_currentCampaign = nullptr;
 	m_currentMission = nullptr;
-	m_victorious = FALSE;
+	m_victorious = false;
 	m_currentRankPoints = 0;
 	m_difficulty = DIFFICULTY_NORMAL;
 }

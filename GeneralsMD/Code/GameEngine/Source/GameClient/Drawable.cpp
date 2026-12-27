@@ -427,7 +427,7 @@ Drawable::Drawable( const ThingTemplate *thingTemplate, DrawableStatusBits statu
 	m_secondMaterialPassOpacity = 0.0f;
 	m_drawableFullyObscuredByShroud = false;
 
-  m_receivesDynamicLights = TRUE; // a good default... overridden by one of my draw modules if at all
+  m_receivesDynamicLights = true; // a good default... overridden by one of my draw modules if at all
 
 	// allocate any modules we need to, we should keep
 	// this at or near the end of the drawable construction so that we have
@@ -601,10 +601,10 @@ Bool Drawable::isVisible()
 	{
 		if ((*dm)->isVisible())
 		{
-			return TRUE;
+			return true;
 		}
 	}
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -615,7 +615,7 @@ Bool Drawable::getShouldAnimate( Bool considerPower ) const
 	if (obj)
 	{
 		if (considerPower && obj->testScriptStatusBit(OBJECT_STATUS_SCRIPT_UNPOWERED))
-			return FALSE;
+			return false;
 
 		if (obj->isDisabled())
 		{
@@ -633,18 +633,18 @@ Bool Drawable::getShouldAnimate( Bool considerPower ) const
 				obj->isDisabledByType( DISABLED_UNMANNED ) )
 
 				)
-				return FALSE;
+				return false;
 
 			if (considerPower && obj->isDisabledByType(DISABLED_UNDERPOWERED))
 			{
 				// We only pause animations if this draw module says so
 				// By checking for the others first, we prevent underpower from allowing a True on an addition disable type
-				return FALSE;
+				return false;
 			}
 		}
 	}
 
-	return TRUE;
+	return true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -2589,7 +2589,7 @@ void Drawable::setStealthLook(StealthLookType look)
 //-------------------------------------------------------------------------------------------------
 void Drawable::draw()
 {
-	if ( testTintStatus( TINT_STATUS_FRENZY ) == FALSE )
+	if ( testTintStatus( TINT_STATUS_FRENZY ) == false )
 	{
 		if ( getObject() && getObject()->isEffectivelyDead() )
 		{
@@ -2655,21 +2655,21 @@ static Bool computeHealthRegion( const Drawable *draw, IRegion2D& region )
 
 	// sanity
 	if( draw == nullptr )
-		return FALSE;
+		return false;
 
 	const Object *obj = draw->getObject();
 	if( obj == nullptr )
-		return FALSE;
+		return false;
 
 	Coord3D p;
 	obj->getHealthBoxPosition(p);
 	ICoord2D screenCenter;
 	if( !TheTacticalView->worldToScreen( &p, &screenCenter ) )
-		return FALSE;
+		return false;
 
 	Real healthBoxWidth, healthBoxHeight;
 	if (!obj->getHealthBoxDimensions(healthBoxHeight, healthBoxWidth))
-		return FALSE;
+		return false;
 
 	// scale the health bars according to the zoom
 	Real zoom = TheTacticalView->getZoom();
@@ -2691,7 +2691,7 @@ static Bool computeHealthRegion( const Drawable *draw, IRegion2D& region )
 	region.hi.x = region.lo.x + healthBoxWidth;
 	region.hi.y = region.lo.y + healthBoxHeight;
 
-	return TRUE;
+	return true;
 
 }
 
@@ -2701,24 +2701,24 @@ static Bool computeHealthRegion( const Drawable *draw, IRegion2D& region )
 Bool Drawable::drawsAnyUIText()
 {
 	if (!isSelected())
-		return FALSE;
+		return false;
 
 	const Object *obj = getObject();
 	if ( !obj || obj->getControllingPlayer() != rts::getObservedOrLocalPlayer())
-		return FALSE;
+		return false;
 
 	Player *owner = obj->getControllingPlayer();
 	Int groupNum = owner->getSquadNumberForObject(obj);
 
 	if (groupNum > NO_HOTKEY_SQUAD && groupNum < NUM_HOTKEY_SQUADS )
-		return TRUE;
+		return true;
 	else
 		m_groupNumber = nullptr;
 
 	if ( obj->getFormationID() != NO_FORMATION_ID )
-		return TRUE;
+		return true;
 
-	return FALSE;
+	return false;
 }
 
 
@@ -3166,7 +3166,7 @@ void Drawable::drawHealing(const IRegion2D* healthBarRegion)
 
 
 	// see if healing has been done to us recently
-	Bool showHealing = FALSE;
+	Bool showHealing = false;
 	BodyModuleInterface *body = obj->getBodyModule();
 	if( body->getHealth() != body->getMaxHealth() )
 	{
@@ -3179,7 +3179,7 @@ void Drawable::drawHealing(const IRegion2D* healthBarRegion)
 			lastHealingTimestamp != nullptr &&
 			(TheGameLogic->getFrame() - *lastHealingTimestamp <= HEALING_ICON_DISPLAY_TIME) )
 
-			showHealing = TRUE;
+			showHealing = true;
 	}
 
 	// based on our own kind of we have certain icons to display at a size scale
@@ -3261,13 +3261,13 @@ void Drawable::drawEnthusiastic(const IRegion2D* healthBarRegion)
 	//
 	// only display if have enthusiasm
 
-	if( obj->testWeaponBonusCondition( WEAPONBONUSCONDITION_ENTHUSIASTIC ) == TRUE &&
+	if( obj->testWeaponBonusCondition( WEAPONBONUSCONDITION_ENTHUSIASTIC ) == true &&
 			healthBarRegion != nullptr )
 	{
 
 		DrawableIconType iconIndex = ICON_ENTHUSIASTIC;
 
-		if (obj->testWeaponBonusCondition( WEAPONBONUSCONDITION_SUBLIMINAL ) == TRUE )// unless...
+		if (obj->testWeaponBonusCondition( WEAPONBONUSCONDITION_SUBLIMINAL ) == true )// unless...
 			iconIndex = ICON_ENTHUSIASTIC_SUBLIMINAL;
 
 
@@ -3851,13 +3851,13 @@ void Drawable::drawHealthBar(const IRegion2D* healthBarRegion)
 			outColor.red = inColor.red * 0.5f;
 			outColor.green =inColor.green * 0.5f;
 
-			if( m_conditionState.test( MODELCONDITION_REALLY_DAMAGED ) == TRUE )
+			if( m_conditionState.test( MODELCONDITION_REALLY_DAMAGED ) == true )
 			{
 				//average the above color with red
 				inColor.red = (1.0f + inColor.red) * 0.5f;
 				inColor.green *= 0.5f;
 			}
-			else if ( m_conditionState.test( MODELCONDITION_DAMAGED ) == FALSE )
+			else if ( m_conditionState.test( MODELCONDITION_DAMAGED ) == false )
 			{
 				//average the above color with green
 				inColor.green = (1.0f + inColor.green) * 0.5f;
@@ -3991,13 +3991,13 @@ void Drawable::replaceModelConditionFlags( const ModelConditionFlags &flags, Boo
 	// have the forceReplace parameter set, in which case we will force the setting of the
 	// new flags)
 	//
-	if( forceReplace == FALSE && m_conditionState == flags )
+	if( forceReplace == false && m_conditionState == flags )
 		return;
 
 	m_conditionState = flags;
 #ifdef DIRTY_CONDITION_FLAGS
 	// when forcing a replace we won't use dirty flags, we will immediately do an update now
-	if( forceReplace == TRUE )
+	if( forceReplace == true )
 	{
 		replaceModelConditionStateInDrawable();
 	}
@@ -4401,7 +4401,7 @@ void Drawable::startAmbientSound(BodyDamageType dt, TimeOfDay tod, Bool onlyIfPe
 {
 	stopAmbientSound();
 
-  Bool trySound = FALSE;
+  Bool trySound = false;
 
   // Look for customized sound info
   if ( dt != BODY_RUBBLE && m_customSoundAmbientInfo != nullptr )
@@ -4414,7 +4414,7 @@ void Drawable::startAmbientSound(BodyDamageType dt, TimeOfDay tod, Bool onlyIfPe
       // Make sure m_event will accept the custom info
       m_ambientSound->setEventName( m_customSoundAmbientInfo->m_audioName );
       m_ambientSound->setAudioEventInfo( m_customSoundAmbientInfo );
-      trySound = TRUE;
+      trySound = true;
     }
   }
   else
@@ -4428,7 +4428,7 @@ void Drawable::startAmbientSound(BodyDamageType dt, TimeOfDay tod, Bool onlyIfPe
 			  m_ambientSound.Assign_No_Add_Ref(newInstance(DynamicAudioEventRTS));
 
 		  *m_ambientSound = audio;
-		  trySound = TRUE;
+		  trySound = true;
 	  }
 	  else if( dt != BODY_PRISTINE && dt != BODY_RUBBLE )
 	  {
@@ -4441,7 +4441,7 @@ void Drawable::startAmbientSound(BodyDamageType dt, TimeOfDay tod, Bool onlyIfPe
 			  if (m_ambientSound == nullptr)
 				  m_ambientSound.Assign_No_Add_Ref(newInstance(DynamicAudioEventRTS));
 			  *m_ambientSound = pristineAudio;
-			  trySound = TRUE;
+			  trySound = true;
 		  }
 	  }
   }
@@ -4895,7 +4895,7 @@ void Drawable::xfer( Xfer *xfer )
 
 		m_conditionState.xfer( xfer );
 		if( xfer->getXferMode() == XFER_LOAD	)
-			replaceModelConditionFlags( m_conditionState, TRUE );
+			replaceModelConditionFlags( m_conditionState, true );
 
 	}
 
@@ -5162,7 +5162,7 @@ void Drawable::xfer( Xfer *xfer )
 		// condition state, note that when we're loading we need to force a replace of these flags
 		m_conditionState.xfer( xfer );
 		if( xfer->getXferMode() == XFER_LOAD	)
-			replaceModelConditionFlags( m_conditionState, TRUE );
+			replaceModelConditionFlags( m_conditionState, true );
 
 	}
 
@@ -5273,9 +5273,9 @@ void Drawable::xfer( Xfer *xfer )
 	//
 #ifdef DIRTY_CONDITION_FLAGS
 	if( xfer->getXferMode() == XFER_SAVE )
-		DEBUG_ASSERTCRASH( m_isModelDirty == FALSE, ("Drawable::xfer - m_isModelDirty is not FALSE!") );
+		DEBUG_ASSERTCRASH( m_isModelDirty == false, ("Drawable::xfer - m_isModelDirty is not FALSE!") );
 	else
-		m_isModelDirty = TRUE;
+		m_isModelDirty = true;
 #endif
 
   if( xfer->getXferMode() == XFER_LOAD )
@@ -5460,7 +5460,7 @@ TintEnvelope::TintEnvelope()
 	m_currentColor.Set(0,0,0);
 	m_envState = ENVELOPE_STATE_REST;
 	m_sustainCounter = 0;
-	m_affect = FALSE;
+	m_affect = false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -5473,7 +5473,7 @@ void TintEnvelope::play(const RGBColor *peak, UnsignedInt attackFrames, Unsigned
 
 	m_envState = ENVELOPE_STATE_ATTACK;
 	m_sustainCounter = sustainAtPeak;
-	m_affect = TRUE;
+	m_affect = true;
 
 	const Vector3 delta = m_currentColor - m_peakColor;
 
@@ -5509,7 +5509,7 @@ void TintEnvelope::update()
 		case ( ENVELOPE_STATE_REST ) : //most likely case
 		{
 			m_currentColor.Set(0,0,0);
-			m_affect = FALSE;
+			m_affect = false;
 			break;
 		}
 		case ( ENVELOPE_STATE_DECAY ) : // much more likely than attack
@@ -5521,14 +5521,14 @@ void TintEnvelope::update()
 			{
 				m_envState = ENVELOPE_STATE_REST;
 				m_currentColor.Set(0, 0, 0);
-				m_affect = FALSE;
+				m_affect = false;
 			}
 			else
 			{
 				// TheSuperHackers @bugfix Proportionally reduce the color to ensure all channels
 				// reach zero without overshooting, which would produce an undesirable color.
 				m_currentColor *= (curColorMagnitude - decayMagnitude) / curColorMagnitude;
-				m_affect = TRUE;
+				m_affect = true;
 			}
 			break;
 		}
@@ -5554,7 +5554,7 @@ void TintEnvelope::update()
 			else
 			{
 				m_currentColor += attackRate;
-				m_affect = TRUE;
+				m_affect = true;
 			}
 			break;
 		}

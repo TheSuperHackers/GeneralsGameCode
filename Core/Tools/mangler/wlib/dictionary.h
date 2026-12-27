@@ -566,14 +566,14 @@ bool Dictionary<K,V>::getPointer(IN K &key,OUT V **valptr) RO
   DNode<K,V> *node;
 
   if (entries==0)
-    return(FALSE);
+    return(false);
 
   offset=keyHash(key);
 
   node=table[offset];
 
   if (node==nullptr)
-    return(FALSE);
+    return(false);
 
   #ifdef KEY_MEM_OPS
     while ((node!=nullptr)&&(memcmp(&(node->key),&key,sizeof(K))))
@@ -583,11 +583,11 @@ bool Dictionary<K,V>::getPointer(IN K &key,OUT V **valptr) RO
   { node=node->hashNext; }
 
   if (node==nullptr)
-  { return(FALSE); }
+  { return(false); }
 
   *valptr=&(node->value);
 
-  return(TRUE);
+  return(true);
 }
 
 

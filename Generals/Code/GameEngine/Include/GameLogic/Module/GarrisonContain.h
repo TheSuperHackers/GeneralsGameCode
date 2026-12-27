@@ -127,7 +127,7 @@ public:
 	*/
 	virtual const Player* getApparentControllingPlayer( const Player* observingPlayer ) const override;
 	virtual void recalcApparentControllingPlayer() override;
-	virtual Bool isDisplayedOnControlBar() const override {return TRUE;}///< Does this container display its contents on the ControlBar?
+	virtual Bool isDisplayedOnControlBar() const override {return true;}///< Does this container display its contents on the ControlBar?
 
 protected:
 

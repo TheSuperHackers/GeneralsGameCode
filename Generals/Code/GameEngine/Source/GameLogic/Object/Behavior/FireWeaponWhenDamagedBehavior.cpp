@@ -292,49 +292,49 @@ void FireWeaponWhenDamagedBehavior::xfer( Xfer *xfer )
 	Bool weaponPresent;
 
 	// reaction pristine
-	weaponPresent = m_reactionWeaponPristine ? TRUE : FALSE;
+	weaponPresent = m_reactionWeaponPristine ? true : false;
 	xfer->xferBool( &weaponPresent );
 	if( weaponPresent )
 		xfer->xferSnapshot( m_reactionWeaponPristine );
 
 	// reaction damaged
-	weaponPresent = m_reactionWeaponDamaged ? TRUE : FALSE;
+	weaponPresent = m_reactionWeaponDamaged ? true : false;
 	xfer->xferBool( &weaponPresent );
 	if( weaponPresent )
 		xfer->xferSnapshot( m_reactionWeaponDamaged );
 
 	// reaction really damaged
-	weaponPresent = m_reactionWeaponReallyDamaged ? TRUE : FALSE;
+	weaponPresent = m_reactionWeaponReallyDamaged ? true : false;
 	xfer->xferBool( &weaponPresent );
 	if( weaponPresent )
 		xfer->xferSnapshot( m_reactionWeaponReallyDamaged );
 
 	// reaction rubble
-	weaponPresent = m_reactionWeaponRubble ? TRUE : FALSE;
+	weaponPresent = m_reactionWeaponRubble ? true : false;
 	xfer->xferBool( &weaponPresent );
 	if( weaponPresent )
 		xfer->xferSnapshot( m_reactionWeaponRubble );
 
 	// continuous pristine
-	weaponPresent = m_continuousWeaponPristine ? TRUE : FALSE;
+	weaponPresent = m_continuousWeaponPristine ? true : false;
 	xfer->xferBool( &weaponPresent );
 	if( weaponPresent )
 		xfer->xferSnapshot( m_continuousWeaponPristine );
 
 	// continuous damaged
-	weaponPresent = m_continuousWeaponDamaged ? TRUE : FALSE;
+	weaponPresent = m_continuousWeaponDamaged ? true : false;
 	xfer->xferBool( &weaponPresent );
 	if( weaponPresent )
 		xfer->xferSnapshot( m_continuousWeaponDamaged );
 
 	// continuous really damaged
-	weaponPresent = m_continuousWeaponReallyDamaged ? TRUE : FALSE;
+	weaponPresent = m_continuousWeaponReallyDamaged ? true : false;
 	xfer->xferBool( &weaponPresent );
 	if( weaponPresent )
 		xfer->xferSnapshot( m_continuousWeaponReallyDamaged );
 
 	// continuous rubble
-	weaponPresent = m_continuousWeaponRubble ? TRUE : FALSE;
+	weaponPresent = m_continuousWeaponRubble ? true : false;
 	xfer->xferBool( &weaponPresent );
 	if( weaponPresent )
 		xfer->xferSnapshot( m_continuousWeaponRubble );

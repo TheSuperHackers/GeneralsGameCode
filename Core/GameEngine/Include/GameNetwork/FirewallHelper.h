@@ -186,7 +186,7 @@ class FirewallHelperClass {
 		void flagNeedToRefresh(Bool flag);
 
 		static AsciiString getManglerName(Int manglerIndex);
-		Bool sendToManglerFromPort(UnsignedInt address, UnsignedShort port, UnsignedShort packetID, Bool blitzme = FALSE);
+		Bool sendToManglerFromPort(UnsignedInt address, UnsignedShort port, UnsignedShort packetID, Bool blitzme = false);
 		UnsignedShort getManglerResponse(UnsignedShort packetID, Int time = 0);
 		Bool openSpareSocket(UnsignedShort port);
 		void closeSpareSocket(UnsignedShort port);
@@ -208,16 +208,16 @@ class FirewallHelperClass {
 		*/
 		Bool isNAT() {
 			if (m_behavior == FIREWALL_TYPE_UNKNOWN || (m_behavior & FIREWALL_TYPE_SIMPLE) != 0) {
-				return(FALSE);
+				return(false);
 			}
-			return(TRUE);
+			return(true);
 		};
 
 		Bool isNAT(FirewallBehaviorType behavior) {
 			if (behavior == FIREWALL_TYPE_UNKNOWN || (behavior & FIREWALL_TYPE_SIMPLE) != 0) {
-				return(FALSE);
+				return(false);
 			}
-			return(TRUE);
+			return(true);
 		};
 
 

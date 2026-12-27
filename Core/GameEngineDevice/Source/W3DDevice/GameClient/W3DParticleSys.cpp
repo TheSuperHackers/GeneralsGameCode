@@ -192,7 +192,7 @@ void W3DParticleSystemManager::doParticles(RenderInfoClass &rinfo)
 	//so much tighter fitting volume than what's actually visible.  This will cull
 	//particles falling under the ground.
 
- 	TheTerrainRenderObject->getMaximumVisibleBox(frustum, &bbox, TRUE);
+ 	TheTerrainRenderObject->getMaximumVisibleBox(frustum, &bbox, true);
 	m_currentBoundingBox = bbox;
 
 	//@todo lorenzen sez: put these in registers for sure
@@ -285,7 +285,7 @@ void W3DParticleSystemManager::doParticles(RenderInfoClass &rinfo)
 		// both additive and alpha particles can join the same batch. To this end, alpha particles must use a premultiplied alpha texture.
 		const ParticleSystemInfo::ParticleShaderType shaderType = sys->getShaderType();
 		RectClass uvRect(0.0f, 0.0f, 1.0f, 1.0f);
-		Bool useTextureAtlas = FALSE;
+		Bool useTextureAtlas = false;
 		if (canUseTextureAtlas(*sys) && texture.Peek() != nullptr)
 		{
 			const TextureAtlasClass::TextureLocation location = m_textureAtlas->Find_Or_Insert(*texture.Peek(), shaderType == ParticleSystemInfo::ALPHA);
@@ -293,7 +293,7 @@ void W3DParticleSystemManager::doParticles(RenderInfoClass &rinfo)
 			{
 				texture = location.page;
 				uvRect = location.uvRect;
-				useTextureAtlas = TRUE;
+				useTextureAtlas = true;
 			}
 		}
 

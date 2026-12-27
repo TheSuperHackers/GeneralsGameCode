@@ -124,19 +124,19 @@ static GameWindow *chatBoxBorder = nullptr;
 static GameWindow *buttonBuddies = nullptr;
 static GameWindow *staticTextGameSaved = nullptr;
 
-static Bool overidePlayerDisplayName = FALSE;
+static Bool overidePlayerDisplayName = false;
 
 //External declarations
 NameKeyType listboxChatWindowScoreScreenID = NAMEKEY_INVALID;
 GameWindow *listboxChatWindowScoreScreen = nullptr;
 std::string LastReplayFileName;
-static Bool canSaveReplay = FALSE;
+static Bool canSaveReplay = false;
 extern void PopupReplayUpdate(WindowLayout *layout, void *userData);
 
 void initSinglePlayer();
 void finishSinglePlayerInit();
-static Bool s_needToFinishSinglePlayerInit = FALSE;
-static Bool buttonIsFinishCampaign = FALSE;
+static Bool s_needToFinishSinglePlayerInit = false;
+static Bool buttonIsFinishCampaign = false;
 static WindowLayout *s_blankLayout = nullptr;
 
 void initSkirmish();
@@ -193,28 +193,28 @@ void startNextCampaignGame()
 void ScoreScreenEnableControls(Bool enable)
 {
 	// if we are using the button, do the enable thing.
-	if ((buttonOk != nullptr) && (buttonOk->winIsHidden() == FALSE)) {
+	if ((buttonOk != nullptr) && (buttonOk->winIsHidden() == false)) {
 		buttonOk->winEnable(enable);
 	}
 
-	if ((buttonContinue != nullptr) && (buttonContinue->winIsHidden() == FALSE)) {
+	if ((buttonContinue != nullptr) && (buttonContinue->winIsHidden() == false)) {
 		buttonContinue->winEnable(enable);
 	}
 
-	if ((buttonBuddies != nullptr) && (buttonBuddies->winIsHidden() == FALSE)) {
+	if ((buttonBuddies != nullptr) && (buttonBuddies->winIsHidden() == false)) {
 		buttonBuddies->winEnable(enable);
 	}
 
 	GameWindow *buttonSaveReplay = TheWindowManager->winGetWindowFromId( parent, buttonSaveReplayID );
-	if ((buttonSaveReplay != nullptr) && (buttonSaveReplay->winIsHidden() == FALSE)) {
+	if ((buttonSaveReplay != nullptr) && (buttonSaveReplay->winIsHidden() == false)) {
 		if (!canSaveReplay)
-			enable = FALSE;
+			enable = false;
 		buttonSaveReplay->winEnable(enable);
 	}
 }
 
 extern Bool DontShowMainMenu; //KRIS
-Bool ReplayWasPressed = FALSE;
+Bool ReplayWasPressed = false;
 /** Initialize the ScoreScreen */
 //-------------------------------------------------------------------------------------------------
 void ScoreScreenInit( WindowLayout *layout, void *userData )
@@ -224,8 +224,8 @@ void ScoreScreenInit( WindowLayout *layout, void *userData )
 		DEBUG_LOG(("ScoreScreenInit(): TheGameSpyInfo->stuff(%s/%s/%s)", TheGameSpyInfo->getLocalBaseName().str(), TheGameSpyInfo->getLocalEmail().str(), TheGameSpyInfo->getLocalPassword().str()));
 	}
 
-	DontShowMainMenu = TRUE; //KRIS
-	buttonIsFinishCampaign = FALSE;
+	DontShowMainMenu = true; //KRIS
+	buttonIsFinishCampaign = false;
 
 	//Store the keys so we have them later
 	parentID = TheNameKeyGenerator->nameToKey( "ScoreScreen.wnd:ParentScoreScreen" );
@@ -251,24 +251,24 @@ void ScoreScreenInit( WindowLayout *layout, void *userData )
 	staticTextGameSaved= TheWindowManager->winGetWindowFromId( parent, TheNameKeyGenerator->nameToKey("ScoreScreen.wnd:StaticTextGameSaveComplete") );
 	// get the replay filename for later (not full path)
 	LastReplayFileName = TheRecorder->getLastReplayFileName().str();
-	staticTextGameSaved->winHide(TRUE);
-	overidePlayerDisplayName = FALSE;
+	staticTextGameSaved->winHide(true);
+	overidePlayerDisplayName = false;
 	WindowLayout *replayLayout = TheShell->getPopupReplayLayout();
 	if (replayLayout != nullptr) {
-		replayLayout->hide(TRUE);
+		replayLayout->hide(true);
 	}
-	canSaveReplay = FALSE;
+	canSaveReplay = false;
 	if(TheRecorder->getMode() == RECORDERMODETYPE_RECORD)
-		canSaveReplay = TRUE;
+		canSaveReplay = true;
 	GameWindow *buttonSaveReplay = TheWindowManager->winGetWindowFromId( parent, buttonSaveReplayID );
 	if (TheRecorder->getMode() == RECORDERMODETYPE_NONE && buttonSaveReplay)
-		buttonSaveReplay->winEnable(FALSE);
+		buttonSaveReplay->winEnable(false);
 
-	s_needToFinishSinglePlayerInit = FALSE;
+	s_needToFinishSinglePlayerInit = false;
 	if (TheGameLogic->isInReplayGame())
 	{
 		if (buttonSaveReplay)
-			buttonSaveReplay->winHide(TRUE);
+			buttonSaveReplay->winHide(true);
 
 		if (TheRecorder->isMultiplayer())
 		{
@@ -277,7 +277,7 @@ void ScoreScreenInit( WindowLayout *layout, void *userData )
 		}
 		else
 		{
-			overidePlayerDisplayName = TRUE;
+			overidePlayerDisplayName = true;
 			initReplaySinglePlayer();
 			TheTransitionHandler->setGroup("ScoreScreenShow");
 		}
@@ -301,20 +301,20 @@ void ScoreScreenInit( WindowLayout *layout, void *userData )
 		}
 		else
 		{
-			overidePlayerDisplayName = TRUE;
+			overidePlayerDisplayName = true;
 			initSinglePlayer();
 		}
 	}
 
 	// Make Sure the layout is visible
-	layout->hide( FALSE );
+	layout->hide( false );
 
 	// set keyboard focus to main parent
 	TheWindowManager->winSetFocus( parent );
-	ReplayWasPressed = FALSE;
+	ReplayWasPressed = false;
 	if (s_blankLayout)
 	{
-		s_blankLayout->hide(FALSE);
+		s_blankLayout->hide(false);
 		s_blankLayout->bringForward();
 	}
 }
@@ -323,7 +323,7 @@ void FixupScoreScreenMovieWindow()
 {
 	if (s_blankLayout)
 	{
-		s_blankLayout->hide(FALSE);
+		s_blankLayout->hide(false);
 		s_blankLayout->bringForward();
 	}
 }
@@ -332,10 +332,10 @@ void FixupScoreScreenMovieWindow()
 //-------------------------------------------------------------------------------------------------
 void ScoreScreenShutdown( WindowLayout *layout, void *userData )
 {
-	DontShowMainMenu = FALSE; //KRIS
+	DontShowMainMenu = false; //KRIS
 
 	// hide the layout
-	layout->hide( TRUE );
+	layout->hide( true );
 
 	// our shutdown is complete
 	TheShell->shutdownComplete( layout );
@@ -347,7 +347,7 @@ void ScoreScreenUpdate( WindowLayout * layout, void *userData)
 {
 	WindowLayout *popupReplayLayout = TheShell->getPopupReplayLayout();
 	if (popupReplayLayout != nullptr) {
-		if (popupReplayLayout->isHidden() == FALSE) {
+		if (popupReplayLayout->isHidden() == false) {
 			PopupReplayUpdate(popupReplayLayout, nullptr);
 		}
 	}
@@ -355,7 +355,7 @@ void ScoreScreenUpdate( WindowLayout * layout, void *userData)
 	if (s_needToFinishSinglePlayerInit)
 	{
 		finishSinglePlayerInit();
-		s_needToFinishSinglePlayerInit = FALSE;
+		s_needToFinishSinglePlayerInit = false;
 	}
 }
 
@@ -437,7 +437,7 @@ WindowMsgHandledType ScoreScreenSystem( GameWindow *window, UnsignedInt msg,
 
 			// if we're givin the opportunity to take the keyboard focus we must say we want it
 			if( mData1 == TRUE )
-				*(Bool *)mData2 = TRUE;
+				*(Bool *)mData2 = true;
 
 			break;
 		}
@@ -445,8 +445,8 @@ WindowMsgHandledType ScoreScreenSystem( GameWindow *window, UnsignedInt msg,
 		// --------------------------------------------------------------------------------------------
 		case GBM_SELECTED:
 		{
-			TheTransitionHandler->remove("ScoreScreenShow", TRUE);
-			ReplayWasPressed = FALSE;
+			TheTransitionHandler->remove("ScoreScreenShow", true);
+			ReplayWasPressed = false;
 
 			GameWindow *control = (GameWindow *)mData1;
 			Int controlID = control->winGetWindowId();
@@ -458,26 +458,26 @@ WindowMsgHandledType ScoreScreenSystem( GameWindow *window, UnsignedInt msg,
 				if ( ReplaySimulation::getReplayCount() > 0 )
 				{
 					ReplaySimulation::stop();
-					TheGameEngine->setQuitting(TRUE);
+					TheGameEngine->setQuitting(true);
 				}
 			}
 			else if ( controlID == buttonContinueID )
 			{
 				if( ReplaySimulation::getReplayCount() > 0 )
 				{
-					TheGameEngine->setQuitting(TRUE);
+					TheGameEngine->setQuitting(true);
 				}
 				else
 				{
 					if(!buttonIsFinishCampaign)
-						ReplayWasPressed = TRUE;
+						ReplayWasPressed = true;
 					if( screenType == SCORESCREEN_SINGLEPLAYER)
 					{
 						AsciiString mapName = TheCampaignManager->getCurrentMap();
 
 						if( mapName.isEmpty() )
 						{
-							ReplayWasPressed = FALSE;
+							ReplayWasPressed = false;
 							TheShell->pop();
 						}
 						else
@@ -493,11 +493,11 @@ WindowMsgHandledType ScoreScreenSystem( GameWindow *window, UnsignedInt msg,
 			}
 			else if ( controlID == buttonSaveReplayID )
 			{
-				ScoreScreenEnableControls(FALSE);
+				ScoreScreenEnableControls(false);
         WindowLayout *saveReplayLayout = TheShell->getPopupReplayLayout();
 				DEBUG_ASSERTCRASH( saveReplayLayout, ("Unable to get save replay menu layout.") );
 				saveReplayLayout->runInit();
-				saveReplayLayout->hide( FALSE );
+				saveReplayLayout->hide( false );
 				saveReplayLayout->bringForward();
 			}
 
@@ -523,7 +523,7 @@ WindowMsgHandledType ScoreScreenSystem( GameWindow *window, UnsignedInt msg,
 				name.format("ScoreScreen.wnd:ButtonAdd%d", i);
 				if( controlID == TheNameKeyGenerator->nameToKey(name))
 				{
-					Bool notBuddy = TRUE;
+					Bool notBuddy = true;
 					Int playerID = (Int)(intptr_t)GadgetButtonGetData(TheWindowManager->winGetWindowFromId(nullptr,controlID));
 											// request to add a buddy
 					BuddyInfoMap *buddies = TheGameSpyInfo->getBuddyMap();
@@ -533,7 +533,7 @@ WindowMsgHandledType ScoreScreenSystem( GameWindow *window, UnsignedInt msg,
 						bIt = buddies->find(playerID);
 						if (bIt != buddies->end())
 						{
-							notBuddy = FALSE;
+							notBuddy = false;
 						}
 					}
 					if(notBuddy)
@@ -596,19 +596,19 @@ void initSkirmish()
 	screenType = SCORESCREEN_SKIRMISH;
 	grabMultiPlayerInfo();
 	if (textEntryChat)
-		textEntryChat->winHide(TRUE);
+		textEntryChat->winHide(true);
 	if (buttonChat)
-		buttonChat->winHide(TRUE);
+		buttonChat->winHide(true);
 	if (chatBoxBorder)
-		chatBoxBorder->winHide(TRUE);
+		chatBoxBorder->winHide(true);
 	if (buttonBuddies)
-		buttonBuddies->winHide(TRUE);
+		buttonBuddies->winHide(true);
 	if (buttonContinue)
-		buttonContinue->winHide(TRUE);
+		buttonContinue->winHide(true);
 	if (listboxChatWindowScoreScreen)
-		listboxChatWindowScoreScreen->winHide(TRUE);
+		listboxChatWindowScoreScreen->winHide(true);
 	if(staticTextGameSaved)
-		staticTextGameSaved->winHide(TRUE);
+		staticTextGameSaved->winHide(true);
 //	if (buttonRehost)
 //		buttonRehost->winHide(TRUE);
 }
@@ -644,7 +644,7 @@ void PlayMovieAndBlock(AsciiString movieTitle)
 	// This either skipped the movie or caused decompression artifacts. Now the video just keeps playing until it done.
 
 	GameWindow *movieWindow = s_blankLayout->getFirstWindow();
-	TheWritableGlobalData->m_loadScreenRender = TRUE;
+	TheWritableGlobalData->m_loadScreenRender = true;
 	while (videoStream->frameIndex() < videoStream->frameCount() - 1)
 	{
 		// TheSuperHackers @feature User can now skip video by pressing ESC
@@ -678,7 +678,7 @@ void PlayMovieAndBlock(AsciiString movieTitle)
 
 		TheDisplay->draw();
 	}
-	TheWritableGlobalData->m_loadScreenRender = FALSE;
+	TheWritableGlobalData->m_loadScreenRender = false;
 	movieWindow->winGetInstanceData()->setVideoBuffer(nullptr);
 
 	delete videoBuffer;
@@ -699,10 +699,10 @@ void initSinglePlayer()
 	TheCampaignManager->setRankPoints(ThePlayerList->getLocalPlayer()->getSkillPoints());
 	TheCampaignManager->setGameDifficulty(TheScriptEngine->getGlobalDifficulty());
 	grabSinglePlayerInfo();
-	s_needToFinishSinglePlayerInit = TRUE;
+	s_needToFinishSinglePlayerInit = true;
 	s_blankLayout = TheWindowManager->winCreateLayout("Menus/BlankWindow.wnd");
 	DEBUG_ASSERTCRASH(s_blankLayout,("We Couldn't Load Menus/BlankWindow.wnd"));
-	s_blankLayout->hide(FALSE);
+	s_blankLayout->hide(false);
 	s_blankLayout->bringForward();
 	s_blankLayout->getFirstWindow()->winClearStatus(WIN_STATUS_IMAGE);
 }
@@ -716,7 +716,7 @@ void finishSinglePlayerInit()
 		if(TheCampaignManager->getCurrentMap().isEmpty())
 		{
 			GadgetButtonSetText(buttonContinue, TheGameText->fetch("GUI:EndCampaign"));
-			buttonIsFinishCampaign = TRUE;
+			buttonIsFinishCampaign = true;
 			// mark us as having completed the campaign
 			Campaign* campaign = TheCampaignManager->getCurrentCampaign();
 			if (campaign)
@@ -731,33 +731,33 @@ void finishSinglePlayerInit()
 				stats.write();
 
 				if (buttonOk)
-					buttonOk->winHide(TRUE);
+					buttonOk->winHide(true);
 				if (buttonContinue)
-					buttonContinue->winHide(TRUE);
+					buttonContinue->winHide(true);
 				if (textEntryChat)
-					textEntryChat->winHide(TRUE);
+					textEntryChat->winHide(true);
 				if (buttonChat)
-					buttonChat->winHide(TRUE);
+					buttonChat->winHide(true);
 				if (listboxChatWindowScoreScreen)
-					listboxChatWindowScoreScreen->winHide(TRUE);
+					listboxChatWindowScoreScreen->winHide(true);
 				if (chatBoxBorder)
-					chatBoxBorder->winHide(TRUE);
+					chatBoxBorder->winHide(true);
 				if (buttonBuddies)
-					buttonBuddies->winHide(TRUE);
+					buttonBuddies->winHide(true);
 				if (campaign->getFinalVictoryMovie().isNotEmpty())
 				{
 					AsciiString vidName;
 					vidName = campaign->getFinalVictoryMovie();
-					Bool useLowRes = FALSE;
+					Bool useLowRes = false;
 					if (TheGameLODManager) {
 						if (!TheGameLODManager->didMemPass()) {
-							useLowRes = TRUE;
+							useLowRes = true;
 						}
 						if (TheGameLODManager->getRecommendedStaticLODLevel()==STATIC_GAME_LOD_LOW) {
-							useLowRes = TRUE;
+							useLowRes = true;
 						}
 						if (TheGameLODManager->getStaticLODLevel()==STATIC_GAME_LOD_LOW) {
-							useLowRes = TRUE;
+							useLowRes = true;
 						}
 					}
 					if(!useLowRes)
@@ -772,7 +772,7 @@ void finishSinglePlayerInit()
 			// auto save game
 			presentSaveResult( TheGameState->missionSave() );
 			if(staticTextGameSaved)
-				staticTextGameSaved->winHide(FALSE);
+				staticTextGameSaved->winHide(false);
 		}
 	}
 	else
@@ -794,19 +794,19 @@ void finishSinglePlayerInit()
 	TheWindowManager->winSetFocus( parent );
 
 	if (buttonOk)
-		buttonOk->winHide(FALSE);
+		buttonOk->winHide(false);
 	if (buttonContinue)
-		buttonContinue->winHide(FALSE);
+		buttonContinue->winHide(false);
 	if (textEntryChat)
-		textEntryChat->winHide(TRUE);
+		textEntryChat->winHide(true);
 	if (buttonChat)
-		buttonChat->winHide(TRUE);
+		buttonChat->winHide(true);
 	if (listboxChatWindowScoreScreen)
-		listboxChatWindowScoreScreen->winHide(TRUE);
+		listboxChatWindowScoreScreen->winHide(true);
 	if (chatBoxBorder)
-		chatBoxBorder->winHide(TRUE);
+		chatBoxBorder->winHide(true);
 	if (buttonBuddies)
-		buttonBuddies->winHide(TRUE);
+		buttonBuddies->winHide(true);
 //	if (buttonRehost)
 //		buttonRehost->winHide(TRUE);
 
@@ -821,19 +821,19 @@ void initReplaySinglePlayer()
 	screenType = SCORESCREEN_REPLAY;
 	grabSinglePlayerInfo();
 	if(staticTextGameSaved)
-		staticTextGameSaved->winHide(TRUE);
+		staticTextGameSaved->winHide(true);
 	if (textEntryChat)
-		textEntryChat->winHide(TRUE);
+		textEntryChat->winHide(true);
 	if (buttonChat)
-		buttonChat->winHide(TRUE);
+		buttonChat->winHide(true);
 	if (chatBoxBorder)
-		chatBoxBorder->winHide(TRUE);
+		chatBoxBorder->winHide(true);
 	if (buttonContinue)
 		buttonContinue->winHide(!showReplayButtonContinue());
 	if (buttonBuddies)
-		buttonBuddies->winHide(TRUE);
+		buttonBuddies->winHide(true);
 	if (listboxChatWindowScoreScreen)
-		listboxChatWindowScoreScreen->winHide(TRUE);
+		listboxChatWindowScoreScreen->winHide(true);
 //	if (buttonRehost)
 //		buttonRehost->winHide(TRUE);
 }
@@ -847,19 +847,19 @@ void initLANMultiPlayer()
 	GadgetTextEntrySetText(textEntryChat, UnicodeString::TheEmptyString);
 	TheWindowManager->winSetFocus( textEntryChat );
 	if(staticTextGameSaved)
-		staticTextGameSaved->winHide(TRUE);
+		staticTextGameSaved->winHide(true);
 	if (textEntryChat)
-		textEntryChat->winHide(FALSE);
+		textEntryChat->winHide(false);
 	if (buttonChat)
-		buttonChat->winHide(FALSE);
+		buttonChat->winHide(false);
 	if (buttonContinue)
-		buttonContinue->winHide(TRUE);
+		buttonContinue->winHide(true);
 	if (listboxChatWindowScoreScreen)
-		listboxChatWindowScoreScreen->winHide(FALSE);
+		listboxChatWindowScoreScreen->winHide(false);
 	if (chatBoxBorder)
-		chatBoxBorder->winHide(FALSE);
+		chatBoxBorder->winHide(false);
 	if (buttonBuddies)
-		buttonBuddies->winHide(TRUE);
+		buttonBuddies->winHide(true);
 }
 
 /** Special Init path for making this a Multiplayer Score Screen(Internet) */
@@ -871,22 +871,22 @@ void initInternetMultiPlayer()
 	GadgetTextEntrySetText(textEntryChat, UnicodeString::TheEmptyString);
 	TheWindowManager->winSetFocus( textEntryChat );
 	if(staticTextGameSaved)
-		staticTextGameSaved->winHide(TRUE);
+		staticTextGameSaved->winHide(true);
 	if (buttonContinue)
-		buttonContinue->winHide(TRUE);
+		buttonContinue->winHide(true);
 	if (textEntryChat)
-		textEntryChat->winHide(TRUE);
+		textEntryChat->winHide(true);
 	if (buttonChat)
-		buttonChat->winHide(TRUE);
+		buttonChat->winHide(true);
 	if (listboxChatWindowScoreScreen)
-		listboxChatWindowScoreScreen->winHide(FALSE);
+		listboxChatWindowScoreScreen->winHide(false);
 	if (chatBoxBorder)
-		chatBoxBorder->winHide(FALSE);
+		chatBoxBorder->winHide(false);
 
 	if(TheGameSpyInfo && TheGameSpyInfo->getLocalProfileID() ==0)
-		buttonBuddies->winHide(TRUE);
+		buttonBuddies->winHide(true);
 	else
-		buttonBuddies->winHide(FALSE);
+		buttonBuddies->winHide(false);
 
 	if (!TheGameSpyBuddyMessageQueue)
 		return;
@@ -905,19 +905,19 @@ void initReplayMultiPlayer()
 	screenType = SCORESCREEN_REPLAY;
 	grabMultiPlayerInfo();
 	if(staticTextGameSaved)
-		staticTextGameSaved->winHide(TRUE);
+		staticTextGameSaved->winHide(true);
 	if (textEntryChat)
-		textEntryChat->winHide(TRUE);
+		textEntryChat->winHide(true);
 	if (buttonChat)
-		buttonChat->winHide(TRUE);
+		buttonChat->winHide(true);
 	if (listboxChatWindowScoreScreen)
-		listboxChatWindowScoreScreen->winHide(TRUE);
+		listboxChatWindowScoreScreen->winHide(true);
 	if (chatBoxBorder)
-		chatBoxBorder->winHide(TRUE);
+		chatBoxBorder->winHide(true);
 	if (buttonContinue)
 		buttonContinue->winHide(!showReplayButtonContinue());
 	if (buttonBuddies)
-		buttonBuddies->winHide(TRUE);
+		buttonBuddies->winHide(true);
 //	if (buttonRehost)
 //		buttonRehost->winHide(TRUE);
 }
@@ -926,13 +926,13 @@ static Bool isSlotLocalAlly(GameInfo *game, const GameSlot *slot)
 {
 	const GameSlot *localSlot = game->getConstSlot(game->getLocalSlotNum());
 	if (!localSlot)
-		return TRUE;
+		return true;
 
 	if (slot == localSlot)
-		return TRUE;
+		return true;
 
 	if (slot->getTeamNumber() < 0)
-		return FALSE;
+		return false;
 
 	return slot->getTeamNumber() == localSlot->getTeamNumber();
 }
@@ -1000,7 +1000,7 @@ static void updateSkirmishBattleHonors(SkirmishBattleHonors& stats)
 	Int numEasy = 0;
 	Int numMedium = 0;
 	Int numBrutal = 0;
-	Bool anyAlliedAI = FALSE;
+	Bool anyAlliedAI = false;
 	for (Int i=0; i<MAX_SLOTS; ++i)
 	{
 		const GameSlot *slot = TheGameInfo->getConstSlot(i);
@@ -1016,7 +1016,7 @@ static void updateSkirmishBattleHonors(SkirmishBattleHonors& stats)
 		else if (slot->isAI())
 		{
 			// can't get challenge medals with AI helpers
-			anyAlliedAI = TRUE;
+			anyAlliedAI = true;
 		}
 	}
 	if (/*!anyAlliedAI &&*/ (numEasy || numMedium || numBrutal))
@@ -1210,14 +1210,14 @@ void populatePlayerInfo( Player *player, Int pos)
 	}
 	else
 		GadgetStaticTextSetText(win, player->getPlayerDisplayName());
-	win->winHide(FALSE);
+	win->winHide(false);
 	win->winSetEnabledTextColors(color, win->winGetEnabledTextBorderColor());
 
 	// set the player name
 	winName.format("ScoreScreen.wnd:StaticTextObserver%d", pos);
 	win =  TheWindowManager->winGetWindowFromId( parent, TheNameKeyGenerator->nameToKey( winName ) );
 	DEBUG_ASSERTCRASH(win,("Could not find window %s on the score screen", winName.str()));
-	win->winHide(TRUE);
+	win->winHide(true);
 
 	// set the total units built
 	winName.format("ScoreScreen.wnd:StaticTextUnitsBuilt%d", pos);
@@ -1226,7 +1226,7 @@ void populatePlayerInfo( Player *player, Int pos)
 	winValue.format(L"%d", scoreKpr->getTotalUnitsBuilt());
 	GadgetStaticTextSetText(win, winValue);
 	win->winSetEnabledTextColors(color, win->winGetEnabledTextBorderColor());
-	win->winHide(FALSE);
+	win->winHide(false);
 
 	// set the total units Lost
 	winName.format("ScoreScreen.wnd:StaticTextUnitsLost%d", pos);
@@ -1235,7 +1235,7 @@ void populatePlayerInfo( Player *player, Int pos)
 	winValue.format(L"%d", scoreKpr->getTotalUnitsLost());
 	GadgetStaticTextSetText(win, winValue);
 	win->winSetEnabledTextColors(color, win->winGetEnabledTextBorderColor());
-	win->winHide(FALSE);
+	win->winHide(false);
 
 	// set the total units Destroyed
 	winName.format("ScoreScreen.wnd:StaticTextUnitsDestroyed%d", pos);
@@ -1244,7 +1244,7 @@ void populatePlayerInfo( Player *player, Int pos)
 	winValue.format(L"%d", scoreKpr->getTotalUnitsDestroyed());
 	GadgetStaticTextSetText(win, winValue);
 	win->winSetEnabledTextColors(color, win->winGetEnabledTextBorderColor());
-	win->winHide(FALSE);
+	win->winHide(false);
 
 	// set the total BuildingsBuilt
 	winName.format("ScoreScreen.wnd:StaticTextBuildingsBuilt%d", pos);
@@ -1253,7 +1253,7 @@ void populatePlayerInfo( Player *player, Int pos)
 	winValue.format(L"%d", scoreKpr->getTotalBuildingsBuilt());
 	GadgetStaticTextSetText(win, winValue);
 	win->winSetEnabledTextColors(color, win->winGetEnabledTextBorderColor());
-	win->winHide(FALSE);
+	win->winHide(false);
 
 	// set the total BuildingsLost
 	winName.format("ScoreScreen.wnd:StaticTextBuildingsLost%d", pos);
@@ -1262,7 +1262,7 @@ void populatePlayerInfo( Player *player, Int pos)
 	winValue.format(L"%d", scoreKpr->getTotalBuildingsLost());
 	GadgetStaticTextSetText(win, winValue);
 	win->winSetEnabledTextColors(color, win->winGetEnabledTextBorderColor());
-	win->winHide(FALSE);
+	win->winHide(false);
 
 	// set the total BuildingsDestroyed
 	winName.format("ScoreScreen.wnd:StaticTextBuildingsDestroyed%d", pos);
@@ -1271,7 +1271,7 @@ void populatePlayerInfo( Player *player, Int pos)
 	winValue.format(L"%d", scoreKpr->getTotalBuildingsDestroyed());
 	GadgetStaticTextSetText(win, winValue);
 	win->winSetEnabledTextColors(color, win->winGetEnabledTextBorderColor());
-	win->winHide(FALSE);
+	win->winHide(false);
 
 	// set the total Resources
 	winName.format("ScoreScreen.wnd:StaticTextResources%d", pos);
@@ -1280,7 +1280,7 @@ void populatePlayerInfo( Player *player, Int pos)
 	winValue.format(L"%d", scoreKpr->getTotalMoneyEarned());
 	GadgetStaticTextSetText(win, winValue);
 	win->winSetEnabledTextColors(color, win->winGetEnabledTextBorderColor());
-	win->winHide(FALSE);
+	win->winHide(false);
 
 	// set the Score
 	/*
@@ -1334,7 +1334,7 @@ winName.format("ScoreScreen.wnd:StaticTextScore%d", pos);
 	winName.format("ScoreScreen.wnd:GameWindowWinner%d", pos);
 	win =  TheWindowManager->winGetWindowFromId( parent, TheNameKeyGenerator->nameToKey( winName ) );
 	DEBUG_ASSERTCRASH(win,("Could not find window %s on the score screen", winName.str()));
-	win->winHide(FALSE);
+	win->winHide(false);
 //	if(TheVictoryConditions->hasAchievedVictory(player))
 //		win->winEnable(TRUE);
 //	else if(TheVictoryConditions->hasBeenDefeated(player))
@@ -1415,17 +1415,17 @@ winName.format("ScoreScreen.wnd:StaticTextScore%d", pos);
 
 					UnsignedInt latestHumanInGame = 0;
 					UnsignedInt lastFrameOfGame = 0;
-					Bool gameEndedInDisconnect = TRUE;
-					Bool sawAnyDisconnects = FALSE;
-					Bool anyNonAI = FALSE;
-					Bool anyAI = FALSE;
+					Bool gameEndedInDisconnect = true;
+					Bool sawAnyDisconnects = false;
+					Bool anyNonAI = false;
+					Bool anyAI = false;
 					Int i=0;
 					for (; i<MAX_SLOTS; ++i)
 					{
 						const GameSlot *slot = TheGameInfo->getConstSlot(i);
 						if (slot->isOccupied() && i != localSlotNum && !slot->isAI())
 						{
-							anyNonAI = TRUE;
+							anyNonAI = true;
 						}
 						if (slot->isOccupied())
 						{
@@ -1440,7 +1440,7 @@ winName.format("ScoreScreen.wnd:StaticTextScore%d", pos);
 						}
 						if (slot->isAI())
 						{
-							anyAI = TRUE;
+							anyAI = true;
 						}
 					}
 					DEBUG_LOG(("Game ended on frame %d - TheGameLogic->getFrame()=%d", lastFrameOfGame-1, TheGameLogic->getFrame()-1));
@@ -1452,20 +1452,20 @@ winName.format("ScoreScreen.wnd:StaticTextScore%d", pos);
 						if (slot->isOccupied() && slot->disconnected())
 						{
 							DEBUG_LOG(("Marking game as a possible disconnect game"));
-							sawAnyDisconnects = TRUE;
+							sawAnyDisconnects = true;
 						}
 						if (slot->isOccupied() && !slot->disconnected() && i != localSlotNum &&
 							(slot->isAI() || (slot->lastFrameInGame() >= lastFrameOfGame/*TheGameLogic->getFrame()*/-1)))
 						{
 							DEBUG_LOG(("Marking game as not ending in disconnect"));
-							gameEndedInDisconnect = FALSE;
+							gameEndedInDisconnect = false;
 						}
 					}
 
 					if (!sawAnyDisconnects)
 					{
 						DEBUG_LOG(("Didn't see any disconnects - making gameEndedInDisconnect == FALSE"));
-						gameEndedInDisconnect = FALSE;
+						gameEndedInDisconnect = false;
 					}
 
 					if (gameEndedInDisconnect)
@@ -1481,7 +1481,7 @@ winName.format("ScoreScreen.wnd:StaticTextScore%d", pos);
 							else
 							{
 								DEBUG_LOG(("We were not to blame.  Changing gameEndedInDisconnect = false"));
-								gameEndedInDisconnect = FALSE;
+								gameEndedInDisconnect = false;
 							}
 						}
 						else
@@ -1501,18 +1501,18 @@ winName.format("ScoreScreen.wnd:StaticTextScore%d", pos);
  					if (TheGameSpyInfo)
 						TheGameSpyInfo->updateAdditionalGameSpyDisconnections(-1);
 
-					Bool sawEndOfGame = FALSE;
+					Bool sawEndOfGame = false;
 					if (TheVictoryConditions->isLocalAlliedDefeat() || TheVictoryConditions->isLocalAlliedVictory())
 					{
-						sawEndOfGame = TRUE;
+						sawEndOfGame = true;
 					}
 					if (TheVictoryConditions->isLocalDefeat())
 					{
-						sawEndOfGame = TRUE;
+						sawEndOfGame = true;
 					}
 					if (TheNetwork->sawCRCMismatch() || gameEndedInDisconnect)
 					{
-						sawEndOfGame = TRUE;
+						sawEndOfGame = true;
 					}
 					if (!sawEndOfGame)
 					{
@@ -1884,24 +1884,24 @@ void grabSinglePlayerInfo()
 	// We have no way of telling what sides we have in the game.  Hence, the hardcoding.
 	for(Int j = 0; j < MAX_RELATIONS; ++j )
 	{
-		Bool isFriend = TRUE;
+		Bool isFriend = true;
 
 		// set the string we'll be comparing to
 		switch (j) {
 		case USA_ENEMY:
-			isFriend = FALSE;
+			isFriend = false;
 			FALLTHROUGH;
 		case USA_FRIEND:
 			side.set("America");
 			break;
 		case CHINA_ENEMY:
-			isFriend = FALSE;
+			isFriend = false;
 			FALLTHROUGH;
 		case CHINA_FRIEND:
 			side.set("China");
 			break;
 		case GLA_ENEMY:
-			isFriend = FALSE;
+			isFriend = false;
 			FALLTHROUGH;
 		case GLA_FRIEND:
 			side.set("GLA");
@@ -1917,7 +1917,7 @@ void grabSinglePlayerInfo()
 		sg.m_totalUnitsDestroyed = 0;
 		sg.m_totalUnitsLost = 0;
 		sg.m_sideImage = nullptr;
-		Bool populate = FALSE;
+		Bool populate = false;
 		Color color;
 		for(Int i = 0; i < MAX_PLAYER_COUNT; ++i)
 		{
@@ -1925,10 +1925,10 @@ void grabSinglePlayerInfo()
 			if(player && player != localPlayer &&
 				 player->getSide().compare(side) == 0)
 			{
-				if ((TheGameLogic->isInSinglePlayerGame() == FALSE) || (player->getListInScoreScreen() == TRUE))
+				if ((TheGameLogic->isInSinglePlayerGame() == false) || (player->getListInScoreScreen() == true))
 				{
-					if((isFriend == TRUE && localPlayer->getRelationship(player->getDefaultTeam()) == ALLIES) ||
-							(isFriend == FALSE && localPlayer->getRelationship(player->getDefaultTeam()) == ENEMIES))
+					if((isFriend == true && localPlayer->getRelationship(player->getDefaultTeam()) == ALLIES) ||
+							(isFriend == false && localPlayer->getRelationship(player->getDefaultTeam()) == ENEMIES))
 					{
 						ScoreKeeper *sk = player->getScoreKeeper();
 						sg.m_totalBuildingsBuilt += sk->getTotalBuildingsBuilt();
@@ -1941,7 +1941,7 @@ void grabSinglePlayerInfo()
 						sg.m_totalUnitsLost += sk->getTotalUnitsLost();
 						sg.m_sideImage = player->getPlayerTemplate()->getSideIconImage();
 						color = player->getPlayerColor();
-						populate = TRUE;
+						populate = true;
 					}
 				}
 			}
@@ -1978,55 +1978,55 @@ void hideWindows( Int pos )
 		winName.format("ScoreScreen.wnd:StaticTextPlayer%d", i);
 		win =  TheWindowManager->winGetWindowFromId( parent, TheNameKeyGenerator->nameToKey( winName ) );
 		DEBUG_ASSERTCRASH(win,("Could not find window %s on the score screen", winName.str()));
-		win->winHide(TRUE);
+		win->winHide(true);
 
 		// set the player name
 		winName.format("ScoreScreen.wnd:StaticTextObserver%d", i);
 		win =  TheWindowManager->winGetWindowFromId( parent, TheNameKeyGenerator->nameToKey( winName ) );
 		DEBUG_ASSERTCRASH(win,("Could not find window %s on the score screen", winName.str()));
-		win->winHide(TRUE);
+		win->winHide(true);
 
 		// set the total units built
 		winName.format("ScoreScreen.wnd:StaticTextUnitsBuilt%d", i);
 		win =  TheWindowManager->winGetWindowFromId( parent, TheNameKeyGenerator->nameToKey( winName ) );
 		DEBUG_ASSERTCRASH(win,("Could not find window %s on the score screen", winName.str()));
-		win->winHide(TRUE);
+		win->winHide(true);
 
 		// set the total units Lost
 		winName.format("ScoreScreen.wnd:StaticTextUnitsLost%d", i);
 		win =  TheWindowManager->winGetWindowFromId( parent, TheNameKeyGenerator->nameToKey( winName ) );
 		DEBUG_ASSERTCRASH(win,("Could not find window %s on the score screen", winName.str()));
-		win->winHide(TRUE);
+		win->winHide(true);
 
 		// set the total units Destroyed
 		winName.format("ScoreScreen.wnd:StaticTextUnitsDestroyed%d", i);
 		win =  TheWindowManager->winGetWindowFromId( parent, TheNameKeyGenerator->nameToKey( winName ) );
 		DEBUG_ASSERTCRASH(win,("Could not find window %s on the score screen", winName.str()));
-		win->winHide(TRUE);
+		win->winHide(true);
 
 		// set the total BuildingsBuilt
 		winName.format("ScoreScreen.wnd:StaticTextBuildingsBuilt%d", i);
 		win =  TheWindowManager->winGetWindowFromId( parent, TheNameKeyGenerator->nameToKey( winName ) );
 		DEBUG_ASSERTCRASH(win,("Could not find window %s on the score screen", winName.str()));
-		win->winHide(TRUE);
+		win->winHide(true);
 
 		// set the total BuildingsLost
 		winName.format("ScoreScreen.wnd:StaticTextBuildingsLost%d", i);
 		win =  TheWindowManager->winGetWindowFromId( parent, TheNameKeyGenerator->nameToKey( winName ) );
 		DEBUG_ASSERTCRASH(win,("Could not find window %s on the score screen", winName.str()));
-		win->winHide(TRUE);
+		win->winHide(true);
 
 		// set the total BuildingsDestroyed
 		winName.format("ScoreScreen.wnd:StaticTextBuildingsDestroyed%d", i);
 		win =  TheWindowManager->winGetWindowFromId( parent, TheNameKeyGenerator->nameToKey( winName ) );
 		DEBUG_ASSERTCRASH(win,("Could not find window %s on the score screen", winName.str()));
-		win->winHide(TRUE);
+		win->winHide(true);
 
 		// set the total Resources
 		winName.format("ScoreScreen.wnd:StaticTextResources%d", i);
 		win =  TheWindowManager->winGetWindowFromId( parent, TheNameKeyGenerator->nameToKey( winName ) );
 		DEBUG_ASSERTCRASH(win,("Could not find window %s on the score screen", winName.str()));
-		win->winHide(TRUE);
+		win->winHide(true);
 
 		// set the total score
 		/*
@@ -2040,7 +2040,7 @@ winName.format("ScoreScreen.wnd:StaticTextScore%d", i);
 		winName.format("ScoreScreen.wnd:GameWindowWinner%d", i);
 		win =  TheWindowManager->winGetWindowFromId( parent, TheNameKeyGenerator->nameToKey( winName ) );
 		DEBUG_ASSERTCRASH(win,("Could not find window %s on the score screen", winName.str()));
-		win->winHide(TRUE);
+		win->winHide(true);
 
 
 //		// Set the Game Add Buttons
@@ -2068,57 +2068,57 @@ void setObserverWindows( Player *player, Int i )
 	DEBUG_ASSERTCRASH(win,("Could not find window %s on the score screen", winName.str()));
 
 	GadgetStaticTextSetText(win, player->getPlayerDisplayName());
-	win->winHide(FALSE);
+	win->winHide(false);
 	win->winSetEnabledTextColors(color, win->winGetEnabledTextBorderColor());
 
 	// set the player name
 	winName.format("ScoreScreen.wnd:StaticTextObserver%d", i);
 	win =  TheWindowManager->winGetWindowFromId( parent, TheNameKeyGenerator->nameToKey( winName ) );
 	DEBUG_ASSERTCRASH(win,("Could not find window %s on the score screen", winName.str()));
-	win->winHide(FALSE);
+	win->winHide(false);
 
 
 	// set the total units built
 	winName.format("ScoreScreen.wnd:StaticTextUnitsBuilt%d", i);
 	win =  TheWindowManager->winGetWindowFromId( parent, TheNameKeyGenerator->nameToKey( winName ) );
 	DEBUG_ASSERTCRASH(win,("Could not find window %s on the score screen", winName.str()));
-	win->winHide(TRUE);
+	win->winHide(true);
 
 	// set the total units Lost
 	winName.format("ScoreScreen.wnd:StaticTextUnitsLost%d", i);
 	win =  TheWindowManager->winGetWindowFromId( parent, TheNameKeyGenerator->nameToKey( winName ) );
 	DEBUG_ASSERTCRASH(win,("Could not find window %s on the score screen", winName.str()));
-	win->winHide(TRUE);
+	win->winHide(true);
 
 	// set the total units Destroyed
 	winName.format("ScoreScreen.wnd:StaticTextUnitsDestroyed%d", i);
 	win =  TheWindowManager->winGetWindowFromId( parent, TheNameKeyGenerator->nameToKey( winName ) );
 	DEBUG_ASSERTCRASH(win,("Could not find window %s on the score screen", winName.str()));
-	win->winHide(TRUE);
+	win->winHide(true);
 
 	// set the total BuildingsBuilt
 	winName.format("ScoreScreen.wnd:StaticTextBuildingsBuilt%d", i);
 	win =  TheWindowManager->winGetWindowFromId( parent, TheNameKeyGenerator->nameToKey( winName ) );
 	DEBUG_ASSERTCRASH(win,("Could not find window %s on the score screen", winName.str()));
-	win->winHide(TRUE);
+	win->winHide(true);
 
 	// set the total BuildingsLost
 	winName.format("ScoreScreen.wnd:StaticTextBuildingsLost%d", i);
 	win =  TheWindowManager->winGetWindowFromId( parent, TheNameKeyGenerator->nameToKey( winName ) );
 	DEBUG_ASSERTCRASH(win,("Could not find window %s on the score screen", winName.str()));
-	win->winHide(TRUE);
+	win->winHide(true);
 
 	// set the total BuildingsDestroyed
 	winName.format("ScoreScreen.wnd:StaticTextBuildingsDestroyed%d", i);
 	win =  TheWindowManager->winGetWindowFromId( parent, TheNameKeyGenerator->nameToKey( winName ) );
 	DEBUG_ASSERTCRASH(win,("Could not find window %s on the score screen", winName.str()));
-	win->winHide(TRUE);
+	win->winHide(true);
 
 	// set the total Resources
 	winName.format("ScoreScreen.wnd:StaticTextResources%d", i);
 	win =  TheWindowManager->winGetWindowFromId( parent, TheNameKeyGenerator->nameToKey( winName ) );
 	DEBUG_ASSERTCRASH(win,("Could not find window %s on the score screen", winName.str()));
-	win->winHide(TRUE);
+	win->winHide(true);
 
 	// set the total score
 	/*
@@ -2132,7 +2132,7 @@ winName.format("ScoreScreen.wnd:StaticTextScore%d", i);
 	winName.format("ScoreScreen.wnd:GameWindowWinner%d", i);
 	win =  TheWindowManager->winGetWindowFromId( parent, TheNameKeyGenerator->nameToKey( winName ) );
 	DEBUG_ASSERTCRASH(win,("Could not find window %s on the score screen", winName.str()));
-	win->winHide(FALSE);
+	win->winHide(false);
 	const PlayerTemplate *fact = player->getPlayerTemplate();
 	if(fact != nullptr)
 	{
@@ -2199,14 +2199,14 @@ void populateSideInfo( UnicodeString side,ScoreGather *sg, Int pos, Color color)
 	win =  TheWindowManager->winGetWindowFromId( parent, TheNameKeyGenerator->nameToKey( winName ) );
 	DEBUG_ASSERTCRASH(win,("Could not find window %s on the score screen", winName.str()));
 	GadgetStaticTextSetText(win, side);
-	win->winHide(FALSE);
+	win->winHide(false);
 	win->winSetEnabledTextColors(color, win->winGetEnabledTextBorderColor());
 
 	// set the player name
 	winName.format("ScoreScreen.wnd:StaticTextObserver%d", pos);
 	win =  TheWindowManager->winGetWindowFromId( parent, TheNameKeyGenerator->nameToKey( winName ) );
 	DEBUG_ASSERTCRASH(win,("Could not find window %s on the score screen", winName.str()));
-	win->winHide(TRUE);
+	win->winHide(true);
 
 	// set the total units built
 	winName.format("ScoreScreen.wnd:StaticTextUnitsBuilt%d", pos);
@@ -2215,7 +2215,7 @@ void populateSideInfo( UnicodeString side,ScoreGather *sg, Int pos, Color color)
 	winValue.format(L"%d", sg->m_totalUnitsBuilt);
 	GadgetStaticTextSetText(win, winValue);
 	win->winSetEnabledTextColors(color, win->winGetEnabledTextBorderColor());
-	win->winHide(FALSE);
+	win->winHide(false);
 
 	// set the total units Lost
 	winName.format("ScoreScreen.wnd:StaticTextUnitsLost%d", pos);
@@ -2224,7 +2224,7 @@ void populateSideInfo( UnicodeString side,ScoreGather *sg, Int pos, Color color)
 	winValue.format(L"%d", sg->m_totalUnitsLost);
 	GadgetStaticTextSetText(win, winValue);
 	win->winSetEnabledTextColors(color, win->winGetEnabledTextBorderColor());
-	win->winHide(FALSE);
+	win->winHide(false);
 
 	// set the total units Destroyed
 	winName.format("ScoreScreen.wnd:StaticTextUnitsDestroyed%d", pos);
@@ -2233,7 +2233,7 @@ void populateSideInfo( UnicodeString side,ScoreGather *sg, Int pos, Color color)
 	winValue.format(L"%d", sg->m_totalUnitsDestroyed);
 	GadgetStaticTextSetText(win, winValue);
 	win->winSetEnabledTextColors(color, win->winGetEnabledTextBorderColor());
-	win->winHide(FALSE);
+	win->winHide(false);
 
 	// set the total BuildingsBuilt
 	winName.format("ScoreScreen.wnd:StaticTextBuildingsBuilt%d", pos);
@@ -2242,7 +2242,7 @@ void populateSideInfo( UnicodeString side,ScoreGather *sg, Int pos, Color color)
 	winValue.format(L"%d", sg->m_totalBuildingsBuilt);
 	GadgetStaticTextSetText(win, winValue);
 	win->winSetEnabledTextColors(color, win->winGetEnabledTextBorderColor());
-	win->winHide(FALSE);
+	win->winHide(false);
 
 	// set the total BuildingsLost
 	winName.format("ScoreScreen.wnd:StaticTextBuildingsLost%d", pos);
@@ -2251,7 +2251,7 @@ void populateSideInfo( UnicodeString side,ScoreGather *sg, Int pos, Color color)
 	winValue.format(L"%d", sg->m_totalBuildingsLost);
 	GadgetStaticTextSetText(win, winValue);
 	win->winSetEnabledTextColors(color, win->winGetEnabledTextBorderColor());
-	win->winHide(FALSE);
+	win->winHide(false);
 
 	// set the total BuildingsDestroyed
 	winName.format("ScoreScreen.wnd:StaticTextBuildingsDestroyed%d", pos);
@@ -2260,7 +2260,7 @@ void populateSideInfo( UnicodeString side,ScoreGather *sg, Int pos, Color color)
 	winValue.format(L"%d", sg->m_totalBuildingsDestroyed);
 	GadgetStaticTextSetText(win, winValue);
 	win->winSetEnabledTextColors(color, win->winGetEnabledTextBorderColor());
-	win->winHide(FALSE);
+	win->winHide(false);
 
 	// set the total Resources
 	winName.format("ScoreScreen.wnd:StaticTextResources%d", pos);
@@ -2269,7 +2269,7 @@ void populateSideInfo( UnicodeString side,ScoreGather *sg, Int pos, Color color)
 	winValue.format(L"%d", sg->m_totalMoneyEarned);
 	GadgetStaticTextSetText(win, winValue);
 	win->winSetEnabledTextColors(color, win->winGetEnabledTextBorderColor());
-	win->winHide(FALSE);
+	win->winHide(false);
 
 	// set the Score
 	/*
@@ -2288,7 +2288,7 @@ winName.format("ScoreScreen.wnd:StaticTextScore%d", pos);
 	DEBUG_ASSERTCRASH(win,("Could not find window %s on the score screen", winName.str()));
 	if(sg->m_sideImage)
 	{
-		win->winHide(FALSE);
+		win->winHide(false);
 		win->winSetEnabledImage(0, sg->m_sideImage);
 	}
 

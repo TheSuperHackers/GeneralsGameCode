@@ -45,7 +45,7 @@
 //-------------------------------------------------------------------------------------------------
 LaserUpdateModuleData::LaserUpdateModuleData()
 {
-	m_parentFireBoneOnTurret = FALSE;
+	m_parentFireBoneOnTurret = false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -82,7 +82,7 @@ LaserRadiusUpdate::LaserRadiusUpdate()
 //-------------------------------------------------------------------------------------------------
 LaserUpdate::LaserUpdate( Thing *thing, const ModuleData* moduleData ) : ClientUpdateModule( thing, moduleData )
 {
-	m_dirty = FALSE;
+	m_dirty = false;
 	m_endPos.zero();
 	m_startPos.zero();
 	m_particleSystemID = INVALID_PARTICLE_SYSTEM_ID;

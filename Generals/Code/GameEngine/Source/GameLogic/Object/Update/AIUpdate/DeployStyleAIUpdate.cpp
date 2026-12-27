@@ -80,12 +80,12 @@ Bool DeployStyleAIUpdate::isIdle() const
 void DeployStyleAIUpdate::reset()
 {
 	m_designatedTargetID	= INVALID_ID;
-	m_isAttackMultiple		= FALSE;
-	m_overriddenAttack		= FALSE;
-	m_isGuardingPosition	= FALSE;
-	m_isAttackObject			= FALSE;
+	m_isAttackMultiple		= false;
+	m_overriddenAttack		= false;
+	m_isGuardingPosition	= false;
+	m_isAttackObject			= false;
 	m_attackObjectID			= INVALID_ID;
-	m_isAttackPosition		= FALSE;
+	m_isAttackPosition		= false;
 	m_position.zero();
 }
 
@@ -105,7 +105,7 @@ void DeployStyleAIUpdate::aiDoCommand( const AICommandParms* parms )
 		if( parms->m_cmd != AICMD_IDLE )
 		{
 			m_lastOutsideCommand.store( *parms );
-			m_hasOutsideCommand = TRUE;
+			m_hasOutsideCommand = true;
 		}
 
 		if( m_state != DEPLOY && m_state != UNDEPLOY )
@@ -117,7 +117,7 @@ void DeployStyleAIUpdate::aiDoCommand( const AICommandParms* parms )
 		{
 			case AICMD_GUARD_POSITION:
 				m_position.set( parms->m_pos );
-				m_isGuardingPosition = TRUE;
+				m_isGuardingPosition = true;
 				//fall through (no break)
 			case AICMD_GUARD_OBJECT:
 			case AICMD_GUARD_AREA:
@@ -126,15 +126,15 @@ void DeployStyleAIUpdate::aiDoCommand( const AICommandParms* parms )
 			case AICMD_ATTACKFOLLOW_WAYPOINT_PATH:
 			case AICMD_ATTACKFOLLOW_WAYPOINT_PATH_AS_TEAM:
 			case AICMD_ATTACK_AREA:
-				m_isAttackMultiple = TRUE;
+				m_isAttackMultiple = true;
 				break;
 			case AICMD_ATTACK_OBJECT:
 			case AICMD_FORCE_ATTACK_OBJECT:
-				m_isAttackObject = TRUE;
+				m_isAttackObject = true;
 				m_attackObjectID = parms->m_obj ? parms->m_obj->getID() : INVALID_ID;
 				break;
 			case AICMD_ATTACK_POSITION:
-				m_isAttackPosition = TRUE;
+				m_isAttackPosition = true;
 				m_position.set( parms->m_pos );
 				break;
 		}
@@ -153,9 +153,9 @@ UpdateSleepTime DeployStyleAIUpdate::update()
 	// when we have a pending command...
 	Object *self = getObject();
 	Weapon *weapon = self->getCurrentWeapon();
-	Bool inRange = FALSE;
+	Bool inRange = false;
 	Object *designatedTarget = nullptr;
-	Bool isAttacking = FALSE;
+	Bool isAttacking = false;
 
 	if( weapon )
 	{
@@ -163,7 +163,7 @@ UpdateSleepTime DeployStyleAIUpdate::update()
 		{
 			//Handle force attacking attacking specific position
 			inRange = weapon->isWithinAttackRange( self, &m_position );
-			isAttacking = TRUE;
+			isAttacking = true;
 		}
 		else if( m_isAttackObject )
 		{
@@ -176,12 +176,12 @@ UpdateSleepTime DeployStyleAIUpdate::update()
 			if( designatedTarget )
 			{
 				inRange = weapon->isWithinAttackRange( self, designatedTarget );
-				isAttacking = TRUE;
+				isAttacking = true;
 			}
 		}
 		else if( m_isAttackMultiple )
 		{
-			Bool newTarget = FALSE;
+			Bool newTarget = false;
 			//Handle attackmove and guard.
 			//We are attacking in a different way... so attempt to figure out how.
 			WhichTurretType tur = getWhichTurretForCurWeapon();
@@ -203,22 +203,22 @@ UpdateSleepTime DeployStyleAIUpdate::update()
 			if( designatedTarget && designatedTarget->isEffectivelyDead() )
 			{
 				//See if we can acquire one!
-				designatedTarget = getNextMoodTarget( TRUE, FALSE );
-				newTarget = TRUE;
+				designatedTarget = getNextMoodTarget( true, false );
+				newTarget = true;
 			}
 			if( !designatedTarget && m_isGuardingPosition )
 			{
 				//While guarding, acquire a target periodically.
-				designatedTarget = getNextMoodTarget( FALSE, FALSE );
+				designatedTarget = getNextMoodTarget( false, false );
 				if( designatedTarget )
 				{
 					inRange = weapon->isWithinAttackRange( self, designatedTarget );
-					isAttacking = TRUE;
+					isAttacking = true;
 					if( inRange )
 					{
 						//Continue overriding it as long as there are enemies in range!
 						aiAttackObject( designatedTarget, NO_MAX_SHOTS_LIMIT, CMD_FROM_AI );
-						m_overriddenAttack = TRUE;
+						m_overriddenAttack = true;
 						m_designatedTargetID = designatedTarget->getID();
 					}
 					else
@@ -235,7 +235,7 @@ UpdateSleepTime DeployStyleAIUpdate::update()
 			{
 				//Finally... we have a target -- so are we in range?
 				inRange = weapon->isWithinAttackRange( self, designatedTarget );
-				isAttacking = TRUE;
+				isAttacking = true;
 				m_designatedTargetID = designatedTarget->getID();
 				if( m_overriddenAttack && newTarget && inRange )
 				{
@@ -293,7 +293,7 @@ UpdateSleepTime DeployStyleAIUpdate::update()
 				if( m_isAttackMultiple && inRange && isAttacking && designatedTarget )
 				{
 					aiAttackObject( designatedTarget, NO_MAX_SHOTS_LIMIT, CMD_FROM_AI );
-					m_overriddenAttack = TRUE;
+					m_overriddenAttack = true;
 				}
 			}
 			break;

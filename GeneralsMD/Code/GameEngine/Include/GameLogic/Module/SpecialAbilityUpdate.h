@@ -96,23 +96,23 @@ public:
 		m_effectDuration = 0;
 		m_maxSpecialObjects = 1;
 		m_effectValue = 1;
-		m_specialObjectsPersistent = FALSE;
-		m_uniqueSpecialObjectTargets = FALSE;
-		m_specialObjectsPersistWhenOwnerDies = FALSE;
-		m_skipPackingWithNoTarget = FALSE;
-		m_flipObjectAfterPacking = FALSE;
-		m_flipObjectAfterUnpacking = FALSE;
+		m_specialObjectsPersistent = false;
+		m_uniqueSpecialObjectTargets = false;
+		m_specialObjectsPersistWhenOwnerDies = false;
+		m_skipPackingWithNoTarget = false;
+		m_flipObjectAfterPacking = false;
+		m_flipObjectAfterUnpacking = false;
 		m_disableFXParticleSystem = nullptr;
 		m_fleeRangeAfterCompletion = 0.0f;
-		m_doCaptureFX = FALSE;
-		m_alwaysValidateSpecialObjects = FALSE;
-		m_loseStealthOnTrigger = FALSE;
+		m_doCaptureFX = false;
+		m_alwaysValidateSpecialObjects = false;
+		m_loseStealthOnTrigger = false;
 		m_awardXPForTriggering = 0;
 		m_skillPointsForTriggering = -1;
-		m_approachRequiresLOS = TRUE;
+		m_approachRequiresLOS = true;
 		m_preTriggerUnstealthFrames = 0;
-    m_needToFaceTarget = TRUE;
-    m_persistenceRequiresRecharge = FALSE;
+    m_needToFaceTarget = true;
+    m_persistenceRequiresRecharge = false;
 	}
 
 	static void buildFieldParse(MultiIniFieldParse& p)

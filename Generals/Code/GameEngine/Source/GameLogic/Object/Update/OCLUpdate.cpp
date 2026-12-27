@@ -45,7 +45,7 @@ OCLUpdateModuleData::OCLUpdateModuleData()
 	m_minDelay = 0;
 	m_maxDelay = 0;
 	m_ocl = nullptr;
-	m_isCreateAtEdge = FALSE;
+	m_isCreateAtEdge = false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -121,12 +121,12 @@ UpdateSleepTime OCLUpdate::update()
 Bool OCLUpdate::shouldCreate()
 {
 	if( TheGameLogic->getFrame() < m_nextCreationFrame )
-		return FALSE;//too soon
+		return false;//too soon
 
 	if( getObject()->getStatusBits().test( OBJECT_STATUS_UNDER_CONSTRUCTION ) )
-		return FALSE;// not built yet
+		return false;// not built yet
 
-	return TRUE;
+	return true;
 }
 
 // ------------------------------------------------------------------------------------------------

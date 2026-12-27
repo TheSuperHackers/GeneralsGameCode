@@ -136,13 +136,13 @@ void enableLetterBox(Bool enable)
 {
 	if (enable)
 	{
-		HideControlBar(TRUE);
-		TheDisplay->enableLetterBox(TRUE);
+		HideControlBar(true);
+		TheDisplay->enableLetterBox(true);
 	}
 	else
 	{
-		ShowControlBar(FALSE);
-		TheDisplay->enableLetterBox(FALSE);
+		ShowControlBar(false);
+		TheDisplay->enableLetterBox(false);
 	}
 }
 

@@ -122,7 +122,7 @@ void SquishCollide::onCollide( Object *other, const Coord3D *loc, const Coord3D 
 			damageInfo.in.m_sourceID = other->getID();
 			damageInfo.in.m_amount = HUGE_DAMAGE_AMOUNT;			// make sure they die
 			getObject()->attemptDamage( &damageInfo );
-			getObject()->friend_setUndetectedDefector( FALSE );// My secret is out
+			getObject()->friend_setUndetectedDefector( false );// My secret is out
 		}
 
 

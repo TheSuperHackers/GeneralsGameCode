@@ -100,8 +100,8 @@ FirestormDynamicGeometryInfoUpdate::FirestormDynamicGeometryInfoUpdate( Thing *t
 
 	for( Int i = 0; i < MAX_FIRESTORM_SYSTEMS; i++ )
 		m_myParticleSystemID[ i ] = INVALID_PARTICLE_SYSTEM_ID;
-	m_effectsFired = FALSE;
-	m_scorchPlaced = FALSE;
+	m_effectsFired = false;
+	m_scorchPlaced = false;
 	m_lastDamageFrame = 0;
 
 }
@@ -129,7 +129,7 @@ UpdateSleepTime FirestormDynamicGeometryInfoUpdate::update()
 	const FirestormDynamicGeometryInfoUpdateModuleData *modData = getFirestormDynamicGeometryInfoUpdateModuleData();
 
 	// start effects for the first time
-	if( m_effectsFired == FALSE )
+	if( m_effectsFired == false )
 	{
 		ParticleSystem *sys;
 
@@ -162,7 +162,7 @@ UpdateSleepTime FirestormDynamicGeometryInfoUpdate::update()
 		FXList::doFXObj( modData->m_fxList, getObject() );
 
 		// effects have been fired
-		m_effectsFired = TRUE;
+		m_effectsFired = true;
 
 	}
 
@@ -200,11 +200,11 @@ UpdateSleepTime FirestormDynamicGeometryInfoUpdate::update()
 	}
 
 	// when we first start running backward ... make a scorch mark
-	if( m_switchedDirections == TRUE && m_scorchPlaced == FALSE )
+	if( m_switchedDirections == true && m_scorchPlaced == false )
 	{
 
 		TheGameClient->addScorch( getObject()->getPosition(), modData->m_scorchSize, SCORCH_1 );
-		m_scorchPlaced = TRUE;
+		m_scorchPlaced = true;
 
 	}
 

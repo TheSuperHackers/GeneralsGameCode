@@ -165,7 +165,7 @@ BOOL CExportDlg::OnInitDialog()
 	got_lang = FALSE;
 	while ( (info = GetLangInfo ( lang_index )) != nullptr )
 	{
-		if ( TRUE )//info->langid != LANGID_US )
+		if ( true )//info->langid != LANGID_US )
 		{
 			combo->InsertString ( index, info->name );
 			combo->SetItemDataPtr ( index, info );

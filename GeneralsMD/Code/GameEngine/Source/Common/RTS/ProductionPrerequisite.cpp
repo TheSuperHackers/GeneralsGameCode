@@ -239,14 +239,14 @@ UnicodeString ProductionPrerequisite::getRequiresList(const Player *player) cons
 	Bool orRequirements[MAX_PREREQ];
 	for (i = 0; i < MAX_PREREQ; i++)
 	{
-		orRequirements[i] = FALSE;
+		orRequirements[i] = false;
 	}
 	// account for the "or" unit cases, start for loop at 1
 	for (i = 1; i < cnt; i++)
 	{
 		if (m_prereqUnits[i].flags & UNIT_OR_WITH_PREV)
 		{
-			orRequirements[i] = TRUE;     // set the flag for this unit to be "ored" with previous
+			orRequirements[i] = true;     // set the flag for this unit to be "ored" with previous
 			ownCount[i] += ownCount[i-1];	// lump 'em together for prereq purposes
 			ownCount[i-1] = -1;						// flag for "ignore me"
 		}
@@ -291,15 +291,15 @@ UnicodeString ProductionPrerequisite::getRequiresList(const Player *player) cons
 		}
 	}
 
-	Bool hasSciences = TRUE;
+	Bool hasSciences = true;
 	// gotta have all the prereq sciences.
 	for (i = 0; i < m_prereqSciences.size(); i++)
 	{
 		if (!player->hasScience(m_prereqSciences[i]))
-			hasSciences = FALSE;
+			hasSciences = false;
 	}
 
-	if (hasSciences == FALSE) {
+	if (hasSciences == false) {
 		if (firstRequirement) {
 			firstRequirement = false;
 		} else {

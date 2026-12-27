@@ -60,7 +60,7 @@ GameSpyInfo::GameSpyInfo()
 {
 	reset();
 	TheGameSpyGame = &m_localStagingRoom;
-	m_isDisconAfterGameStart = FALSE;
+	m_isDisconAfterGameStart = false;
 }
 
 GameSpyInfo::~GameSpyInfo()
@@ -71,8 +71,8 @@ GameSpyInfo::~GameSpyInfo()
 
 void GameSpyInfo::reset()
 {
-	m_sawFullGameList = FALSE;
-	m_isDisconAfterGameStart = FALSE;
+	m_sawFullGameList = false;
+	m_isDisconAfterGameStart = false;
 	m_currentGroupRoomID = 0;
 	clearGroupRoomList();
 	clearStagingRoomList();
@@ -88,8 +88,8 @@ void GameSpyInfo::reset()
 	m_localName.clear();
 	m_localProfileID = 0;
 	m_maxMessagesPerUpdate = 100;
-	m_disallowAsainText = FALSE;
-	m_disallowNonAsianText = FALSE;
+	m_disallowAsainText = false;
+	m_disallowNonAsianText = false;
 	m_disconReason = 0;
 	m_localBaseName.clear();
 	m_localEmail.clear();
@@ -242,7 +242,7 @@ void GameSpyInfo::setGameOptions()
 	TheGameSpyPeerMessageQueue->addRequest(req);
 
 	req.peerRequestType = PeerRequest::PEERREQUEST_UTMROOM;
-	req.UTM.isStagingRoom = TRUE;
+	req.UTM.isStagingRoom = true;
 	req.id = "Pings/";
 	AsciiString pings;
 	for (i=0; i<MAX_SLOTS; ++i)
@@ -273,7 +273,7 @@ void GameSpyInfo::addGroupRoom( GameSpyGroupRoom room )
 {
 	if (room.m_groupID == 0)
 	{
-		m_gotGroupRoomList = TRUE;
+		m_gotGroupRoomList = true;
 
 		GroupRoomMap::iterator iter;
 
@@ -290,7 +290,7 @@ void GameSpyInfo::addGroupRoom( GameSpyGroupRoom room )
 				AsciiString groupLabel;
 				groupLabel.format("GUI:%s", room.m_name.str());
 
-				Bool exists = FALSE;
+				Bool exists = false;
 				UnicodeString groupName = TheGameText->fetch(groupLabel, &exists);
 				if (exists)
 				{
@@ -425,8 +425,8 @@ void GameSpyInfo::playerLeftGroupRoom( AsciiString nick )
 void GameSpyInfo::clearStagingRoomList()
 {
 	Int numRoomsRemoved = 0;
-	m_sawFullGameList = FALSE;
-	m_stagingRoomsDirty = FALSE;
+	m_sawFullGameList = false;
+	m_stagingRoomsDirty = false;
 
 	StagingRoomMap::iterator it = m_stagingRooms.begin();
 	while (it != m_stagingRooms.end())
@@ -494,13 +494,13 @@ void GameSpyInfo::leaveStagingRoom()
 	TheGameSpyPeerMessageQueue->addRequest(req);
 	m_playerInfoMap.clear();
 	m_joinedStagingRoom = FALSE;
-	m_isHosting = FALSE;
+	m_isHosting = false;
 }
 
 void GameSpyInfo::markAsStagingRoomHost()
 {
 	m_localStagingRoomID = 0;
-	m_joinedStagingRoom = FALSE; m_isHosting = TRUE;
+	m_joinedStagingRoom = FALSE; m_isHosting = true;
 
   // There are a few options we don't want to reset when we are hosting (they carry over
   // from the the create game dialog).
@@ -528,14 +528,14 @@ void GameSpyInfo::markAsStagingRoomHost()
 	m_localStagingRoom.setLocalName(m_localName);
 
 	TheMapCache->updateCache();
-	m_localStagingRoom.setMap(getDefaultMap(TRUE));
+	m_localStagingRoom.setMap(getDefaultMap(true));
 	m_localStagingRoom.adjustSlotsForMap(); // close slots that the map can't hold. BGC
 }
 
 void GameSpyInfo::markAsStagingRoomJoiner( Int game )
 {
 	m_localStagingRoomID = game;
-	m_joinedStagingRoom = TRUE; m_isHosting = FALSE;
+	m_joinedStagingRoom = TRUE; m_isHosting = false;
 	m_localStagingRoom.reset();
 	m_localStagingRoom.enterGame();
 	StagingRoomMap::iterator it = m_stagingRooms.find(game);
@@ -843,14 +843,14 @@ void GameSpyInfo::updateAdditionalGameSpyDisconnections(Int count)
 			}
 		}
 
-		Bool anyAI = FALSE;
+		Bool anyAI = false;
 		for (Int i=0; i<MAX_SLOTS; ++i)
 		{
 			const GameSlot *slot = TheGameInfo->getConstSlot(i);
 
 			if (slot->isAI())
 			{
-				anyAI = TRUE;
+				anyAI = true;
 			}
 		}
 
@@ -874,8 +874,8 @@ void GameSpyInfo::updateAdditionalGameSpyDisconnections(Int count)
 		req.nick = TheGameSpyInfo->getLocalBaseName().str();
 		req.password = TheGameSpyInfo->getLocalPassword().str();
 		req.player = stats;
-		req.addDesync = FALSE;
-		req.addDiscon = FALSE;
+		req.addDesync = false;
+		req.addDiscon = false;
 		req.lastHouse = ptIdx;
 
 		TheGameSpyPSMessageQueue->addRequest(req);

@@ -85,7 +85,7 @@ UpdateSleepTime DelayedWeaponSetUpgradeUpdate::update()
 Bool DelayedWeaponSetUpgradeUpdate::isTriggeredBy(const UpgradeMaskType& potentialMask )
 {
 	potentialMask;
-	return FALSE;
+	return false;
 }
 
 void DelayedWeaponSetUpgradeUpdate::setDelay( UnsignedInt startingDelay )

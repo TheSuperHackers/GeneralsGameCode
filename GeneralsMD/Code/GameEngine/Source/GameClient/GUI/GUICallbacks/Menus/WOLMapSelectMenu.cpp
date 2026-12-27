@@ -50,7 +50,7 @@ static NameKeyType buttonBack = NAMEKEY_INVALID;
 static NameKeyType buttonOK = NAMEKEY_INVALID;
 static NameKeyType listboxMap = NAMEKEY_INVALID;
 static GameWindow *parent = nullptr;
-static Bool raiseMessageBoxes = FALSE;
+static Bool raiseMessageBoxes = false;
 static GameWindow *winMapPreview = nullptr;
 static NameKeyType winMapPreviewID = NAMEKEY_INVALID;
 
@@ -158,13 +158,13 @@ void WOLMapSelectMenuInit( WindowLayout *layout, void *userData )
 	if( TheGameSpyInfo->getCurrentStagingRoom()->getUseStats() )
 	{
 		//disable unofficial maps if stats are being recorded
-		GadgetRadioSetSelection( radioButtonSystemMaps, FALSE );
-		radioButtonUserMaps->winEnable( FALSE );
+		GadgetRadioSetSelection( radioButtonSystemMaps, false );
+		radioButtonUserMaps->winEnable( false );
 	}
 	else if (usesSystemMapDir)
-		GadgetRadioSetSelection( radioButtonSystemMaps, FALSE );
+		GadgetRadioSetSelection( radioButtonSystemMaps, false );
 	else
-		GadgetRadioSetSelection( radioButtonUserMaps, FALSE );
+		GadgetRadioSetSelection( radioButtonUserMaps, false );
 
 	AsciiString tmpString;
 	for (Int i = 0; i < MAX_SLOTS; i++)
@@ -173,12 +173,12 @@ void WOLMapSelectMenuInit( WindowLayout *layout, void *userData )
 		buttonMapStartPositionID[i] = TheNameKeyGenerator->nameToKey( tmpString );
 		buttonMapStartPosition[i] = TheWindowManager->winGetWindowFromId( winMapPreview, buttonMapStartPositionID[i] );
 		DEBUG_ASSERTCRASH(buttonMapStartPosition[i], ("Could not find the ButtonMapStartPosition[%d]",i ));
-		buttonMapStartPosition[i]->winHide(TRUE);
-		buttonMapStartPosition[i]->winEnable(FALSE);
+		buttonMapStartPosition[i]->winHide(true);
+		buttonMapStartPosition[i]->winEnable(false);
 	}
 
-	raiseMessageBoxes = TRUE;
-	showGameSpyGameOptionsUnderlyingGUIElements( FALSE );
+	raiseMessageBoxes = true;
+	showGameSpyGameOptionsUnderlyingGUIElements( false );
 
 	// get the listbox window
 	NameKeyType mapListID = TheNameKeyGenerator->nameToKey( "WOLMapSelectMenu.wnd:ListboxMap" );
@@ -187,7 +187,7 @@ void WOLMapSelectMenuInit( WindowLayout *layout, void *userData )
 	{
 		if (TheMapCache)
 			TheMapCache->updateCache();
-		populateMapListbox( mapList, usesSystemMapDir, TRUE, TheGameSpyGame->getMap() );
+		populateMapListbox( mapList, usesSystemMapDir, true, TheGameSpyGame->getMap() );
 	}
 
 }
@@ -200,7 +200,7 @@ void WOLMapSelectMenuShutdown( WindowLayout *layout, void *userData )
 	NullifyControls();
 
 	// hide menu
-	layout->hide( TRUE );
+	layout->hide( true );
 
 	// our shutdown is complete
 	TheShell->shutdownComplete( layout );
@@ -307,7 +307,7 @@ WindowMsgHandledType WOLMapSelectMenuSystem( GameWindow *window, UnsignedInt msg
 
 			// if we're givin the opportunity to take the keyboard focus we must say we want it
 			if( mData1 == TRUE )
-				*(Bool *)mData2 = TRUE;
+				*(Bool *)mData2 = true;
 
 			return MSG_HANDLED;
 
@@ -387,7 +387,7 @@ WindowMsgHandledType WOLMapSelectMenuSystem( GameWindow *window, UnsignedInt msg
 
 			if( controlID == buttonBack )
 			{
-				showGameSpyGameOptionsUnderlyingGUIElements( TRUE );
+				showGameSpyGameOptionsUnderlyingGUIElements( true );
 
 				if (WOLMapSelectLayout)
 				{
@@ -402,18 +402,18 @@ WindowMsgHandledType WOLMapSelectMenuSystem( GameWindow *window, UnsignedInt msg
 			{
 				if (TheMapCache)
 					TheMapCache->updateCache();
-				populateMapListbox( mapList, TRUE, TRUE, TheGameSpyGame->getMap() );
+				populateMapListbox( mapList, true, true, TheGameSpyGame->getMap() );
 				CustomMatchPreferences pref;
-				pref.setUsesSystemMapDir(TRUE);
+				pref.setUsesSystemMapDir(true);
 				pref.write();
 			}
 			else if ( controlID == radioButtonUserMapsID )
 			{
 				if (TheMapCache)
 					TheMapCache->updateCache();
-				populateMapListbox( mapList, FALSE, TRUE, TheGameSpyGame->getMap() );
+				populateMapListbox( mapList, false, true, TheGameSpyGame->getMap() );
 				CustomMatchPreferences pref;
-				pref.setUsesSystemMapDir(FALSE);
+				pref.setUsesSystemMapDir(false);
 				pref.write();
 			}
 			else if( controlID == buttonOK )
@@ -444,7 +444,7 @@ WindowMsgHandledType WOLMapSelectMenuSystem( GameWindow *window, UnsignedInt msg
 					std::map<AsciiString, MapMetaData>::iterator it = TheMapCache->find(asciiMap);
 					if (it != TheMapCache->end())
 					{
-						TheGameSpyGame->getGameSpySlot(0)->setMapAvailability(TRUE);
+						TheGameSpyGame->getGameSpySlot(0)->setMapAvailability(true);
 						TheGameSpyGame->setMapCRC( it->second.m_CRC );
 						TheGameSpyGame->setMapSize( it->second.m_filesize );
 					}
@@ -464,7 +464,7 @@ WindowMsgHandledType WOLMapSelectMenuSystem( GameWindow *window, UnsignedInt msg
 						WOLMapSelectLayout = nullptr;
 					}
 
-					showGameSpyGameOptionsUnderlyingGUIElements( TRUE );
+					showGameSpyGameOptionsUnderlyingGUIElements( true );
 
 					WOLPositionStartSpots();
 

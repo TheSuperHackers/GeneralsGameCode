@@ -201,17 +201,17 @@ static GameWindow *   radioLow   = nullptr;
 */
 
 DisplaySettings oldDispSettings, newDispSettings;
-Bool dispChanged = FALSE;
+Bool dispChanged = false;
 extern Int timer;
 extern void DoResolutionDialog();
-static Bool ignoreSelected = FALSE;
+static Bool ignoreSelected = false;
 WindowLayout *OptionsLayout = nullptr;
 
 static OptionPreferences *pref = nullptr;
 
 static void setDefaults()
 {
-	constexpr const Bool ModifyDisplaySettings = FALSE;
+	constexpr const Bool ModifyDisplaySettings = false;
 
 	//-------------------------------------------------------------------------------------------------
 	// provider type
@@ -223,13 +223,13 @@ static void setDefaults()
 
 	//-------------------------------------------------------------------------------------------------
 	// language filter
-	GadgetCheckBoxSetChecked( checkLanguageFilter, TRUE );
+	GadgetCheckBoxSetChecked( checkLanguageFilter, true );
 
 	if constexpr (ModifyDisplaySettings)
 	{
 	//-------------------------------------------------------------------------------------------------
 	// LOD
-	if ((TheGameLogic->isInGame() == FALSE) || (TheGameLogic->isInShellGame() == TRUE))
+	if ((TheGameLogic->isInGame() == false) || (TheGameLogic->isInShellGame() == true))
 	{
 		GadgetComboBoxSetSelectedPos(comboBoxDetail, (Int)TheGameLODManager->getRecommendedStaticLODLevel());
 	}
@@ -237,7 +237,7 @@ static void setDefaults()
 	//-------------------------------------------------------------------------------------------------
 	// Resolution
 	//Find index of 800x600 mode.
-	if ((TheGameLogic->isInGame() == FALSE || TheGameLogic->isInShellGame() == TRUE) && !TheGameSpyInfo) {
+	if ((TheGameLogic->isInGame() == false || TheGameLogic->isInShellGame() == true) && !TheGameSpyInfo) {
 		Int numResolutions = TheDisplay->getDisplayModeCount();
 		Int defaultResIndex=0;
 		for( Int i = 0; i < numResolutions; ++i )
@@ -254,7 +254,7 @@ static void setDefaults()
 
 	//-------------------------------------------------------------------------------------------------
 	// Mouse Mode
-	GadgetCheckBoxSetChecked(checkAlternateMouse, FALSE);
+	GadgetCheckBoxSetChecked(checkAlternateMouse, false);
 
 	//-------------------------------------------------------------------------------------------------
 //	// scroll speed val
@@ -287,7 +287,7 @@ static void setDefaults()
 
 	if constexpr (ModifyDisplaySettings)
 	{
-	if ((TheGameLogic->isInGame() == FALSE) || (TheGameLogic->isInShellGame() == TRUE))
+	if ((TheGameLogic->isInGame() == false) || (TheGameLogic->isInShellGame() == true))
 	{
 		//-------------------------------------------------------------------------------------------------
 		// Texture resolution slider
@@ -722,7 +722,7 @@ static void saveOptions()
 
 		if (TheGlobalData->m_displayGamma != gammaval)
 		{	TheWritableGlobalData->m_displayGamma = gammaval;
-			TheDisplay->setGamma(TheGlobalData->m_displayGamma,0.0f, 1.0f, FALSE);
+			TheDisplay->setGamma(TheGlobalData->m_displayGamma,0.0f, 1.0f, false);
 		}
  	}
 
@@ -844,7 +844,7 @@ static void saveOptions()
 		{
 			if (TheDisplay->setDisplayMode(xres,yres,bitDepth,TheDisplay->getWindowed()))
 			{
-				dispChanged = TRUE;
+				dispChanged = true;
 				TheWritableGlobalData->m_xResolution = xres;
 				TheWritableGlobalData->m_yResolution = yres;
 
@@ -882,12 +882,12 @@ static void DestroyOptionsLayout() {
 
 static void showAdvancedOptions()
 {
-	WinAdvancedDisplay->winHide(FALSE);
+	WinAdvancedDisplay->winHide(false);
 }
 
 static void acceptAdvancedOptions()
 {
-	WinAdvancedDisplay->winHide(TRUE);
+	WinAdvancedDisplay->winHide(true);
 }
 
 static void cancelAdvancedOptions()
@@ -895,7 +895,7 @@ static void cancelAdvancedOptions()
 	//restore the detail selection back to initial state
 	GadgetComboBoxSetSelectedPos(comboBoxDetail, (Int)TheGameLODManager->getStaticLODLevel());
 
-	WinAdvancedDisplay->winHide(TRUE);
+	WinAdvancedDisplay->winHide(true);
 }
 
 // TheSuperHackers @tweak Now prints additional version information in the version label.
@@ -913,7 +913,7 @@ static void initLabelVersion()
 		}
 		else
 		{
-			labelVersion->winHide( TRUE );
+			labelVersion->winHide( true );
 		}
 	}
 }
@@ -923,7 +923,7 @@ static void initLabelVersion()
 //-------------------------------------------------------------------------------------------------
 void OptionsMenuInit( WindowLayout *layout, void *userData )
 {
-	ignoreSelected = TRUE;
+	ignoreSelected = true;
 	if (TheGameEngine->getQuitting())
 		return;
 	OptionsLayout = layout;
@@ -959,7 +959,7 @@ void OptionsMenuInit( WindowLayout *layout, void *userData )
 	// a source port remapping bug in early 2000s Netgear firewalls. Hide the obsoleted UI element accordingly.
 	GameWindow *checkSendDelay = TheWindowManager->winGetWindowFromId(nullptr, NAMEKEY("OptionsMenu.wnd:CheckSendDelay"));
 	if (checkSendDelay)
-		checkSendDelay->winHide(TRUE);
+		checkSendDelay->winHide(true);
 #endif
 
 	checkDrawAnchorID       = TheNameKeyGenerator->nameToKey( "OptionsMenu.wnd:CheckBoxDrawAnchor" );
@@ -1037,7 +1037,7 @@ void OptionsMenuInit( WindowLayout *layout, void *userData )
 	sliderParticleCapID = TheNameKeyGenerator->nameToKey( "OptionsMenu.wnd:ParticleCapSlider" );
   sliderParticleCap = TheWindowManager->winGetWindowFromId( nullptr, sliderParticleCapID );
 
-	WinAdvancedDisplay->winHide(TRUE);
+	WinAdvancedDisplay->winHide(true);
 
 	Color color =  GameMakeColor(255,255,255,255);
 
@@ -1121,12 +1121,12 @@ void OptionsMenuInit( WindowLayout *layout, void *userData )
 	NameKeyType textEntryHTTPProxyID = TheNameKeyGenerator->nameToKey("OptionsMenu.wnd:TextEntryHTTPProxy");
 	GameWindow *textEntryHTTPProxy = TheWindowManager->winGetWindowFromId(nullptr, textEntryHTTPProxyID);
 	if (textEntryHTTPProxy)
-		textEntryHTTPProxy->winHide(TRUE);
+		textEntryHTTPProxy->winHide(true);
 
 	NameKeyType staticTextHTTPProxyID = TheNameKeyGenerator->nameToKey("OptionsMenu.wnd:StaticTextHTTPProxy");
 	GameWindow *staticTextHTTPProxy = TheWindowManager->winGetWindowFromId(nullptr, staticTextHTTPProxyID);
 	if (staticTextHTTPProxy)
-		staticTextHTTPProxy->winHide(TRUE);
+		staticTextHTTPProxy->winHide(true);
 #endif
 
  	// Firewall Port Override
@@ -1365,7 +1365,7 @@ void OptionsMenuInit( WindowLayout *layout, void *userData )
  	GadgetSliderSetPosition( sliderGamma, REAL_TO_INT(pref->getGammaValue()) );
 
 	// show menu
-	layout->hide( FALSE );
+	layout->hide( false );
 
 	// set keyboard focus to main parent
 	NameKeyType parentID = TheNameKeyGenerator->nameToKey( "OptionsMenu.wnd:OptionsMenuParent" );
@@ -1375,21 +1375,21 @@ void OptionsMenuInit( WindowLayout *layout, void *userData )
 	if( (TheGameLogic->isInGame() && TheGameLogic->getGameMode() != GAME_SHELL) || TheGameSpyInfo )
 	{
 		// disable controls that you can't change the options for in game
-		comboBoxLANIP->winEnable(FALSE);
+		comboBoxLANIP->winEnable(false);
 
 		if (comboBoxOnlineIP)
-			comboBoxOnlineIP->winEnable(FALSE);
+			comboBoxOnlineIP->winEnable(false);
 
-		buttonFirewallRefresh->winEnable(FALSE);
+		buttonFirewallRefresh->winEnable(false);
 
 		if (comboBoxDetail)
-			comboBoxDetail->winEnable(FALSE);
+			comboBoxDetail->winEnable(false);
 
 		if (comboBoxResolution)
-			comboBoxResolution->winEnable(FALSE);
+			comboBoxResolution->winEnable(false);
 
 		if (textEntryFirewallPortOverride)
-			textEntryFirewallPortOverride->winEnable(FALSE);
+			textEntryFirewallPortOverride->winEnable(false);
 
 //		if (checkAudioSurround)
 //			checkAudioSurround->winEnable(FALSE);
@@ -1400,7 +1400,7 @@ void OptionsMenuInit( WindowLayout *layout, void *userData )
 
 
 	TheWindowManager->winSetModal(parent);
-	ignoreSelected = FALSE;
+	ignoreSelected = false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1530,7 +1530,7 @@ WindowMsgHandledType OptionsMenuSystem( GameWindow *window, UnsignedInt msg,
 
 			// if we're givin the opportunity to take the keyboard focus we must say we want it
 			if( mData1 == TRUE )
-				*(Bool *)mData2 = TRUE;
+				*(Bool *)mData2 = true;
 
 			return MSG_HANDLED;
 

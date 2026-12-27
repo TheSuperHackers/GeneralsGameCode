@@ -60,18 +60,18 @@ Bool GUIEditWindowManager::isWindowInClipboard( GameWindow *window,
 
 	// sanity
 	if( list == nullptr || window == nullptr )
-		return FALSE;
+		return false;
 
 	// just run through the window list in the clipboard to check
 	for( other = *list; other; other = other->winGetNext() )
 	{
 
 		if( window == other )
-			return TRUE;  // found
+			return true;  // found
 
 	}
 
-	return FALSE;  // not found
+	return false;  // not found
 
 }
 
@@ -111,7 +111,7 @@ void GUIEditWindowManager::unlinkFromClipboard( GameWindow *window,
 		return;
 
 	// debug sanity checking, can't remove if not in
-	if( isWindowInClipboard( window, list ) == FALSE )
+	if( isWindowInClipboard( window, list ) == false )
 		return;
 
 	prev = window->winGetPrev();
@@ -148,12 +148,12 @@ void GUIEditWindowManager::removeSupervisedChildSelections()
 		parent = window->winGetParent();
 
 		// check to see if any parent is selected
-		parentSelected = FALSE;
+		parentSelected = false;
 		while( parent )
 		{
 
 			if( TheEditor->isWindowSelected( parent ) )
-				parentSelected = TRUE;
+				parentSelected = true;
 			parent = parent->winGetParent();
 
 		}
@@ -162,7 +162,7 @@ void GUIEditWindowManager::removeSupervisedChildSelections()
 		// if there is a parent selected then we can remove this
 		// selection
 		//
-		if( parentSelected == TRUE )
+		if( parentSelected == true )
 			TheEditor->unSelectWindow( window );
 
 	}
@@ -363,9 +363,9 @@ Bool GUIEditWindowManager::isClipboardEmpty()
 {
 
 	if( m_clipboard )
-		return TRUE;
+		return true;
 
-	return FALSE;
+	return false;
 
 }
 
@@ -507,7 +507,7 @@ void GUIEditWindowManager::incrementName( GameWindow *window )
 	char numberBuffer[ MAX_WINDOW_NAME_LEN ];
 	Int i, j;
 	char c;
-	Bool hasNumberSuffix = FALSE;
+	Bool hasNumberSuffix = false;
 	Int numberStartIndex = 0;
 
 	// trivial case, just append a number to the end and get outta here
@@ -536,7 +536,7 @@ void GUIEditWindowManager::incrementName( GameWindow *window )
 		if( isdigit( c ) )
 		{
 
-			hasNumberSuffix = TRUE;
+			hasNumberSuffix = true;
 			numberBuffer[ j-- ] = c;
 
 		}
@@ -554,7 +554,7 @@ void GUIEditWindowManager::incrementName( GameWindow *window )
 	// if we have a number suffix change it to a number, increment it, and
 	// paste it over the old number
 	//
-	if( hasNumberSuffix == TRUE )
+	if( hasNumberSuffix == true )
 	{
 		Int number = atoi( numberBuffer );
 		Int charsAdded;
@@ -603,7 +603,7 @@ cleanup:
 //-------------------------------------------------------------------------------------------------
 void GUIEditWindowManager::validateClipboardNames( GameWindow *root )
 {
-	Bool nameOK = FALSE;
+	Bool nameOK = false;
 	WinInstanceData *instData;
 	Int sanityLoop = 0;
 
@@ -619,13 +619,13 @@ void GUIEditWindowManager::validateClipboardNames( GameWindow *root )
 	// in the clipboard, if it's a dupe we will pick a new name and
 	// try it over and over until it's OK
 	//
-	while( nameOK == FALSE )
+	while( nameOK == false )
 	{
 
 		// if we're not a dupe with anything anywhere we're ok
 		if( !TheEditor->isNameDuplicate( m_windowList, root, instData->m_decoratedNameString ) &&
 				!TheEditor->isNameDuplicate( m_clipboardDup, root, instData->m_decoratedNameString ) )
-			nameOK = TRUE;
+			nameOK = true;
 		else
 			incrementName( root );  // have to change our name, so sorry :(
 
@@ -641,7 +641,7 @@ void GUIEditWindowManager::validateClipboardNames( GameWindow *root )
 			sprintf( buffer, "Unable to make unique name for '%s', please manually edit the name before saving.",
 							 instData->m_decoratedNameString.str() );
 			MessageBox( TheEditor->getWindowHandle(), buffer, "Error Mapping Names", MB_OK );
-			nameOK = TRUE;
+			nameOK = true;
 
 		}
 
@@ -757,7 +757,7 @@ void GUIEditWindowManager::pasteClipboard()
 
 	// if we did in fact paste a window then our file contents have changed
 	if( firstWindow )
-		TheEditor->setUnsaved( TRUE );
+		TheEditor->setUnsaved( true );
 
 }
 
@@ -825,7 +825,7 @@ GameWindow *GUIEditWindowManager::duplicateWindow( GameWindow *source,
 																							size.y,
 																							&instDataCopy,
 																							source->winGetFont(),
-																							FALSE );
+																							false );
 
 	}
 	else if( BitIsSet( style, GWS_RADIO_BUTTON ) )
@@ -846,7 +846,7 @@ GameWindow *GUIEditWindowManager::duplicateWindow( GameWindow *source,
 																							 &instDataCopy,
 																							 &radioDataCopy,
 																							 source->winGetFont(),
-																							 FALSE );
+																							 false );
 
 	}
 	else if( BitIsSet( style, GWS_CHECK_BOX ) )
@@ -861,7 +861,7 @@ GameWindow *GUIEditWindowManager::duplicateWindow( GameWindow *source,
 																						size.y,
 																						&instDataCopy,
 																						source->winGetFont(),
-																						FALSE );
+																						false );
 
 	}
 	else if( BitIsSet( style, GWS_HORZ_SLIDER | GWS_VERT_SLIDER ) )
@@ -881,7 +881,7 @@ GameWindow *GUIEditWindowManager::duplicateWindow( GameWindow *source,
 																										&instDataCopy,
 																										&sliderDataCopy,
 																										source->winGetFont(),
-																										FALSE );
+																										false );
 
 		//
 		// copy the color and image schemes of the sub controls that make
@@ -966,7 +966,7 @@ GameWindow *GUIEditWindowManager::duplicateWindow( GameWindow *source,
 																					 &instDataCopy,
 																					 &comboDataCopy,
 																					 source->winGetFont(),
-																					 FALSE );
+																					 false );
 
 		//
 		// copy the color and image schemes of the sub controls that make
@@ -1151,7 +1151,7 @@ GameWindow *GUIEditWindowManager::duplicateWindow( GameWindow *source,
 																					 &instDataCopy,
 																					 &listDataCopy,
 																					 source->winGetFont(),
-																					 FALSE );
+																					 false );
 
 		//
 		// copy the color and image schemes of the sub controls that make
@@ -1277,7 +1277,7 @@ GameWindow *GUIEditWindowManager::duplicateWindow( GameWindow *source,
 																						 &instDataCopy,
 																						 &entryDataCopy,
 																						 source->winGetFont(),
-																						 FALSE );
+																						 false );
 
 	}
 	else if( BitIsSet( style, GWS_STATIC_TEXT ) )
@@ -1297,7 +1297,7 @@ GameWindow *GUIEditWindowManager::duplicateWindow( GameWindow *source,
 																							&instDataCopy,
 																							&textDataCopy,
 																							source->winGetFont(),
-																							FALSE );
+																							false );
 
 	}
 	else if( BitIsSet( style, GWS_PROGRESS_BAR ) )
@@ -1312,7 +1312,7 @@ GameWindow *GUIEditWindowManager::duplicateWindow( GameWindow *source,
 																							 size.y,
 																							 &instDataCopy,
 																							 source->winGetFont(),
-																							 FALSE );
+																							 false );
 
 	}
 	else if( BitIsSet( style, GWS_USER_WINDOW ) )
@@ -1383,7 +1383,7 @@ GameWindow *GUIEditWindowManager::duplicateWindow( GameWindow *source,
 	// is already taken care of in the creation above ... a gadget should
 	// be considered a single atomic unit
 	//
-	if( TheEditor->windowIsGadget( duplicate ) == FALSE )
+	if( TheEditor->windowIsGadget( duplicate ) == false )
 	{
 		GameWindow *child;
 

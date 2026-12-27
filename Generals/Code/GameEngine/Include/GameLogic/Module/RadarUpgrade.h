@@ -44,7 +44,7 @@ public:
 
 	RadarUpgradeModuleData()
 	{
-		m_isDisableProof = FALSE;
+		m_isDisableProof = false;
 	}
 
 	static void buildFieldParse(MultiIniFieldParse& p);

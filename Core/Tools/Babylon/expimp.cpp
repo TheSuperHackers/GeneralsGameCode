@@ -64,7 +64,7 @@ static void reverseWord ( OLECHAR *fp, OLECHAR *lp )
 	int first = TRUE;
 	OLECHAR f, l;
 
-	while ( TRUE )
+	while ( true )
 	{
 		if ( fp >= lp )
 		{

@@ -378,7 +378,7 @@ LocomotorTemplate::LocomotorTemplate()
 	m_maximumWheelExtension = 0;
 	m_maximumWheelCompression = 0;
 	m_closeEnoughDist = 1.0f;
-	m_isCloseEnoughDist3D = FALSE;
+	m_isCloseEnoughDist3D = false;
 	m_ultraAccurateSlideIntoPlaceFactor = 0.0f;
 
 	m_wanderWidthFactor = 0.0f;
@@ -1991,7 +1991,7 @@ void Locomotor::moveTowardsPositionHover(Object* obj, PhysicsBehavior *physics, 
 		if( ! getFlag( OVER_WATER ) )
 		{
 			// Change my model condition because I used to not be over water, but now I am
-			setFlag( OVER_WATER, TRUE );
+			setFlag( OVER_WATER, true );
 			obj->setModelConditionState( MODELCONDITION_OVER_WATER );
 		}
 	}
@@ -2000,7 +2000,7 @@ void Locomotor::moveTowardsPositionHover(Object* obj, PhysicsBehavior *physics, 
 		if( getFlag( OVER_WATER ) )
 		{
 			// Here, I was, but now I'm not
-			setFlag( OVER_WATER, FALSE );
+			setFlag( OVER_WATER, false );
 			obj->clearModelConditionState( MODELCONDITION_OVER_WATER );
 		}
 	}
@@ -2314,18 +2314,18 @@ PhysicsTurningType Locomotor::rotateObjAroundLocoPivot(Object* obj, const Coord3
 */
 Bool Locomotor::handleBehaviorZ(Object* obj, PhysicsBehavior *physics, const Coord3D& goalPos)
 {
-	Bool requiresConstantCalling = TRUE;
+	Bool requiresConstantCalling = true;
 
 	// keep the agent aligned on the terrain
 	switch(m_template->m_behaviorZ)
 	{
 		case Z_NO_Z_MOTIVE_FORCE:
 			// nothing to do.
-			requiresConstantCalling = FALSE;
+			requiresConstantCalling = false;
 			break;
 
 		case Z_SEA_LEVEL:
-			requiresConstantCalling = TRUE;
+			requiresConstantCalling = true;
 			if( !obj->isDisabledByType( DISABLED_HELD ) )
 			{
 				Coord3D pos = *obj->getPosition();
@@ -2341,7 +2341,7 @@ Bool Locomotor::handleBehaviorZ(Object* obj, PhysicsBehavior *physics, const Coo
 
 		case Z_FIXED_SURFACE_RELATIVE_HEIGHT:
 		case Z_FIXED_ABSOLUTE_HEIGHT:
-			requiresConstantCalling = TRUE;
+			requiresConstantCalling = true;
 			{
 				Coord3D pos = *obj->getPosition();
 				Bool surfaceRel = (m_template->m_behaviorZ == Z_FIXED_SURFACE_RELATIVE_HEIGHT);
@@ -2352,7 +2352,7 @@ Bool Locomotor::handleBehaviorZ(Object* obj, PhysicsBehavior *physics, const Coo
 			break;
 
 		case Z_RELATIVE_TO_GROUND_AND_BUILDINGS:
-			requiresConstantCalling = TRUE;
+			requiresConstantCalling = true;
 			{
 				// srj sez: use getGroundOrStructureHeight(), because someday it will cache building heights...
 				Coord3D pos = *obj->getPosition();
@@ -2365,7 +2365,7 @@ Bool Locomotor::handleBehaviorZ(Object* obj, PhysicsBehavior *physics, const Coo
 			}
 			break;
 		case Z_SMOOTH_RELATIVE_TO_HIGHEST_LAYER:
-			requiresConstantCalling = TRUE;
+			requiresConstantCalling = true;
 			{
 				if (m_preferredHeight != 0.0f || getFlag(PRECISE_Z_POS))
 				{
@@ -2406,7 +2406,7 @@ Bool Locomotor::handleBehaviorZ(Object* obj, PhysicsBehavior *physics, const Coo
 
 		case Z_SURFACE_RELATIVE_HEIGHT:
 		case Z_ABSOLUTE_HEIGHT:
-			requiresConstantCalling = TRUE;
+			requiresConstantCalling = true;
 			{
 				if (m_preferredHeight != 0.0f || getFlag(PRECISE_Z_POS))
 				{
@@ -2542,55 +2542,55 @@ Bool Locomotor::locoUpdate_maintainCurrentPosition(Object* obj)
 	if (physics == nullptr)
 	{
 		DEBUG_CRASH(("you can only apply Locomotors to objects with Physics"));
-		return TRUE;
+		return true;
 	}
 
 #ifdef DEBUG_OBJECT_ID_EXISTS
 //	DEBUG_ASSERTLOG(obj->getID() != TheObjectIDToDebug, ("locoUpdate_maintainCurrentPosition %f %f %f, speed %f (%f)",m_maintainPos.x,m_maintainPos.y,m_maintainPos.z,physics->getSpeed(),physics->getForwardSpeed2D()));
 #endif
 
-	Bool requiresConstantCalling = TRUE;	// assume the worst.
+	Bool requiresConstantCalling = true;	// assume the worst.
 	switch (m_template->m_appearance)
 	{
 		case LOCO_THRUST:
 			maintainCurrentPositionThrust(obj, physics);
-			requiresConstantCalling = TRUE;
+			requiresConstantCalling = true;
 			break;
 		case LOCO_LEGS_TWO:
 			maintainCurrentPositionLegs(obj, physics);
-			requiresConstantCalling = FALSE;
+			requiresConstantCalling = false;
 			break;
 		case LOCO_CLIMBER:
 			maintainCurrentPositionLegs(obj, physics);
-			requiresConstantCalling = FALSE;
+			requiresConstantCalling = false;
 			break;
 		case LOCO_WHEELS_FOUR:
 		case LOCO_MOTORCYCLE:
 			maintainCurrentPositionWheels(obj, physics);
-			requiresConstantCalling = FALSE;
+			requiresConstantCalling = false;
 			break;
 		case LOCO_TREADS:
 			maintainCurrentPositionTreads(obj, physics);
-			requiresConstantCalling = FALSE;
+			requiresConstantCalling = false;
 			break;
 		case LOCO_HOVER:
 			maintainCurrentPositionHover(obj, physics);
-			requiresConstantCalling = TRUE;
+			requiresConstantCalling = true;
 			break;
 		case LOCO_WINGS:
 			maintainCurrentPositionWings(obj, physics);
-			requiresConstantCalling = TRUE;
+			requiresConstantCalling = true;
 			break;
 		case LOCO_OTHER:
 		default:
 			maintainCurrentPositionOther(obj, physics);
-			requiresConstantCalling = TRUE;
+			requiresConstantCalling = true;
 			break;
 	}
 
 	// but we do need to do this even if not moving, for hovering/Thrusting things.
 	if (handleBehaviorZ(obj, physics, m_maintainPos))
-		requiresConstantCalling = TRUE;
+		requiresConstantCalling = true;
 
 	return requiresConstantCalling;
 }
@@ -2708,7 +2708,7 @@ LocomotorSet::LocomotorSet()
 {
 	m_locomotors.clear();
 	m_validLocomotorSurfaces = 0;
-	m_downhillOnly = FALSE;
+	m_downhillOnly = false;
 
 }
 
@@ -2772,7 +2772,7 @@ void LocomotorSet::xfer( Xfer *xfer )
 	else if (xfer->getXferMode() == XFER_LOAD)
 	{
 		// vector should be empty at this point
-		if (m_locomotors.empty() == FALSE)
+		if (m_locomotors.empty() == false)
 		{
 			DEBUG_CRASH(( "LocomotorSet::xfer - vector is not empty, but should be" ));
 			throw XFER_LIST_NOT_EMPTY;
@@ -2856,7 +2856,7 @@ void LocomotorSet::clear()
 	}
 	m_locomotors.clear();
 	m_validLocomotorSurfaces = 0;
-	m_downhillOnly = FALSE;
+	m_downhillOnly = false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -2869,7 +2869,7 @@ void LocomotorSet::addLocomotor(const LocomotorTemplate* lt)
 		m_validLocomotorSurfaces |= loco->getLegalSurfaces();
 		if (loco->getIsDownhillOnly())
 		{
-			m_downhillOnly = TRUE;
+			m_downhillOnly = true;
 		}
 		else // Previous locos were gravity only, but this one isn't!
 		{

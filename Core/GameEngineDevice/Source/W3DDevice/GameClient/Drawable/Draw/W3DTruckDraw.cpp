@@ -176,7 +176,7 @@ void W3DTruckDraw::createWheelEmitters()
 				{
 					particleSys->attachToObject(getDrawable()->getObject());
 					// important: mark it as do-not-save, since we'll just re-create it when we reload.
-					particleSys->setSaveable(FALSE);
+					particleSys->setSaveable(false);
 					m_truckEffectIDs[i] = particleSys->getSystemID();
 				}
 				else

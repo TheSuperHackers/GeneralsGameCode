@@ -99,8 +99,8 @@ void INI::parseCredits( INI *ini )
 
 CreditsLine::CreditsLine()
 {
-	m_useSecond = FALSE;
-	m_done = FALSE;
+	m_useSecond = false;
+	m_done = false;
 	m_style = CREDIT_STYLE_BLANK;
 	m_displayString = nullptr;
 	m_secondDisplayString = nullptr;
@@ -122,12 +122,12 @@ CreditsManager::CreditsManager()
 {
 	m_scrollRate = 1; // in pixels
 	m_scrollRatePerFrames = 1;
-	m_scrollDown = TRUE;	// if TRUE text will come from the top to the bottom if False, it will go from the bottom up
+	m_scrollDown = true;	// if TRUE text will come from the top to the bottom if False, it will go from the bottom up
 	m_framesSinceStarted = 0;
 	m_titleColor = m_positionColor = m_normalColor = GameMakeColor(255,255,255,255);
 
 	m_currentStyle = CREDIT_STYLE_NORMAL;
-	m_isFinished = FALSE;
+	m_isFinished = false;
 	m_normalFontHeight = 10;
 }
 
@@ -146,7 +146,7 @@ CreditsManager::~CreditsManager()
 
 void CreditsManager::init()
 {
-	m_isFinished = FALSE;
+	m_isFinished = false;
 	m_creditLineListIt = m_creditLineList.begin();
 	m_framesSinceStarted = 0;
 }
@@ -172,7 +172,7 @@ void CreditsManager::load()
 void CreditsManager::reset()
 {
 	m_displayedCreditLineList.clear();
-	m_isFinished = FALSE;
+	m_isFinished = false;
 	m_creditLineListIt = m_creditLineList.begin();
 	m_framesSinceStarted = 0;
 
@@ -222,7 +222,7 @@ void CreditsManager::update()
 		return;
 
 	if(m_displayedCreditLineList.empty() && m_creditLineListIt == m_creditLineList.end())
-		m_isFinished = TRUE;
+		m_isFinished = true;
 
 	if(m_creditLineListIt == m_creditLineList.end())
 		return;
@@ -443,17 +443,17 @@ void CreditsManager::addText( AsciiString text )
 				CreditsLineList::reverse_iterator rIt = m_creditLineList.rbegin();
 				CreditsLine *rcLine = *rIt;
 				if(rIt == m_creditLineList.rend() || rcLine->m_style != CREDIT_STYLE_COLUMN ||
-				   (rcLine->m_style == CREDIT_STYLE_COLUMN && rcLine->m_done == TRUE))
+				   (rcLine->m_style == CREDIT_STYLE_COLUMN && rcLine->m_done == true))
 				{
 					cLine->m_text = getUnicodeString(text);
 					cLine->m_style = CREDIT_STYLE_COLUMN;
-					cLine->m_useSecond = TRUE;
+					cLine->m_useSecond = true;
 					m_creditLineList.push_back(cLine);
 				}
 				else
 				{
 					rcLine->m_secondText = getUnicodeString(text);
-					rcLine->m_done = TRUE;
+					rcLine->m_done = true;
 					delete cLine;
 				}
 

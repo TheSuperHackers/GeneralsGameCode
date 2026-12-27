@@ -154,7 +154,7 @@ void RulerTool::setLength(Real length)
 Bool RulerTool::switchType()
 {
 	if (!m_staticThis) {
-		return (FALSE);
+		return (false);
 	}
 
 	if (m_staticThis->m_rulerType == RULER_LINE) {
@@ -166,7 +166,7 @@ Bool RulerTool::switchType()
 		m_staticThis->m_View->doRulerFeedback(m_staticThis->m_rulerType);
 	}
 
-	return (TRUE);
+	return (true);
 }
 
 int	RulerTool::getType()

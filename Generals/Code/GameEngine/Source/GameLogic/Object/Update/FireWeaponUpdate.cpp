@@ -93,13 +93,13 @@ UpdateSleepTime FireWeaponUpdate::update()
 Bool FireWeaponUpdate::isOkayToFire()
 {
 	if( m_weapon == nullptr )
-		return FALSE;
+		return false;
 
 	// Weapon is reloading
 	if( m_weapon->getStatus() != READY_TO_FIRE )
-		return FALSE;
+		return false;
 
-	return TRUE;
+	return true;
 }
 
 // ------------------------------------------------------------------------------------------------

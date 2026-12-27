@@ -89,8 +89,8 @@ void LookAtTranslator::setScrolling(ScrollType scrollType)
 
 	prevCursor = TheMouse->getMouseCursor();
 	m_isScrolling = true;
-	TheInGameUI->setScrolling( TRUE );
-	TheTacticalView->setMouseLock( TRUE );
+	TheInGameUI->setScrolling( true );
+	TheTacticalView->setMouseLock( true );
 	m_scrollType = scrollType;
 	if(TheStatsCollector)
 		TheStatsCollector->startScrollTime();
@@ -100,8 +100,8 @@ void LookAtTranslator::setScrolling(ScrollType scrollType)
 void LookAtTranslator::stopScrolling()
 {
 	m_isScrolling = false;
-	TheInGameUI->setScrolling( FALSE );
-	TheTacticalView->setMouseLock( FALSE );
+	TheInGameUI->setScrolling( false );
+	TheTacticalView->setMouseLock( false );
 	TheMouse->setCursor(prevCursor);
 	m_scrollType = SCROLL_NONE;
 
@@ -337,7 +337,7 @@ GameMessageDisposition LookAtTranslator::translateGameMessage(const GameMessage 
 			UnsignedInt height = TheDisplay->getHeight();
 			UnsignedInt width  = TheDisplay->getWidth();
 
-			if (TheInGameUI->getInputEnabled() == FALSE) {
+			if (TheInGameUI->getInputEnabled() == false) {
 				// We don't care how we're scrolling, just stop.
 				if (m_isScrolling)
 					stopScrolling();
@@ -771,9 +771,9 @@ GameMessageDisposition LookAtTranslator::translateGameMessage(const GameMessage 
 
 void LookAtTranslator::resetModes()
 {
-	m_isScrolling = FALSE;
-	m_isRotating = FALSE;
-	m_isPitching = FALSE;
-	m_isPitchingToDefault = FALSE;
-	m_isChangingFOV = FALSE;
+	m_isScrolling = false;
+	m_isRotating = false;
+	m_isPitching = false;
+	m_isPitchingToDefault = false;
+	m_isChangingFOV = false;
 }

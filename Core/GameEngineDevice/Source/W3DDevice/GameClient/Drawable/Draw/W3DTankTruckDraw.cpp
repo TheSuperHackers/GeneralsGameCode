@@ -192,7 +192,7 @@ static ParticleSystemID createParticleSystem( const AsciiString &name, const Dra
 
 	particleSys->attachToDrawable(drawable);
 	// important: mark it as do-not-save, since we'll just re-create it when we reload.
-	particleSys->setSaveable(FALSE);
+	particleSys->setSaveable(false);
 	// they come into being stopped.
 	particleSys->stop();
 
@@ -255,7 +255,7 @@ void W3DTankTruckDraw::createWheelEmitters()
 				{
 					particleSys->attachToObject(getDrawable()->getObject());
 					// important: mark it as do-not-save, since we'll just re-create it when we reload.
-					particleSys->setSaveable(FALSE);
+					particleSys->setSaveable(false);
 					m_truckEffectIDs[i] = particleSys->getSystemID();
 				}
 				else

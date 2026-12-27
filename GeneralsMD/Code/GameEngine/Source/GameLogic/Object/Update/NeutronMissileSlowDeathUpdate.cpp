@@ -61,7 +61,7 @@ NeutronMissileSlowDeathBehaviorModuleData::NeutronMissileSlowDeathBehaviorModule
 	for( Int i = 0; i < MAX_NEUTRON_BLASTS; ++i )
 	{
 
-		m_blastInfo[ i ].enabled = FALSE;
+		m_blastInfo[ i ].enabled = false;
 		m_blastInfo[ i ].delay = 0.0f;
 		m_blastInfo[ i ].scorchDelay = 0.0f;
 		m_blastInfo[ i ].innerRadius = 0.0f;
@@ -197,13 +197,13 @@ NeutronMissileSlowDeathBehavior::NeutronMissileSlowDeathBehavior( Thing *thing, 
 {
 	Int i;
 
-	m_scorchPlaced = FALSE;
+	m_scorchPlaced = false;
 	m_activationFrame = 0;
 	for( i = 0; i < MAX_NEUTRON_BLASTS; i++ )
 	{
 
-		m_completedBlasts[ i ] = FALSE;
-		m_completedScorchBlasts[ i ] = FALSE;
+		m_completedBlasts[ i ] = false;
+		m_completedScorchBlasts[ i ] = false;
 
 	}
 
@@ -228,7 +228,7 @@ UpdateSleepTime NeutronMissileSlowDeathBehavior::update()
 	SlowDeathBehavior::update();
 
 	// get out of here if we're not activated yet
-	if( isSlowDeathActivated() == FALSE )
+	if( isSlowDeathActivated() == false )
 		return UPDATE_SLEEP_NONE;
 
 	// get the current frame
@@ -256,11 +256,11 @@ UpdateSleepTime NeutronMissileSlowDeathBehavior::update()
 	{
 
 		// if this blast is not enabled we will not bother with it
-		if( modData->m_blastInfo[ i ].enabled == FALSE )
+		if( modData->m_blastInfo[ i ].enabled == false )
 			continue;
 
 		// has the time of this blast come
-		if( m_completedBlasts[ i ] == FALSE &&
+		if( m_completedBlasts[ i ] == false &&
 				(currFrame - m_activationFrame > modData->m_blastInfo[ i ].delay) )
 		{
 
@@ -268,12 +268,12 @@ UpdateSleepTime NeutronMissileSlowDeathBehavior::update()
 			doBlast( &modData->m_blastInfo[ i ] );
 
 			// mark this blast as complete now
-			m_completedBlasts[ i ] = TRUE;
+			m_completedBlasts[ i ] = true;
 
 		}
 
 		// has the time for a scorch blast come
-		if( m_completedScorchBlasts[ i ] == FALSE &&
+		if( m_completedScorchBlasts[ i ] == false &&
 		    (currFrame - m_activationFrame > modData->m_blastInfo[ i ].scorchDelay) )
 		{
 
@@ -281,7 +281,7 @@ UpdateSleepTime NeutronMissileSlowDeathBehavior::update()
 			doScorchBlast( &modData->m_blastInfo[ i ] );
 
 			// mark this scorch blast as complete now
-			m_completedScorchBlasts[ i ] = TRUE;
+			m_completedScorchBlasts[ i ] = true;
 
 		}
 
@@ -439,11 +439,11 @@ void NeutronMissileSlowDeathBehavior::doBlast( const BlastInfo *blastInfo )
 				other->attemptDamage( &damageInfo );
 
 				// place a scorch mark if we haven't already
-				if( m_scorchPlaced == FALSE )
+				if( m_scorchPlaced == false )
 				{
 
 					TheGameClient->addScorch( missilePos, modData->m_scorchSize, SCORCH_1 );
-					m_scorchPlaced = TRUE;
+					m_scorchPlaced = true;
 
 				}
 
@@ -524,7 +524,7 @@ void NeutronMissileSlowDeathBehavior::doScorchBlast( const BlastInfo *blastInfo 
 				Drawable *draw = other->getDrawable();
 
 				if( draw )
-					draw->setShadowsEnabled( FALSE );
+					draw->setShadowsEnabled( false );
 
 			}
 

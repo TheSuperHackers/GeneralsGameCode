@@ -50,7 +50,7 @@ m_exportWithScripts(false),
 m_isWaterArea(false),
 m_shouldRender(true),
 m_selected(false),
-m_isRiver(FALSE),
+m_isRiver(false),
 m_riverStart(0)
 {
 	if (initialAllocation < 2) initialAllocation = 2;
@@ -515,10 +515,10 @@ const WaterHandle* PolygonTrigger::getWaterHandle()	const
 Bool PolygonTrigger::isValid() const
 {
 	if (m_numPoints == 0) {
-		return FALSE;
+		return false;
 	}
 
-	return TRUE;
+	return true;
 }
 
 // ------------------------------------------------------------------------------------------------

@@ -36,7 +36,7 @@ FrameDataManager::FrameDataManager(Bool isLocal) {
 
 	m_frameData = NEW FrameData[FRAME_DATA_LENGTH];
 
-	m_isQuitting = FALSE;
+	m_isQuitting = false;
 	m_quitFrame = 0;
 }
 
@@ -63,7 +63,7 @@ void FrameDataManager::init() {
 		}
 	}
 
-	m_isQuitting = FALSE;
+	m_isQuitting = false;
 	m_quitFrame = 0;
 }
 
@@ -184,7 +184,7 @@ void FrameDataManager::destroyGameMessages() {
  * Sets the quit frame, also sets the isQuitting flag.
  */
 void FrameDataManager::setQuitFrame(UnsignedInt frame) {
-	m_isQuitting = TRUE;
+	m_isQuitting = true;
 	m_quitFrame = frame;
 }
 

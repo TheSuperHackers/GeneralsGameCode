@@ -219,7 +219,7 @@ Bool AIGroup::remove( Object *obj )
 
 	// make sure object is actually in the group
 	if (i == m_memberList.end())
-		return FALSE;
+		return false;
 
 	// remove it
 	m_memberList.erase( i );
@@ -237,10 +237,10 @@ Bool AIGroup::remove( Object *obj )
 		// if the group is empty, no-one is using it any longer, so destroy it
 		TheAI->destroyGroup( this );
 #endif
-		return TRUE;
+		return true;
 	}
 
-	return FALSE;
+	return false;
 }
 
 /**
@@ -282,11 +282,11 @@ Bool AIGroup::containsAnyObjectsNotOwnedByPlayer( const Player *ownerPlayer )
 		}
 
 		if (obj->getControllingPlayer() != ownerPlayer) {
-			return TRUE;
+			return true;
 		}
 	}
 
-	return FALSE;
+	return false;
 }
 
 /**
@@ -307,7 +307,7 @@ Bool AIGroup::removeAnyObjectsNotOwnedByPlayer( const Player *ownerPlayer )
 			++it;
 
 			if (remove(obj)) {
-				return TRUE;
+				return true;
 			}
 			continue;
 		}
@@ -315,7 +315,7 @@ Bool AIGroup::removeAnyObjectsNotOwnedByPlayer( const Player *ownerPlayer )
 		++it;
 	}
 
-	return FALSE;
+	return false;
 }
 
 
@@ -799,7 +799,7 @@ Bool AIGroup::friend_moveInfantryToPos( const Coord3D *pos, CommandSourceType cm
 		}
 		if ( (*i)->isKindOf( KINDOF_MOB_NEXUS ) )
 		{
-			return FALSE;// means I did NOT do a column group pathfind,
+			return false;// means I did NOT do a column group pathfind,
 			//so the nexus will have a far-away goal position for the mobsters to aim at
 		}
 
@@ -1558,7 +1558,7 @@ void clampWaypointPosition( Coord3D &position, Int margin )
   mapExtent.lo.x += margin;
   mapExtent.lo.y += margin;
 
-	if ( mapExtent.containsWithin( position.asCoord2D() ) == FALSE )
+	if ( mapExtent.containsWithin( position.asCoord2D() ) == false )
   {
     if ( position.x > mapExtent.hi.x )
       position.x = mapExtent.hi.x;
@@ -1587,7 +1587,7 @@ void AIGroup::groupMoveToPosition( const Coord3D *pos, Bool addWaypoint, Command
 	Coord2D min;
 	Coord2D max;
 	Coord3D dest;
-	Bool tightenGroup = FALSE;
+	Bool tightenGroup = false;
 
 	Bool isFormation = getMinMaxAndCenter( &min, &max, &center );
 	if (addWaypoint) isFormation = false;
@@ -1606,7 +1606,7 @@ void AIGroup::groupMoveToPosition( const Coord3D *pos, Bool addWaypoint, Command
 
 		if( Coord3DInsideRect2D( pos, &min, &max ) )
 		{
-			tightenGroup = TRUE;
+			tightenGroup = true;
 		}
 	}
 
@@ -1614,7 +1614,7 @@ void AIGroup::groupMoveToPosition( const Coord3D *pos, Bool addWaypoint, Command
 	{
 		if ((*i)->getAI()) {
 			if (!(*i)->getAI()->isDoingGroundMovement()) {
-				tightenGroup = FALSE;	// Don't tighten aircraft.  It is a bad idea. jba.
+				tightenGroup = false;	// Don't tighten aircraft.  It is a bad idea. jba.
 				isFormation = false;
 			}
 		}
@@ -2427,7 +2427,7 @@ void AIGroup::groupEvacuate( CommandSourceType cmdSource )
 			}
 			else
 			{
-				ai->aiEvacuate( FALSE, cmdSource );
+				ai->aiEvacuate( false, cmdSource );
 			}
 		}
 		else if( (*i)->isKindOf( KINDOF_STRUCTURE ) )
@@ -2641,7 +2641,7 @@ void AIGroup::groupDoSpecialPower( UnsignedInt specialPowerID, UnsignedInt comma
 				{
 					mod->doSpecialPower( commandOptions );
 
-					object->friend_setUndetectedDefector( FALSE );// My secret is out
+					object->friend_setUndetectedDefector( false );// My secret is out
 				}
 			}
 		}
@@ -2680,7 +2680,7 @@ void AIGroup::groupDoSpecialPowerAtLocation( UnsignedInt specialPowerID, const C
 				{
 					mod->doSpecialPowerAtLocation( location, angle, commandOptions );
 
-					object->friend_setUndetectedDefector( FALSE );// My secret is out
+					object->friend_setUndetectedDefector( false );// My secret is out
 				}
 			}
 		}
@@ -2719,7 +2719,7 @@ void AIGroup::groupDoSpecialPowerAtObject( UnsignedInt specialPowerID, Object *t
 				{
 					mod->doSpecialPowerAtObject( target, commandOptions );
 
-					object->friend_setUndetectedDefector( FALSE );// My secret is out
+					object->friend_setUndetectedDefector( false );// My secret is out
 				}
 			}
 		}
@@ -3032,7 +3032,7 @@ void AIGroup::queueUpgrade( const UpgradeTemplate *upgrade )
 		// There is an extra check for Object type only.  These are the same checks as in
 		// ControlCommandProcessing when the message was going out.  We are just revalidating on the
 		// way in to stop cheaters.
-		if( ! TheUpgradeCenter->canAffordUpgrade( thisMember->getControllingPlayer(), upgrade, FALSE ) )
+		if( ! TheUpgradeCenter->canAffordUpgrade( thisMember->getControllingPlayer(), upgrade, false ) )
 		{
 			continue;
 		}

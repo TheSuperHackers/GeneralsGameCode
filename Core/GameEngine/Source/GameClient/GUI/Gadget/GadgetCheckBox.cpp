@@ -137,7 +137,7 @@ WindowMsgHandledType GadgetCheckBoxInput( GameWindow *window, UnsignedInt msg,
 		case GWM_LEFT_UP:
 		{
 
-			if( BitIsSet( instData->getState(), WIN_STATE_HILITED ) == FALSE )
+			if( BitIsSet( instData->getState(), WIN_STATE_HILITED ) == false )
 			{
 				// this up click was not meant for this button
 				return MSG_IGNORED;
@@ -294,9 +294,9 @@ WindowMsgHandledType GadgetCheckBoxSystem( GameWindow *window, UnsignedInt msg,
 																					mData1,
 																					window->winGetWindowId() );
 			if( mData1 == FALSE )
-				*(Bool*)mData2 = FALSE;
+				*(Bool*)mData2 = false;
 			else
-				*(Bool*)mData2 = TRUE;
+				*(Bool*)mData2 = true;
 
 			break;
 

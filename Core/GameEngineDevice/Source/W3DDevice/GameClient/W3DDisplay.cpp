@@ -140,7 +140,7 @@ class StatDumpClass
 public:
 	StatDumpClass( const char *fname );
 	~StatDumpClass();
-	void dumpStats( Bool brief = FALSE, Bool flagSpikes = FALSE );
+	void dumpStats( Bool brief = false, Bool flagSpikes = false );
 
 protected:
 	FILE *m_fp;
@@ -186,7 +186,7 @@ static const char *getCurrentTimeString()
 //=============================================================================
 
 
-static Bool s_notFirstDump = FALSE;
+static Bool s_notFirstDump = false;
 
 void StatDumpClass::dumpStats( Bool brief, Bool flagSpikes )
 {
@@ -197,7 +197,7 @@ void StatDumpClass::dumpStats( Bool brief, Bool flagSpikes )
 
 
   Bool beBrief = brief & s_notFirstDump;
-  s_notFirstDump = TRUE;
+  s_notFirstDump = true;
 
 	fprintf( m_fp, "----------------------------------------------------------------\n" );
 	fprintf( m_fp, "Performance Statistical Dump -- Frame %d\n", TheGameLogic->getFrame() );
@@ -294,10 +294,10 @@ void StatDumpClass::dumpStats( Bool brief, Bool flagSpikes )
 	fprintf( m_fp, "  Video RAM: %d\n", Debug_Statistics::Get_Record_Texture_Size() - 1376256 );
 
 	// terrain stats
-	fprintf( m_fp, "  3-Way Blends: %d/%d, \n Shoreline Blends: %d/%d\n", TheTerrainRenderObject->getNumExtraBlendTiles(TRUE),TheTerrainRenderObject->getNumExtraBlendTiles(FALSE), TheTerrainRenderObject->getNumShoreLineTiles(TRUE),TheTerrainRenderObject->getNumShoreLineTiles(FALSE));
-  if ( flagSpikes && TheTerrainRenderObject->getNumExtraBlendTiles(TRUE) > 2000 )
+	fprintf( m_fp, "  3-Way Blends: %d/%d, \n Shoreline Blends: %d/%d\n", TheTerrainRenderObject->getNumExtraBlendTiles(true),TheTerrainRenderObject->getNumExtraBlendTiles(false), TheTerrainRenderObject->getNumShoreLineTiles(true),TheTerrainRenderObject->getNumShoreLineTiles(false));
+  if ( flagSpikes && TheTerrainRenderObject->getNumExtraBlendTiles(true) > 2000 )
   	fprintf( m_fp, "                                                                      3-WAYS OUT OF TOLERANCE(2000)\n" );
-  if ( flagSpikes && TheTerrainRenderObject->getNumShoreLineTiles(TRUE) > 2000 )
+  if ( flagSpikes && TheTerrainRenderObject->getNumShoreLineTiles(true) > 2000 )
   	fprintf( m_fp, "                                                                      SHORELINES OUT OF TOLERANCE(2000)\n" );
 
 	fprintf( m_fp, "\n" );
@@ -388,7 +388,7 @@ W3DDisplay::W3DDisplay()
 	for (i=0; i<LightEnvironmentClass::MAX_LIGHTS; i++)
 		m_myLight[i] = nullptr;
 	m_2DRender = nullptr;
-	m_isClippedEnabled = FALSE;
+	m_isClippedEnabled = false;
 	m_clipRegion.lo.x = 0;
 	m_clipRegion.lo.y = 0;
 	m_clipRegion.hi.x = 0;
@@ -401,8 +401,8 @@ W3DDisplay::W3DDisplay()
 
 	m_batchTexture = nullptr;
 	m_batchMode = DRAW_IMAGE_ALPHA;
-	m_batchGrayscale = FALSE;
-	m_batchNeedsInit = FALSE;
+	m_batchGrayscale = false;
+	m_batchNeedsInit = false;
 
 	m_historyOffset = 0;
 	m_historyCount = 1;
@@ -571,14 +571,14 @@ Bool W3DDisplay::setDisplayMode( UnsignedInt xres, UnsignedInt yres, UnsignedInt
 		// with a clean slate.
 		WW3DAssetManager::Get_Instance()->Free_All_FontChars_Glyph_Caches();
 
-		return TRUE;
+		return true;
 	}
 
 	//set back to the original mode.
 	WW3D::Set_Device_Resolution(oldWidth, oldHeight, oldBitDepth, oldWindowed, true);
 	Render2DClass::Set_Screen_Resolution(RectClass(0, 0, oldWidth, oldHeight));
 	Display::setDisplayMode(oldWidth, oldHeight, oldBitDepth, oldWindowed);
-	return FALSE;	//did not change to a new mode.
+	return false;	//did not change to a new mode.
 }
 
 /** Set width of display */
@@ -614,8 +614,8 @@ void W3DDisplay::onBeginBatch()
 {
 	m_batchTexture = nullptr;
 	m_batchMode = DRAW_IMAGE_ALPHA;
-	m_batchGrayscale = FALSE;
-	m_batchNeedsInit = TRUE;
+	m_batchGrayscale = false;
+	m_batchNeedsInit = true;
 
 	if (m_2DRender)
 	{
@@ -634,7 +634,7 @@ void W3DDisplay::onFlush()
 	{
 		m_2DRender->Render();
 		m_2DRender->Reset();
-		m_batchNeedsInit = TRUE;
+		m_batchNeedsInit = true;
 	}
 }
 
@@ -665,7 +665,7 @@ void W3DDisplay::setup2DRenderState(TextureClass *tex, DrawImageMode mode, Bool 
 
 		m_batchMode = mode;
 		m_batchGrayscale = grayscale;
-		m_batchNeedsInit = FALSE;
+		m_batchNeedsInit = false;
 	}
 	else if (m_2DRender)
 	{
@@ -676,35 +676,35 @@ void W3DDisplay::setup2DRenderState(TextureClass *tex, DrawImageMode mode, Bool 
 	{
 		if (tex)
 		{
-			m_2DRender->Enable_Texturing(TRUE);
+			m_2DRender->Enable_Texturing(true);
 			m_2DRender->Set_Texture(tex);
 		}
 		else
 		{
-			m_2DRender->Enable_Texturing(FALSE);
+			m_2DRender->Enable_Texturing(false);
 		}
 
 		switch (mode)
 		{
 			default:
 			case DRAW_IMAGE_ALPHA:
-				m_2DRender->Enable_Additive(FALSE);
-				m_2DRender->Enable_Alpha(TRUE);
+				m_2DRender->Enable_Additive(false);
+				m_2DRender->Enable_Alpha(true);
 				m_2DRender->Enable_Grayscale(grayscale);
 				break;
 			case DRAW_IMAGE_GRAYSCALE:
-				m_2DRender->Enable_Additive(FALSE);
-				m_2DRender->Enable_Alpha(TRUE);
-				m_2DRender->Enable_Grayscale(TRUE);
+				m_2DRender->Enable_Additive(false);
+				m_2DRender->Enable_Alpha(true);
+				m_2DRender->Enable_Grayscale(true);
 				break;
 			case DRAW_IMAGE_ADDITIVE:
-				m_2DRender->Enable_Additive(TRUE);
-				m_2DRender->Enable_Alpha(FALSE);
+				m_2DRender->Enable_Additive(true);
+				m_2DRender->Enable_Alpha(false);
 				m_2DRender->Enable_Grayscale(grayscale);
 				break;
 			case DRAW_IMAGE_SOLID:
-				m_2DRender->Enable_Additive(FALSE);
-				m_2DRender->Enable_Alpha(FALSE);
+				m_2DRender->Enable_Additive(false);
+				m_2DRender->Enable_Alpha(false);
 				m_2DRender->Enable_Grayscale(grayscale);
 				break;
 		}
@@ -832,7 +832,7 @@ void W3DDisplay::init()
 		WW3D::Set_Collision_Box_Display_Mask(0x00);	///<set to 0xff to make collision boxes visible
 		WW3D::Enable_Static_Sort_Lists(true);
 		WW3D::Set_Thumbnail_Enabled(false);
-		WW3D::Set_Screen_UV_Bias( TRUE );  ///< this makes text look good :)
+		WW3D::Set_Screen_UV_Bias( true );  ///< this makes text look good :)
 
 		setWindowed( TheGlobalData->m_windowed );
 
@@ -935,7 +935,7 @@ void W3DDisplay::init()
 		}
 
 		if (TheGlobalData->m_displayGamma != 1.0f)
-			setGamma(TheGlobalData->m_displayGamma,0.0f,1.0f,FALSE);
+			setGamma(TheGlobalData->m_displayGamma,0.0f,1.0f,false);
 	}
 
 	initAssets();
@@ -962,7 +962,7 @@ void W3DDisplay::init()
 					TheGlobalLanguageData->m_nativeDebugDisplay.bold);
 			}
 			else
-				font=TheFontLibrary->getFont( "FixedSys", 8, FALSE );
+				font=TheFontLibrary->getFont( "FixedSys", 8, false );
 
 			m_nativeDebugDisplay->setFont( font );
 			m_nativeDebugDisplay->setFontHeight( 13 );
@@ -1008,7 +1008,7 @@ void W3DDisplay::reset()
 		m_3DScene->Destroy_Iterator(sceneIter);
 	}
 
-	m_isClippedEnabled = FALSE;
+	m_isClippedEnabled = false;
 
 	// release any unused assets from W3D
 	/// @todo really need that "scene abstraction", having this stuff in the display is icky
@@ -1137,7 +1137,7 @@ void W3DDisplay::gatherDebugStats()
 				TheGlobalLanguageData->m_nativeDebugDisplay.bold);
 		}
 		else
-			font = TheFontLibrary->getFont( "FixedSys", 8, FALSE );
+			font = TheFontLibrary->getFont( "FixedSys", 8, false );
 
 		for (int i = 0; i < DisplayStringCount; i++)
 		{
@@ -1153,7 +1153,7 @@ void W3DDisplay::gatherDebugStats()
 
 	if (m_benchmarkDisplayString == nullptr)
 	{
-		GameFont *thisFont = TheFontLibrary->getFont( "FixedSys", 8, FALSE );
+		GameFont *thisFont = TheFontLibrary->getFont( "FixedSys", 8, false );
 		m_benchmarkDisplayString = TheDisplayStringManager->newDisplayString();
 		DEBUG_ASSERTCRASH( m_benchmarkDisplayString, ("Failed to create DisplayString") );
 		m_benchmarkDisplayString->setFont( thisFont );
@@ -1408,10 +1408,10 @@ void W3DDisplay::gatherDebugStats()
 		s_sortedPolysSinceLastUpdate = 0;
 
 		// terrain stats
-		unibuffer.format( L"3-Way Blends: %d/%d, Shoreline Blends: %d/%d", TheTerrainRenderObject->getNumExtraBlendTiles(TRUE),
-			TheTerrainRenderObject->getNumExtraBlendTiles(FALSE),
-			TheTerrainRenderObject->getNumShoreLineTiles(TRUE),
-			TheTerrainRenderObject->getNumShoreLineTiles(FALSE));
+		unibuffer.format( L"3-Way Blends: %d/%d, Shoreline Blends: %d/%d", TheTerrainRenderObject->getNumExtraBlendTiles(true),
+			TheTerrainRenderObject->getNumExtraBlendTiles(false),
+			TheTerrainRenderObject->getNumShoreLineTiles(true),
+			TheTerrainRenderObject->getNumShoreLineTiles(false));
 		m_displayStrings[TerrainStats]->setText( unibuffer );
 
 		// misc debug info
@@ -1496,7 +1496,7 @@ void W3DDisplay::gatherDebugStats()
 
 		Object *object = nullptr;
 #if defined(RTS_DEBUG)	//debug hack to view object under mouse stats
-		Drawable *draw = 	TheTacticalView->pickDrawable(&TheMousePos, FALSE, (PickType)0xffffffff );
+		Drawable *draw = 	TheTacticalView->pickDrawable(&TheMousePos, false, (PickType)0xffffffff );
 #else
 		Drawable *draw = TheGameClient->findDrawableByID( TheInGameUI->getMousedOverDrawableID() );
 #endif
@@ -1606,7 +1606,7 @@ void W3DDisplay::gatherDebugStats()
 			AsciiString objectName;
 
 			objectName.set( "No-Name" );
-			if( obj && obj->getName().isEmpty() == FALSE )
+			if( obj && obj->getName().isEmpty() == false )
 				objectName = obj->getName();
 
 			unibuffer.format( L"Select Info: '%S'(%S) at (%.3f,%.3f,%.3f)",
@@ -1886,7 +1886,7 @@ void W3DDisplay::update()
 	}
 
 	//update state of all the terrain tracks (fade, remove, etc.)
-	if (TheGlobalData->m_loadScreenRender != TRUE)
+	if (TheGlobalData->m_loadScreenRender != true)
 	{
 		if (TheTerrainTracksRenderObjClassSystem)
 			TheTerrainTracksRenderObjClassSystem->update();
@@ -1957,8 +1957,8 @@ AGAIN:
 #ifdef DUMP_PERF_STATS
 	if( TheGlobalData->m_dumpPerformanceStatistics )
 	{
-		TheStatDump.dumpStats( FALSE, TRUE );
-		TheWritableGlobalData->m_dumpPerformanceStatistics = FALSE;
+		TheStatDump.dumpStats( false, true );
+		TheWritableGlobalData->m_dumpPerformanceStatistics = false;
 	}
   //The <= GAME_REPLAY essentially means, GAME_SINGLE_PLAYER || GAME_LAN || GAME_SKIRMISH || GAME_REPLAY
   else if ( TheGlobalData->m_dumpStatsAtInterval && TheGameLogic->getGameMode() <= GAME_REPLAY )
@@ -1966,7 +1966,7 @@ AGAIN:
     Int interval = TheGlobalData->m_statsInterval;
     if ( TheGameLogic->getFrame() > 0 && (TheGameLogic->getFrame() % interval) == 0 )
     {
-  	  TheStatDump.dumpStats( TRUE, TRUE );
+  	  TheStatDump.dumpStats( true, true );
     	TheInGameUI->message( L"-stats is running, at interval: %d.", TheGlobalData->m_statsInterval );
     }
   }
@@ -2022,7 +2022,7 @@ AGAIN:
 
 	Debug_Statistics::Begin_Statistics();	//reset all counters (polygons, vertices, etc) before drawing
 
-	if(TheGlobalData->m_loadScreenRender != TRUE)
+	if(TheGlobalData->m_loadScreenRender != true)
 	{
 		//Shroud data is needed to render all other views, so handle this first.
 		if (TheTerrainRenderObject)
@@ -2051,7 +2051,7 @@ AGAIN:
 		// limit the framerate, because while fast time is on, the game logic is running as fast as it can.
 	}
 
-	Bool viewsUpdated = TRUE;
+	Bool viewsUpdated = true;
 
 	do {
 
@@ -2073,7 +2073,7 @@ AGAIN:
 				TheW3DProjectedShadowManager->updateRenderTargetTextures();
 		}
 
-		viewsUpdated = FALSE;
+		viewsUpdated = false;
 
 		Debug_Statistics::End_Statistics();	//record number of polygons rendered in RenderTargetTextures.
 
@@ -2090,10 +2090,10 @@ AGAIN:
 		{
 			//USE_PERF_TIMER(BigAssRenderLoop)
 			static Bool couldRender = true;
-			if ((TheGlobalData->m_breakTheMovie == FALSE) && (TheGlobalData->m_disableRender == false) && WW3D::Begin_Render( true, true, Vector3( 0.0f, 0.0f, 0.0f ), TheWaterTransparency->m_minWaterOpacity ) == WW3D_ERROR_OK)
+			if ((TheGlobalData->m_breakTheMovie == false) && (TheGlobalData->m_disableRender == false) && WW3D::Begin_Render( true, true, Vector3( 0.0f, 0.0f, 0.0f ), TheWaterTransparency->m_minWaterOpacity ) == WW3D_ERROR_OK)
 			{
 
-				if(TheGlobalData->m_loadScreenRender == TRUE)
+				if(TheGlobalData->m_loadScreenRender == true)
 				{
 					TheInGameUI->draw();
 					if( TheMouse )
@@ -2137,7 +2137,7 @@ AGAIN:
 
 					Int wordWrapWidth = TheDisplay->getWidth() - 20;
 					m_cinematicDisplayString->setWordWrap( wordWrapWidth );
-					m_cinematicDisplayString->setWordWrapCentered( TRUE );
+					m_cinematicDisplayString->setWordWrapCentered( true );
 
 					UnicodeString text;
 					text.translate( m_cinematicText );
@@ -2265,7 +2265,7 @@ void W3DDisplay::renderLetterBox(UnsignedInt currentTime)
 #ifdef SLIDE_LETTERBOX
 				TheTacticalView->setOrigin(0, 0);
 #else
-				m_letterBoxEnabled = FALSE;
+				m_letterBoxEnabled = false;
 #endif
 			}
 		}
@@ -2274,10 +2274,10 @@ void W3DDisplay::renderLetterBox(UnsignedInt currentTime)
 Bool W3DDisplay::isLetterBoxFading()
 {
 	if (m_letterBoxEnabled && m_letterBoxFadeLevel != 1.0f)
-		return TRUE;
+		return true;
 	if (!m_letterBoxEnabled && m_letterBoxFadeLevel != 0.0f)
-		return TRUE;
-	return FALSE;
+		return true;
+	return false;
 }
 
 //WST 10/2/2002 added query function.  JSC Integrated 5/20/03
@@ -2336,7 +2336,7 @@ void W3DDisplay::enableLetterBox(Bool enable)
 		if (!m_letterBoxEnabled)
 		{
 			//letterbox mode not previously enabled
-			m_letterBoxEnabled = TRUE;
+			m_letterBoxEnabled = true;
 			m_letterBoxFadeStartTime = timeGetTime();
 
 			//WST  9/18/2002 - This is not a script api to prevent cheat.  JSC Integrated 5/20/03
@@ -2351,7 +2351,7 @@ void W3DDisplay::enableLetterBox(Bool enable)
 		if (m_letterBoxEnabled)
 		{
 			//letterbox mode no previously disabled
-			m_letterBoxEnabled = FALSE;
+			m_letterBoxEnabled = false;
 			m_letterBoxFadeStartTime = timeGetTime();
 
 			//WST  9/18/2002. JSC Integrated 5/20/03
@@ -2403,7 +2403,7 @@ void W3DDisplay::drawLine( Int startX, Int startY,
 													 Real lineWidth,
 													 UnsignedInt lineColor )
 {
-	setup2DRenderState(nullptr, DRAW_IMAGE_ALPHA, FALSE);
+	setup2DRenderState(nullptr, DRAW_IMAGE_ALPHA, false);
 
 	m_2DRender->Add_Line( Vector2( startX, startY ), Vector2( endX, endY ),
 												lineWidth, lineColor );
@@ -2422,7 +2422,7 @@ void W3DDisplay::drawLine( Int startX, Int startY,
 													 Real lineWidth,
 													 UnsignedInt lineColor1,UnsignedInt lineColor2 )
 {
-	setup2DRenderState(nullptr, DRAW_IMAGE_ALPHA, FALSE);
+	setup2DRenderState(nullptr, DRAW_IMAGE_ALPHA, false);
 
 	m_2DRender->Add_Line( Vector2( startX, startY ), Vector2( endX, endY ),
 												lineWidth, lineColor1, lineColor2 );
@@ -2473,7 +2473,7 @@ void W3DDisplay::drawOpenRect( Int startX, Int startY, Int width, Int height,
 	}
 	else
 	{
-		setup2DRenderState(nullptr, DRAW_IMAGE_ALPHA, FALSE);
+		setup2DRenderState(nullptr, DRAW_IMAGE_ALPHA, false);
 
 		m_2DRender->Add_Outline( RectClass( startX, startY,
 																				startX + width, startY + height ),
@@ -2492,7 +2492,7 @@ void W3DDisplay::drawOpenRect( Int startX, Int startY, Int width, Int height,
 void W3DDisplay::drawFillRect( Int startX, Int startY, Int width, Int height,
 															 UnsignedInt color )
 {
-	setup2DRenderState(nullptr, DRAW_IMAGE_ALPHA, FALSE);
+	setup2DRenderState(nullptr, DRAW_IMAGE_ALPHA, false);
 
 	m_2DRender->Add_Rect( RectClass( startX, startY,
 																	 startX + width, startY + height ),
@@ -2510,7 +2510,7 @@ void W3DDisplay::drawRectClock(Int startX, Int startY, Int width, Int height, In
 	if(percent < 1 || percent > 100)
 		return;
 
-	setup2DRenderState(nullptr, DRAW_IMAGE_ALPHA, FALSE);
+	setup2DRenderState(nullptr, DRAW_IMAGE_ALPHA, false);
 
 // The rectangles are numberd as follows
 //(x,y)	|---------|
@@ -2674,7 +2674,7 @@ void W3DDisplay::drawRemainingRectClock(Int startX, Int startY, Int width, Int h
 	if( percent < 0 || percent > 99 )
 		return;
 
-	setup2DRenderState(nullptr, DRAW_IMAGE_ALPHA, FALSE);
+	setup2DRenderState(nullptr, DRAW_IMAGE_ALPHA, false);
 
 // The rectangles are numbered as follows
 //(x,y)	|---------|
@@ -3103,7 +3103,7 @@ void W3DDisplay::drawVideoBuffer( VideoBuffer *buffer, Int startX, Int startY, I
 {
 	W3DVideoBuffer *vbuffer = (W3DVideoBuffer*) buffer;
 
-	setup2DRenderState(vbuffer->texture(), DRAW_IMAGE_ALPHA, FALSE);
+	setup2DRenderState(vbuffer->texture(), DRAW_IMAGE_ALPHA, false);
 
 	m_2DRender->Add_Quad( RectClass( startX, startY, endX, endY ),
 												vbuffer->Rect( 0, 0, 1, 1) );
@@ -3123,7 +3123,7 @@ void W3DDisplay::setClipRegion( IRegion2D *region )
 {
 		// assign new region
 		m_clipRegion = *region;
-		m_isClippedEnabled = TRUE;
+		m_isClippedEnabled = true;
 
 }
 
@@ -3313,7 +3313,7 @@ void W3DDisplay::doSmartAssetPurgeAndPreload(const char* usageFileName)
 		for (;;)
 		{
 			AsciiString tmp;
-			if (f->scanString(tmp) == FALSE)
+			if (f->scanString(tmp) == false)
 				break;
 
 			// allow for comments in the file. Note that this doesn't allow for comments

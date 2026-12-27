@@ -41,7 +41,7 @@
 SpecialPowerCompletionDie::SpecialPowerCompletionDie( Thing *thing, const ModuleData* moduleData ) : DieModule( thing, moduleData )
 {
 	m_creatorID = INVALID_ID;
-	m_creatorSet = FALSE;
+	m_creatorSet = false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -79,7 +79,7 @@ void SpecialPowerCompletionDie::setCreator( ObjectID creatorID )
 {
 	if (!m_creatorSet)
 	{
-		m_creatorSet = TRUE;
+		m_creatorSet = true;
 		m_creatorID = creatorID;
 	}
 }

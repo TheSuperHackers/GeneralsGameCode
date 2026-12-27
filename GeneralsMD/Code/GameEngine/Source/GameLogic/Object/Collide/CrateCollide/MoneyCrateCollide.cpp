@@ -65,7 +65,7 @@ Bool MoneyCrateCollide::executeCrateBehavior( Object *other )
 	soundToPlay.setObjectID( other->getID() );
 	TheAudio->addAudioEvent(&soundToPlay);
 
-	return TRUE;
+	return true;
 }
 
 //------------------------------------------------------------------------------------------------

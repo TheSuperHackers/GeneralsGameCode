@@ -170,7 +170,7 @@ void W3DDisplayStringManager::update()
 			// mark data in the string as changed so that if it needs to
 			// be drawn again it will know to reconstruct the render data
 			//
-			string->m_textChanged = TRUE;
+			string->m_textChanged = true;
 
 			//
 			// set the last resource frame to zero, this allows us to ignore it

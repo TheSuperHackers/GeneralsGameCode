@@ -93,8 +93,8 @@
 //=================================================================
 
 File::File()
-:	m_open(FALSE),
-	m_deleteOnClose(FALSE),
+:	m_open(false),
+	m_deleteOnClose(false),
 	m_access(NONE)
 {
 
@@ -131,7 +131,7 @@ Bool File::open( const Char *filename, Int access )
 {
 	if( m_open )
 	{
-		return FALSE;
+		return false;
 	}
 
 	setName( filename );
@@ -139,7 +139,7 @@ Bool File::open( const Char *filename, Int access )
 	if( (access & ( TEXT | BINARY)) == ( TEXT | BINARY ))
 	{
 		// illegal access
-		return FALSE;
+		return false;
 	}
 
 	if ( !(access & (READ|APPEND)) )
@@ -158,8 +158,8 @@ Bool File::open( const Char *filename, Int access )
 	}
 
 	m_access = access;
-	m_open = TRUE;
-	return TRUE;
+	m_open = true;
+	return true;
 }
 
 //=================================================================
@@ -175,7 +175,7 @@ void File::close()
 	if( m_open )
 	{
 		setName( "<no file>" );
-		m_open = FALSE;
+		m_open = false;
 		if ( m_deleteOnClose )
 		{
 			delete this; // on special cases File object will delete itself when closing
@@ -231,10 +231,10 @@ Bool File::getName( Char *buffer, Int max )
 	if( buffer && max > 0 && (strlen( m_name ) < (UnsignedInt) max))
 	{
 		strcpy( buffer, m_name );
-		return TRUE;
+		return true;
 	}
 
-	return FALSE;
+	return false;
 }
 
 //============================================================================
@@ -248,7 +248,7 @@ Bool	File::printf ( const Char *format, ...)
 
 	if ( ! (m_access & TEXT ) )
 	{
-		return FALSE;
+		return false;
 	}
 
 	va_list args;
@@ -260,7 +260,7 @@ Bool	File::printf ( const Char *format, ...)
 	{
 		// Big Problem
 		assert( FALSE );
-		return FALSE;
+		return false;
 	}
 
 	return (write ( buffer, len ) == len);

@@ -175,11 +175,11 @@ ParticleUplinkCannonUpdate::ParticleUplinkCannonUpdate( Thing *thing, const Modu
 	m_laserBaseSystemID = INVALID_PARTICLE_SYSTEM_ID;
 	m_connectorNodePosition.zero();
 	m_laserOriginPosition.zero();
-	m_upBonesCached = FALSE;
-	m_defaultInfoCached = FALSE;
-	m_invalidSettings = FALSE;
-	m_manualTargetMode = FALSE;
-	m_scriptedWaypointMode = FALSE;
+	m_upBonesCached = false;
+	m_defaultInfoCached = false;
+	m_invalidSettings = false;
+	m_manualTargetMode = false;
+	m_scriptedWaypointMode = false;
 	m_nextDestWaypointID = 0;
 	m_xferVersion = 1;
 	m_initialTargetPosition.zero();
@@ -194,7 +194,7 @@ ParticleUplinkCannonUpdate::ParticleUplinkCannonUpdate( Thing *thing, const Modu
 	m_startDecayFrame = 0;
 	m_lastDrivingClickFrame = 0;
 	m_2ndLastDrivingClickFrame = 0;
-	m_clientShroudedLastFrame = FALSE;
+	m_clientShroudedLastFrame = false;
 
 	for( Int i = 0; i < MAX_OUTER_NODES; i++ )
 	{
@@ -250,7 +250,7 @@ void ParticleUplinkCannonUpdate::onObjectCreated()
 	if( !data->m_specialPowerTemplate )
 	{
 		DEBUG_CRASH( ("%s object's ParticleUplinkCannonUpdate lacks access to the SpecialPowerTemplate. Needs to be specified in ini.", obj->getTemplate()->getName().str() ) );
-		m_invalidSettings = TRUE;
+		m_invalidSettings = true;
 		return;
 	}
 
@@ -277,7 +277,7 @@ Bool ParticleUplinkCannonUpdate::initiateIntentToDoSpecialPower(const SpecialPow
 	if( m_specialPowerModule->getSpecialPowerTemplate() != specialPowerTemplate )
 	{
 		//Check to make sure our modules are connected.
-		return FALSE;
+		return false;
 	}
 
 	if( !BitIsSet( commandOptions, COMMAND_FIRED_BY_SCRIPT ) )
@@ -287,9 +287,9 @@ Bool ParticleUplinkCannonUpdate::initiateIntentToDoSpecialPower(const SpecialPow
 		//All human players have manual control and must "drive" the beam around!
 		m_startAttackFrame = TheGameLogic->getFrame();
 		m_laserStatus = LASERSTATUS_NONE;
-		m_manualTargetMode = TRUE;
+		m_manualTargetMode = true;
 #if !RETAIL_COMPATIBLE_CRC
-		m_scriptedWaypointMode = FALSE;
+		m_scriptedWaypointMode = false;
 #endif
 		m_initialTargetPosition.set( *targetPos );
 		m_overrideTargetDestination.set( *targetPos );
@@ -305,9 +305,9 @@ Bool ParticleUplinkCannonUpdate::initiateIntentToDoSpecialPower(const SpecialPow
 
 		m_startAttackFrame = std::max( (UnsignedInt)1, now );
 #if !RETAIL_COMPATIBLE_CRC
-		m_manualTargetMode = FALSE;
+		m_manualTargetMode = false;
 #endif
-		m_scriptedWaypointMode = TRUE;
+		m_scriptedWaypointMode = true;
 		m_laserStatus = LASERSTATUS_NONE;
 		setLogicalStatus( STATUS_READY_TO_FIRE );
 		m_specialPowerModule->setReadyFrame( now );
@@ -348,9 +348,9 @@ Bool ParticleUplinkCannonUpdate::initiateIntentToDoSpecialPower(const SpecialPow
 #endif
 
 #if !RETAIL_COMPATIBLE_CRC
-		m_manualTargetMode = FALSE;
+		m_manualTargetMode = false;
 #if !RTS_GENERALS
-		m_scriptedWaypointMode = FALSE;
+		m_scriptedWaypointMode = false;
 #endif
 #endif
 
@@ -371,7 +371,7 @@ Bool ParticleUplinkCannonUpdate::initiateIntentToDoSpecialPower(const SpecialPow
 		SpecialPowerModule *spModule = (SpecialPowerModule*)spmInterface;
 		spModule->markSpecialPowerTriggered( &m_initialTargetPosition );
 	}
-	return TRUE;
+	return true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -379,9 +379,9 @@ Bool ParticleUplinkCannonUpdate::isPowerCurrentlyInUse( const CommandButton *com
 {
 	if( m_startAttackFrame != 0 && m_startAttackFrame <= TheGameLogic->getFrame() )
 	{
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -390,7 +390,7 @@ void ParticleUplinkCannonUpdate::setSpecialPowerOverridableDestination( const Co
 	if( !getObject()->isDisabled() )
 	{
 		m_overrideTargetDestination = *loc;
-		m_manualTargetMode = TRUE;
+		m_manualTargetMode = true;
 		m_2ndLastDrivingClickFrame = m_lastDrivingClickFrame;
 		m_lastDrivingClickFrame = TheGameLogic->getFrame();
 	}
@@ -883,7 +883,7 @@ void ParticleUplinkCannonUpdate::createConnectorLasers( IntensityTypes intensity
 	if( !m_upBonesCached )
 	{
 		calculateUpBonePositions();
-		m_upBonesCached = TRUE;
+		m_upBonesCached = true;
 	}
 
 	const ParticleUplinkCannonUpdateModuleData *data = getParticleUplinkCannonUpdateModuleData();
@@ -1130,13 +1130,13 @@ Bool ParticleUplinkCannonUpdate::calculateDefaultInformation()
 	//Get the local bone positions for each of the outer nodes.
 	Coord3D bonePositions[ MAX_OUTER_NODES ];
 	Matrix3D boneMatrices[ MAX_OUTER_NODES ];
-	int numBones = obj->getMultiLogicalBonePosition( data->m_outerEffectBaseBoneName.str(), data->m_outerEffectNumBones, bonePositions, boneMatrices, FALSE );
+	int numBones = obj->getMultiLogicalBonePosition( data->m_outerEffectBaseBoneName.str(), data->m_outerEffectNumBones, bonePositions, boneMatrices, false );
 
 	if( numBones != data->m_outerEffectNumBones )
 	{
 		DEBUG_CRASH( ("Particle cannon requires %d outer node bones, but can only find %d bones.", data->m_outerEffectNumBones, numBones ) );
-		m_invalidSettings = TRUE;
-		return FALSE;
+		m_invalidSettings = true;
+		return false;
 	}
 
 	for( UnsignedInt i = 0; i < data->m_outerEffectNumBones; i++ )
@@ -1149,7 +1149,7 @@ Bool ParticleUplinkCannonUpdate::calculateDefaultInformation()
 		getObject()->convertBonePosToWorldPos( &bonePositions[i], &boneMatrices[i], &m_outerNodePositions[ i ], &m_outerNodeOrientations[ i ] );
 	}
 
-	return TRUE;
+	return true;
 
 }
 
@@ -1173,7 +1173,7 @@ Bool ParticleUplinkCannonUpdate::calculateUpBonePositions()
 			obj->convertBonePosToWorldPos( &pos, &mtx, &m_laserOriginPosition, &mtx );
 		}
 	}
-	return TRUE;
+	return true;
 }
 
 
@@ -1279,7 +1279,7 @@ void ParticleUplinkCannonUpdate::setLogicalStatus( PUCStatus newStatus )
 	//Set new status.
 	m_status = newStatus;
 
-	setClientStatus( m_status, FALSE );
+	setClientStatus( m_status, false );
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1292,10 +1292,10 @@ void ParticleUplinkCannonUpdate::setClientStatus( PUCStatus newStatus, Bool reve
 	{
 		if( !calculateDefaultInformation() )
 		{
-			m_invalidSettings = TRUE;
+			m_invalidSettings = true;
 			return;
 		}
-		m_defaultInfoCached = TRUE;
+		m_defaultInfoCached = true;
 	}
 
 	//This isn't the most efficient way to do this. Various effects can live in more than

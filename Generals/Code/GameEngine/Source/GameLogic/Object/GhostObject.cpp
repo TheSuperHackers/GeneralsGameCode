@@ -129,8 +129,8 @@ void GhostObject::loadPostProcess()
 // ------------------------------------------------------------------------------------------------
 GhostObjectManager::GhostObjectManager()
 {
-	m_lockGhostObjects = FALSE;
-	m_saveLockGhostObjects = FALSE;
+	m_lockGhostObjects = false;
+	m_saveLockGhostObjects = false;
 	m_trackAllPlayers = TheGlobalData->m_enablePlayerObserver;
 	m_localPlayer = 0;
 }

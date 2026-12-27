@@ -68,11 +68,11 @@ void GameSlot::reset()
 	m_teamNumber = -1;
 	m_NATBehavior = FirewallHelperClass::FIREWALL_TYPE_SIMPLE;
 	m_lastFrameInGame = 0;
-	m_disconnected = FALSE;
+	m_disconnected = false;
 	m_IP = 0;
 	m_port = 0;
-	m_isMuted = FALSE;
-	m_hasSavedOriginalSetup = FALSE;
+	m_isMuted = false;
+	m_hasSavedOriginalSetup = false;
 	m_origPlayerTemplate = -1;
 	m_origStartPos = -1;
 	m_origColor = -1;
@@ -88,7 +88,7 @@ void GameSlot::saveOriginalSetup()
 	DEBUG_LOG(("GameSlot::saveOriginalSetup() - color=%d, pos=%d, house=%d",
 		m_color, m_startPos, m_playerTemplate));
 
-	m_hasSavedOriginalSetup = TRUE;
+	m_hasSavedOriginalSetup = true;
 }
 
 static Int getSlotIndex(const GameSlot *slot)
@@ -109,22 +109,22 @@ static Bool isSlotLocalAlly(const GameSlot *slot)
 
 	// if either doesn't exist, not an ally
 	if (slotIndex < 0 || localIndex < 0)
-		return FALSE;
+		return false;
 
 	// if slot is us, ally
 	if (slotIndex == localIndex)
-		return TRUE;
+		return true;
 
 	// if slot is same team as us, ally
 	if (slot->getTeamNumber() == localSlot->getTeamNumber() && slot->getTeamNumber() >= 0)
-		return TRUE;
+		return true;
 
 	// if we're an observer, we see all
 	if (localSlot->getOriginalPlayerTemplate() == PLAYERTEMPLATE_OBSERVER)
-		return TRUE;
+		return true;
 
 	// nope
-	return FALSE;
+	return false;
 }
 
 UnicodeString GameSlot::getApparentPlayerTemplateDisplayName() const
@@ -318,8 +318,8 @@ void GameInfo::reset()
 	m_mapMask = 0;
 	m_seed = GetTickCount(); //GameClientRandomValue(0, INT_MAX - 1);
 	m_useStats = TRUE;
-	m_surrendered = FALSE;
-  m_oldFactionsOnly = FALSE;
+	m_surrendered = false;
+  m_oldFactionsOnly = false;
 //	m_localIP = 0; // BGC - actually we don't want this to be reset since the m_localIP is
 										// set properly in the constructor of LANGameInfo which uses this as a base class.
 	m_mapCRC = 0;
@@ -811,20 +811,20 @@ static Bool isSlotLocalAlly(GameInfo *game, const GameSlot *slot)
 {
 	const GameSlot *localSlot = game->getConstSlot(game->getLocalSlotNum());
 	if (!localSlot)
-		return TRUE;
+		return true;
 
 	if (slot == localSlot)
-		return TRUE;
+		return true;
 
 	if (slot->getTeamNumber() < 0)
-		return FALSE;
+		return false;
 
 	return slot->getTeamNumber() == localSlot->getTeamNumber();
 }
 
 Bool GameInfo::isSkirmish()
 {
-	Bool sawAI = FALSE;
+	Bool sawAI = false;
 
 	for (Int i=0; i<MAX_SLOTS; ++i)
 	{
@@ -832,13 +832,13 @@ Bool GameInfo::isSkirmish()
 			continue;
 
 		if (getConstSlot(i)->isHuman())
-			return FALSE;
+			return false;
 
 		if (getConstSlot(i)->isAI())
 		{
 			if (isSlotLocalAlly(getConstSlot(i)))
-				return FALSE;
-			sawAI = TRUE;
+				return false;
+			sawAI = true;
 		}
 	}
 	return sawAI;
@@ -852,10 +852,10 @@ Bool GameInfo::isMultiPlayer()
 			continue;
 
 		if (getConstSlot(i)->isHuman())
-			return TRUE;
+			return true;
 	}
 
-	return FALSE;
+	return false;
 }
 
 Bool GameInfo::isSandbox()
@@ -869,9 +869,9 @@ Bool GameInfo::isSandbox()
 
 		const GameSlot *slot = getConstSlot(i);
 		if (slot->isOccupied() && (slot->getTeamNumber() < 0 || slot->getTeamNumber() != localTeam))
-			return FALSE;
+			return false;
 	}
-	return TRUE;
+	return true;
 }
 
 
@@ -1100,21 +1100,21 @@ Bool ParseAsciiStringToGameInfo(GameInfo *game, AsciiString options)
 	UnsignedInt mapCRC, mapSize;
 	Int seed = 0;
 	Int crc = 100;
-	Bool sawCRC = FALSE;
-  Bool oldFactionsOnly = FALSE;
+	Bool sawCRC = false;
+  Bool oldFactionsOnly = false;
 	Int useStats = TRUE;
   Money startingCash = TheGlobalData->m_defaultStartingCash;
   UnsignedShort restriction = 0; // Always the default
 
-	Bool sawMap = FALSE;
-	Bool sawMapCRC = FALSE;
-	Bool sawMapSize = FALSE;
-	Bool sawSeed = FALSE;
-	Bool sawSlotlist = FALSE;
-	Bool sawUseStats = FALSE;
-	Bool sawSuperweaponRestriction = FALSE;
-	Bool sawStartingCash = FALSE;
-	Bool sawOldFactions = FALSE;
+	Bool sawMap = false;
+	Bool sawMapCRC = false;
+	Bool sawMapSize = false;
+	Bool sawSeed = false;
+	Bool sawSlotlist = false;
+	Bool sawUseStats = false;
+	Bool sawSuperweaponRestriction = false;
+	Bool sawStartingCash = false;
+	Bool sawOldFactions = false;
 
 	//DEBUG_LOG(("Saw options of %s", options.str()));
 	DEBUG_LOG(("ParseAsciiStringToGameInfo - parsing [%s]", options.str()));
@@ -1151,7 +1151,7 @@ Bool ParseAsciiStringToGameInfo(GameInfo *game, AsciiString options)
 		{
 			if (val.getLength() < 3)
 			{
-				optionsOk = FALSE;
+				optionsOk = false;
 				DEBUG_LOG(("ParseAsciiStringToGameInfo - saw bogus map; quitting"));
 				break;
 			}
@@ -1177,7 +1177,7 @@ Bool ParseAsciiStringToGameInfo(GameInfo *game, AsciiString options)
 				// TheSuperHackers @security slurmlord 18/06/2025 As the map file name/path from the AsciiString failed to normalize,
 				// in other words is bogus and points outside of the approved target directory for maps, avoid an arbitrary file overwrite vulnerability
 				// if the save or network game embeds a custom map to store at the location, by flagging the options as not OK and rejecting the game.
-				optionsOk = FALSE;
+				optionsOk = false;
 				DEBUG_LOG(("ParseAsciiStringToGameInfo - saw bogus map name ('%s'); quitting", mapName.str()));
 				break;
 			}
@@ -1210,29 +1210,29 @@ Bool ParseAsciiStringToGameInfo(GameInfo *game, AsciiString options)
 			// because the game logic divides the frame number by this value.
 			if (crc <= 0)
 			{
-				optionsOk = FALSE;
+				optionsOk = false;
 				DEBUG_LOG(("ParseAsciiStringToGameInfo - saw bogus CRC interval %d; quitting", crc));
 				break;
 			}
 
-			sawCRC = TRUE;
+			sawCRC = true;
 		}
     else if (key.compare("SR") == 0 )
     {
       restriction = (UnsignedShort)atoi(val.str());
-      sawSuperweaponRestriction = TRUE;
+      sawSuperweaponRestriction = true;
     }
     else if (key.compare("SC") == 0 )
     {
       UnsignedInt startingCashAmount = strtoul( val.str(), nullptr, 10 );
       startingCash.init();
-      startingCash.deposit( startingCashAmount, FALSE, FALSE );
-      sawStartingCash = TRUE;
+      startingCash.deposit( startingCashAmount, false, false );
+      sawStartingCash = true;
     }
     else if (key.compare("O") == 0 )
     {
       oldFactionsOnly = ( val.compareNoCase( "Y" ) == 0 );
-      sawOldFactions = TRUE;
+      sawOldFactions = true;
     }
 		else if (key.getLength() == 1 && *key.str() == slotListID)
 		{
@@ -1315,10 +1315,10 @@ Bool ParseAsciiStringToGameInfo(GameInfo *game, AsciiString options)
 							}
 							++svs;
 							if(*svs == 'T') {
-								newSlot[i].setMapAvailability(TRUE);
+								newSlot[i].setMapAvailability(true);
 								//DEBUG_LOG(("ParseAsciiStringToGameInfo - player has map"));
 							} else {
-								newSlot[i].setMapAvailability(FALSE);
+								newSlot[i].setMapAvailability(false);
 								//DEBUG_LOG(("ParseAsciiStringToGameInfo - player does not have map"));
 							}
 
@@ -1499,16 +1499,16 @@ Bool ParseAsciiStringToGameInfo(GameInfo *game, AsciiString options)
 								break;
 							}
 							Int startPos = atoi(slotValue.str());
-							Bool isStartPosBad = FALSE;
+							Bool isStartPosBad = false;
 							if (startPos < -1 || startPos >= MAX_SLOTS)
 							{
-								isStartPosBad = TRUE;
+								isStartPosBad = true;
 							}
 							for (Int j=0; j<i; ++j)
 							{
 								if (startPos >= 0 && startPos == newSlot[i].getStartPos())
 								{
-									isStartPosBad = TRUE; // can't have multiple people using the same start pos
+									isStartPosBad = true; // can't have multiple people using the same start pos
 								}
 							}
 							if (isStartPosBad)

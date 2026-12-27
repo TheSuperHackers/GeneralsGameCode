@@ -151,32 +151,32 @@ Int SkirmishBattleHonors::getChallengeMedals() const
 
 void SkirmishBattleHonors::setBuiltSCUD()
 {
-	setBool("SCUD", TRUE);
+	setBool("SCUD", true);
 }
 
 Bool SkirmishBattleHonors::builtSCUD() const
 {
-	return getBool("SCUD", FALSE);
+	return getBool("SCUD", false);
 }
 
 void SkirmishBattleHonors::setBuiltParticleCannon()
 {
-	setBool("PPC", TRUE);
+	setBool("PPC", true);
 }
 
 Bool SkirmishBattleHonors::builtParticleCannon() const
 {
-	return getBool("PPC", FALSE);
+	return getBool("PPC", false);
 }
 
 void SkirmishBattleHonors::setBuiltNuke()
 {
-	setBool("Nuke", TRUE);
+	setBool("Nuke", true);
 }
 
 Bool SkirmishBattleHonors::builtNuke() const
 {
-	return getBool("Nuke", FALSE);
+	return getBool("Nuke", false);
 }
 
 void SkirmishBattleHonors::setHonors(Int which)

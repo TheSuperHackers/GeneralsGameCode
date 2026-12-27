@@ -43,7 +43,7 @@
 SupplyWarehouseDockUpdateModuleData::SupplyWarehouseDockUpdateModuleData()
 {
 	m_startingBoxesData = 1;
-	m_deleteWhenEmpty = FALSE;
+	m_deleteWhenEmpty = false;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -88,7 +88,7 @@ void SupplyWarehouseDockUpdate::onObjectCreated()
 Bool SupplyWarehouseDockUpdate::action( Object* docker, Object *drone )
 {
 	if( m_boxesStored == 0 )
-		return FALSE;
+		return false;
 
 	// Make sure that the docker is at least reasonably close to the dock.
 	// Basically, one bounding diameter of space or less between us.
@@ -102,7 +102,7 @@ Bool SupplyWarehouseDockUpdate::action( Object* docker, Object *drone )
 		newPos.x += GameLogicRandomValue(-range, range);
 		newPos.y += GameLogicRandomValue(-range, range);
 		docker->setPosition(&newPos);
-		return FALSE;  //not close enough.
+		return false;  //not close enough.
 	}
 
 	--m_boxesStored;// so the docker sees that I am shy by one box (or empty) from within his gainOneBox()
@@ -113,7 +113,7 @@ Bool SupplyWarehouseDockUpdate::action( Object* docker, Object *drone )
 		if( m_boxesStored == 0 && getSupplyWarehouseDockUpdateModuleData()->m_deleteWhenEmpty )
 		{
 			TheGameLogic->destroyObject( getObject() );
-			return FALSE; //Yer done.  And so am I.
+			return false; //Yer done.  And so am I.
 		}
 		else
 		{
@@ -124,14 +124,14 @@ Bool SupplyWarehouseDockUpdate::action( Object* docker, Object *drone )
 			}
 		}
 
-		return TRUE;
+		return true;
 	}
 	else
 		++m_boxesStored; //take it back, since there was noone to gain the box
   									 //this is important so that I have one less boxes as perceived by the docker when he gains one
 
 
-	return FALSE;
+	return false;
 }
 
 void SupplyWarehouseDockUpdate::setDockCrippled( Bool setting )
@@ -157,7 +157,7 @@ void SupplyWarehouseDockUpdate::setDockCrippled( Bool setting )
 					if( supplyTruckAI )
 					{
 						victim->getAI()->aiIdle( CMD_FROM_AI );
-						supplyTruckAI->setForceWantingState( TRUE );
+						supplyTruckAI->setForceWantingState( true );
 					}
 				}
 			}

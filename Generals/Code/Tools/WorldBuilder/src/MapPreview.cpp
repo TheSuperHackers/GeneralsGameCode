@@ -170,7 +170,7 @@ Bool MapPreview::mapPreviewToWorld(const ICoord2D *radar, Coord3D *world)
 
 	// sanity
 	if( radar == nullptr || world == nullptr )
-		return FALSE;
+		return false;
 
 	// get the coords
 	x = radar->x;
@@ -199,7 +199,7 @@ Bool MapPreview::mapPreviewToWorld(const ICoord2D *radar, Coord3D *world)
 //	world->z = pMap->gethigh
 //	TheTerrainLogic->getGroundHeight( world->x, world->y );
 
-	return TRUE;
+	return true;
 
 }
 
@@ -418,7 +418,7 @@ void MapPreview::buildMapPreviewTexture( CString tgaName )
 		tga.Header.PixelDepth = 32;
 		tga.Header.ImageType = TGA_TRUECOLOR;
 		tga.SetImage((char *)m_pixelBuffer, sizeof(m_pixelBuffer));
-		tga.Save(tgaName,TGAF_IMAGE, FALSE);
+		tga.Save(tgaName,TGAF_IMAGE, false);
 	}
 
 }

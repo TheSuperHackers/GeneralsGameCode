@@ -74,7 +74,7 @@ GameMessageDisposition PlaceEventTranslator::translateGameMessage(const GameMess
 		{
 			// if we're in a building placement mode, do the place and send to all players
 			const ThingTemplate *build = TheInGameUI->getPendingPlaceType();
-			if( build && TheInGameUI->isPlacementAnchored() == FALSE )
+			if( build && TheInGameUI->isPlacementAnchored() == false )
 			{
 				ICoord2D mouse = msg->getArgument(0)->pixel;
 				Coord3D world;

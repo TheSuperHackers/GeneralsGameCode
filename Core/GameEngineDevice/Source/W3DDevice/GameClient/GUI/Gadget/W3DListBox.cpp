@@ -163,7 +163,7 @@ static void drawHiliteBar( const Image *left, const Image *right,
 		}
 
 	}
-	TheDisplay->enableClipping(FALSE);
+	TheDisplay->enableClipping(false);
 	// draw left end
 	start.x = startX + xOffset;
 	start.y = startY + yOffset;
@@ -231,7 +231,7 @@ static void drawListBoxText( GameWindow *window, WinInstanceData *instData,
 
 		listLineHeight = list->listData[i].height + 1;
 		//textColor =  list->listData[i].textColor;
-		selected = FALSE;
+		selected = false;
 
 		if( list->multiSelect )
 		{
@@ -241,7 +241,7 @@ static void drawListBoxText( GameWindow *window, WinInstanceData *instData,
 			{
 				if( i == list->selections[j] )
 				{
-					selected = TRUE;
+					selected = true;
 					break;
 				}
 
@@ -251,7 +251,7 @@ static void drawListBoxText( GameWindow *window, WinInstanceData *instData,
 		else
 		{
 			if( i == list->selectPos )
-				selected = TRUE;
+				selected = true;
 		}
 
 		// this item is selected, draw the selection color or image
@@ -262,7 +262,7 @@ static void drawListBoxText( GameWindow *window, WinInstanceData *instData,
 			{
 				const Image *left, *right, *center, *smallCenter;
 
-				if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == FALSE )
+				if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == false )
 				{
 
 					left				= GadgetListBoxGetDisabledSelectedItemImageLeft( window );
@@ -315,7 +315,7 @@ static void drawListBoxText( GameWindow *window, WinInstanceData *instData,
 				Color selectColor = WIN_COLOR_UNDEFINED,
 							selectBorder = WIN_COLOR_UNDEFINED;
 
-				if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == FALSE )
+				if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == false )
 				{
 					selectColor  = GadgetListBoxGetDisabledSelectedItemColor( window );
 					selectBorder = GadgetListBoxGetDisabledSelectedItemBorderColor( window );
@@ -412,7 +412,7 @@ static void drawListBoxText( GameWindow *window, WinInstanceData *instData,
 				{
 					textColor = cells[j].color;
 					string = (DisplayString *)cells[j].data;
-					if( BitIsSet( window->winGetStatus(), WIN_STATUS_ONE_LINE ) == TRUE )
+					if( BitIsSet( window->winGetStatus(), WIN_STATUS_ONE_LINE ) == true )
 					{
 						string->setWordWrap(0);
 						// make sure the font of the text is the same as the windows
@@ -480,7 +480,7 @@ static void drawListBoxText( GameWindow *window, WinInstanceData *instData,
 
 
 		drawY += listLineHeight;
-		TheDisplay->enableClipping(FALSE);
+		TheDisplay->enableClipping(false);
 	}
 
 //	TheWindowManager->winSetClipRegion( clipRegion.lo.x, clipRegion.lo.y,
@@ -515,7 +515,7 @@ void W3DGadgetListBoxDraw( GameWindow *window, WinInstanceData *instData )
 	height = size.y;
 
 	// get the right colors
-	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == FALSE )
+	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == false )
 	{
 		background		= GadgetListBoxGetDisabledColor( window );
 		border				= GadgetListBoxGetDisabledBorderColor( window );
@@ -575,7 +575,7 @@ void W3DGadgetListBoxDraw( GameWindow *window, WinInstanceData *instData )
 	}
 
 	// draw the text
-	drawListBoxText( window, instData, x, y + 4 , width, height-4, TRUE );
+	drawListBoxText( window, instData, x, y + 4 , width, height-4, true );
 
 
 
@@ -612,7 +612,7 @@ void W3DGadgetListBoxImageDraw( GameWindow *window, WinInstanceData *instData )
 	}
 
 	// get the image
-	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == FALSE )
+	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == false )
 	{
 		image				= GadgetListBoxGetDisabledImage( window );
 		titleColor	= window->winGetDisabledTextColor();
@@ -663,7 +663,7 @@ void W3DGadgetListBoxImageDraw( GameWindow *window, WinInstanceData *instData )
 	}
 
 	// draw the listbox text
-	drawListBoxText( window, instData, x, y+4, width, height-4, TRUE );
+	drawListBoxText( window, instData, x, y+4, width, height-4, true );
 
 
 

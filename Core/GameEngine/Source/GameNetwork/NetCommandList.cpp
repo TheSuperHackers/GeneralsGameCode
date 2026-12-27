@@ -408,7 +408,7 @@ Int NetCommandList::length() {
  */
 NetCommandRef * NetCommandList::findMessage(NetCommandMsg *msg) {
 	NetCommandRef *retval = m_first;
-	while ((retval != nullptr) && (isEqualCommandMsg(retval->getCommand(), msg) == FALSE)) {
+	while ((retval != nullptr) && (isEqualCommandMsg(retval->getCommand(), msg) == false)) {
 		retval = retval->getNext();
 	}
 	return retval;
@@ -429,7 +429,7 @@ NetCommandRef * NetCommandList::findMessage(UnsignedShort commandID, UnsignedByt
 
 Bool NetCommandList::isEqualCommandMsg(NetCommandMsg *msg1, NetCommandMsg *msg2) {
 	if (DoesCommandRequireACommandID(msg1->getNetCommandType()) != DoesCommandRequireACommandID(msg2->getNetCommandType())) {
-		return FALSE;
+		return false;
 	}
 
 	// At this point we know that the commands both do or do not require a command id.
@@ -437,14 +437,14 @@ Bool NetCommandList::isEqualCommandMsg(NetCommandMsg *msg1, NetCommandMsg *msg2)
 	if (DoesCommandRequireACommandID(msg1->getNetCommandType())) {
 		// Are the commands from the same player?
 		if (msg1->getPlayerID() != msg2->getPlayerID()) {
-			return FALSE;
+			return false;
 		}
 
 		// Do they have the same command ID?
 		if (msg1->getID() != msg2->getID()) {
-			return FALSE;
+			return false;
 		}
-		return TRUE;
+		return true;
 	}
 
 	// If we've gotten this far, we know that the commands do not require a command id.
@@ -452,12 +452,12 @@ Bool NetCommandList::isEqualCommandMsg(NetCommandMsg *msg1, NetCommandMsg *msg2)
 
 	// Are they the same type?
 	if (msg1->getNetCommandType() != msg2->getNetCommandType()) {
-		return FALSE;
+		return false;
 	}
 
 	// Are they from the same player?
 	if (msg1->getPlayerID() != msg2->getPlayerID()) {
-		return FALSE;
+		return false;
 	}
 
 	// They are the same type and from the same player.
@@ -467,13 +467,13 @@ Bool NetCommandList::isEqualCommandMsg(NetCommandMsg *msg1, NetCommandMsg *msg2)
 		NetAckStage1CommandMsg *ack2 = (NetAckStage1CommandMsg *)msg2;
 
 		if (ack1->getOriginalPlayerID() != ack2->getOriginalPlayerID()) {
-			return FALSE;
+			return false;
 		}
 
 		if (ack1->getCommandID() != ack2->getCommandID()) {
-			return FALSE;
+			return false;
 		}
-		return TRUE;
+		return true;
 	}
 
 	// They are the same type and from the same player.
@@ -483,13 +483,13 @@ Bool NetCommandList::isEqualCommandMsg(NetCommandMsg *msg1, NetCommandMsg *msg2)
 		NetAckStage2CommandMsg *ack2 = (NetAckStage2CommandMsg *)msg2;
 
 		if (ack1->getOriginalPlayerID() != ack2->getOriginalPlayerID()) {
-			return FALSE;
+			return false;
 		}
 
 		if (ack1->getCommandID() != ack2->getCommandID()) {
-			return FALSE;
+			return false;
 		}
-		return TRUE;
+		return true;
 	}
 
 	// They are the same type and from the same player.
@@ -499,14 +499,14 @@ Bool NetCommandList::isEqualCommandMsg(NetCommandMsg *msg1, NetCommandMsg *msg2)
 		NetAckBothCommandMsg *ack2 = (NetAckBothCommandMsg *)msg2;
 
 		if (ack1->getOriginalPlayerID() != ack2->getOriginalPlayerID()) {
-			return FALSE;
+			return false;
 		}
 
 		if (ack1->getCommandID() != ack2->getCommandID()) {
-			return FALSE;
+			return false;
 		}
-		return TRUE;
+		return true;
 	}
 
-	return FALSE;
+	return false;
 }

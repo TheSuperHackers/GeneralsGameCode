@@ -57,20 +57,20 @@
 
 ///////////////////////////////////////////////////////////////////////////////////////
 
-static Bool checkingForPatchBeforeGameSpy = FALSE;
+static Bool checkingForPatchBeforeGameSpy = false;
 static Int checksLeftBeforeOnline = 0;
 static Int timeThroughOnline = 0; // used to avoid having old callbacks cause problems
-static Bool mustDownloadPatch = FALSE;
-static Bool cantConnectBeforeOnline = FALSE;
+static Bool mustDownloadPatch = false;
+static Bool cantConnectBeforeOnline = false;
 static std::list<QueuedDownload> queuedDownloads;
 
 static char *MOTDBuffer = nullptr;
 static char *configBuffer = nullptr;
 GameWindow *onlineCancelWindow = nullptr;
 
-static Bool s_asyncDNSThreadDone = TRUE;
-static Bool s_asyncDNSThreadSucceeded = FALSE;
-static Bool s_asyncDNSLookupInProgress = FALSE;
+static Bool s_asyncDNSThreadDone = true;
+static Bool s_asyncDNSThreadSucceeded = false;
+static Bool s_asyncDNSLookupInProgress = false;
 static HANDLE s_asyncDNSThreadHandle = nullptr;
 enum {
 	LOOKUP_INPROGRESS,
@@ -97,9 +97,9 @@ void StartDownloadingPatches()
 	WindowLayout *layout;
 	layout = TheWindowManager->winCreateLayout( "Menus/DownloadMenu.wnd" );
 	layout->runInit();
-	layout->hide( FALSE );
+	layout->hide( false );
 	layout->bringForward();
-	HandleCanceledDownload(FALSE);
+	HandleCanceledDownload(false);
 	DEBUG_ASSERTCRASH(TheDownloadManager, ("No download manager!"));
 	if (TheDownloadManager)
 	{
@@ -175,7 +175,7 @@ static Bool hasWriteAccess()
 
 static void startOnline()
 {
-	checkingForPatchBeforeGameSpy = FALSE;
+	checkingForPatchBeforeGameSpy = false;
 
 	DEBUG_ASSERTCRASH(checksLeftBeforeOnline==0, ("starting online with pending callbacks"));
 	if (onlineCancelWindow)
@@ -245,7 +245,7 @@ static void startOnline()
 static void queuePatch(Bool mandatory, AsciiString downloadURL)
 {
 	QueuedDownload q;
-	Bool success = TRUE;
+	Bool success = true;
 
 	AsciiString connectionType;
 	success &= downloadURL.nextToken(&connectionType, ":");
@@ -268,7 +268,7 @@ static void queuePatch(Bool mandatory, AsciiString downloadURL)
 		filePath = user;
 		user = ""; // LFeenanEA - Credentials removed as per Security requirements
 		pass = "";
-		success = TRUE;
+		success = true;
 	}
 
 	AsciiString fileStr = filePath;
@@ -290,7 +290,7 @@ static void queuePatch(Bool mandatory, AsciiString downloadURL)
 	q.password = pass;
 	q.regKey = "";
 	q.server = server;
-	q.tryResume = TRUE;
+	q.tryResume = true;
 	q.userName = user;
 
 	std::list<QueuedDownload>::iterator it = queuedDownloads.begin();
@@ -364,7 +364,7 @@ static GHTTPBool configCallback( GHTTPRequest request, GHTTPResult result,
 			TheWindowManager->winDestroy(onlineCancelWindow);
 			onlineCancelWindow = nullptr;
 		}
-		cantConnectBeforeOnline = TRUE;
+		cantConnectBeforeOnline = true;
 		if (!checksLeftBeforeOnline)
 		{
 			startOnline();
@@ -505,7 +505,7 @@ static GHTTPBool gamePatchCheckCallback( GHTTPRequest request, GHTTPResult resul
 	{
 		if (!checkingForPatchBeforeGameSpy)
 			return GHTTPTrue;
-		cantConnectBeforeOnline = TRUE;
+		cantConnectBeforeOnline = true;
 		if (!checksLeftBeforeOnline)
 		{
 			startOnline();
@@ -518,7 +518,7 @@ static GHTTPBool gamePatchCheckCallback( GHTTPRequest request, GHTTPResult resul
 	while (message.nextToken(&line, "\r\n"))
 	{
 		AsciiString type, req, url;
-		Bool ok = TRUE;
+		Bool ok = true;
 		ok &= line.nextToken(&type, " ");
 		ok &= line.nextToken(&req, " ");
 		ok &= line.nextToken(&url, " ");
@@ -528,7 +528,7 @@ static GHTTPBool gamePatchCheckCallback( GHTTPRequest request, GHTTPResult resul
 			queuePatch( atoi(req.str()), url );
 			if (atoi(req.str()))
 			{
-				mustDownloadPatch = TRUE;
+				mustDownloadPatch = true;
 			}
 		}
 		else if (ok && type == "server")
@@ -554,9 +554,9 @@ void CancelPatchCheckCallbackAndReopenDropdown()
 
 void CancelPatchCheckCallback()
 {
-	s_asyncDNSLookupInProgress = FALSE;
-	HandleCanceledDownload(FALSE); // don't dropdown
-	checkingForPatchBeforeGameSpy = FALSE;
+	s_asyncDNSLookupInProgress = false;
+	HandleCanceledDownload(false); // don't dropdown
+	checkingForPatchBeforeGameSpy = false;
 	checksLeftBeforeOnline = 0;
 	if (onlineCancelWindow)
 	{
@@ -717,14 +717,14 @@ DWORD WINAPI asyncGethostbynameThreadFunc( void * szName )
 
 	if (he)
 	{
-		s_asyncDNSThreadSucceeded = TRUE;
+		s_asyncDNSThreadSucceeded = true;
 	}
 	else
 	{
-		s_asyncDNSThreadSucceeded = FALSE;
+		s_asyncDNSThreadSucceeded = false;
 	}
 
-	s_asyncDNSThreadDone = TRUE;
+	s_asyncDNSThreadDone = true;
 	return 0;
 }
 
@@ -738,7 +738,7 @@ int asyncGethostbyname(char * szName)
 	if( stat == 0 )
 	{
 		/* Kick off gethostname thread */
-		s_asyncDNSThreadDone = FALSE;
+		s_asyncDNSThreadDone = false;
 		s_asyncDNSThreadHandle = CreateThread( nullptr, 0, asyncGethostbynameThreadFunc, szName, 0, &threadid );
 
 		if( s_asyncDNSThreadHandle == nullptr )
@@ -753,7 +753,7 @@ int asyncGethostbyname(char * szName)
 		{
 			/* Thread finished */
 			stat = 0;
-			s_asyncDNSLookupInProgress = FALSE;
+			s_asyncDNSLookupInProgress = false;
 			CloseHandle(s_asyncDNSThreadHandle);
 			s_asyncDNSThreadHandle = nullptr;
 			return( (s_asyncDNSThreadSucceeded)?LOOKUP_SUCCEEDED:LOOKUP_FAILED );
@@ -768,7 +768,7 @@ int asyncGethostbyname(char * szName)
 // GameSpy's HTTP SDK has had at least 1 crash bug, so we're going to just bail and
 // never try again if they crash us.  We won't be able to get back online again (we'll
 // time out) but at least we'll live.
-static Bool isHttpOk = TRUE;
+static Bool isHttpOk = true;
 
 void HTTPThinkWrapper()
 {
@@ -779,7 +779,7 @@ void HTTPThinkWrapper()
 		switch(ret)
 		{
 		case LOOKUP_FAILED:
-			cantConnectBeforeOnline = TRUE;
+			cantConnectBeforeOnline = true;
 			startOnline();
 			break;
 		case LOOKUP_SUCCEEDED:
@@ -796,7 +796,7 @@ void HTTPThinkWrapper()
 		}
 		catch (...)
 		{
-			isHttpOk = FALSE; // we can't abort the login, since we might be done with the
+			isHttpOk = false; // we can't abort the login, since we might be done with the
 												// required checks and are fetching extras.  If it is a required
 												// check, we'll time out normally.
 		}
@@ -815,28 +815,28 @@ void StopAsyncDNSCheck()
 		CloseHandle(s_asyncDNSThreadHandle);
 	}
 	s_asyncDNSThreadHandle = nullptr;
-	s_asyncDNSLookupInProgress = FALSE;
+	s_asyncDNSLookupInProgress = false;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////
 
 void StartPatchCheck()
 {
-	checkingForPatchBeforeGameSpy = TRUE;
-	cantConnectBeforeOnline = FALSE;
+	checkingForPatchBeforeGameSpy = true;
+	cantConnectBeforeOnline = false;
 	timeThroughOnline++;
 	checksLeftBeforeOnline = 0;
 
 	onlineCancelWindow = MessageBoxCancel(TheGameText->fetch("GUI:CheckingForPatches"),
 		TheGameText->fetch("GUI:CheckingForPatches"), CancelPatchCheckCallbackAndReopenDropdown);
 
-	s_asyncDNSLookupInProgress = TRUE;
+	s_asyncDNSLookupInProgress = true;
 	Char hostname[] = "servserv.generals.ea.com";
 	Int ret = asyncGethostbyname(hostname);
 	switch(ret)
 	{
 	case LOOKUP_FAILED:
-		cantConnectBeforeOnline = TRUE;
+		cantConnectBeforeOnline = true;
 		startOnline();
 		break;
 	case LOOKUP_SUCCEEDED:

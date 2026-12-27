@@ -483,7 +483,7 @@ void InsertBattleHonor(GameWindow *list, const Image *image, Bool enabled, Int i
 	if (!enabled)
 		itemData |= BATTLE_HONOR_NOT_GAINED;
 
-	GadgetListBoxAddEntryImage(list, image, row, column, height, width, TRUE, color);
+	GadgetListBoxAddEntryImage(list, image, row, column, height, width, true, color);
 	GadgetListBoxSetItemData(list, (void *)itemData, row, column );
 	GadgetListBoxSetItemData(list, (void *)extra, row - 1, column );
 
@@ -515,7 +515,7 @@ static void populateBattleHonors(const PSPlayerStats& stats, Int battleHonors, I
 	Int column = 0;
 	Int row = 0;
 
-	Bool isFairPlayer = FALSE;
+	Bool isFairPlayer = false;
 	Int numGames = 0;
 	Int numDiscons = 0;
 	PerGeneralMap::const_iterator it;
@@ -533,11 +533,11 @@ static void populateBattleHonors(const PSPlayerStats& stats, Int battleHonors, I
 	}
 	if (numGames >= 10 && numDiscons * 10 < numGames)
 	{
-		isFairPlayer = TRUE;
+		isFairPlayer = true;
 	}
 
 	ResetBattleHonorInsertion();
-	GadgetListBoxAddEntryImage(list, nullptr, 0, 0, 10, 10, TRUE, GameMakeColor(255,255,255,255));
+	GadgetListBoxAddEntryImage(list, nullptr, 0, 0, 10, 10, true, GameMakeColor(255,255,255,255));
 	row = 1;
 
 	InsertBattleHonor(list, TheMappedImageCollection->findImageByName("FairPlay"), isFairPlayer,
@@ -551,22 +551,22 @@ static void populateBattleHonors(const PSPlayerStats& stats, Int battleHonors, I
 		BATTLE_HONOR_APOCALYPSE, row, column);
 
 	// create a spacer for row 2 and start the images on row 3
-	GadgetListBoxAddEntryImage(list, nullptr, 2, 0, 10, 10, TRUE, GameMakeColor(255,255,255,255));
+	GadgetListBoxAddEntryImage(list, nullptr, 2, 0, 10, 10, true, GameMakeColor(255,255,255,255));
 	row = 3;
 
 	if (BitIsSet(battleHonors, BATTLE_HONOR_BLITZ5))
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorBlitz5"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorBlitz5"), true,
 			BATTLE_HONOR_BLITZ5, row, column);
 	}
 	else if (BitIsSet(battleHonors, BATTLE_HONOR_BLITZ10))
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorBlitz10"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorBlitz10"), true,
 			BATTLE_HONOR_BLITZ10, row, column);
 	}
 	else
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorBlitz10"), FALSE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorBlitz10"), false,
 			BATTLE_HONOR_BLITZ10, row, column);
 	}
 
@@ -576,37 +576,37 @@ static void populateBattleHonors(const PSPlayerStats& stats, Int battleHonors, I
 	uStr.format(L"%10d", streak);
 	if (streak >= 1000)
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorStreak_1000"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorStreak_1000"), true,
 			BATTLE_HONOR_STREAK_ONLINE, row, column, uStr);
 	}
 	else if (streak >= 500)
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorStreak_500"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorStreak_500"), true,
 			BATTLE_HONOR_STREAK_ONLINE, row, column, uStr);
 	}
 	else if (streak >= 100)
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorStreak_100"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorStreak_100"), true,
 			BATTLE_HONOR_STREAK_ONLINE, row, column, uStr);
 	}
 	else if (streak >= 25)
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorStreak_G"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorStreak_G"), true,
 			BATTLE_HONOR_STREAK_ONLINE, row, column, uStr);
 	}
 	else if (streak >= 10)
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorStreak_S"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorStreak_S"), true,
 			BATTLE_HONOR_STREAK_ONLINE, row, column, uStr);
 	}
 	else if (streak >= 3)
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorStreak_B"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorStreak_B"), true,
 			BATTLE_HONOR_STREAK_ONLINE, row, column, uStr);
 	}
 	else
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorStreak_B"), FALSE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorStreak_B"), false,
 			BATTLE_HONOR_STREAK_ONLINE, row, column, uStr);
 	}
 
@@ -620,27 +620,27 @@ static void populateBattleHonors(const PSPlayerStats& stats, Int battleHonors, I
 	uStr.format(L"%10d", totalWins);
 	if (totalWins >= 10000)
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Domination_10000"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Domination_10000"), true,
 			BATTLE_HONOR_DOMINATION_ONLINE, row, column, uStr, totalWins);
 	}
 	else if (totalWins >= 1000)
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Domination_1000"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Domination_1000"), true,
 			BATTLE_HONOR_DOMINATION_ONLINE, row, column, uStr, totalWins);
 	}
 	else if (totalWins >= 500)
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Domination_500"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Domination_500"), true,
 			BATTLE_HONOR_DOMINATION_ONLINE, row, column, uStr, totalWins);
 	}
 	else if (totalWins >= 100)
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Domination_100"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Domination_100"), true,
 			BATTLE_HONOR_DOMINATION_ONLINE, row, column, uStr, totalWins);
 	}
 	else
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Domination_100"), FALSE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Domination_100"), false,
 			BATTLE_HONOR_DOMINATION_ONLINE, row, column, uStr, totalWins);
 	}
 
@@ -818,7 +818,7 @@ void PopulatePlayerInfoWindows( AsciiString parentWindowName )
 	{
 		stats = TheGameSpyInfo->getCachedLocalPlayerStats();
 
-		weHaveStats = TRUE;
+		weHaveStats = true;
 	}
 
 	Int currentRank = 0;
@@ -1001,7 +1001,7 @@ void PopulatePlayerInfoWindows( AsciiString parentWindowName )
 		if( currentRank == MAX_RANKS - 1)
 		{
 			// we've reached the max rank
-			win->winHide(TRUE);
+			win->winHide(true);
 		}
 		else
 		{
@@ -1079,11 +1079,11 @@ void PopulatePlayerInfoWindows( AsciiString parentWindowName )
 	{
 		if (weHaveStats)
 		{
-			win->winHide(TRUE);
+			win->winHide(true);
 		}
 		else
 		{
-			win->winHide(FALSE);
+			win->winHide(false);
 			GadgetStaticTextSetText(win, TheGameText->fetch("GUI:FetchingPlayerInfo"));
 		}
 	}
@@ -1261,7 +1261,7 @@ void GameSpyPlayerInfoOverlayInit( WindowLayout *layout, void *userData )
 	checkBoxNonAsianFont = TheWindowManager->winGetWindowFromId( parent,  checkBoxNonAsianFontID);
 
 	// Show Menu
-	layout->hide( FALSE );
+	layout->hide( false );
 
 	// Set Keyboard to Main Parent
 	TheWindowManager->winSetFocus( parent );
@@ -1278,18 +1278,18 @@ void GameSpyPlayerInfoOverlayInit( WindowLayout *layout, void *userData )
 	if(lookAtPlayerID == TheGameSpyInfo->getLocalProfileID())
 	{
 		//buttonbuttonOptions->winHide(FALSE);
-		buttonSetLocale->winHide(FALSE);
-		buttonDeleteAccount->winHide(TRUE); // set back to false when we have this worked out.
-		checkBoxAsianFont->winHide(FALSE);
-		checkBoxNonAsianFont->winHide(FALSE);
+		buttonSetLocale->winHide(false);
+		buttonDeleteAccount->winHide(true); // set back to false when we have this worked out.
+		checkBoxAsianFont->winHide(false);
+		checkBoxNonAsianFont->winHide(false);
 	}
 	else
 	{
 		//buttonbuttonOptions->winHide(TRUE);
-		buttonSetLocale->winHide(TRUE);
-		buttonDeleteAccount->winHide(TRUE);
-		checkBoxAsianFont->winHide(TRUE);
-		checkBoxNonAsianFont->winHide(TRUE);
+		buttonSetLocale->winHide(true);
+		buttonDeleteAccount->winHide(true);
+		checkBoxAsianFont->winHide(true);
+		checkBoxNonAsianFont->winHide(true);
 	}
 
 	// set the asian check boxes
@@ -1305,9 +1305,9 @@ void GameSpyPlayerInfoOverlayInit( WindowLayout *layout, void *userData )
 		if (osvi.dwPlatformId == VER_PLATFORM_WIN32_WINDOWS)
 		{
 			if (checkBoxAsianFont)
-				checkBoxAsianFont->winEnable(FALSE);
+				checkBoxAsianFont->winEnable(false);
 			if (checkBoxNonAsianFont)
-				checkBoxNonAsianFont->winEnable(FALSE);
+				checkBoxNonAsianFont->winEnable(false);
 		}
 	}
 
@@ -1320,7 +1320,7 @@ void GameSpyPlayerInfoOverlayInit( WindowLayout *layout, void *userData )
 void GameSpyPlayerInfoOverlayShutdown( WindowLayout *layout, void *userData )
 {
 	// hide menu
-	layout->hide( TRUE );
+	layout->hide( true );
 
 	parent = nullptr;
 
@@ -1413,7 +1413,7 @@ WindowMsgHandledType GameSpyPlayerInfoOverlaySystem( GameWindow *window, Unsigne
 			{
 				// if we're givin the opportunity to take the keyboard focus we must say we want it
 				if( mData1 == TRUE )
-					*(Bool *)mData2 = TRUE;
+					*(Bool *)mData2 = true;
 
 				return MSG_HANDLED;
 			}
@@ -1463,12 +1463,12 @@ WindowMsgHandledType GameSpyPlayerInfoOverlaySystem( GameWindow *window, Unsigne
 						TheGameSpyInfo->setDisallowAsianText(isChecked);
 					if(isChecked && !GadgetCheckBoxIsChecked(checkBoxNonAsianFont))
 					{
-						GadgetCheckBoxSetChecked(checkBoxNonAsianFont, TRUE);
+						GadgetCheckBoxSetChecked(checkBoxNonAsianFont, true);
 						CustomMatchPreferences pref;
-						pref.setDisallowNonAsianText(FALSE);
+						pref.setDisallowNonAsianText(false);
 						pref.write();
 						if(TheGameSpyInfo)
-							TheGameSpyInfo->setDisallowNonAsianText(FALSE);
+							TheGameSpyInfo->setDisallowNonAsianText(false);
 					}
 
 				}
@@ -1482,12 +1482,12 @@ WindowMsgHandledType GameSpyPlayerInfoOverlaySystem( GameWindow *window, Unsigne
 						TheGameSpyInfo->setDisallowNonAsianText(isChecked);
 					if(isChecked && !GadgetCheckBoxIsChecked(checkBoxAsianFont))
 					{
-						GadgetCheckBoxSetChecked(checkBoxAsianFont, TRUE);
+						GadgetCheckBoxSetChecked(checkBoxAsianFont, true);
 						CustomMatchPreferences pref;
-						pref.setDisallowAsianText(FALSE);
+						pref.setDisallowAsianText(false);
 						pref.write();
 						if(TheGameSpyInfo)
-							TheGameSpyInfo->setDisallowAsianText(FALSE);
+							TheGameSpyInfo->setDisallowAsianText(false);
 					}
 				}
 

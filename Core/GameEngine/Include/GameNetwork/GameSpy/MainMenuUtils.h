@@ -34,7 +34,7 @@ void StopAsyncDNSCheck();
 void StartPatchCheck();
 void CancelPatchCheckCallback();
 void StartDownloadingPatches();
-void HandleCanceledDownload( Bool resetDropDown = TRUE );
+void HandleCanceledDownload( Bool resetDropDown = true );
 
 #if RTS_GENERALS
 enum OverallStatsPeriod CPP_11(: Int)

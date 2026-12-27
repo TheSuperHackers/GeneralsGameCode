@@ -77,8 +77,8 @@ OCLUpdateModuleData::OCLUpdateModuleData()
 	m_maxDelay = 0;
 	m_ocl = nullptr;
 	m_factionOCL.clear();
-	m_isCreateAtEdge = FALSE;
-	m_isFactionTriggered = FALSE;
+	m_isCreateAtEdge = false;
+	m_isFactionTriggered = false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -105,7 +105,7 @@ OCLUpdate::OCLUpdate( Thing *thing, const ModuleData* moduleData ) : UpdateModul
 {
 	m_nextCreationFrame = 0;
 	m_timerStartedFrame = 0;
-	m_isFactionNeutral = TRUE;
+	m_isFactionNeutral = true;
 	m_currentPlayerColor = 0;
 }
 
@@ -149,7 +149,7 @@ UpdateSleepTime OCLUpdate::update()
 			if( player && player->isPlayableSide() )
 			{
 				m_currentPlayerColor = player->getPlayerColor();
-				m_isFactionNeutral = FALSE;
+				m_isFactionNeutral = false;
 				setNextCreationFrame();
 			}
 		}
@@ -159,7 +159,7 @@ UpdateSleepTime OCLUpdate::update()
 			// If this is no longer under player control, then we set the faction to neutral
 			if( !player || !player->isPlayableSide() )
 			{
-				m_isFactionNeutral = TRUE;
+				m_isFactionNeutral = true;
 			}
 			// If another player has taken control, reset the timer
 			else if( player && player->getPlayerColor() != m_currentPlayerColor)
@@ -237,12 +237,12 @@ void OCLUpdate::resetTimer()
 Bool OCLUpdate::shouldCreate()
 {
 	if( TheGameLogic->getFrame() < m_nextCreationFrame )
-		return FALSE;//too soon
+		return false;//too soon
 
 	if( getObject()->getStatusBits().test( OBJECT_STATUS_UNDER_CONSTRUCTION ) )
-		return FALSE;// not built yet
+		return false;// not built yet
 
-	return TRUE;
+	return true;
 }
 
 // ------------------------------------------------------------------------------------------------

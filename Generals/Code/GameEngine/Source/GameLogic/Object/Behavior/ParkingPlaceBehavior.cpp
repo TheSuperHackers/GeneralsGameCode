@@ -52,7 +52,7 @@ ParkingPlaceBehavior::ParkingPlaceBehavior( Thing *thing, const ModuleData* modu
 {
 	m_gotInfo = false;
 	m_heliRallyPoint.zero();
-	m_heliRallyPointExists = FALSE;
+	m_heliRallyPointExists = false;
 	m_nextHealFrame = FOREVER;
 	setWakeFrame(getObject(), UPDATE_SLEEP_NONE);
 }
@@ -726,7 +726,7 @@ void ParkingPlaceBehavior::exitObjectViaDoor( Object *newObj, ExitDoorType exitD
 		ParkingPlaceInfo* ppi = nullptr;
 		for (std::vector<ParkingPlaceInfo>::iterator it = m_spaces.begin(); it != m_spaces.end(); ++it)
 		{
-			if (it->m_objectInSpace == INVALID_ID && it->m_reservedForExit == TRUE && it->m_door == exitDoor)
+			if (it->m_objectInSpace == INVALID_ID && it->m_reservedForExit == true && it->m_door == exitDoor)
 			{
 				ppi = &(*it);
 				break;
@@ -788,14 +788,14 @@ void ParkingPlaceBehavior::exitObjectViaDoor( Object *newObj, ExitDoorType exitD
 	AIUpdateInterface  *ai = newObj->getAIUpdateInterface();
 	if( ai )
 	{
-		Bool movedToRallyPoint = FALSE;
+		Bool movedToRallyPoint = false;
 		if( producedAtHelipad )
 		{
 			const Coord3D *rallyPoint = getRallyPoint();
 			if( rallyPoint )
 			{
 				ai->aiMoveToPosition( rallyPoint, CMD_FROM_AI );
-				movedToRallyPoint = TRUE;
+				movedToRallyPoint = true;
 			}
 		}
 		if( !movedToRallyPoint )
@@ -830,7 +830,7 @@ void ParkingPlaceBehavior::unreserveDoorForExit( ExitDoorType exitDoor )
 //-------------------------------------------------------------------------------------------------
 void ParkingPlaceBehavior::setRallyPoint( const Coord3D *pos )
 {
-	m_heliRallyPointExists = TRUE;
+	m_heliRallyPointExists = true;
 	m_heliRallyPoint.set( *pos );
 	// nothing
 }

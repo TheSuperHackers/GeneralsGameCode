@@ -44,7 +44,7 @@ NetCommandWrapperListNode::NetCommandWrapperListNode(NetWrapperCommandMsg *msg)
 	m_numChunksPresent = 0;
 
 	for (UnsignedInt i = 0; i < m_numChunks; ++i) {
-		m_chunksPresent[i] = FALSE;
+		m_chunksPresent[i] = false;
 	}
 
 	m_totalDataLength = msg->getTotalDataLength();
@@ -94,7 +94,7 @@ void NetCommandWrapperListNode::copyChunkData(NetWrapperCommandMsg *msg) {
 	}
 
 	// we already received this chunk, no need to recopy it.
-	if (m_chunksPresent[chunkNumber] == TRUE) {
+	if (m_chunksPresent[chunkNumber] == true) {
 		return;
 	}
 
@@ -121,7 +121,7 @@ void NetCommandWrapperListNode::copyChunkData(NetWrapperCommandMsg *msg) {
 
 	memcpy(m_data + chunkDataOffset, msg->getData(), chunkDataLength);
 
-	m_chunksPresent[chunkNumber] = TRUE;
+	m_chunksPresent[chunkNumber] = true;
 	++m_numChunksPresent;
 }
 

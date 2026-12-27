@@ -96,7 +96,7 @@ void W3DGadgetComboBoxDraw( GameWindow *window, WinInstanceData *instData )
 	height = size.y;
 
 	// get the right colors
-	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == FALSE )
+	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == false )
 	{
 		background		= GadgetComboBoxGetDisabledColor( window );
 		border				= GadgetComboBoxGetDisabledBorderColor( window );
@@ -168,7 +168,7 @@ void W3DGadgetComboBoxImageDraw( GameWindow *window, WinInstanceData *instData )
 	height = size.y;
 
 	// get the image
-	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == FALSE )
+	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == false )
 	{
 		image				= GadgetComboBoxGetDisabledImage( window );
 		titleColor	= window->winGetDisabledTextColor();

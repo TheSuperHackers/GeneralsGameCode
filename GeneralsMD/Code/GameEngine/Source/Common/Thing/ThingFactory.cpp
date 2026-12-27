@@ -134,7 +134,7 @@ ThingTemplate *ThingFactory::newTemplate( const AsciiString& name )
 	newTemplate = newInstance(ThingTemplate);
 
 	// if the default template is present, get it and copy over any data to the new template
-	const ThingTemplate *defaultT = findTemplate( "DefaultThingTemplate", FALSE );
+	const ThingTemplate *defaultT = findTemplate( "DefaultThingTemplate", false );
 	if( defaultT )
 	{
 
@@ -211,14 +211,14 @@ void ThingFactory::reset()
 	// go through all templates and delete any overrides
 	for( t = m_firstTemplate; t; /* empty */ )
 	{
-		Bool possibleAdjustment = FALSE;
+		Bool possibleAdjustment = false;
 		// t itself can be deleted if it is something created for this map only. Therefore,
 		// we need to store what the next item is so that we don't orphan a bunch of templates.
 		ThingTemplate *nextT = t->friend_getNextTemplate();
 		DEBUG_ASSERTCRASH(!nextT || t->getTemplateID() == nextT->getTemplateID() + 1, ("Next template ID is unexpected"));
 
 		if (t == m_firstTemplate) {
-			possibleAdjustment = TRUE;
+			possibleAdjustment = true;
 		}
 
 		// if stillValid is nullptr after we delete the overrides, then this template was created for
@@ -381,7 +381,7 @@ AsciiString TheThingTemplateBeingParsedName;
 #endif
 
 	// find existing item if present
-	ThingTemplate *thingTemplate = TheThingFactory->findTemplateInternal( name, FALSE );
+	ThingTemplate *thingTemplate = TheThingFactory->findTemplateInternal( name, false );
 	if( !thingTemplate )
 	{
 		// no item is present, create a new one

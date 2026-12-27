@@ -135,15 +135,15 @@ void ShowEstablishConnectionsWindow() {
 		establishConnectionsLayout = TheWindowManager->winCreateLayout( "Menus/EstablishConnectionsScreen.wnd" );
 		InitEstablishConnectionsDialog();
 	}
-	establishConnectionsLayout->hide(FALSE);
+	establishConnectionsLayout->hide(false);
 	TheWindowManager->winSetFocus(establishConnectionsLayout->getFirstWindow());
 	if (!TheGameSpyGame->isQMGame())
 	{
-		showGameSpyGameOptionsUnderlyingGUIElements(FALSE);
+		showGameSpyGameOptionsUnderlyingGUIElements(false);
 	}
 	else
 	{
-		showGameSpyQMUnderlyingGUIElements(FALSE);
+		showGameSpyQMUnderlyingGUIElements(false);
 	}
 }
 
@@ -161,11 +161,11 @@ void HideEstablishConnectionsWindow() {
 	establishConnectionsLayout = nullptr;
 	if (!TheGameSpyGame->isQMGame())
 	{
-		showGameSpyGameOptionsUnderlyingGUIElements(TRUE);
+		showGameSpyGameOptionsUnderlyingGUIElements(true);
 	}
 	else
 	{
-		showGameSpyQMUnderlyingGUIElements(TRUE);
+		showGameSpyQMUnderlyingGUIElements(true);
 	}
 }
 

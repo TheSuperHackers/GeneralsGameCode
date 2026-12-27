@@ -82,7 +82,7 @@ static void drawRadioButtonText( GameWindow *window, WinInstanceData *instData )
 	window->winGetSize( &size.x, &size.y );
 
 	// get the right text color
-	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == FALSE )
+	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == false )
 	{
 		textColor = window->winGetDisabledTextColor();
 		dropColor = window->winGetDisabledTextBorderColor();
@@ -143,7 +143,7 @@ void W3DGadgetRadioButtonDraw( GameWindow *window, WinInstanceData *instData )
 	// get the colors we should be using to draw, see GadgetRadioButton.h
 	// draw appropriate state, see GadgetRadioButton.h for info
 	//
-	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == FALSE )
+	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == false )
 	{
 
 		// disabled background
@@ -288,7 +288,7 @@ void W3DGadgetRadioButtonImageDraw( GameWindow *window,
 		rightImage				= GadgetRadioGetSelectedCheckedBoxImage( window );
 
 	}
-	else if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == FALSE )
+	else if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == false )
 	{
 		// disabled background
 		leftImage					= GadgetRadioGetDisabledImage( window );
@@ -365,7 +365,7 @@ void W3DGadgetRadioButtonImageDraw( GameWindow *window,
 		start.x += centerImage->getImageWidth();
 	}
 
-	TheDisplay->enableClipping(FALSE);
+	TheDisplay->enableClipping(false);
 	// draw left end
 	start.x = origin.x + xOffset;
 	start.y = origin.y + yOffset;

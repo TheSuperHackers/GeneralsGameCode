@@ -149,7 +149,7 @@ void JetSlowDeathBehavior::onDie( const DamageInfo *damageInfo )
 	Object *us = getObject();
 
 	// if the jet is on the ground we do just our ground fx death
-	if( us->isSignificantlyAboveTerrain() == FALSE || us->getStatusBits().test( OBJECT_STATUS_DECK_HEIGHT_OFFSET ) )
+	if( us->isSignificantlyAboveTerrain() == false || us->getStatusBits().test( OBJECT_STATUS_DECK_HEIGHT_OFFSET ) )
 	{
 		const JetSlowDeathBehaviorModuleData *modData = getJetSlowDeathBehaviorModuleData();
 
@@ -196,7 +196,7 @@ void JetSlowDeathBehavior::beginSlowDeath( const DamageInfo *damageInfo )
 
 	// start audio loop playing
 	m_deathLoopSound = modData->m_deathLoopSound;
-	if( m_deathLoopSound.getEventName().isEmpty() == FALSE )
+	if( m_deathLoopSound.getEventName().isEmpty() == false )
 	{
 
 		m_deathLoopSound.setObjectID( us->getID() );
@@ -225,7 +225,7 @@ UpdateSleepTime JetSlowDeathBehavior::update()
 	SlowDeathBehavior::update();
 
 	// if the death is not activated, do nothing else
-	if( isSlowDeathActivated() == FALSE )
+	if( isSlowDeathActivated() == false )
 		return UPDATE_SLEEP_NONE;
 
 	// get object info
@@ -266,7 +266,7 @@ UpdateSleepTime JetSlowDeathBehavior::update()
 
 
 
-		Bool hitATree = FALSE;
+		Bool hitATree = false;
 		// Here we want to make sure we crash if we collide with a tree on the way down
 		PhysicsBehavior *phys = us->getPhysics();
 		if ( m_timerOnGroundFrame == 0 && phys )
@@ -276,7 +276,7 @@ UpdateSleepTime JetSlowDeathBehavior::update()
 			if ( tree )
 			{
 				if (tree->isKindOf( KINDOF_SHRUBBERY ) )
-				hitATree = TRUE;
+				hitATree = true;
 			}
 		}
 

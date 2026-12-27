@@ -44,7 +44,7 @@
 //-------------------------------------------------------------------------------------------------
 SpawnPointProductionExitUpdate::SpawnPointProductionExitUpdate( Thing *thing, const ModuleData* moduleData ) : UpdateModule( thing, moduleData )
 {
-	m_bonesInitialized = FALSE;
+	m_bonesInitialized = false;
 	m_spawnPointCount = 0;
 	for( Int positionIndex = 0; positionIndex < MAX_SPAWN_POINTS; positionIndex++ )
 	{
@@ -172,7 +172,7 @@ void SpawnPointProductionExitUpdate::initializeBonePositions()
 		m_worldAngleSpawnPoints[matrixIndex] = currentTransform->Get_Z_Rotation();
 	}
 
-	m_bonesInitialized = TRUE;
+	m_bonesInitialized = true;
 }
 
 //-------------------------------------------------------------------------------------------------

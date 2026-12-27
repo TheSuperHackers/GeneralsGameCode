@@ -112,7 +112,7 @@ void IMECandidateTextAreaDraw( GameWindow *window, WinInstanceData *instData )
 	textRegion.hi.y = origin.y + size.y;
 
 	// get the right colors for drawing
-	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == FALSE )
+	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == false )
 	{
 
 		textSelectColor		= window->winGetDisabledTextColor();
@@ -244,7 +244,7 @@ void IMECandidateMainDraw( GameWindow *window, WinInstanceData *instData )
 	window->winGetSize( &size.x, &size.y );
 
 	// get the right colors for drawing
-	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == FALSE )
+	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == false )
 	{
 
 		backColor		= window->winGetDisabledColor( 0 );

@@ -182,11 +182,11 @@ ArchiveFile * BIGFileSystem::openArchiveFile(const Char *filename) {
 	ArchivedFileInfo fileInfo;
 	ArchiveFile *archiveFile = NEW ArchiveFile(filename, AsciiString::TheEmptyString);
 
-	Bool corrupt = FALSE;
+	Bool corrupt = false;
 	for (UnsignedInt i = 0; i < numLittleFiles; ++i) {
 		BIGFileEntryHeader entry;
 		if (fp->read(&entry, sizeof(entry)) != sizeof(entry)) {
-			corrupt = TRUE;
+			corrupt = true;
 			break;
 		}
 
@@ -197,7 +197,7 @@ ArchiveFile * BIGFileSystem::openArchiveFile(const Char *filename) {
 		// read in the path name of the file.
 		const Int pathIndex = readNullTerminatedString(fp, buffer, sizeof(buffer));
 		if (pathIndex < 0) {
-			corrupt = TRUE;
+			corrupt = true;
 			break;
 		}
 
@@ -264,7 +264,7 @@ Bool BIGFileSystem::loadArchiveFile(const AsciiString& filename)
 {
 	// An archive that is already loaded is not opened again, which would replace and leak the loaded one.
 	if (m_archiveFileMap.find(filename) != m_archiveFileMap.end())
-		return FALSE;
+		return false;
 
 	ArchiveFile* archiveFile = openArchiveFile(filename.str());
 
@@ -274,20 +274,20 @@ Bool BIGFileSystem::loadArchiveFile(const AsciiString& filename)
 		loadIntoDirectoryTree(archiveFile);
 		m_archiveFileMap[filename] = archiveFile;
 		DEBUG_LOG(("BIGFileSystem::loadArchiveFile - %s inserted into the archive file map.", filename.str()));
-		return TRUE;
+		return true;
 	}
 
 	DEBUG_LOG(("BIGFileSystem::loadArchiveFile - could not openArchiveFile(%s)", filename.str()));
-	return FALSE;
+	return false;
 }
 
 Bool BIGFileSystem::loadArchiveFilesFromDirectory(AsciiString dir, AsciiString fileMask)
 {
 
 	FilenameList filenameList;
-	TheLocalFileSystem->getFileListInDirectory(dir, "", fileMask, filenameList, TRUE);
+	TheLocalFileSystem->getFileListInDirectory(dir, "", fileMask, filenameList, true);
 
-	Bool actuallyAdded = FALSE;
+	Bool actuallyAdded = false;
 	FilenameListIter it = filenameList.begin();
 	while (it != filenameList.end()) {
 #if RTS_ZEROHOUR
@@ -301,7 +301,7 @@ Bool BIGFileSystem::loadArchiveFilesFromDirectory(AsciiString dir, AsciiString f
 #endif
 
 		if (loadArchiveFile(*it))
-			actuallyAdded = TRUE;
+			actuallyAdded = true;
 
 		it++;
 	}

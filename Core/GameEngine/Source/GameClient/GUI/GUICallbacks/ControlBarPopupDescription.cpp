@@ -98,7 +98,7 @@ static WindowLayout *theLayout = nullptr;
 static GameWindow *theWindow = nullptr;
 static AnimateWindowManager *theAnimateWindowManager = nullptr;
 static GameWindow *prevWindow = nullptr;
-static Bool useAnimation = FALSE;
+static Bool useAnimation = false;
 void ControlBarPopupDescriptionUpdateFunc( WindowLayout *layout, void *param )
 {
 	if(TheScriptEngine->isGameEnding())
@@ -132,16 +132,16 @@ void ControlBar::showBuildTooltipLayout( GameWindow *cmdButton )
 		return;
 	}
 
-	Bool passedWaitTime = FALSE;
-	static Bool isInitialized = FALSE;
+	Bool passedWaitTime = false;
+	static Bool isInitialized = false;
 	static UnsignedInt beginWaitTime;
 	if(prevWindow == cmdButton)
 	{
-		m_showBuildToolTipLayout = TRUE;
+		m_showBuildToolTipLayout = true;
 		if(!isInitialized &&  beginWaitTime + cmdButton->getTooltipDelay() < timeGetTime())
 		{
 			//DEBUG_LOG(("%d beginwaittime, %d tooltipdelay, %dtimegettime", beginWaitTime, cmdButton->getTooltipDelay(), timeGetTime()));
-			passedWaitTime = TRUE;
+			passedWaitTime = true;
 		}
 
 		if(!passedWaitTime)
@@ -160,7 +160,7 @@ void ControlBar::showBuildTooltipLayout( GameWindow *cmdButton )
 //			m_buildToolTipLayout->destroyWindows();
 //			deleteInstance(m_buildToolTipLayout);
 //			m_buildToolTipLayout = nullptr;
-			m_buildToolTipLayout->hide(TRUE);
+			m_buildToolTipLayout->hide(true);
 			prevWindow = nullptr;
 		}
 		return;
@@ -172,10 +172,10 @@ void ControlBar::showBuildTooltipLayout( GameWindow *cmdButton )
 	{
 		prevWindow = cmdButton;
 		beginWaitTime = timeGetTime();
-		isInitialized = FALSE;
+		isInitialized = false;
 		return;
 	}
-	isInitialized = TRUE;
+	isInitialized = true;
 
 	if(!cmdButton)
 		return;
@@ -205,7 +205,7 @@ void ControlBar::showBuildTooltipLayout( GameWindow *cmdButton )
 		//
 		//	}
 
-		m_showBuildToolTipLayout = TRUE;
+		m_showBuildToolTipLayout = true;
 		//	m_buildToolTipLayout = TheWindowManager->winCreateLayout( "ControlBarPopupDescription.wnd" );
 		//	m_buildToolTipLayout->setUpdate(ControlBarPopupDescriptionUpdateFunc);
 
@@ -218,13 +218,13 @@ void ControlBar::showBuildTooltipLayout( GameWindow *cmdButton )
 			return;
 		populateBuildTooltipLayout(nullptr, cmdButton);
 	}
-	m_buildToolTipLayout->hide(FALSE);
+	m_buildToolTipLayout->hide(false);
 
 	if (useAnimation && TheGlobalData->m_animateWindows)
 	{
 		theAnimateWindowManager = NEW AnimateWindowManager;
 		theAnimateWindowManager->reset();
-		theAnimateWindowManager->registerGameWindow( m_buildToolTipLayout->getFirstWindow(), WIN_ANIMATION_SLIDE_RIGHT_FAST, TRUE, 200 );
+		theAnimateWindowManager->registerGameWindow( m_buildToolTipLayout->getFirstWindow(), WIN_ANIMATION_SLIDE_RIGHT_FAST, true, 200 );
 	}
 
 
@@ -282,7 +282,7 @@ void ControlBar::populateBuildTooltipLayout( const CommandButton *commandButton,
 
 						//Now that we got the science for the button that executes the science, we need
 						//to generate a simpler help text!
-						fireScienceButton = TRUE;
+						fireScienceButton = true;
 
 						break;
 					}
@@ -301,7 +301,7 @@ void ControlBar::populateBuildTooltipLayout( const CommandButton *commandButton,
 				{
 					//Now that we got the science for the button that executes the science, we need
 					//to generate a simpler help text!
-					fireScienceButton = TRUE;
+					fireScienceButton = true;
 				}
 			}
 		}
@@ -389,7 +389,7 @@ void ControlBar::populateBuildTooltipLayout( const CommandButton *commandButton,
 							descrip.concat( L"\n\n" );
 							descrip.concat( TheGameText->fetch( "TOOLTIP:TooltipCannotPurchaseBecauseQueueFull" ) );
 						}
-						else if( !TheUpgradeCenter->canAffordUpgrade( ThePlayerList->getLocalPlayer(), upgradeTemplate, FALSE ) )
+						else if( !TheUpgradeCenter->canAffordUpgrade( ThePlayerList->getLocalPlayer(), upgradeTemplate, false ) )
 						{
 							descrip.concat( L"\n\n" );
 							descrip.concat( TheGameText->fetch( "TOOLTIP:TooltipNotEnoughMoneyToBuild" ) );
@@ -446,8 +446,8 @@ void ControlBar::populateBuildTooltipLayout( const CommandButton *commandButton,
 			//We are looking at an upgrade purchase icon. Maybe we already purchased it?
 
 			Bool hasUpgradeAlready = player->hasUpgradeComplete( upgradeTemplate );
-			Bool hasConflictingUpgrade = FALSE;
-			Bool missingScience = FALSE;
+			Bool hasConflictingUpgrade = false;
+			Bool missingScience = false;
 			Bool playerUpgradeButton = commandButton->getCommandType() == GUI_COMMAND_PLAYER_UPGRADE;
 			Bool objectUpgradeButton = commandButton->getCommandType() == GUI_COMMAND_OBJECT_UPGRADE;
 
@@ -500,7 +500,7 @@ void ControlBar::populateBuildTooltipLayout( const CommandButton *commandButton,
 					ScienceType st = commandButton->getScienceVec()[ i ];
 					if( !player->hasScience( st ) )
 					{
-						missingScience = TRUE;
+						missingScience = true;
 						break;
 					}
 				}
@@ -609,12 +609,12 @@ void ControlBar::populateBuildTooltipLayout( const CommandButton *commandButton,
 	{
 		if( costToBuild > 0 )
 		{
-			win->winHide( FALSE );
+			win->winHide( false );
 			GadgetStaticTextSetText(win, cost);
 		}
 		else
 		{
-			win->winHide( TRUE );
+			win->winHide( true );
 		}
 	}
 
@@ -680,7 +680,7 @@ void ControlBar::populateBuildTooltipLayout( const CommandButton *commandButton,
 
 		GadgetStaticTextSetText(win, descrip);
 	}
-	m_buildToolTipLayout->hide(FALSE);
+	m_buildToolTipLayout->hide(false);
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -698,9 +698,9 @@ void ControlBar::hideBuildTooltipLayout()
 
 void ControlBar::deleteBuildTooltipLayout()
 {
-	m_showBuildToolTipLayout = FALSE;
+	m_showBuildToolTipLayout = false;
 	prevWindow= nullptr;
-	m_buildToolTipLayout->hide(TRUE);
+	m_buildToolTipLayout->hide(true);
 //	if(!m_buildToolTipLayout)
 //		return;
 //

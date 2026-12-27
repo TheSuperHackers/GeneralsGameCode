@@ -105,7 +105,7 @@ void ToppleUpdateModuleData::buildFieldParse(MultiIniFieldParse& p)
 ToppleUpdate::ToppleUpdate( Thing *thing, const ModuleData* moduleData ) : UpdateModule( thing, moduleData )
 {
 	m_angleDeltaX = 0.0f;
-	m_doBounceFX = FALSE;
+	m_doBounceFX = false;
 	m_numAngleDeltaX = 0;
 	m_angularVelocity = 0;
 	m_angularAccumulation = 0;
@@ -224,7 +224,7 @@ void ToppleUpdate::applyTopplingForce( const Coord3D* toppleDirection, Real topp
 			const Drawable* draw = getObject()->getDrawable();
 			if( draw )
 			{
-				if( draw->getModelConditionFlags().test( MODELCONDITION_BURNED ) == TRUE )
+				if( draw->getModelConditionFlags().test( MODELCONDITION_BURNED ) == true )
 				{
 					Drawable* stumpDraw = stump->getDrawable();
 
@@ -297,7 +297,7 @@ UpdateSleepTime ToppleUpdate::update()
 		// Hit so either bounce or stop if too little remaining velocity.
 		m_angularVelocity *= -d->m_bounceVelocityPercent;
 
-		if( BitIsSet( m_options, TOPPLE_OPTIONS_NO_BOUNCE ) == TRUE ||
+		if( BitIsSet( m_options, TOPPLE_OPTIONS_NO_BOUNCE ) == true ||
 				WWMath::Fabs(m_angularVelocity) < VELOCITY_BOUNCE_LIMIT )
 		{
 			// too slow, just stop
@@ -341,7 +341,7 @@ UpdateSleepTime ToppleUpdate::update()
 		else if( WWMath::Fabs(m_angularVelocity) >= VELOCITY_BOUNCE_SOUND_LIMIT )
 		{
 			// fast enough bounce to warrant the bounce fx
-			if( BitIsSet( m_options, TOPPLE_OPTIONS_NO_FX ) == FALSE )
+			if( BitIsSet( m_options, TOPPLE_OPTIONS_NO_FX ) == false )
 				FXList::doFXObj(d->m_bounceFX, obj);
 		}
 	}

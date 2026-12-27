@@ -53,7 +53,7 @@ public:
 
 	// Snapshots can disable xfer to be excluded from save game data,
 	// for example dummy implementations in headless mode.
-	virtual Bool isXferEnabled() const { return TRUE; }
+	virtual Bool isXferEnabled() const { return true; }
 
 protected:
 

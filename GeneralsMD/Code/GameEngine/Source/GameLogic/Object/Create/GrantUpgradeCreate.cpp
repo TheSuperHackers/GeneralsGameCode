@@ -106,7 +106,7 @@ void GrantUpgradeCreate::onCreate()
 				getObject()->giveUpgrade( upgradeTemplate );
 			}
 
-			player->getAcademyStats()->recordUpgrade( upgradeTemplate, TRUE );
+			player->getAcademyStats()->recordUpgrade( upgradeTemplate, true );
 		}
 	}
 

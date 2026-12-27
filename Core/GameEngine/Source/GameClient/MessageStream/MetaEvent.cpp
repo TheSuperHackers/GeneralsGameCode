@@ -383,7 +383,7 @@ static const FieldParse TheMetaMapFieldParseTable[] =
 MetaEventTranslator::MetaEventTranslator()
 {
 	for (Int i = 0; i < NUM_MOUSE_BUTTONS; ++i) {
-		m_nextUpShouldCreateDoubleClick[i] = FALSE;
+		m_nextUpShouldCreateDoubleClick[i] = false;
 	}
 }
 
@@ -466,7 +466,7 @@ void MetaEventTranslator::onMouseEvent(const GameMessage *msg)
 		{
 			--index;
 			m_mouseDownPosition[index] = msg->getArgument(0)->pixel;
-			m_nextUpShouldCreateDoubleClick[index] = FALSE;
+			m_nextUpShouldCreateDoubleClick[index] = false;
 			break;
 		}
 
@@ -479,7 +479,7 @@ void MetaEventTranslator::onMouseEvent(const GameMessage *msg)
 		case GameMessage::MSG_RAW_MOUSE_RIGHT_DOUBLE_CLICK:
 		{
 			--index;
-			m_nextUpShouldCreateDoubleClick[index] = TRUE;
+			m_nextUpShouldCreateDoubleClick[index] = true;
 			break;
 		}
 

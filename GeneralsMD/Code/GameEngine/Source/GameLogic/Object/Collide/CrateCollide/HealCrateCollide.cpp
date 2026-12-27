@@ -61,7 +61,7 @@ Bool HealCrateCollide::executeCrateBehavior( Object *other )
 	soundToPlay.setPosition( other->getPosition() );
 	TheAudio->addAudioEvent(&soundToPlay);
 
-	return TRUE;
+	return true;
 }
 
 // ------------------------------------------------------------------------------------------------

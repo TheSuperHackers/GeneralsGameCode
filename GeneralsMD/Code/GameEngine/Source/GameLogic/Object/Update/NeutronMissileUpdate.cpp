@@ -612,7 +612,7 @@ void NeutronMissileUpdate::xfer( Xfer *xfer )
 
 		// make system template nullptr to be safe
 		m_exhaustSysTmpl = nullptr;
-		if( name.isEmpty() == FALSE )
+		if( name.isEmpty() == false )
 		{
 
 			m_exhaustSysTmpl = TheParticleSystemManager->findTemplate( name );

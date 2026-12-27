@@ -64,9 +64,9 @@ SpecialPowerModuleData::SpecialPowerModuleData()
 
 	m_specialPowerTemplate = nullptr;
 	m_updateModuleStartsAttack = false;
-	m_startsPaused = FALSE;
-	m_startsReady = FALSE;
-	m_scriptedSpecialPowerOnly = FALSE;
+	m_startsPaused = false;
+	m_startsReady = false;
+	m_scriptedSpecialPowerOnly = false;
 
 }
 
@@ -112,7 +112,7 @@ SpecialPowerModule::SpecialPowerModule( Thing *thing, const ModuleData *moduleDa
 	{
 		//A sharedNSync special only startPowerRecharges when first scienced or when executed,
 		//Since a new module with same SPTemplates may construct at any time.
-		if ( getSpecialPowerTemplate()->isSharedNSync() == FALSE )
+		if ( getSpecialPowerTemplate()->isSharedNSync() == false )
 		{
 			startPowerRecharge();
 
@@ -126,7 +126,7 @@ SpecialPowerModule::SpecialPowerModule( Thing *thing, const ModuleData *moduleDa
 	// Some Special powers need to be activated by an Upgrade, so prevent the timer from going until then
 	const SpecialPowerModuleData *md = (const SpecialPowerModuleData *)moduleData;
 	if( md->m_startsPaused )
-		pauseCountdown( TRUE );
+		pauseCountdown( true );
 
 	resolveSpecialPower();
 
@@ -135,8 +135,8 @@ SpecialPowerModule::SpecialPowerModule( Thing *thing, const ModuleData *moduleDa
 	// lets make sure TheIngameUI knows about our public timer
 	// add this weapon to the UI if it has a public timer for all to see
 	if( m_pausedCount == 0 &&
-			getSpecialPowerTemplate()->isSharedNSync() == TRUE &&
-			getSpecialPowerTemplate()->hasPublicTimer() == TRUE &&
+			getSpecialPowerTemplate()->isSharedNSync() == true &&
+			getSpecialPowerTemplate()->hasPublicTimer() == true &&
 			getObject()->getControllingPlayer() &&
 			getObject()->isKindOf( KINDOF_STRUCTURE ) )
 	{
@@ -160,7 +160,7 @@ const AudioEventRTS& SpecialPowerModule::getInitiateSound() const
 SpecialPowerModule::~SpecialPowerModule()
 {
 
- 	if( getSpecialPowerModuleData()->m_specialPowerTemplate->hasPublicTimer() == TRUE &&
+ 	if( getSpecialPowerModuleData()->m_specialPowerTemplate->hasPublicTimer() == true &&
 			getObject()->getControllingPlayer() )
  		TheInGameUI->removeSuperweapon( getObject()->getControllingPlayer()->getPlayerIndex(),
 																		getPowerName(),
@@ -216,10 +216,10 @@ void SpecialPowerModule::onSpecialPowerCreation()
 	// Some Special powers need to be activated by an Upgrade, so prevent the timer from going until then
 	const SpecialPowerModuleData *md = getSpecialPowerModuleData();
 	if( md->m_startsPaused )
-		pauseCountdown( TRUE );
+		pauseCountdown( true );
 
 	// add this weapon to the UI if it has a public timer for all to see
-	if( getSpecialPowerModuleData()->m_specialPowerTemplate->hasPublicTimer() == TRUE &&
+	if( getSpecialPowerModuleData()->m_specialPowerTemplate->hasPublicTimer() == true &&
 			getObject()->getControllingPlayer() &&
 			getObject()->isKindOf( KINDOF_STRUCTURE ) )
 	{
@@ -278,13 +278,13 @@ Bool SpecialPowerModule::isReady() const
 {
 #if !RETAIL_COMPATIBLE_CRC
 	if (!canDoSpecialPower())
-		return FALSE;
+		return false;
 #endif
 
 #if defined(RTS_DEBUG) || defined(_ALLOW_DEBUG_CHEATS_IN_RELEASE)
 	// this is a cheat ... remove this for release!
-	if( TheGlobalData->m_specialPowerUsesDelay == FALSE )
-		return TRUE;
+	if( TheGlobalData->m_specialPowerUsesDelay == false )
+		return true;
 #endif
 
 	const Object* obj = getObject();
@@ -315,7 +315,7 @@ Real SpecialPowerModule::getPercentReady() const
 {
 #if RETAIL_COMPATIBLE_CRC
 #if defined(RTS_DEBUG) || defined(_ALLOW_DEBUG_CHEATS_IN_RELEASE)
-	if( TheGlobalData->m_specialPowerUsesDelay == FALSE )
+	if( TheGlobalData->m_specialPowerUsesDelay == false )
 		return 1.0f;
 #endif
 
@@ -403,7 +403,7 @@ void SpecialPowerModule::startPowerRecharge()
 {
 #if defined(RTS_DEBUG) || defined(_ALLOW_DEBUG_CHEATS_IN_RELEASE)
 	// this is a cheat ... remove this for release!
-	if( TheGlobalData->m_specialPowerUsesDelay == FALSE )
+	if( TheGlobalData->m_specialPowerUsesDelay == false )
 		return;
 #endif
 
@@ -901,8 +901,8 @@ void SpecialPowerModule::loadPostProcess()
 	// lets make sure TheIngameUI knows about our public timer
 	// add this weapon to the UI if it has a public timer for all to see
 	if( m_pausedCount == 0 &&
-			getSpecialPowerTemplate()->isSharedNSync() == TRUE &&
-			getSpecialPowerTemplate()->hasPublicTimer() == TRUE &&
+			getSpecialPowerTemplate()->isSharedNSync() == true &&
+			getSpecialPowerTemplate()->hasPublicTimer() == true &&
 			getObject()->getControllingPlayer() &&
 			getObject()->isKindOf( KINDOF_STRUCTURE ) )
 	{

@@ -151,7 +151,7 @@ public:
 	virtual void onSlaverDie( const DamageInfo *info ) override;
 	virtual void onSlaverDamage( const DamageInfo *info ) override;
 	virtual void onObjectCreated() override;
-	virtual Bool isSelfTasking() const override { return FALSE; };
+	virtual Bool isSelfTasking() const override { return false; };
 
 
 	void doScoutLogic( const Coord3D *mastersDestination );

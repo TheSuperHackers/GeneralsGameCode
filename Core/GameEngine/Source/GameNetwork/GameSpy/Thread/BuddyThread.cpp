@@ -323,7 +323,7 @@ void BuddyThreadClass::Thread_Function()
 					m_nick = incomingRequest.arg.login.nick;
 					m_email = incomingRequest.arg.login.email;
 					m_pass = incomingRequest.arg.login.password;
-					m_isNewAccount = TRUE;
+					m_isNewAccount = true;
 					// TheSuperHackers @tweak OmniBlade API was updated since Generals release to require uniquenick which is the same as nick and cdkey is an empty string here.
 					m_isConnected = (gpConnectNewUser( con, incomingRequest.arg.login.nick, incomingRequest.arg.login.nick, incomingRequest.arg.login.email,
 						incomingRequest.arg.login.password, "", (incomingRequest.arg.login.hasFirewall)?GP_FIREWALL:GP_NO_FIREWALL,
@@ -553,7 +553,7 @@ void BuddyThreadClass::connectCallback( GPConnection *con, GPConnectResponseArg 
 		{
 			if (m_lastErrorCode == GP_NEWUSER_BAD_NICK)
 			{
-				m_isNewAccount = FALSE;
+				m_isNewAccount = false;
 				// they just hit 'create account' instead of 'log in'.  Fix them.
 				DEBUG_LOG(("User Error: Create Account instead of Login.  Fixing them..."));
 				BuddyRequest req;

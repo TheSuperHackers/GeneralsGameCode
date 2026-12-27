@@ -88,7 +88,7 @@ public:
 TensileFormationUpdateModuleData::TensileFormationUpdateModuleData()
 {
 
-	m_enabled = FALSE;
+	m_enabled = false;
 
 }
 
@@ -125,7 +125,7 @@ TensileFormationUpdate::TensileFormationUpdate( Thing *thing, const ModuleData *
 	// save our initial enabled status based on INI settings
 	m_enabled = ((TensileFormationUpdateModuleData *)moduleData)->m_enabled;
 	m_inertia.set(0,0,0);
-	m_linksInited = FALSE;
+	m_linksInited = false;
 	m_motionlessCounter = 0;
 	m_life = 0;
 	m_lowestSlideElevation = 255.0f;
@@ -165,7 +165,7 @@ TensileFormationUpdate::~TensileFormationUpdate()
 void TensileFormationUpdate::initLinks()
 {
 
-	m_linksInited = TRUE;
+	m_linksInited = true;
 
 	Object *obj = getObject();
 	if ( !obj )
@@ -224,7 +224,7 @@ UpdateSleepTime TensileFormationUpdate::update()
 
 
 
-	if( m_enabled == FALSE )
+	if( m_enabled == false )
 	{
 	//We are all going to sit here idle and do not much of anything until one of us gets hurt
 		BodyModuleInterface *body = getObject()->getBodyModule();
@@ -234,7 +234,7 @@ UpdateSleepTime TensileFormationUpdate::update()
 		{
 			//THen the hurt one (maybe me) will tell every other member of the formation to enable
 			//So we will start moving
-			setEnabled( TRUE );
+			setEnabled( true );
 
 			TheAI->pathfinder()->removeWallFromMyFootprint( getObject() );  // Undo createAWallFromMyFootprint.
 
@@ -270,7 +270,7 @@ UpdateSleepTime TensileFormationUpdate::update()
 
 
 	if ( m_life%30 == 29 )
-		propagateDislodgement( TRUE );
+		propagateDislodgement( true );
 
 
 	//APPLY PHYSICS===========================

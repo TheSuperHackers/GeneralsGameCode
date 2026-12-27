@@ -215,11 +215,11 @@ Bool W3DSmudgeManager::testHardwareSupport()
 			if (m_backgroundTexture)
 			{
 				m_hardwareSupportStatus = SMUDGE_SUPPORT_YES;
-				return TRUE;
+				return true;
 			}
 
 			m_hardwareSupportStatus = SMUDGE_SUPPORT_NO;
-			return FALSE;
+			return false;
 		}
 
 		VertexMaterialClass *vmat=VertexMaterialClass::Get_Preset(VertexMaterialClass::PRELIT_DIFFUSE);
@@ -276,7 +276,7 @@ Bool W3DSmudgeManager::testHardwareSupport()
 		if (!bufSize)
 		{
 			m_hardwareSupportStatus = SMUDGE_SUPPORT_NO;
-			return FALSE;
+			return false;
 		}
 
 		DX8Wrapper::Set_DX8_Texture(0,backTexture);
@@ -295,14 +295,14 @@ Bool W3DSmudgeManager::testHardwareSupport()
 		if (!bufSize)
 		{
 			m_hardwareSupportStatus = SMUDGE_SUPPORT_NO;
-			return FALSE;
+			return false;
 		}
 
 		//compare the 2 buffers to see if they match.
 		if (memcmp(testData,refData,bufSize) == 0)
 		{
 			m_hardwareSupportStatus = SMUDGE_SUPPORT_YES;
-			return TRUE;
+			return true;
 		}
 		m_hardwareSupportStatus = SMUDGE_SUPPORT_NO;
 	}

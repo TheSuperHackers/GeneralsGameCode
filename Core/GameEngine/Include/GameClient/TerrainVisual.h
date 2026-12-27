@@ -74,7 +74,7 @@ struct SeismicSimulationNode
     m_region.lo.y = 0;
     m_region.hi.x = 0;
     m_region.hi.y = 0;
-    m_clean = FALSE;
+    m_clean = false;
     callbackFilter = nullptr;
     m_life = 0;
     m_magnitude = DEFAULT_SEISMIC_SIMULATION_MAGNITUDE;
@@ -215,7 +215,7 @@ public:
 	and the result point on the terrain is returned in "result" */
 	virtual Bool intersectTerrain( Coord3D *rayStart,
 																 Coord3D *rayEnd,
-																 Coord3D *result ) { return FALSE; }
+																 Coord3D *result ) { return false; }
 
 	//
 	// water methods

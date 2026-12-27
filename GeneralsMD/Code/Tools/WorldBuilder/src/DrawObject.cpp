@@ -2078,7 +2078,7 @@ if (_skip_drawobject_render) {
 		m_winSize = pView->getActualWinSize();
 		m_lineRenderer->Set_Coordinate_Range(RectClass(0, 0, m_winSize.x, m_winSize.y));
 		m_lineRenderer->Reset();
-		m_lineRenderer->Enable_Texturing(FALSE);
+		m_lineRenderer->Enable_Texturing(false);
 	}
 
 	Renderer::Apply_Render_State_Changes();

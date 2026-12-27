@@ -147,7 +147,7 @@ HTREEITEM TerrainModal::findOrAdd(HTREEITEM parent, const char *pLabel)
 void TerrainModal::addTerrain(char *pPath, Int terrainNdx, HTREEITEM parent)
 {
 	TerrainType *terrain = TheTerrainTypes->findTerrain( WorldHeightMapEdit::getTexClassName( terrainNdx ) );
-	Bool doAdd = FALSE;
+	Bool doAdd = false;
 	char buffer[_MAX_PATH];
 
 	//
@@ -174,7 +174,7 @@ void TerrainModal::addTerrain(char *pPath, Int terrainNdx, HTREEITEM parent)
 
 		strlcpy(buffer, terrain->getName().str(), ARRAY_SIZE(buffer));
 
-		doAdd = TRUE;
+		doAdd = true;
 
 	}
 	else
@@ -200,7 +200,7 @@ void TerrainModal::addTerrain(char *pPath, Int terrainNdx, HTREEITEM parent)
 			buffer[i] = pPath[i];
 			buffer[i+1] = 0;  // terminate at next char
 			i++;
-			doAdd = TRUE;
+			doAdd = true;
 		}
 
 	}

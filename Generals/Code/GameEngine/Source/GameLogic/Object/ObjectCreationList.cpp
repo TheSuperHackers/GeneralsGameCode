@@ -722,7 +722,7 @@ class GenericObjectCreationNugget : public ObjectCreationNugget
 public:
 
 	GenericObjectCreationNugget() :
-		m_requiresLivePlayer(FALSE),
+		m_requiresLivePlayer(false),
 		m_debrisToGenerate(1),
 		m_mass(0),
 		m_extraBounciness(0),
@@ -740,7 +740,7 @@ public:
 		m_inheritsVeterancy(false),
 		m_skipIfSignificantlyAirborne(false),
 		m_invulnerableTime(0),
-		m_containInsideSourceObject(FALSE),
+		m_containInsideSourceObject(false),
 		m_minHealth(1.0f),
 		m_maxHealth(1.0f),
 		m_orientInForceDirection(false),
@@ -1001,7 +1001,7 @@ protected:
 
 			// TheSuperHackers @bugfix Caball009 22/04/2026 Disable audiovisual cues for a veterancy level change because this object was just created.
 			// Otherwise the cues would be at an incorrect position, because the object's matrix is not set yet.
-			obj->getExperienceTracker()->setVeterancyLevel(v, FALSE);
+			obj->getExperienceTracker()->setVeterancyLevel(v, false);
 
 			//In order to make things easier for the designers, we are going to transfer the unit name
 			//to the ejected thing... so the designer can control the pilot with the scripts.
@@ -1195,20 +1195,20 @@ protected:
 			FloatUpdate *floatUpdate = (FloatUpdate *)obj->findUpdateModule( key );
 
 			if( floatUpdate )
-				floatUpdate->setEnabled( TRUE );
+				floatUpdate->setEnabled( true );
 
 		}
 
 		if( m_containInsideSourceObject )
 		{
 			// The Obj has been totally made, so stuff it inside ourselves if desired.
-			if( sourceObj->getContain()  &&  sourceObj->getContain()->isValidContainerFor(obj, TRUE))
+			if( sourceObj->getContain()  &&  sourceObj->getContain()->isValidContainerFor(obj, true))
 			{
 				sourceObj->getContain()->addToContain( obj );
 
 				// Need to hide if they are hidden.
 				if( sourceObj->getDrawable() && obj->getDrawable() && sourceObj->getDrawable()->isDrawableEffectivelyHidden() )
-					obj->getDrawable()->setDrawableHidden( TRUE );
+					obj->getDrawable()->setDrawableHidden( true );
 			}
 			else
 			{

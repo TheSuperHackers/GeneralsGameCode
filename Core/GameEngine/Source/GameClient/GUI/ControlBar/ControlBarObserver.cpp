@@ -196,9 +196,9 @@ WindowMsgHandledType ControlBarObserverSystem( GameWindow *window, UnsignedInt m
 			{
 				rts::changeObservedPlayer(nullptr);
 
-				ObserverPlayerInfoWindow->winHide(TRUE);
-				ObserverPlayerListWindow->winHide(FALSE);
-				buttonIdleWorker->winHide(TRUE);
+				ObserverPlayerInfoWindow->winHide(true);
+				ObserverPlayerListWindow->winHide(false);
+				buttonIdleWorker->winHide(true);
 				TheControlBar->populateObserverList();
 			}
 
@@ -209,8 +209,8 @@ WindowMsgHandledType ControlBarObserverSystem( GameWindow *window, UnsignedInt m
 					Player* player = static_cast<Player*>(GadgetButtonGetData(buttonPlayer[i]));
 					rts::changeObservedPlayer(player);
 
-					ObserverPlayerInfoWindow->winHide(FALSE);
-					ObserverPlayerListWindow->winHide(TRUE);
+					ObserverPlayerInfoWindow->winHide(false);
+					ObserverPlayerListWindow->winHide(true);
 
 					if(TheControlBar->getObserverLookAtPlayer())
 						TheControlBar->populateObserverInfoWindow();
@@ -267,14 +267,14 @@ void ControlBar::populateObserverList()
 				//GadgetButtonSetHiliteSelectedImage( buttonPlayer[currentButton], p->getPlayerTemplate()->getPushedImage() );
 				//GadgetButtonSetDisabledImage( buttonPlayer[currentButton], p->getPlayerTemplate()->getDisabledImage() );
 				buttonPlayer[currentButton]->winSetTooltip(p->getPlayerDisplayName());
-				buttonPlayer[currentButton]->winHide(FALSE);
+				buttonPlayer[currentButton]->winHide(false);
 				buttonPlayer[currentButton]->winSetStatus( WIN_STATUS_USE_OVERLAY_STATES );
 
 				const GameSlot *slot = TheGameInfo->getConstSlot(i);
 				Color playerColor = p->getPlayerColor();
 				Color backColor = GameMakeColor(0, 0, 0, 255);
 				staticTextPlayer[currentButton]->winSetEnabledTextColors( playerColor, backColor );
-				staticTextPlayer[currentButton]->winHide(FALSE);
+				staticTextPlayer[currentButton]->winHide(false);
 				AsciiString teamStr;
 				teamStr.format("Team:%d", slot->getTeamNumber() + 1);
 				if (slot->isAI() && slot->getTeamNumber() == -1)
@@ -291,8 +291,8 @@ void ControlBar::populateObserverList()
 		}
 		for(currentButton; currentButton<MAX_BUTTONS; ++currentButton)
 		{
-			buttonPlayer[currentButton]->winHide(TRUE);
-			staticTextPlayer[currentButton]->winHide(TRUE);
+			buttonPlayer[currentButton]->winHide(true);
+			staticTextPlayer[currentButton]->winHide(true);
 		}
 	}
 	else
@@ -309,13 +309,13 @@ void ControlBar::populateObserverList()
 				//GadgetButtonSetHiliteSelectedImage( buttonPlayer[currentButton], p->getPlayerTemplate()->getPushedImage() );
 				//GadgetButtonSetDisabledImage( buttonPlayer[currentButton], p->getPlayerTemplate()->getDisabledImage() );
 				buttonPlayer[currentButton]->winSetTooltip(p->getPlayerDisplayName());
-				buttonPlayer[currentButton]->winHide(FALSE);
+				buttonPlayer[currentButton]->winHide(false);
 				buttonPlayer[currentButton]->winSetStatus( WIN_STATUS_USE_OVERLAY_STATES );
 
 				Color playerColor = p->getPlayerColor();
 				Color backColor = GameMakeColor(0, 0, 0, 255);
 				staticTextPlayer[currentButton]->winSetEnabledTextColors( playerColor, backColor );
-				staticTextPlayer[currentButton]->winHide(FALSE);
+				staticTextPlayer[currentButton]->winHide(false);
 				GadgetStaticTextSetText(staticTextPlayer[currentButton], p->getPlayerDisplayName());
 
 				++currentButton;
@@ -324,8 +324,8 @@ void ControlBar::populateObserverList()
 		}
 		for(currentButton; currentButton<MAX_BUTTONS; ++currentButton)
 		{
-			buttonPlayer[currentButton]->winHide(TRUE);
-			staticTextPlayer[currentButton]->winHide(TRUE);
+			buttonPlayer[currentButton]->winHide(true);
+			staticTextPlayer[currentButton]->winHide(true);
 		}
 	}
 }
@@ -337,9 +337,9 @@ void ControlBar::populateObserverInfoWindow ()
 
 	if( !m_observerLookAtPlayer )
 	{
-		ObserverPlayerInfoWindow->winHide(TRUE);
-		ObserverPlayerListWindow->winHide(FALSE);
-		buttonIdleWorker->winHide(TRUE);
+		ObserverPlayerInfoWindow->winHide(true);
+		ObserverPlayerListWindow->winHide(false);
+		buttonIdleWorker->winHide(true);
 		populateObserverList();
 		return;
 	}
@@ -376,6 +376,6 @@ void ControlBar::populateObserverInfoWindow ()
 	Color color = m_observerLookAtPlayer->getPlayerColor();
 	staticTextPlayerName->winSetEnabledTextColors(color, GameMakeColor(0,0,0,255));
 	winFlag->winSetEnabledImage(0, m_observerLookAtPlayer->getPlayerTemplate()->getFlagWaterMarkImage());
-	winGeneralPortrait->winHide(FALSE);
-	buttonIdleWorker->winHide(FALSE);
+	winGeneralPortrait->winHide(false);
+	buttonIdleWorker->winHide(false);
 }

@@ -260,25 +260,25 @@ AIUpdateInterface::AIUpdateInterface( Thing *thing, const ModuleData* moduleData
 #endif
 	m_crateCreated = INVALID_ID;
 	m_tmpInt = 0;
-	m_doFinalPosition = FALSE;
-	m_waitingForPath = FALSE;
-	m_isAttackPath = FALSE;
-	m_isFinalGoal = FALSE;
-	m_isApproachPath = FALSE;
-	m_isSafePath = FALSE;
-	m_movementComplete = FALSE;
-	m_isMoving = FALSE;
-	m_isBlocked = FALSE;
-	m_isBlockedAndStuck = FALSE;
-	m_upgradedLocomotors = FALSE;
-	m_canPathThroughUnits = FALSE;
-	m_randomlyOffsetMoodCheck = FALSE;
-	m_isAiDead = FALSE;
-	m_isRecruitable = TRUE; // Things default to being recruitable.
-	m_executingWaypointQueue = FALSE;
-	m_retryPath = FALSE;
-	m_isInUpdate = FALSE;
-	m_fixLocoInPostProcess = FALSE;
+	m_doFinalPosition = false;
+	m_waitingForPath = false;
+	m_isAttackPath = false;
+	m_isFinalGoal = false;
+	m_isApproachPath = false;
+	m_isSafePath = false;
+	m_movementComplete = false;
+	m_isMoving = false;
+	m_isBlocked = false;
+	m_isBlockedAndStuck = false;
+	m_upgradedLocomotors = false;
+	m_canPathThroughUnits = false;
+	m_randomlyOffsetMoodCheck = false;
+	m_isAiDead = false;
+	m_isRecruitable = true; // Things default to being recruitable.
+	m_executingWaypointQueue = false;
+	m_retryPath = false;
+	m_isInUpdate = false;
+	m_fixLocoInPostProcess = false;
 
 	// ---------------------------------------------
 
@@ -335,7 +335,7 @@ void AIUpdateInterface::setSurrendered( const Object *objWeSurrenderedTo, Bool s
 		// GS During the act of surrendering, we dipped to 0 and then were manually set to have hit points.
 		// That made us alive but marked as Dead.  Gotta undo that.
 
-		getObject()->setEffectivelyDead( FALSE );
+		getObject()->setEffectivelyDead( false );
 
 		m_surrenderedFramesLeft = 0;
 		m_surrenderedPlayerIndex = -1;
@@ -396,7 +396,7 @@ void AIUpdateInterface::doPathfind( PathfindServicesInterface *pathfinder )
 		return;
 	}
 	//CRCDEBUG_LOG(("AIUpdateInterface::doPathfind() for object %d", getObject()->getID()));
-	m_waitingForPath = FALSE;
+	m_waitingForPath = false;
 	if (m_isSafePath) {
 		destroyPath();
 		Coord3D pos1, pos2;
@@ -422,7 +422,7 @@ void AIUpdateInterface::doPathfind( PathfindServicesInterface *pathfinder )
 	if (m_isApproachPath) {
 		destroyPath();
 		m_path = pathfinder->findClosestPath(getObject(), m_locomotorSet, getObject()->getPosition(),
-			&m_requestedDestination, m_isBlockedAndStuck, 0.2f, FALSE );
+			&m_requestedDestination, m_isBlockedAndStuck, 0.2f, false );
 		if (isDoingGroundMovement() && getPath()) {
 			TheAI->pathfinder()->updateGoal(getObject(), getPath()->getLastNode()->getPosition(),
 				getPath()->getLastNode()->getLayer());
@@ -440,11 +440,11 @@ void AIUpdateInterface::doPathfind( PathfindServicesInterface *pathfinder )
 					getPath()->getLastNode()->getLayer());
 			}
 			//CRCDEBUG_LOG(("AIUpdateInterface::doPathfind() - m_isAttackPath = TRUE after computeAttackPath"));
-			m_isAttackPath = TRUE;
+			m_isAttackPath = true;
 			return;
 		}
 		//CRCDEBUG_LOG(("AIUpdateInterface::doPathfind() - m_isAttackPath = FALSE after computeAttackPath()"));
-		m_isAttackPath = FALSE;
+		m_isAttackPath = false;
 		if (victim) {
 			m_requestedDestination = *victim->getPosition();
 			/* find a pathable destination near the victim.*/
@@ -458,7 +458,7 @@ void AIUpdateInterface::doPathfind( PathfindServicesInterface *pathfinder )
 			getPath()->getLastNode()->getLayer());
 	}
 	if (m_queueForPathFrame > TheGameLogic->getFrame()) {
-		m_waitingForPath = TRUE;
+		m_waitingForPath = true;
 	}
 #ifdef SLEEPY_AI
 	// if we're no longer waiting for a path, make sure we wake up right away!
@@ -484,15 +484,15 @@ void AIUpdateInterface::requestPath( Coord3D *destination, Bool isFinalGoal )
 	m_requestedDestination = *destination;
 	m_isFinalGoal = isFinalGoal;
 	CRCDEBUG_LOG(("AIUpdateInterface::requestPath() - m_isAttackPath = FALSE for object %d", getObject()->getID()));
-	m_isAttackPath = FALSE;
+	m_isAttackPath = false;
 	m_requestedVictimID = INVALID_ID;
-	m_isApproachPath = FALSE;
-	m_isSafePath = FALSE;
+	m_isApproachPath = false;
+	m_isSafePath = false;
 	if (canComputeQuickPath()) {
 		computeQuickPath(destination);
 		return;
 	}
-	m_waitingForPath = TRUE;
+	m_waitingForPath = true;
 	if (m_pathTimestamp > TheGameLogic->getFrame()-3) {
 		/* Requesting path very quickly.  Can cause a spin. */
 		//DEBUG_LOG(("%d Pathfind - repathing in less than 3 frames.  Waiting 1 second",
@@ -504,8 +504,8 @@ void AIUpdateInterface::requestPath( Coord3D *destination, Bool isFinalGoal )
 		if (m_path && m_isBlockedAndStuck) {
 			setIgnoreCollisionTime(2*LOGICFRAMES_PER_SECOND);
 			m_blockedFrames = 0;
-			m_isBlocked = FALSE;
-			m_isBlockedAndStuck = FALSE;
+			m_isBlocked = false;
+			m_isBlockedAndStuck = false;
 		}
 		return;
 	}
@@ -522,10 +522,10 @@ void AIUpdateInterface::requestAttackPath( ObjectID victimID, const Coord3D* vic
 	CRCDEBUG_LOG(("AIUpdateInterface::requestAttackPath() - m_isAttackPath = TRUE for object %d", getObject()->getID()));
 	m_requestedDestination = *victimPos;
 	m_requestedVictimID = victimID;
-	m_isAttackPath = TRUE;
-	m_isApproachPath = FALSE;
-	m_isSafePath = FALSE;
-	m_waitingForPath = TRUE;
+	m_isAttackPath = true;
+	m_isApproachPath = false;
+	m_isSafePath = false;
+	m_waitingForPath = true;
 	if (m_pathTimestamp > TheGameLogic->getFrame()-3) {
 		/* Requesting path very quickly.  Can cause a spin. */
 		//DEBUG_LOG(("%d Pathfind - repathing in less than 3 frames.  Waiting 2 second",TheGameLogic->getFrame()));
@@ -542,13 +542,13 @@ void AIUpdateInterface::requestApproachPath( Coord3D *destination )
 		DEBUG_CRASH(("Attempting to path immobile unit."));
 	}
 	m_requestedDestination = *destination;
-	m_isFinalGoal = TRUE;
+	m_isFinalGoal = true;
 	CRCDEBUG_LOG(("AIUpdateInterface::requestApproachPath() - m_isAttackPath = FALSE for object %d", getObject()->getID()));
-	m_isAttackPath = FALSE;
+	m_isAttackPath = false;
 	m_requestedVictimID = INVALID_ID;
-	m_isApproachPath = TRUE;
-	m_isSafePath = FALSE;
-	m_waitingForPath = TRUE;
+	m_isApproachPath = true;
+	m_isSafePath = false;
+	m_waitingForPath = true;
 	if (m_pathTimestamp > TheGameLogic->getFrame()-3) {
 		/* Requesting path very quickly.  Can cause a spin. */
 		//DEBUG_LOG(("%d Pathfind - repathing in less than 3 frames.  Waiting 2 second",TheGameLogic->getFrame()));
@@ -566,13 +566,13 @@ void AIUpdateInterface::requestSafePath( ObjectID repulsor )
 		m_repulsor2 = m_repulsor1; // save the prior repulsor.
 	}
 	m_repulsor1 = repulsor;
-	m_isFinalGoal = FALSE;
+	m_isFinalGoal = false;
 	CRCDEBUG_LOG(("AIUpdateInterface::requestSafePath() - m_isAttackPath = FALSE for object %d", getObject()->getID()));
-	m_isAttackPath = FALSE;
+	m_isAttackPath = false;
 	m_requestedVictimID = INVALID_ID;
-	m_isApproachPath = FALSE;
-	m_isSafePath = TRUE;
-	m_waitingForPath = TRUE;
+	m_isApproachPath = false;
+	m_isSafePath = true;
+	m_waitingForPath = true;
 	if (m_pathTimestamp > TheGameLogic->getFrame()-3) {
 		/* Requesting path very quickly.  Can cause a spin. */
 		//DEBUG_LOG(("%d Pathfind - repathing in less than 3 frames.  Waiting 2 second",TheGameLogic->getFrame()));
@@ -605,7 +605,7 @@ void AIUpdateInterface::setPathFromWaypoint(const Waypoint *way, const Coord2D *
 		count++;
 		if (count>WAYPOINT_PATH_LIMIT) break;
 	}
-	m_waitingForPath = FALSE;
+	m_waitingForPath = false;
 	TheAI->pathfinder()->setDebugPath(m_path);
 #ifdef SLEEPY_AI
 	// if we're no longer waiting for a path, make sure we wake up right away!
@@ -707,7 +707,7 @@ Bool AIUpdateInterface::isTurretEnabled( WhichTurretType tur ) const
 	{
 		return m_turretAI[ tur ]->isTurretEnabled();
 	}
-	return FALSE;
+	return false;
 }
 
 //=============================================================================
@@ -717,7 +717,7 @@ Bool AIUpdateInterface::isTurretInNaturalPosition(WhichTurretType tur) const
 	{
 		return m_turretAI[tur]->isTurretInNaturalPosition();
 	}
-	return FALSE;
+	return false;
 }
 
 //=============================================================================
@@ -730,7 +730,7 @@ Bool AIUpdateInterface::isWeaponSlotOnTurretAndAimingAtTarget(WeaponSlotType wsl
 			return m_turretAI[i]->isTryingToAimAtTarget(victim);
 		}
 	}
-	return FALSE;
+	return false;
 }
 
 //=============================================================================
@@ -742,9 +742,9 @@ Bool AIUpdateInterface::getTurretRotAndPitch(WhichTurretType tur, Real* turretAn
 			*turretAngle = m_turretAI[tur]->getTurretAngle();
 		if (turretPitch)
 			*turretPitch = m_turretAI[tur]->getTurretPitch();
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 //=============================================================================
@@ -809,15 +809,15 @@ Bool AIUpdateInterface::chooseLocomotorSet(LocomotorSetType wst)
 		wst = LOCOMOTORSET_NORMAL_UPGRADED;
 
 	if (wst == m_curLocomotorSet)
-		return TRUE;
+		return true;
 
 	if (chooseLocomotorSetExplicit(wst))
 	{
 		chooseGoodLocomotorFromCurrentSet();
-		return TRUE;
+		return true;
 	}
 
-	return FALSE;
+	return false;
 }
 
 //=============================================================================
@@ -837,9 +837,9 @@ Bool AIUpdateInterface::chooseLocomotorSetExplicit(LocomotorSetType wst)
 				m_locomotorSet.addLocomotor(lt);
 		}
 		m_curLocomotorSet = wst;
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -877,11 +877,11 @@ void AIUpdateInterface::chooseGoodLocomotorFromCurrentSet()
 
 		// turn off precision-z-pos anytime the loco changes, just in case,
 		// since it should only be enabled in very special cases
-		m_curLocomotor->setUsePreciseZPos(FALSE);
+		m_curLocomotor->setUsePreciseZPos(false);
 		// ditto for no-slow-down.
-		m_curLocomotor->setNoSlowDownAsApproachingDest(FALSE);
+		m_curLocomotor->setNoSlowDownAsApproachingDest(false);
 		// ditto for ultra-accuracy.
-		m_curLocomotor->setUltraAccurate(FALSE);
+		m_curLocomotor->setUltraAccurate(false);
 	}
 }
 
@@ -1005,7 +1005,7 @@ UpdateSleepTime AIUpdateInterface::update()
 
 	USE_PERF_TIMER(AIUpdateInterface_update)
 
-	m_isInUpdate = TRUE;
+	m_isInUpdate = true;
 
 	m_completedWaypoint = nullptr; // Reset so state machine update can set it if we just completed the path.
 
@@ -1057,7 +1057,7 @@ UpdateSleepTime AIUpdateInterface::update()
 			setFinalPosition(&goalPos);
 			TheAI->pathfinder()->updateGoal(getObject(), &goalPos, getObject()->getLayer());
 		}
-		m_movementComplete = FALSE;
+		m_movementComplete = false;
 		ignoreObstacle(nullptr);
 	}
 
@@ -1128,7 +1128,7 @@ UpdateSleepTime AIUpdateInterface::update()
 	doSurrenderUpdateStuff();
 #endif
 
-	m_isInUpdate = FALSE;
+	m_isInUpdate = false;
 
 	if (m_completedWaypoint != nullptr)
 	{
@@ -1157,9 +1157,9 @@ Bool AIUpdateInterface::queueWaypoint( const Coord3D *pos )
 	if (m_waypointCount < MAX_WAYPOINTS)
 	{
 		m_waypointQueue[ m_waypointCount++ ] = *pos;
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1177,7 +1177,7 @@ void AIUpdateInterface::executeWaypointQueue()
 	if (m_waypointCount > 0)
 	{
 		m_waypointIndex = 0;
-		m_executingWaypointQueue = TRUE;
+		m_executingWaypointQueue = true;
 	}
 }
 
@@ -1185,14 +1185,14 @@ void AIUpdateInterface::executeWaypointQueue()
 void AIUpdateInterface::clearWaypointQueue()
 {
 	m_waypointCount = 0;
-	m_executingWaypointQueue = FALSE;
+	m_executingWaypointQueue = false;
 }
 
 //-------------------------------------------------------------------------------------------------
 void AIUpdateInterface::markAsDead()
 {
-	m_isAiDead = TRUE;
-	getObject()->setEffectivelyDead(TRUE);
+	m_isAiDead = true;
+	getObject()->setEffectivelyDead(true);
 	wakeUpNow();	// wake us up immediately so that our anim plays promptly!
 }
 
@@ -1210,11 +1210,11 @@ Bool AIUpdateInterface::hasHigherPathPriority(AIUpdateInterface *otherAI) const
 
 	// Vehicles always have higher priority than infantry.
 	if (getObject()->isKindOf(KINDOF_VEHICLE) && other->isKindOf(KINDOF_INFANTRY)) {
-		return TRUE;
+		return true;
 	}
 	// Vehicles always have higher priority than infantry.
 	if (getObject()->isKindOf(KINDOF_INFANTRY) && other->isKindOf(KINDOF_VEHICLE)) {
-		return FALSE;
+		return false;
 	}
 
 	// The paths aren't of the same group, so see which unit is in front.
@@ -1231,8 +1231,8 @@ Bool AIUpdateInterface::hasHigherPathPriority(AIUpdateInterface *otherAI) const
 	vectorToOther.y = other->getPosition()->y - getObject()->getPosition()->y;
 	// Dot product is our directions projected onto each other.
 	Real dotProduct = combinedDir.x*vectorToOther.x	+ combinedDir.y*vectorToOther.y;
-	if (dotProduct>0) return FALSE;  // other is ahead of us along our directional vector.
-	if (dotProduct<0) return TRUE; // We are ahead of other.
+	if (dotProduct>0) return false;  // other is ahead of us along our directional vector.
+	if (dotProduct<0) return true; // We are ahead of other.
 	// Exactly equal.  Use object id's to break the tie.
 	return getObject()->getID() < other->getID();
 }
@@ -1291,19 +1291,19 @@ Bool AIUpdateInterface::blockedBy(Object *other)
 		Real dx = WWMath::Fabs(goalPos.x-pos.x);
 		Real dy = WWMath::Fabs(goalPos.y-pos.y);
 		if (dx<PATHFIND_CELL_SIZE_F && dy<PATHFIND_CELL_SIZE_F) {
-			return FALSE; // If we're approaching our goal, ignore obstacles.
+			return false; // If we're approaching our goal, ignore obstacles.
 		}
 	}
 
 	Bool canCrush = obj->canCrushOrSquish(other, TEST_CRUSH_OR_SQUISH);
-	if (canCrush) return FALSE; // just run over them.
+	if (canCrush) return false; // just run over them.
 
 	AIUpdateInterface* aiOther = other->getAI();
 
 	if (!aiOther->isDoingGroundMovement()) {
-		return FALSE; // Can't be blocked if the other is airborne.
+		return false; // Can't be blocked if the other is airborne.
 	}
-	if (!aiOther) return FALSE; // Ignore it.
+	if (!aiOther) return false; // Ignore it.
 
 	if (getCurLocomotor() && getCurLocomotor()->isMovingBackwards()) {
 		return false; // don't collide.
@@ -1318,16 +1318,16 @@ Bool AIUpdateInterface::blockedBy(Object *other)
 		// Infantry doesn't tend to impede other infantry...
 #ifdef INFANTRY_MOVES_THROUGH_INFANTRY
 		if (!otherMoving) {
-			return FALSE;  // Infantry can run through other infantry.
+			return false;  // Infantry can run through other infantry.
 		}
-		return FALSE;
+		return false;
 #else
 		// If we are crossing, just pass through.
 		Coord3D ourDir = *obj->getUnitDirectionVector2D();
 		Coord3D theirDir = *other->getUnitDirectionVector2D();
 		// Dot product is our directions projected onto each other.
 		Real dotProduct = ourDir.x*theirDir.x	+ ourDir.y*theirDir.y;
-		if (dotProduct<=0.25) return FALSE;  // we are not moving in the same direction.
+		if (dotProduct<=0.25) return false;  // we are not moving in the same direction.
 #endif
 	}
 
@@ -1343,7 +1343,7 @@ Bool AIUpdateInterface::blockedBy(Object *other)
 	// Dot product is our directions projected onto each other.
 	Real dotProduct = ourDir.x*theirDir.x	+ ourDir.y*theirDir.y;
 	if (getNumFramesBlocked()>LOGICFRAMES_PER_SECOND) {
-		if (dotProduct<=0.0f) return FALSE;  // we are not moving in the same direction.
+		if (dotProduct<=0.0f) return false;  // we are not moving in the same direction.
 	}
 
 	Real collisionAngle = ThePartitionManager->getRelativeAngle2D( obj, &otherPos );
@@ -1351,11 +1351,11 @@ Bool AIUpdateInterface::blockedBy(Object *other)
 	//DEBUG_LOG(("Collision angle %.2f, %.2f, %s, %x %s", collisionAngle*180/PI, otherAngle*180/PI, obj->getTemplate()->getName().str(), obj, other->getTemplate()->getName().str()));
 	Real angleLimit = PI/4; // 45 degrees.
 	if (collisionAngle>PI/2 || collisionAngle<-PI/2) {
-		return FALSE; // we're moving away.
+		return false; // we're moving away.
 	}
 	if (!otherMoving) angleLimit *= 0.75f;
 	if (collisionAngle>angleLimit || collisionAngle<-angleLimit) {
-		if (dotProduct<=0.0f) return FALSE;  // we are not moving in the same direction.
+		if (dotProduct<=0.0f) return false;  // we are not moving in the same direction.
 		if (otherMoving && (otherAngle>angleLimit || otherAngle<-angleLimit) ) {
 			// See if we're running into each other.
 			Coord3D ourDir = *obj->getUnitDirectionVector2D();
@@ -1365,24 +1365,24 @@ Bool AIUpdateInterface::blockedBy(Object *other)
 			if (curDSqr>dx*dx+dy*dy) {
 				if (hasHigherPathPriority(aiOther)) {
 					// Lowest path priority wins.
-					return FALSE;
+					return false;
 				}
 			}	else {
 				//DEBUG_LOG(("Moving Away From EachOther"));
-				return FALSE;  // moving away, so no need for corrective action.
+				return false;  // moving away, so no need for corrective action.
 			}
 		} else {
-			return FALSE;	 // Off angle, and they're not moving, so we aren't moving into each other.
+			return false;	 // Off angle, and they're not moving, so we aren't moving into each other.
 		}
 	}
 
 
 	if (!aiOther->isAiInDeadState())
 	{
-		return TRUE;
+		return true;
 	}
 
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1390,10 +1390,10 @@ Bool AIUpdateInterface::needToRotate()
 /* Returns TRUE if we need to rotate to point in our path's direction.*/
 {
 	if (isWaitingForPath())
-		return TRUE; // new path will probably require rotation.
+		return true; // new path will probably require rotation.
 
 	if (this->getCurLocomotor() && this->getCurLocomotor()->getWanderWidthFactor()>0.0f)
-		return FALSE; // wanderers don't need to rotate.
+		return false; // wanderers don't need to rotate.
 
 	Real deltaAngle = 0;
 	if (getPath())
@@ -1406,10 +1406,10 @@ Bool AIUpdateInterface::needToRotate()
 
 	if (WWMath::Fabs(deltaAngle)>PI/30)
 	{
-		return TRUE;
+		return true;
 	}
 
-	return FALSE;
+	return false;
 }
 
 
@@ -1424,19 +1424,19 @@ Bool AIUpdateInterface::processCollision(PhysicsBehavior *physics, Object *other
 #endif
 
 	if (m_ignoreCollisionsUntil > TheGameLogic->getFrame())
-		return FALSE;
+		return false;
 
 	if (m_canPathThroughUnits)
-		return FALSE;
+		return false;
 
 	AIUpdateInterface* aiOther = other->getAI();
 	if (aiOther == nullptr)
-		return FALSE;
+		return false;
 
 	Bool selfMoving = isMoving();
 	Bool otherMoving = ( aiOther && aiOther->isMoving() );
-	if (!isDoingGroundMovement()) return FALSE;
-	if (!aiOther->isDoingGroundMovement()) return FALSE;
+	if (!isDoingGroundMovement()) return false;
+	if (!aiOther->isDoingGroundMovement()) return false;
 	if (selfMoving)
 	{
 		Bool blocked = blockedBy(other);
@@ -1447,13 +1447,13 @@ Bool AIUpdateInterface::processCollision(PhysicsBehavior *physics, Object *other
 				// Panic bounces around.
 				if (getStateMachine()->getCurrentStateID() == AI_PANIC)
 				{
-					return TRUE; // just bounce off of other humans.
+					return true; // just bounce off of other humans.
 				}
 			}
-			m_isBlocked = TRUE; // we are blocked.
+			m_isBlocked = true; // we are blocked.
  			if (otherMoving && aiOther->isWaitingForPath())
 			{
-				return FALSE; // let them get their path;
+				return false; // let them get their path;
 			}
 
 			Real maxSpeed = calculateMaxBlockedSpeed(other);
@@ -1466,7 +1466,7 @@ Bool AIUpdateInterface::processCollision(PhysicsBehavior *physics, Object *other
 
 				if (other->isKindOf(KINDOF_INFANTRY) && !getObject()->isKindOf(KINDOF_INFANTRY)) {
 					aiOther->aiMoveAwayFromUnit(getObject(), CMD_FROM_AI);
-					return FALSE;
+					return false;
 				}
 #define dont_MOVE_AROUND // It just causes more problems than it fixes. jba.
 #ifdef MOVE_AROUND
@@ -1477,7 +1477,7 @@ Bool AIUpdateInterface::processCollision(PhysicsBehavior *physics, Object *other
 						Real hisMaxSpeed = hisLoco->getMaxSpeedForCondition(other->getBodyModule()->getDamageState());
 						if (hisMaxSpeed > 0.05 && hisMaxSpeed < 0.6f*myMaxSpeed)	{
 							aiOther->aiMoveAwayFromUnit(getObject(), CMD_FROM_AI);
-							return FALSE;
+							return false;
 						}
 					}
 				}
@@ -1493,8 +1493,8 @@ Bool AIUpdateInterface::processCollision(PhysicsBehavior *physics, Object *other
 				{
 					// Intense logging jba
 					// DEBUG_LOG(("Blocked&Stuck !otherMoving"));
-					m_isBlockedAndStuck = TRUE;
-					return FALSE;
+					m_isBlockedAndStuck = true;
+					return false;
 				}
 
 				// See if other is blocked by us.
@@ -1532,7 +1532,7 @@ Bool AIUpdateInterface::processCollision(PhysicsBehavior *physics, Object *other
 			// Dead infantry get pushed around by crushers.
 			if (getObject()->isKindOf(KINDOF_INFANTRY) && other->canCrushOrSquish(getObject(), TEST_SQUISH_ONLY))
 			{
-				return TRUE;
+				return true;
 			}
 		}
 
@@ -1563,7 +1563,7 @@ Bool AIUpdateInterface::processCollision(PhysicsBehavior *physics, Object *other
 			}
 		}
 	}
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1573,21 +1573,21 @@ Bool AIUpdateInterface::processCollision(PhysicsBehavior *physics, Object *other
 Bool AIUpdateInterface::canComputeQuickPath()
 {
 	/* Basically, if a unit is moving through the air, we can quick path.  jba. */
-	Bool landBound = FALSE;
+	Bool landBound = false;
 	// Note - if a truck happens to pop into the air and gets a move to command, it still
 	// needs to pathfind.  So only skip pathfinding for airborne things that can fly... jba.
 	if (!(m_locomotorSet.getValidSurfaces() & LOCOMOTORSURFACE_AIR))
   {
-		landBound = TRUE;
+		landBound = true;
 	}
 
-	Bool unitIsFlyingThroughTheAir = FALSE;
+	Bool unitIsFlyingThroughTheAir = false;
 	if (landBound) {
-		unitIsFlyingThroughTheAir = FALSE; // Land bound units never fly.
+		unitIsFlyingThroughTheAir = false; // Land bound units never fly.
 	}	else {
 		if (!isDoingGroundMovement()) {
 			// If it can fly, and it isn't moving on the ground, we're flying.
-			unitIsFlyingThroughTheAir = TRUE;
+			unitIsFlyingThroughTheAir = true;
 		}
 	}
 	return unitIsFlyingThroughTheAir;
@@ -1615,7 +1615,7 @@ Bool AIUpdateInterface::computeQuickPath( const Coord3D *destination )
 			Real dzSqr = destination->z - closeNode->getPosition()->z;
 			dzSqr *= dzSqr;
 			if (dxSqr+dySqr+dzSqr<0.25f) {
-				return TRUE;
+				return true;
 			}
 		}
 	}
@@ -1642,8 +1642,8 @@ Bool AIUpdateInterface::computeQuickPath( const Coord3D *destination )
 	m_pathTimestamp = TheGameLogic->getFrame();
 
 	m_blockedFrames = 0;
-	m_isBlockedAndStuck = FALSE;
-	return TRUE;
+	m_isBlockedAndStuck = false;
+	return true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1697,7 +1697,7 @@ Bool AIUpdateInterface::computePath( PathfindServicesInterface *pathServices, Co
 	}
 
 	PathfindLayerEnum destinationLayer = TheTerrainLogic->getLayerForDestination(destination);
-	if (TheAI->pathfinder()->validMovementPosition( getObject()->getCrusherLevel()>0, destinationLayer, m_locomotorSet, destination ) == FALSE)
+	if (TheAI->pathfinder()->validMovementPosition( getObject()->getCrusherLevel()>0, destinationLayer, m_locomotorSet, destination ) == false)
 	{
 		theNewPath = nullptr;
 	}
@@ -1715,7 +1715,7 @@ Bool AIUpdateInterface::computePath( PathfindServicesInterface *pathServices, Co
 	if (theNewPath==nullptr && m_path==nullptr) {
 		Real pathCostFactor = 0.0f;
 		theNewPath = pathServices->findClosestPath( getObject(), m_locomotorSet, getObject()->getPosition(),
-			destination, m_isBlockedAndStuck, pathCostFactor, FALSE );
+			destination, m_isBlockedAndStuck, pathCostFactor, false );
 		m_retryPath = true;
 	}
 	TheAI->pathfinder()->setIgnoreObstacleID( INVALID_ID );
@@ -1745,19 +1745,19 @@ Bool AIUpdateInterface::computePath( PathfindServicesInterface *pathServices, Co
 			setLocomotorGoalNone();
 
 			m_blockedFrames = 0;
-			m_isBlocked = FALSE;
-			m_isBlockedAndStuck = FALSE;
+			m_isBlocked = false;
+			m_isBlockedAndStuck = false;
 		}
 	}
 	// timestamp when the path was created
 	m_pathTimestamp = TheGameLogic->getFrame();
 
 	m_blockedFrames = 0;
-	m_isBlockedAndStuck = FALSE;
+	m_isBlockedAndStuck = false;
 	if (m_path)
-		return TRUE;
+		return true;
 
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1776,24 +1776,24 @@ Bool AIUpdateInterface::computeAttackPath( PathfindServicesInterface *pathServic
 		{
 			setIgnoreCollisionTime(2*LOGICFRAMES_PER_SECOND);
 			m_blockedFrames = 0;
-			m_isBlocked = FALSE;
-			m_isBlockedAndStuck = FALSE;
-			return TRUE;
+			m_isBlocked = false;
+			m_isBlockedAndStuck = false;
+			return true;
 		}
 	}
-	Bool landBound = FALSE;
+	Bool landBound = false;
 	// Note - if a truck happens to pop into the air and gets a move to command, it still
 	// needs to pathfind.  So only skip pathfinding for airborne things that can fly... jba.
 	if (!(m_locomotorSet.getValidSurfaces() & LOCOMOTORSURFACE_AIR))
   {
-		landBound = TRUE;
+		landBound = true;
 	}
 
 	Object* source = getObject();
 	if (!victim && !victimPos)
 	{
 		//CRCDEBUG_LOG(("AIUpdateInterface::computeAttackPath() - victim is null"));
-		return FALSE;
+		return false;
 	}
 
 	PathfindLayerEnum victimLayer = LAYER_GROUND;
@@ -1805,7 +1805,7 @@ Bool AIUpdateInterface::computeAttackPath( PathfindServicesInterface *pathServic
 	if (!weapon)
 	{
 		DEBUG_CRASH(("no weapon in AIUpdateInterface::computeAttackPath"));
-		return FALSE;
+		return false;
 	}
 
 	// is our weapon within attack range?
@@ -1814,7 +1814,7 @@ Bool AIUpdateInterface::computeAttackPath( PathfindServicesInterface *pathServic
 	{
 		if (weapon->isWithinAttackRange(source, victim))
 		{
-			Bool viewBlocked = FALSE;
+			Bool viewBlocked = false;
 			if (isDoingGroundMovement() && !victim->isSignificantlyAboveTerrain())
 			{
 				viewBlocked = TheAI->pathfinder()->isAttackViewBlockedByObstacle(source, *source->getPosition(), victim, *victim->getPosition());
@@ -1823,7 +1823,7 @@ Bool AIUpdateInterface::computeAttackPath( PathfindServicesInterface *pathServic
 			{
 				destroyPath();
 				//CRCDEBUG_LOG(("AIUpdateInterface::computeAttackPath() - target is in range and visible"));
-				return TRUE;
+				return true;
 			}
 
 		}
@@ -1832,7 +1832,7 @@ Bool AIUpdateInterface::computeAttackPath( PathfindServicesInterface *pathServic
 	{
 		if (weapon->isWithinAttackRange(source, victimPos))
 		{
-			Bool viewBlocked = FALSE;
+			Bool viewBlocked = false;
 			if (isDoingGroundMovement())
 			{
 				viewBlocked = TheAI->pathfinder()->isAttackViewBlockedByObstacle(source, *source->getPosition(), nullptr, *victimPos);
@@ -1840,7 +1840,7 @@ Bool AIUpdateInterface::computeAttackPath( PathfindServicesInterface *pathServic
 			if (!viewBlocked) {
 				destroyPath();
 				//CRCDEBUG_LOG(("AIUpdateInterface::computeAttackPath() target pos is in range and visible"));
-				return TRUE;
+				return true;
 			}
 		}
 	}
@@ -1854,7 +1854,7 @@ Bool AIUpdateInterface::computeAttackPath( PathfindServicesInterface *pathServic
 		destroyPath();
 		if (this->getCurLocomotor())
 		{
-			getCurLocomotor()->setNoSlowDownAsApproachingDest(TRUE);
+			getCurLocomotor()->setNoSlowDownAsApproachingDest(true);
 		}
 		Bool ok = computePath(pathServices, &tmp);
 		if (m_path==nullptr) return false;
@@ -1928,7 +1928,7 @@ Bool AIUpdateInterface::computeAttackPath( PathfindServicesInterface *pathServic
 				dySqr *= dySqr;
 				if (dxSqr+dySqr<0.25f)
 				{
-					return TRUE;
+					return true;
 				}
 			}
 		}
@@ -1967,12 +1967,12 @@ Bool AIUpdateInterface::computeAttackPath( PathfindServicesInterface *pathServic
 	m_pathTimestamp = TheGameLogic->getFrame();
 
 	m_blockedFrames = 0;
-	m_isBlockedAndStuck = FALSE;
+	m_isBlockedAndStuck = false;
 	//CRCDEBUG_LOG(("AIUpdateInterface::computeAttackPath() done"));
 	if (m_path)
-		return TRUE;
+		return true;
 
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1985,9 +1985,9 @@ void AIUpdateInterface::destroyPath()
 	deleteInstance(m_path);
 	m_path = nullptr;
 
-	m_waitingForPath = FALSE; // we no longer need it.
+	m_waitingForPath = false; // we no longer need it.
 	//CRCDEBUG_LOG(("AIUpdateInterface::destroyPath() - m_isAttackPath = FALSE for object %d", getObject()->getID()));
-	m_isAttackPath = FALSE;
+	m_isAttackPath = false;
 	setLocomotorGoalNone();
 }
 
@@ -1997,10 +1997,10 @@ void AIUpdateInterface::destroyPath()
  */
 void AIUpdateInterface::friend_startingMove()
 {
-	m_movementComplete = FALSE; // we aren't finished moving.
-	m_isMoving = TRUE;
+	m_movementComplete = false; // we aren't finished moving.
+	m_isMoving = true;
 	m_blockedFrames = 0;
-	m_isBlockedAndStuck = FALSE;
+	m_isBlockedAndStuck = false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -2009,8 +2009,8 @@ void AIUpdateInterface::friend_startingMove()
  */
 void AIUpdateInterface::friend_endingMove()
 {
-	m_movementComplete = TRUE;
-	m_isMoving = FALSE;
+	m_movementComplete = true;
+	m_isMoving = false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -2045,7 +2045,7 @@ Bool AIUpdateInterface::isPathAvailable( const Coord3D *destination ) const
 
 	// sanity
 	if( destination == nullptr )
-		return FALSE;
+		return false;
 
 	const Coord3D *myPos = getObject()->getPosition();
 
@@ -2062,7 +2062,7 @@ Bool AIUpdateInterface::isQuickPathAvailable( const Coord3D *destination ) const
 
 	// sanity
 	if( destination == nullptr )
-		return FALSE;
+		return false;
 
 	const Coord3D *myPos = getObject()->getPosition();
 
@@ -2106,10 +2106,10 @@ UpdateSleepTime AIUpdateInterface::doLocomotor()
 		m_blockedFrames = 0;
 	}
 
-	m_isBlocked = FALSE;
+	m_isBlocked = false;
 
 	Bool blocked = m_blockedFrames > 0;
-	Bool requiresConstantCalling = TRUE;	// assume the worst.
+	Bool requiresConstantCalling = true;	// assume the worst.
 
 	if (m_curLocomotor)
 	{
@@ -2132,7 +2132,7 @@ UpdateSleepTime AIUpdateInterface::doLocomotor()
 							speed = myMaxSpeed;
 						m_curLocomotor->locoUpdate_moveTowardsPosition(getObject(),
 							m_locomotorGoalData, 0.0f, speed, &blocked);
-						m_doFinalPosition = FALSE;
+						m_doFinalPosition = false;
 					}
 					break;
 
@@ -2189,7 +2189,7 @@ UpdateSleepTime AIUpdateInterface::doLocomotor()
 						}
 						else
 						{
-							blocked = FALSE;
+							blocked = false;
 							if (m_bumpSpeedLimit<FAST_AS_POSSIBLE) {
 								if (m_bumpSpeedLimit<speed*0.2f) {
 									m_bumpSpeedLimit = speed*0.2f;
@@ -2204,14 +2204,14 @@ UpdateSleepTime AIUpdateInterface::doLocomotor()
 						m_curLocomotor->locoUpdate_moveTowardsPosition(getObject(), goalPos,
 							onPathDistToGoal+getPathExtraDistance(), speed, &blocked);
 
-						m_doFinalPosition = FALSE;
+						m_doFinalPosition = false;
 					}
 					break;
 
 				case ANGLE:
 					{
 						m_curLocomotor->locoUpdate_moveTowardsAngle(getObject(), m_locomotorGoalData.x);
-						m_doFinalPosition = FALSE;
+						m_doFinalPosition = false;
 					}
 					break;
 
@@ -2227,7 +2227,7 @@ UpdateSleepTime AIUpdateInterface::doLocomotor()
 							const Real DARN_CLOSE = 0.25f;
 							if (dSqr < DARN_CLOSE)
 							{
-								m_doFinalPosition = FALSE;
+								m_doFinalPosition = false;
 								if (onGround)
 									m_finalPosition.z = TheTerrainLogic->getGroundHeight( m_finalPosition.x, m_finalPosition.y );
 								else
@@ -2267,9 +2267,9 @@ UpdateSleepTime AIUpdateInterface::doLocomotor()
 
 	if (m_curLocomotor != nullptr &&
 			m_locomotorGoalType == NONE &&
-			m_doFinalPosition == FALSE &&
-			m_isBlocked == FALSE &&
-			requiresConstantCalling == FALSE)
+			m_doFinalPosition == false &&
+			m_isBlocked == false &&
+			requiresConstantCalling == false)
 	{
 		return UPDATE_SLEEP_FOREVER;
 	}
@@ -2324,24 +2324,24 @@ Bool AIUpdateInterface::isDoingGroundMovement() const
 {
 	if (m_locomotorSet.getValidSurfaces() == LOCOMOTORSURFACE_AIR)
 	{
-		return FALSE;  // air only loco.
+		return false;  // air only loco.
 	}
 
 	if (m_curLocomotor == nullptr)
 	{
-		return FALSE;	// No loco, so we aren't moving.
+		return false;	// No loco, so we aren't moving.
 	}
 
 	// Cur loco is air, so not ground.
 	if (m_curLocomotor->getLegalSurfaces() & LOCOMOTORSURFACE_AIR)
 	{
-		return FALSE;
+		return false;
 	}
 
 	// We are held, so not moving on ground.
 	if( getObject()->isDisabledByType( DISABLED_HELD ) )
 	{
-		return FALSE;
+		return false;
 	}
 
 	// if we're airborne and "allowed to fall", we are probably deliberately in midair
@@ -2349,12 +2349,12 @@ Bool AIUpdateInterface::isDoingGroundMovement() const
 	const PhysicsBehavior* physics = getObject()->getPhysics();
 	if (getObject()->isAboveTerrain() && physics != nullptr && physics->getAllowToFall())
 	{
-		return FALSE;
+		return false;
 	}
 
 	// After all exceptions, we must be doing ground movement.
 	//DEBUG_ASSERTLOG(getObject()->isSignificantlyAboveTerrain(), ("Object %s is significantly airborne but also doing ground movement. What?",getObject()->getTemplate()->getName().str()));
-	return TRUE;
+	return true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -2366,23 +2366,23 @@ Bool AIUpdateInterface::isAircraftThatAdjustsDestination() const
 {
 	if (m_curLocomotor == nullptr)
 	{
-		return FALSE;	// No loco, so we aren't moving.
+		return false;	// No loco, so we aren't moving.
 	}
 
 	if (m_curLocomotor->getAppearance() == LOCO_HOVER)
 	{
-		return TRUE;	// Hover adjusts.
+		return true;	// Hover adjusts.
 	}
 	if (m_curLocomotor->getAppearance() == LOCO_WINGS)
 	{
-		return TRUE; // wings adjusts.
+		return true; // wings adjusts.
 	}
 	if (m_curLocomotor->getAppearance() == LOCO_THRUST)
 	{
-		return FALSE; // thrust doesn't adjust.
+		return false; // thrust doesn't adjust.
 	}
 
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -2392,12 +2392,12 @@ Bool AIUpdateInterface::getTreatAsAircraftForLocoDistToGoal() const
 	if (getPathExtraDistance() > PATHFIND_CLOSE_ENOUGH)
 	{
 		// We are following a waypoint or other multiple point path, so use the "easy" success criteria.
-		treatAsAircraft = TRUE;
+		treatAsAircraft = true;
 	}
 	if (m_curLocomotor && m_curLocomotor->getAppearance() == LOCO_HOVER)
 	{
 		// Hovercrafts are very sloppy.  So use aircraft tests for distance to goal.  jba.
-		treatAsAircraft = TRUE;
+		treatAsAircraft = true;
 	}
 	return treatAsAircraft;
 }
@@ -2496,7 +2496,7 @@ void AIUpdateInterface::joinTeam()
 	if (isAiInDeadState())
 		return;
 
-	if (getObject()->isMobile() == FALSE)
+	if (getObject()->isMobile() == false)
 		return;
 
 	chooseLocomotorSet(LOCOMOTORSET_NORMAL);
@@ -2552,15 +2552,15 @@ Bool AIUpdateInterface::isAllowedToRespondToAiCommands(const AICommandParms* par
 	// (unless they are seeking to feed on the brains of the living)
 	// [urrr, need brains]
 	if (getObject()->isEffectivelyDead())
-		return FALSE;
+		return false;
 
 	// We're catching the sleep mood here. AI Units that are asleep actually ignore all commands.
 	// (See the AI Mood matrix for more info)
 	UnsignedInt moodParms = getMoodMatrixValue();
 	if ((moodParms & MM_Controller_AI) && (moodParms & MM_Mood_Sleep) && (parms->m_cmd != AICMD_MOVE_TO_POSITION_EVEN_IF_SLEEPING))
-		return FALSE;
+		return false;
 
-	return TRUE;
+	return true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -2631,7 +2631,7 @@ void AIUpdateInterface::aiDoCommand(const AICommandParms* parms)
 		case AICMD_FOLLOW_PATH:
 		{
 			std::vector<Coord3D> coords = parms->m_coords;
-			privateFollowPath(&coords, parms->m_obj, parms->m_cmdSource, FALSE);
+			privateFollowPath(&coords, parms->m_obj, parms->m_cmdSource, false);
 			break;
 		}
 		case AICMD_FOLLOW_PATH_APPEND:
@@ -2640,7 +2640,7 @@ void AIUpdateInterface::aiDoCommand(const AICommandParms* parms)
 		case AICMD_FOLLOW_EXITPRODUCTION_PATH:
 		{
 			std::vector<Coord3D> coords = parms->m_coords;
-			privateFollowPath(&coords, parms->m_obj, parms->m_cmdSource, TRUE);
+			privateFollowPath(&coords, parms->m_obj, parms->m_cmdSource, true);
 			break;
 		}
 		case AICMD_ATTACK_OBJECT:
@@ -2659,10 +2659,10 @@ void AIUpdateInterface::aiDoCommand(const AICommandParms* parms)
 			privateAttackMoveToPosition(&parms->m_pos, parms->m_intValue, parms->m_cmdSource);
 			break;
 		case AICMD_ATTACKFOLLOW_WAYPOINT_PATH:
-			privateAttackFollowWaypointPath(parms->m_waypoint, parms->m_intValue, FALSE, parms->m_cmdSource);
+			privateAttackFollowWaypointPath(parms->m_waypoint, parms->m_intValue, false, parms->m_cmdSource);
 			break;
 		case AICMD_ATTACKFOLLOW_WAYPOINT_PATH_AS_TEAM:
-			privateAttackFollowWaypointPath(parms->m_waypoint, parms->m_intValue, TRUE, parms->m_cmdSource);
+			privateAttackFollowWaypointPath(parms->m_waypoint, parms->m_intValue, true, parms->m_cmdSource);
 			break;
 		case AICMD_HUNT:
 			privateHunt(parms->m_cmdSource);
@@ -2775,7 +2775,7 @@ void AIUpdateInterface::aiDoCommand(const AICommandParms* parms)
  */
 void AIUpdateInterface::privateMoveToPosition( const Coord3D *pos, CommandSourceType cmdSource )
 {
-	if (getObject()->isMobile() == FALSE)
+	if (getObject()->isMobile() == false)
 		return;
 
 	//Resetting the locomotor here was initially added for scripting purposes. It has been moved
@@ -2787,8 +2787,8 @@ void AIUpdateInterface::privateMoveToPosition( const Coord3D *pos, CommandSource
 	getStateMachine()->clear();
 	setGoalPositionClipped(pos, cmdSource);
 	m_blockedFrames = 0;
-	m_isBlocked = FALSE;
-	m_isBlockedAndStuck = FALSE;
+	m_isBlocked = false;
+	m_isBlockedAndStuck = false;
 	setLastCommandSource( cmdSource );
 	getStateMachine()->setState( AI_MOVE_TO );
 
@@ -2804,7 +2804,7 @@ void AIUpdateInterface::privateMoveToObject( Object *obj, CommandSourceType cmdS
 	if (m_isAiDead)
 		return;
 
-	if (getObject()->isMobile() == FALSE)
+	if (getObject()->isMobile() == false)
 		return;
 
 	//Resetting the locomotor here was initially added for scripting purposes. It has been moved
@@ -2816,8 +2816,8 @@ void AIUpdateInterface::privateMoveToObject( Object *obj, CommandSourceType cmdS
 	getStateMachine()->clear();
 	getStateMachine()->setGoalObject( obj );
 	m_blockedFrames = 0;
-	m_isBlocked = FALSE;
-	m_isBlockedAndStuck = FALSE;
+	m_isBlocked = false;
+	m_isBlockedAndStuck = false;
 	setLastCommandSource( cmdSource );
 	getStateMachine()->setState( AI_MOVE_TO );
 
@@ -2842,8 +2842,8 @@ void AIUpdateInterface::privateFaceObject( Object *obj, CommandSourceType cmdSou
 	getStateMachine()->clear();
 	getStateMachine()->setGoalObject( obj );
 	m_blockedFrames = 0;
-	m_isBlocked = FALSE;
-	m_isBlockedAndStuck = FALSE;
+	m_isBlocked = false;
+	m_isBlockedAndStuck = false;
 	setLastCommandSource( cmdSource );
 	getStateMachine()->setState( AI_FACE_OBJECT );
 }
@@ -2867,8 +2867,8 @@ void AIUpdateInterface::privateFacePosition( const Coord3D *pos, CommandSourceTy
 	getStateMachine()->clear();
 	setGoalPositionClipped(pos, cmdSource);
 	m_blockedFrames = 0;
-	m_isBlocked = FALSE;
-	m_isBlockedAndStuck = FALSE;
+	m_isBlocked = false;
+	m_isBlockedAndStuck = false;
 	setLastCommandSource( cmdSource );
 	getStateMachine()->setState( AI_FACE_POSITION );
 }
@@ -2890,8 +2890,8 @@ void AIUpdateInterface::privateRappelInto( Object *target, const Coord3D& pos, C
 	getStateMachine()->setGoalObject( target );
 	setGoalPositionClipped(&pos, cmdSource);
 	m_blockedFrames = 0;
-	m_isBlocked = FALSE;
-	m_isBlockedAndStuck = FALSE;
+	m_isBlocked = false;
+	m_isBlockedAndStuck = false;
 	setLastCommandSource( cmdSource );
 	getStateMachine()->setState( AI_RAPPEL_INTO );
 }
@@ -2904,7 +2904,7 @@ void AIUpdateInterface::privateRappelInto( Object *target, const Coord3D& pos, C
  */
 void AIUpdateInterface::privateMoveToAndEvacuate( const Coord3D *pos, CommandSourceType cmdSource )
 {
-	if (getObject()->isMobile() == FALSE)
+	if (getObject()->isMobile() == false)
 		return;
 
 	//Resetting the locomotor here was initially added for scripting purposes. It has been moved
@@ -2916,8 +2916,8 @@ void AIUpdateInterface::privateMoveToAndEvacuate( const Coord3D *pos, CommandSou
 	getStateMachine()->clear();
 	setGoalPositionClipped(pos, cmdSource);
 	m_blockedFrames = 0;
-	m_isBlocked = FALSE;
-	m_isBlockedAndStuck = FALSE;
+	m_isBlocked = false;
+	m_isBlockedAndStuck = false;
 	setLastCommandSource( cmdSource );
 
 	m_stateMachine->setState( AI_MOVE_AND_EVACUATE );
@@ -2930,7 +2930,7 @@ void AIUpdateInterface::privateMoveToAndEvacuate( const Coord3D *pos, CommandSou
  */
 void AIUpdateInterface::privateMoveToAndEvacuateAndExit( const Coord3D *pos, CommandSourceType cmdSource )
 {
-	if (getObject()->isMobile() == FALSE)
+	if (getObject()->isMobile() == false)
 		return;
 
 	//Resetting the locomotor here was initially added for scripting purposes. It has been moved
@@ -2942,8 +2942,8 @@ void AIUpdateInterface::privateMoveToAndEvacuateAndExit( const Coord3D *pos, Com
 	getStateMachine()->clear();
 	setGoalPositionClipped(pos, cmdSource);
 	m_blockedFrames = 0;
-	m_isBlocked = FALSE;
-	m_isBlockedAndStuck = FALSE;
+	m_isBlocked = false;
+	m_isBlockedAndStuck = false;
 	setLastCommandSource( cmdSource );
 
 	static NameKeyType key_DeliverPayloadAIUpdate = NAMEKEY("DeliverPayloadAIUpdate");
@@ -3017,16 +3017,16 @@ Bool AIUpdateInterface::isClearingMines() const
 	// of our target.
 
 	if (!getObject()->testStatus(OBJECT_STATUS_IS_ATTACKING))
-		return FALSE;
+		return false;
 
 	const Weapon* weapon = getObject()->getCurrentWeapon();
 	if (!weapon)
-		return FALSE;
+		return false;
 
 	if ((weapon->getAntiMask() & WEAPON_ANTI_MINE) == 0)
-		return FALSE;
+		return false;
 
-	return TRUE;
+	return true;
 }
 
 //----------------------------------------------------------------------------------------
@@ -3035,7 +3035,7 @@ Bool AIUpdateInterface::isClearingMines() const
  */
 void AIUpdateInterface::privateTightenToPosition( const Coord3D *pos, CommandSourceType cmdSource )
 {
-	if (getObject()->isMobile() == FALSE)
+	if (getObject()->isMobile() == false)
 		return;
 	getStateMachine()->clear();
 	getStateMachine()->setGoalObject( nullptr );
@@ -3051,10 +3051,10 @@ Bool AIUpdateInterface::isMovingAwayFrom(Object *obj)	 const
 {
 	ObjectID id = obj->getID();
 	if (m_stateMachine->getTemporaryState() == AI_MOVE_OUT_OF_THE_WAY) {
-		if (m_moveOutOfWay1 == id) return TRUE;
-		if (m_moveOutOfWay2 == id) return TRUE;
+		if (m_moveOutOfWay1 == id) return true;
+		if (m_moveOutOfWay2 == id) return true;
 	}
-	return FALSE;
+	return false;
 }
 //----------------------------------------------------------------------------------------
 /**
@@ -3066,12 +3066,12 @@ Bool AIUpdateInterface::isMoving() const
 		return false;
 	}
 	if (m_locomotorGoalType != NONE) {
-		return TRUE;
+		return true;
 	}
 	if (m_isMoving) {
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 //----------------------------------------------------------------------------------------
@@ -3081,7 +3081,7 @@ Bool AIUpdateInterface::isMoving() const
 void AIUpdateInterface::privateMoveAwayFromUnit( Object *unit, CommandSourceType cmdSource )
 {
 	// the dead don't listen very well
-	if (isAiInDeadState() || (getObject()->isMobile() == FALSE) || !isAllowedToMoveAwayFromUnit())
+	if (isAiInDeadState() || (getObject()->isMobile() == false) || !isAllowedToMoveAwayFromUnit())
 	{
 		return;
 	}
@@ -3121,7 +3121,7 @@ void AIUpdateInterface::privateMoveAwayFromUnit( Object *unit, CommandSourceType
 	if (unitPath == nullptr) return;
 	Path *newPath = TheAI->pathfinder()->getMoveAwayFromPath(getObject(), unit, unitPath, obj2, path2);
 	if (newPath==nullptr && !canPathThroughUnits())	{
-		setCanPathThroughUnits(TRUE);
+		setCanPathThroughUnits(true);
 		newPath = TheAI->pathfinder()->getMoveAwayFromPath(getObject(), unit, unitPath, obj2, path2);
 	}
 
@@ -3145,7 +3145,7 @@ void AIUpdateInterface::privateMoveAwayFromUnit( Object *unit, CommandSourceType
  */
 void AIUpdateInterface::privateFollowWaypointPath( const Waypoint *way, CommandSourceType cmdSource )
 {
-	if (getObject()->isMobile() == FALSE)
+	if (getObject()->isMobile() == false)
 		return;
 
 	//Resetting the locomotor here was initially added for scripting purposes. It has been moved
@@ -3166,7 +3166,7 @@ void AIUpdateInterface::privateFollowWaypointPath( const Waypoint *way, CommandS
  */
 void AIUpdateInterface::privateFollowWaypointPathExact( const Waypoint *way, CommandSourceType cmdSource )
 {
-	if (getObject()->isMobile() == FALSE)
+	if (getObject()->isMobile() == false)
 		return;
 
 	//Resetting the locomotor here was initially added for scripting purposes. It has been moved
@@ -3187,7 +3187,7 @@ void AIUpdateInterface::privateFollowWaypointPathExact( const Waypoint *way, Com
  */
 void AIUpdateInterface::privateFollowWaypointPathAsTeam( const Waypoint *way, CommandSourceType cmdSource )
 {
-	if (getObject()->isMobile() == FALSE)
+	if (getObject()->isMobile() == false)
 		return;
 
 	//Resetting the locomotor here was initially added for scripting purposes. It has been moved
@@ -3208,7 +3208,7 @@ void AIUpdateInterface::privateFollowWaypointPathAsTeam( const Waypoint *way, Co
  */
 void AIUpdateInterface::privateFollowWaypointPathAsTeamExact( const Waypoint *way, CommandSourceType cmdSource )
 {
-	if (getObject()->isMobile() == FALSE)
+	if (getObject()->isMobile() == false)
 		return;
 
 	//Resetting the locomotor here was initially added for scripting purposes. It has been moved
@@ -3258,7 +3258,7 @@ void AIUpdateInterface::privateFollowPathAppend( const Coord3D *pos, CommandSour
  */
 void AIUpdateInterface::privateFollowPath( std::vector<Coord3D>* path, Object *ignoreObject, CommandSourceType cmdSource, Bool exitProduction )
 {
-	if (getObject()->isMobile() == FALSE)
+	if (getObject()->isMobile() == false)
 		return;
 
 	//Resetting the locomotor here was initially added for scripting purposes. It has been moved
@@ -3445,7 +3445,7 @@ void AIUpdateInterface::privateAttackPosition( const Coord3D *pos, Int maxShotsT
  */
 void AIUpdateInterface::privateAttackMoveToPosition( const Coord3D *pos, Int maxShotsToFire, CommandSourceType cmdSource )
 {
-	if (m_isAiDead || getObject()->isMobile() == FALSE)
+	if (m_isAiDead || getObject()->isMobile() == false)
 		return;
 
 	//Resetting the locomotor here was initially added for scripting purposes. It has been moved
@@ -3471,7 +3471,7 @@ void AIUpdateInterface::privateAttackMoveToPosition( const Coord3D *pos, Int max
  */
 void AIUpdateInterface::privateAttackFollowWaypointPath( const Waypoint *way, Int maxShotsToFire, Bool asTeam, CommandSourceType cmdSource )
 {
-	if (m_isAiDead || getObject()->isMobile() == FALSE)
+	if (m_isAiDead || getObject()->isMobile() == false)
 		return;
 
 	//Resetting the locomotor here was initially added for scripting purposes. It has been moved
@@ -3498,7 +3498,7 @@ void AIUpdateInterface::privateAttackFollowWaypointPath( const Waypoint *way, In
  */
 void AIUpdateInterface::privateHunt( CommandSourceType cmdSource )
 {
-	if (getObject()->isMobile() == FALSE)
+	if (getObject()->isMobile() == false)
 		return;
 
 	if (getObject()->isKindOf(KINDOF_PROJECTILE))
@@ -3521,7 +3521,7 @@ void AIUpdateInterface::privateHunt( CommandSourceType cmdSource )
  */
 void AIUpdateInterface::privateAttackArea( const PolygonTrigger *areaToGuard, CommandSourceType cmdSource )
 {
-	if (getObject()->isMobile() == FALSE)
+	if (getObject()->isMobile() == false)
 		return;
 
 	if (getObject()->isKindOf(KINDOF_PROJECTILE))
@@ -3596,7 +3596,7 @@ void AIUpdateInterface::privateGetHealed( Object *healDepot, CommandSourceType c
 {
 
   // sanity, if we can't get healed from here get outta here
-	if( TheActionManager->canGetHealedAt( getObject(), healDepot, cmdSource ) == FALSE )
+	if( TheActionManager->canGetHealedAt( getObject(), healDepot, cmdSource ) == false )
 		return;
 
 	// enter the heal dest for healing
@@ -3612,7 +3612,7 @@ void AIUpdateInterface::privateGetRepaired( Object *repairDepot, CommandSourceTy
 {
 
 	// sanity, if we can't get repaired from here get out of here
-	if( TheActionManager->canGetRepairedAt( getObject(), repairDepot, cmdSource ) == FALSE )
+	if( TheActionManager->canGetRepairedAt( getObject(), repairDepot, cmdSource ) == false )
 		return;
 
 	// dock with the repair depot
@@ -3627,7 +3627,7 @@ void AIUpdateInterface::privateGetRepaired( Object *repairDepot, CommandSourceTy
 void AIUpdateInterface::privateEnter( Object *obj, CommandSourceType cmdSource )
 {
 	Object *me = getObject();
-	if( me->isMobile() == FALSE )
+	if( me->isMobile() == false )
 		return;
 
 	//Resetting the locomotor here was initially added for scripting purposes. It has been moved
@@ -3651,7 +3651,7 @@ void AIUpdateInterface::privateEnter( Object *obj, CommandSourceType cmdSource )
  */
 void AIUpdateInterface::privateDock( Object *obj, CommandSourceType cmdSource )
 {
-	if (getObject()->isMobile() == FALSE)
+	if (getObject()->isMobile() == false)
 		return;
 
 	getStateMachine()->clear();
@@ -3666,7 +3666,7 @@ void AIUpdateInterface::privateCombatDrop( Object *target, const Coord3D& pos, C
 	DEBUG_CRASH(("default implementation, should never be called"));
 	if( getObject()->getContain() )
 	{
-		getObject()->getContain()->removeAllContained(FALSE);
+		getObject()->getContain()->removeAllContained(false);
 	}
 }
 
@@ -3767,7 +3767,7 @@ void AIUpdateInterface::privateGoProne( const DamageInfo *damageInfo, CommandSou
  */
 void AIUpdateInterface::privateWander( const Waypoint *way, CommandSourceType cmdSource )
 {
-	if (getObject()->isMobile() == FALSE)
+	if (getObject()->isMobile() == false)
 		return;
 
 	//Resetting the locomotor here was initially added for scripting purposes. It has been moved
@@ -3790,7 +3790,7 @@ void AIUpdateInterface::privateWander( const Waypoint *way, CommandSourceType cm
  */
 void AIUpdateInterface::privateWanderInPlace( CommandSourceType cmdSource )
 {
-	if (getObject()->isMobile() == FALSE)
+	if (getObject()->isMobile() == false)
 		return;
 
 	//Resetting the locomotor here was initially added for scripting purposes. It has been moved
@@ -3812,7 +3812,7 @@ void AIUpdateInterface::privateWanderInPlace( CommandSourceType cmdSource )
  */
 void AIUpdateInterface::privatePanic( const Waypoint *way, CommandSourceType cmdSource )
 {
-	if (getObject()->isMobile() == FALSE)
+	if (getObject()->isMobile() == false)
 		return;
 
 	//Resetting the locomotor here was initially added for scripting purposes. It has been moved
@@ -3847,7 +3847,7 @@ void AIUpdateInterface::privateBusy( CommandSourceType cmdSource )
  */
 void AIUpdateInterface::privateGuardPosition( const Coord3D *pos, GuardMode guardMode, CommandSourceType cmdSource )
 {
-	if (getObject()->isMobile() == FALSE)
+	if (getObject()->isMobile() == false)
 		return;
 
 	if (getObject()->isKindOf(KINDOF_PROJECTILE))
@@ -3881,7 +3881,7 @@ void AIUpdateInterface::privateGuardPosition( const Coord3D *pos, GuardMode guar
  */
 void AIUpdateInterface::privateGuardTunnelNetwork( GuardMode guardMode, CommandSourceType cmdSource )
 {
-	if (getObject()->isMobile() == FALSE)
+	if (getObject()->isMobile() == false)
 		return;
 
 	if (getObject()->isKindOf(KINDOF_PROJECTILE))
@@ -3904,7 +3904,7 @@ void AIUpdateInterface::privateGuardObject( Object *objectToGuard, GuardMode gua
 	if (!objectToGuard)
 		return;
 
-	if (getObject()->isMobile() == FALSE)
+	if (getObject()->isMobile() == false)
 		return;
 
 	if (getObject()->isKindOf(KINDOF_PROJECTILE))
@@ -3930,7 +3930,7 @@ void AIUpdateInterface::privateGuardObject( Object *objectToGuard, GuardMode gua
  */
 void AIUpdateInterface::privateGuardArea( const PolygonTrigger *areaToGuard, GuardMode guardMode, CommandSourceType cmdSource )
 {
-	if (getObject()->isMobile() == FALSE)
+	if (getObject()->isMobile() == false)
 		return;
 
 	if (getObject()->isKindOf(KINDOF_PROJECTILE))
@@ -3956,7 +3956,7 @@ void AIUpdateInterface::privateGuardArea( const PolygonTrigger *areaToGuard, Gua
 //-------------------------------------------------------------------------------------------------
 void AIUpdateInterface::privateHackInternet( CommandSourceType cmdSource )
 {
-	if (getObject()->isMobile() == FALSE)
+	if (getObject()->isMobile() == false)
 		return;
 
 	getStateMachine()->clear();
@@ -4003,7 +4003,7 @@ void AIUpdateInterface::setCurrentVictim( const Object *victim )
 				AIUpdateInterface* targetAI = target->getAI();
 				if (targetAI)
 				{
-					targetAI->addTargeter(self->getID(), FALSE);
+					targetAI->addTargeter(self->getID(), false);
 				}
 			}
 		}
@@ -4256,7 +4256,7 @@ void AIUpdateInterface::wakeUpAndAttemptToTarget()
 
 	UnsignedInt now = TheGameLogic->getFrame();
 	m_nextMoodCheckTime = now;
-	m_randomlyOffsetMoodCheck = TRUE;
+	m_randomlyOffsetMoodCheck = true;
 }
 
 //----------------------------------------------------------------------------------------------
@@ -4267,7 +4267,7 @@ void AIUpdateInterface::resetNextMoodCheckTime()
 {
 	UnsignedInt now = TheGameLogic->getFrame();
 	m_nextMoodCheckTime = now + TheAI->getAiData()->m_forceIdleFramesCount;
-	m_randomlyOffsetMoodCheck = TRUE;
+	m_randomlyOffsetMoodCheck = true;
 }
 
 //----------------------------------------------------------------------------------------------
@@ -4373,7 +4373,7 @@ Object* AIUpdateInterface::getNextMoodTarget( Bool calledByAI, Bool calledDuring
 		{
 			Int halfRate = checkRate >> 1;
 			m_nextMoodCheckTime = (UnsignedInt)((Int)m_nextMoodCheckTime + GameLogicRandomValue(-halfRate, halfRate));
-			m_randomlyOffsetMoodCheck = FALSE;
+			m_randomlyOffsetMoodCheck = false;
 		}
 	}
 
@@ -5008,7 +5008,7 @@ void AIUpdateInterface::xfer( Xfer *xfer )
 		if (setName.isNotEmpty())
 			m_curLocomotorSet = (LocomotorSetType)INI::scanIndexList(setName.str(), TheLocomotorSetNames);
 
-		m_fixLocoInPostProcess = TRUE;
+		m_fixLocoInPostProcess = true;
 	}
 	else
 	{
@@ -5105,7 +5105,7 @@ void AIUpdateInterface::loadPostProcess()
 
 	if (m_fixLocoInPostProcess && m_curLocomotorSet!=LOCOMOTORSET_INVALID)
 	{
-		m_fixLocoInPostProcess = FALSE;
+		m_fixLocoInPostProcess = false;
 
 		LocomotorSetType lst = m_curLocomotorSet;
 		// Set the current to invalid, because chooseLocomotorSet aborts if it is already set to the desired value.
@@ -5163,9 +5163,9 @@ Bool AIUpdateInterface::hasLocomotorForSurface(LocomotorSurfaceType surfaceType)
 {
 	LocomotorSurfaceTypeMask surfaceMask = (LocomotorSurfaceTypeMask)surfaceType;
 	if (m_locomotorSet.findLocomotor(surfaceMask))
-		return TRUE;
+		return true;
 	else
-		return FALSE;
+		return false;
 }
 
 // ------------------------------------------------------------------------------------------------

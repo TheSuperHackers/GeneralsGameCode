@@ -27,7 +27,7 @@
 #include "GameLogic/TerrainLogic.h"
 
 PathfindLayer::PathfindLayer() : m_blockOfMapCells(nullptr), m_layerCells(nullptr), m_bridge(nullptr),
-m_destroyed(FALSE),
+m_destroyed(false),
 m_height(0),
 m_width(0),
 m_xOrigin(0),

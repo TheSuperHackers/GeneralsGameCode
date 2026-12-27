@@ -51,7 +51,7 @@ DynamicShroudClearingRangeUpdateModuleData::DynamicShroudClearingRangeUpdateModu
 	m_finalVision = 0.0f;
 	m_changeInterval = 0;
 	m_growInterval = 0;
-	m_doSpySatFX = FALSE;
+	m_doSpySatFX = false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -106,7 +106,7 @@ DynamicShroudClearingRangeUpdate::DynamicShroudClearingRangeUpdate( Thing *thing
 //	m_shrinkStartDeadline;
 //	m_doneForeverFrame; //
 
-	m_decalsCreated = FALSE;
+	m_decalsCreated = false;
 	m_nativeClearingRange = 200;// a sensible default
 	m_currentClearingRange = 0;
 
@@ -212,7 +212,7 @@ UpdateSleepTime DynamicShroudClearingRangeUpdate::update()
 	if ( ! m_decalsCreated )
 	{
 		createGridDecals(md->m_gridDecalTemplate, 100, *(me->getPosition()));
-		m_decalsCreated = TRUE;
+		m_decalsCreated = true;
 	}
 	//-----------------------------------------------------
 

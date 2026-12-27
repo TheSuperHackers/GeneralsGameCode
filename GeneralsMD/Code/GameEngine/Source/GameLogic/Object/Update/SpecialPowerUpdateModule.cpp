@@ -66,13 +66,13 @@ Bool SpecialPowerUpdateModule::doesSpecialPowerUpdatePassScienceTest() const
 		if( getObject()->getControllingPlayer()->hasScience( science ) )
 		{
 			//We have the science.
-			return TRUE;
+			return true;
 		}
 		//We don't have the science.
-		return FALSE;
+		return false;
 	}
 	//We don't have this extra check
-	return TRUE;
+	return true;
 }
 
 

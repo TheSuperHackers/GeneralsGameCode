@@ -181,7 +181,7 @@ Bool TransitionWindow::init()
 	if(m_win)
 		m_win->linkTransitionWindow(this);
 
-	return TRUE;
+	return true;
 }
 
 void TransitionWindow::update( Int frame )
@@ -197,7 +197,7 @@ Bool TransitionWindow::isFinished()
 {
 	if(m_transition)
 		return m_transition->isFinished();
-	return TRUE;
+	return true;
 }
 
 void TransitionWindow::reverse( Int totalFrames )
@@ -242,7 +242,7 @@ Int TransitionWindow::getTotalFrames()
 TransitionGroup::TransitionGroup()
 {
 	m_currentFrame = 0.0f;
-	m_fireOnce = FALSE;
+	m_fireOnce = false;
 }
 
 TransitionGroup::~TransitionGroup()
@@ -289,7 +289,7 @@ void TransitionGroup::update()
 	const Int step = (newFrame > prevFrame) ? 1 : -1;
 	for( Int frame = prevFrame + step; frame != newFrame + step; frame += step )
 	{
-		Bool isFinished = TRUE;
+		Bool isFinished = true;
 		TransitionWindowList::iterator it = m_transitionWindowList.begin();
 		while (it != m_transitionWindowList.end())
 		{
@@ -312,12 +312,12 @@ Bool TransitionGroup::isFinished()
 	while (it != m_transitionWindowList.end())
 	{
 		TransitionWindow *tWin = *it;
-		if(tWin->isFinished() == FALSE)
-			return FALSE;
+		if(tWin->isFinished() == false)
+			return false;
 		it++;
 	}
 
-	return TRUE;
+	return true;
 }
 
 void TransitionGroup::reverse()
@@ -348,8 +348,8 @@ void TransitionGroup::reverse()
 Bool TransitionGroup::isReversed()
 {
 	if(m_directionMultiplier < 0)
-		return TRUE;
-	return FALSE;
+		return true;
+	return false;
 }
 
 void TransitionGroup::skip ()
@@ -577,7 +577,7 @@ Bool GameWindowTransitionsHandler::isFinished()
 {
 	if(m_currentGroup)
 		return m_currentGroup->isFinished();
-	return TRUE;
+	return true;
 }
 
 //-----------------------------------------------------------------------------

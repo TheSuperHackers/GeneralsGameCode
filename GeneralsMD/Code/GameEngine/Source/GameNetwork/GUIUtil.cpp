@@ -49,7 +49,7 @@
 
 // -----------------------------------------------------------------------------
 
-static Bool winInitialized = FALSE;
+static Bool winInitialized = false;
 
 void EnableSlotListUpdates( Bool val )
 {
@@ -94,13 +94,13 @@ void EnableAcceptControls(Bool Enabled, GameInfo *myGame, GameWindow *comboPlaye
 		comboTeam[slotNum]->winEnable(Enabled && !isObserver);
 	}
 
-	Bool canChooseStartSpot = FALSE;
+	Bool canChooseStartSpot = false;
 	if (!isObserver)
-		canChooseStartSpot = TRUE;
+		canChooseStartSpot = true;
 	for (Int i=0; i<MAX_SLOTS && !canChooseStartSpot && myGame->amIHost(); ++i)
 	{
 		if (myGame->getConstSlot(i) && myGame->getConstSlot(i)->isAI())
-			canChooseStartSpot = TRUE;
+			canChooseStartSpot = true;
 	}
 
 	if (slotNum == myGame->getLocalSlotNum())
@@ -120,7 +120,7 @@ void EnableAcceptControls(Bool Enabled, GameInfo *myGame, GameWindow *comboPlaye
 			for (Int i=0; i<MAX_SLOTS; ++i)
 			{
 				if (buttonMapStartPosition[i])
-					buttonMapStartPosition[i]->winEnable(FALSE);
+					buttonMapStartPosition[i]->winEnable(false);
 			}
 		}
 	}
@@ -259,9 +259,9 @@ void PopulatePlayerTemplateComboBox(Int comboBox, GameWindow *comboArray[], Game
 		// Prevent players from selecting the disabled Generals for use.
 		// This is also enforced at game loading (GameLogic.cpp and UserPreferences.cpp).
 		// @todo: unlock these when something rad happens
-		Bool disallowLockedGenerals = TRUE;
+		Bool disallowLockedGenerals = true;
 		const GeneralPersona *general = TheChallengeGenerals->getGeneralByTemplateName(fac->getName());
-		Bool startsLocked = general ? !general->isStartingEnabled() : FALSE;
+		Bool startsLocked = general ? !general->isStartingEnabled() : false;
 		if (disallowLockedGenerals && startsLocked)
 			continue;
 
@@ -372,7 +372,7 @@ void UpdateSlotList( GameInfo *myGame, GameWindow *comboPlayer[],
 	//LANGameInfo *myGame = TheLAN->GetMyGame();
 
 	const MapMetaData *mapData = TheMapCache->findMap( myGame->getMap() );
-	Bool willTransfer = TRUE;
+	Bool willTransfer = true;
 	if (mapData)
 	{
 		willTransfer = !mapData->m_isOfficial;
@@ -391,20 +391,20 @@ void UpdateSlotList( GameInfo *myGame, GameWindow *comboPlayer[],
 			// if i'm host, enable the controls for AI
 			if(myGame->amIHost() && slot->isAI())
 			{
-				EnableAcceptControls(TRUE, myGame, comboPlayer, comboColor, comboPlayerTemplate,
+				EnableAcceptControls(true, myGame, comboPlayer, comboColor, comboPlayerTemplate,
 					comboTeam, buttonAccept, buttonStart, buttonMapStartPosition, i);
 			}
 			else if (myGame->getLocalSlotNum() == i)
 			{
 				if(slot->isAccepted() && !myGame->amIHost())
 				{
-					EnableAcceptControls(FALSE, myGame, comboPlayer, comboColor, comboPlayerTemplate,
+					EnableAcceptControls(false, myGame, comboPlayer, comboColor, comboPlayerTemplate,
 						comboTeam, buttonAccept, buttonStart, buttonMapStartPosition);
 				}
 				else
 				{
 					if (slot->hasMap()) {
-						EnableAcceptControls(TRUE, myGame, comboPlayer, comboColor, comboPlayerTemplate,
+						EnableAcceptControls(true, myGame, comboPlayer, comboColor, comboPlayerTemplate,
 							comboTeam, buttonAccept, buttonStart, buttonMapStartPosition);
 					}
 					else
@@ -417,7 +417,7 @@ void UpdateSlotList( GameInfo *myGame, GameWindow *comboPlayer[],
 			}
 			else if(myGame->amIHost())
 			{
-				EnableAcceptControls(FALSE, myGame, comboPlayer, comboColor, comboPlayerTemplate,
+				EnableAcceptControls(false, myGame, comboPlayer, comboColor, comboPlayerTemplate,
 					comboTeam, buttonAccept, buttonStart, buttonMapStartPosition, i);
 			}
 			if(slot->isHuman())
@@ -430,19 +430,19 @@ void UpdateSlotList( GameInfo *myGame, GameWindow *comboPlayer[],
 				}
 				if(i!= 0 && buttonAccept && buttonAccept[i])
 				{
-					buttonAccept[i]->winHide(FALSE);
+					buttonAccept[i]->winHide(false);
 				//Color In the little accepted boxes
 					if(slot->isAccepted())
 					{
 						if(BitIsSet(buttonAccept[i]->winGetStatus(), WIN_STATUS_IMAGE	))
-							buttonAccept[i]->winEnable(TRUE);
+							buttonAccept[i]->winEnable(true);
 						else
 							GadgetButtonSetEnabledColor(buttonAccept[i], acceptTrueColor );
 					}
 					else
 					{
 						if(BitIsSet(buttonAccept[i]->winGetStatus(), WIN_STATUS_IMAGE	))
-							buttonAccept[i]->winEnable(FALSE);
+							buttonAccept[i]->winEnable(false);
 						else
 							GadgetButtonSetEnabledColor(buttonAccept[i], acceptFalseColor );
 					}
@@ -450,9 +450,9 @@ void UpdateSlotList( GameInfo *myGame, GameWindow *comboPlayer[],
 			}
 			else
 			{
-				GadgetComboBoxSetSelectedPos(comboPlayer[i], slot->getState(), TRUE);
+				GadgetComboBoxSetSelectedPos(comboPlayer[i], slot->getState(), true);
         if( buttonAccept &&  buttonAccept[i] )
-				  buttonAccept[i]->winHide(TRUE);
+				  buttonAccept[i]->winHide(true);
 			}
 /*
 			if (myGame->getLocalSlotNum() == i && i!=0)
@@ -463,7 +463,7 @@ void UpdateSlotList( GameInfo *myGame, GameWindow *comboPlayer[],
 			else*/ if (!myGame->amIHost())
 			{
 				if (comboPlayer[i])
-					comboPlayer[i]->winEnable( FALSE );
+					comboPlayer[i]->winEnable( false );
 			}
 			//if( i == myGame->getLocalSlotNum())
       if((comboColor[i] != nullptr) && BitIsSet(comboColor[i]->winGetStatus(), WIN_STATUS_ENABLED))
@@ -476,7 +476,7 @@ void UpdateSlotList( GameInfo *myGame, GameWindow *comboPlayer[],
 					Int color = (Int)(intptr_t)GadgetComboBoxGetItemData(comboColor[i], idx);
 					if (color == slot->getColor())
 					{
-						GadgetComboBoxSetSelectedPos(comboColor[i], idx, TRUE);
+						GadgetComboBoxSetSelectedPos(comboColor[i], idx, true);
 						break;
 					}
 				}
@@ -489,7 +489,7 @@ void UpdateSlotList( GameInfo *myGame, GameWindow *comboPlayer[],
 					Int team = (Int)(intptr_t)GadgetComboBoxGetItemData(comboTeam[i], idx);
 					if (team == slot->getTeamNumber())
 					{
-						GadgetComboBoxSetSelectedPos(comboTeam[i], idx, TRUE);
+						GadgetComboBoxSetSelectedPos(comboTeam[i], idx, true);
 						break;
 					}
 				}
@@ -502,7 +502,7 @@ void UpdateSlotList( GameInfo *myGame, GameWindow *comboPlayer[],
 					Int playerTemplate = (Int)(intptr_t)GadgetComboBoxGetItemData(comboPlayerTemplate[i], idx);
 					if (playerTemplate == slot->getPlayerTemplate())
 					{
-						GadgetComboBoxSetSelectedPos(comboPlayerTemplate[i], idx, TRUE);
+						GadgetComboBoxSetSelectedPos(comboPlayerTemplate[i], idx, true);
 						break;
 					}
 				}

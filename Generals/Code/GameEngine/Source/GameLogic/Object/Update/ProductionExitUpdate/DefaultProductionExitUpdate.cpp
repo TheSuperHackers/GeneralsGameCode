@@ -122,7 +122,7 @@ Bool DefaultProductionExitUpdate::getExitPosition( Coord3D& exitPosition ) const
 {
 	const Object *obj = getObject();
 	if (!obj)
-		return FALSE;
+		return false;
 
 	const Matrix3D *transform = obj->getTransformMatrix();
 
@@ -136,7 +136,7 @@ Bool DefaultProductionExitUpdate::getExitPosition( Coord3D& exitPosition ) const
 	exitPosition.y = loc.Y;
 	exitPosition.z = loc.Z;
 
-	return TRUE;
+	return true;
 
 }
 
@@ -167,7 +167,7 @@ Bool DefaultProductionExitUpdate::getNaturalRallyPoint( Coord3D& rallyPoint, Boo
 	transform->Transform_Vector( *transform, p, &p );
 
 	rallyPoint.x = p.X; rallyPoint.y = p.Y; rallyPoint.z = p.Z;
-	return TRUE;
+	return true;
 }
 
 // ------------------------------------------------------------------------------------------------

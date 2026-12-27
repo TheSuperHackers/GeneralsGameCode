@@ -184,7 +184,7 @@ WaterRenderObjClass::WaterRenderObjClass()
 	m_dy=0;
 	m_indexBuffer=nullptr;
 	m_waterTrackSystem = nullptr;
-	m_doWaterGrid = FALSE;
+	m_doWaterGrid = false;
 	m_meshVertexMaterialClass=nullptr;
 	m_vertexMaterialClass=nullptr;
 	m_alphaClippingTexture=nullptr;
@@ -201,7 +201,7 @@ WaterRenderObjClass::WaterRenderObjClass()
 	m_dwWaveVertexShader=0;
 	m_meshData=nullptr;
 	m_meshDataSize = 0;
-	m_meshInMotion = FALSE;
+	m_meshInMotion = false;
 	m_gridOrigin=Vector2(0,0);
 	m_gridDirectionX=Vector2(1.0f,0.0f);
 	m_gridDirectionY=Vector2(1.0f,0.0f);
@@ -869,7 +869,7 @@ void WaterRenderObjClass::reset()
 		}
 
 		// mesh data is no longer in motion
-		m_meshInMotion = FALSE;
+		m_meshInMotion = false;
 
 	}
 
@@ -930,7 +930,7 @@ void WaterRenderObjClass::update()
 			m_fBumpFrame = 0.0f;
 
 		// for vertex animated water we need to update the vector field
-		if( m_doWaterGrid && m_meshInMotion == TRUE )
+		if( m_doWaterGrid && m_meshInMotion == true )
 		{
 			const Real PREFERRED_HEIGHT_FUDGE = 1.0f;		///< this is close enough to at rest
 			const Real AT_REST_VELOCITY_FUDGE = 1.0f;		///< when we're close enough to at rest height and velocity we will stop
@@ -944,7 +944,7 @@ void WaterRenderObjClass::update()
 			// we will mark the mesh as clean now ... if any of the fields are still in motion
 			// they will continue to mark the mesh as dirty so processing continues next frame
 			//
-			m_meshInMotion = FALSE;
+			m_meshInMotion = false;
 
 			// go through each mesh point and adjust the height according to the velocity
 			for( j = 0, pData = m_meshData; j < (my + 2); j++ )
@@ -986,7 +986,7 @@ void WaterRenderObjClass::update()
 						{
 
 							// there is still motion in the mesh, we need to process next frame
-							m_meshInMotion = TRUE;
+							m_meshInMotion = true;
 
 						}
 
@@ -1302,10 +1302,10 @@ Bool WaterRenderObjClass::getClippedWaterPlane(CameraClass *cam, AABoxClass *box
 		//find axis aligned bounding box around visible polygon
 		if (box)
   			box->Init(&(ClippedPoly0.Verts[0]),final_vcount);
-		return TRUE;
+		return true;
 	}
 
-	return FALSE;	//water plane is not visible
+	return false;	//water plane is not visible
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -2035,7 +2035,7 @@ void WaterRenderObjClass::addVelocity( Real worldX, Real worldY,
 			// the mesh data is now dirty, we need to pass through the velocity field
 			// during an update phase to update the positions
 			//
-			m_meshInMotion = TRUE;
+			m_meshInMotion = true;
 
 		}
 

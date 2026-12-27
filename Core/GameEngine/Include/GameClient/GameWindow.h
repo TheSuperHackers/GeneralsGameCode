@@ -363,10 +363,10 @@ public:
 	/** given a point, return the child window which contains the mouse pointer,
 	if the point is not in a child, the function returns the 'window' parameter
 	back to the caller */
-	GameWindow *winPointInChild( Int x, Int y, Bool ignoreEnableCheck = FALSE, Bool playDisabledSound = FALSE );
+	GameWindow *winPointInChild( Int x, Int y, Bool ignoreEnableCheck = false, Bool playDisabledSound = false );
 	/** finds the child which contains the mouse pointer - regardless of
 	the enabled status of the child */
-	GameWindow *winPointInAnyChild( Int x, Int y, Bool ignoreHidden, Bool ignoreEnableCheck = FALSE );
+	GameWindow *winPointInAnyChild( Int x, Int y, Bool ignoreHidden, Bool ignoreEnableCheck = false );
 
   // get the callbacks for a window -------------------------------------------
 	GameWinInputFunc		winGetInputFunc();

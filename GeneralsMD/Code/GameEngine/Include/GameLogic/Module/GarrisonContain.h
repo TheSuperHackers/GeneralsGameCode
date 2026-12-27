@@ -109,13 +109,13 @@ public:
 
 	virtual Bool isValidContainerFor( const Object* obj, Bool checkCapacity) const override; // Garrison has an extra check forbidding any containment if ReallyDamaged
 	virtual Bool isGarrisonable() const override { return true; }	///< can this unit be Garrisoned? (ick)
-	virtual Bool isBustable() const override { return TRUE; }	///< can this container get busted by a bunkerbuster
+	virtual Bool isBustable() const override { return true; }	///< can this container get busted by a bunkerbuster
 	virtual Bool isImmuneToClearBuildingAttacks() const override { return getGarrisonContainModuleData()->m_immuneToClearBuildingAttacks; }
 	virtual Bool isHealContain() const override { return false; } ///< true when container only contains units while healing (not a transport!)
-	virtual Bool isTunnelContain() const override { return FALSE; }
+	virtual Bool isTunnelContain() const override { return false; }
 	virtual Bool isPassengerAllowedToFire(  ObjectID id = INVALID_ID  ) const override;	///< Hey, can I shoot out of this container?
   virtual Bool isEnclosingContainerFor( const Object *obj ) const override { return getGarrisonContainModuleData()->m_isEnclosingContainer; }
-  virtual Bool isSpecialOverlordStyleContainer() const override {return FALSE;}
+  virtual Bool isSpecialOverlordStyleContainer() const override {return false;}
 
 	virtual void removeAllContained( Bool exposeStealthUnits ) override;	///< remove all contents of this open container
 
@@ -137,7 +137,7 @@ public:
 	*/
 	virtual const Player* getApparentControllingPlayer( const Player* observingPlayer ) const override;
 	virtual void recalcApparentControllingPlayer() override;
-	virtual Bool isDisplayedOnControlBar() const override {return TRUE;}///< Does this container display its contents on the ControlBar?
+	virtual Bool isDisplayedOnControlBar() const override {return true;}///< Does this container display its contents on the ControlBar?
 
   virtual void onDamage( DamageInfo *info ) override;
 

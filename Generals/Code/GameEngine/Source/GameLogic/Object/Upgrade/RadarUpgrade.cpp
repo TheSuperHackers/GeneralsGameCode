@@ -74,7 +74,7 @@ void RadarUpgrade::onDelete()
 	const RadarUpgradeModuleData *md = getRadarUpgradeModuleData();
 
 	// if we haven't been upgraded there is nothing to clean up
-	if( isAlreadyUpgraded() == FALSE )
+	if( isAlreadyUpgraded() == false )
 		return;
 
 	// If we're currently disabled, we shouldn't do anything, because we've already done it.
@@ -87,7 +87,7 @@ void RadarUpgrade::onDelete()
 		player->removeRadar( md->m_isDisableProof );
 
 	// this upgrade module is now "not upgraded"
-	setUpgradeExecuted(FALSE);
+	setUpgradeExecuted(false);
 
 }
 
@@ -98,7 +98,7 @@ void RadarUpgrade::onCapture( Player *oldOwner, Player *newOwner )
 	const RadarUpgradeModuleData *md = getRadarUpgradeModuleData();
 
 	// do nothing if we haven't upgraded yet
-	if( isAlreadyUpgraded() == FALSE )
+	if( isAlreadyUpgraded() == false )
 		return;
 
 	// If we're currently disabled, we shouldn't do anything, because we've already done it.
@@ -110,14 +110,14 @@ void RadarUpgrade::onCapture( Player *oldOwner, Player *newOwner )
 	{
 
 		oldOwner->removeRadar( md->m_isDisableProof );
-		setUpgradeExecuted(FALSE);
+		setUpgradeExecuted(false);
 
 	}
 	if( newOwner )
 	{
 
 		newOwner->addRadar( md->m_isDisableProof );
-		setUpgradeExecuted(TRUE);
+		setUpgradeExecuted(true);
 
 	}
 

@@ -55,11 +55,11 @@ BoneFXUpdateModuleData::BoneFXUpdateModuleData()
 	for (i = 0; i < BODYDAMAGETYPE_COUNT; ++i) {
 		for (j = 0; j < BONE_FX_MAX_BONES; ++j) {
 			m_fxList[i][j].fx = nullptr;
-			m_fxList[i][j].onlyOnce = TRUE;
+			m_fxList[i][j].onlyOnce = true;
 			m_OCL[i][j].ocl = nullptr;
-			m_OCL[i][j].onlyOnce = TRUE;
+			m_OCL[i][j].onlyOnce = true;
 			m_particleSystem[i][j].particleSysTemplate = nullptr;
-			m_particleSystem[i][j].onlyOnce = TRUE;
+			m_particleSystem[i][j].onlyOnce = true;
 		}
 	}
 
@@ -83,10 +83,10 @@ BoneFXUpdate::BoneFXUpdate( Thing *thing, const ModuleData* moduleData ) : Updat
 			m_OCLBonePositions[i][j].zero();
 			m_PSBonePositions[i][j].zero();
 		}
-		m_bonesResolved[i] = FALSE;
+		m_bonesResolved[i] = false;
 	}
 	m_particleSystemIDs.clear();
-	m_active = FALSE;
+	m_active = false;
 
 	m_curBodyState = BODY_PRISTINE;
 }
@@ -289,9 +289,9 @@ UpdateSleepTime BoneFXUpdate::update()
 	const BoneFXUpdateModuleData *d = getBoneFXUpdateModuleData();
 	Int now = TheGameLogic->getFrame();
 
-	if (m_active == FALSE) {
+	if (m_active == false) {
 		initTimes();
-		m_active = TRUE;
+		m_active = true;
 	}
 
 	for (Int i = 0; i < BONE_FX_MAX_BONES; ++i) {
@@ -379,14 +379,14 @@ void BoneFXUpdate::changeBodyDamageState(BodyDamageType oldState, BodyDamageType
 //-------------------------------------------------------------------------------------------------
 void BoneFXUpdate::doFXListAtBone(const FXList *fxList, const Coord3D *bonePosition)
 {
-	if (m_bonesResolved[m_curBodyState] == FALSE) {
+	if (m_bonesResolved[m_curBodyState] == false) {
 		resolveBoneLocations();
 	}
 
 	// if we are restricted by the damage type executing effect, bail out of here
 	const BoneFXUpdateModuleData *d = getBoneFXUpdateModuleData();
 	const DamageInfo *lastDamageInfo = getObject()->getBodyModule()->getLastDamageInfo();
-	if( lastDamageInfo && getDamageTypeFlag( d->m_damageFXTypes, lastDamageInfo->in.m_damageType ) == FALSE )
+	if( lastDamageInfo && getDamageTypeFlag( d->m_damageFXTypes, lastDamageInfo->in.m_damageType ) == false )
 		return;
 
 	// the bonePosition variable will have been made right by the call to
@@ -406,14 +406,14 @@ void BoneFXUpdate::doFXListAtBone(const FXList *fxList, const Coord3D *bonePosit
 //-------------------------------------------------------------------------------------------------
 void BoneFXUpdate::doOCLAtBone(const ObjectCreationList *ocl, const Coord3D *bonePosition)
 {
-	if (m_bonesResolved[m_curBodyState] == FALSE) {
+	if (m_bonesResolved[m_curBodyState] == false) {
 		resolveBoneLocations();
 	}
 
 	// if we are restricted by the damage type executing effect, bail out of here
 	const BoneFXUpdateModuleData *d = getBoneFXUpdateModuleData();
 	const DamageInfo *lastDamageInfo = getObject()->getBodyModule()->getLastDamageInfo();
-	if( lastDamageInfo && getDamageTypeFlag( d->m_damageOCLTypes, lastDamageInfo->in.m_damageType ) == FALSE )
+	if( lastDamageInfo && getDamageTypeFlag( d->m_damageOCLTypes, lastDamageInfo->in.m_damageType ) == false )
 		return;
 
 	// the bonePosition variable will have been made right by the call to
@@ -431,14 +431,14 @@ void BoneFXUpdate::doOCLAtBone(const ObjectCreationList *ocl, const Coord3D *bon
 //-------------------------------------------------------------------------------------------------
 void BoneFXUpdate::doParticleSystemAtBone(const ParticleSystemTemplate *particleSystemTemplate, const Coord3D *bonePosition)
 {
-	if (m_bonesResolved[m_curBodyState] == FALSE) {
+	if (m_bonesResolved[m_curBodyState] == false) {
 		resolveBoneLocations();
 	}
 
 	// if we are restricted by the damage type executing effect, bail out of here
 	const BoneFXUpdateModuleData *d = getBoneFXUpdateModuleData();
 	const DamageInfo *lastDamageInfo = getObject()->getBodyModule()->getLastDamageInfo();
-	if( lastDamageInfo && getDamageTypeFlag( d->m_damageParticleTypes, lastDamageInfo->in.m_damageType ) == FALSE )
+	if( lastDamageInfo && getDamageTypeFlag( d->m_damageParticleTypes, lastDamageInfo->in.m_damageType ) == false )
 		return;
 
 	ParticleSystem *psys = TheParticleSystemManager->createParticleSystem(particleSystemTemplate);
@@ -528,7 +528,7 @@ void BoneFXUpdate::resolveBoneLocations() {
 			drawable->getPristineBonePositions(info->locInfo.boneName.str(), 0, &m_PSBonePositions[m_curBodyState][i], nullptr, 1);
 		}
 	}
-	m_bonesResolved[m_curBodyState] = TRUE;
+	m_bonesResolved[m_curBodyState] = true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -593,7 +593,7 @@ void BoneFXUpdate::xfer( Xfer *xfer )
 	{
 
 		// the list should be empty right now
-		if( m_particleSystemIDs.empty() == FALSE )
+		if( m_particleSystemIDs.empty() == false )
 		{
 
 			DEBUG_CRASH(( "BoneFXUpdate::xfer - m_particleSystemIDs should be empty but is not" ));

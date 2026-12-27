@@ -896,7 +896,7 @@ static Bool validateName( GameWindow *root, GameWindow *exception, char *name )
 
 	// end recursion, note that "" is always a valid name
 	if( root == nullptr || name == nullptr || strlen( name ) == 0 )
-		return TRUE;
+		return true;
 
 	// a name cannot have a colon in it cause we use it for decoration
 	if( strchr( name, ':' ) != nullptr )
@@ -905,7 +905,7 @@ static Bool validateName( GameWindow *root, GameWindow *exception, char *name )
 
 		sprintf( buffer, "Names cannot have any colons (:) in them ... sorry." );
 		MessageBox( TheEditor->getWindowHandle(), buffer, "Illegal Character", MB_OK );
-		return FALSE;
+		return false;
 
 	}
 
@@ -920,7 +920,7 @@ static Bool validateName( GameWindow *root, GameWindow *exception, char *name )
 
 			sprintf( buffer, "Another window already has the name '%s'.  Duplicates are not allowed, sorry.", name );
 			MessageBox( TheEditor->getWindowHandle(), buffer, "Duplicate Name", MB_OK );
-			return FALSE;
+			return false;
 
 		}
 
@@ -930,8 +930,8 @@ static Bool validateName( GameWindow *root, GameWindow *exception, char *name )
 	// check our children
 	GameWindow *child;
 	for( child = root->winGetChild(); child; child = child->winGetNext() )
-		if( validateName( child, exception, name ) == FALSE )
-			return FALSE;
+		if( validateName( child, exception, name ) == false )
+			return false;
 
 	// check the next window in the list
 	return validateName( root->winGetNext(), exception, name );
@@ -1049,15 +1049,15 @@ Bool SaveCommonDialogProperties( HWND dialog, GameWindow *window )
 
 	// sanity
 	if( dialog == nullptr || window == nullptr )
-		return FALSE;
+		return false;
 
 	// get name in the name edit box
 	char name[ MAX_WINDOW_NAME_LEN ];
 	strcpy( name, "" );
 	GetDlgItemText( dialog, EDIT_NAME, name, MAX_WINDOW_NAME_LEN );
 	if( validateName( TheWindowManager->winGetWindowList(),
-										window, name ) == FALSE )
-		return FALSE;
+										window, name ) == false )
+		return false;
 
 	// assign the name to the window
 	WinInstanceData *instData = window->winGetInstanceData();
@@ -1155,9 +1155,9 @@ Bool SaveCommonDialogProperties( HWND dialog, GameWindow *window )
 		saveHeaderSelection( headerCombo, window );
 
 	// contents of the editor have now changed
-	TheEditor->setUnsaved( TRUE );
+	TheEditor->setUnsaved( true );
 
-	return TRUE;
+	return true;
 
 }
 
@@ -1489,7 +1489,7 @@ Bool HandleCommonDialogMessages( HWND hWndDialog, UINT message,
 																 WPARAM wParam, LPARAM lParam,
 																 Int *returnCode )
 {
-	Bool used = FALSE;
+	Bool used = false;
 
 	switch( message )
 	{
@@ -1563,7 +1563,7 @@ Bool HandleCommonDialogMessages( HWND hWndDialog, UINT message,
 
 				// we have taken care of it
 				*returnCode = TRUE;
-				used = TRUE;
+				used = true;
 				break;
 
 			}
@@ -1599,7 +1599,7 @@ Bool HandleCommonDialogMessages( HWND hWndDialog, UINT message,
 						SwitchToState( newState, hWndDialog );
 
 					}
-					used = TRUE;
+					used = true;
 					break;
 
 				}
@@ -1620,7 +1620,7 @@ Bool HandleCommonDialogMessages( HWND hWndDialog, UINT message,
 						InvalidateRect( GetDlgItem( hWndDialog, BUTTON_TEXT_BORDER_COLOR ), nullptr, TRUE );
 
 					}
-					used = TRUE;
+					used = true;
 					break;
 
 				}
@@ -1640,7 +1640,7 @@ Bool HandleCommonDialogMessages( HWND hWndDialog, UINT message,
 
 					}
 
-					used = TRUE;
+					used = true;
 					break;
 
 				}
@@ -1700,7 +1700,7 @@ Bool HandleCommonDialogMessages( HWND hWndDialog, UINT message,
 
 					}
 
-					used = TRUE;
+					used = true;
 					break;
 
 				}

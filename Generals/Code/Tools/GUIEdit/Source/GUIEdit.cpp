@@ -218,7 +218,7 @@ void GUIEdit::setUnsaved( Bool unsaved )
 		filename = m_saveFilename;
 
 //	if( m_unsaved == FALSE && unsaved == TRUE )
-	if( unsaved == TRUE )
+	if( unsaved == true )
 	{
 		char title[ 256 ];
 
@@ -283,11 +283,11 @@ Bool GUIEdit::validateParentForCreate( GameWindow *parent )
 		MessageBox( getWindowHandle(),
 								"You cannot make a new window as a child to a GUI Gadget Control",
 								"Illegal Parent", MB_OK );
-		return FALSE;
+		return false;
 
 	}
 
-	return TRUE;  // ok
+	return true;  // ok
 
 }
 
@@ -393,7 +393,7 @@ GUIEdit::GUIEdit()
 	m_statusBarHWnd = nullptr;
 	m_toolbarHWnd = nullptr;
 
-	m_unsaved = FALSE;
+	m_unsaved = false;
 	m_mode = MODE_UNDEFINED;
 	strcpy( m_savePathAndFilename, "" );
 	strcpy( m_saveFilename, "" );
@@ -401,15 +401,15 @@ GUIEdit::GUIEdit()
 	m_selectList = nullptr;
 	m_propertyTarget = nullptr;
 
-	m_gridVisible = TRUE;
-	m_snapToGrid = TRUE;
+	m_gridVisible = true;
+	m_snapToGrid = true;
 	m_gridResolution		= 8;
 	m_gridColor.red			= 112;
 	m_gridColor.green		= 112;
 	m_gridColor.blue		= 112;
 	m_gridColor.alpha		= 64;
-	m_showHiddenOutlines = TRUE;
-	m_showSeeThruOutlines = TRUE;
+	m_showHiddenOutlines = true;
+	m_showSeeThruOutlines = true;
 
 	m_layoutInitString = GUIEDIT_NONE_STRING;
 	m_layoutUpdateString = GUIEDIT_NONE_STRING;
@@ -725,7 +725,7 @@ Bool GUIEdit::writeConfigFile( const char *filename )
 
 		DEBUG_LOG(( "writeConfigFile: Unable to open file '%s'", filename ));
 		assert( 0 );
-		return FALSE;
+		return false;
 
 	}
 
@@ -762,7 +762,7 @@ Bool GUIEdit::writeConfigFile( const char *filename )
 	// close the file
 	fclose( fp );
 
-	return TRUE;
+	return true;
 
 }
 
@@ -776,13 +776,13 @@ Bool GUIEdit::readConfigFile( const char *filename )
 	// open the file
 	fp = fopen( filename, "r" );
 	if( fp == nullptr )
-		return TRUE;
+		return true;
 
 	// version
 	Int version;
 	fscanf( fp, "GUIEdit Config file version '%d'\n", &version );
 	if( version != GUIEDIT_CONFIG_VERSION )
-		return FALSE;  // version has changed, use defaults again
+		return false;  // version has changed, use defaults again
 
 	// edit window background color
 	RGBColorReal backColor;
@@ -827,7 +827,7 @@ Bool GUIEdit::readConfigFile( const char *filename )
 	// close the file
 	fclose( fp );
 
-	return TRUE;
+	return true;
 
 }
 
@@ -1127,7 +1127,7 @@ static GameWindow *pointInChild( Int x, Int y , GameWindow *win)
 		child->winGetSize(&tempX,&tempY);
 		if( x >= origin.x && x <= origin.x + tempX &&
 				y >= origin.y && y <= origin.y + tempY &&
-				BitIsSet( child->winGetStatus(), WIN_STATUS_HIDDEN ) == FALSE)
+				BitIsSet( child->winGetStatus(), WIN_STATUS_HIDDEN ) == false)
 			return child->winPointInChild( x, y );
 
 	}
@@ -1170,7 +1170,7 @@ static GameWindow *pointInAnyChild( Int x, Int y, Bool ignoreHidden, GameWindow 
 				y >= origin.y && y <= origin.y + tempY )
 		{
 
-			if( !(ignoreHidden == TRUE &&	BitIsSet( child->winGetStatus(), WIN_STATUS_HIDDEN )) )
+			if( !(ignoreHidden == true &&	BitIsSet( child->winGetStatus(), WIN_STATUS_HIDDEN )) )
 				return pointInChild( x, y , child);
 
 		}
@@ -1203,7 +1203,7 @@ GameWindow *GUIEdit::getWindowAtPos( Int x, Int y )
 				y >= region.lo.y && y <= region.hi.y )
 		{
 
-			pick = pointInAnyChild( x, y, FALSE, window );
+			pick = pointInAnyChild( x, y, false, window );
 			break;  // exit for
 
 		}
@@ -1406,7 +1406,7 @@ void GUIEdit::deleteWindow( GameWindow *window )
 	TheWindowManager->winDestroy( window );
 
 	// we've changed contents
-	setUnsaved( TRUE );
+	setUnsaved( true );
 
 }
 
@@ -1507,7 +1507,7 @@ GameWindow *GUIEdit::newUserWindow( GameWindow *parent, Int x, Int y,
 	GameWindow *window;
 
 	// validate the parent to disallow illegal relationships
-	if( validateParentForCreate( parent ) == FALSE )
+	if( validateParentForCreate( parent ) == false )
 		return nullptr;
 
 	//
@@ -1546,7 +1546,7 @@ GameWindow *GUIEdit::newUserWindow( GameWindow *parent, Int x, Int y,
 	window->winSetHiliteBorderColor( 0, info->borderColor );
 
 	// contents have changed
-	setUnsaved( TRUE );
+	setUnsaved( true );
 
 	// notify the editor of the new window
 	notifyNewWindow( window );
@@ -1566,7 +1566,7 @@ GameWindow *GUIEdit::newPushButton( GameWindow *parent,
 	UnsignedInt status = WIN_STATUS_ENABLED | WIN_STATUS_IMAGE;
 
 	// validate the parent to disallow illegal relationships
-	if( validateParentForCreate( parent ) == FALSE )
+	if( validateParentForCreate( parent ) == false )
 		return nullptr;
 
 	// keep the button inside a parent if present
@@ -1583,7 +1583,7 @@ GameWindow *GUIEdit::newPushButton( GameWindow *parent,
 																									 width, height,
 																									 &instData,
 																									 nullptr,
-																									 TRUE );
+																									 true );
 
 
 	// set default colors based on the default scheme
@@ -1638,7 +1638,7 @@ GameWindow *GUIEdit::newPushButton( GameWindow *parent,
 	}
 
 	// contents have changed
-	setUnsaved( TRUE );
+	setUnsaved( true );
 
 	// notify the editor of the new window
 	notifyNewWindow( window );
@@ -1658,7 +1658,7 @@ GameWindow *GUIEdit::newCheckBox( GameWindow *parent,
 	UnsignedInt status = WIN_STATUS_ENABLED | WIN_STATUS_IMAGE;
 
 	// validate the parent to disallow illegal relationships
-	if( validateParentForCreate( parent ) == FALSE )
+	if( validateParentForCreate( parent ) == false )
 		return nullptr;
 
 	// keep inside a parent if present
@@ -1677,7 +1677,7 @@ GameWindow *GUIEdit::newCheckBox( GameWindow *parent,
 																								 width, height,
 																								 &instData,
 																								 nullptr,
-																								 TRUE );
+																								 true );
 
 	// set default colors based on the default scheme
 	if( window )
@@ -1743,7 +1743,7 @@ GameWindow *GUIEdit::newCheckBox( GameWindow *parent,
 	}
 
 	// contents have changed
-	setUnsaved( TRUE );
+	setUnsaved( true );
 
 	// notify the editor of the new window
 	notifyNewWindow( window );
@@ -1764,7 +1764,7 @@ GameWindow *GUIEdit::newRadioButton( GameWindow *parent,
 	UnsignedInt status = WIN_STATUS_ENABLED | WIN_STATUS_IMAGE;
 
 	// validate the parent to disallow illegal relationships
-	if( validateParentForCreate( parent ) == FALSE )
+	if( validateParentForCreate( parent ) == false )
 		return nullptr;
 
 	// keep inside a parent if present
@@ -1785,7 +1785,7 @@ GameWindow *GUIEdit::newRadioButton( GameWindow *parent,
 																									  &instData,
 																										&radioData,
 																									  nullptr,
-																									  TRUE );
+																									  true );
 
 	// set default colors based on the default scheme
 	if( window )
@@ -1851,7 +1851,7 @@ GameWindow *GUIEdit::newRadioButton( GameWindow *parent,
 	}
 
 	// contents have changed
-	setUnsaved( TRUE );
+	setUnsaved( true );
 
 	// notify the editor of the new window
 	notifyNewWindow( window );
@@ -1872,7 +1872,7 @@ GameWindow *GUIEdit::newTabControl( GameWindow *parent,
 	UnsignedInt status = WIN_STATUS_ENABLED;
 
 	// validate the parent to disallow illegal relationships
-	if( validateParentForCreate( parent ) == FALSE )
+	if( validateParentForCreate( parent ) == false )
 		return nullptr;
 
 	// keep inside a parent if present
@@ -1899,7 +1899,7 @@ GameWindow *GUIEdit::newTabControl( GameWindow *parent,
 																									  &instData,
 																										&tabControlData,
 																									  nullptr,
-																									  TRUE );
+																									  true );
 
 	// set default colors based on the default scheme
 	if( window )
@@ -2049,7 +2049,7 @@ GameWindow *GUIEdit::newTabControl( GameWindow *parent,
 	}
 
 	// contents have changed
-	setUnsaved( TRUE );
+	setUnsaved( true );
 
 	// notify the editor of the new window
 	notifyNewWindow( window );
@@ -2070,7 +2070,7 @@ GameWindow *GUIEdit::newHorizontalSlider( GameWindow *parent,
 	UnsignedInt status = WIN_STATUS_ENABLED | WIN_STATUS_IMAGE;
 
 	// validate the parent to disallow illegal relationships
-	if( validateParentForCreate( parent ) == FALSE )
+	if( validateParentForCreate( parent ) == false )
 		return nullptr;
 
 	// keep inside a parent if present
@@ -2097,7 +2097,7 @@ GameWindow *GUIEdit::newHorizontalSlider( GameWindow *parent,
 																							 &instData,
 																							 &sliderData,
 																							 nullptr,
-																							 TRUE );
+																							 true );
 
 	// set default colors based on the default scheme
 	if( window )
@@ -2170,7 +2170,7 @@ GameWindow *GUIEdit::newHorizontalSlider( GameWindow *parent,
 	}
 
 	// contents have changed
-	setUnsaved( TRUE );
+	setUnsaved( true );
 
 	// notify the editor of the new window
 	notifyNewWindow( window );
@@ -2191,7 +2191,7 @@ GameWindow *GUIEdit::newVerticalSlider( GameWindow *parent,
 	UnsignedInt status = WIN_STATUS_ENABLED | WIN_STATUS_IMAGE;
 
 	// validate the parent to disallow illegal relationships
-	if( validateParentForCreate( parent ) == FALSE )
+	if( validateParentForCreate( parent ) == false )
 		return nullptr;
 
 	// keep inside a parent if present
@@ -2218,7 +2218,7 @@ GameWindow *GUIEdit::newVerticalSlider( GameWindow *parent,
 																							 &instData,
 																							 &sliderData,
 																							 nullptr,
-																							 TRUE );
+																							 true );
 
 	// set default colors based on the default scheme
 	if( window )
@@ -2291,7 +2291,7 @@ GameWindow *GUIEdit::newVerticalSlider( GameWindow *parent,
 	}
 
 	// contents have changed
-	setUnsaved( TRUE );
+	setUnsaved( true );
 
 	// notify the editor of the new window
 	notifyNewWindow( window );
@@ -2312,7 +2312,7 @@ GameWindow *GUIEdit::newProgressBar( GameWindow *parent,
 	UnsignedInt status = WIN_STATUS_ENABLED | WIN_STATUS_IMAGE;
 
 	// validate the parent to disallow illegal relationships
-	if( validateParentForCreate( parent ) == FALSE )
+	if( validateParentForCreate( parent ) == false )
 		return nullptr;
 
 	// keep inside a parent if present
@@ -2330,7 +2330,7 @@ GameWindow *GUIEdit::newProgressBar( GameWindow *parent,
 																									  width, height,
 																									  &instData,
 																									  nullptr,
-																									  TRUE );
+																									  true );
 
 	// set default colors based on the default scheme
 	if( window )
@@ -2426,7 +2426,7 @@ GameWindow *GUIEdit::newProgressBar( GameWindow *parent,
 	}
 
 	// contents have changed
-	setUnsaved( TRUE );
+	setUnsaved( true );
 
 	// notify the editor of the new window
 	notifyNewWindow( window );
@@ -2447,7 +2447,7 @@ GameWindow *GUIEdit::newComboBox( GameWindow *parent,
 	UnsignedInt status = WIN_STATUS_ENABLED | WIN_STATUS_IMAGE;
 
 	// validate the parent to disallow illegal relationships
-	if( validateParentForCreate( parent ) == FALSE )
+	if( validateParentForCreate( parent ) == false )
 		return nullptr;
 
 	// keep inside a parent if present
@@ -2470,25 +2470,25 @@ GameWindow *GUIEdit::newComboBox( GameWindow *parent,
 
 
 	//initialize combo box data
-	comboData->isEditable = TRUE;
+	comboData->isEditable = true;
 	comboData->maxChars = 16;
 	comboData->maxDisplay = 5;
 	comboData->entryCount = 0;
-	comboData->dontHide = FALSE;
-	comboData->asciiOnly = FALSE;
-	comboData->lettersAndNumbersOnly = FALSE;
+	comboData->dontHide = false;
+	comboData->asciiOnly = false;
+	comboData->lettersAndNumbersOnly = false;
 
 	//initialize entry data
 	comboData->entryData->maxTextLen = 16;
-	comboData->entryData->alphaNumericalOnly = FALSE;
-	comboData->entryData->aSCIIOnly = FALSE;
-	comboData->entryData->numericalOnly = FALSE;
+	comboData->entryData->alphaNumericalOnly = false;
+	comboData->entryData->aSCIIOnly = false;
+	comboData->entryData->numericalOnly = false;
 
 
 	//initialize listbox data
 	comboData->listboxData->listLength = 10;
 	comboData->listboxData->autoScroll = 0;
-	comboData->listboxData->scrollIfAtEnd = FALSE;
+	comboData->listboxData->scrollIfAtEnd = false;
 	comboData->listboxData->autoPurge = 0;
 	comboData->listboxData->scrollBar = 1;
 	comboData->listboxData->multiSelect = 0;
@@ -2505,7 +2505,7 @@ GameWindow *GUIEdit::newComboBox( GameWindow *parent,
 																							  &instData,
 																							  comboData,
 																								nullptr,
-																								TRUE );
+																								true );
 
 	// set default colors based on the default scheme
 
@@ -2840,7 +2840,7 @@ GameWindow *GUIEdit::newComboBox( GameWindow *parent,
 	}
 
 	// contents have changed
-	setUnsaved( TRUE );
+	setUnsaved( true );
 
 	// notify the editor of the new window
 	notifyNewWindow( window );
@@ -2862,7 +2862,7 @@ GameWindow *GUIEdit::newListbox( GameWindow *parent,
 	UnsignedInt status = WIN_STATUS_ENABLED | WIN_STATUS_IMAGE;
 
 	// validate the parent to disallow illegal relationships
-	if( validateParentForCreate( parent ) == FALSE )
+	if( validateParentForCreate( parent ) == false )
 		return nullptr;
 
 	// keep inside a parent if present
@@ -2878,7 +2878,7 @@ GameWindow *GUIEdit::newListbox( GameWindow *parent,
 	memset( &listData, 0, sizeof( listData ) );
 	listData.listLength = 10;
 	listData.autoScroll = 0;
-	listData.scrollIfAtEnd = FALSE;
+	listData.scrollIfAtEnd = false;
 	listData.autoPurge = 0;
 	listData.scrollBar = 1;
 	listData.multiSelect = 0;
@@ -2895,7 +2895,7 @@ GameWindow *GUIEdit::newListbox( GameWindow *parent,
 																							  &instData,
 																							  &listData,
 																								nullptr,
-																								TRUE );
+																								true );
 
 	// set default colors based on the default scheme
 	if( window )
@@ -3104,7 +3104,7 @@ GameWindow *GUIEdit::newListbox( GameWindow *parent,
 	}
 
 	// contents have changed
-	setUnsaved( TRUE );
+	setUnsaved( true );
 
 	// notify the editor of the new window
 	notifyNewWindow( window );
@@ -3125,7 +3125,7 @@ GameWindow *GUIEdit::newTextEntry( GameWindow *parent,
 	UnsignedInt status = WIN_STATUS_ENABLED | WIN_STATUS_IMAGE;
 
 	// validate the parent to disallow illegal relationships
-	if( validateParentForCreate( parent ) == FALSE )
+	if( validateParentForCreate( parent ) == false )
 		return nullptr;
 
 	// keep inside a parent if present
@@ -3150,7 +3150,7 @@ GameWindow *GUIEdit::newTextEntry( GameWindow *parent,
 																									&instData,
 																									&entryData,
 																									nullptr,
-																									TRUE );
+																									true );
 
 	// set default colors based on the default scheme
 	if( window )
@@ -3210,7 +3210,7 @@ GameWindow *GUIEdit::newTextEntry( GameWindow *parent,
 	}
 
 	// contents have changed
-	setUnsaved( TRUE );
+	setUnsaved( true );
 
 	// notify the editor of the new window
 	notifyNewWindow( window );
@@ -3231,7 +3231,7 @@ GameWindow *GUIEdit::newStaticText( GameWindow *parent,
 	UnsignedInt status = WIN_STATUS_ENABLED | WIN_STATUS_IMAGE;
 
 	// validate the parent to disallow illegal relationships
-	if( validateParentForCreate( parent ) == FALSE )
+	if( validateParentForCreate( parent ) == false )
 		return nullptr;
 
 	// keep inside a parent if present
@@ -3246,7 +3246,7 @@ GameWindow *GUIEdit::newStaticText( GameWindow *parent,
 	// initialize listbox data
 	TextData textData;
 	memset( &textData, 0, sizeof( textData ) );
-	textData.centered = TRUE;
+	textData.centered = true;
 
 	// make control
 	window = TheWindowManager->gogoGadgetStaticText( parent,
@@ -3256,7 +3256,7 @@ GameWindow *GUIEdit::newStaticText( GameWindow *parent,
 																									 &instData,
 																									 &textData,
 																									 nullptr,
-																									 TRUE );
+																									 true );
 
 	// set default colors based on the default scheme
 	if( window )
@@ -3298,7 +3298,7 @@ GameWindow *GUIEdit::newStaticText( GameWindow *parent,
 	}
 
 	// contents have changed
-	setUnsaved( TRUE );
+	setUnsaved( true );
 
 	// notify the editor of the new window
 	notifyNewWindow( window );
@@ -3388,14 +3388,14 @@ Bool GUIEdit::newLayout()
 	deleteAllWindows();
 
 	// we are now fresh and new, like when everything was green and good
-	setUnsaved( FALSE );
+	setUnsaved( false );
 
 	// remove layout entries
 	m_layoutInitString = GUIEDIT_NONE_STRING;
 	m_layoutUpdateString = GUIEDIT_NONE_STRING;
 	m_layoutShutdownString = GUIEDIT_NONE_STRING;
 
-	return TRUE;
+	return true;
 
 }
 
@@ -3416,7 +3416,7 @@ Bool GUIEdit::menuExit()
 		result = MessageBox( m_appHWnd, "Save file before quitting?",
 												 "Save?", MB_YESNOCANCEL );
 		if( result == IDCANCEL )
-			return TRUE;  // no error
+			return true;  // no error
 		else if( result == IDYES )
 		{
 			Bool success;
@@ -3428,7 +3428,7 @@ Bool GUIEdit::menuExit()
 			// if we were unable to save file ask them if it's still OK to
 			// quit and lose the data
 			//
-			if( success == FALSE )
+			if( success == false )
 				MessageBox( m_appHWnd,
 										"File not saved.  If you continue to exit all data will be LOST!",
 										"File Not Saved", MB_OK );
@@ -3442,7 +3442,7 @@ Bool GUIEdit::menuExit()
 	if( result == IDYES )
 		DestroyWindow( m_appHWnd );
 
-	return TRUE;
+	return true;
 
 }
 
@@ -3456,7 +3456,7 @@ Bool GUIEdit::menuNew()
 	// if the current data is unsaved ask the user if they want to save
 	// before proceeding with a new layout
 	//
-	if( m_unsaved == TRUE )
+	if( m_unsaved == true )
 	{
 		Int result;
 
@@ -3465,7 +3465,7 @@ Bool GUIEdit::menuNew()
 												 "Save?",
 												 MB_YESNOCANCEL );
 		if( result == IDCANCEL )
-			return TRUE;  // no error
+			return true;  // no error
 		else if( result == IDYES )
 		{
 			Bool success;
@@ -3474,7 +3474,7 @@ Bool GUIEdit::menuNew()
 			success = menuSave();
 
 			// save failed, ask to proceed anyway with new layout
-			if( success == FALSE )
+			if( success == false )
 			{
 
 				result = MessageBox( m_appHWnd,
@@ -3482,7 +3482,7 @@ Bool GUIEdit::menuNew()
 														 "File Not Saved",
 														 MB_YESNO );
 				if( result == IDNO )
-					return TRUE;  // they chose to proceed anyway, no error
+					return true;  // they chose to proceed anyway, no error
 
 			}
 
@@ -3496,7 +3496,7 @@ Bool GUIEdit::menuNew()
 
 	newLayout();
 
-	return TRUE;
+	return true;
 
 }
 
@@ -3554,7 +3554,7 @@ void GUIEdit::revertDefaultCallbacks( GameWindow *root )
 		return;
 
 	// if this is a user window, set the default callbacks
-	if( windowIsGadget( root ) == FALSE )
+	if( windowIsGadget( root ) == false )
 	{
 
 		root->winSetSystemFunc( TheWindowManager->getDefaultSystem() );
@@ -3583,7 +3583,7 @@ Bool GUIEdit::menuOpen()
 	// if the current data is unsaved ask the user if they want to save
 	// before proceeding with a new layout
 	//
-	if( m_unsaved == TRUE )
+	if( m_unsaved == true )
 	{
 		Int result;
 
@@ -3592,7 +3592,7 @@ Bool GUIEdit::menuOpen()
 												 "Save?",
 												 MB_YESNOCANCEL );
 		if( result == IDCANCEL )
-			return TRUE;  // no error
+			return true;  // no error
 		else if( result == IDYES )
 		{
 			Bool success;
@@ -3601,7 +3601,7 @@ Bool GUIEdit::menuOpen()
 			success = menuSave();
 
 			// save failed, ask to proceed anyway with new layout
-			if( success == FALSE )
+			if( success == false )
 			{
 
 				result = MessageBox( m_appHWnd,
@@ -3609,7 +3609,7 @@ Bool GUIEdit::menuOpen()
 														 "File Not Saved",
 														 MB_YESNO );
 				if( result == IDNO )
-					return TRUE;  // they chose to proceed anyway, no error
+					return true;  // they chose to proceed anyway, no error
 
 			}
 
@@ -3622,7 +3622,7 @@ Bool GUIEdit::menuOpen()
 
 	// if no filename came back they cancelled this operation
 	if( filePath == nullptr )
-		return FALSE;  // file not opened
+		return false;  // file not opened
 
 	//
 	// OK, given the full path to the file, save that full path and
@@ -3668,7 +3668,7 @@ Bool GUIEdit::menuOpen()
 	/** @todo should probably make the window manager interface for
 	this a little nicer to tell us success and whatnot */
 
-	return TRUE;
+	return true;
 
 }
 
@@ -3685,11 +3685,11 @@ Bool GUIEdit::menuSave()
 
 	// save all our data to the specified filename
 	success = saveData( m_savePathAndFilename, m_saveFilename );
-	if( success == TRUE )
+	if( success == true )
 	{
 
 		// our contents are now considered "unchanged"
-		setUnsaved( FALSE );
+		setUnsaved( false );
 
 	}
 	else
@@ -3716,18 +3716,18 @@ Bool GUIEdit::menuSaveAs()
 
 	// if no filename came back they cancelled this operation
 	if( filePath == nullptr )
-		return FALSE;  // save not done
+		return false;  // save not done
 
 	// OK, save the filename we're going to use
 	setSaveFile( filePath );
 
 	// save all our data to the specified filename
 	success = saveData( m_savePathAndFilename, m_saveFilename );
-	if( success == TRUE )
+	if( success == true )
 	{
 
 		// our contents are now considered "unchanged"
-		setUnsaved( FALSE );
+		setUnsaved( false );
 
 	}
 	else
@@ -3755,7 +3755,7 @@ Bool GUIEdit::menuCopy()
 
 		MessageBox( m_appHWnd, "You must have windows selected before you can copy them.",
 								"No Windows Selected", MB_OK );
-		return TRUE;
+		return true;
 
 	}
 
@@ -3765,7 +3765,7 @@ Bool GUIEdit::menuCopy()
 	//
 	TheGUIEditWindowManager->copySelectedToClipboard();
 
-	return TRUE;
+	return true;
 
 }
 
@@ -3776,7 +3776,7 @@ Bool GUIEdit::menuPaste()
 {
 
 	TheGUIEditWindowManager->pasteClipboard();
-	return TRUE;
+	return true;
 
 }
 
@@ -3794,7 +3794,7 @@ Bool GUIEdit::menuCut()
 
 		MessageBox( m_appHWnd, "You must have windows selected before you can cut.",
 								"No Windows Selected", MB_OK );
-		return TRUE;
+		return true;
 
 	}
 
@@ -3804,7 +3804,7 @@ Bool GUIEdit::menuCut()
 	//
 	TheGUIEditWindowManager->cutSelectedToClipboard();
 
-	return TRUE;
+	return true;
 
 }
 
@@ -3821,14 +3821,14 @@ Bool GUIEdit::isWindowSelected( GameWindow *window )
 
 	// sanity
 	if( window == nullptr )
-		return FALSE;
+		return false;
 
 	// find entry
 	entry = findSelectionEntry( window );
 	if( entry )
-		return TRUE;
+		return true;
 	else
-		return FALSE;
+		return false;
 
 }
 
@@ -3844,7 +3844,7 @@ void GUIEdit::selectWindow( GameWindow *window )
 		return;
 
 	// do not add to list if already on it
-	if( isWindowSelected( window ) == TRUE )
+	if( isWindowSelected( window ) == true )
 		return;
 
 	// allocate new entry and add to list
@@ -3960,7 +3960,7 @@ void GUIEdit::notifyNewWindow( GameWindow *window )
 	// do NOT notify for the children of gadget controls since those are
 	// an "atomic" unit, (except for the Tab Control, which has window children)
 	//
-	if( (windowIsGadget( window ) == FALSE)  ||  (window->winGetStyle() & GWS_TAB_CONTROL) )
+	if( (windowIsGadget( window ) == false)  ||  (window->winGetStyle() & GWS_TAB_CONTROL) )
 	{
 		GameWindow *child;
 
@@ -4499,7 +4499,7 @@ void GUIEdit::moveWindowTo( GameWindow *window, Int x, Int y )
 	window->winSetPosition( x, y );
 
 	// we've now made a change
-	setUnsaved( TRUE );
+	setUnsaved( true );
 
 }
 
@@ -4511,7 +4511,7 @@ Bool GUIEdit::windowIsGadget( GameWindow *window )
 
 	// sanity
 	if( window == nullptr )
-		return FALSE;
+		return false;
 
 	return BitIsSet( window->winGetStyle(), GWS_GADGET_WINDOW );
 
@@ -4576,7 +4576,7 @@ Bool GUIEdit::isNameDuplicate( GameWindow *root, GameWindow *ignore, AsciiString
 
 	// end of recursion, sanity for name, and empty name ("") is always OK
 	if( root == nullptr || name.isEmpty() )
-		return FALSE;  // name is a-ok! :)
+		return false;  // name is a-ok! :)
 
 	// get instance data
 	instData = root->winGetInstanceData();
@@ -4584,12 +4584,12 @@ Bool GUIEdit::isNameDuplicate( GameWindow *root, GameWindow *ignore, AsciiString
 	// compare name
 	if( root != ignore )
 		if( instData->m_decoratedNameString == name )
-			return TRUE;  // no need to search anymore
+			return true;  // no need to search anymore
 
 	//You only call this on the first child since the call right after it will handle siblings (depth first)
 	GameWindow *child = root->winGetChild();
-	if( isNameDuplicate( child, ignore, name ) == TRUE )
-		return TRUE; //duplicate was found
+	if( isNameDuplicate( child, ignore, name ) == true )
+		return true; //duplicate was found
 
 	// check the next window in the list
 	return isNameDuplicate( root->winGetNext(), ignore, name );
@@ -4609,13 +4609,13 @@ void GUIEdit::loadGUIEditFontLibrary( FontLibrary *library )
 
 	AsciiString fixedSys("FixedSys");
 	AsciiString times("Times New Roman");
-	library->getFont( fixedSys, 12, FALSE );
-	library->getFont( times, 14, FALSE );
-	library->getFont( times, 14, TRUE );
-	library->getFont( times, 12, FALSE );
-	library->getFont( times, 12, TRUE );
-	library->getFont( times, 10, FALSE );
-	library->getFont( times, 10, TRUE );
+	library->getFont( fixedSys, 12, false );
+	library->getFont( times, 14, false );
+	library->getFont( times, 14, true );
+	library->getFont( times, 12, false );
+	library->getFont( times, 12, true );
+	library->getFont( times, 10, false );
+	library->getFont( times, 10, true );
 
 }
 

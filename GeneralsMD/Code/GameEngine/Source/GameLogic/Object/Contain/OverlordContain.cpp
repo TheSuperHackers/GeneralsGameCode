@@ -54,7 +54,7 @@
 OverlordContainModuleData::OverlordContainModuleData()
 {
 //	m_initialPayload.count = 0;
-	m_experienceSinkForRider = TRUE;
+	m_experienceSinkForRider = true;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -90,9 +90,9 @@ void OverlordContainModuleData::buildFieldParse(MultiIniFieldParse& p)
 OverlordContain::OverlordContain( Thing *thing, const ModuleData *moduleData ) :
 								 TransportContain( thing, moduleData )
 {
-	m_redirectionActivated = FALSE;
+	m_redirectionActivated = false;
 
-  m_payloadCreated = FALSE;
+  m_payloadCreated = false;
 
 }
 
@@ -121,7 +121,7 @@ void OverlordContain::createPayload()
 	ContainModuleInterface *contain = object->getContain();
 	if( contain )
   {
-		contain->enableLoadSounds( FALSE );
+		contain->enableLoadSounds( false );
 
 	  TemplateNameList list = self->m_payloadTemplateNameData;
 	  TemplateNameIterator iter = list.begin();
@@ -146,11 +146,11 @@ void OverlordContain::createPayload()
       ++iter;
     }
 
-		contain->enableLoadSounds( TRUE );
+		contain->enableLoadSounds( true );
 
   }
 
-	m_payloadCreated = TRUE;
+	m_payloadCreated = true;
 
 }
 
@@ -257,7 +257,7 @@ void OverlordContain::onCapture( Player *oldOwner, Player *newOwner )
 Bool OverlordContain::isGarrisonable() const
 {
 	if( getRedirectedContain() == nullptr )
-		return FALSE;
+		return false;
 
 	return getRedirectedContain()->isGarrisonable();
 }
@@ -266,7 +266,7 @@ Bool OverlordContain::isGarrisonable() const
 Bool OverlordContain::isKickOutOnCapture()
 {
 	if( getRedirectedContain() == nullptr )
-		return FALSE;// Me the Overlord doesn't want to
+		return false;// Me the Overlord doesn't want to
 
 	return getRedirectedContain()->isKickOutOnCapture();
 }
@@ -503,9 +503,9 @@ Bool OverlordContain::isEnclosingContainerFor( const Object *obj ) const
 	// So, the answer to this question depends on if it is my passenger asking, or theirs.
 	// As always, I can't use convenience functions that get redirected on a ? like this.
 	if( m_containListSize > 0  &&  obj ==  m_containList.front() )
-		return FALSE;
+		return false;
 
-	return TRUE;
+	return true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -513,7 +513,7 @@ Bool OverlordContain::isDisplayedOnControlBar() const
 {
 	// Do you mean me the Overlord, or my behavior of passing stuff on to my passengers?
 	if( getRedirectedContain() == nullptr )
-		return FALSE;//No need to call up inheritance, this is a module based question, and I say no.
+		return false;//No need to call up inheritance, this is a module based question, and I say no.
 
 	return getRedirectedContain()->isDisplayedOnControlBar();
 }
@@ -535,13 +535,13 @@ const Object *OverlordContain::friend_getRider() const
 //-------------------------------------------------------------------------------------------------
 void OverlordContain::activateRedirectedContain()
 {
-	m_redirectionActivated = TRUE;
+	m_redirectionActivated = true;
 }
 
 //-------------------------------------------------------------------------------------------------
 void OverlordContain::deactivateRedirectedContain()
 {
-	m_redirectionActivated = FALSE;
+	m_redirectionActivated = false;
 }
 
 
@@ -586,13 +586,13 @@ Bool OverlordContain::isPassengerAllowedToFire( ObjectID id ) const
 	if(passenger != nullptr)
 	{
 		//only allow infantry, and turrets and such.  no vehicles.
-		if(passenger->isKindOf(KINDOF_INFANTRY) == FALSE && passenger->isKindOf(KINDOF_PORTABLE_STRUCTURE) == FALSE)
-			return FALSE;
+		if(passenger->isKindOf(KINDOF_INFANTRY) == false && passenger->isKindOf(KINDOF_PORTABLE_STRUCTURE) == false)
+			return false;
 	}
 
 
   if ( getObject() && getObject()->getContainedBy() ) // nested containment voids firing, always
-    return FALSE;
+    return false;
 
   return TransportContain::isPassengerAllowedToFire();
 }

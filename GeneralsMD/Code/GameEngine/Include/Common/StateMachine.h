@@ -151,7 +151,7 @@ public:
 
 	virtual Bool isIdle() const { return false; }
 	virtual Bool isAttack() const { return false; }
-	virtual Bool isGuardIdle() const { return FALSE; }
+	virtual Bool isGuardIdle() const { return false; }
 	//Definition of busy -- when explicitly in the busy state. Moving or attacking is not considered busy!
 	virtual Bool isBusy() const { return false; }
 
@@ -258,7 +258,7 @@ public:
 	Bool isInIdleState() const { return m_currentState ? m_currentState->isIdle() : true; }	// stateless things are considered 'idle'
 	Bool isInAttackState() const { return m_currentState ? m_currentState->isAttack() : true; }	// stateless things are considered 'idle'
 	Bool isInForceAttackState() const { return m_currentState ? m_currentState->isIdle() : true; }	// stateless things are considered 'idle'
-	Bool isInGuardIdleState() const { return m_currentState ? m_currentState->isGuardIdle() : FALSE; } // stateless things aren't guard idle.
+	Bool isInGuardIdleState() const { return m_currentState ? m_currentState->isGuardIdle() : false; } // stateless things aren't guard idle.
 
 	//Definition of busy -- when explicitly in the busy state. Moving or attacking is not considered busy!
 	Bool isInBusyState() const { return m_currentState ? m_currentState->isBusy() : false; }	// stateless things are not considered 'busy'

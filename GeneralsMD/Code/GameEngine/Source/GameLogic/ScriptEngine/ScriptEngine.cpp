@@ -95,7 +95,7 @@ static void _reloadTextures();
 
 static HMODULE st_ParticleDLL;
 ParticleSystem *st_particleSystem;
-Bool st_particleSystemNeedsStopping = FALSE; ///< Set along with st_particleSystem if the particle system has infinite life
+Bool st_particleSystemNeedsStopping = false; ///< Set along with st_particleSystem if the particle system has infinite life
 #define ARBITRARY_BUFF_SIZE	128
 #define FORMAT_STRING "%.2f"
 #define FORMAT_STRING_LEADING_STRING		"%s%.2f"
@@ -293,7 +293,7 @@ void AttackPriorityInfo::xfer( Xfer *xfer )
 				// write thing template name
 				thingTemplate = (*it).first;
 				thingTemplateName = thingTemplate->getName();
-				DEBUG_ASSERTCRASH( thingTemplateName.isEmpty() == FALSE,
+				DEBUG_ASSERTCRASH( thingTemplateName.isEmpty() == false,
 													 ("AttackPriorityInfo::xfer - Writing an empty thing template name") );
 				xfer->xferAsciiString( &thingTemplateName );
 
@@ -444,22 +444,22 @@ m_conditionObject(nullptr),
 m_currentPlayer(nullptr),
 m_skirmishHumanPlayer(nullptr),
 m_fade(FADE_NONE),
-m_freezeByScript(FALSE),
+m_freezeByScript(false),
 m_frameObjectCountChanged(0),
 m_closeWindowTimer(0),
-m_letterBoxActive(FALSE),
+m_letterBoxActive(false),
 m_curFadeFrame(0),
 m_curFadeValue(0.0f),
 m_endGameTimer(0),
 m_fadeFramesDecrease(0),
 m_fadeFramesHold(0),
 m_fadeFramesIncrease(0),
-m_firstUpdate(TRUE),
+m_firstUpdate(true),
 m_maxFade(0.0f),
 m_minFade(0.0f),
 m_numAttackInfo(0),
-m_shownMPLocalDefeatWindow(FALSE),
-m_objectsShouldReceiveDifficultyBonus(TRUE),
+m_shownMPLocalDefeatWindow(false),
+m_objectsShouldReceiveDifficultyBonus(true),
 m_ChooseVictimAlwaysUsesNormal(false)
 {
 	st_CanAppCont = true;
@@ -5270,7 +5270,7 @@ void ScriptEngine::reset()
 	m_numFlags = 1;
 	m_endGameTimer = -1;
 	m_closeWindowTimer = -1;
-	m_letterBoxActive = FALSE;
+	m_letterBoxActive = false;
 
 	m_callingTeam = nullptr;
 	m_callingObject = nullptr;
@@ -5280,7 +5280,7 @@ void ScriptEngine::reset()
 	m_skirmishHumanPlayer = nullptr;
 	m_frameObjectCountChanged = 0;
 
-	m_shownMPLocalDefeatWindow = FALSE;
+	m_shownMPLocalDefeatWindow = false;
 
 	Int i;
 	for (i=0; i<MAX_COUNTERS; i++) {
@@ -5302,8 +5302,8 @@ void ScriptEngine::reset()
 	m_breezeInfo.m_randomness = 0.2f;
 	m_breezeInfo.m_breezeVersion = 0;
 
-	m_freezeByScript = FALSE;
-	m_objectsShouldReceiveDifficultyBonus = TRUE;
+	m_freezeByScript = false;
+	m_objectsShouldReceiveDifficultyBonus = true;
 	m_ChooseVictimAlwaysUsesNormal = false;
 
 	_updateCurrentParticleCap();
@@ -5329,7 +5329,7 @@ void ScriptEngine::reset()
 			m_allObjectTypeLists.erase(it);
 		}
 	}
-	DEBUG_ASSERTCRASH( m_allObjectTypeLists.empty() == TRUE, ("ScriptEngine::reset - m_allObjectTypeLists should be empty but is not!") );
+	DEBUG_ASSERTCRASH( m_allObjectTypeLists.empty() == true, ("ScriptEngine::reset - m_allObjectTypeLists should be empty but is not!") );
 
 	// reset all the reveals that have taken place.
 	m_namedReveals.clear();
@@ -5445,7 +5445,7 @@ void ScriptEngine::update()
 	if (m_closeWindowTimer>0) {
 		m_closeWindowTimer--;
 		if (m_closeWindowTimer < 1) {
-			TheScriptActions->closeWindows(FALSE); // Close victory or defeat windows.
+			TheScriptActions->closeWindows(false); // Close victory or defeat windows.
 		}
 	}
 	if (m_endGameTimer>0) {
@@ -5618,7 +5618,7 @@ void ScriptEngine::clearFlag(const AsciiString &name)
 		Int i;
 		for (i=1; i<m_numFlags; i++) {
 			if ((modName==m_flags[i].name)) {
-				m_flags[i].value = FALSE;
+				m_flags[i].value = false;
 			}
 		}
 	}
@@ -5786,7 +5786,7 @@ PolygonTrigger *ScriptEngine::getQualifiedTriggerAreaByName( AsciiString name )
 		AsciiString msg = "!!!WARNING!!! Trigger area '";
 		msg.concat(name);
 		msg.concat("' not found.");
-		AppendDebugMessage(msg, TRUE);
+		AppendDebugMessage(msg, true);
 	}
 
 	return trig;
@@ -6932,7 +6932,7 @@ void ScriptEngine::addObjectToCache(Object* pNewObject)
 			if (it->second == nullptr) {
 				AsciiString newNameForDead;
 				newNameForDead.format("Reassigning dead object's name '%s' to object (%d) of type '%s'", objName.str(), pNewObject->getID(), pNewObject->getTemplate()->getName().str());
-				AppendDebugMessage(newNameForDead, FALSE);
+				AppendDebugMessage(newNameForDead, false);
 				DEBUG_LOG(("%s", newNameForDead.str()));
 				it->second = pNewObject;
 				return;
@@ -7188,7 +7188,7 @@ Bool ScriptEngine::isAudioComplete( const AsciiString& testAudio, Bool removeFro
 Bool ScriptEngine::isSpecialPowerTriggered( Int playerIndex, const AsciiString& completedPower, Bool removeFromList, ObjectID sourceObj )
 {
 	if (playerIndex < 0 || playerIndex >= MAX_PLAYER_COUNT)
-		return FALSE;
+		return false;
 
 	ListAsciiStringObjectID *specialList = &(m_triggeredSpecialPowers[playerIndex]);
 
@@ -7200,11 +7200,11 @@ Bool ScriptEngine::isSpecialPowerTriggered( Int playerIndex, const AsciiString& 
 			if (removeFromList) {
 				specialList->erase(findIt);
 			}
-			return TRUE;
+			return true;
 		}
 	}
 
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -7213,7 +7213,7 @@ Bool ScriptEngine::isSpecialPowerTriggered( Int playerIndex, const AsciiString& 
 Bool ScriptEngine::isSpecialPowerMidway( Int playerIndex, const AsciiString& completedPower, Bool removeFromList, ObjectID sourceObj )
 {
 	if (playerIndex < 0 || playerIndex >= MAX_PLAYER_COUNT)
-		return FALSE;
+		return false;
 
 	ListAsciiStringObjectID *specialList = &(m_midwaySpecialPowers[playerIndex]);
 
@@ -7225,11 +7225,11 @@ Bool ScriptEngine::isSpecialPowerMidway( Int playerIndex, const AsciiString& com
 			if (removeFromList) {
 				specialList->erase(findIt);
 			}
-			return TRUE;
+			return true;
 		}
 	}
 
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -7238,7 +7238,7 @@ Bool ScriptEngine::isSpecialPowerMidway( Int playerIndex, const AsciiString& com
 Bool ScriptEngine::isSpecialPowerComplete( Int playerIndex, const AsciiString& completedPower, Bool removeFromList, ObjectID sourceObj )
 {
 	if (playerIndex < 0 || playerIndex >= MAX_PLAYER_COUNT)
-		return FALSE;
+		return false;
 
 	ListAsciiStringObjectID *specialList = &(m_finishedSpecialPowers[playerIndex]);
 
@@ -7250,11 +7250,11 @@ Bool ScriptEngine::isSpecialPowerComplete( Int playerIndex, const AsciiString& c
 			if (removeFromList) {
 				specialList->erase(findIt);
 			}
-			return TRUE;
+			return true;
 		}
 	}
 
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -7263,7 +7263,7 @@ Bool ScriptEngine::isSpecialPowerComplete( Int playerIndex, const AsciiString& c
 Bool ScriptEngine::isUpgradeComplete( Int playerIndex, const AsciiString& upgrade, Bool removeFromList, ObjectID sourceObj )
 {
 	if (playerIndex < 0 || playerIndex >= MAX_PLAYER_COUNT)
-		return FALSE;
+		return false;
 
 	ListAsciiStringObjectID *specialList = &(m_completedUpgrades[playerIndex]);
 
@@ -7275,11 +7275,11 @@ Bool ScriptEngine::isUpgradeComplete( Int playerIndex, const AsciiString& upgrad
 			if (removeFromList) {
 				specialList->erase(findIt);
 			}
-			return TRUE;
+			return true;
 		}
 	}
 
-	return FALSE;
+	return false;
 }
 
 #ifdef OLD_GENERALS_SPECIALIZATION
@@ -7289,7 +7289,7 @@ Bool ScriptEngine::isUpgradeComplete( Int playerIndex, const AsciiString& upgrad
 Bool ScriptEngine::isGeneralChosen( Int playerIndex, const AsciiString& generalName, Bool removeFromList, ObjectID sourceObj )
 {
 	if (playerIndex < 0 || playerIndex >= MAX_PLAYER_COUNT)
-		return FALSE;
+		return false;
 
 	ListAsciiStringObjectID *specialList = &(m_chosenGenerals[playerIndex]);
 
@@ -7301,11 +7301,11 @@ Bool ScriptEngine::isGeneralChosen( Int playerIndex, const AsciiString& generalN
 			if (removeFromList) {
 				specialList->erase(findIt);
 			}
-			return TRUE;
+			return true;
 		}
 	}
 
-	return FALSE;
+	return false;
 }
 #else
 //-------------------------------------------------------------------------------------------------
@@ -7314,7 +7314,7 @@ Bool ScriptEngine::isGeneralChosen( Int playerIndex, const AsciiString& generalN
 Bool ScriptEngine::isScienceAcquired( Int playerIndex, ScienceType science, Bool removeFromList )
 {
 	if (playerIndex < 0 || playerIndex >= MAX_PLAYER_COUNT)
-		return FALSE;
+		return false;
 
 	ScienceVec* specialList = &(m_acquiredSciences[playerIndex]);
 
@@ -7326,11 +7326,11 @@ Bool ScriptEngine::isScienceAcquired( Int playerIndex, ScienceType science, Bool
 			{
 				specialList->erase(it);
 			}
-			return TRUE;
+			return true;
 		}
 	}
 
-	return FALSE;
+	return false;
 }
 #endif
 
@@ -7604,7 +7604,7 @@ void ScriptEngine::removeAllSequentialScripts(Object *obj)
 			continue;
 		}
 		if (seqScript->m_objectID == id) {
-			it = cleanupSequentialScript(it, TRUE);
+			it = cleanupSequentialScript(it, true);
 
 #if RTS_GENERALS && RETAIL_COMPATIBLE_CRC
 			// TheSuperHackers @info Preserve the original (bugged) traversal behavior by skipping the next element, if any.
@@ -7643,7 +7643,7 @@ void ScriptEngine::notifyOfTeamDestruction(Team *teamDestroyed)
 		}
 
 		if (seqScript->m_teamToExecOn == teamDestroyed) {
-			it = cleanupSequentialScript(it, TRUE);
+			it = cleanupSequentialScript(it, true);
 			continue;
 		}
 		++it;
@@ -7767,12 +7767,12 @@ void ScriptEngine::evaluateAndProgressAllSequentialScripts()
 
 				// We want to suppress messages if we're repeatedly waiting for an event to occur, cause
 				// it KILLS our debug framerate.
-				Bool displayMessage = TRUE;
+				Bool displayMessage = true;
 
 				// Time to progress to the next task.
 				if (seqScript->m_dontAdvanceInstruction) {
-					seqScript->m_dontAdvanceInstruction = FALSE;
-					displayMessage = FALSE;
+					seqScript->m_dontAdvanceInstruction = false;
+					displayMessage = false;
 				} else {
 					++seqScript->m_currentInstruction;
 				}
@@ -7803,19 +7803,19 @@ void ScriptEngine::evaluateAndProgressAllSequentialScripts()
 					action->setNextAction(nullptr);
 					if (action->getActionType() == ScriptAction::SKIRMISH_WAIT_FOR_COMMANDBUTTON_AVAILABLE_ALL) {
 						if (!TheScriptConditions->evaluateSkirmishCommandButtonIsReady(nullptr, action->getParameter(1), action->getParameter(2), true)) {
-							seqScript->m_dontAdvanceInstruction = TRUE;
+							seqScript->m_dontAdvanceInstruction = true;
 						}
 					} else if (action->getActionType() == ScriptAction::SKIRMISH_WAIT_FOR_COMMANDBUTTON_AVAILABLE_PARTIAL) {
 						if (!TheScriptConditions->evaluateSkirmishCommandButtonIsReady(nullptr, action->getParameter(1), action->getParameter(2), false)) {
-							seqScript->m_dontAdvanceInstruction = TRUE;
+							seqScript->m_dontAdvanceInstruction = true;
 						}
 					} else if (action->getActionType() == ScriptAction::TEAM_WAIT_FOR_NOT_CONTAINED_ALL) {
 						if (TheScriptConditions->evaluateTeamIsContained(action->getParameter(0), true)) {
-							seqScript->m_dontAdvanceInstruction = TRUE;
+							seqScript->m_dontAdvanceInstruction = true;
 						}
 					} else if (action->getActionType() == ScriptAction::TEAM_WAIT_FOR_NOT_CONTAINED_PARTIAL) {
 						if (TheScriptConditions->evaluateTeamIsContained(action->getParameter(0), false)) {
-							seqScript->m_dontAdvanceInstruction = TRUE;
+							seqScript->m_dontAdvanceInstruction = true;
 						}
 					} else {
 						executeActions(action);
@@ -7929,13 +7929,13 @@ ScriptEngine::VecSequentialScriptPtrIt ScriptEngine::cleanupSequentialScript(Vec
 Bool ScriptEngine::hasUnitCompletedSequentialScript( Object *object, const AsciiString& sequentialScriptName )
 {
 
-	return FALSE;
+	return false;
 }
 
 Bool ScriptEngine::hasTeamCompletedSequentialScript( Team *team, const AsciiString& sequentialScriptName )
 {
 
-	return FALSE;
+	return false;
 }
 
 Bool ScriptEngine::getEnableVTune() const
@@ -7961,7 +7961,7 @@ SequentialScript::SequentialScript() : m_teamToExecOn(nullptr),
 																			 m_currentInstruction(START_INSTRUCTION),
 																			 m_timesToLoop(0),
 																			 m_framesToWait(-1),
-																			 m_dontAdvanceInstruction(FALSE),
+																			 m_dontAdvanceInstruction(false),
 																			 m_nextScriptInSequence(nullptr)
 {
 }
@@ -8243,7 +8243,7 @@ Bool ScriptEngine::isTimeFrozenScript()
 //-------------------------------------------------------------------------------------------------
 void ScriptEngine::doFreezeTime()
 {
-	m_freezeByScript = TRUE;
+	m_freezeByScript = true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -8251,7 +8251,7 @@ void ScriptEngine::doFreezeTime()
 //-------------------------------------------------------------------------------------------------
 void ScriptEngine::doUnfreezeTime()
 {
-	m_freezeByScript = FALSE;
+	m_freezeByScript = false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -8413,7 +8413,7 @@ static void xferListAsciiString( Xfer *xfer, ListAsciiString *list )
 	{
 
 		// this list should be empty upon loading
-		if( list->empty() == FALSE )
+		if( list->empty() == false )
 		{
 
 			DEBUG_CRASH(( "xferListAsciiString - list should be empty upon loading but is not" ));
@@ -8483,7 +8483,7 @@ static void xferListAsciiStringUINT( Xfer *xfer, ListAsciiStringUINT *list )
 		PairAsciiStringUINT newPair;
 
 		// this list should be empty upon loading
-		if( list->empty() == FALSE )
+		if( list->empty() == false )
 		{
 
 			DEBUG_CRASH(( "xferListAsciiStringUINT - list should be empty upon loading but is not" ));
@@ -8558,7 +8558,7 @@ static void xferListAsciiStringObjectID( Xfer *xfer, ListAsciiStringObjectID *li
 		AsciiStringObjectIDPair newPair;
 
 		// this list should be empty upon loading
-		if( list->empty() == FALSE )
+		if( list->empty() == false )
 		{
 
 			DEBUG_CRASH(( "xferListAsciiStringObjectID - list should be empty upon loading but is not" ));
@@ -8633,7 +8633,7 @@ static void xferListAsciiStringCoord3D( Xfer *xfer, ListAsciiStringCoord3D *list
 		AsciiStringCoord3DPair newPair;
 
 		// this list should be empty upon loading
-		if( list->empty() == FALSE )
+		if( list->empty() == false )
 		{
 
 			DEBUG_CRASH(( "xferListAsciiStringCoord3D - list should be empty upon loading but is not" ));
@@ -9042,7 +9042,7 @@ void ScriptEngine::xfer( Xfer *xfer )
 		{
 
 			// the vector should be empty now
-			if( m_namedReveals.empty() == FALSE )
+			if( m_namedReveals.empty() == false )
 			{
 
 				DEBUG_CRASH(( "ScriptEngine::xfer - m_namedReveals should be empty but is not!" ));
@@ -9101,7 +9101,7 @@ void ScriptEngine::xfer( Xfer *xfer )
 		{
 
 			// sanity, the list should be empty now
-			if( m_allObjectTypeLists.empty() == FALSE )
+			if( m_allObjectTypeLists.empty() == false )
 			{
 
 				DEBUG_CRASH(( "ScriptEngine::xfer - m_allObjectTypeLists should be empty but is not!" ));
@@ -9132,7 +9132,7 @@ void ScriptEngine::xfer( Xfer *xfer )
 	if (version >= 3) {
 		xfer->xferBool(&m_objectsShouldReceiveDifficultyBonus);
 	} else {
-		m_objectsShouldReceiveDifficultyBonus = TRUE;
+		m_objectsShouldReceiveDifficultyBonus = true;
 	}
 
 	if (version >= 4)
@@ -9157,7 +9157,7 @@ void ScriptEngine::xfer( Xfer *xfer )
 	{
 		if (xfer->getXferMode() == XFER_LOAD)
 		{
-			m_letterBoxActive = FALSE;
+			m_letterBoxActive = false;
 		}
 	}
 
@@ -9212,7 +9212,7 @@ Bool ScriptEngine::hasShownMPLocalDefeatWindow()
 
 void ScriptEngine::markMPLocalDefeatWindowShown()
 {
-	m_shownMPLocalDefeatWindow = TRUE;
+	m_shownMPLocalDefeatWindow = true;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -10006,13 +10006,13 @@ static void _updateAndSetCurrentSystem()
 		{
 			st_particleSystem->stop();
 			st_particleSystem->destroy();
-			st_particleSystemNeedsStopping = FALSE;
+			st_particleSystemNeedsStopping = false;
 		}
 		st_particleSystem = TheParticleSystemManager->createParticleSystem(pTemp);
 		if( st_particleSystem )
 		{
 			if( st_particleSystem->isSystemForever() )
-				st_particleSystemNeedsStopping = TRUE;// Only infinite lifetime systems need to be stopped.
+				st_particleSystemNeedsStopping = true;// Only infinite lifetime systems need to be stopped.
 			// You can't stop others, because you can't know if they have deleted themselves.  That used
 			// to be a tiny memory overwrite, now it is a crash since destroy() now has a function call.
 
@@ -10095,7 +10095,7 @@ static void _reloadParticleSystemFromINI( AsciiString particleSystemName )
 		{
 			st_particleSystem->stop();
 			st_particleSystem->destroy();
-			st_particleSystemNeedsStopping = FALSE;
+			st_particleSystemNeedsStopping = false;
 		}
 		// reload that entry
 		INI ini;

@@ -46,12 +46,12 @@ static Bool SearchStringMatches(AsciiString str, AsciiString searchString)
 {
 	if (str.isEmpty()) {
 		if (searchString.isEmpty()) {
-			return TRUE;
+			return true;
 		}
-		return FALSE;
+		return false;
 	}
 	if (searchString.isEmpty()) {
-		return FALSE;
+		return false;
 	}
 
 	const char *c1 = str.str();
@@ -64,26 +64,26 @@ static Bool SearchStringMatches(AsciiString str, AsciiString searchString)
 		} else if (*c2 == '*') {
 			++c2;
 			if (*c2 == 0) {
-				return TRUE;
+				return true;
 			}
 			while (*c1 != 0) {
 				if (SearchStringMatches(AsciiString(c1), AsciiString(c2))) {
-					return TRUE;
+					return true;
 				}
 				++c1;
 			}
 		}
 		if (*c1 == 0) {
 			if (*c2 == 0) {
-				return TRUE;
+				return true;
 			}
-			return FALSE;
+			return false;
 		}
 		if (*c2 == 0) {
-			return FALSE;
+			return false;
 		}
 	}
-	return FALSE;
+	return false;
 }
 
 ArchiveFile::~ArchiveFile()
@@ -254,7 +254,7 @@ File* ArchiveFile::openFile( const Char *filename, Int access )
 		ramFile = newInstance( RAMFile );
 
 	ramFile->deleteOnClose();
-	if (ramFile->openFromArchive(m_file, fileInfo->m_filename, fileInfo->m_offset, fileInfo->m_size) == FALSE) {
+	if (ramFile->openFromArchive(m_file, fileInfo->m_filename, fileInfo->m_offset, fileInfo->m_size) == false) {
 		ramFile->close();
 		ramFile = nullptr;
 		return nullptr;
@@ -334,7 +334,7 @@ Bool ArchiveFile::getFileInfo(const AsciiString& filename, FileInfo *fileInfo) c
 	const ArchivedFileInfo *archivedFileInfo = getArchivedFileInfo(filename);
 
 	if (archivedFileInfo == nullptr) {
-		return FALSE;
+		return false;
 	}
 
 	// fill in the size info.  Since the size can't be bigger than a JUNK file, the high int will always be 0.
@@ -344,5 +344,5 @@ Bool ArchiveFile::getFileInfo(const AsciiString& filename, FileInfo *fileInfo) c
 	fileInfo->timestampHigh = m_fileInfo.timestampHigh;
 	fileInfo->timestampLow = m_fileInfo.timestampLow;
 
-	return TRUE;
+	return true;
 }

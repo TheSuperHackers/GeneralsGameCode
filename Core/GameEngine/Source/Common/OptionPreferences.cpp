@@ -185,12 +185,12 @@ Bool OptionPreferences::getArchiveReplaysEnabled() const
 {
 	OptionPreferences::const_iterator it = find("ArchiveReplays");
 	if (it == end())
-		return FALSE;
+		return false;
 
 	if (stricmp(it->second.str(), "yes") == 0) {
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 Bool OptionPreferences::getAlternateMouseModeEnabled()
@@ -200,9 +200,9 @@ Bool OptionPreferences::getAlternateMouseModeEnabled()
 		return TheGlobalData->m_useAlternateMouse;
 
 	if (stricmp(it->second.str(), "yes") == 0) {
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 Bool OptionPreferences::getRightMouseScrollWithAlternateMouseEnabled() const
@@ -212,9 +212,9 @@ Bool OptionPreferences::getRightMouseScrollWithAlternateMouseEnabled() const
 		return TheGlobalData->m_useRightMouseScrollWithAlternateMouse;
 
 	if (stricmp(it->second.str(), "yes") == 0) {
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 Bool OptionPreferences::getRetaliationModeEnabled()
@@ -224,9 +224,9 @@ Bool OptionPreferences::getRetaliationModeEnabled()
 		return TheGlobalData->m_clientRetaliationModeEnabled;
 
 	if (stricmp(it->second.str(), "yes") == 0) {
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 Bool OptionPreferences::getDoubleClickAttackMoveEnabled()
@@ -236,9 +236,9 @@ Bool OptionPreferences::getDoubleClickAttackMoveEnabled()
 		return TheGlobalData->m_doubleClickAttackMove;
 
 	if( stricmp( it->second.str(), "yes" ) == 0 )
-		return TRUE;
+		return true;
 
-	return FALSE;
+	return false;
 }
 
 Int OptionPreferences::getJpegQuality() const
@@ -275,12 +275,12 @@ Bool OptionPreferences::getDrawScrollAnchor()
 	OptionPreferences::const_iterator it = find("DrawScrollAnchor");
 	// TheSuperHackers @info this default is based on the same variable within InGameUi.ini
 	if (it == end())
-		return FALSE;
+		return false;
 
 	if (stricmp(it->second.str(), "yes") == 0) {
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 Bool OptionPreferences::getMoveScrollAnchor()
@@ -288,12 +288,12 @@ Bool OptionPreferences::getMoveScrollAnchor()
 	OptionPreferences::const_iterator it = find("MoveScrollAnchor");
 	// TheSuperHackers @info this default is based on the same variable within InGameUi.ini
 	if (it == end())
-		return TRUE;
+		return true;
 
 	if (stricmp(it->second.str(), "yes") == 0) {
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 Bool OptionPreferences::getCursorCaptureEnabledInWindowedGame() const
@@ -303,9 +303,9 @@ Bool OptionPreferences::getCursorCaptureEnabledInWindowedGame() const
 		return (CursorCaptureMode_Default & CursorCaptureMode_EnabledInWindowedGame) != 0;
 
 	if (stricmp(it->second.str(), "yes") == 0)
-		return TRUE;
+		return true;
 
-	return FALSE;
+	return false;
 }
 
 Bool OptionPreferences::getCursorCaptureEnabledInWindowedMenu() const
@@ -315,9 +315,9 @@ Bool OptionPreferences::getCursorCaptureEnabledInWindowedMenu() const
 		return (CursorCaptureMode_Default & CursorCaptureMode_EnabledInWindowedMenu) != 0;
 
 	if (stricmp(it->second.str(), "yes") == 0)
-		return TRUE;
+		return true;
 
-	return FALSE;
+	return false;
 }
 
 Bool OptionPreferences::getCursorCaptureEnabledInFullscreenGame() const
@@ -327,9 +327,9 @@ Bool OptionPreferences::getCursorCaptureEnabledInFullscreenGame() const
 		return (CursorCaptureMode_Default & CursorCaptureMode_EnabledInFullscreenGame) != 0;
 
 	if (stricmp(it->second.str(), "yes") == 0)
-		return TRUE;
+		return true;
 
-	return FALSE;
+	return false;
 }
 
 Bool OptionPreferences::getCursorCaptureEnabledInFullscreenMenu() const
@@ -339,9 +339,9 @@ Bool OptionPreferences::getCursorCaptureEnabledInFullscreenMenu() const
 		return (CursorCaptureMode_Default & CursorCaptureMode_EnabledInFullscreenMenu) != 0;
 
 	if (stricmp(it->second.str(), "yes") == 0)
-		return TRUE;
+		return true;
 
-	return FALSE;
+	return false;
 }
 
 CursorCaptureMode OptionPreferences::getCursorCaptureMode() const
@@ -361,9 +361,9 @@ Bool OptionPreferences::getScreenEdgeScrollEnabledInWindowedApp() const
 		return (ScreenEdgeScrollMode_Default & ScreenEdgeScrollMode_EnabledInWindowedApp) != 0;
 
 	if (stricmp(it->second.str(), "yes") == 0)
-		return TRUE;
+		return true;
 
-	return FALSE;
+	return false;
 }
 
 Bool OptionPreferences::getScreenEdgeScrollEnabledInFullscreenApp() const
@@ -373,9 +373,9 @@ Bool OptionPreferences::getScreenEdgeScrollEnabledInFullscreenApp() const
 		return (ScreenEdgeScrollMode_Default & ScreenEdgeScrollMode_EnabledInFullscreenApp) != 0;
 
 	if (stricmp(it->second.str(), "yes") == 0)
-		return TRUE;
+		return true;
 
-	return FALSE;
+	return false;
 }
 
 ScreenEdgeScrollMode OptionPreferences::getScreenEdgeScrollMode() const
@@ -390,48 +390,48 @@ Bool OptionPreferences::usesSystemMapDir()
 {
 	OptionPreferences::const_iterator it = find("UseSystemMapDir");
 	if (it == end())
-		return TRUE;
+		return true;
 
 	if (stricmp(it->second.str(), "yes") == 0) {
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 Bool OptionPreferences::saveCameraInReplays()
 {
 	OptionPreferences::const_iterator it = find("SaveCameraInReplays");
 	if (it == end())
-		return TRUE;
+		return true;
 
 	if (stricmp(it->second.str(), "yes") == 0) {
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 Bool OptionPreferences::useCameraInReplays()
 {
 	OptionPreferences::const_iterator it = find("UseCameraInReplays");
 	if (it == end())
-		return TRUE;
+		return true;
 
 	if (stricmp(it->second.str(), "yes") == 0) {
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 Bool OptionPreferences::getPlayerObserverEnabled() const
 {
 	OptionPreferences::const_iterator it = find("PlayerObserverEnabled");
 	if (it == end())
-		return TRUE;
+		return true;
 
 	if (stricmp(it->second.str(), "yes") == 0)
-		return TRUE;
+		return true;
 
-	return FALSE;
+	return false;
 }
 
 Int OptionPreferences::getIdealStaticGameDetail()
@@ -494,13 +494,13 @@ Bool OptionPreferences::getFirewallNeedToRefresh()
 {
 	OptionPreferences::const_iterator it = find("FirewallNeedToRefresh");
 	if (it == end()) {
-		return FALSE;
+		return false;
 	}
 
-	Bool retval = FALSE;
+	Bool retval = false;
 	AsciiString str = it->second;
 	if (str.compareNoCase("TRUE") == 0) {
-		retval = TRUE;
+		retval = true;
 	}
 	return retval;
 }
@@ -586,9 +586,9 @@ Bool OptionPreferences::getCloudShadowsEnabled()
 		return TheGlobalData->m_useCloudMap;
 
 	if (stricmp(it->second.str(), "yes") == 0) {
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 Bool OptionPreferences::getLightmapEnabled()
@@ -598,9 +598,9 @@ Bool OptionPreferences::getLightmapEnabled()
 		return TheGlobalData->m_useLightMap;
 
 	if (stricmp(it->second.str(), "yes") == 0) {
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 Bool OptionPreferences::getSmoothWaterEnabled()
@@ -610,9 +610,9 @@ Bool OptionPreferences::getSmoothWaterEnabled()
 		return TheGlobalData->m_showSoftWaterEdge;
 
 	if (stricmp(it->second.str(), "yes") == 0) {
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 Bool OptionPreferences::getTreesEnabled()
@@ -622,9 +622,9 @@ Bool OptionPreferences::getTreesEnabled()
 		return TheGlobalData->m_useTrees;
 
 	if (stricmp(it->second.str(), "yes") == 0) {
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 Bool OptionPreferences::getExtraAnimationsDisabled()
@@ -634,9 +634,9 @@ Bool OptionPreferences::getExtraAnimationsDisabled()
 		return TheGlobalData->m_useDrawModuleLOD;
 
 	if (stricmp(it->second.str(), "yes") == 0) {
-		return FALSE;	//we are enabling extra animations, so disabled LOD
+		return false;	//we are enabling extra animations, so disabled LOD
 	}
-	return TRUE;
+	return true;
 }
 
 Bool OptionPreferences::getUseHeatEffects()
@@ -646,9 +646,9 @@ Bool OptionPreferences::getUseHeatEffects()
 		return TheGlobalData->m_useHeatEffects;
 
 	if (stricmp(it->second.str(), "yes") == 0) {
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 Bool OptionPreferences::getDynamicLODEnabled()
@@ -658,9 +658,9 @@ Bool OptionPreferences::getDynamicLODEnabled()
 		return TheGlobalData->m_enableDynamicLOD;
 
 	if (stricmp(it->second.str(), "yes") == 0) {
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 Bool OptionPreferences::getFPSLimitEnabled()
@@ -670,9 +670,9 @@ Bool OptionPreferences::getFPSLimitEnabled()
 		return TheGlobalData->m_useFpsLimit;
 
 	if (stricmp(it->second.str(), "yes") == 0) {
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 Bool OptionPreferences::get3DShadowsEnabled()
@@ -682,9 +682,9 @@ Bool OptionPreferences::get3DShadowsEnabled()
 		return TheGlobalData->m_useShadowVolumes;
 
 	if (stricmp(it->second.str(), "yes") == 0) {
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 Bool OptionPreferences::get2DShadowsEnabled()
@@ -694,9 +694,9 @@ Bool OptionPreferences::get2DShadowsEnabled()
 		return TheGlobalData->m_useShadowDecals;
 
 	if (stricmp(it->second.str(), "yes") == 0) {
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 Bool OptionPreferences::getBuildingOcclusionEnabled()
@@ -706,9 +706,9 @@ Bool OptionPreferences::getBuildingOcclusionEnabled()
 		return TheGlobalData->m_enableBehindBuildingMarkers;
 
 	if (stricmp(it->second.str(), "yes") == 0) {
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 Int OptionPreferences::getParticleCap()
@@ -798,9 +798,9 @@ Bool OptionPreferences::getPlayAudioInBackground() const
 
 	if (stricmp(it->second.str(), "yes") == 0)
 	{
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 Int OptionPreferences::getNetworkLatencyFontSize()
@@ -895,9 +895,9 @@ Bool OptionPreferences::getShowMoneyPerMinute() const
 
 	if (stricmp(it->second.str(), "yes") == 0)
 	{
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 Real OptionPreferences::getGameWindowTransitionSpeedMultiplier() const

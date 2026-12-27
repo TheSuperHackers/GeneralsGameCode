@@ -113,7 +113,7 @@ BOOL MapSettings::OnInitDialog()
 	{
 		compressionComboBox->AddString(CompressionManager::getCompressionNameByType((CompressionType)i));
 	}
-	exists = FALSE;
+	exists = false;
 	Int index = worldDict->getInt(TheKey_compression, &exists);
 	if (!exists)
 		index = CompressionManager::getPreferredCompression();

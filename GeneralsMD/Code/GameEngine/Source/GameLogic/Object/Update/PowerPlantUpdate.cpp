@@ -58,7 +58,7 @@ PowerPlantUpdate::PowerPlantUpdate( Thing *thing, const ModuleData *moduleData )
 												: UpdateModule( thing, moduleData )
 {
 
-	m_extended = FALSE;
+	m_extended = false;
 	setWakeFrame(getObject(), UPDATE_SLEEP_FOREVER);
 
 }
@@ -85,7 +85,7 @@ void PowerPlantUpdate::extendRods( Bool extend )
 			if( draw )
 				draw->setModelConditionState( MODELCONDITION_POWER_PLANT_UPGRADING );
 
-			m_extended = TRUE;
+			m_extended = true;
 			setWakeFrame(getObject(), UPDATE_SLEEP(modData->m_rodsExtendTime));
 		}
 	}
@@ -97,7 +97,7 @@ void PowerPlantUpdate::extendRods( Bool extend )
 			draw->clearModelConditionFlags( MAKE_MODELCONDITION_MASK2( MODELCONDITION_POWER_PLANT_UPGRADING,
 																														MODELCONDITION_POWER_PLANT_UPGRADED) );
 
-		m_extended = FALSE;
+		m_extended = false;
 		setWakeFrame(getObject(), UPDATE_SLEEP_FOREVER);
 	}
 
@@ -113,7 +113,7 @@ UpdateSleepTime PowerPlantUpdate::update()
 		draw->clearAndSetModelConditionState( MODELCONDITION_POWER_PLANT_UPGRADING,
 																					MODELCONDITION_POWER_PLANT_UPGRADED );
 
-	m_extended = TRUE;
+	m_extended = true;
 	return UPDATE_SLEEP_FOREVER;
 }
 

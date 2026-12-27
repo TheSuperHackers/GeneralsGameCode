@@ -610,13 +610,13 @@ public:
 						return STATE_FAILURE;
 					}
 					std::vector<Coord3D>::const_iterator it;
-					Bool firstNode = TRUE;
+					Bool firstNode = true;
 					for( it = pCreationLocations->begin(); it != pCreationLocations->end(); it++ )
 					{
 						if( firstNode )
 						{
 							//Skip the first node because it's the creation location.
-							firstNode = FALSE;
+							firstNode = false;
 							continue;
 						}
 						movePath->appendNode( &(*it), LAYER_GROUND );
@@ -631,7 +631,7 @@ public:
 			}
 		}
 
-		m_waitingForPath = FALSE;
+		m_waitingForPath = false;
 		TheAI->pathfinder()->setDebugPath(movePath);
 
 		setAdjustsDestination(false);	// precision is necessary
@@ -739,7 +739,7 @@ public:
 		BodyDamageType bdt = jet->getBodyModule()->getDamageState();
 		m_maxLift = loco->getMaxLift(bdt);
 		m_maxSpeed = loco->getMaxSpeedForCondition(bdt);
-		m_landingSoundPlayed = FALSE;
+		m_landingSoundPlayed = false;
 		if (m_landing)
 		{
 			loco->setMaxSpeedToMinSpeed();
@@ -859,7 +859,7 @@ public:
 
 				if( zPos - zSlop <= groundZ )
 				{
-					m_landingSoundPlayed = TRUE;
+					m_landingSoundPlayed = true;
 					AudioEventRTS soundToPlay = TheAudio->getMiscAudio()->m_aircraftWheelScreech;
 					soundToPlay.setPosition( jet->getPosition() );
 					TheAudio->addAudioEvent( &soundToPlay );
@@ -1884,7 +1884,7 @@ JetAIUpdate::JetAIUpdate( Thing *thing, const ModuleData* moduleData ) : AIUpdat
 	m_landingPosForHelipadStuff.zero();
 
 	m_producerLocation.zero();
-	m_enginesOn = TRUE;
+	m_enginesOn = true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1914,9 +1914,9 @@ Bool JetAIUpdate::isReloading() const
 	StateID stateID = getStateMachine()->getCurrentStateID();
 	if( stateID == RELOAD_AMMO )
 	{
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1933,9 +1933,9 @@ Bool JetAIUpdate::isTaxiingToParking() const
 		case TAXI_TO_TAKEOFF:
 		case PAUSE_BEFORE_TAKEOFF:
 		case TAKING_OFF:
-			return TRUE;
+			return true;
 	}
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -2192,15 +2192,15 @@ UpdateSleepTime JetAIUpdate::update()
 				if( !m_enginesOn )
 				{
 					//We just started moving, therefore turn on the engines!
-					draw->enableAmbientSound( TRUE );
-					m_enginesOn = TRUE;
+					draw->enableAmbientSound( true );
+					m_enginesOn = true;
 				}
 			}
 			else if( m_enginesOn )
 			{
 				//We're no longer moving, so turn off the engines!
-				draw->enableAmbientSound( FALSE );
-				m_enginesOn = FALSE;
+				draw->enableAmbientSound( false );
+				m_enginesOn = false;
 			}
 		}
 	}
@@ -2541,7 +2541,7 @@ void JetAIUpdate::privateGetRepaired( Object *repairDepot, CommandSourceType cmd
 		return;
 
 	// sanity, if we can't get repaired from here get out of here
-	if( TheActionManager->canGetRepairedAt( getObject(), repairDepot, cmdSource ) == FALSE )
+	if( TheActionManager->canGetRepairedAt( getObject(), repairDepot, cmdSource ) == false )
 		return;
 
 	// dock with the repair depot
@@ -2796,11 +2796,11 @@ void JetAIUpdate::xfer( Xfer *xfer )
 		//We don't have to be accurate -- this is a patch.
 		if( getFlag(TAKEOFF_IN_PROGRESS) || getFlag(LANDING_IN_PROGRESS) || getObject()->isSignificantlyAboveTerrain() || getObject()->isKindOf( KINDOF_PRODUCED_AT_HELIPAD ) )
 		{
-			m_enginesOn = TRUE;
+			m_enginesOn = true;
 		}
 		else
 		{
-			m_enginesOn = FALSE;
+			m_enginesOn = false;
 		}
 	}
 

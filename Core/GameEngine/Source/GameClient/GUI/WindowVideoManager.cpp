@@ -146,8 +146,8 @@ WindowVideoManager::WindowVideoManager()
 	}
 	m_playingVideos.clear();
 
-	m_stopAllMovies = FALSE;
-	m_pauseAllMovies = FALSE;
+	m_stopAllMovies = false;
+	m_pauseAllMovies = false;
 
 }
 
@@ -169,8 +169,8 @@ void WindowVideoManager::init()
 {
 	m_playingVideos.clear();
 
-	m_stopAllMovies = FALSE;
-	m_pauseAllMovies = FALSE;
+	m_stopAllMovies = false;
+	m_pauseAllMovies = false;
 }
 
 void WindowVideoManager::reset()
@@ -184,8 +184,8 @@ void WindowVideoManager::reset()
 	}
 	m_playingVideos.clear();
 
-	m_stopAllMovies = FALSE;
-	m_pauseAllMovies = FALSE;
+	m_stopAllMovies = false;
+	m_pauseAllMovies = false;
 }
 
 void WindowVideoManager::update()
@@ -207,7 +207,7 @@ void WindowVideoManager::update()
 		}
 		GameWindow *win = winVid->getWin();
 
-		if(winVid->getState() == WINDOW_VIDEO_STATE_HIDDEN && (win->winIsHidden() == FALSE))
+		if(winVid->getState() == WINDOW_VIDEO_STATE_HIDDEN && (win->winIsHidden() == false))
 		{
 			resumeMovie(win);
 		}
@@ -292,8 +292,8 @@ void WindowVideoManager::playMovie( GameWindow *win, AsciiString movieName, Wind
 	// add it to our map.
 	m_playingVideos[win] = winVid;
 
-	m_pauseAllMovies = FALSE;
-	m_stopAllMovies = FALSE;
+	m_pauseAllMovies = false;
+	m_stopAllMovies = false;
 }
 
 
@@ -328,8 +328,8 @@ void WindowVideoManager::resumeMovie( GameWindow *win )
 		if(winVid)
 			winVid->setWindowState(WINDOW_VIDEO_STATE_PLAY);
 	}
-	m_pauseAllMovies = FALSE;
-	m_stopAllMovies = FALSE;
+	m_pauseAllMovies = false;
+	m_stopAllMovies = false;
 }
 
 void WindowVideoManager::stopMovie( GameWindow *win )
@@ -366,8 +366,8 @@ void WindowVideoManager::stopAllMovies()
 		it++;
 	}
 
-	m_stopAllMovies = TRUE;
-	m_pauseAllMovies = FALSE;
+	m_stopAllMovies = true;
+	m_pauseAllMovies = false;
 }
 
 void WindowVideoManager::pauseAllMovies()
@@ -382,8 +382,8 @@ void WindowVideoManager::pauseAllMovies()
 		it++;
 	}
 
-	m_pauseAllMovies = TRUE;
-	m_stopAllMovies = FALSE;
+	m_pauseAllMovies = true;
+	m_stopAllMovies = false;
 }
 
 void WindowVideoManager::resumeAllMovies()
@@ -397,8 +397,8 @@ void WindowVideoManager::resumeAllMovies()
 			winVid->setWindowState(WINDOW_VIDEO_STATE_PLAY);
 		it++;
 	}
-	m_stopAllMovies = FALSE;
-	m_pauseAllMovies = FALSE;
+	m_stopAllMovies = false;
+	m_pauseAllMovies = false;
 }
 
 Int WindowVideoManager::getWinState( GameWindow *win )

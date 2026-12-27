@@ -138,7 +138,7 @@ Bool UpgradeMux::wouldUpgrade( const UpgradeMaskType& keyMask ) const
 				//Make sure ALL triggers requirements are upgraded
 				if( keyMask.testForAll( activation ) )
 				{
-					return TRUE;
+					return true;
 				}
 			}
 			else
@@ -146,13 +146,13 @@ Bool UpgradeMux::wouldUpgrade( const UpgradeMaskType& keyMask ) const
 				//Check if ANY trigger requirements are met.
 				if( keyMask.testForAny( activation ) )
 				{
-					return TRUE;
+					return true;
 				}
 			}
 		}
 	}
 	//We can't upgrade!
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -173,7 +173,7 @@ Bool UpgradeMux::testUpgradeConditions( const UpgradeMaskType& keyMask ) const
 				//Make sure ALL triggers requirements are upgraded
 				if( keyMask.testForAll( activation ) )
 				{
-					return TRUE;
+					return true;
 				}
 			}
 			else
@@ -181,7 +181,7 @@ Bool UpgradeMux::testUpgradeConditions( const UpgradeMaskType& keyMask ) const
 				//Check if ANY trigger requirements are met.
 				if( keyMask.testForAny( activation ) )
 				{
-					return TRUE;
+					return true;
 				}
 			}
 		}

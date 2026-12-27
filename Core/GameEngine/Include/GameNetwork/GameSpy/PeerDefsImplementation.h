@@ -81,7 +81,7 @@ public:
 	virtual void markAsStagingRoomJoiner( Int game ) override;
 	virtual Int getCurrentStagingRoomID() override { return m_localStagingRoomID; }
 
-	virtual void sawFullGameList() override { m_sawFullGameList = TRUE; }
+	virtual void sawFullGameList() override { m_sawFullGameList = true; }
 
 	virtual void setDisallowAsianText( Bool val ) override;
 	virtual void setDisallowNonAsianText( Bool val ) override;
@@ -123,7 +123,7 @@ public:
 	virtual UnsignedInt getExternalIP() override { return m_externalIP; }
 
 	virtual Bool isDisconnectedAfterGameStart(Int *reason) const override { if (reason) *reason = m_disconReason; return m_isDisconAfterGameStart; }
-	virtual void markAsDisconnectedAfterGameStart(Int reason) override { m_isDisconAfterGameStart = TRUE; m_disconReason = reason; }
+	virtual void markAsDisconnectedAfterGameStart(Int reason) override { m_isDisconAfterGameStart = true; m_disconReason = reason; }
 
 	virtual void setMaxMessagesPerUpdate( Int num ) override;
 	virtual Int getMaxMessagesPerUpdate() override;

@@ -960,7 +960,7 @@ void HeightMapRenderObjClass::doPartialUpdate(const IRegion2D &partialRange, Wor
 		}
 	updateShorelineTiles(partialRange.lo.x,partialRange.lo.y,partialRange.hi.x,partialRange.hi.y,htMap);
 
-	updateViewImpassableAreas(TRUE, minX, maxX, minY, maxY);
+	updateViewImpassableAreas(true, minX, maxX, minY, maxY);
 }
 
 //=============================================================================
@@ -1202,7 +1202,7 @@ void HeightMapRenderObjClass::setTerrainDrawSize(Int width, Int height)
 		m_shroud->reset();
 	//delete m_shroud;
 	//m_shroud = nullptr;
-	initHeightData(m_map->getDrawWidth(), m_map->getDrawHeight(), m_map, nullptr, FALSE);
+	initHeightData(m_map->getDrawWidth(), m_map->getDrawHeight(), m_map, nullptr, false);
 	scheduleFullUpdate();
 }
 
@@ -1416,12 +1416,12 @@ void HeightMapRenderObjClass::On_Frame_Update()
 					pLight->m_minY < yCoordMax &&
 					pLight->m_maxX > xCoordMin &&
 					pLight->m_maxY > yCoordMin) {
-				pLight->m_processMe = TRUE;
+				pLight->m_processMe = true;
 			} else if (pLight->m_prevMinX < xCoordMax &&
 					pLight->m_prevMinY < yCoordMax &&
 					pLight->m_prevMaxX > xCoordMin &&
 					pLight->m_prevMaxY > yCoordMin) {
-				pLight->m_processMe = TRUE;
+				pLight->m_processMe = true;
 			} else {
 				pLight->m_processMe = false;
 			}
@@ -1935,7 +1935,7 @@ void HeightMapRenderObjClass::Render(RenderInfoClass & rinfo)
 
 	Renderer::Set_Index_Buffer(m_indexBuffer,0);
 
-	Bool doMultiPassWireFrame=FALSE;
+	Bool doMultiPassWireFrame=false;
 
 	if (((RTS3DScene *)rinfo.Camera.Get_User_Data())->getCustomPassMode() == SCENE_PASS_ALPHA_MASK ||
 		((SceneClass *)rinfo.Camera.Get_User_Data())->Get_Extra_Pass_Polygon_Mode() == SceneClass::EXTRA_PASS_CLEAR_LINE)
@@ -1945,7 +1945,7 @@ void HeightMapRenderObjClass::Render(RenderInfoClass & rinfo)
 				//first pass where we just fill the z-buffer
 
 				devicePasses=1;	//one pass solid, next in wireframe.
-				doMultiPassWireFrame=TRUE;
+				doMultiPassWireFrame=true;
 
 				if (rinfo.Additional_Pass_Count())
 				{
@@ -1966,7 +1966,7 @@ void HeightMapRenderObjClass::Render(RenderInfoClass & rinfo)
 				Renderer::Apply_Render_State_Changes();
 				DX8Wrapper::Set_DX8_Texture_Stage_State( 0, D3DTSS_COLORARG2, D3DTA_TFACTOR );
 				DX8Wrapper::Set_DX8_Render_State(D3DRS_TEXTUREFACTOR,0xff808080);
-				doMultiPassWireFrame=TRUE;
+				doMultiPassWireFrame=true;
 				renderTerrainPass(&rinfo.Camera);
 				DX8Wrapper::Set_DX8_Render_State(D3DRS_TEXTUREFACTOR,0xff008000);
 				return;
@@ -2248,7 +2248,7 @@ void HeightMapRenderObjClass::renderExtraBlendTiles()
 				Real p2=data[idx + 1 + xExtent]*MAP_HEIGHT_SCALE;
 				Real p3=data[idx + xExtent]*MAP_HEIGHT_SCALE;
 				if (cliffState && abs(p0-p2) > abs(p1-p3))	//cliffs sometimes force a flip
-					flipState = TRUE;
+					flipState = true;
 
 				vb->x=(x-border)*MAP_XY_FACTOR;
 				vb->y=(y-border)*MAP_XY_FACTOR;

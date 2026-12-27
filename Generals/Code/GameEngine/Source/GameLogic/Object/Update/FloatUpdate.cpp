@@ -47,7 +47,7 @@
 FloatUpdateModuleData::FloatUpdateModuleData()
 {
 
-	m_enabled = FALSE;
+	m_enabled = false;
 
 }
 
@@ -96,7 +96,7 @@ UpdateSleepTime FloatUpdate::update()
 /// @todo srj use SLEEPY_UPDATE here
 
 	// if we're not enabled, do nothing
-	if( m_enabled == TRUE )
+	if( m_enabled == true )
 	{
 		// get object position
 		const Coord3D *pos = getObject()->getPosition();

@@ -195,7 +195,7 @@ CrateTemplate::CrateTemplate()
 	m_veterancyLevel = LEVEL_INVALID;
 	m_killerScience = SCIENCE_INVALID;
 	m_possibleCrates.clear();
-	m_isOwnedByMaker = FALSE;
+	m_isOwnedByMaker = false;
 }
 
 CrateTemplate::~CrateTemplate()

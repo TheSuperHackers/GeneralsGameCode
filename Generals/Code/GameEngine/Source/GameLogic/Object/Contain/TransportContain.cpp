@@ -55,7 +55,7 @@ TransportContainModuleData::TransportContainModuleData()
 	m_scatterNearbyOnExit = true;
 	m_orientLikeContainerOnExit = false;
 	m_keepContainerVelocityOnExit = false;
-	m_goAggressiveOnExit = FALSE;
+	m_goAggressiveOnExit = false;
 	m_resetMoodCheckTimeOnExit = true;
 	m_destroyRidersWhoAreNotFreeToExit = false;
 	m_exitPitchRate = 0.0f;
@@ -335,7 +335,7 @@ void TransportContain::createPayload()
 
 	if( contain )
 	{
-		contain->enableLoadSounds( FALSE );
+		contain->enableLoadSounds( false );
 		for( int i = 0; i < count; i++ )
 		{
 			//We are creating a transport that comes with a initial payload, so add it now!
@@ -349,10 +349,10 @@ void TransportContain::createPayload()
 				DEBUG_CRASH( ( "DeliverPayload: PutInContainer %s is full, or not valid for the payload %s!", object->getName().str(), self->m_initialPayload.name.str() ) );
 			}
 		}
-		contain->enableLoadSounds( TRUE );
+		contain->enableLoadSounds( true );
 	}
 
-	m_payloadCreated = TRUE;
+	m_payloadCreated = true;
 
 }
 
@@ -362,7 +362,7 @@ UpdateSleepTime TransportContain::update()
 {
 	const TransportContainModuleData *moduleData = getTransportContainModuleData();
 
-	if (m_payloadCreated == FALSE)
+	if (m_payloadCreated == false)
 	{
 #if RETAIL_COMPATIBLE_CRC
 		createPayload();
@@ -455,7 +455,7 @@ void TransportContain::killRidersWhoAreNotFreeToExit()
 Bool TransportContain::isSpecificRiderFreeToExit(Object* specificObject)
 {
 	if( specificObject == nullptr )
-		return TRUE;	// I can, in general, exit people.
+		return true;	// I can, in general, exit people.
 
 	// This is a override, not an extend.  I will check for game legality for
 	// okaying the call to exitObjectViaDoor.
@@ -465,34 +465,34 @@ Bool TransportContain::isSpecificRiderFreeToExit(Object* specificObject)
 	// allowing people to exit...
 	const AIUpdateInterface* ai = me->getAIUpdateInterface();
 	if (ai && ai->getAiFreeToExit(specificObject) != FREE_TO_EXIT)
-		return FALSE;
+		return false;
 
 #if !RETAIL_COMPATIBLE_CRC
 	// TheSuperHackers @bugfix Stubbjax/bobtista 01/08/2026 If our container is itself contained,
 	// then we are not free to exit.
 	if (me->isContained())
 	{
-		return FALSE;
+		return false;
 	}
 #endif
 
   // I can always kick people out if I am in the air, I know what I'm doing
   if (me->isUsingAirborneLocomotor())
-   	return TRUE;
+   	return true;
 
   const Coord3D *myPosition = me->getPosition();
  	if (!specificObject->getAIUpdateInterface())
-		return FALSE;
+		return false;
 
 	const Locomotor *hisLocomotor = specificObject->getAIUpdateInterface()->getCurLocomotor();
 	if( hisLocomotor == nullptr )
-   	return FALSE;
+   	return false;
 
   // He can't get to this spot naturally, so I can't force him there.  (amphib transport)
   if (!TheAI->pathfinder()->validMovementTerrain(me->getLayer(), hisLocomotor, myPosition))
-   	return FALSE;
+   	return false;
 
-  return TRUE;
+  return true;
 }
 
 // ------------------------------------------------------------------------------------------------

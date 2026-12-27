@@ -268,16 +268,16 @@ NetworkInterface *NetworkInterface::createNetwork()
  */
 Network::Network()
 {
-	m_checkCRCsThisFrame = FALSE;
-	m_didSelfSlug = FALSE;
-	m_frameDataReady = FALSE;
-	m_isStalling = FALSE;
-	m_sawCRCMismatch = FALSE;
+	m_checkCRCsThisFrame = false;
+	m_didSelfSlug = false;
+	m_frameDataReady = false;
+	m_isStalling = false;
+	m_sawCRCMismatch = false;
 	m_conMgr = nullptr;
 	m_messageWindow = nullptr;
 
 #if defined(RTS_DEBUG)
-	m_networkOn = TRUE;
+	m_networkOn = true;
 #endif
 }
 
@@ -334,16 +334,16 @@ void Network::init()
 	m_frameRate = 30;
 	m_lastExecutionFrame = m_runAhead - 1; // subtract 1 since we're starting on frame 0
 	m_lastFrameCompleted = m_runAhead - 1; // subtract 1 since we're starting on frame 0
-	m_frameDataReady = FALSE;
-	m_isStalling = FALSE;
-	m_didSelfSlug = FALSE;
+	m_frameDataReady = false;
+	m_isStalling = false;
+	m_didSelfSlug = false;
 
 	m_localStatus = NETLOCALSTATUS_PREGAME;
 
 	QueryPerformanceFrequency((LARGE_INTEGER *)&m_perfCountFreq);
 	m_nextFrameTime = 0;
-	m_sawCRCMismatch = FALSE;
-	m_checkCRCsThisFrame = FALSE;
+	m_sawCRCMismatch = false;
+	m_checkCRCsThisFrame = false;
 
 	DEBUG_LOG(("Network timing values:"));
 	DEBUG_LOG(("NetworkFPSHistoryLength: %d", TheGlobalData->m_networkFPSHistoryLength));
@@ -361,15 +361,15 @@ void Network::init()
 
 
 #if defined(RTS_DEBUG)
-	m_networkOn = TRUE;
+	m_networkOn = true;
 #endif
 }
 
 void Network::setSawCRCMismatch()
 {
-	m_sawCRCMismatch = TRUE;
+	m_sawCRCMismatch = true;
 
-	TheScriptActions->closeWindows( TRUE );
+	TheScriptActions->closeWindows( true );
 	m_messageWindow = TheWindowManager->winCreateFromScript("Menus/CRCMismatch.wnd");
 	TheScriptEngine->startEndGameTimer();
 
@@ -555,9 +555,9 @@ Bool Network::processCommand(GameMessage *msg)
 		m_lastFrameCompleted = executionFrame;
 		DEBUG_LOG(("Network::processCommand - player leaving on frame %d", executionFrame));
 		m_localStatus = NETLOCALSTATUS_LEAVING;
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 /**
@@ -565,15 +565,15 @@ Bool Network::processCommand(GameMessage *msg)
  */
 Bool Network::AllCommandsReady(UnsignedInt frame) {
 	if (m_conMgr == nullptr) {
-		return TRUE;
+		return true;
 	}
 
 	if (m_localStatus == NETLOCALSTATUS_PREGAME) {
-		return TRUE;
+		return true;
 	}
 
 	if (m_localStatus == NETLOCALSTATUS_POSTGAME) {
-		return TRUE;
+		return true;
 	}
 
 	return m_conMgr->allCommandsReady(frame);// && m_conMgr->allCRCsReady(frame);
@@ -587,7 +587,7 @@ void Network::RelayCommandsToCommandList(UnsignedInt frame) {
 	if ((m_conMgr == nullptr) || (m_localStatus == NETLOCALSTATUS_PREGAME)) {
 		return;
 	}
-	m_checkCRCsThisFrame = FALSE;
+	m_checkCRCsThisFrame = false;
 	NetCommandList *netcmdlist = m_conMgr->getFrameCommandList(frame);
 	NetCommandRef *msg = netcmdlist->getFirstMessage();
 	while (msg != nullptr) {
@@ -679,9 +679,9 @@ void Network::processDestroyPlayerCommand(NetDestroyPlayerCommandMsg *msg)
 	{
 		GameMessage *msg = newInstance(GameMessage)(GameMessage::MSG_SELF_DESTRUCT);
 #if RETAIL_COMPATIBLE_CRC
-		const Bool transferAssets = FALSE;
+		const Bool transferAssets = false;
 #else
-		const Bool transferAssets = TRUE;
+		const Bool transferAssets = true;
 #endif
 		msg->appendBooleanArgument(transferAssets);
 		msg->friend_setPlayerIndex(pPlayer->getPlayerIndex());
@@ -703,11 +703,11 @@ void Network::update()
 // 3. Check to see if all the commands for the next frame are there.
 // 4. If all commands are there, put that frame's commands on TheCommandList.
 //
-	m_frameDataReady = FALSE;
-	m_isStalling = FALSE;
+	m_frameDataReady = false;
+	m_isStalling = false;
 
 #if defined(RTS_DEBUG)
-	if (m_networkOn == FALSE) {
+	if (m_networkOn == false) {
 		return;
 	}
 #endif
@@ -716,7 +716,7 @@ void Network::update()
 	if (m_conMgr != nullptr) {
 		if (m_localStatus == NETLOCALSTATUS_INGAME) {
 			m_conMgr->updateRunAhead(m_runAhead, m_frameRate, m_didSelfSlug, getExecutionFrame());
-			m_didSelfSlug = FALSE;
+			m_didSelfSlug = false;
 		}
 		//m_conMgr->update(); // Do the priority thing, packetize thing. This also calls the Transport::update function.
 									 // depacketizes the incoming packets and puts them on the Network command list.
@@ -736,7 +736,7 @@ void Network::update()
 		if (timeForNewFrame()) {
 			// This needs to come after any other pre-frame execution checks as this changes the timing variables.
 			RelayCommandsToCommandList(TheGameLogic->getFrame());	// Put the commands for the next frame on TheCommandList.
-			m_frameDataReady = TRUE; // Tell the GameEngine to run the commands for the new frame.
+			m_frameDataReady = true; // Tell the GameEngine to run the commands for the new frame.
 		}
 	}
 	else {
@@ -749,16 +749,16 @@ void Network::update()
 void Network::liteupdate() {
 
 #if defined(RTS_DEBUG)
-	if (m_networkOn == FALSE) {
+	if (m_networkOn == false) {
 		return;
 	}
 #endif
 
 	if (m_conMgr != nullptr) {
 		if (m_localStatus == NETLOCALSTATUS_PREGAME) {
-			m_conMgr->update(FALSE);
+			m_conMgr->update(false);
 		} else {
-			m_conMgr->update(TRUE);
+			m_conMgr->update(true);
 		}
 	}
 }
@@ -797,7 +797,7 @@ Bool Network::timeForNewFrame() {
 			__int64 oldFrameDelay = frameDelay;
 			frameDelay += oldFrameDelay / 10; // temporarily decrease the frame rate by 20%.
 //			DEBUG_LOG(("Average cushion = %f, run ahead percentage = %f.  Adjusting frameDelay from %I64d to %I64d", cushion, runAheadPercentage, oldFrameDelay, frameDelay));
-			m_didSelfSlug = TRUE;
+			m_didSelfSlug = true;
 //		} else {
 //			DEBUG_LOG(("Average cushion = %f, run ahead percentage = %f", cushion, runAheadPercentage));
 		}
@@ -818,10 +818,10 @@ Bool Network::timeForNewFrame() {
 //			DEBUG_LOG(("m_nextFrameTime = %I64d", m_nextFrameTime));
 		}
 
-		return TRUE;
+		return true;
 	}
 //	DEBUG_LOG(("Slowing down frame rate. frame rate = %d, frame delay = %I64d, curTime - m_nextFrameTime = %I64d", m_frameRate, frameDelay, curTime - m_nextFrameTime));
-	return FALSE;
+	return false;
 }
 
 /**
@@ -961,7 +961,7 @@ void Network::quitGame() {
 #if !RTS_GENERALS || !RETAIL_COMPATIBLE_CRC
 	// Blow up / Transfer your units when you quit.  Like a normal quit menu quit.
 	GameMessage *msg = TheMessageStream->appendMessage(GameMessage::MSG_SELF_DESTRUCT);
-	msg->appendBooleanArgument(TRUE);
+	msg->appendBooleanArgument(true);
 #endif
 
 	TheGameLogic->exitGame();
@@ -1047,10 +1047,10 @@ Int Network::getSlotAverageFPS(Int slot) {
 
 #if defined(RTS_DEBUG)
 void Network::toggleNetworkOn() {
-	if (m_networkOn == TRUE) {
-		m_networkOn = FALSE;
+	if (m_networkOn == true) {
+		m_networkOn = false;
 	} else {
-		m_networkOn = TRUE;
+		m_networkOn = true;
 	}
 }
 #endif

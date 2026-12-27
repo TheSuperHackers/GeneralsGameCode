@@ -77,41 +77,41 @@ Bool ConvertToHijackedVehicleCrateCollide::isValidToExecute( const Object *other
 {
 	if( !CrateCollide::isValidToExecute(other) )
 	{
-		return FALSE;
+		return false;
 	}
 
 	if( other->isEffectivelyDead() )
 	{
-		return FALSE;// can't hijack a dead vehicle
+		return false;// can't hijack a dead vehicle
 	}
 
 	if( other->isKindOf( KINDOF_IMMUNE_TO_CAPTURE ) )
 	{
-		return FALSE; //Kris: Patch 1.03 -- Prevent hijackers from being able to hijack battle buses.
+		return false; //Kris: Patch 1.03 -- Prevent hijackers from being able to hijack battle buses.
 	}
 
 	if( other->isKindOf( KINDOF_AIRCRAFT ) || other->isKindOf( KINDOF_BOAT ) )
 	{
 		//Can't hijack planes and boats!
-		return FALSE;
+		return false;
 	}
 
 	if( other->isKindOf( KINDOF_DRONE ) )
 	{
 		//Can't hijack drones!
-		return FALSE;
+		return false;
 	}
 
 	if( other->getStatusBits().test( OBJECT_STATUS_HIJACKED ) )
 	{
-		return FALSE;// oops, sorry, I'll jack the next one.
+		return false;// oops, sorry, I'll jack the next one.
 	}
 
 	Relationship r = getObject()->getRelationship( other );
 	//Only hijack enemy objects
 	if( r != ENEMIES )
 	{
-		return FALSE;
+		return false;
 	}
 
 	if( other->isKindOf( KINDOF_TRANSPORT ) )
@@ -119,14 +119,14 @@ Bool ConvertToHijackedVehicleCrateCollide::isValidToExecute( const Object *other
 		//Kris: Allow empty transports to be hijacked.
 		if( other->getContain() && other->getContain()->getContainCount() > 0 )
 		{
-			return FALSE;// dustin sez: do not jack vehicles that may carry hostile passengers
+			return false;// dustin sez: do not jack vehicles that may carry hostile passengers
 		}
 	}
 
 	//Kris: Make sure you can't hijack any aircraft (or hijack-enter).
 	if( other->isKindOf( KINDOF_AIRCRAFT ) )
 	{
-		return FALSE;
+		return false;
 	}
 
 	//VeterancyLevel veterancyLevel = other->getVeterancyLevel();
@@ -135,7 +135,7 @@ Bool ConvertToHijackedVehicleCrateCollide::isValidToExecute( const Object *other
 	//	return FALSE;
 	//}
 
-	return TRUE;
+	return true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -190,18 +190,18 @@ Bool ConvertToHijackedVehicleCrateCollide::executeCrateBehavior( Object *other )
 	if ( targetExp && jackerExp )
 	{
 		VeterancyLevel highestLevel = std::max(jackerExp->getVeterancyLevel(), targetExp->getVeterancyLevel());
-		jackerExp->setVeterancyLevel( highestLevel, FALSE );
-		targetExp->setVeterancyLevel( highestLevel, FALSE );
+		jackerExp->setVeterancyLevel( highestLevel, false );
+		targetExp->setVeterancyLevel( highestLevel, false );
 	}
 
 
-	Bool targetCanEject = FALSE;
+	Bool targetCanEject = false;
 	BehaviorModule **dmi = nullptr;
 	for( dmi = other->getBehaviorModules(); *dmi; ++dmi )
 	{
 		if( (*dmi)->getEjectPilotDieInterface() )
 		{
-			targetCanEject = TRUE;
+			targetCanEject = true;
 			break;
 		}
 	}
@@ -209,7 +209,7 @@ Bool ConvertToHijackedVehicleCrateCollide::executeCrateBehavior( Object *other )
 	if ( ! targetCanEject )
 	{
 		TheGameLogic->destroyObject( obj );
-		return TRUE;
+		return true;
 	}
 
 	// I we have made it this far, we are going to ride in this vehicle for a while
@@ -219,8 +219,8 @@ Bool ConvertToHijackedVehicleCrateCollide::executeCrateBehavior( Object *other )
 	if( hijackerUpdate )
 	{
 		hijackerUpdate->setTargetObject( other );
-		hijackerUpdate->setIsInVehicle( TRUE );
-		hijackerUpdate->setUpdate( TRUE );
+		hijackerUpdate->setIsInVehicle( true );
+		hijackerUpdate->setUpdate( true );
 
 		// flag bits so hijacker won't be selectible or collideable
 		//while within the vehicle
@@ -248,7 +248,7 @@ Bool ConvertToHijackedVehicleCrateCollide::executeCrateBehavior( Object *other )
 		obj->getDrawable()->setDrawableHidden( true );
 
 	// By returning FALSE, we will not remove the object (Hijacker)
-	return FALSE;
+	return false;
 //	return TRUE;
 }
 

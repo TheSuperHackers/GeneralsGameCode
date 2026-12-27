@@ -113,7 +113,7 @@ void SaveCallbacks( GameWindow *window, HWND dialog )
 
 	// if there was a window we have a change
 	if( window )
-		TheEditor->setUnsaved( TRUE );
+		TheEditor->setUnsaved( true );
 
 }
 
@@ -213,7 +213,7 @@ static void loadUserWindows( HWND listbox, GameWindow *root )
 		return;
 
 	// is this a candidate
-	if( TheEditor->windowIsGadget( root ) == FALSE )
+	if( TheEditor->windowIsGadget( root ) == false )
 	{
 		WinInstanceData *instData = root->winGetInstanceData();
 		Int index;

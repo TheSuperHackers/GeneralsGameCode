@@ -166,7 +166,7 @@ UpdateSleepTime FlammableUpdate::update()
 		}
 		stopBurningSound();
 		me->clearStatus( MAKE_OBJECT_STATUS_MASK( OBJECT_STATUS_AFLAME ) );
-		me->getBodyModule()->setAflame( FALSE );
+		me->getBodyModule()->setAflame( false );
 		me->clearModelConditionState( MODELCONDITION_AFLAME );
 	}
 
@@ -201,7 +201,7 @@ void FlammableUpdate::tryToIgnite()
 	{
 		Object *me = getObject();
 		me->setStatus( MAKE_OBJECT_STATUS_MASK( OBJECT_STATUS_AFLAME ) );
-		me->getBodyModule()->setAflame( TRUE );
+		me->getBodyModule()->setAflame( true );
 		me->setModelConditionState( MODELCONDITION_AFLAME );
 		startBurningSound();
 
@@ -266,9 +266,9 @@ void FlammableUpdate::stopBurningSound()
 Bool FlammableUpdate::wouldIgnite()
 {
 	if( m_status == FS_NORMAL )
-		return TRUE;
+		return true;
 
-	return FALSE;
+	return false;
 }
 
 // ------------------------------------------------------------------------------------------------

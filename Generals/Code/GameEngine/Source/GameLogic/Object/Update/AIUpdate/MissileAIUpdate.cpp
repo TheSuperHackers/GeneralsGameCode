@@ -68,7 +68,7 @@ MissileAIUpdateModuleData::MissileAIUpdateModuleData()
 	m_diveDistance = 0.0f;
 	m_ignitionFX = nullptr;
 	m_useWeaponSpeed = false;
-	m_detonateOnNoFuel = FALSE;
+	m_detonateOnNoFuel = false;
 	m_garrisonHitKillCount = 0;
 	m_garrisonHitKillFX = nullptr;
 	m_lockDistance = 75.0f;
@@ -123,7 +123,7 @@ MissileAIUpdate::MissileAIUpdate( Thing *thing, const ModuleData* moduleData ) :
 	m_maxAccel = BIGNUM;
 	m_detonationWeaponTmpl = nullptr;
 	m_exhaustSysTmpl = nullptr;
-	m_isTrackingTarget = FALSE;
+	m_isTrackingTarget = false;
 	m_exhaustID = INVALID_PARTICLE_SYSTEM_ID;
 	m_extraBonusFlags = 0;
 	m_originalTargetPos.zero();
@@ -264,7 +264,7 @@ void MissileAIUpdate::projectileFireAtObjectOrPosition( const Object *victim, co
 		// ick. const-cast is evil. fix. (srj)
  		aiMoveToObject(const_cast<Object*>(victim), CMD_FROM_AI );
 		m_originalTargetPos = *victim->getPosition();
-		m_isTrackingTarget = TRUE;// Remember that I was originally shot at a moving object, so if the
+		m_isTrackingTarget = true;// Remember that I was originally shot at a moving object, so if the
 		// target dies I can do something cool.
 		m_victimID = victim->getID();
 	}

@@ -156,7 +156,7 @@ static Bool saveType( GameWindow *window, FILE *fp, Int dataIndent )
 	sprintf( &buffer[ dataIndent ], "WINDOWTYPE = %s;\n", type );
 	writeBufferToFile( fp, buffer );
 
-	return TRUE;
+	return true;
 
 }
 
@@ -189,7 +189,7 @@ static Bool savePosition( GameWindow *window, FILE *fp, Int dataIndent )
 					 TheDisplay->getWidth(), TheDisplay->getHeight() );
 	writeBufferToFile( fp, buffer );
 
-	return TRUE;
+	return true;
 
 }
 
@@ -204,7 +204,7 @@ static Bool saveName( GameWindow *window, FILE *fp, Int dataIndent )
 					 TheEditor->getSaveFilename(), instData->m_decoratedNameString.str() );
 	writeBufferToFile( fp, buffer );
 
-	return TRUE;
+	return true;
 
 }
 
@@ -219,7 +219,7 @@ static Bool saveStatus( GameWindow *window, FILE *fp, Int dataIndent )
 
 	sprintf( &buffer[ dataIndent ], "STATUS = " );
 	i = 0;
-	bitWritten = FALSE;
+	bitWritten = false;
 	while( WindowStatusNames[ i ] )
 	{
 
@@ -228,12 +228,12 @@ static Bool saveStatus( GameWindow *window, FILE *fp, Int dataIndent )
 		{
 
 			// if this is an additional bit add a +
-			if( bitWritten == TRUE )
+			if( bitWritten == true )
 				strlcat(buffer, "+", ARRAY_SIZE(buffer));
 
 			// add status name
 			strlcat(buffer, WindowStatusNames[ i ], ARRAY_SIZE(buffer));
-			bitWritten = TRUE;
+			bitWritten = true;
 
 		}
 		i++;
@@ -241,14 +241,14 @@ static Bool saveStatus( GameWindow *window, FILE *fp, Int dataIndent )
 	}
 
 	// if no bits written write NONE in the file
-	if( bitWritten == FALSE )
+	if( bitWritten == false )
 		strlcat(buffer, "NONE", ARRAY_SIZE(buffer));
 
 	// complete line and write
 	strlcat(buffer, ";\n", ARRAY_SIZE(buffer));
 	writeBufferToFile( fp, buffer );
 
-	return TRUE;
+	return true;
 
 }
 
@@ -263,7 +263,7 @@ static Bool saveStyle( GameWindow *window, FILE *fp, Int dataIndent )
 
 	sprintf( &buffer[ dataIndent ], "STYLE = " );
 	i = 0;
-	bitWritten = FALSE;
+	bitWritten = false;
 	while( WindowStyleNames[ i ] )
 	{
 
@@ -272,12 +272,12 @@ static Bool saveStyle( GameWindow *window, FILE *fp, Int dataIndent )
 		{
 
 			// if this is an additional bit add a +
-			if( bitWritten == TRUE )
+			if( bitWritten == true )
 				strlcat(buffer, "+", ARRAY_SIZE(buffer));
 
 			// add status name
 			strlcat(buffer, WindowStyleNames[ i ], ARRAY_SIZE(buffer));
-			bitWritten = TRUE;
+			bitWritten = true;
 
 		}
 		i++;
@@ -285,14 +285,14 @@ static Bool saveStyle( GameWindow *window, FILE *fp, Int dataIndent )
 	}
 
 	// if no bits written write NONE in the file
-	if( bitWritten == FALSE )
+	if( bitWritten == false )
 		strlcat(buffer, "NONE", ARRAY_SIZE(buffer));
 
 	// complete line and write
 	strlcat(buffer, ";\n", ARRAY_SIZE(buffer));
 	writeBufferToFile( fp, buffer );
 
-	return TRUE;
+	return true;
 
 }
 
@@ -306,7 +306,7 @@ static Bool saveCallbacks( GameWindow *window, FILE *fp, Int dataIndent )
 
 	// if no edit data don't write anything for callbacks
 	if( editData == nullptr )
-		return FALSE;
+		return false;
 
 	// system
 	AsciiString name;
@@ -338,7 +338,7 @@ static Bool saveCallbacks( GameWindow *window, FILE *fp, Int dataIndent )
 	sprintf( &buffer[ dataIndent ], "DRAWCALLBACK = \"%s\";\n", name.str() );
 	writeBufferToFile( fp, buffer );
 
-	return TRUE;
+	return true;
 
 }
 
@@ -354,7 +354,7 @@ static Bool  saveHeaderTemplate(GameWindow *window, FILE *fp, Int dataIndent  )
 	sprintf( &buffer[ dataIndent ], "HEADERTEMPLATE = \"%s\";\n", headerName.str() );
 	writeBufferToFile( fp, buffer );
 
-	return TRUE;
+	return true;
 }
 
 // saveFont ===================================================================
@@ -366,14 +366,14 @@ static Bool saveFont( GameWindow *window, FILE *fp, Int dataIndent )
 
 	// if no font data don't write anything
 	if( font == nullptr )
-		return TRUE;
+		return true;
 
 	// write the font data
 	sprintf( &buffer[ dataIndent ], "FONT = NAME: \"%s\", SIZE: %d, BOLD: %d;\n",
 					 font->nameString.str(), font->pointSize, font->bold );
 	writeBufferToFile( fp, buffer );
 
-	return TRUE;
+	return true;
 
 }
 
@@ -392,7 +392,7 @@ static Bool saveTooltipText( GameWindow *window, FILE *fp, Int dataIndent )
 
 	}
 
-	return TRUE;
+	return true;
 
 }
 
@@ -411,7 +411,7 @@ static Bool saveTooltipDelay( GameWindow *window, FILE *fp, Int dataIndent )
 
 	//}  // end if
 
-	return TRUE;
+	return true;
 
 }
 
@@ -431,7 +431,7 @@ static Bool saveText( GameWindow *window, FILE *fp, Int dataIndent )
 
 	}
 
-	return TRUE;
+	return true;
 
 }
 
@@ -478,7 +478,7 @@ static Bool saveTextColor( GameWindow *window, FILE *fp, Int dataIndent )
 
 	}
 
-	return TRUE;
+	return true;
 
 }
 
@@ -497,9 +497,9 @@ static Bool tokenIsEnabledData( const char *token )
 			strcmp( token, "COMBOBOXEDITBOXENABLEDDRAWDATA" ) == 0 ||
 			strcmp( token, "COMBOBOXLISTBOXENABLEDDRAWDATA" ) == 0 ||
 			strcmp( token, "SLIDERTHUMBENABLEDDRAWDATA" ) == 0 )
-		return TRUE;
+		return true;
 
-	return FALSE;
+	return false;
 
 }
 
@@ -517,9 +517,9 @@ static Bool tokenIsDisabledData( const char *token )
 			strcmp( token, "COMBOBOXEDITBOXDISABLEDDRAWDATA" ) == 0 ||
 			strcmp( token, "COMBOBOXLISTBOXDISABLEDDRAWDATA" ) == 0 ||
 			strcmp( token, "SLIDERTHUMBDISABLEDDRAWDATA" ) == 0 )
-		return TRUE;
+		return true;
 
-	return FALSE;
+	return false;
 
 }
 
@@ -537,9 +537,9 @@ static Bool tokenIsHiliteData( const char *token )
 			strcmp( token, "COMBOBOXEDITBOXHILITEDRAWDATA" ) == 0 ||
 			strcmp( token, "COMBOBOXDROPDOWNBUTTONHILITEDRAWDATA" ) == 0 ||
 			strcmp( token, "SLIDERTHUMBHILITEDRAWDATA" ) == 0 )
-		return TRUE;
+		return true;
 
-	return FALSE;
+	return false;
 
 }
 
@@ -578,7 +578,7 @@ static Bool saveDrawData( const char *token, GameWindow *window,
 
 			DEBUG_LOG(( "Save draw data, unknown token '%s'", token ));
 			assert( 0 );
-			return FALSE;
+			return false;
 
 		}
 
@@ -600,7 +600,7 @@ static Bool saveDrawData( const char *token, GameWindow *window,
 
 	}
 
-	return TRUE;
+	return true;
 
 }
 
@@ -618,7 +618,7 @@ static Bool saveListboxData( GameWindow *window, FILE *fp, Int dataIndent )
 		DEBUG_LOG(( "No listbox data to save for window '%d'",
 						 window->winGetWindowId() ));
 		assert( 0 );
-		return FALSE;
+		return false;
 
 	}
 
@@ -686,7 +686,7 @@ static Bool saveListboxData( GameWindow *window, FILE *fp, Int dataIndent )
 
 	}
 
-	return TRUE;
+	return true;
 
 }
 
@@ -704,7 +704,7 @@ static Bool saveComboBoxData( GameWindow *window, FILE *fp, Int dataIndent )
 		DEBUG_LOG(( "No comboData data to save for window '%d'",
 						 window->winGetWindowId() ));
 		assert( 0 );
-		return FALSE;
+		return false;
 
 	}
 
@@ -785,7 +785,7 @@ static Bool saveComboBoxData( GameWindow *window, FILE *fp, Int dataIndent )
 
 		}
 	}
-	return TRUE;
+	return true;
 
 }
 
@@ -804,14 +804,14 @@ static Bool saveRadioButtonData( GameWindow *window, FILE *fp, Int dataIndent )
 		DEBUG_LOG(( "No radio button data to save for window '%d'",
 						 window->winGetWindowId() ));
 		assert( 0 );
-		return FALSE;
+		return false;
 
 	}
 
 	sprintf( &buffer[ dataIndent ], "RADIOBUTTONDATA = GROUP: %d;\n", radioData->group );
 	writeBufferToFile( fp, buffer );
 
-	return TRUE;
+	return true;
 
 }
 
@@ -829,7 +829,7 @@ static Bool saveSliderData( GameWindow *window, FILE *fp, Int dataIndent )
 		DEBUG_LOG(( "No slider data in window to save for window %d",
 							window->winGetWindowId() ));
 		assert( 0 );
-		return FALSE;
+		return false;
 
 	}
 
@@ -849,7 +849,7 @@ static Bool saveSliderData( GameWindow *window, FILE *fp, Int dataIndent )
 
 	}
 
-	return TRUE;
+	return true;
 
 }
 
@@ -867,14 +867,14 @@ static Bool saveStaticTextData( GameWindow *window, FILE *fp, Int dataIndent )
 		DEBUG_LOG(( "No text data in window to save for window %d",
 							window->winGetWindowId() ));
 		assert( 0 );
-		return FALSE;
+		return false;
 
 	}
 
 	sprintf( &buffer[ dataIndent ], "STATICTEXTDATA = CENTERED: %d;\n", textData->centered );
 	writeBufferToFile( fp, buffer );
 
-	return TRUE;
+	return true;
 
 }
 
@@ -892,7 +892,7 @@ static Bool saveTextEntryData( GameWindow *window, FILE *fp, Int dataIndent )
 		DEBUG_LOG(( "No text entry data in window to save for window %d",
 							window->winGetWindowId() ));
 		assert( 0 );
-		return FALSE;
+		return false;
 
 	}
 
@@ -907,7 +907,7 @@ static Bool saveTextEntryData( GameWindow *window, FILE *fp, Int dataIndent )
 	sprintf( &buffer[ dataIndent ], "                ASCIIONLY: %d;\n", entryData->aSCIIOnly );
 	writeBufferToFile( fp, buffer );
 
-	return TRUE;
+	return true;
 
 }
 
@@ -925,7 +925,7 @@ static Bool saveTabControlData( GameWindow *window, FILE *fp, Int dataIndent )
 		DEBUG_LOG(( "No text entry data in window to save for window %d",
 							window->winGetWindowId() ));
 		assert( 0 );
-		return FALSE;
+		return false;
 
 	}
 
@@ -955,7 +955,7 @@ static Bool saveTabControlData( GameWindow *window, FILE *fp, Int dataIndent )
 	sprintf( &buffer[ dataIndent ], "\n" );
 	writeBufferToFile( fp, buffer );
 
-	return TRUE;
+	return true;
 }
 // saveGadgetData =============================================================
 /** Save data for specific gadgets */
@@ -979,7 +979,7 @@ static Bool saveGadgetData( GameWindow *window, FILE *fp, Int dataIndent )
 	else if( BitIsSet( window->winGetStyle(), GWS_TAB_CONTROL ) )
 		return saveTabControlData( window, fp, dataIndent );
 
-	return TRUE;
+	return true;
 
 }
 
@@ -991,7 +991,7 @@ static Bool saveGadgetData( GameWindow *window, FILE *fp, Int dataIndent )
 static Bool saveWindow( FILE *fp, GameWindow *window, Int indent )
 {
 	GameWindow *child;
-	Bool success = TRUE;
+	Bool success = true;
 	Int dataIndent = indent + INDENT_SIZE;
 //	WinInstanceData *instData = window->winGetInstanceData();
 
@@ -1031,7 +1031,7 @@ static Bool saveWindow( FILE *fp, GameWindow *window, Int indent )
 	// themselves, only generic stuff, except for the Tab Control again, which
 	// is the gadget with children exception
 	//
-	if( (TheEditor->windowIsGadget( window ) == FALSE)  ||  BitIsSet(window->winGetStyle(), GWS_TAB_CONTROL) )
+	if( (TheEditor->windowIsGadget( window ) == false)  ||  BitIsSet(window->winGetStyle(), GWS_TAB_CONTROL) )
 	{
 
 		child = window->winGetChild();
@@ -1052,7 +1052,7 @@ static Bool saveWindow( FILE *fp, GameWindow *window, Int indent )
 
 				// save child data
 				success = saveWindow( fp, child, indent + INDENT_SIZE );
-				if( success == FALSE )
+				if( success == false )
 					break;
 
 				// previous child
@@ -1105,7 +1105,7 @@ void GUIEdit::validateNames( GameWindow *root, char *filename, Bool *valid )
 
 		sprintf( offendingNames, "Filename '%s' is too long.  The max is '%d' for filename AND window name!\n",
 						 filename, MAX_WINDOW_NAME_LEN );
-		*valid = FALSE;
+		*valid = false;
 		return;
 
 	}
@@ -1120,7 +1120,7 @@ void GUIEdit::validateNames( GameWindow *root, char *filename, Bool *valid )
 		strlcat(offendingNames, ":", ARRAY_SIZE(offendingNames));
 		strlcat(offendingNames, instData->m_decoratedNameString.str(), ARRAY_SIZE(offendingNames));
 		strlcat(offendingNames, "\n", ARRAY_SIZE(offendingNames));
-		*valid = FALSE;
+		*valid = false;
 
 	}
 
@@ -1134,7 +1134,7 @@ void GUIEdit::validateNames( GameWindow *root, char *filename, Bool *valid )
 		strlcat(offendingNames, ":", ARRAY_SIZE(offendingNames));
 		strlcat(offendingNames, instData->m_decoratedNameString.str(), ARRAY_SIZE(offendingNames));
 		strlcat(offendingNames, "\n", ARRAY_SIZE(offendingNames));
-		*valid = FALSE;
+		*valid = false;
 
 	}
 
@@ -1204,7 +1204,7 @@ Bool GUIEdit::saveData( char *filePathAndFilename, char *filename )
 	Int version = WindowLayoutCurrentVersion;
 	FILE *fp;
 	GameWindow *window;
-	Bool success = TRUE;
+	Bool success = true;
 
 	// write the editor config file
 	writeConfigFile( GUIEDIT_CONFIG_FILENAME );
@@ -1214,23 +1214,23 @@ Bool GUIEdit::saveData( char *filePathAndFilename, char *filename )
 
 	// sanity
 	if( filePathAndFilename == nullptr )
-		return FALSE;
+		return false;
 
 	// check for empty layout and just get out of here
 	window = TheWindowManager->winGetWindowList();
 	if( window == nullptr )
-		return TRUE;
+		return true;
 
 	// check all the names for sizes once decorated with filename
-	Bool valid = TRUE;
+	Bool valid = true;
 	sprintf( offendingNames, "\nOne or more window names are illegal.  A window name PLUS the filename must be under '%d' characters and names cannot be duplicates.\n\nList of illegal window names:\n\n",
 					 MAX_WINDOW_NAME_LEN );
 	validateNames( window, filename, &valid );
-	if( valid == FALSE )
+	if( valid == false )
 	{
 
 		MessageBox( getWindowHandle(), offendingNames, "Window Name Error", MB_OK );
-		return FALSE;
+		return false;
 
 	}
 
@@ -1241,7 +1241,7 @@ Bool GUIEdit::saveData( char *filePathAndFilename, char *filename )
 	// open the file
 	fp = fopen( filePathAndFilename, "w" );
 	if( fp == nullptr )
-		return FALSE;
+		return false;
 
 	// write out a single line for our window file version
 	fprintf( fp, "FILE_VERSION = %d;\n", version );
@@ -1266,7 +1266,7 @@ Bool GUIEdit::saveData( char *filePathAndFilename, char *filename )
 	{
 
 		success = saveWindow( fp, window, 0 );
-		if( success == FALSE )
+		if( success == false )
 			break;
 		window = window->winGetPrev();
 

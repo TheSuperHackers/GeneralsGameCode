@@ -1432,7 +1432,7 @@ Bool PhysicsBehavior::checkForOverlapCollision(Object *other)
 	Bool backCrushed = crusheeBody->getBackCrushed();
 	if( !(frontCrushed && backCrushed) )
 	{
-		Bool crushIt = FALSE;
+		Bool crushIt = false;
 
 		const Coord3D *dir = crusherMe->getUnitDirectionVector2D();
 		const Coord3D *crusheeDir = crusheeOther->getUnitDirectionVector2D();
@@ -1638,7 +1638,7 @@ Bool PhysicsBehavior::checkForOverlapCollision(Object *other)
 			if( (dot < 0)  &&  (distanceSquared < distanceTooFarSquared) )
 			{
 				// Past target point, but not too far in distance or angle.
-				crushIt = TRUE;
+				crushIt = true;
 			}
 		}
 		else if( crushTarget == FRONT_END_CRUSH )
@@ -1657,7 +1657,7 @@ Bool PhysicsBehavior::checkForOverlapCollision(Object *other)
 			if( (dot < 0)  &&  (distanceSquared < distanceTooFarSquared) )
 			{
 				// Past target point, but not too far in distance or angle.
-				crushIt = TRUE;
+				crushIt = true;
 			}
 		}
 		else if( crushTarget == BACK_END_CRUSH )
@@ -1676,7 +1676,7 @@ Bool PhysicsBehavior::checkForOverlapCollision(Object *other)
 			if( (dot < 0)  &&  (distanceSquared < distanceTooFarSquared) )
 			{
 				// Past target point, but not too far in distance or angle.
-				crushIt = TRUE;
+				crushIt = true;
 			}
 		}
 

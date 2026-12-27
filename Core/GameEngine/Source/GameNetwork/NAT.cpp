@@ -153,7 +153,7 @@ NAT *TheNAT = nullptr;
 
 NAT::NAT()
 {
-	m_beenProbed = FALSE;
+	m_beenProbed = false;
 	m_connectionPairIndex = 0;
 	m_connectionRound = 0;
 	m_localIP = 0;
@@ -192,8 +192,8 @@ NATStateType NAT::update() {
 		m_NATState = NATSTATE_IDLE;
 	} else if (m_NATState == NATSTATE_WAITFORSTATS) {
 		// check for all stats
-		Bool gotAllStats = TRUE;
-		Bool timedOut = FALSE;
+		Bool gotAllStats = true;
+		Bool timedOut = false;
 		for (Int i=0; i<MAX_SLOTS; ++i)
 		{
 			const GameSpyGameSlot *slot = TheGameSpyGame->getGameSpySlot(i);
@@ -202,7 +202,7 @@ NATStateType NAT::update() {
 				PSPlayerStats stats = TheGameSpyPSMessageQueue->findPlayerStatsByID(slot->getProfileID());
 				if (stats.id == 0)
 				{
-					gotAllStats = FALSE;
+					gotAllStats = false;
 					//DEBUG_LOG(("Failed to find stats for %ls(%d)", slot->getName().str(), slot->getProfileID()));
 				}
 			}
@@ -213,7 +213,7 @@ NATStateType NAT::update() {
 		if (now > s_startStatWaitTime + MS_TO_WAIT_FOR_STATS)
 		{
 			DEBUG_LOG(("Timed out waiting for stats.  Let's just start the dang game."));
-			timedOut = TRUE;
+			timedOut = true;
 		}
 		if (gotAllStats || timedOut)
 		{
@@ -224,7 +224,7 @@ NATStateType NAT::update() {
 			TheFirewallHelper = nullptr;
 		}
 	} else if (m_NATState == NATSTATE_DOCONNECTIONPATHS) {
-		if (allConnectionsDoneThisRound() == TRUE) {
+		if (allConnectionsDoneThisRound() == true) {
 			// we finished this round, move on to the next one.
 			++m_connectionRound;
 //			m_roundTimeout = timeGetTime() + TheGameSpyConfig->getRoundTimeout();
@@ -232,13 +232,13 @@ NATStateType NAT::update() {
 			DEBUG_LOG(("NAT::update - done with connection round, moving on to round %d", m_connectionRound));
 
 			// we finished that round, now check to see if we're done, or if there are more rounds to go.
-			if (allConnectionsDone() == TRUE) {
+			if (allConnectionsDone() == true) {
 				// we're all done, time to go back home.
 				m_NATState = NATSTATE_WAITFORSTATS;
 
 				// 2/19/03 BGC - we have successfully negotaited a NAT thingy, so our behavior must be correct
 				// so therefore we don't need to refresh our NAT even if we previously thought we had to.
-				TheFirewallHelper->flagNeedToRefresh(FALSE);
+				TheFirewallHelper->flagNeedToRefresh(false);
 
 				s_startStatWaitTime = timeGetTime();
 				DEBUG_LOG(("NAT::update - done with all connections, woohoo!!"));
@@ -272,7 +272,7 @@ NATStateType NAT::update() {
 				// 2/19/03 - ok, we don't want to do this right away, if the user tries to play in another game
 				// before they log out and log back in the game won't have a chance at working.
 				// so we need to simply flag it so that when they log out the firewall behavior gets blown away.
-				TheFirewallHelper->flagNeedToRefresh(TRUE);
+				TheFirewallHelper->flagNeedToRefresh(true);
 //				TheWritableGlobalData->m_firewallBehavior = FirewallHelperClass::FIREWALL_TYPE_UNKNOWN;
 //				TheFirewallHelper->writeFirewallBehavior();
 
@@ -302,7 +302,7 @@ NATConnectionState NAT::connectionUpdate() {
 		return m_connectionStates[m_localNodeNumber];
 	}
 
-	if (m_beenProbed == FALSE) {
+	if (m_beenProbed == false) {
 		if (timeGetTime() >= m_nextPortSendTime) {
 //			sendMangledPortNumberToTarget(m_previousSourcePort, targetSlot);
 			sendMangledPortNumberToTarget(m_sourcePorts[m_targetNodeNumber], targetSlot);
@@ -314,7 +314,7 @@ NATConnectionState NAT::connectionUpdate() {
 	// check to see if its time to send out our keepalives.
 	if (timeGetTime() >= m_nextKeepaliveTime) {
 		for (UnsignedInt node = 0; node < m_numNodes; ++node) {
-			if (m_myConnections[node] == TRUE) {
+			if (m_myConnections[node] == true) {
 				// we've made this connection, send a keepalive.
 				Int slotIndex = m_connectionNodes[node].m_slotIndex;
 				GameSlot *slot = m_slotList[slotIndex];
@@ -502,7 +502,7 @@ void NAT::establishConnectionPaths() {
 
 	for (i = 0; i < MAX_SLOTS; ++i) {
 		m_connectionNodes[i].m_slotIndex = -1;
-		connectionAssigned[i] = FALSE;
+		connectionAssigned[i] = false;
 		m_sourcePorts[i] = 0;
 	}
 
@@ -510,7 +510,7 @@ void NAT::establishConnectionPaths() {
 
 	DEBUG_LOG(("NAT::establishConnectionPaths - about to set up the node list"));
 	for (i = 0; i < MAX_SLOTS; ++i) {
-		if (connectionAssigned[i] == TRUE) {
+		if (connectionAssigned[i] == true) {
 			continue;
 		}
 		if (m_slotList[i] == nullptr) {
@@ -527,13 +527,13 @@ void NAT::establishConnectionPaths() {
 		DEBUG_LOG(("NAT::establishConnectionPaths - assigning node %d to slot %d (%ls)", nodeindex, i, m_slotList[i]->getName().str()));
 		m_connectionNodes[nodeindex].m_slotIndex = i;
 		m_connectionNodes[nodeindex].m_behavior = m_slotList[i]->getNATBehavior();
-		connectionAssigned[i] = TRUE;
+		connectionAssigned[i] = true;
 	}
 
 // sanity check
 #if defined(RTS_DEBUG)
 	for (i = 0; i < m_numNodes; ++i) {
-		DEBUG_ASSERTCRASH(connectionAssigned[i] == TRUE, ("connection number %d not assigned", i));
+		DEBUG_ASSERTCRASH(connectionAssigned[i] == true, ("connection number %d not assigned", i));
 	}
 #endif
 
@@ -620,7 +620,7 @@ void NAT::doThisConnectionRound() {
 		setConnectionState(i, NATCONNECTIONSTATE_NOSTATE);
 	}
 
-	m_beenProbed = FALSE;
+	m_beenProbed = false;
 	m_numRetries = 0;
 
 	for (i = 0; i < m_numNodes; ++i) {
@@ -860,17 +860,17 @@ void NAT::processManglerResponse(UnsignedShort mangledPort) {
 // this is kind of a cheesy way to check, but it works.
 Bool NAT::allConnectionsDone() {
 	if (m_numNodes < 2) {
-		return FALSE;
+		return false;
 	}
 	const Int requiredRounds = (m_numNodes & 1) ? m_numNodes : m_numNodes - 1;
 	return m_connectionRound >= requiredRounds;
 }
 
 Bool NAT::allConnectionsDoneThisRound() {
-	Bool retval = TRUE;
-	for (UnsignedInt i = 0; (i < m_numNodes) && (retval == TRUE); ++i) {
+	Bool retval = true;
+	for (UnsignedInt i = 0; (i < m_numNodes) && (retval == true); ++i) {
 		if ((m_connectionStates[i] != NATCONNECTIONSTATE_DONE) && (m_connectionStates[i] != NATCONNECTIONSTATE_FAILED)) {
-			retval = FALSE;
+			retval = false;
 		}
 	}
 	return retval;
@@ -894,8 +894,8 @@ void NAT::probed(Int nodeNumber) {
 		return;
 	}
 
-	if (m_beenProbed == FALSE) {
-		m_beenProbed = TRUE;
+	if (m_beenProbed == false) {
+		m_beenProbed = true;
 		DEBUG_LOG(("NAT::probed - just got probed for the first time."));
 	}
 }
@@ -971,7 +971,7 @@ void NAT::notifyTargetOfProbe(GameSlot *targetSlot) {
 	AsciiString options;
 	options.format("PROBED%d", m_localNodeNumber);
 	req.peerRequestType = PeerRequest::PEERREQUEST_UTMPLAYER;
-	req.UTM.isStagingRoom = TRUE;
+	req.UTM.isStagingRoom = true;
 	req.id = "NAT/";
 	AsciiString hostName;
 	hostName.translate(targetSlot->getName());
@@ -995,7 +995,7 @@ void NAT::notifyUsersOfConnectionDone(Int nodeIndex) {
 	options.format("CONNDONE%d %d", nodeIndex, m_localNodeNumber);
 
 	req.peerRequestType = PeerRequest::PEERREQUEST_UTMPLAYER;
-	req.UTM.isStagingRoom = TRUE;
+	req.UTM.isStagingRoom = true;
 	req.id = "NAT";
 	AsciiString names;
 	for (Int i=0; i<MAX_SLOTS; ++i)
@@ -1004,7 +1004,7 @@ void NAT::notifyUsersOfConnectionDone(Int nodeIndex) {
 			continue;
 		}
 
-		if ((m_slotList[i] == nullptr) || (m_slotList[i]->isHuman() == FALSE)) {
+		if ((m_slotList[i] == nullptr) || (m_slotList[i]->isHuman() == false)) {
 			continue;
 		}
 
@@ -1045,7 +1045,7 @@ void NAT::notifyUsersOfConnectionFailed(Int nodeIndex) {
 */
 
 	req.peerRequestType = PeerRequest::PEERREQUEST_UTMPLAYER;
-	req.UTM.isStagingRoom = TRUE;
+	req.UTM.isStagingRoom = true;
 	req.id = "NAT";
 	AsciiString names;
 	for (Int i=0; i<MAX_SLOTS; ++i)
@@ -1054,7 +1054,7 @@ void NAT::notifyUsersOfConnectionFailed(Int nodeIndex) {
 			continue;
 		}
 
-		if ((m_slotList[i] == nullptr) || (m_slotList[i]->isHuman() == FALSE)) {
+		if ((m_slotList[i] == nullptr) || (m_slotList[i]->isHuman() == false)) {
 			continue;
 		}
 
@@ -1080,7 +1080,7 @@ void NAT::sendMangledPortNumberToTarget(UnsignedShort mangledPort, GameSlot *tar
 	options.format("PORT%d %d %08X", m_localNodeNumber, mangledPort, m_localIP);
 
 	req.peerRequestType = PeerRequest::PEERREQUEST_UTMPLAYER;
-	req.UTM.isStagingRoom = TRUE;
+	req.UTM.isStagingRoom = true;
 	req.id = "NAT/";
 	AsciiString hostName;
 	hostName.translate(targetSlot->getName());

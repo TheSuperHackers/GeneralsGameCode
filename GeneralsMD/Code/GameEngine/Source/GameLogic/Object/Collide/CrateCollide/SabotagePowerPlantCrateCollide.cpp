@@ -77,26 +77,26 @@ Bool SabotagePowerPlantCrateCollide::isValidToExecute( const Object *other ) con
 	if( !CrateCollide::isValidToExecute(other) )
 	{
 		//Extend functionality.
-		return FALSE;
+		return false;
 	}
 
 	if( other->isEffectivelyDead() )
 	{
 		//Can't sabotage dead structures
-		return FALSE;
+		return false;
 	}
 
 	if( !other->isKindOf( KINDOF_FS_POWER ) )
 	{
 		//We can only sabotage power plants.
-		return FALSE;
+		return false;
 	}
 
 #if !RETAIL_COMPATIBLE_CRC
 	if (other->getStatusBits().testForAny(MAKE_OBJECT_STATUS_MASK2(OBJECT_STATUS_UNDER_CONSTRUCTION, OBJECT_STATUS_SOLD)))
 	{
 		// TheSuperHackers @bugfix Stubbjax 03/08/2025 Can't enter something being sold or under construction.
-		return FALSE;
+		return false;
 	}
 #endif
 
@@ -104,10 +104,10 @@ Bool SabotagePowerPlantCrateCollide::isValidToExecute( const Object *other ) con
 	if( r != ENEMIES )
 	{
 		//Can only sabotage enemy buildings.
-		return FALSE;
+		return false;
 	}
 
-	return TRUE;
+	return true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -144,12 +144,12 @@ Bool SabotagePowerPlantCrateCollide::executeCrateBehavior( Object *other )
 		player->getEnergy()->setPowerSabotagedTillFrame( frame );
 
 		//Trigger the callback function that will turn everything off.
-		player->onPowerBrownOutChange( TRUE );
+		player->onPowerBrownOutChange( true );
 
 		//Note: Player::update() will check to turn it back on again once the timer expires.
 	}
 
-	return TRUE;
+	return true;
 }
 
 // ------------------------------------------------------------------------------------------------

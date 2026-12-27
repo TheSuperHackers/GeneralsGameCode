@@ -97,7 +97,7 @@ Bool Energy::hasSufficientPower() const
 	if( TheGameLogic->getFrame() < m_powerSabotagedTillFrame )
 	{
 		//Power sabotaged, therefore no power.
-		return FALSE;
+		return false;
 	}
 	return m_energyProduction >= m_energyConsumption;
 }

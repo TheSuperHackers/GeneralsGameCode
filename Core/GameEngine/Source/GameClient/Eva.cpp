@@ -202,14 +202,14 @@ void INI::parseEvaEvent( INI* ini )
 	name.set( c );
 
 #if RTS_GENERALS
-	Bool isLegacyName = FALSE;
+	Bool isLegacyName = false;
 	EvaCheckInfo *legacyCheck = nullptr;
 	for (size_t i = 0; i < ARRAY_SIZE(TheEvaLegacyEventNames); ++i)
 	{
 		if (name.compareNoCase(TheEvaLegacyEventNames[i].m_name) != 0)
 			continue;
 
-		isLegacyName = TRUE;
+		isLegacyName = true;
 		EvaCheckInfo *check = TheEva->newEvaCheckInfo( Eva::messageToName( TheEvaLegacyEventNames[i].m_message ) );
 		if (!check) {
 			// could be null because it already exists.
@@ -288,7 +288,7 @@ EvaCheck::EvaCheck() :
 	m_evaInfo(nullptr),
 	m_triggeredOnFrame(TRIGGEREDON_NOT),
 	m_timeForNextCheck(NEXT_CHECK_NOW),
-	m_alreadyPlayed(FALSE)
+	m_alreadyPlayed(false)
 {
 
 }
@@ -298,11 +298,11 @@ Eva::Eva() :
 	m_localPlayer(nullptr),
 	m_previousBuildingCount(0),
 	m_previousUnitCount(0),
-	m_enabled(TRUE)
+	m_enabled(true)
 {
 
 	for (Int i = 0; i < EVA_COUNT; ++i) {
-		m_shouldPlay[i] = FALSE;
+		m_shouldPlay[i] = false;
 	}
 }
 
@@ -334,11 +334,11 @@ void Eva::reset()
 
 	// remove all things flagged as "need to play"
 	for (Int i = 0; i < EVA_COUNT; ++i) {
-		m_shouldPlay[i] = FALSE;
+		m_shouldPlay[i] = false;
 	}
 
 	// If we were previously disabled, re-enable ourselves.
-	m_enabled = TRUE;
+	m_enabled = true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -371,7 +371,7 @@ void Eva::update()
 	// Reset all of the flags that have been set to true that haven't actually been probed, because
 	// they will need to trigger again to be valid messages.
 	for (Int i = EVA_FIRST; i < EVA_COUNT; ++i) {
-		m_shouldPlay[i] = FALSE;
+		m_shouldPlay[i] = false;
 	}
 }
 
@@ -434,7 +434,7 @@ const EvaCheckInfo *Eva::getEvaCheckInfo(AsciiString name)
 //-------------------------------------------------------------------------------------------------
 void Eva::setShouldPlay(EvaMessage messageToPlay)
 {
-	m_shouldPlay[messageToPlay] = TRUE;
+	m_shouldPlay[messageToPlay] = true;
 
   // DEBUG_LOG( ( "Eva message %s play requested", messageToName( messageToPlay).str() ) );
 }
@@ -444,7 +444,7 @@ void Eva::setEvaEnabled(Bool enabled)
 {
 	// clear out any waiting messages.
 	for (Int i = EVA_FIRST; i < EVA_COUNT; ++i) {
-		m_shouldPlay[i] = FALSE;
+		m_shouldPlay[i] = false;
 	}
 	m_enabled = enabled;
 }
@@ -455,18 +455,18 @@ Bool Eva::isTimeForCheck(EvaMessage messageToTest, UnsignedInt currentFrame) con
 	EvaCheckVec::const_iterator it;
 	for (it = m_checks.begin(); it != m_checks.end(); ++it) {
 		if (it->m_evaInfo->m_message == messageToTest) {
-			return FALSE;
+			return false;
 		}
 	}
 
-	return TRUE;
+	return true;
 }
 
 //-------------------------------------------------------------------------------------------------
 Bool Eva::messageShouldPlay(EvaMessage messageToTest, UnsignedInt currentFrame) const
 {
 	if (m_localPlayer == nullptr) {
-		return FALSE;
+		return false;
 	}
 
 	static_assert(ARRAY_SIZE(s_shouldPlayFuncs) == EVA_COUNT, "Incorrect array size");
@@ -497,10 +497,10 @@ Bool Eva::shouldPlayLowPower( Player *localPlayer )
 Bool Eva::shouldPlayGenericHandler( Player * )
 {
 	if (TheEva->m_shouldPlay[TheEva->m_messageBeingTested]) {
-		TheEva->m_shouldPlay[TheEva->m_messageBeingTested] = FALSE;
-		return TRUE;
+		TheEva->m_shouldPlay[TheEva->m_messageBeingTested] = false;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -514,7 +514,7 @@ void Eva::playMessage(EvaMessage messageToTest, UnsignedInt currentFrame)
 
 	check.m_timeForNextCheck = currentFrame + check.m_evaInfo->m_framesBetweenChecks;
 	check.m_triggeredOnFrame = currentFrame;
-	check.m_alreadyPlayed = FALSE;
+	check.m_alreadyPlayed = false;
 
 	m_checks.push_back(check);
 }

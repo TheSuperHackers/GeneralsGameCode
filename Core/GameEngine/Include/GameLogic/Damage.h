@@ -124,10 +124,10 @@ inline Bool IsSubdualDamage( DamageType type )
 		case DAMAGE_SUBDUAL_VEHICLE:
 		case DAMAGE_SUBDUAL_BUILDING:
 		case DAMAGE_SUBDUAL_UNRESISTABLE:
-			return TRUE;
+			return true;
 	}
 
-	return FALSE;
+	return false;
 }
 
 /// Does this type of damage go to internalChangeHealth?
@@ -144,10 +144,10 @@ inline Bool IsHealthDamagingDamage( DamageType type )
 		case DAMAGE_SUBDUAL_UNRESISTABLE:
 		case DAMAGE_KILLPILOT:
 		case DAMAGE_KILL_GARRISONED:
-			return FALSE;
+			return false;
 	}
 
-	return TRUE;
+	return true;
 }
 
 inline void SET_ALL_DAMAGE_TYPE_BITS(DamageTypeFlags& m)
@@ -271,7 +271,7 @@ public:
 		m_damageFXOverride = DAMAGE_UNRESISTABLE;
 		m_deathType = DEATH_NORMAL;
 		m_amount = 0;
-		m_kill = FALSE;
+		m_kill = false;
 
     m_shockWaveVector.zero();
     m_shockWaveAmount   = 0.0f;

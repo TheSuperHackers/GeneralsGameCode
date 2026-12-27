@@ -65,7 +65,7 @@ enum
 ///////////////////////////////////////////////////////////////////////////////
 // PRIVATE DATA ///////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
-static Bool bordersInit = FALSE;
+static Bool bordersInit = false;
 static const Image *borderPieces[NUM_BORDER_PIECES] = { nullptr };
 
 // PUBLIC DATA ////////////////////////////////////////////////////////////////
@@ -117,7 +117,7 @@ static void initBorders()
 	borderPieces[ BORDER_HORIZONTAL_BOTTOM_SHORT ] =
 						TheMappedImageCollection->findImageByName( "BorderBottomShort" );
 
-	bordersInit = TRUE;
+	bordersInit = true;
 
 }
 
@@ -128,7 +128,7 @@ void W3DGameWindow::blitBorderRect( Int x, Int y, Int width, Int height )
 	Int Offset = 15;
 	Int OffsetLower = 5;
 	// init image loc if needed
-	if( bordersInit == FALSE )
+	if( bordersInit == false )
 		initBorders();
 
 	// save original x, y
@@ -269,8 +269,8 @@ W3DGameWindow::W3DGameWindow()
 
 	m_textPos.x = m_textPos.y = 0;
 	m_currTextColor = WIN_COLOR_UNDEFINED;
-	m_needPolyDraw = FALSE;
-	m_newTextPos = FALSE;
+	m_needPolyDraw = false;
+	m_newTextPos = false;
 
 }
 
@@ -313,7 +313,7 @@ void W3DGameWinDefaultDraw( GameWindow *window, WinInstanceData *instData )
 		const Image *image;
 
 		// get image
-		if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == FALSE )
+		if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == false )
 			image = window->winGetDisabledImage( 0 );
 		else if( BitIsSet( instData->getState(), WIN_STATE_HILITED ) )
 			image = window->winGetHiliteImage( 0 );
@@ -338,7 +338,7 @@ void W3DGameWinDefaultDraw( GameWindow *window, WinInstanceData *instData )
 		Color color, borderColor;
 
 		// get colors
-		if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == FALSE )
+		if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == false )
 		{
 
 			color				= window->winGetDisabledColor( 0 );
@@ -394,7 +394,7 @@ void W3DGameWinDefaultDraw( GameWindow *window, WinInstanceData *instData )
 //=============================================================================
 void W3DGameWindow::winDrawBorder()
 {
-	Bool found = FALSE;
+	Bool found = false;
 	Int originalX, originalY;
 	Int x, y;
 	Int width;
@@ -409,7 +409,7 @@ void W3DGameWindow::winDrawBorder()
 
 	winGetScreenPosition( &originalX, &originalY );
 
-	for( i = 0; (i < (sizeof(UnsignedInt) * 8)) && (found == FALSE); i++ )
+	for( i = 0; (i < (sizeof(UnsignedInt) * 8)) && (found == false); i++ )
 	{
 
 		bits = (1 << i);
@@ -420,7 +420,7 @@ void W3DGameWindow::winDrawBorder()
 			switch( m_instData.getStyle() & bits )
 			{
 				case GWS_CHECK_BOX:
-					found = TRUE;
+					found = true;
 					break;
 
 				case GWS_ENTRY_FIELD:
@@ -458,7 +458,7 @@ void W3DGameWindow::winDrawBorder()
 
 					blitBorderRect( x, y, width, m_size.y );
 
-					found = TRUE;
+					found = true;
 					break;
 				}
 
@@ -469,7 +469,7 @@ void W3DGameWindow::winDrawBorder()
 				case GWS_HORZ_SLIDER:
 //					blitBorderLine( originalX, originalY, window->size.x, window->size.y );
 
-					found = TRUE;
+					found = true;
 					break;
 
 				case GWS_SCROLL_LISTBOX:
@@ -496,7 +496,7 @@ void W3DGameWindow::winDrawBorder()
 													(m_size.x + 3 - sliderAdjustment),
 													(m_size.y + 6) );
 
-					found = TRUE;
+					found = true;
 					break;
 				}
 
@@ -508,7 +508,7 @@ void W3DGameWindow::winDrawBorder()
 				case GWS_TAB_CONTROL:
 					blitBorderRect( originalX, originalY, m_size.x, m_size.y );
 
-					found = TRUE;
+					found = true;
 					break;
 
 			}
@@ -535,7 +535,7 @@ void W3DGameWindow::winSetFont( GameFont *font )
 	m_textRenderer.Set_Font( static_cast<FontCharsClass *>(font->fontData) );
 
 	// this is a visual change
-	m_needPolyDraw = TRUE;
+	m_needPolyDraw = true;
 
 }
 
@@ -552,7 +552,7 @@ Int W3DGameWindow::winSetText( UnicodeString newText )
 	m_textRenderer.Build_Sentence( m_instData.getText().str(),nullptr, nullptr );
 
 	// this is a visual change
-	m_needPolyDraw = TRUE;
+	m_needPolyDraw = true;
 
 	return WIN_ERR_OK;
 
@@ -575,7 +575,7 @@ Int W3DGameWindow::winSetPosition( Int x, Int y )
 	// update any text position change
 	m_textPos.x += m_region.lo.x - prevPos.x;
 	m_textPos.y += m_region.lo.y - prevPos.y;
-	m_newTextPos = TRUE;
+	m_newTextPos = true;
 
 	return WIN_ERR_OK;
 
@@ -605,14 +605,14 @@ void W3DGameWindow::setTextLoc( Int x, Int y )
 	{
 
 		m_textPos.x = x;
-		m_newTextPos = TRUE;
+		m_newTextPos = true;
 
 	}
 	if( m_textPos.y != y )
 	{
 
 		m_textPos.y = y;
-		m_newTextPos = TRUE;
+		m_newTextPos = true;
 
 	}
 
@@ -623,14 +623,14 @@ void W3DGameWindow::setTextLoc( Int x, Int y )
 //=============================================================================
 void W3DGameWindow::drawText( Color color )
 {
-	Bool needDraw = FALSE;
+	Bool needDraw = false;
 
 	// if new text pos we need to redraw
 	if( m_newTextPos )
 	{
 
-		m_newTextPos = FALSE;
-		needDraw = TRUE;
+		m_newTextPos = false;
+		needDraw = true;
 
 	}
 
@@ -639,7 +639,7 @@ void W3DGameWindow::drawText( Color color )
 	{
 
 		m_currTextColor = color;
-		needDraw = TRUE;
+		needDraw = true;
 
 	}
 
@@ -655,7 +655,7 @@ void W3DGameWindow::drawText( Color color )
 		m_textRenderer.Set_Location( Vector2( m_textPos.x, m_textPos.y ) );
 		m_textRenderer.Draw_Sentence( m_currTextColor );
 
-		m_needPolyDraw = FALSE;
+		m_needPolyDraw = false;
 
 	}
 

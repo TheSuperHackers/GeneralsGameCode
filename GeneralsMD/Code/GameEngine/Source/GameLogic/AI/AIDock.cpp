@@ -123,20 +123,20 @@ void AIDockMachine::loadPostProcess()
 	AIDockMachine *myMachine = (AIDockMachine *)thisState->getMachine();
 
 	if( goalObject == nullptr )
-		return FALSE;
+		return false;
 
 	DockUpdateInterface *dock = goalObject->getDockUpdateInterface();
 
 	// if we have nothing to dock with, fail
 	if( dock == nullptr )
-		return FALSE;
+		return false;
 
 	// if the dock says we can advance, then sidetrack to the scoot forward state
 	if( dock->isClearToAdvance( thisState->getMachineOwner(), myMachine->m_approachPosition ) )
-		return TRUE;
+		return true;
 
 	// continue to wait
-	return FALSE;
+	return false;
 }
 
 
@@ -180,7 +180,7 @@ StateReturnType AIDockApproachState::onEnter()
 		return STATE_FAILURE;
 
 	// fail if the dock is closed
-	if( dock->isDockOpen() == FALSE )
+	if( dock->isDockOpen() == false )
 	{
 		dock->cancelDock( getMachineOwner() );
 		return STATE_FAILURE;
@@ -188,7 +188,7 @@ StateReturnType AIDockApproachState::onEnter()
 
 	// get a good place to wait from the dock
 	Bool reserved = dock->reserveApproachPosition( getMachineOwner(), &m_goalPosition, &(( (AIDockMachine*)getMachine() )->m_approachPosition) );
-	if( reserved == FALSE )
+	if( reserved == false )
 	{
 		// dock is full
 		return STATE_FAILURE;
@@ -228,7 +228,7 @@ void AIDockApproachState::onExit( StateExitType status )
 	if (dock)
 	{
 		// if we were interrupted, let the dock know we're not coming
-		if (status == EXIT_RESET || dock->isDockOpen() == FALSE)
+		if (status == EXIT_RESET || dock->isDockOpen() == false)
 			dock->cancelDock( getMachineOwner() );
 		else
 			dock->onApproachReached( getMachineOwner() );
@@ -269,7 +269,7 @@ StateReturnType AIDockWaitForClearanceState::update()
 		return STATE_FAILURE;
 
 	// fail if the dock is closed
-	if( dock->isDockOpen() == FALSE )
+	if( dock->isDockOpen() == false )
 	{
 		dock->cancelDock( getMachineOwner() );
 		return STATE_FAILURE;
@@ -296,7 +296,7 @@ void AIDockWaitForClearanceState::onExit( StateExitType status )
 		dock = goalObject->getDockUpdateInterface();
 
 	// if we were interrupted, let the dock know we're not coming
-	if (dock && (dock->isDockOpen() == FALSE || status == EXIT_RESET))
+	if (dock && (dock->isDockOpen() == false || status == EXIT_RESET))
 		dock->cancelDock( getMachineOwner() );
 }
 
@@ -336,7 +336,7 @@ StateReturnType AIDockAdvancePositionState::onEnter()
 		return STATE_FAILURE;
 
 	// fail if the dock is closed
-	if( dock->isDockOpen() == FALSE )
+	if( dock->isDockOpen() == false )
 	{
 		dock->cancelDock( getMachineOwner() );
 		return STATE_FAILURE;
@@ -344,7 +344,7 @@ StateReturnType AIDockAdvancePositionState::onEnter()
 
 	// get a good place to wait from the dock
 	Bool reserved = dock->advanceApproachPosition( getMachineOwner(), &m_goalPosition, &(( (AIDockMachine*)getMachine() )->m_approachPosition) );
-	if( reserved == FALSE )
+	if( reserved == false )
 	{
 		// dock is full
 		return STATE_FAILURE;
@@ -384,7 +384,7 @@ void AIDockAdvancePositionState::onExit( StateExitType status )
 	if (dock)
 	{
 		// if we were interrupted, let the dock know we're not coming
-		if (status == EXIT_RESET || dock->isDockOpen() == FALSE)
+		if (status == EXIT_RESET || dock->isDockOpen() == false)
 			dock->cancelDock( getMachineOwner() );
 		else
 			dock->onApproachReached( getMachineOwner() );
@@ -415,7 +415,7 @@ StateReturnType AIDockMoveToEntryState::onEnter()
 		return STATE_FAILURE;
 
 	// fail if the dock is closed
-	if( dock->isDockOpen() == FALSE )
+	if( dock->isDockOpen() == false )
 	{
 		dock->cancelDock( getMachineOwner() );
 		return STATE_FAILURE;
@@ -458,7 +458,7 @@ void AIDockMoveToEntryState::onExit( StateExitType status )
 
 	if (dock)
 	{
-		if (dock->isDockOpen() == FALSE || status == EXIT_RESET)
+		if (dock->isDockOpen() == false || status == EXIT_RESET)
 		{
 			// if we were interrupted, let the dock know we're not coming
 			dock->cancelDock( getMachineOwner() );
@@ -495,7 +495,7 @@ StateReturnType AIDockMoveToDockState::onEnter()
 		return STATE_FAILURE;
 
 	// fail if the dock is closed
-	if( dock->isDockOpen() == FALSE )
+	if( dock->isDockOpen() == false )
 	{
 		dock->cancelDock( getMachineOwner() );
 		return STATE_FAILURE;
@@ -528,7 +528,7 @@ StateReturnType AIDockMoveToDockState::update()
 		return STATE_FAILURE;
 
 	DockUpdateInterface *dock = goalObject->getDockUpdateInterface();
-	if( dock->isDockOpen() == FALSE )
+	if( dock->isDockOpen() == false )
 		return STATE_FAILURE;
 
 	// this behavior is an extension of basic MoveTo
@@ -549,7 +549,7 @@ void AIDockMoveToDockState::onExit( StateExitType status )
 	{
 
 		// if we were interrupted, let the dock know we're not coming
-		if (status == EXIT_RESET || dock->isDockOpen() == FALSE )
+		if (status == EXIT_RESET || dock->isDockOpen() == false )
 			dock->cancelDock( getMachineOwner() );
 		else
 			dock->onDockReached( getMachineOwner() );
@@ -652,7 +652,7 @@ void findDrone( Object *obj, void *droneInfo )
 	{
 		if( obj->isKindOf( KINDOF_DRONE ) && obj->getProducerID() == dInfo->owner->getID() )
 		{
-			dInfo->found = TRUE;
+			dInfo->found = true;
 			dInfo->drone = obj;
 		}
 	}
@@ -672,7 +672,7 @@ Object* AIDockProcessDockState::findMyDrone()
 	Object *self = getMachineOwner();
 	Player *player = self->getControllingPlayer();
 	DroneInfo dInfo;
-	dInfo.found = FALSE;
+	dInfo.found = false;
 	dInfo.drone = nullptr;
 	dInfo.owner = self;
 

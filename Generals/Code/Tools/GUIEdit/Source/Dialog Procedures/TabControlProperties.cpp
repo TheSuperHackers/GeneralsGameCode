@@ -107,7 +107,7 @@ static LRESULT CALLBACK tabControlPropertiesCallback( HWND hWndDialog,
 	// and names
 	//
 	if( HandleCommonDialogMessages( hWndDialog, message,
-																	wParam, lParam, &returnCode ) == TRUE )
+																	wParam, lParam, &returnCode ) == true )
 		return returnCode;
 
 	switch( message )
@@ -132,7 +132,7 @@ static LRESULT CALLBACK tabControlPropertiesCallback( HWND hWndDialog,
 					if( tabControl )
 					{
 						// save the common properties
-						if( SaveCommonDialogProperties( hWndDialog, tabControl ) == FALSE )
+						if( SaveCommonDialogProperties( hWndDialog, tabControl ) == false )
 							break;
 
 						ImageAndColorInfo *info;
@@ -287,37 +287,37 @@ static LRESULT CALLBACK tabControlPropertiesCallback( HWND hWndDialog,
 						tabData->activeTab = GetDlgItemInt(hWndDialog, ACTIVE_TAB, nullptr, FALSE );
 
 						if( IsDlgButtonChecked( hWndDialog, DISABLE_TAB_0 ) )
-							tabData->subPaneDisabled[0] = TRUE;
+							tabData->subPaneDisabled[0] = true;
 						else
-							tabData->subPaneDisabled[0] = FALSE;
+							tabData->subPaneDisabled[0] = false;
 						if( IsDlgButtonChecked( hWndDialog, DISABLE_TAB_1 ) )
-							tabData->subPaneDisabled[1] = TRUE;
+							tabData->subPaneDisabled[1] = true;
 						else
-							tabData->subPaneDisabled[1] = FALSE;
+							tabData->subPaneDisabled[1] = false;
 						if( IsDlgButtonChecked( hWndDialog, DISABLE_TAB_2 ) )
-							tabData->subPaneDisabled[2] = TRUE;
+							tabData->subPaneDisabled[2] = true;
 						else
-							tabData->subPaneDisabled[2] = FALSE;
+							tabData->subPaneDisabled[2] = false;
 						if( IsDlgButtonChecked( hWndDialog, DISABLE_TAB_3 ) )
-							tabData->subPaneDisabled[3] = TRUE;
+							tabData->subPaneDisabled[3] = true;
 						else
-							tabData->subPaneDisabled[3] = FALSE;
+							tabData->subPaneDisabled[3] = false;
 						if( IsDlgButtonChecked( hWndDialog, DISABLE_TAB_4 ) )
-							tabData->subPaneDisabled[4] = TRUE;
+							tabData->subPaneDisabled[4] = true;
 						else
-							tabData->subPaneDisabled[4] = FALSE;
+							tabData->subPaneDisabled[4] = false;
 						if( IsDlgButtonChecked( hWndDialog, DISABLE_TAB_5 ) )
-							tabData->subPaneDisabled[5] = TRUE;
+							tabData->subPaneDisabled[5] = true;
 						else
-							tabData->subPaneDisabled[5] = FALSE;
+							tabData->subPaneDisabled[5] = false;
 						if( IsDlgButtonChecked( hWndDialog, DISABLE_TAB_6 ) )
-							tabData->subPaneDisabled[6] = TRUE;
+							tabData->subPaneDisabled[6] = true;
 						else
-							tabData->subPaneDisabled[6] = FALSE;
+							tabData->subPaneDisabled[6] = false;
 						if( IsDlgButtonChecked( hWndDialog, DISABLE_TAB_7 ) )
-							tabData->subPaneDisabled[7] = TRUE;
+							tabData->subPaneDisabled[7] = true;
 						else
-							tabData->subPaneDisabled[7] = FALSE;
+							tabData->subPaneDisabled[7] = false;
 
 						if( IsDlgButtonChecked( hWndDialog, LEFT_JUSTIFY) )
 							tabData->tabOrientation = TP_TOPLEFT;

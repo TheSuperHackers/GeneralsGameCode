@@ -348,7 +348,7 @@ public:
 	virtual Bool isIdle() const;
 	virtual Bool isAttacking() const;
 	virtual Bool isClearingMines() const;
-	virtual Bool isTaxiingToParking() const { return FALSE; } //only applies to jets interacting with runways.
+	virtual Bool isTaxiingToParking() const { return false; } //only applies to jets interacting with runways.
 
 	//Definition of busy -- when explicitly in the busy state. Moving or attacking is not considered busy!
 	virtual Bool isBusy() const;
@@ -440,8 +440,8 @@ public:
 	Bool isWeaponSlotOnTurretAndAimingAtTarget(WeaponSlotType wslot, const Object* victim) const;
 	Bool getTurretRotAndPitch(WhichTurretType tur, Real* turretAngle, Real* turretPitch) const;
 	Real getTurretTurnRate(WhichTurretType tur) const;
-	void setTurretTargetObject(WhichTurretType tur, Object* o, Bool isForceAttacking = FALSE);
-	Object *getTurretTargetObject( WhichTurretType tur, Bool clearDeadTargets = TRUE );
+	void setTurretTargetObject(WhichTurretType tur, Object* o, Bool isForceAttacking = false);
+	Object *getTurretTargetObject( WhichTurretType tur, Bool clearDeadTargets = true );
 	void setTurretTargetPosition(WhichTurretType tur, const Coord3D* pos);
 	void setTurretEnabled(WhichTurretType tur, Bool enabled);
 	void recenterTurret(WhichTurretType tur);

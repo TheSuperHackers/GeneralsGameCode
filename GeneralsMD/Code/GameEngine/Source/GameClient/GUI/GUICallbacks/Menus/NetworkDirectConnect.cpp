@@ -94,7 +94,7 @@ void PopulateRemoteIPComboBox()
 
 	if (numRemoteIPs > 0)
 	{
-		GadgetComboBoxSetSelectedPos(comboboxRemoteIP, 0, TRUE);
+		GadgetComboBoxSetSelectedPos(comboboxRemoteIP, 0, true);
 	}
 	userprefs.write();
 }
@@ -129,7 +129,7 @@ void UpdateRemoteIPList()
 	{
 		if (i != currentSelection)
 		{
-			GadgetComboBoxSetSelectedPos(comboboxRemoteIP, i, FALSE);
+			GadgetComboBoxSetSelectedPos(comboboxRemoteIP, i, false);
 			UnicodeString uni;
 			uni = GadgetComboBoxGetText(comboboxRemoteIP);
 			AsciiString ascii;
@@ -144,14 +144,14 @@ void UpdateRemoteIPList()
 
 				swscanf(oldIP.str(), L"%d.%d.%d.%d", &(n2[0]), &(n2[1]), &(n2[2]), &(n2[3]));
 
-				Bool isEqual = TRUE;
-				for (Int i = 0; (i < 4) && (isEqual == TRUE); ++i) {
+				Bool isEqual = true;
+				for (Int i = 0; (i < 4) && (isEqual == true); ++i) {
 					if (n1[i] != n2[i]) {
-						isEqual = FALSE;
+						isEqual = false;
 					}
 				}
 				// check to see if this is a duplicate or if this is not a properly formatted IP address.
-				if (isEqual == TRUE)
+				if (isEqual == true)
 				{
 					--numEntries;
 					continue;
@@ -199,7 +199,7 @@ void HostDirectConnectGame()
 
 	name.truncateTo(g_lanPlayerNameLength);
 	TheLAN->RequestSetName(name);
-	TheLAN->RequestGameCreate(localIPString, TRUE);
+	TheLAN->RequestGameCreate(localIPString, true);
 }
 
 void JoinDirectConnectGame()
@@ -261,7 +261,7 @@ void NetworkDirectConnectInit( WindowLayout *layout, void *userData )
 
 	buttonPushed = false;
 	isShuttingDown = false;
-	TheShell->showShellMap(TRUE);
+	TheShell->showShellMap(true);
 	buttonBackID = TheNameKeyGenerator->nameToKey( "NetworkDirectConnect.wnd:ButtonBack" );
 	buttonHostID = TheNameKeyGenerator->nameToKey( "NetworkDirectConnect.wnd:ButtonHost" );
 	buttonJoinID = TheNameKeyGenerator->nameToKey( "NetworkDirectConnect.wnd:ButtonJoin" );
@@ -317,16 +317,16 @@ void NetworkDirectConnectInit( WindowLayout *layout, void *userData )
 				/// @todo: display error and exit lan lobby if no IPs are found
 			}
 
-			Bool foundIP = FALSE;
+			Bool foundIP = false;
 			EnumeratedIP *tempIP = IPlist;
-			while ((tempIP != nullptr) && (foundIP == FALSE)) {
+			while ((tempIP != nullptr) && (foundIP == false)) {
 				if (IP == tempIP->getIP()) {
-					foundIP = TRUE;
+					foundIP = true;
 				}
 				tempIP = tempIP->getNext();
 			}
 
-			if (foundIP == FALSE) {
+			if (foundIP == false) {
 				// The IP that we had no longer exists, we need to pick a new one.
 				IP = IPlist->getIP();
 			}
@@ -342,7 +342,7 @@ void NetworkDirectConnectInit( WindowLayout *layout, void *userData )
 	GadgetStaticTextSetText(staticLocalIP, ipstr);
 
 	TheLAN->RequestLobbyLeave(true);
-	layout->hide(FALSE);
+	layout->hide(false);
 	layout->bringForward();
 	TheTransitionHandler->setGroup("NetworkDirectConnectFade");
 
@@ -358,7 +358,7 @@ static void shutdownComplete( WindowLayout *layout )
 	isShuttingDown = false;
 
 	// hide the layout
-	layout->hide( TRUE );
+	layout->hide( true );
 
 	// our shutdown is complete
 	TheShell->shutdownComplete( layout );
@@ -474,7 +474,7 @@ WindowMsgHandledType NetworkDirectConnectSystem( GameWindow *window, UnsignedInt
 			{
 				// if we're givin the opportunity to take the keyboard focus we must say we want it
 				if( mData1 == TRUE )
-					*(Bool *)mData2 = TRUE;
+					*(Bool *)mData2 = true;
 
 				return MSG_HANDLED;
 			}

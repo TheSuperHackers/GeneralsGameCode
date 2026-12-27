@@ -138,7 +138,7 @@ public:
 
 	AsciiString generateGameSpyGameResultsPacket();
 	AsciiString generateLadderGameResultsPacket();
-	void markGameAsQM() { m_isQM = TRUE; }
+	void markGameAsQM() { m_isQM = true; }
 	Bool isQMGame() { return m_isQM; }
 
 	virtual void init();

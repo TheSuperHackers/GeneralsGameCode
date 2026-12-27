@@ -43,7 +43,7 @@
 DockUpdateModuleData::DockUpdateModuleData()
 {
 	m_numberApproachPositionsData = 0;
-	m_isAllowPassthrough = TRUE;
+	m_isAllowPassthrough = true;
 }
 
 /*static*/ void DockUpdateModuleData::buildFieldParse(MultiIniFieldParse& p)
@@ -66,13 +66,13 @@ DockUpdateModuleData::DockUpdateModuleData()
 DockUpdate::DockUpdate( Thing *thing, const ModuleData* moduleData ) : UpdateModule( thing, moduleData )
 {
 
-	m_dockOpen = TRUE;
+	m_dockOpen = true;
 
-	m_positionsLoaded = FALSE;
+	m_positionsLoaded = false;
 	m_numberApproachPositionBones = -1;
 	m_activeDocker = INVALID_ID;
-	m_dockerInside = FALSE;
-	m_dockCrippled = FALSE;
+	m_dockerInside = false;
+	m_dockCrippled = false;
 
 	const DockUpdateModuleData *md = (const DockUpdateModuleData *)moduleData;
 
@@ -101,7 +101,7 @@ DockUpdate::DockUpdate( Thing *thing, const ModuleData* moduleData ) : UpdateMod
 		// Whatever size we are, init everything.
 		m_approachPositions[vectorIndex].zero();
 		m_approachPositionOwners[vectorIndex] = INVALID_ID;
-		m_approachPositionReached[vectorIndex] = FALSE;
+		m_approachPositionReached[vectorIndex] = false;
 	}
 }
 
@@ -114,7 +114,7 @@ Bool DockUpdate::isClearToApproach( Object const* docker ) const
 	// If we allow infinite approaches, we don't even need to look up.  Just say yes.
 	// The reserve code will handle appending a free spot to the end.
 	if( m_numberApproachPositions == DYNAMIC_APPROACH_VECTOR_FLAG )
-		return TRUE;
+		return true;
 
 	ObjectID dockerID = docker->getID();
 
@@ -122,27 +122,27 @@ Bool DockUpdate::isClearToApproach( Object const* docker ) const
 	{
 		if( m_approachPositionOwners[positionIndex] == INVALID_ID )
 		{
-			return TRUE;
+			return true;
 		}
 		if( m_approachPositionOwners[positionIndex] == dockerID )
 		{
-			return TRUE;
+			return true;
 		}
 	}
 
-	return FALSE;
+	return false;
 }
 
 Bool DockUpdate::reserveApproachPosition( Object* docker, Coord3D *position, Int *index )
 {
 
 	// load dock positions if not loaded yet
-	if( m_positionsLoaded == FALSE )
+	if( m_positionsLoaded == false )
 		loadDockPositions();
 
 	// sanity
 	if( position == nullptr )
-		return FALSE;
+		return false;
 
 	ObjectID dockerID = docker->getID();
 
@@ -153,14 +153,14 @@ Bool DockUpdate::reserveApproachPosition( Object* docker, Coord3D *position, Int
 		{
 			*position = computeApproachPosition( positionIndex, docker );
 			*index = positionIndex;
-			return TRUE;
+			return true;
 		}
 		if( m_approachPositionOwners[positionIndex] == INVALID_ID )
 		{
 			m_approachPositionOwners[positionIndex] = dockerID;
 			*position = computeApproachPosition( positionIndex, docker );
 			*index = positionIndex;
-			return TRUE;
+			return true;
 		}
 	}
 
@@ -171,7 +171,7 @@ Bool DockUpdate::reserveApproachPosition( Object* docker, Coord3D *position, Int
 		zero.zero();
 		m_approachPositions.push_back( zero );
 		m_approachPositionOwners.push_back( INVALID_ID );
-		m_approachPositionReached.push_back( FALSE );
+		m_approachPositionReached.push_back( false );
 
 		loadDockPositions();// refresh this new one
 
@@ -179,38 +179,38 @@ Bool DockUpdate::reserveApproachPosition( Object* docker, Coord3D *position, Int
 		m_approachPositionOwners[positionIndex] = dockerID;
 		*position = computeApproachPosition( positionIndex, docker );
 		*index = positionIndex;
-		return TRUE;
+		return true;
 	}
 
-	return FALSE;
+	return false;
 }
 
 Bool DockUpdate::advanceApproachPosition( Object* docker, Coord3D *position, Int *index )
 {
 	// load dock positions if not loaded yet
-	if( m_positionsLoaded == FALSE )
+	if( m_positionsLoaded == false )
 		loadDockPositions();
 
 	// sanity
 	if( position == nullptr )
-		return FALSE;
+		return false;
 	if( *index <= 0 )
-		return FALSE;
+		return false;
 	if( m_approachPositionOwners[(*index) - 1] != INVALID_ID )
-		return FALSE;
+		return false;
 
 	Int hisIndex = *index;
 	Int previousIndex = hisIndex - 1;
 
 	m_approachPositionOwners[previousIndex] = docker->getID();
-	m_approachPositionReached[previousIndex] = FALSE;
+	m_approachPositionReached[previousIndex] = false;
 
 	m_approachPositionOwners[hisIndex] = INVALID_ID;
-	m_approachPositionReached[hisIndex] = FALSE;
+	m_approachPositionReached[hisIndex] = false;
 
 	*position = computeApproachPosition( previousIndex, docker );
 	*index = previousIndex;
-	return TRUE;
+	return true;
 }
 
 Bool DockUpdate::isClearToEnter( Object const* docker ) const
@@ -222,7 +222,7 @@ Bool DockUpdate::isClearToEnter( Object const* docker ) const
 Bool DockUpdate::isClearToAdvance( Object const* docker, Int dockerIndex ) const
 {
 	if( dockerIndex < 0 )
-		return FALSE;
+		return false;
 
 	ObjectID dockerID = docker->getID();
 	Bool correctRequest = dockerID == m_approachPositionOwners[dockerIndex];
@@ -236,7 +236,7 @@ void DockUpdate::getEnterPosition( Object* docker, Coord3D *position )
 {
 
 	// load dock positions if not loaded yet
-	if( m_positionsLoaded == FALSE )
+	if( m_positionsLoaded == false )
 		loadDockPositions();
 
 	// sanity
@@ -266,7 +266,7 @@ void DockUpdate::getDockPosition( Object* docker, Coord3D *position )
 {
 
 	// load dock positions if not loaded yet
-	if( m_positionsLoaded == FALSE )
+	if( m_positionsLoaded == false )
 		loadDockPositions();
 
 	// sanity
@@ -291,7 +291,7 @@ void DockUpdate::getExitPosition( Object* docker, Coord3D *position )
 {
 
 	// load dock positions if not loaded yet
-	if( m_positionsLoaded == FALSE )
+	if( m_positionsLoaded == false )
 		loadDockPositions();
 
 	// sanity
@@ -319,7 +319,7 @@ void DockUpdate::onApproachReached( Object* docker )
 	{
 		if( m_approachPositionOwners[positionIndex] == dockerID )
 		{
-			m_approachPositionReached[positionIndex] = TRUE;
+			m_approachPositionReached[positionIndex] = true;
 			return;
 		}
 	}
@@ -332,7 +332,7 @@ void DockUpdate::onEnterReached( Object* docker )
 																			MAKE_MODELCONDITION_MASK2(MODELCONDITION_DOCKING_BEGINNING, MODELCONDITION_DOCKING) );
 	docker->clearAndSetModelConditionFlags( MAKE_MODELCONDITION_MASK(MODELCONDITION_DOCKING_ENDING),
 																					MAKE_MODELCONDITION_MASK2(MODELCONDITION_DOCKING_BEGINNING, MODELCONDITION_DOCKING) );
-	m_dockerInside = TRUE;
+	m_dockerInside = true;
 
 	ObjectID dockerID = docker->getID();
 	for( size_t positionIndex = 0; positionIndex < m_approachPositionOwners.size(); ++positionIndex )
@@ -340,7 +340,7 @@ void DockUpdate::onEnterReached( Object* docker )
 		if( m_approachPositionOwners[positionIndex] == dockerID )
 		{
 			m_approachPositionOwners[positionIndex] = INVALID_ID;
-			m_approachPositionReached[positionIndex] = FALSE;
+			m_approachPositionReached[positionIndex] = false;
 			return;
 		}
 	}
@@ -360,7 +360,7 @@ void DockUpdate::onExitReached( Object* docker )
 																			MAKE_MODELCONDITION_MASK(MODELCONDITION_DOCKING_ENDING) );
 	docker->clearAndSetModelConditionFlags( MAKE_MODELCONDITION_MASK2(MODELCONDITION_DOCKING_ACTIVE, MODELCONDITION_DOCKING),
 																					MAKE_MODELCONDITION_MASK(MODELCONDITION_DOCKING_ENDING) );
-	m_dockerInside = FALSE;
+	m_dockerInside = false;
 
 	ObjectID dockerID = docker->getID();
 	if( dockerID == m_activeDocker )
@@ -386,14 +386,14 @@ void DockUpdate::cancelDock( Object* docker )
 		if( m_approachPositionOwners[positionIndex] == dockerID )
 		{
 			m_approachPositionOwners[positionIndex] = INVALID_ID;
-			m_approachPositionReached[positionIndex] = FALSE;
+			m_approachPositionReached[positionIndex] = false;
 		}
 	}
 	if( m_activeDocker == dockerID )
 	{
 		Object *dockingObject = TheGameLogic->findObjectByID(m_activeDocker);
 		m_activeDocker = INVALID_ID;
-		m_dockerInside = FALSE;
+		m_dockerInside = false;
 		// clear any model conditions related to docking that may be set on us and them.
 		// (Normal clear is part of each stage, but we won't get there.)
 		ModelConditionFlags clear;
@@ -447,7 +447,7 @@ UpdateSleepTime DockUpdate::update()
 Coord3D DockUpdate::computeApproachPosition( Int positionIndex, Object *forWhom )
 {
 	// load dock positions if not loaded yet
-	if( m_positionsLoaded == FALSE )
+	if( m_positionsLoaded == false )
 		loadDockPositions();
 
 	Coord3D bestPosition;// This answer is the best, as it includes findPositionAround
@@ -522,7 +522,7 @@ void DockUpdate::loadDockPositions()
 		else
 			m_numberApproachPositionBones = 0;
 
-		m_positionsLoaded = TRUE;
+		m_positionsLoaded = true;
 	}
 }
 

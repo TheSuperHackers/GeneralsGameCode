@@ -114,7 +114,7 @@ void INI::parseCampaignDefinition( INI *ini )
 
 //-----------------------------------------------------------------------------
 Campaign::Campaign():
-	m_isChallengeCampaign(FALSE)
+	m_isChallengeCampaign(false)
 {
 	m_missions.clear();
 	m_firstMission.clear();
@@ -217,7 +217,7 @@ CampaignManager::CampaignManager()
 	m_campaignList.clear();
 	m_currentCampaign = nullptr;
 	m_currentMission = nullptr;
-	m_victorious = FALSE;
+	m_victorious = false;
 	m_currentRankPoints = 0;
 	m_difficulty = DIFFICULTY_NORMAL;
 	m_xferChallengeGeneralsPlayerTemplateNum = 0;
@@ -455,7 +455,7 @@ void CampaignManager::xfer( Xfer *xfer )
 		// Singletons are bad.  THis is here because a) it is one of two blocks in a Mission Save
 		// b) It is not the block that is loaded for every save to get desc's in populating the saveload window.
 		// So it is here.  <sob> I've got nowhere else to go!
-		Bool isChallengeCampaign = m_currentCampaign ? m_currentCampaign->m_isChallengeCampaign : FALSE;
+		Bool isChallengeCampaign = m_currentCampaign ? m_currentCampaign->m_isChallengeCampaign : false;
 		xfer->xferBool(&isChallengeCampaign);
 
 		if( isChallengeCampaign )

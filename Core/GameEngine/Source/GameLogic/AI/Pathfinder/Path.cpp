@@ -30,11 +30,11 @@
 Path::Path():
 m_path(nullptr),
 m_pathTail(nullptr),
-m_isOptimized(FALSE),
-m_blockedByAlly(FALSE),
+m_isOptimized(false),
+m_blockedByAlly(false),
 m_cpopRecentStart(nullptr),
 m_cpopCountdown(MAX_CPOP),
-m_cpopValid(FALSE)
+m_cpopValid(false)
 {
 	m_cpopIn.zero();
 	m_cpopOut.distAlongPath=0;
@@ -100,7 +100,7 @@ void Path::xfer( Xfer *xfer )
 		}
 		DEBUG_ASSERTCRASH(count==0, ("Wrong data count"));
 	} else {
-		m_cpopValid = FALSE;
+		m_cpopValid = false;
 		while (count) {
 			Int nodeId;
 			xfer->xferInt(&nodeId);

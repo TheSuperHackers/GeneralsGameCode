@@ -67,7 +67,7 @@ public:
 		m_numberOfVolleys       = 0;
     m_reloadFrames          = 0;
     m_evasionRate           = 0.0f;
-		m_mustReloadAtAirfield	= FALSE;
+		m_mustReloadAtAirfield	= false;
 		m_missileDecoyFrames		= 0;
 		m_volleyVelocityFactor  = 1.0f;
 	}

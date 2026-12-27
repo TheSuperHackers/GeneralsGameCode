@@ -121,7 +121,7 @@ StealthUpdate::StealthUpdate( Thing *thing, const ModuleData* moduleData ) : Upd
 	setWakeFrame(getObject(), UPDATE_SLEEP_NONE);
 
 	// we do not need to restore a disguise
-	m_xferRestoreDisguise = FALSE;
+	m_xferRestoreDisguise = false;
 
 }
 
@@ -141,13 +141,13 @@ Bool StealthUpdate::allowedToStealth() const
 	if( flags & STEALTH_NOT_WHILE_ATTACKING && self->getStatusBits().test( OBJECT_STATUS_IS_FIRING_WEAPON ) )
 	{
 		//Doesn't stealth while aggressive (includes approaching).
-		return FALSE;
+		return false;
 	}
 
 	if( flags & STEALTH_NOT_WHILE_USING_ABILITY && self->getStatusBits().test( OBJECT_STATUS_IS_USING_ABILITY ) )
 	{
 		//Doesn't stealth while using a special ability (starting with preparation, which takes place after unpacking).
-		return FALSE;
+		return false;
 	}
 
 	//Do a quick preliminary test to see if we are restricted by firing particular weapons and we fired a shot last frame or this frame.
@@ -156,7 +156,7 @@ Bool StealthUpdate::allowedToStealth() const
 		if( (flags & STEALTH_NOT_WHILE_FIRING_WEAPON) == STEALTH_NOT_WHILE_FIRING_WEAPON )
 		{
 			//Not allowed to stealth while firing ANY weapon!
-			return FALSE;
+			return false;
 		}
 
 		//Now do weapon specific checks.
@@ -347,14 +347,14 @@ UpdateSleepTime StealthUpdate::update()
 {
 
 	// restore disguise if we need to from a game load
-	if( m_xferRestoreDisguise == TRUE )
+	if( m_xferRestoreDisguise == true )
 	{
 		Drawable *draw = getObject()->getDrawable();
-		Bool wasHidden = FALSE;
+		Bool wasHidden = false;
 
 		// hack! if drawable was hidden (such as if we're inside a container) we must keep that state
 		if( draw && draw->isDrawableEffectivelyHidden() )
-			wasHidden = TRUE;
+			wasHidden = true;
 
 		// do the change (we get a new drawable from this)
 		changeVisualDisguise();
@@ -362,7 +362,7 @@ UpdateSleepTime StealthUpdate::update()
 		// restore hidden state in the new drawable
 		draw = getObject()->getDrawable();
 		if( wasHidden && draw )
-			draw->setDrawableHidden( TRUE );
+			draw->setDrawableHidden( true );
 
 	}
 
@@ -500,13 +500,13 @@ UpdateSleepTime StealthUpdate::update()
 	}
 
 
-	Bool detectedStatusChangedThisFrame = FALSE;
+	Bool detectedStatusChangedThisFrame = false;
 	if (m_detectionExpiresFrame > now)
 	{
 		// if this is the first time being detected, play stealth off sound
 		if( !self->getStatusBits().test( OBJECT_STATUS_DETECTED ) )
 		{
-			detectedStatusChangedThisFrame = TRUE;
+			detectedStatusChangedThisFrame = true;
 			AudioEventRTS soundEvent = *self->getTemplate()->getSoundStealthOff();
 			soundEvent.setObjectID(self->getID());
 			TheAudio->addAudioEvent( &soundEvent );
@@ -519,7 +519,7 @@ UpdateSleepTime StealthUpdate::update()
 		// if this is the first time your clearing the detected status, play the stealth on sound
 		if( self->getStatusBits().test( OBJECT_STATUS_DETECTED ) )
 		{
-			detectedStatusChangedThisFrame = TRUE;
+			detectedStatusChangedThisFrame = true;
 			//Only play sound effect if the selected object is controllable.
 			if( self->isLocallyControlled() )
 			{
@@ -816,7 +816,7 @@ void StealthUpdate::changeVisualDisguise()
 	TheRadar->addObject( self );
 
 	// couldn't possibly need to restore a disguise now :)
-	m_xferRestoreDisguise = FALSE;
+	m_xferRestoreDisguise = false;
 
 }
 
@@ -872,7 +872,7 @@ void StealthUpdate::xfer( Xfer *xfer )
 	{
 
 		m_disguiseAsTemplate = nullptr;
-		if( name.isEmpty() == FALSE )
+		if( name.isEmpty() == false )
 		{
 
 			m_disguiseAsTemplate = TheThingFactory->findTemplate( name );
@@ -919,6 +919,6 @@ void StealthUpdate::loadPostProcess()
 	// may be pointing at it etc.
 	//
 	if( isDisguised() )
-		m_xferRestoreDisguise = TRUE;
+		m_xferRestoreDisguise = true;
 
 }

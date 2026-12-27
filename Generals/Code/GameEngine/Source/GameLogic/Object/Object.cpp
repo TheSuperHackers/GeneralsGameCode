@@ -205,7 +205,7 @@ Object::Object( const ThingTemplate *tt, const ObjectStatusMaskType &objectStatu
 	m_smcUntil(NEVER),
 	m_privateStatus(0),
 	m_formationID(NO_FORMATION_ID),
-	m_isReceivingDifficultyBonus(FALSE)
+	m_isReceivingDifficultyBonus(false)
 {
 #if defined(RTS_DEBUG)
 	m_hasDiedAlready = false;
@@ -474,7 +474,7 @@ void Object::initObject()
 	{
 		if (!getReceivingDifficultyBonus() && TheScriptEngine->getObjectsShouldReceiveDifficultyBonus())
 		{
-			setReceivingDifficultyBonus(TRUE);
+			setReceivingDifficultyBonus(true);
 		}
 
 		if (controller->getNumBattlePlansActive() > 0)
@@ -613,7 +613,7 @@ Bool Object::isHero() const
 	{
 		if( contain->getHeroUnitsContained() > 0 )
 		{
-			return TRUE;
+			return true;
 		}
 	}
 	return isKindOf( KINDOF_HERO );
@@ -1177,9 +1177,9 @@ Bool Object::hasAnyDamageWeapon() const
 	//First check to see if we have any weapons -- if not return false.
 	if( !m_weaponSet.hasAnyDamageWeapon() )
 	{
-		return FALSE;
+		return false;
 	}
-	return TRUE;
+	return true;
 }
 
 //=============================================================================
@@ -1418,7 +1418,7 @@ void Object::fireCurrentWeapon(Object *target)
 		if (reloaded)
 			releaseWeaponLock(LOCKED_TEMPORARILY);	// release any temporary locks.
 
-		friend_setUndetectedDefector( FALSE );// My secret is out
+		friend_setUndetectedDefector( false );// My secret is out
 	}
 }
 
@@ -1440,7 +1440,7 @@ void Object::fireCurrentWeapon(const Coord3D* pos)
 		if (reloaded)
 			releaseWeaponLock(LOCKED_TEMPORARILY);	// release any temporary locks.
 
-		friend_setUndetectedDefector( FALSE );// My secret is out
+		friend_setUndetectedDefector( false );// My secret is out
 	}
 }
 
@@ -1455,7 +1455,7 @@ void Object::preFireCurrentWeapon( const Object *victim )
 	if (weapon && TheGameLogic->getFrame() + 1 >= weapon->getPossibleNextShotFrame() )
 	{
 		weapon->preFireWeapon( this, victim );
-		friend_setUndetectedDefector( FALSE );// My secret is out
+		friend_setUndetectedDefector( false );// My secret is out
 	}
 }
 
@@ -1824,7 +1824,7 @@ Bool Object::attemptHealingFromSoleBenefactor ( Real amount, const Object* sourc
 	///< for the non-stacking healers like ambulance and propaganda
 
 	if( ! source ) // sanity
-		return FALSE;
+		return false;
 
 	UnsignedInt now = TheGameLogic->getFrame();
 	ObjectID id = source->getID();
@@ -1846,10 +1846,10 @@ Bool Object::attemptHealingFromSoleBenefactor ( Real amount, const Object* sourc
 			body->attemptHealing( &damageInfo );
 		}
 
-		return TRUE;
+		return true;
 	}
 
-	return FALSE;
+	return false;
 
 }
 
@@ -2013,7 +2013,7 @@ void Object::setDisabledUntil( DisabledType type, UnsignedInt frame )
 		// an edge-test for disabledness, for type. This INCREMENTS m_pauseCount
 		// srj sez: HELD never disables special powers.
 		if ( type != DISABLED_HELD && !isDisabledByType( type ) )
-			pauseAllSpecialPowers( TRUE );
+			pauseAllSpecialPowers( true );
 
 		m_disabledTillFrame[ type ] = frame;
 		m_disabledMask.set( type, frame > TheGameLogic->getFrame() );
@@ -2096,11 +2096,11 @@ Bool Object::clearDisabled( DisabledType type )
 	if( type < 0 || type >= DISABLED_COUNT )
 	{
 		DEBUG_CRASH( ("Invalid disabled type value %d specified -- doesn't not exist!", type ) );
-		return FALSE;
+		return false;
 	}
 
 	if (!isDisabledByType(type)) {
-		return FALSE;
+		return false;
 	}
 
 	if( type == DISABLED_UNDERPOWERED || type == DISABLED_EMP || type == DISABLED_HACKED )
@@ -2130,7 +2130,7 @@ Bool Object::clearDisabled( DisabledType type )
 	// an edge-test for disabledness, for type. This DECREMENTS m_pauseCount
 	// srj sez: HELD never disables special powers.
 	if ( type != DISABLED_HELD && isDisabledByType( type ) )
-		pauseAllSpecialPowers( FALSE );
+		pauseAllSpecialPowers( false );
 
 	ContainModuleInterface *contain = getContain();
 	if ( contain )
@@ -2164,7 +2164,7 @@ Bool Object::clearDisabled( DisabledType type )
 	if (!isDisabled()) {
 		onDisabledEdge(false);
 	}
-	return TRUE;
+	return true;
 }
 
 
@@ -2315,7 +2315,7 @@ void Object::forceRefreshSubObjectUpgradeStatus()
 Bool Object::didEnterOrExit() const
 {
 	if (isKindOf(KINDOF_INERT)) {
-		return FALSE;
+		return false;
 	}
 	// note that this needs to return true if we
 	// entered or exited on the current frame OR
@@ -2737,7 +2737,7 @@ void Object::scoreTheKill( const Object *victim )
 	Player* victimController = victim->getControllingPlayer();
 	// if the other player is not a playable side (i.e. they are civilian, observer, whatever)
 	// we shouldn't count the kill.
-	if (victimController->isPlayableSide() == FALSE)
+	if (victimController->isPlayableSide() == false)
 	{
 		return;
 	}
@@ -2963,7 +2963,7 @@ void Object::createVeterancyLevelFX(VeterancyLevel oldLevel, VeterancyLevel newL
 
 	if (TheGameLogic->getDrawIconUI())
 	{
-		if( TheAnim2DCollection && TheGlobalData->m_levelGainAnimationName.isEmpty() == FALSE )
+		if( TheAnim2DCollection && TheGlobalData->m_levelGainAnimationName.isEmpty() == false )
 		{
 			Anim2DTemplate *animTemplate = TheAnim2DCollection->findTemplate( TheGlobalData->m_levelGainAnimationName );
 
@@ -3026,8 +3026,8 @@ Bool Object::isAbleToAttack() const
 	//KINDOF_CAN_ATTACK flag... nuke cannons have disabled
 	//turrets when not deployed, and need to be able to attack to deploy!
 	//Strategy centers can't attack when bombardment isn't active!
-	Bool anyEnabled = FALSE;
-	Bool anyWeapon = FALSE;
+	Bool anyEnabled = false;
+	Bool anyWeapon = false;
 	const AIUpdateInterface *ai = getAI();
 	if( ai && !isKindOf( KINDOF_CAN_ATTACK ) )
 	{
@@ -3038,7 +3038,7 @@ Bool Object::isAbleToAttack() const
 			if( !weapon )
 				continue;
 
-			anyWeapon = TRUE;
+			anyWeapon = true;
 
 			//We found a weapon, is it a turret?
 			Real dummy;
@@ -3047,21 +3047,21 @@ Bool Object::isAbleToAttack() const
 			{
 				//Currently impossible to disable a non-turreted weapon, so we
 				//have a non turreted weapon that is enabled. Quit.
-				anyEnabled = TRUE;
+				anyEnabled = true;
 				break;
 			}
 
 			if( ai->isTurretEnabled( tur ) )
 			{
 				//The turret is enable, meaning we have an enabled weapon. Quit.
-				anyEnabled = TRUE;
+				anyEnabled = true;
 				break;
 			}
 		}
 		if( anyWeapon && !anyEnabled )
 		{
 			//We failed to find any active weapons.
-			return FALSE;
+			return false;
 		}
 	}
 
@@ -3106,7 +3106,7 @@ Bool Object::isAbleToAttack() const
 	{
 		if( spawnInterface->canAnySlavesAttack() )
 		{
-			return TRUE;
+			return true;
 		}
 	}
 
@@ -3133,7 +3133,7 @@ void Object::maskObject( Bool mask )
 	//
 
 	if (mask)
-		TheGameLogic->deselectObject(this, ~getControllingPlayer()->getPlayerMask(), TRUE);
+		TheGameLogic->deselectObject(this, ~getControllingPlayer()->getPlayerMask(), true);
 
 }
 
@@ -3218,7 +3218,7 @@ Bool Object::getHealthBoxDimensions(Real &healthBoxHeight, Real &healthBoxWidth)
 	Real size = std::max(std::min((getGeometryInfo().getMajorRadius() + getGeometryInfo().getMinorRadius()), 150.0f), 20.0f);
 	healthBoxHeight = 3.0f;
 	healthBoxWidth = std::max(size * 2.0f, 20.0f);
-	return TRUE;
+	return true;
 
 #endif
 
@@ -4093,7 +4093,7 @@ void Object::xfer( Xfer *xfer )
 		xfer->xferBool(&m_isReceivingDifficultyBonus);
 	}
 	else
-		m_isReceivingDifficultyBonus = FALSE;
+		m_isReceivingDifficultyBonus = false;
 
 }
 
@@ -4116,9 +4116,9 @@ Bool Object::hasUpgrade( const UpgradeTemplate *upgradeT ) const
 {
 	if( m_objectUpgradesCompleted.testForAll( upgradeT->getUpgradeMask() ) )
 	{
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -4144,10 +4144,10 @@ Bool Object::affectedByUpgrade( const UpgradeTemplate *upgradeT ) const
 		if( upgrade->wouldUpgrade( maskToCheck ) )
 		{
 			// if any of my many upgrade modules would execute in response to this flag, say yes.
-			return TRUE;
+			return true;
 		}
 	}
-	return FALSE;
+	return false;
 
 }
 
@@ -4929,7 +4929,7 @@ void Object::doSpecialPower( const SpecialPowerTemplate *specialPowerTemplate, U
 		return;
 
 	// sanity
-	if( !forced && TheSpecialPowerStore->canUseSpecialPower( this, specialPowerTemplate ) == FALSE )
+	if( !forced && TheSpecialPowerStore->canUseSpecialPower( this, specialPowerTemplate ) == false )
 		return;
 
 	// get the module and execute
@@ -4949,7 +4949,7 @@ void Object::doSpecialPowerAtObject( const SpecialPowerTemplate *specialPowerTem
 		return;
 
 	// sanity
-	if( !forced && TheSpecialPowerStore->canUseSpecialPower( this, specialPowerTemplate ) == FALSE )
+	if( !forced && TheSpecialPowerStore->canUseSpecialPower( this, specialPowerTemplate ) == false )
 		return;
 
 	// get the module and execute
@@ -4969,7 +4969,7 @@ void Object::doSpecialPowerAtLocation( const SpecialPowerTemplate *specialPowerT
 		return;
 
 	// sanity
-	if( !forced && TheSpecialPowerStore->canUseSpecialPower( this, specialPowerTemplate ) == FALSE )
+	if( !forced && TheSpecialPowerStore->canUseSpecialPower( this, specialPowerTemplate ) == false )
 		return;
 
 	// get the module and execute
@@ -4989,7 +4989,7 @@ void Object::doSpecialPowerUsingWaypoints( const SpecialPowerTemplate *specialPo
 		return;
 
 	// sanity
-	if( !forced && TheSpecialPowerStore->canUseSpecialPower( this, specialPowerTemplate ) == FALSE )
+	if( !forced && TheSpecialPowerStore->canUseSpecialPower( this, specialPowerTemplate ) == false )
 		return;
 
 	// get the module and execute
@@ -5464,18 +5464,18 @@ Bool Object::getSingleLogicalBonePositionOnTurret( WhichTurretType whichTurret, 
 	Coord3D turretPosition;
 	Coord3D bonePosition;
 	if( getDrawable() == nullptr  || getAI() == nullptr )
-		return FALSE;
+		return false;
 
 	// We need to find the TurretBone's pristine position.
 	getDrawable()->getProjectileLaunchOffset( PRIMARY_WEAPON, 1, nullptr, whichTurret, &turretPosition, nullptr );
 	// And the required bone's pristine position
 	if( getDrawable()->getPristineBonePositions(boneName, 0, &bonePosition, nullptr, 1) != 1 )
-		return FALSE;
+		return false;
 	//Then we mojo the Logic position of the required bone like Missile firing does.  Using the logic twist of the turret
 	Real turretRotation;
 	getAI()->getTurretRotAndPitch( whichTurret, &turretRotation, nullptr );
 
-	Matrix3D boneOffset(TRUE);// This will be from the turret to the requested bone
+	Matrix3D boneOffset(true);// This will be from the turret to the requested bone
 
 //	Vector3 bonePositionVector(	bonePosition.x - turretPosition.x,
 //															bonePosition.y - turretPosition.y,
@@ -5485,7 +5485,7 @@ Bool Object::getSingleLogicalBonePositionOnTurret( WhichTurretType whichTurret, 
 															bonePosition.z );
 	boneOffset.Translate(bonePositionVector);
 
-	Matrix3D turnAdjustment(TRUE);// this is the turret twist to be applied to the final answer
+	Matrix3D turnAdjustment(true);// this is the turret twist to be applied to the final answer
 
 	turnAdjustment.Translate( turretPosition.x, turretPosition.y, turretPosition.z );
 	turnAdjustment.In_Place_Pre_Rotate_Z(turretRotation);
@@ -5508,7 +5508,7 @@ Bool Object::getSingleLogicalBonePositionOnTurret( WhichTurretType whichTurret, 
 	if( transform )
 		*transform = worldTransform;
 
-	return TRUE;
+	return true;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -5550,10 +5550,10 @@ Bool Object::canProduceUpgrade( const UpgradeTemplate *upgrade )
 				button->getUpgradeTemplate() &&
 				(button->getUpgradeTemplate() == upgrade)
 				)
- 			return TRUE; // getUpgradeTemplate only returns something if it is actually an upgrade
+ 			return true; // getUpgradeTemplate only returns something if it is actually an upgrade
  	}
 
- 	return FALSE;// Cheatin' punk.
+ 	return false;// Cheatin' punk.
 }
 
  //=============================================================================
@@ -5648,7 +5648,7 @@ void Object::defect( Team* newTeam, UnsignedInt detectionTime )
 	if( ct  &&  ct->isKickOutOnCapture() )
 	{
 		// Caves really really don't want to do this.
-		ct->removeAllContained( TRUE );
+		ct->removeAllContained( true );
 	}
 
 	// if it has parking places, defect anything parked there.
@@ -5684,7 +5684,7 @@ void Object::defect( Team* newTeam, UnsignedInt detectionTime )
 //=============================================================================
 void Object::goInvulnerable( UnsignedInt time )
 {
-	const Bool WITHOUT_DEFECTOR_FX = FALSE;
+	const Bool WITHOUT_DEFECTOR_FX = false;
 
 
 	friend_setUndetectedDefector( time > 0 );

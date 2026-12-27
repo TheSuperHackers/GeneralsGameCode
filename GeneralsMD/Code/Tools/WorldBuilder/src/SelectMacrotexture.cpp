@@ -76,7 +76,7 @@ BOOL SelectMacrotexture::OnInitDialog()
 		char				fileBuf[_MAX_PATH];
 
 		FilenameList filenameList;
-		TheFileSystem->getFileListInDirectory("..\\TestArt\\", "*.tga", filenameList, FALSE);
+		TheFileSystem->getFileListInDirectory("..\\TestArt\\", "*.tga", filenameList, false);
 
 		if (!filenameList.empty()) {
 			TVINSERTSTRUCT ins;

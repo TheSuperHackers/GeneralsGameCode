@@ -416,7 +416,7 @@ void MinefieldBehavior::onCollide( Object *other, const Coord3D *loc, const Coor
 	{
 		if (other->getID() == it->id)
 		{
-			found = TRUE;
+			found = true;
 			Real distSqr = calcDistSquared(*other->getPosition(), it->where);
 			if (distSqr <= sqr(d->m_repeatDetonateMoveThresh))
 			{

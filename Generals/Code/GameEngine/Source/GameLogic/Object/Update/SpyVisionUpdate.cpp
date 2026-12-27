@@ -71,7 +71,7 @@ void SpyVisionUpdate::activateSpyVision( UnsignedInt duration )
 	UnsignedInt now = TheGameLogic->getFrame();
 	m_deactivateFrame = now + duration;
 
-	doActivationWork( TRUE );
+	doActivationWork( true );
 
 	setWakeFrame( getObject(), UPDATE_SLEEP(duration) );
 }
@@ -83,7 +83,7 @@ UpdateSleepTime SpyVisionUpdate::update()
 	if( m_deactivateFrame && (m_deactivateFrame <= TheGameLogic->getFrame()) )
 	{
 		// Turn off SpyVision.
-		doActivationWork( FALSE );
+		doActivationWork( false );
 
 		m_deactivateFrame = 0;
 	}
@@ -111,7 +111,7 @@ void SpyVisionUpdate::onDelete()
 {
 	// If I was left on at the time of death, then turn me off.
 	if( m_deactivateFrame )
-		doActivationWork( FALSE );
+		doActivationWork( false );
 }
 
 // ------------------------------------------------------------------------------------------------

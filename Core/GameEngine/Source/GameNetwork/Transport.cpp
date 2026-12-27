@@ -173,15 +173,15 @@ void Transport::reset()
 
 Bool Transport::update()
 {
-	Bool retval = TRUE;
-	if (doRecv() == FALSE && m_udpsock && m_udpsock->GetStatus() == UDP::ADDRNOTAVAIL)
+	Bool retval = true;
+	if (doRecv() == false && m_udpsock && m_udpsock->GetStatus() == UDP::ADDRNOTAVAIL)
 	{
-		retval = FALSE;
+		retval = false;
 	}
 	DEBUG_ASSERTLOG(retval, ("WSA error is %s", GetWSAErrorString(WSAGetLastError()).str()));
-	if (doSend() == FALSE && m_udpsock && m_udpsock->GetStatus() == UDP::ADDRNOTAVAIL)
+	if (doSend() == false && m_udpsock && m_udpsock->GetStatus() == UDP::ADDRNOTAVAIL)
 	{
-		retval = FALSE;
+		retval = false;
 	}
 	DEBUG_ASSERTLOG(retval, ("WSA error is %s", GetWSAErrorString(WSAGetLastError()).str()));
 	return retval;
@@ -191,10 +191,10 @@ Bool Transport::doSend() {
 	if (!m_udpsock)
 	{
 		DEBUG_LOG(("Transport::doSend() - m_udpSock is null!"));
-		return FALSE;
+		return false;
 	}
 
-	Bool retval = TRUE;
+	Bool retval = true;
 
 	// Statistics gathering
 	UnsignedInt now = timeGetTime();
@@ -238,7 +238,7 @@ Bool Transport::doSend() {
 			else
 			{
 				//DEBUG_LOG(("Could not write to socket!!!  Not discarding message!"));
-				retval = FALSE;
+				retval = false;
 				//DEBUG_LOG(("Transport::doSend returning FALSE"));
 			}
 		}
@@ -277,10 +277,10 @@ Bool Transport::doRecv()
 	if (!m_udpsock)
 	{
 		DEBUG_LOG(("Transport::doRecv() - m_udpSock is null!"));
-		return FALSE;
+		return false;
 	}
 
-	Bool retval = TRUE;
+	Bool retval = true;
 
 	// Read in anything on our socket
 	sockaddr_in from;
@@ -379,7 +379,7 @@ Bool Transport::doRecv()
 	if (len == -1) {
 		// there was a socket error trying to perform a read.
 		//DEBUG_LOG(("Transport::doRecv returning FALSE"));
-		retval = FALSE;
+		retval = false;
 	}
 
 	return retval;

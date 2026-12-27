@@ -157,7 +157,7 @@ void CaveContain::onContaining( Object *obj )
 Bool CaveContain::isContained( const Object *obj ) const
 {
 	if (OpenContain::isContained(obj))
-		return TRUE;
+		return true;
 
 	const ContainedItemsList *items = getContainedItemsList();
 	return items != nullptr && std::find(items->begin(), items->end(), obj) != items->end();
@@ -189,7 +189,7 @@ void CaveContain::onRemoving( Object *obj )
 		// the teams are no longer valid...)
 		if (getObject()->getTeam() != nullptr)
 		{
-			changeTeamOnAllConnectedCaves( m_originalTeam, FALSE );
+			changeTeamOnAllConnectedCaves( m_originalTeam, false );
 			m_originalTeam = nullptr;
 		}
 
@@ -310,13 +310,13 @@ void CaveContain::recalcApparentControllingPlayer()
 		// This also gets called during reset from the PlayerList, so we might not actually have players.
 		// Check like the hokey trick mentioned above
 		if( rider->getControllingPlayer() )
-			changeTeamOnAllConnectedCaves( rider->getControllingPlayer()->getDefaultTeam(), TRUE );
+			changeTeamOnAllConnectedCaves( rider->getControllingPlayer()->getDefaultTeam(), true );
 
 	}
 	else if( getContainCount() == 0 )
 	{
 		// And a 0 is the edge trigger to do uncapture stuff
-		changeTeamOnAllConnectedCaves( m_originalTeam, FALSE );
+		changeTeamOnAllConnectedCaves( m_originalTeam, false );
 	}
 
 	// Handle the team color that is rendered

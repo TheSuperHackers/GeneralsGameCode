@@ -48,7 +48,7 @@ public:
 	FireWeaponCollideModuleData()
 	{
 		m_collideWeaponTemplate = nullptr;
-		m_fireOnce = FALSE;
+		m_fireOnce = false;
 	}
 
 	static void buildFieldParse(MultiIniFieldParse& p);

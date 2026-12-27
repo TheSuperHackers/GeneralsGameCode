@@ -61,11 +61,11 @@ static Bool hasAttackedMeAndICanReturnFire( State *thisState, void* /*userData*/
 	BodyModuleInterface *bmi = obj ? obj->getBodyModule() : nullptr;
 
 	if (!(obj && bmi)) {
-		return FALSE;
+		return false;
 	}
 
 	if (bmi->getClearableLastAttacker() == INVALID_ID) {
-		return FALSE;
+		return false;
 	}
 
 	// K. It appears we have a valid aggressor. Find it, and determine if we can attack it, etc.
@@ -78,32 +78,32 @@ static Bool hasAttackedMeAndICanReturnFire( State *thisState, void* /*userData*/
 
 
 	if (!target) {
-		return FALSE;
+		return false;
 	}
 
 	if (obj->getRelationship(target) != ENEMIES) {
-		return FALSE;
+		return false;
 	}
 
 	// This is a quick test on the target. It will be duplicated in getAbleToAttackSpecificObject,
 	// but the payoff is worth the duplication.
 	if (target->isEffectivelyDead()) {
-		return FALSE;
+		return false;
 	}
 
 	//@todo: Get this out of here. Move it into the declaration of calling this function, or figure
 	// out some way to call it less often.
 
 	if (!obj->isAbleToAttack()) {
-		return FALSE;
+		return false;
 	}
 
 	CanAttackResult result = obj->getAbleToAttackSpecificObject(ATTACK_NEW_TARGET, target, CMD_FROM_AI);
 	if( result == ATTACKRESULT_POSSIBLE || result == ATTACKRESULT_POSSIBLE_AFTER_MOVING )
 	{
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 //-- ExitConditions -------------------------------------------------------------------------------

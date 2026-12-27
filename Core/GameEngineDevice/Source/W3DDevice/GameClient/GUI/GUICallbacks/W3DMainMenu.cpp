@@ -90,7 +90,7 @@ static void advancePosition(GameWindow *window, const Image *image, UnsignedInt 
 	if(!image)
 		return;
 
-	static Bool goingForward = TRUE;
+	static Bool goingForward = true;
 
 	ICoord2D pos, size;
 	if(!window)
@@ -120,7 +120,7 @@ static void advancePosition(GameWindow *window, const Image *image, UnsignedInt 
 		{
 			y = pos.y + size.y - (image->getImageHeight()/2);
 			m_startTime = timeGetTime();
-			goingForward = FALSE;
+			goingForward = false;
 		}
 		else
 		{
@@ -134,7 +134,7 @@ static void advancePosition(GameWindow *window, const Image *image, UnsignedInt 
 		{
 			y = pos.y - (image->getImageHeight()/2);
 			m_startTime = timeGetTime();
-			goingForward = TRUE;
+			goingForward = true;
 		}
 		else
 		{
@@ -545,7 +545,7 @@ void W3DMainMenuMapBorder( GameWindow *window, WinInstanceData *instData )
 	TheDisplay->drawImage(TheMappedImageCollection->findImageByName("FrameCornerLR"),
 												 x, y, x + size, y + size );
 
-	TheDisplay->enableClipping(FALSE);
+	TheDisplay->enableClipping(false);
 
 }
 
@@ -575,7 +575,7 @@ void W3DMainMenuButtonDropShadowDraw( GameWindow *window,
 	// get pointer to image we want to draw depending on our state,
 	// see GadgetPushButton.h for info
 	//
-	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == FALSE )
+	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == false )
 	{
 
 		if( BitIsSet( instData->getState(), WIN_STATE_SELECTED ) )
@@ -711,7 +711,7 @@ void W3DMainMenuButtonDropShadowDraw( GameWindow *window,
 			TheWindowManager->winDrawImage( centerImage,
 																			start.x, start.y,
 																			end.x, end.y );
-			TheDisplay->enableClipping(FALSE);
+			TheDisplay->enableClipping(false);
 		}
 
 //		TheDisplay->setClipRegion(&clipRegion);
@@ -796,7 +796,7 @@ void drawText( GameWindow *window, WinInstanceData *instData )
 	text->setWordWrapCentered( BitIsSet( instData->getStatus(), WIN_STATUS_WRAP_CENTERED ));
 	text->setWordWrap(size.x);
 	// get the right text color
-	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == FALSE )
+	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == false )
 	{
 		textColor = window->winGetDisabledTextColor();
 		dropColor = window->winGetDisabledTextBorderColor();
@@ -890,7 +890,7 @@ void W3DThinBorderDraw( GameWindow *window, WinInstanceData *instData )
 	// get window position
 
 //	TheDisplay->drawOpenRect(start.x - 1, start.y - 1, size.x + 2, size.y + 2, 1, BrownishColor);
-	TheDisplay->enableClipping(FALSE);
+	TheDisplay->enableClipping(false);
 }
 
 void W3DMainMenuInit( WindowLayout *layout, void *userData )

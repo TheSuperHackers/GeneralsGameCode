@@ -95,7 +95,7 @@ protected:
 class FontLibraryDummy : public FontLibrary
 {
 protected:
-	virtual Bool loadFontData( GameFont *font ) override { font->height = font->pointSize; return TRUE; }
+	virtual Bool loadFontData( GameFont *font ) override { font->height = font->pointSize; return true; }
 };
 
 // INLINING ///////////////////////////////////////////////////////////////////////////////////////

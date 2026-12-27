@@ -60,7 +60,7 @@ void PassengersFireUpgrade::upgradeImplementation()
   ContainModuleInterface *contain = obj->getContain();
   if ( contain )
   {
-    contain->setPassengerAllowedToFire( TRUE );
+    contain->setPassengerAllowedToFire( true );
   }
 
 }

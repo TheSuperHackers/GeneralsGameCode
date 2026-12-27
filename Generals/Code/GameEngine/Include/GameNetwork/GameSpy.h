@@ -60,8 +60,8 @@ public:
 	virtual void reconnectProfile() = 0;
 	virtual void disconnectFromChat() = 0;
 
-	virtual void UTMRoom( RoomType roomType, const char *key, const char *val, Bool authenticate = FALSE ) = 0;
-	virtual void UTMPlayer( const char *name, const char *key, const char *val, Bool authenticate = FALSE ) = 0;
+	virtual void UTMRoom( RoomType roomType, const char *key, const char *val, Bool authenticate = false ) = 0;
+	virtual void UTMPlayer( const char *name, const char *key, const char *val, Bool authenticate = false ) = 0;
 	virtual void startGame() = 0;
 	virtual void leaveRoom( RoomType roomType ) = 0;
 	virtual void setReady( Bool ready ) = 0;

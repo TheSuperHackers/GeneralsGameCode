@@ -122,7 +122,7 @@ GameWindow *ScriptActions::m_messageWindow = nullptr;
 //-------------------------------------------------------------------------------------------------
 ScriptActions::ScriptActions()
 {
-	m_suppressNewWindows = FALSE;
+	m_suppressNewWindows = false;
 	m_unnamedUnit = AsciiString::TheEmptyString;
 
 }
@@ -149,8 +149,8 @@ void ScriptActions::init()
 //-------------------------------------------------------------------------------------------------
 void ScriptActions::reset()
 {
-	m_suppressNewWindows = FALSE;
-	closeWindows(FALSE); // Close victory or defeat windows.
+	m_suppressNewWindows = false;
+	closeWindows(false); // Close victory or defeat windows.
 
 }
 
@@ -181,11 +181,11 @@ void ScriptActions::closeWindows( Bool suppressNewWindows )
 //-------------------------------------------------------------------------------------------------
 void ScriptActions::doQuickVictory()
 {
-	closeWindows(FALSE);
+	closeWindows(false);
 	TheGameLogic->closeWindows();
 	doDisableInput();
 	if(TheCampaignManager)
-		TheCampaignManager->SetVictorious(TRUE);
+		TheCampaignManager->SetVictorious(true);
 	TheScriptEngine->startQuickEndGameTimer();
 }
 
@@ -203,7 +203,7 @@ void ScriptActions::doSetInfantryLightingOverride(Real setting)
 //-------------------------------------------------------------------------------------------------
 void ScriptActions::doVictory()
 {
-	closeWindows(FALSE);
+	closeWindows(false);
 	TheGameLogic->closeWindows();
 	doDisableInput();
 	if (!m_suppressNewWindows)
@@ -218,7 +218,7 @@ void ScriptActions::doVictory()
 		}
 	}
 	if(TheCampaignManager)
-		TheCampaignManager->SetVictorious(TRUE);
+		TheCampaignManager->SetVictorious(true);
 	TheScriptEngine->startEndGameTimer();
 }
 
@@ -227,7 +227,7 @@ void ScriptActions::doVictory()
 //-------------------------------------------------------------------------------------------------
 void ScriptActions::doDefeat()
 {
-	closeWindows(FALSE);
+	closeWindows(false);
 	TheGameLogic->closeWindows();
 	doDisableInput();
 	if (!m_suppressNewWindows)
@@ -242,7 +242,7 @@ void ScriptActions::doDefeat()
 		}
 	}
 	if(TheCampaignManager)
-		TheCampaignManager->SetVictorious(FALSE);
+		TheCampaignManager->SetVictorious(false);
 	TheScriptEngine->startEndGameTimer();
 }
 
@@ -252,7 +252,7 @@ void ScriptActions::doDefeat()
 void ScriptActions::doLocalDefeat()
 {
 	TheScriptEngine->markMPLocalDefeatWindowShown();
-	closeWindows(FALSE);
+	closeWindows(false);
 	TheGameLogic->closeWindows();
 	if (!m_suppressNewWindows)
 	{
@@ -260,7 +260,7 @@ void ScriptActions::doLocalDefeat()
 			m_messageWindow = TheWindowManager->winCreateFromScript("Menus/LocalDefeat.wnd");
 	}
 	if(TheCampaignManager)
-		TheCampaignManager->SetVictorious(FALSE);
+		TheCampaignManager->SetVictorious(false);
 	TheScriptEngine->startCloseWindowTimer();
 }
 
@@ -1545,7 +1545,7 @@ void ScriptActions::doNamedExitAll(const AsciiString& unitName)
 
 	theTransport->leaveGroup();
 	aiUpdate->chooseLocomotorSet(LOCOMOTORSET_NORMAL);
-	aiUpdate->aiEvacuate( FALSE, CMD_FROM_SCRIPT );
+	aiUpdate->aiEvacuate( false, CMD_FROM_SCRIPT );
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -2524,7 +2524,7 @@ void ScriptActions::doDisplayText(const AsciiString& displayText)
 //-------------------------------------------------------------------------------------------------
 void ScriptActions::doInGamePopupMessage( const AsciiString& message, Int x, Int y, Int width, Bool pause )
 {
-	TheInGameUI->popupMessage(message, x,y,width, pause, FALSE);
+	TheInGameUI->popupMessage(message, x,y,width, pause, false);
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -2572,9 +2572,9 @@ void ScriptActions::doDisplayCinematicText(const AsciiString& displayText, const
 	Int size = atoi( fontSize.str() );
 
 	// get font fold
-	Bool bold = FALSE;
+	Bool bold = false;
 	if( fontType.endsWith( "[Bold]" ) )
-		bold = TRUE;
+		bold = true;
 
 	// phew, now set as new font
 	GameFont *font = TheFontLibrary->getFont( fontName,
@@ -2785,7 +2785,7 @@ void ScriptActions::excludePlayerFromScoreScreen(const AsciiString& playerName)
 		return;
 	}
 
-	pPlayer->setListInScoreScreen(FALSE);
+	pPlayer->setListInScoreScreen(false);
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -2885,24 +2885,24 @@ void ScriptActions::doCameraMotionBlurJump(const AsciiString& waypointName, Bool
 		return;
 	}
 
-	Bool passed = FALSE;	//assume all filters were applied correctly.
+	Bool passed = false;	//assume all filters were applied correctly.
 	Coord3D pos = *way->getLocation();
 	if (TheTacticalView->setViewFilter(FT_VIEW_MOTION_BLUR_FILTER))
 	{
-		passed = TRUE;
+		passed = true;
 		if (saturate) {
 			if (!TheTacticalView->setViewFilterMode(FM_VIEW_MB_IN_AND_OUT_SATURATE))
 			{
 				//failed to set filter so restore default state
 				TheTacticalView->setViewFilter(FT_NULL_FILTER);
-				passed = FALSE;
+				passed = false;
 			}
 		} else {
 			if (!TheTacticalView->setViewFilterMode(FM_VIEW_MB_IN_AND_OUT_ALPHA))
 			{
 				//failed to set filter so restore default state
 				TheTacticalView->setViewFilter(FT_NULL_FILTER);
-				passed = FALSE;
+				passed = false;
 			};
 		}
 		if (passed)
@@ -3174,7 +3174,7 @@ void ScriptActions::doDisableInput()
 		TheMouse->setVisibility(false);
 		TheInGameUI->deselectAllDrawables();
 		TheInGameUI->clearAttackMoveToMode();
-		TheInGameUI->setWaypointMode( FALSE );
+		TheInGameUI->setWaypointMode( false );
 		TheControlBar->deleteBuildTooltipLayout();
 		TheLookAtTranslator->resetModes();
 	}
@@ -3334,14 +3334,14 @@ void ScriptActions::doExitSpecificBuilding(const AsciiString& buildingName)
 	if (ai)
 	{
 		ai->chooseLocomotorSet(LOCOMOTORSET_NORMAL);
-		ai->aiEvacuate( FALSE, CMD_FROM_SCRIPT );
+		ai->aiEvacuate( false, CMD_FROM_SCRIPT );
 		return;
 	}
 
 	ContainModuleInterface *contain = theBuilding->getContain();
 	if (contain)
 	{
-		contain->removeAllContained( FALSE );
+		contain->removeAllContained( false );
 	}
 }
 
@@ -3809,7 +3809,7 @@ void ScriptActions::doSetMoney(const AsciiString& playerName, Int money)
 		return;
 
 	m->withdraw(m->countMoney());
-	m->deposit(money, FALSE, FALSE);
+	m->deposit(money, false, false);
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -3870,7 +3870,7 @@ void ScriptActions::doHideCountdownTimer(const AsciiString& timerName)
 //-------------------------------------------------------------------------------------------------
 void ScriptActions::doDisableCountdownTimerDisplay()
 {
-	TheInGameUI->showNamedTimerDisplay(FALSE);
+	TheInGameUI->showNamedTimerDisplay(false);
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -3878,7 +3878,7 @@ void ScriptActions::doDisableCountdownTimerDisplay()
 //-------------------------------------------------------------------------------------------------
 void ScriptActions::doEnableCountdownTimerDisplay()
 {
-	TheInGameUI->showNamedTimerDisplay(TRUE);
+	TheInGameUI->showNamedTimerDisplay(true);
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -4329,7 +4329,7 @@ void ScriptActions::doTeamStop(const AsciiString& teamName, Bool shouldDisband)
 				continue;
 			}
 
-			ai->setIsRecruitable(TRUE);
+			ai->setIsRecruitable(true);
 		}
 
 		doMergeTeamIntoTeam(teamName, playerDefaultTeam->getName());
@@ -4659,7 +4659,7 @@ void ScriptActions::doWaterChangeHeight(const AsciiString& waterName, Real newHe
 		return;
 	}
 
-	TheTerrainLogic->setWaterHeight(water, newHeight, 999999.9f, TRUE );
+	TheTerrainLogic->setWaterHeight(water, newHeight, 999999.9f, true );
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -4750,7 +4750,7 @@ void ScriptActions::doForceObjectSelection(const AsciiString& teamName, const As
 
 	if (centerInView) {
 		Coord3D pos = *bestGuess->getPosition();
-		TheTacticalView->moveCameraTo(&pos, 0, 0, FALSE);
+		TheTacticalView->moveCameraTo(&pos, 0, 0, false);
 	}
 }
 
@@ -4920,7 +4920,7 @@ void ScriptActions::doMoveUnitTowardsNearest( const AsciiString& unitName, const
 		return;
 	}
 
-	const ThingTemplate *templ = TheThingFactory->findTemplate(objectType, FALSE);
+	const ThingTemplate *templ = TheThingFactory->findTemplate(objectType, false);
 	if (!templ) {
 		return;
 	}
@@ -4955,7 +4955,7 @@ void ScriptActions::doMoveTeamTowardsNearest( const AsciiString& teamName, const
 		return;
 	}
 
-	const ThingTemplate *templ = TheThingFactory->findTemplate(objectType, FALSE);
+	const ThingTemplate *templ = TheThingFactory->findTemplate(objectType, false);
 	if (!templ) {
 		return;
 	}
@@ -5444,7 +5444,7 @@ void ScriptActions::doTeamUseCommandButtonOnNearestObjectType( const AsciiString
 		return;
 	}
 
-	const ThingTemplate *thingTemplate = TheThingFactory->findTemplate(objectType, FALSE);
+	const ThingTemplate *thingTemplate = TheThingFactory->findTemplate(objectType, false);
 	if (!thingTemplate) {
 		return;
 	}
@@ -6315,10 +6315,10 @@ void ScriptActions::executeAction( ScriptAction *pAction )
 			doNamedDelete(pAction->getParameter(0)->getString());
 			return;
 		case ScriptAction::TEAM_DELETE:
-			doTeamDelete(pAction->getParameter(0)->getString(), FALSE);
+			doTeamDelete(pAction->getParameter(0)->getString(), false);
 			return;
 		case ScriptAction::TEAM_DELETE_LIVING:
-			doTeamDelete(pAction->getParameter(0)->getString(), TRUE);
+			doTeamDelete(pAction->getParameter(0)->getString(), true);
 			return;
 		case ScriptAction::TEAM_WANDER:
 			doTeamWander(pAction->getParameter(0)->getString(), pAction->getParameter(1)->getString());
@@ -6415,10 +6415,10 @@ void ScriptActions::executeAction( ScriptAction *pAction )
 			excludePlayerFromScoreScreen(pAction->getParameter(0)->getString());
 			return;
 		case ScriptAction::ENABLE_SCORING:
-			enableScoring(TRUE);
+			enableScoring(true);
 			return;
 		case ScriptAction::DISABLE_SCORING:
-			enableScoring(FALSE);
+			enableScoring(false);
 			return;
 		case ScriptAction::PLAYER_RELATES_PLAYER:
 			updatePlayerRelationTowardPlayer(pAction->getParameter(0)->getString(), pAction->getParameter(2)->getInt(), pAction->getParameter(1)->getString());
@@ -6458,10 +6458,10 @@ void ScriptActions::executeAction( ScriptAction *pAction )
 			doRevealMapEntire(pAction->getParameter(0)->getString());
 			return;
 		case ScriptAction::MAP_REVEAL_ALL_PERM:
-			doRevealMapEntirePermanently(TRUE, pAction->getParameter(0)->getString());
+			doRevealMapEntirePermanently(true, pAction->getParameter(0)->getString());
 			return;
 		case ScriptAction::MAP_REVEAL_ALL_UNDO_PERM:
-			doRevealMapEntirePermanently(FALSE, pAction->getParameter(0)->getString());
+			doRevealMapEntirePermanently(false, pAction->getParameter(0)->getString());
 			return;
 		case ScriptAction::MAP_SHROUD_ALL:
 			doShroudMapEntire(pAction->getParameter(0)->getString());
@@ -6488,10 +6488,10 @@ void ScriptActions::executeAction( ScriptAction *pAction )
 			doEnableInput();
 			return;
 		case ScriptAction::DISABLE_BORDER_SHROUD:
-			doSetBorderShroud(FALSE);
+			doSetBorderShroud(false);
 			return;
 		case ScriptAction::ENABLE_BORDER_SHROUD:
-			doSetBorderShroud(TRUE);
+			doSetBorderShroud(true);
 			return;
 		case ScriptAction::SOUND_AMBIENT_PAUSE:
 			doAmbientSoundsPause(true);
@@ -6660,11 +6660,11 @@ void ScriptActions::executeAction( ScriptAction *pAction )
 			return;
 
 		case ScriptAction::NAMED_STOP_SPECIAL_POWER_COUNTDOWN:
-			doNamedStopSpecialPowerCountdown(pAction->getParameter(0)->getString(), pAction->getParameter(1)->getString(), TRUE);
+			doNamedStopSpecialPowerCountdown(pAction->getParameter(0)->getString(), pAction->getParameter(1)->getString(), true);
 			return;
 
 		case ScriptAction::NAMED_START_SPECIAL_POWER_COUNTDOWN:
-			doNamedStopSpecialPowerCountdown(pAction->getParameter(0)->getString(), pAction->getParameter(1)->getString(), FALSE);
+			doNamedStopSpecialPowerCountdown(pAction->getParameter(0)->getString(), pAction->getParameter(1)->getString(), false);
 			return;
 
 		case ScriptAction::NAMED_SET_SPECIAL_POWER_COUNTDOWN:
@@ -6696,11 +6696,11 @@ void ScriptActions::executeAction( ScriptAction *pAction )
 			return;
 
 		case ScriptAction::TEAM_STOP:
-			doTeamStop(pAction->getParameter(0)->getString(), FALSE);
+			doTeamStop(pAction->getParameter(0)->getString(), false);
 			return;
 
 		case ScriptAction::TEAM_STOP_AND_DISBAND:
-			doTeamStop(pAction->getParameter(0)->getString(), TRUE);
+			doTeamStop(pAction->getParameter(0)->getString(), true);
 			return;
 
 		case ScriptAction::CAMERA_TETHER_NAMED:
@@ -7009,10 +7009,10 @@ void ScriptActions::executeAction( ScriptAction *pAction )
 			doNamedEmoticon( pAction->getParameter(0)->getString(), pAction->getParameter(1)->getString(), pAction->getParameter(2)->getReal() );
 			return;
 		case ScriptAction::OBJECTLIST_ADDOBJECTTYPE:
-			doObjectTypeListMaintenance(pAction->getParameter(0)->getString(), pAction->getParameter(1)->getString(), TRUE);
+			doObjectTypeListMaintenance(pAction->getParameter(0)->getString(), pAction->getParameter(1)->getString(), true);
 			return;
 		case ScriptAction::OBJECTLIST_REMOVEOBJECTTYPE:
-			doObjectTypeListMaintenance(pAction->getParameter(0)->getString(), pAction->getParameter(1)->getString(), FALSE);
+			doObjectTypeListMaintenance(pAction->getParameter(0)->getString(), pAction->getParameter(1)->getString(), false);
 			return;
 		case ScriptAction::MAP_REVEAL_PERMANENTLY_AT_WAYPOINT:
 			doRevealMapAtWaypointPermanent(pAction->getParameter(0)->getString(), pAction->getParameter(1)->getReal(), pAction->getParameter(2)->getString(), pAction->getParameter(3)->getString());

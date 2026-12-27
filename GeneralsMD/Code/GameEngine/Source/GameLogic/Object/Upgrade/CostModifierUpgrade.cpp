@@ -121,7 +121,7 @@ void CostModifierUpgrade::onDelete()
 {
 
 	// if we haven't been upgraded there is nothing to clean up
-	if( isAlreadyUpgraded() == FALSE )
+	if( isAlreadyUpgraded() == false )
 		return;
 
 	// remove the radar from the player
@@ -130,7 +130,7 @@ void CostModifierUpgrade::onDelete()
 		player->removeKindOfProductionCostChange(getCostModifierUpgradeModuleData()->m_kindOf,getCostModifierUpgradeModuleData()->m_percentage );
 
 	// this upgrade module is now "not upgraded"
-	setUpgradeExecuted(FALSE);
+	setUpgradeExecuted(false);
 
 }
 
@@ -140,7 +140,7 @@ void CostModifierUpgrade::onCapture( Player *oldOwner, Player *newOwner )
 {
 
 	// do nothing if we haven't upgraded yet
-	if( isAlreadyUpgraded() == FALSE )
+	if( isAlreadyUpgraded() == false )
 		return;
 
 	// remove radar from old player and add to new player
@@ -148,14 +148,14 @@ void CostModifierUpgrade::onCapture( Player *oldOwner, Player *newOwner )
 	{
 
 		oldOwner->removeKindOfProductionCostChange(getCostModifierUpgradeModuleData()->m_kindOf,getCostModifierUpgradeModuleData()->m_percentage );
-		setUpgradeExecuted(FALSE);
+		setUpgradeExecuted(false);
 
 	}
 	if( newOwner )
 	{
 
 		newOwner->addKindOfProductionCostChange(getCostModifierUpgradeModuleData()->m_kindOf,getCostModifierUpgradeModuleData()->m_percentage );
-		setUpgradeExecuted(TRUE);
+		setUpgradeExecuted(true);
 
 	}
 

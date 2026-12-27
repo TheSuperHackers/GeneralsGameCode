@@ -197,14 +197,14 @@ void W3DProjectileStreamDraw::doDrawModule(const Matrix3D* )
 
 void W3DProjectileStreamDraw::makeOrUpdateLine( Vector3 *points, UnsignedInt pointCount, Int lineIndex )
 {
-	Bool newLine = FALSE;
+	Bool newLine = false;
 
 	if( m_allLines[lineIndex] == nullptr )
 	{
 		//Need a new one if this is blank, otherwise I'll reset the existing one
 		m_allLines[lineIndex] = NEW SegmentedLineClass;
 		m_linesValid++;
-		newLine = TRUE;
+		newLine = true;
 	}
 
 	SegmentedLineClass *line = m_allLines[lineIndex];

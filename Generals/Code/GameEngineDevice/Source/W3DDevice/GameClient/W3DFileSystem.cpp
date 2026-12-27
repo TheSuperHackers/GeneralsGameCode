@@ -74,7 +74,7 @@ GameFileClass::GameFileClass( char const *filename )
 {
 
 	m_theFile = nullptr;
-	m_fileExists = FALSE;
+	m_fileExists = false;
 	m_filePath[0] = 0;
 	m_filename[0] = 0;
 
@@ -88,7 +88,7 @@ GameFileClass::GameFileClass( char const *filename )
 GameFileClass::GameFileClass()
 {
 
-	m_fileExists = FALSE;
+	m_fileExists = false;
 	m_theFile = nullptr;
 	m_filePath[ 0 ] = 0;
 	m_filename[ 0 ] = 0;
@@ -178,7 +178,7 @@ char const * GameFileClass::Set_Name( char const *filename )
 
 	// maintain legacy compatibility directories for now
 	#ifdef MAINTAIN_LEGACY_FILES
-	if( m_fileExists == FALSE )
+	if( m_fileExists == false )
 	{
 
 		if( fileType == FILE_TYPE_W3D )
@@ -206,7 +206,7 @@ char const * GameFileClass::Set_Name( char const *filename )
 
 	// if file is still not found, try the test art folders
 	#ifdef LOAD_TEST_ASSETS
-	if( m_fileExists == FALSE )
+	if( m_fileExists == false )
 	{
 
 		if( fileType == FILE_TYPE_W3D )
@@ -233,7 +233,7 @@ char const * GameFileClass::Set_Name( char const *filename )
 	#endif
 
 	// We allow the user to load their own images for various assets (like the control bar)
-	if( m_fileExists == FALSE  && TheGlobalData)
+	if( m_fileExists == false  && TheGlobalData)
 	{
 		if( fileType == FILE_TYPE_W3D )
 		{
@@ -255,7 +255,7 @@ char const * GameFileClass::Set_Name( char const *filename )
 
 
 	// We need to be able to temporarily copy over the map preview for whichever directory it came from
-	if( m_fileExists == FALSE  && TheGlobalData)
+	if( m_fileExists == false  && TheGlobalData)
 	{
 		if( fileType == FILE_TYPE_TGA ) // just TGA, since we don't do dds previews
 		{
@@ -270,7 +270,7 @@ char const * GameFileClass::Set_Name( char const *filename )
 	}
 
 	// We need to be able to grab images from a localization dir, because Art has a fetish for baked-in text.  Munkee.
-	if( m_fileExists == FALSE )
+	if( m_fileExists == false )
 	{
 		if( isImageFileType(fileType) )
 		{

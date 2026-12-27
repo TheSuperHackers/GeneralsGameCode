@@ -698,7 +698,7 @@ void LANAPI::handleInActive(LANMessage *msg, UnsignedInt senderIP) {
 	}
 
 	// check to see if we are the host of this game.
-	if (m_currentGame->amIHost() == FALSE) {
+	if (m_currentGame->amIHost() == false) {
 		return;
 	}
 
@@ -729,6 +729,6 @@ void LANAPI::handleInActive(LANMessage *msg, UnsignedInt senderIP) {
 
 	slot->unAccept();
 	AsciiString options = GenerateGameOptionsString();
-	RequestGameOptions(options, FALSE);
+	RequestGameOptions(options, false);
 	lanUpdateSlotList();
 }

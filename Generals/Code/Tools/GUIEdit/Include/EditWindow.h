@@ -121,7 +121,7 @@ public:
 									Int endX, Int endY, Color color = 0xFFFFFFFF );
 
 	/// image clipping support
-	void setClipRegion( IRegion2D *region ) {m_clipRegion = *region; m_isClippedEnabled = TRUE;}
+	void setClipRegion( IRegion2D *region ) {m_clipRegion = *region; m_isClippedEnabled = true;}
 	Bool isClippingEnabled()	{ return m_isClippedEnabled; }
 	void enableClipping( Bool onoff )	{ m_isClippedEnabled = onoff; }
 

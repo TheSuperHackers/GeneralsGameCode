@@ -210,7 +210,7 @@ Int APIENTRY WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance,
 
 	_TheSubsystemList.postProcessLoadAll();
 
-	TheWritableGlobalData->m_buildMapCache = TRUE;
+	TheWritableGlobalData->m_buildMapCache = true;
 
 	TheMapCache = new MapCache;
 

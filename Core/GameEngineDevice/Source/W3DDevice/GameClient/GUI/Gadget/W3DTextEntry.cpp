@@ -221,14 +221,14 @@ void W3DGadgetTextEntryDraw( GameWindow *window, WinInstanceData *instData )
 			compositeColor, compositeBorder;
 
 	// cancel unichar flag
-	e->receivedUnichar = FALSE;
+	e->receivedUnichar = false;
 
 	// get size and position of window
 	window->winGetScreenPosition( &origin.x, &origin.y );
 	window->winGetSize( &size.x, &size.y );
 
 	// get the right colors
-	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == FALSE )
+	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == false )
 	{
 
 		compositeColor	= window->winGetDisabledTextColor();
@@ -322,7 +322,7 @@ void W3DGadgetTextEntryImageDraw( GameWindow *window, WinInstanceData *instData 
 	Int i;
 
 	// cancel unichar flag
-	e->receivedUnichar = FALSE;
+	e->receivedUnichar = false;
 
 	// get size and position of window
 	window->winGetScreenPosition( &origin.x, &origin.y );
@@ -333,7 +333,7 @@ void W3DGadgetTextEntryImageDraw( GameWindow *window, WinInstanceData *instData 
 	yOffset = instData->m_imageOffset.y;
 
 	// get the right colors
-	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == FALSE )
+	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == false )
 	{
 
 		textColor					= window->winGetDisabledTextColor();

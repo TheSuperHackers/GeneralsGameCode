@@ -525,28 +525,28 @@ Bool ConnectionManager::processNetCommand(NetCommandRef *ref) {
 			(cmdType == NETCOMMANDTYPE_ACKSTAGE2) ||
 			(cmdType == NETCOMMANDTYPE_ACKBOTH)) {
 		processAck(msg);
-		return FALSE;
+		return false;
 	}
 
 	// Early validation checks
 	if (msg->getPlayerID() >= MAX_SLOTS) {
-		return TRUE;
+		return true;
 	}
 
 	if ((m_connections[msg->getPlayerID()] == nullptr) && (msg->getPlayerID() != m_localSlot)) {
 		// if this is from a player that is no longer in the game, then ignore them.
-		return TRUE;
+		return true;
 	}
 
 	// Handle WRAPPER commands (before second connection validation)
 	if (cmdType == NETCOMMANDTYPE_WRAPPER) {
 		processWrapper(ref); // need to send the NetCommandRef since we have to construct the relay for the wrapped command.
-		return FALSE;
+		return false;
 	}
 
 	if (msg->getPlayerID() != m_localSlot) {
 		if (m_connections[msg->getPlayerID()] == nullptr) {
-			return TRUE;
+			return true;
 		}
 	}
 
@@ -558,14 +558,14 @@ Bool ConnectionManager::processNetCommand(NetCommandRef *ref) {
 	// FrameData for that frame + 256, and would screw up the command count.
 	if (IsCommandSynchronized(cmdType)) {
 		if (ref->getCommand()->getExecutionFrame() < TheGameLogic->getFrame()) {
-			return TRUE;
+			return true;
 		}
 	}
 
 	// Handle disconnect commands as a range
 	if ((cmdType > NETCOMMANDTYPE_DISCONNECTSTART) && (cmdType < NETCOMMANDTYPE_DISCONNECTEND)) {
 		m_disconnectManager->processDisconnectCommand(ref, this);
-		return TRUE;
+		return true;
 	}
 
 	// Process command by type
@@ -577,7 +577,7 @@ Bool ConnectionManager::processNetCommand(NetCommandRef *ref) {
 			UnsignedByte relay = ref->getRelay();
 			relay = relay & (ALL_SLOTS ^ (1 << m_localSlot));
 			ref->setRelay(relay);
-			return FALSE;
+			return false;
 		}
 
 		case NETCOMMANDTYPE_PROGRESS: {
@@ -587,52 +587,52 @@ Bool ConnectionManager::processNetCommand(NetCommandRef *ref) {
 			UnsignedByte relay = ref->getRelay();
 			relay = relay & (ALL_SLOTS ^ (1 << m_localSlot));
 			ref->setRelay(relay);
-			return FALSE;
+			return false;
 		}
 
 		case NETCOMMANDTYPE_TIMEOUTSTART:
 			DEBUG_LOG(("ConnectionManager::processNetCommand - got a TimeOut GameStart net command from player %d", msg->getPlayerID()));
 			processTimeOutGameStart(msg);
-			return FALSE;
+			return false;
 
 		case NETCOMMANDTYPE_RUNAHEADMETRICS:
 			processRunAheadMetrics((NetRunAheadMetricsCommandMsg *)msg);
-			return TRUE;
+			return true;
 
 		case NETCOMMANDTYPE_KEEPALIVE:
-			return TRUE;
+			return true;
 
 		case NETCOMMANDTYPE_DISCONNECTCHAT:
 			processDisconnectChat((NetDisconnectChatCommandMsg *)msg);
-			return FALSE;
+			return false;
 
 		case NETCOMMANDTYPE_LOADCOMPLETE:
 			DEBUG_LOG(("ConnectionManager::processNetCommand - got a Load Complete net command from player %d", msg->getPlayerID()));
 			processLoadComplete(msg);
-			return FALSE;
+			return false;
 
 		case NETCOMMANDTYPE_CHAT:
 			processChat((NetChatCommandMsg *)msg);
-			return FALSE;
+			return false;
 
 		case NETCOMMANDTYPE_FILE:
 			processFile((NetFileCommandMsg *)msg);
-			return FALSE;
+			return false;
 
 		case NETCOMMANDTYPE_FILEANNOUNCE:
 			processFileAnnounce((NetFileAnnounceCommandMsg *)msg);
-			return FALSE;
+			return false;
 
 		case NETCOMMANDTYPE_FILEPROGRESS:
 			processFileProgress((NetFileProgressCommandMsg *)msg);
-			return FALSE;
+			return false;
 
 		case NETCOMMANDTYPE_FRAMERESENDREQUEST:
 			processFrameResendRequest((NetFrameResendRequestCommandMsg *)msg);
-			return TRUE;
+			return true;
 
 		default:
-			return FALSE;
+			return false;
 	}
 }
 
@@ -644,7 +644,7 @@ void ConnectionManager::processFrameResendRequest(NetFrameResendRequestCommandMs
 	}
 
 	// make sure this player is still in our game.
-	if ((m_connections[playerID] == nullptr) || (m_connections[playerID]->isQuitting() == TRUE)) {
+	if ((m_connections[playerID] == nullptr) || (m_connections[playerID]->isQuitting() == true)) {
 		return;
 	}
 
@@ -750,7 +750,7 @@ void ConnectionManager::processChat(NetChatCommandMsg *msg)
 	if (playerID == m_localSlot) {
 		name = m_localUser->GetName();
 		//DEBUG_LOG(("connection is null, using %ls", name.str()));
-	} else if ((m_connections[playerID] != nullptr) && (m_connections[playerID]->isQuitting() == FALSE)) {
+	} else if ((m_connections[playerID] != nullptr) && (m_connections[playerID]->isQuitting() == false)) {
 		name = m_connections[playerID]->getUser()->GetName();
 		//DEBUG_LOG(("connection is non-null, using %ls", name.str()));
 	}
@@ -816,7 +816,7 @@ void ConnectionManager::processFile(NetFileCommandMsg *msg)
 
 	// uncompress Targas
 #ifdef COMPRESS_TARGAS
-	Bool deleteBuf = FALSE;
+	Bool deleteBuf = false;
 	if (msg->getPortableFilename().endsWith(".tga") && CompressionManager::isDataCompressed(buf, len))
 	{
 		Int uncompLen = CompressionManager::getUncompressedSize(buf, len);
@@ -825,7 +825,7 @@ void ConnectionManager::processFile(NetFileCommandMsg *msg)
 		if (actualLen == uncompLen)
 		{
 			DEBUG_LOG(("Uncompressed Targa after map transfer"));
-			deleteBuf = TRUE;
+			deleteBuf = true;
 			buf = uncompBuffer;
 			len = uncompLen;
 		}
@@ -964,14 +964,14 @@ void ConnectionManager::processFrameInfo(NetFrameCommandMsg *msg) {
  */
 void ConnectionManager::processAckStage1(NetCommandMsg *msg) {
 #if defined(RTS_DEBUG)
-	Bool doDebug = (msg->getNetCommandType() == NETCOMMANDTYPE_DISCONNECTFRAME) ? TRUE : FALSE;
+	Bool doDebug = (msg->getNetCommandType() == NETCOMMANDTYPE_DISCONNECTFRAME) ? true : false;
 #endif
 
 	const UnsignedInt playerID = msg->getPlayerID();
 	NetCommandRef *ref = nullptr;
 
 #if defined(RTS_DEBUG)
-	if (doDebug == TRUE) {
+	if (doDebug == true) {
 		DEBUG_LOG_LEVEL(DEBUG_LEVEL_NET, ("ConnectionManager::processAck - processing ack for command %d from player %d", ((NetAckStage1CommandMsg *)msg)->getCommandID(), playerID));
 	}
 #endif
@@ -1077,8 +1077,8 @@ PlayerLeaveCode ConnectionManager::processPlayerLeave(NetPlayerLeaveCommandMsg *
 		DEBUG_LOG(("ConnectionManager::processPlayerLeave() - setQuitting() on player %d on frame %d", playerID, TheGameLogic->getFrame()));
 		m_connections[playerID]->setQuitting();
 	}
-	DEBUG_ASSERTCRASH(m_frameData[playerID] == nullptr || m_frameData[playerID]->getIsQuitting() == FALSE, ("Player %d is already quitting", playerID));
-	if ((playerID != m_localSlot) && (m_frameData[playerID] != nullptr) && (m_frameData[playerID]->getIsQuitting() == FALSE)) {
+	DEBUG_ASSERTCRASH(m_frameData[playerID] == nullptr || m_frameData[playerID]->getIsQuitting() == false, ("Player %d is already quitting", playerID));
+	if ((playerID != m_localSlot) && (m_frameData[playerID] != nullptr) && (m_frameData[playerID]->getIsQuitting() == false)) {
 		DEBUG_LOG(("ConnectionManager::processPlayerLeave - setQuitFrame on player %d for frame %d", playerID, TheGameLogic->getFrame()+1));
 		m_frameData[playerID]->setQuitFrame(TheGameLogic->getFrame() + FRAMES_TO_KEEP + 1);
 	}
@@ -1117,13 +1117,13 @@ UnsignedInt ConnectionManager::getPacketRouterSlot() {
 }
 
 Bool ConnectionManager::areAllQueuesEmpty() {
-	Bool retval = TRUE;
+	Bool retval = true;
 	for (Int i = 0; (i < MAX_SLOTS) && retval; ++i) {
 		if (m_connections[i] != nullptr) {
-			if (m_connections[i]->isQueueEmpty() == FALSE) {
+			if (m_connections[i]->isQueueEmpty() == false) {
 				//DEBUG_LOG(("ConnectionManager::areAllQueuesEmpty() - m_connections[%d] is not empty", i));
 				//m_connections[i]->debugPrintCommands();
-				retval = FALSE;
+				retval = false;
 			}
 		}
 	}
@@ -1170,13 +1170,13 @@ void ConnectionManager::ackCommand(NetCommandRef *ref, UnsignedInt localSlot) {
 	// Make send relay a bitmask for the connections that the relay will actually be sent to. This is
 	// necessary to determine whether or not we have to wait to send a stage 2 ack.
 	for (Int i = 0; i < MAX_SLOTS; ++i) {
-		if (((m_connections[i] != nullptr) && (m_connections[i]->isQuitting() == FALSE))) {
+		if (((m_connections[i] != nullptr) && (m_connections[i]->isQuitting() == false))) {
 			sendRelay = sendRelay | (1 << i);
 		}
 	}
 
 #if defined(RTS_DEBUG)
-	Bool doDebug = (msg->getNetCommandType() == NETCOMMANDTYPE_DISCONNECTFRAME) ? TRUE : FALSE;
+	Bool doDebug = (msg->getNetCommandType() == NETCOMMANDTYPE_DISCONNECTFRAME) ? true : false;
 #endif
 
 	sendRelay = sendRelay & ref->getRelay();
@@ -1264,14 +1264,14 @@ void ConnectionManager::sendRemoteCommand(NetCommandRef *msg) {
 	}
 
 	for (Int i = 0; i < MAX_SLOTS; ++i) {
-		if ((relay & (1 << i)) && ((m_connections[i] != nullptr) && (m_connections[i]->isQuitting() == FALSE))) {
+		if ((relay & (1 << i)) && ((m_connections[i] != nullptr) && (m_connections[i]->isQuitting() == false))) {
 			DEBUG_LOG_LEVEL(DEBUG_LEVEL_NET, ("ConnectionManager::sendRemoteCommand - relaying command %d to player %d", msg->getCommand()->getID(), i));
 			m_connections[i]->sendNetCommandMsg(msg->getCommand(), 1 << i);
 			actualRelay = actualRelay | (1 << i);
 		}
 	}
 
-	if ((actualRelay != 0) && (CommandRequiresAck(msg->getCommand()) == TRUE)) {
+	if ((actualRelay != 0) && (CommandRequiresAck(msg->getCommand()) == true)) {
 		NetCommandRef *ref = m_relayedCommands->addMessage(msg->getCommand());
 		if (ref != nullptr) {
 			ref->setRelay(actualRelay);
@@ -1282,7 +1282,7 @@ void ConnectionManager::sendRemoteCommand(NetCommandRef *msg) {
 	// Do some metrics to find the minimum packet arrival cushion.
 	if (IsCommandSynchronized(msg->getCommand()->getNetCommandType())) {
 //		DEBUG_LOG(("ConnectionManager::sendRemoteCommand - about to call allCommandsReady"));
-		if (allCommandsReady(msg->getCommand()->getExecutionFrame(), TRUE)) {
+		if (allCommandsReady(msg->getCommand()->getExecutionFrame(), true)) {
 			UnsignedInt cushion = msg->getCommand()->getExecutionFrame() - TheGameLogic->getFrame();
 			if ((cushion < m_smallestPacketArrivalCushion) || (m_smallestPacketArrivalCushion == -1)) {
 				m_smallestPacketArrivalCushion = cushion;
@@ -1343,7 +1343,7 @@ void ConnectionManager::update(Bool isInGame) {
 			}
 		}
 
-		if ((m_frameData[i] != nullptr) && (m_frameData[i]->getIsQuitting() == TRUE)) {
+		if ((m_frameData[i] != nullptr) && (m_frameData[i]->getIsQuitting() == true)) {
 			if (m_frameData[i]->getQuitFrame() == TheGameLogic->getFrame()) {
 				DEBUG_LOG(("ConnectionManager::update - deleting frame data for slot %d on quitting frame %d", i, m_frameData[i]->getQuitFrame()));
 				deleteInstance(m_frameData[i]);
@@ -1544,7 +1544,7 @@ UnsignedInt ConnectionManager::getMinimumCushion() {
  * The commands for the given frame are all ready, time to send out our command count for that frame.
  */
 void ConnectionManager::processFrameTick(UnsignedInt frame) {
-	if ((m_frameData[m_localSlot] == nullptr) || (m_frameData[m_localSlot]->getIsQuitting() == TRUE)) {
+	if ((m_frameData[m_localSlot] == nullptr) || (m_frameData[m_localSlot]->getIsQuitting() == true)) {
 		// if the local frame data stuff is null, we must be leaving the game.
 		return;
 	}
@@ -1633,7 +1633,7 @@ void ConnectionManager::sendLocalCommand(NetCommandMsg *msg, UnsignedByte relay 
 		// I am the packet router, I need to send this packet to everyone individually.
 		for (Int i = 0; i < MAX_SLOTS; ++i) {
 			// Send it to all open connections.
-			if (((m_connections[i] != nullptr) && (m_connections[i]->isQuitting() == FALSE)) && (relay & (1 << i))) {
+			if (((m_connections[i] != nullptr) && (m_connections[i]->isQuitting() == false)) && (relay & (1 << i))) {
 				// Set the relay mask to only go to this player so he knows not to relay it to anyone else.
 				UnsignedByte temprelay = 1 << i;
 				m_connections[i]->sendNetCommandMsg(msg, temprelay); // This will create a new copy of netmsg for this connection.
@@ -1667,7 +1667,7 @@ void ConnectionManager::sendLocalCommandDirect(NetCommandMsg *msg, UnsignedByte 
 	msg->attach();
 
 	if (((relay & (1 << m_localSlot)) != 0) && (m_frameData[m_localSlot] != nullptr)) {
-		if (IsCommandSynchronized(msg->getNetCommandType()) == TRUE) {
+		if (IsCommandSynchronized(msg->getNetCommandType()) == true) {
 			DEBUG_LOG_LEVEL(DEBUG_LEVEL_NET, ("ConnectionManager::sendLocalCommandDirect - adding net command of type %s to player %d for frame %d", GetNetCommandTypeAsString(msg->getNetCommandType()), msg->getPlayerID(), msg->getExecutionFrame()));
 			m_frameData[m_localSlot]->addNetCommandMsg(msg);
 		}
@@ -1675,7 +1675,7 @@ void ConnectionManager::sendLocalCommandDirect(NetCommandMsg *msg, UnsignedByte 
 
 	for (Int i = 0; i < MAX_SLOTS; ++i) {
 		if ((relay & (1 << i)) != 0) {
-			if ((m_connections[i] != nullptr) && (m_connections[i]->isQuitting() == FALSE)) {
+			if ((m_connections[i] != nullptr) && (m_connections[i]->isQuitting() == false)) {
 				UnsignedByte temprelay = 1 << i;
 				m_connections[i]->sendNetCommandMsg(msg, temprelay);
 				DEBUG_LOG_LEVEL(DEBUG_LEVEL_NET, ("ConnectionManager::sendLocalCommandDirect - Sending direct command %d of type %s to player %d", msg->getID(), GetNetCommandTypeAsString(msg->getNetCommandType()), i));
@@ -1692,12 +1692,12 @@ Int commandsReadyDebugSpewage = 0;
  * Returns true if all the commands for the given frame are ready to be executed.
  */
 Bool ConnectionManager::allCommandsReady(UnsignedInt frame, Bool justTesting /* = FALSE */) {
-	Bool retval = TRUE;
+	Bool retval = true;
 	FrameDataReturnType frameRetVal = FRAMEDATA_NOTREADY;
 //	retval = FALSE;  // ****for testing purposes only!!!!!!****
 	Int i = 0;
 	for (; (i < MAX_SLOTS) && retval; ++i) {
-		if ((m_frameData[i] != nullptr) && (m_frameData[i]->getIsQuitting() == FALSE)) {
+		if ((m_frameData[i] != nullptr) && (m_frameData[i]->getIsQuitting() == false)) {
 /*
 			if (!(m_frameData[i]->allCommandsReady(frame, (frame != commandsReadyDebugSpewage) && (justTesting == FALSE)))) {
 				if ((frame != commandsReadyDebugSpewage) && (justTesting == FALSE)) {
@@ -1710,12 +1710,12 @@ Bool ConnectionManager::allCommandsReady(UnsignedInt frame, Bool justTesting /* 
 			}
 */
 
-			frameRetVal = m_frameData[i]->allCommandsReady(frame, (frame != commandsReadyDebugSpewage) && (justTesting == FALSE));
+			frameRetVal = m_frameData[i]->allCommandsReady(frame, (frame != commandsReadyDebugSpewage) && (justTesting == false));
 			if (frameRetVal == FRAMEDATA_NOTREADY) {
-				retval = FALSE;
+				retval = false;
 			} else if (frameRetVal == FRAMEDATA_RESEND) {
 				requestFrameDataResend(i, frame);
-				retval = FALSE;
+				retval = false;
 			}
 		}
 	}
@@ -1724,12 +1724,12 @@ Bool ConnectionManager::allCommandsReady(UnsignedInt frame, Bool justTesting /* 
 		// this frame's data is really screwed up, we need to clean it out so it can be resent to us.
 		for (i = 0; i < MAX_SLOTS; ++i) {
 			if ((m_frameData[i] != nullptr) && (i != m_localSlot)) {
-				m_frameData[i]->resetFrame(frame, FALSE);
+				m_frameData[i]->resetFrame(frame, false);
 			}
 		}
 	}
 
-	if ((retval == TRUE) && (justTesting == FALSE)) {
+	if ((retval == true) && (justTesting == false)) {
 		m_disconnectManager->allCommandsReady(TheGameLogic->getFrame(), this);
 		retval = m_disconnectManager->allowedToContinue(); // allow the disconnect manager to keep us on this frame
 																											// in case we are waiting for a new packet router or something.
@@ -1740,7 +1740,7 @@ Bool ConnectionManager::allCommandsReady(UnsignedInt frame, Bool justTesting /* 
 
 void ConnectionManager::handleAllCommandsReady()
 {
-	m_disconnectManager->allCommandsReady(TheGameLogic->getFrame(), this, FALSE);
+	m_disconnectManager->allCommandsReady(TheGameLogic->getFrame(), this, false);
 }
 
 
@@ -1822,7 +1822,7 @@ void ConnectionManager::doKeepAlive() {
 		if (m_connections[nextIndex] != nullptr) {
 			NetKeepAliveCommandMsg *msg = newInstance(NetKeepAliveCommandMsg);
 			msg->setPlayerID(m_localSlot);
-			if (DoesCommandRequireACommandID(msg->getNetCommandType()) == TRUE) {
+			if (DoesCommandRequireACommandID(msg->getNetCommandType()) == true) {
 				msg->setID(GenerateNextCommandID());
 			}
 //			DEBUG_LOG(("ConnectionManager::doKeepAlive - sending keep alive message to player %d", nextIndex));
@@ -1867,7 +1867,7 @@ PlayerLeaveCode ConnectionManager::disconnectPlayer(Int slot) {
 		TheAudio->addAudioEvent(&leftGameSound);
 	}
 
-	if ((m_frameData[slot] != nullptr) && (m_frameData[slot]->getIsQuitting() == FALSE)) {
+	if ((m_frameData[slot] != nullptr) && (m_frameData[slot]->getIsQuitting() == false)) {
 		DEBUG_LOG(("ConnectionManager::disconnectPlayer - deleting player %d frame data", slot));
 		deleteInstance(m_frameData[slot]);
 		m_frameData[slot] = nullptr;
@@ -2005,7 +2005,7 @@ UnicodeString ConnectionManager::getPlayerName(Int playerNum) {
 	UnicodeString retval;
 	if( playerNum == m_localSlot ) {
 		retval = m_localUser->GetName();
-	}	else if (((m_connections[playerNum] != nullptr) && (m_connections[playerNum]->isQuitting() == FALSE))) {
+	}	else if (((m_connections[playerNum] != nullptr) && (m_connections[playerNum]->isQuitting() == false))) {
 		retval = m_connections[playerNum]->getUser()->GetName();
 	}
 	return retval;
@@ -2043,13 +2043,13 @@ void ConnectionManager::parseUserList(const GameInfo *game)
 //				UnsignedShort port = (TheNAT)?TheNAT->getSlotPort(i):8088;
 				UnsignedShort port = slot->getPort();
 				m_connections[i]->setUser(newInstance(User)(slot->getName(), slot->getIP(), port));
-				m_frameData[i] = newInstance(FrameDataManager)(FALSE);
+				m_frameData[i] = newInstance(FrameDataManager)(false);
 				DEBUG_LOG(("Remote user is at %X:%d", slot->getIP(), slot->getPort()));
 			}
 			else
 			{
 				DEBUG_LOG(("Local user is %d (%X:%d)", m_localSlot, slot->getIP(), slot->getPort()));
-				m_frameData[i] = newInstance(FrameDataManager)(TRUE);
+				m_frameData[i] = newInstance(FrameDataManager)(true);
 			}
 			m_frameData[i]->init();
 			m_frameData[i]->reset();
@@ -2280,7 +2280,7 @@ UnsignedShort ConnectionManager::sendFileAnnounce(AsciiString path, UnsignedByte
 	Int announceMask = ALL_SLOTS ^ (1 << m_localSlot);
 	NetFileAnnounceCommandMsg *announceMsg = newInstance(NetFileAnnounceCommandMsg);
 	announceMsg->setPlayerID(m_localSlot);
-	if (DoesCommandRequireACommandID(announceMsg->getNetCommandType()) == TRUE) {
+	if (DoesCommandRequireACommandID(announceMsg->getNetCommandType()) == true) {
 		announceMsg->setID(GenerateNextCommandID());
 	}
 	announceMsg->setRealFilename(path);
@@ -2406,7 +2406,7 @@ void ConnectionManager::updateLoadProgress( Int progress )
 	NetProgressCommandMsg *msg = newInstance(NetProgressCommandMsg);
 	msg->setPercentage( progress );
 	msg->setPlayerID( m_localSlot );
-	if (DoesCommandRequireACommandID(msg->getNetCommandType()) == TRUE) {
+	if (DoesCommandRequireACommandID(msg->getNetCommandType()) == true) {
 		msg->setID(GenerateNextCommandID());
 	}
 	processProgress(msg);
@@ -2419,7 +2419,7 @@ void ConnectionManager::loadProgressComplete()
 {
 	NetLoadCompleteCommandMsg *msg = newInstance(NetLoadCompleteCommandMsg);
 	msg->setPlayerID( m_localSlot );
-	if (DoesCommandRequireACommandID(msg->getNetCommandType()) == TRUE) {
+	if (DoesCommandRequireACommandID(msg->getNetCommandType()) == true) {
 		msg->setID(GenerateNextCommandID());
 	}
 	processLoadComplete(msg);
@@ -2432,7 +2432,7 @@ void ConnectionManager::sendTimeOutGameStart()
 {
 	NetTimeOutGameStartCommandMsg *msg = newInstance(NetTimeOutGameStartCommandMsg);
 	msg->setPlayerID( m_localSlot );
-	if (DoesCommandRequireACommandID(msg->getNetCommandType()) == TRUE) {
+	if (DoesCommandRequireACommandID(msg->getNetCommandType()) == true) {
 		msg->setID(GenerateNextCommandID());
 	}
 	processTimeOutGameStart(msg);
@@ -2579,9 +2579,9 @@ void ConnectionManager::requestFrameDataResend(Int playerID, UnsignedInt frame) 
 		msg->setID(GenerateNextCommandID());
 	}
 
-	if (isPlayerConnected(playerID) == FALSE) {
+	if (isPlayerConnected(playerID) == false) {
 		playerID = 0;
-		while ((playerID < MAX_SLOTS) && (isPlayerConnected(playerID) == FALSE)) {
+		while ((playerID < MAX_SLOTS) && (isPlayerConnected(playerID) == false)) {
 			++playerID;
 		}
 	}

@@ -125,13 +125,13 @@ Bool ClipLine2D( ICoord2D *p1, ICoord2D *p2, ICoord2D *c1, ICoord2D *c2,
 
 		*c1 = *p1;
 		*c2 = *p2;
-		return TRUE;
+		return true;
 
 	}
 
 	// Both points outside window?
 	if (clipCode1 & clipCode2)
-		return FALSE;
+		return false;
 
 	// First point outside window?
 	if (clipCode1)
@@ -139,7 +139,7 @@ Bool ClipLine2D( ICoord2D *p1, ICoord2D *p2, ICoord2D *c1, ICoord2D *c2,
 		if (clipCode1 & CLIP_TOP)
 		{
 			if ((diff = (y2 - y1)) == 0)
-				return FALSE;
+				return false;
 			x1 += (x2 - x1) * (clipTop - y1) / diff;
 			y1 = clipTop;
 		}
@@ -147,7 +147,7 @@ Bool ClipLine2D( ICoord2D *p1, ICoord2D *p2, ICoord2D *c1, ICoord2D *c2,
 		if (clipCode1 & CLIP_BOTTOM)
 		{
 			if ((diff = (y2 - y1)) == 0)
-				return FALSE;
+				return false;
 			x1 += (x2 - x1) * (clipBottom - y1) / diff;
 			y1 = clipBottom;
 		}
@@ -155,7 +155,7 @@ Bool ClipLine2D( ICoord2D *p1, ICoord2D *p2, ICoord2D *c1, ICoord2D *c2,
 		if (x1 > clipRight)
 		{
 			if ((diff = (x2 - x1)) == 0)
-				return FALSE;
+				return false;
 			y1 += (y2 - y1) * (clipRight - x1) / diff;
 			x1 = clipRight;
 		}
@@ -163,7 +163,7 @@ Bool ClipLine2D( ICoord2D *p1, ICoord2D *p2, ICoord2D *c1, ICoord2D *c2,
 		if (x1 < clipLeft)
 		{
 			if ((diff = (x2 - x1)) == 0)
-				return FALSE;
+				return false;
 			y1 += (y2 - y1) * (clipLeft - x1) / diff;
 			x1 = clipLeft;
 		}
@@ -175,7 +175,7 @@ Bool ClipLine2D( ICoord2D *p1, ICoord2D *p2, ICoord2D *c1, ICoord2D *c2,
 		if (clipCode2 & CLIP_TOP)
 		{
 			if ((diff = (y2 - y1)) == 0)
-				return FALSE;
+				return false;
 			x2 += (x2 - x1) * (clipTop - y2) / diff;
 			y2 = clipTop;
 		}
@@ -183,7 +183,7 @@ Bool ClipLine2D( ICoord2D *p1, ICoord2D *p2, ICoord2D *c1, ICoord2D *c2,
 		if (clipCode2 & CLIP_BOTTOM)
 		{
 			if ((diff = (y2 - y1)) == 0)
-				return FALSE;
+				return false;
 			x2 += (x2 - x1) * (clipBottom - y2) / diff;
 			y2 = clipBottom;
 		}
@@ -191,7 +191,7 @@ Bool ClipLine2D( ICoord2D *p1, ICoord2D *p2, ICoord2D *c1, ICoord2D *c2,
 		if (x2 > clipRight)
 		{
 			if ((diff = (x2 - x1)) == 0)
-				return FALSE;
+				return false;
 			y2 += (y2 - y1) * (clipRight - x2) / diff;
 			x2 = clipRight;
 		}
@@ -199,7 +199,7 @@ Bool ClipLine2D( ICoord2D *p1, ICoord2D *p2, ICoord2D *c1, ICoord2D *c2,
 		if (x2 < clipLeft)
 		{
 			if ((diff = (x2 - x1)) == 0)
-				return FALSE;
+				return false;
 			y2 += (y2 - y1) * (clipLeft - x2) / diff;
 			x2 = clipLeft;
 		}
@@ -268,7 +268,7 @@ Bool PointInsideRect2D(const Coord2D *bl, const Coord2D *tl, const Coord2D *br, 
 											 const Coord2D *inputPoint)
 {
 	if (!(bl && br && tl && tr && inputPoint)) {
-		return FALSE;
+		return false;
 	}
 
 	Real uVal;
@@ -335,10 +335,10 @@ Bool Coord3DInsideRect2D( const Coord3D *inputPoint, const Coord2D *tl, const Co
 	{
 		if( inputPoint->y >= tl->y && inputPoint->y <= br->y )
 		{
-			return TRUE;
+			return true;
 		}
 	}
-	return FALSE;
+	return false;
 }
 
 ///< Scales a rect by a factor either growing or shrinking it.

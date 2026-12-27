@@ -357,7 +357,7 @@ void CommandButtonHuntUpdate::xfer( Xfer *xfer )
 		m_commandButton = nullptr;
 
 		// find command button pointer if name is present
-		if( m_commandButtonName.isEmpty() == FALSE )
+		if( m_commandButtonName.isEmpty() == false )
 		{
 			Object *us = getObject();
 			const CommandSet *commandSet = TheControlBar->findCommandSet( us->getCommandSetString() );

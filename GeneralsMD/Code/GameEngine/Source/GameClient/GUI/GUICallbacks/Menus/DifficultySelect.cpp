@@ -95,19 +95,19 @@ static void SetDifficultyRadioButton()
 		{
 			case DIFFICULTY_EASY:
 			{
-				GadgetRadioSetSelection(radioButtonEasyAI, FALSE);
+				GadgetRadioSetSelection(radioButtonEasyAI, false);
 				s_AIDiff = DIFFICULTY_EASY;
 				break;
 			}
 			case DIFFICULTY_NORMAL:
 			{
-				GadgetRadioSetSelection(radioButtonMediumAI, FALSE);
+				GadgetRadioSetSelection(radioButtonMediumAI, false);
 				s_AIDiff = DIFFICULTY_NORMAL;
 				break;
 			}
 			case DIFFICULTY_HARD:
 			{
-				GadgetRadioSetSelection(radioButtonHardAI, FALSE);
+				GadgetRadioSetSelection(radioButtonHardAI, false);
 				s_AIDiff = DIFFICULTY_HARD;
 				break;
 			}
@@ -237,7 +237,7 @@ WindowMsgHandledType DifficultySelectSystem( GameWindow *window, UnsignedInt msg
 
 			// if we're givin the opportunity to take the keyboard focus we must say we want it
 			if( mData1 == TRUE )
-				*(Bool *)mData2 = TRUE;
+				*(Bool *)mData2 = true;
 
 			return MSG_HANDLED;
 

@@ -1994,7 +1994,7 @@ Bool PartitionData::collidesWith(const PartitionData *that, CollideLocAndNormal 
 	const Object *thatObj = that->getObject();
 
 	if( thisObj->isKindOf( KINDOF_NO_COLLIDE )  ||  thatObj->isKindOf( KINDOF_NO_COLLIDE ) )
-		return FALSE; // A collision extent of zero size is still a point and can collide, but we don't always want to.
+		return false; // A collision extent of zero size is still a point and can collide, but we don't always want to.
 
 	CollideInfo thisInfo(thisObj->getPosition(), thisObj->getGeometryInfo(), thisObj->getOrientation());
 	CollideInfo thatInfo(thatObj->getPosition(), thatObj->getGeometryInfo(), thatObj->getOrientation());
@@ -2293,11 +2293,11 @@ void PartitionData::attachToObject(Object* object)
 	{	const ThingTemplate *tmplate=object->getTemplate();
 		const ModuleInfo &drawMod=tmplate->getDrawModuleInfo();
 		//Objects with default draw modules usually don't need ghostobjects so skip them to save memory.
-		Bool makeGhostObject=TRUE;
+		Bool makeGhostObject=true;
 		for (Int i=0; i<drawMod.getCount(); i++)
 		{
 			if (strcmp(drawMod.getNthName(i).str(),"W3DDefaultDraw") == 0)
-			{	makeGhostObject=FALSE;
+			{	makeGhostObject=false;
 				break;
 			}
 		}
@@ -3806,14 +3806,14 @@ Bool PartitionManager::tryPosition( const Coord3D *center,
 	}
 
 	if (WWMath::Fabs(pos.z - center->z) > options->maxZDelta)
-		return FALSE;
+		return false;
 
 	//
 	// we don't usually find positions on cliffs.
 	// someday, add bit options for this, like for water.
 	//
 	if (TheTerrainLogic->isCliffCell(pos.x, pos.y) && layer == LAYER_GROUND)
-		return FALSE;
+		return false;
 
 	//
 	// srj sez:
@@ -3826,10 +3826,10 @@ Bool PartitionManager::tryPosition( const Coord3D *center,
 		PathfindCell* cell = TheAI->pathfinder()->getCell(layer, cellX, cellY);
 		if (!cell || cell->getType() == PathfindCell::CELL_IMPASSABLE)
 		{
-			return FALSE;
+			return false;
 		}
 		if( BitIsSet(options->flags, FPF_CLEAR_CELLS_ONLY) && cell->getType() != PathfindCell::CELL_CLEAR )
-			return FALSE;
+			return false;
 
 	}
 
@@ -3837,7 +3837,7 @@ Bool PartitionManager::tryPosition( const Coord3D *center,
 	// we don't usually find positions in the water unless we explicitly say that's OK,
 	// or if the option is set we can only pick position underwater
 	//
-	if( BitIsSet( options->flags, FPF_IGNORE_WATER ) == FALSE )
+	if( BitIsSet( options->flags, FPF_IGNORE_WATER ) == false )
 	{
 		Bool isUnderwater = TheTerrainLogic->isUnderwater( pos.x, pos.y );
 
@@ -3845,22 +3845,22 @@ Bool PartitionManager::tryPosition( const Coord3D *center,
 		// if we want water spots only and this is underwater it's no good, otherwise we want
 		// the default behavior where underwater spots are invalid
 		//
-		if( BitIsSet( options->flags, FPF_WATER_ONLY ) && (isUnderwater == FALSE || layer != LAYER_GROUND) )
-			return FALSE;
-		else if( isUnderwater == TRUE && layer == LAYER_GROUND )
-			return FALSE;
+		if( BitIsSet( options->flags, FPF_WATER_ONLY ) && (isUnderwater == false || layer != LAYER_GROUND) )
+			return false;
+		else if( isUnderwater == true && layer == LAYER_GROUND )
+			return false;
 
 	}
 
 	// object checks
-	if( BitIsSet( options->flags, FPF_IGNORE_ALL_OBJECTS ) == FALSE )
+	if( BitIsSet( options->flags, FPF_IGNORE_ALL_OBJECTS ) == false )
 	{
 
 		//
 		// iterate the potential collisions at this location using a
 		// very small sphere geometry around the point
 		//
-		GeometryInfo geometry( GEOMETRY_SPHERE, TRUE, 5.0f, 5.0f, 5.0f );
+		GeometryInfo geometry( GEOMETRY_SPHERE, true, 5.0f, 5.0f, 5.0f );
 		ObjectIterator *iter = iteratePotentialCollisions( &pos, geometry, angle, true );
 		MemoryPoolObjectHolder hold( iter );
 //	Bool overlap = FALSE;
@@ -3883,25 +3883,25 @@ Bool PartitionManager::tryPosition( const Coord3D *center,
 			{
 
 				// if this is an ally/neutral unit and we ignore those, do so
-				if( BitIsSet( options->flags, FPF_IGNORE_ALLY_OR_NEUTRAL_UNITS ) == TRUE &&
+				if( BitIsSet( options->flags, FPF_IGNORE_ALLY_OR_NEUTRAL_UNITS ) == true &&
 						options->relationshipObject->getRelationship( them ) != ENEMIES &&
 						(them->isKindOf( KINDOF_INFANTRY ) || them->isKindOf( KINDOF_VEHICLE )) )
 					continue;
 
 				// if this is an ally/neutral structure and we ignore those, do so
-				if( BitIsSet( options->flags, FPF_IGNORE_ALLY_OR_NEUTRAL_STRUCTURES ) == TRUE &&
+				if( BitIsSet( options->flags, FPF_IGNORE_ALLY_OR_NEUTRAL_STRUCTURES ) == true &&
 						options->relationshipObject->getRelationship( them ) != ENEMIES &&
 						them->isKindOf( KINDOF_STRUCTURE ) )
 					continue;
 
 				// if this is an enemy unit and we ignore those, do so
-				if( BitIsSet( options->flags, FPF_IGNORE_ENEMY_UNITS ) == TRUE &&
+				if( BitIsSet( options->flags, FPF_IGNORE_ENEMY_UNITS ) == true &&
 						options->relationshipObject->getRelationship( them ) == ENEMIES &&
 						(them->isKindOf( KINDOF_INFANTRY ) || them->isKindOf( KINDOF_VEHICLE )) )
 					continue;
 
 				// if this is an enemy structure and we ignore those, do so
-				if( BitIsSet( options->flags, FPF_IGNORE_ENEMY_STRUCTURES ) == TRUE &&
+				if( BitIsSet( options->flags, FPF_IGNORE_ENEMY_STRUCTURES ) == true &&
 						options->relationshipObject->getRelationship( them ) == ENEMIES &&
 						them->isKindOf( KINDOF_STRUCTURE ) )
 					continue;
@@ -3919,7 +3919,7 @@ Bool PartitionManager::tryPosition( const Coord3D *center,
 				continue;  // continue in the object iterator for loop
 
 			// oops, we have overlapped something
-			return FALSE;
+			return false;
 
 		}
 
@@ -3937,14 +3937,14 @@ Bool PartitionManager::tryPosition( const Coord3D *center,
 		// check for path existence
 		if( ai && TheAI->pathfinder()->clientSafeQuickDoesPathExist( ai->getLocomotorSet(),
 																									options->sourceToPathToDest->getPosition(),
-																									&pos ) == FALSE )
-				return FALSE;
+																									&pos ) == false )
+				return false;
 
 	}
 
 	// save result and return TRUE for position found
 	*result = pos;
-	return TRUE;
+	return true;
 
 }
 
@@ -3969,7 +3969,7 @@ Bool PartitionManager::findPositionAround( const Coord3D *center,
 
 	// sanity
 	if( center == nullptr || result == nullptr || options == nullptr )
-		return FALSE;
+		return false;
 
 	Region3D extent;
 	TheTerrainLogic->getMaximumPathfindExtent(&extent);
@@ -3980,8 +3980,8 @@ Bool PartitionManager::findPositionAround( const Coord3D *center,
 		return true;
 	}
 	// sanity, FPF_IGNORE_WATER and FPF_WATER_ONLY are mutually exclusive
-	DEBUG_ASSERTCRASH( !(BitIsSet( options->flags, FPF_IGNORE_WATER ) == TRUE &&
-										   BitIsSet( options->flags, FPF_WATER_ONLY ) == TRUE),
+	DEBUG_ASSERTCRASH( !(BitIsSet( options->flags, FPF_IGNORE_WATER ) == true &&
+										   BitIsSet( options->flags, FPF_WATER_ONLY ) == true),
 										 ("PartitionManager::findPositionAround - The options FPF_WATER_ONLY and FPF_IGNORE_WATER are mutually exclusive.  You cannot use them together") );
 
 	// pick a random angle from the center location to start at
@@ -4018,23 +4018,23 @@ Bool PartitionManager::findPositionAround( const Coord3D *center,
 		{
 
 			// try one "side"
-			if( tryPosition( center, dist, startAngle + angleSpacing * i, options, result ) == TRUE )
-				return TRUE;
+			if( tryPosition( center, dist, startAngle + angleSpacing * i, options, result ) == true )
+				return true;
 
 			//
 			// try the other "side" ... note for the first point at minRadius this position is
 			// the same so we won't test it again in that case
 			//
 			if( i != 0 )
-				if( tryPosition( center, dist, startAngle - angleSpacing * i, options, result ) == TRUE )
-					return TRUE;
+				if( tryPosition( center, dist, startAngle - angleSpacing * i, options, result ) == true )
+					return true;
 
 		}
 
 	}
 
 	// no position was able to be found
-	return FALSE;
+	return false;
 
 }
 
@@ -4096,7 +4096,7 @@ void PartitionManager::processEntirePendingUndoShroudRevealQueue()
 	// Examples are map resize, full map undo-reveal, stuff like that.
 
 	// Don't like duplicating code, so route to original function.
-	processPendingUndoShroudRevealQueue(FALSE);
+	processPendingUndoShroudRevealQueue(false);
 }
 
 //-----------------------------------------------------------------------------
@@ -4722,7 +4722,7 @@ void PartitionManager::xfer( Xfer *xfer )
 	{
 
 		// tell partition manager to re-evaluate shroud things when next asked
-		m_updatedSinceLastReset = FALSE;
+		m_updatedSinceLastReset = false;
 
 		// refresh the shroud for the local player which will update the radar and everything
 		refreshShroudForLocalPlayer();
@@ -5449,9 +5449,9 @@ Bool PartitionFilterPossibleToAttack::allow(Object *objOther)
 	CanAttackResult result = m_obj->getAbleToAttackSpecificObject( m_attackType, objOther, m_commandSource );
 	if( result == ATTACKRESULT_POSSIBLE || result == ATTACKRESULT_POSSIBLE_AFTER_MOVING )
 	{
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 //-----------------------------------------------------------------------------
@@ -5466,12 +5466,12 @@ PartitionFilterPossibleToEnter::PartitionFilterPossibleToEnter(const Object *obj
 Bool PartitionFilterPossibleToEnter::allow(Object *objOther)
 {
 	if (!objOther || !m_obj)
-		return FALSE;
+		return false;
 
 	if( TheActionManager->canEnterObject( m_obj, objOther, m_commandSource, DONT_CHECK_CAPACITY ) )
-		return TRUE;
+		return true;
 	else
-		return FALSE;
+		return false;
 }
 
 //-----------------------------------------------------------------------------
@@ -5487,12 +5487,12 @@ PartitionFilterPossibleToHijack::PartitionFilterPossibleToHijack(const Object *o
 Bool PartitionFilterPossibleToHijack::allow(Object *objOther)
 {
 	if (!objOther || !m_obj)
-		return FALSE;
+		return false;
 
 	if( TheActionManager->canHijackVehicle(m_obj, objOther, m_commandSource) )
-		return TRUE;
+		return true;
 	else
-		return FALSE;
+		return false;
 }
 
 //-----------------------------------------------------------------------------

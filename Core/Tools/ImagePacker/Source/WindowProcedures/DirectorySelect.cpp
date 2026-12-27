@@ -303,7 +303,7 @@ BOOL CALLBACK DirectorySelectProc( HWND hWndDialog, UINT message,
 							// enable it, we know that _IF_ ".." is present it is at the
 							// top zero index position
 							//
-							enable = TRUE;
+							enable = true;
 							Int index = 0;
 							if( selCount == 1 &&
 									SendDlgItemMessage( hWndDialog, LIST_DIR,
@@ -314,13 +314,13 @@ BOOL CALLBACK DirectorySelectProc( HWND hWndDialog, UINT message,
 								SendDlgItemMessage( hWndDialog, LIST_DIR, LB_GETTEXT,
 																		index, (LPARAM)text );
 								if( strcmp( text, "[..]" ) == 0 )
-									enable = FALSE;
+									enable = false;
 
 							}
 
 						}
 						else
-							enable = FALSE;
+							enable = false;
 
 						// do the enable
 						EnableWindow( GetDlgItem( hWndDialog, BUTTON_ADD ), enable );

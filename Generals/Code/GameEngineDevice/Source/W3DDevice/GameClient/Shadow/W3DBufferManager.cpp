@@ -194,7 +194,7 @@ Bool W3DBufferManager::ReAcquireResources()
 			vb->m_DX8VertexBuffer=NEW_REF(DX8VertexBufferClass,(FVFTypeIndexList[vb->m_format],vb->m_size,DX8VertexBufferClass::USAGE_DEFAULT));
 			DEBUG_ASSERTCRASH( vb->m_DX8VertexBuffer, ("Failed ReAcquire of vertex buffer"));
 			if (!vb->m_DX8VertexBuffer)
-				return FALSE;
+				return false;
 			vb=vb->m_nextVB;	//get next vertex buffer of this type
 		}
 	}
@@ -205,11 +205,11 @@ Bool W3DBufferManager::ReAcquireResources()
 		ib->m_DX8IndexBuffer=NEW_REF(DX8IndexBufferClass,(ib->m_size,DX8IndexBufferClass::USAGE_DEFAULT));
 		DEBUG_ASSERTCRASH( ib->m_DX8IndexBuffer, ("Failed ReAcquire of index buffer"));
 		if (!ib->m_DX8IndexBuffer)
-			return FALSE;
+			return false;
 		ib=ib->m_nextIB;	//get next vertex buffer of this type
 	}
 
-	return TRUE;
+	return true;
 }
 
 /**Searches through previously allocated vertex buffer slots and returns a matching type.  If none found,

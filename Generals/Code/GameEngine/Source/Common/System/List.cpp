@@ -314,7 +314,7 @@ LListNode* LList::findItem( void *item )
 LListNode::LListNode()
 : m_pri(0),
 	m_item(nullptr),
-	m_autoDelete(FALSE)
+	m_autoDelete(false)
 {
 	m_next = m_prev = this;
 };

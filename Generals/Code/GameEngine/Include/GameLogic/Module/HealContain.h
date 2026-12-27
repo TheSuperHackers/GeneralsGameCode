@@ -63,7 +63,7 @@ public:
 
 	virtual UpdateSleepTime update() override;												///< called once per frame
 	virtual Bool isHealContain() const override { return true; } ///< true when container only contains units while healing (not a transport!)
-	virtual Bool isTunnelContain() const override { return FALSE; }
+	virtual Bool isTunnelContain() const override { return false; }
 
 protected:
 

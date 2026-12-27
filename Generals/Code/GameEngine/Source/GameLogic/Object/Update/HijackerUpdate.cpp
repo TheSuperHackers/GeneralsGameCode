@@ -55,8 +55,8 @@
 HijackerUpdate::HijackerUpdate( Thing *thing, const ModuleData *moduleData ) : UpdateModule( thing, moduleData )
 {
 	m_targetID = INVALID_ID;
-	setUpdate( FALSE );
-	setIsInVehicle( FALSE );
+	setUpdate( false );
+	setIsInVehicle( false );
 	m_wasTargetAirborne = false;
 	m_ejectPos.zero();
 //	m_ejectPilotDMI = nullptr;
@@ -151,8 +151,8 @@ UpdateSleepTime HijackerUpdate::update()
 			}
 
 			setTargetObject( nullptr );
-			setIsInVehicle( FALSE );
-			setUpdate( FALSE );
+			setIsInVehicle( false );
+			setUpdate( false );
 			m_wasTargetAirborne = false;
 
 		}

@@ -145,7 +145,7 @@ Bool RAMFile::open( const Char *filename, Int access, size_t bufferSize )
 
 	if ( file == nullptr )
 	{
-		return FALSE;
+		return false;
 	}
 
 	Bool result = open( file );
@@ -164,14 +164,14 @@ Bool RAMFile::open( File *file )
 	//USE_PERF_TIMER(RAMFile)
 	if ( file == nullptr )
 	{
-		return FALSE;
+		return false;
 	}
 
 	const Int access = file->getAccess();
 
 	if ( !File::open( file->getName(), access ))
 	{
-		return FALSE;
+		return false;
 	}
 
 	// read whole file in to memory
@@ -180,7 +180,7 @@ Bool RAMFile::open( File *file )
 
 	if ( m_data == nullptr )
 	{
-		return FALSE;
+		return false;
 	}
 
 	m_size = file->read( m_data, m_size );
@@ -189,12 +189,12 @@ Bool RAMFile::open( File *file )
 	{
 		delete [] m_data;
 		m_data = nullptr;
-		return FALSE;
+		return false;
 	}
 
 	m_pos = 0;
 
-	return TRUE;
+	return true;
 }
 
 //============================================================================
@@ -204,11 +204,11 @@ Bool RAMFile::openFromArchive(File *archiveFile, const AsciiString& filename, In
 {
 	//USE_PERF_TIMER(RAMFile)
 	if (archiveFile == nullptr) {
-		return FALSE;
+		return false;
 	}
 
-	if (File::open(filename.str(), File::READ | File::BINARY) == FALSE) {
-		return FALSE;
+	if (File::open(filename.str(), File::READ | File::BINARY) == false) {
+		return false;
 	}
 
 	delete[] m_data;
@@ -216,14 +216,14 @@ Bool RAMFile::openFromArchive(File *archiveFile, const AsciiString& filename, In
 	m_size = size;
 
 	if (archiveFile->seek(offset, File::START) != offset) {
-		return FALSE;
+		return false;
 	}
 	if (archiveFile->read(m_data, size) != size) {
-		return FALSE;
+		return false;
 	}
 	m_nameStr = filename;
 
-	return TRUE;
+	return true;
 }
 
 //=================================================================
@@ -403,7 +403,7 @@ Bool RAMFile::scanInt(Int &newInt)
 
 	if (m_pos >= m_size) {
 		m_pos = m_size;
-		return FALSE;
+		return false;
 	}
 
 	do {
@@ -416,7 +416,7 @@ Bool RAMFile::scanInt(Int &newInt)
 //	}
 
 	newInt = atoi(tempstr.str());
-	return TRUE;
+	return true;
 }
 
 //=================================================================
@@ -426,7 +426,7 @@ Bool RAMFile::scanReal(Real &newReal)
 {
 	newReal = 0.0;
 	AsciiString tempstr;
-	Bool sawDec = FALSE;
+	Bool sawDec = false;
 
 	while ((m_pos < m_size) && ((m_data[m_pos] < '0') || (m_data[m_pos] > '9')) && (m_data[m_pos] != '-') && (m_data[m_pos] != '.')) {
 		++m_pos;
@@ -434,13 +434,13 @@ Bool RAMFile::scanReal(Real &newReal)
 
 	if (m_pos >= m_size) {
 		m_pos = m_size;
-		return FALSE;
+		return false;
 	}
 
 	do {
 		tempstr.concat(m_data[m_pos]);
 		if (m_data[m_pos] == '.') {
-			sawDec = TRUE;
+			sawDec = true;
 		}
 		++m_pos;
 	} while ((m_pos < m_size) && (((m_data[m_pos] >= '0') && (m_data[m_pos] <= '9')) || ((m_data[m_pos] == '.') && !sawDec)));
@@ -450,7 +450,7 @@ Bool RAMFile::scanReal(Real &newReal)
 //	}
 
 	newReal = atof(tempstr.str());
-	return TRUE;
+	return true;
 }
 
 //=================================================================
@@ -466,7 +466,7 @@ Bool RAMFile::scanString(AsciiString &newString)
 
 	if (m_pos >= m_size) {
 		m_pos = m_size;
-		return FALSE;
+		return false;
 	}
 
 	do {
@@ -474,7 +474,7 @@ Bool RAMFile::scanString(AsciiString &newString)
 		++m_pos;
 	} while ((m_pos < m_size) && (!isspace(m_data[m_pos])));
 
-	return TRUE;
+	return true;
 }
 
 //=================================================================
@@ -518,15 +518,15 @@ void RAMFile::nextLine(Char *buf, Int bufSize)
 Bool RAMFile::copyDataToFile(File *localFile)
 {
 	if (localFile == nullptr) {
-		return FALSE;
+		return false;
 	}
 
 	if (localFile->write(m_data, m_size) == m_size) {
-		return TRUE;
+		return true;
 	}
 
 
-	return FALSE;
+	return false;
 }
 
 //=================================================================

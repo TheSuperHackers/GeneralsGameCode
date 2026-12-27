@@ -79,7 +79,7 @@ void W3DScienceModelDraw::doDrawModule(const Matrix3D* transformMtx)
 	if( science == SCIENCE_INVALID )
 	{
 		DEBUG_ASSERTCRASH(science != SCIENCE_INVALID, ("ScienceModelDraw has invalid science as condition.") );
-		setHidden( TRUE );
+		setHidden( true );
 		return;
 	}
 
@@ -88,7 +88,7 @@ void W3DScienceModelDraw::doDrawModule(const Matrix3D* transformMtx)
 	if( !player->hasScience(science) && player->isPlayerActive() )
 	{
 		// We just don't draw for people without our science except for Observers
-		setHidden( TRUE );
+		setHidden( true );
 		return;
 	}
 

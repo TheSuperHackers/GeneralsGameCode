@@ -277,9 +277,9 @@ Bool FileSystem::doesFileExist(const Char *filename, FileInstance instance) cons
 		{
 			// Must test instanceDoesNotExist first!
 			if (instance >= it->second.instanceDoesNotExist)
-				return FALSE;
+				return false;
 			if (instance <= it->second.instanceExists)
-				return TRUE;
+				return true;
 		}
 	}
 #endif
@@ -294,7 +294,7 @@ Bool FileSystem::doesFileExist(const Char *filename, FileInstance instance) cons
 				m_fileExist[key];
 			}
 #endif
-			return TRUE;
+			return true;
 		}
 
 		--instance;
@@ -309,7 +309,7 @@ Bool FileSystem::doesFileExist(const Char *filename, FileInstance instance) cons
 			value.instanceExists = std::max(instance, value.instanceExists);
 		}
 #endif
-		return TRUE;
+		return true;
 	}
 
 #if ENABLE_FILESYSTEM_EXISTENCE_CACHE
@@ -319,7 +319,7 @@ Bool FileSystem::doesFileExist(const Char *filename, FileInstance instance) cons
 		value.instanceDoesNotExist = std::min(instance, value.instanceDoesNotExist);
 	}
 #endif
-	return FALSE;
+	return false;
 }
 
 //============================================================================
@@ -342,23 +342,23 @@ Bool FileSystem::getFileInfo(const AsciiString& filename, FileInfo *fileInfo, Fi
 	// TheSuperHackers @todo Add file info cache?
 
 	if (fileInfo == nullptr) {
-		return FALSE;
+		return false;
 	}
 	memset(fileInfo, 0, sizeof(*fileInfo));
 
 	if (TheLocalFileSystem->getFileInfo(filename, fileInfo)) {
 		if (instance == 0) {
-			return TRUE;
+			return true;
 		}
 
 		--instance;
 	}
 
 	if (TheArchiveFileSystem->getFileInfo(filename, fileInfo, instance)) {
-		return TRUE;
+		return true;
 	}
 
-	return FALSE;
+	return false;
 }
 
 //============================================================================
@@ -370,7 +370,7 @@ Bool FileSystem::createDirectory(AsciiString directory)
 	if (TheLocalFileSystem != nullptr) {
 		return TheLocalFileSystem->createDirectory(directory);
 	}
-	return FALSE;
+	return false;
 }
 
 //============================================================================
@@ -495,7 +495,7 @@ Bool FileSystem::makePathKey(Char* key, size_t keySize, const Char* path)
 		if (key == keyEnd)
 		{
 			*keyBegin = '\0';
-			return FALSE;
+			return false;
 		}
 
 		*key++ = ch;
@@ -509,7 +509,7 @@ Bool FileSystem::makePathKey(Char* key, size_t keySize, const Char* path)
 	}
 
 	*key = '\0';
-	return TRUE;
+	return true;
 }
 
 //============================================================================

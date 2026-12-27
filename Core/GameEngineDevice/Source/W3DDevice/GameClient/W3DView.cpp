@@ -166,7 +166,7 @@ W3DView::W3DView()
 
 	m_viewFilterMode = FM_VIEW_DEFAULT;
 	m_viewFilter = FT_VIEW_DEFAULT;
-	m_isWireFrameEnabled = m_nextWireFrameEnabled = FALSE;
+	m_isWireFrameEnabled = m_nextWireFrameEnabled = false;
 	m_shakeOffset.x = 0.0f;
 	m_shakeOffset.y = 0.0f;
 	m_shakeIntensity = 0.0f;
@@ -1106,7 +1106,7 @@ static void drawDrawableExtents( Drawable *draw, void *userData )
 		ContainModuleInterface *contain = obj->getContain();
 
 		if( contain )
-			contain->iterateContained( drawContainedDrawable, userData, FALSE );
+			contain->iterateContained( drawContainedDrawable, userData, false );
 
 	}
 
@@ -1139,7 +1139,7 @@ static void drawAudioLocations( Drawable *draw, void *userData )
     ContainModuleInterface *contain = obj->getContain();
 
     if( contain )
-      contain->iterateContained( drawContainedAudioLocations, userData, FALSE );
+      contain->iterateContained( drawContainedAudioLocations, userData, false );
 
   }
 
@@ -1549,7 +1549,7 @@ void W3DView::update()
 					}
 				}
 				if (m_snapImmediate)
-					m_snapImmediate = FALSE;
+					m_snapImmediate = false;
 
 				m_pos.z = objpos.z;
 				didScriptedMovement = true;
@@ -1786,10 +1786,10 @@ Bool W3DView::setViewFilterMode(FilterModes filterMode)
 		{
 			//setup failed so restore previous mode.
 			m_viewFilterMode = oldMode;
-			return FALSE;
+			return false;
 		}
 	}
-	return TRUE;
+	return true;
 }
 //-------------------------------------------------------------------------------------------------
 /** Sets the view filter. */
@@ -1805,10 +1805,10 @@ Bool W3DView::setViewFilter(FilterTypes filter)
 		{
 			//setup failed so restore previous mode.
 			m_viewFilter = oldFilter;
-			return FALSE;
+			return false;
 		};
 	}
-	return TRUE;
+	return true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -2369,7 +2369,7 @@ Int W3DView::iterateDrawablesInRegion( IRegion2D *screenRegion,
 																			 Bool (*callback)( Drawable *draw, void *userData ),
 																			 void *userData )
 {
-	Bool inside = FALSE;
+	Bool inside = false;
 	Int count = 0;
 	Drawable *draw;
 	Vector3 screen, world;
@@ -2387,13 +2387,13 @@ Int W3DView::iterateDrawablesInRegion( IRegion2D *screenRegion,
 	//
 	/// @todo use fast int->real type casts here later
 
-	Bool regionIsPoint = FALSE;
+	Bool regionIsPoint = false;
 
 	if( screenRegion )
 	{
 		if (screenRegion->height() == 0 && screenRegion->width() == 0)
 		{
-			regionIsPoint = TRUE;
+			regionIsPoint = true;
 		}
 
 		normalizedRegion.lo.x = ((Real)(screenRegion->lo.x - m_originX) / (Real)getWidth()) * 2.0f - 1.0f;
@@ -2408,7 +2408,7 @@ Int W3DView::iterateDrawablesInRegion( IRegion2D *screenRegion,
 	if (regionIsPoint)
 	{
 		// Allow all drawables to be picked.
-		onlyDrawableToTest = pickDrawable(&screenRegion->lo, TRUE, (PickType) getPickTypesForContext(TheInGameUI->isInForceAttackMode()));
+		onlyDrawableToTest = pickDrawable(&screenRegion->lo, true, (PickType) getPickTypesForContext(TheInGameUI->isInForceAttackMode()));
 		if (onlyDrawableToTest == nullptr) {
 			return 0;
 		}
@@ -2421,17 +2421,17 @@ Int W3DView::iterateDrawablesInRegion( IRegion2D *screenRegion,
 		if (onlyDrawableToTest)
 		{
 		 draw = onlyDrawableToTest;
-		 inside = TRUE;
+		 inside = true;
 		}
 		else
 		{
 
 			// not inside
-			inside = FALSE;
+			inside = false;
 
 			// no screen region, means all drawbles
 			if( screenRegion == nullptr )
-				inside = TRUE;
+				inside = true;
 			else
 			{
 
@@ -2450,7 +2450,7 @@ Int W3DView::iterateDrawablesInRegion( IRegion2D *screenRegion,
 						screen.Y <= normalizedRegion.hi.y )
 				{
 
-					inside = TRUE;
+					inside = true;
 
 				}
 			}
@@ -2722,7 +2722,7 @@ void W3DView::moveCameraTo(const Coord3D *o, Int milliseconds, Int shutter, Bool
 void W3DView::rotateCamera(Real rotations, Int milliseconds, Real easeIn, Real easeOut)
 {
 	m_rcInfo.numHoldFrames = 0;
-	m_rcInfo.trackObject = FALSE;
+	m_rcInfo.trackObject = false;
 
 	if (milliseconds<1) milliseconds = 1;
 	m_rcInfo.numFrames = milliseconds/TheW3DFrameLengthInMsec;
@@ -2746,7 +2746,7 @@ void W3DView::rotateCamera(Real rotations, Int milliseconds, Real easeIn, Real e
 //-------------------------------------------------------------------------------------------------
 void W3DView::rotateCameraTowardObject(ObjectID id, Int milliseconds, Int holdMilliseconds, Real easeIn, Real easeOut)
 {
-	m_rcInfo.trackObject = TRUE;
+	m_rcInfo.trackObject = true;
 	if (holdMilliseconds<1) holdMilliseconds = 0;
 	m_rcInfo.numHoldFrames = holdMilliseconds/TheW3DFrameLengthInMsec;
 	if (m_rcInfo.numHoldFrames < 1) {
@@ -2775,7 +2775,7 @@ void W3DView::rotateCameraTowardObject(ObjectID id, Int milliseconds, Int holdMi
 void W3DView::rotateCameraTowardPosition(const Coord3D *pLoc, Int milliseconds, Real easeIn, Real easeOut, Bool reverseRotation)
 {
 	m_rcInfo.numHoldFrames = 0;
-	m_rcInfo.trackObject = FALSE;
+	m_rcInfo.trackObject = false;
 
 	if (milliseconds<1) milliseconds = 1;
 	m_rcInfo.numFrames = milliseconds/TheW3DFrameLengthInMsec;

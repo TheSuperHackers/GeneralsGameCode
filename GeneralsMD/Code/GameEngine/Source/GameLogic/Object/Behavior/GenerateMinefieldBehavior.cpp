@@ -468,7 +468,7 @@ UpdateSleepTime GenerateMinefieldBehavior::update()
 				const UpgradeMaskType& objMask = getObject()->getObjectCompletedUpgradeMask();
 				if (objMask.testForAny(upgradeMask))
 				{
-					m_upgraded = TRUE;
+					m_upgraded = true;
 
 					// Remove all old mine objects if present
 					for (std::list<ObjectID>::iterator it = m_mineList.begin(); it != m_mineList.end(); ++it)

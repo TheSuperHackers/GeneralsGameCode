@@ -84,7 +84,7 @@ SpecialAbilityUpdate::SpecialAbilityUpdate( Thing *thing, const ModuleData* modu
   m_facingInitiated = false;
   m_facingComplete = false;
   m_withinStartAbilityRange = false;
-  m_doDisableFXParticles = TRUE;// true always, unless small unit causes it to toggle on-off
+  m_doDisableFXParticles = true;// true always, unless small unit causes it to toggle on-off
   setWakeFrame(getObject(), UPDATE_SLEEP_FOREVER);
 //  This is the althernate way to one-at-a-time BlackLotus' specials; we'll keep it commented her until Dustin decides, or until 12/10/02
 //  setBusy( FALSE );
@@ -206,7 +206,7 @@ UpdateSleepTime SpecialAbilityUpdate::update()
   //This also means some things might be left around like timed charges to detonate.
   if( getObject()->isEffectivelyDead() )
   {
-    onExit( TRUE );
+    onExit( true );
     return calcSleepTime();
   }
 
@@ -262,7 +262,7 @@ UpdateSleepTime SpecialAbilityUpdate::update()
     if (target != nullptr)
     {
       if (target->isEffectivelyDead())
-        shouldAbort = TRUE;
+        shouldAbort = true;
       else switch (data->m_specialPowerTemplate->getSpecialPowerType())
       {
         case SPECIAL_INFANTRY_CAPTURE_BUILDING:
@@ -272,17 +272,17 @@ UpdateSleepTime SpecialAbilityUpdate::update()
           if (target->getTeam() == getObject()->getTeam())
           {
             // it's been captured by a colleague! we should stop.
-            shouldAbort = TRUE;
+            shouldAbort = true;
           }
           FALLTHROUGH; //deliberately falling through...
         }
         case SPECIAL_BLACKLOTUS_STEAL_CASH_HACK:
         case SPECIAL_BOOBY_TRAP:
         {
-          if ( target->testStatus( OBJECT_STATUS_STEALTHED ) && (target->testStatus( OBJECT_STATUS_DETECTED ) == FALSE ) )
+          if ( target->testStatus( OBJECT_STATUS_STEALTHED ) && (target->testStatus( OBJECT_STATUS_DETECTED ) == false ) )
           {
 				    if ( !isPreparationComplete() )
-              shouldAbort = TRUE;
+              shouldAbort = true;
           }
           break;
         }
@@ -291,10 +291,10 @@ UpdateSleepTime SpecialAbilityUpdate::update()
         {
           if ( ! needToUnpack() )
           {
-            if ( target->testStatus( OBJECT_STATUS_STEALTHED ) && (target->testStatus( OBJECT_STATUS_DETECTED ) == FALSE ) )
+            if ( target->testStatus( OBJECT_STATUS_STEALTHED ) && (target->testStatus( OBJECT_STATUS_DETECTED ) == false ) )
             {
 				      if ( !isPreparationComplete() )
-                shouldAbort = TRUE;
+                shouldAbort = true;
             }
           }
           break;
@@ -302,15 +302,15 @@ UpdateSleepTime SpecialAbilityUpdate::update()
         case SPECIAL_MISSILE_DEFENDER_LASER_GUIDED_MISSILES:
         {
           if ( target->isKindOf( KINDOF_STRUCTURE ) )
-            shouldAbort = TRUE;
+            shouldAbort = true;
           FALLTHROUGH; //deliberately falling through
         }
         case SPECIAL_BLACKLOTUS_DISABLE_VEHICLE_HACK:
         {
-          if ( target->testStatus( OBJECT_STATUS_STEALTHED ) && (target->testStatus( OBJECT_STATUS_DETECTED ) == FALSE ) )
+          if ( target->testStatus( OBJECT_STATUS_STEALTHED ) && (target->testStatus( OBJECT_STATUS_DETECTED ) == false ) )
           {
             // where'd my target go? 'Twas here just a second ago.
-				    shouldAbort = TRUE;
+				    shouldAbort = true;
           }
           break;
         }
@@ -339,7 +339,7 @@ UpdateSleepTime SpecialAbilityUpdate::update()
     //The special ability has fired, now continue to process the special ability
     //until it expires
 
-    Bool SPMReady = TRUE;// normally considered ready since this ability has just been initiated
+    Bool SPMReady = true;// normally considered ready since this ability has just been initiated
     // Lorenzen added this additional flag to support the NapalmBombDrop
     // It causes this update to force a recharge of the SPM between drops
     if( isPersistentAbility() && getDoesPersistenceRequireRecharge() )//unless I intend to persist in this ability's effect, whereupon I must verify that power is recharged
@@ -482,7 +482,7 @@ Bool SpecialAbilityUpdate::initiateIntentToDoSpecialPower( const SpecialPowerTem
   if( spTemplate != specialPowerTemplate )
   {
     //Check to make sure our modules are connected.
-    return FALSE;
+    return false;
   }
 
   //Clear target values
@@ -515,7 +515,7 @@ Bool SpecialAbilityUpdate::initiateIntentToDoSpecialPower( const SpecialPowerTem
   //Clear any old AI before starting this special ability.
   if( !getObject()->getAIUpdateInterface() )
   {
-    return FALSE;
+    return false;
   }
   getObject()->getAIUpdateInterface()->aiIdle( CMD_FROM_AI );
 
@@ -534,30 +534,30 @@ Bool SpecialAbilityUpdate::initiateIntentToDoSpecialPower( const SpecialPowerTem
   SpecialAbilityUpdate *disableSA;
   disableSA = getObject()->findSpecialAbilityUpdate( SPECIAL_BLACKLOTUS_DISABLE_VEHICLE_HACK );
   if( disableSA && disableSA != this )
-    disableSA->onExit( FALSE );
+    disableSA->onExit( false );
   disableSA = getObject()->findSpecialAbilityUpdate( SPECIAL_BLACKLOTUS_STEAL_CASH_HACK );
   if( disableSA && disableSA != this )
-    disableSA->onExit( FALSE );
+    disableSA->onExit( false );
   disableSA = getObject()->findSpecialAbilityUpdate( SPECIAL_BLACKLOTUS_CAPTURE_BUILDING );
   if( disableSA && disableSA != this )
-    disableSA->onExit( FALSE );
+    disableSA->onExit( false );
   disableSA = getObject()->findSpecialAbilityUpdate( SPECIAL_REMOTE_CHARGES );
   if( disableSA && disableSA != this )
-    disableSA->onExit( FALSE );
+    disableSA->onExit( false );
   disableSA = getObject()->findSpecialAbilityUpdate( SPECIAL_TIMED_CHARGES );
   if( disableSA && disableSA != this )
-    disableSA->onExit( FALSE );
+    disableSA->onExit( false );
   disableSA = getObject()->findSpecialAbilityUpdate( SPECIAL_INFANTRY_CAPTURE_BUILDING );
   if( disableSA && disableSA != this )
-    disableSA->onExit( FALSE );
+    disableSA->onExit( false );
   disableSA = getObject()->findSpecialAbilityUpdate( SPECIAL_BOOBY_TRAP );
   if( disableSA && disableSA != this )
-    disableSA->onExit( FALSE );
+    disableSA->onExit( false );
 
 
   setWakeFrame(getObject(), UPDATE_SLEEP_NONE);
 
-  return TRUE;
+  return true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1288,7 +1288,7 @@ void SpecialAbilityUpdate::triggerAbilityEffect()
   TheAudio->addAudioEvent( &sound );
 
 
-  Bool okToLoseStealth = TRUE;
+  Bool okToLoseStealth = true;
 
   switch( spTemplate->getSpecialPowerType() )
   {
@@ -1457,7 +1457,7 @@ void SpecialAbilityUpdate::triggerAbilityEffect()
       ContainModuleInterface * contain =  target->getContain();
       if ( contain && contain->isGarrisonable() )
       {
-        contain->removeAllContained( TRUE );
+        contain->removeAllContained( true );
         break; // we do not want to set a neutral building to our team if we are not in it, that would be confusing!
       }
 
@@ -1563,7 +1563,7 @@ void SpecialAbilityUpdate::triggerAbilityEffect()
             {
               //Blow it up!!!
               update->detonate();
-              okToLoseStealth = FALSE;
+              okToLoseStealth = false;
               //Note: while the objects are detonating, they will still exist in the game.
               //Our update will be responsible for validating their existence and removing them..
               //in case either the enemy player cleans one up, or after it's gone.

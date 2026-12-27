@@ -47,21 +47,21 @@ Display::Display()
 	m_width = 0;
 	m_height = 0;
 	m_bitDepth = 0;
-	m_windowed = FALSE;
+	m_windowed = false;
 	m_videoBuffer = nullptr;
 	m_videoStream = nullptr;
 	m_debugDisplayCallback = nullptr;
 	m_debugDisplayUserData = nullptr;
 	m_debugDisplay = nullptr;
 	m_letterBoxFadeLevel = 0;
-	m_letterBoxEnabled = FALSE;
+	m_letterBoxEnabled = false;
 	m_cinematicText = AsciiString::TheEmptyString;
 	m_cinematicFont = nullptr;
 	m_cinematicTextFrames = 0;
 
 	m_currentlyPlayingMovie.clear();
 	m_letterBoxFadeStartTime = 0;
-	m_isBatching = FALSE;
+	m_isBatching = false;
 }
 
 /**
@@ -162,7 +162,7 @@ Bool Display::setDisplayMode( UnsignedInt xres, UnsignedInt yres, UnsignedInt bi
 	TheTacticalView->setHeight((Real)oldViewHeight/(Real)oldDisplayHeight*(Real)yres);
 	TheTacticalView->setOrigin((Real)oldViewOriginX/(Real)oldDisplayWidth*(Real)xres,
 	(Real)oldViewOriginY/(Real)oldDisplayHeight*(Real)yres);
-	return TRUE;
+	return true;
 }
 
 // Display::setWidth ==========================================================
@@ -282,7 +282,7 @@ void Display::reset()
 {
 	//Remove letterbox border that may have been enabled by a script
 	m_letterBoxFadeLevel = 0;
-	m_letterBoxEnabled = FALSE;
+	m_letterBoxEnabled = false;
 	stopMovie();
 
 	// Reset all views that need resetting
@@ -324,7 +324,7 @@ void Display::beginBatch()
 	{
 		return;
 	}
-	m_isBatching = TRUE;
+	m_isBatching = true;
 	onBeginBatch();
 }
 
@@ -335,7 +335,7 @@ void Display::endBatch()
 		return;
 	}
 	onFlush();
-	m_isBatching = FALSE;
+	m_isBatching = false;
 	onEndBatch();
 }
 

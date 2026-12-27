@@ -740,7 +740,7 @@ void	Render2DSentenceClass::Build_Sentence_Centered (const WCHAR *text, int *hkX
 	float char_height = Font->Get_Char_Height ();
 	int notCenteredHotkeyX = 0;
 	int notCenteredHotkeyY = 0;
-	Vector2 extent = Build_Sentence_Not_Centered(text,&notCenteredHotkeyX, &notCenteredHotkeyY, TRUE); //Get_Formatted_Text_Extents(text);
+	Vector2 extent = Build_Sentence_Not_Centered(text,&notCenteredHotkeyX, &notCenteredHotkeyY, true); //Get_Formatted_Text_Extents(text);
 
 	//
 	//	Start fresh

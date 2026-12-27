@@ -237,10 +237,10 @@ UnicodeString fullProductName;
 
 
 
-bool		IsEnglish				= FALSE;
-bool		UseSounds				= FALSE;
-bool		b640X480				= FALSE;
-bool		b800X600				= FALSE;
+bool		IsEnglish				= false;
+bool		UseSounds				= false;
+bool		b640X480				= false;
+bool		b800X600				= false;
 BOOL		OnCDRom 				= FALSE;
 BOOL		IAmWindows95			= FALSE;
 BOOL		InstallProduct			= TRUE;
@@ -298,7 +298,7 @@ void 		Error_Message				( HINSTANCE hInstance, int title, int string, const char
 void 		Error_Message				( HINSTANCE hInstance, const char * title, const char * string, const char *path );
 
 bool		Is_On_CD					( const char * );
-HBITMAP 	LoadResourceBitmap			( HMODULE hInstance, LPCTSTR lpString, HPALETTE FAR *lphPalette, bool loading_a_button=FALSE );
+HBITMAP 	LoadResourceBitmap			( HMODULE hInstance, LPCTSTR lpString, HPALETTE FAR *lphPalette, bool loading_a_button=false );
 HBITMAP 	LoadResourceButton			( HMODULE hInstance, LPCTSTR lpString, HPALETTE FAR lphPalette );
 BOOL 		Options						( Command_Line_Arguments *Orgs );
 void		Prog_End					();
@@ -1721,7 +1721,7 @@ unsigned int MainWindow::Run_OpenFile(int cd_drive, const char *filename, bool w
 
 				// check for quitting
 				if( returnValue == 0 )
-					quit = TRUE;
+					quit = true;
 
 				// translate and dispatch the message
 				TranslateMessage( &msg );
@@ -2157,7 +2157,7 @@ void MainWindow::Create_Buttons( HWND hWnd, RECT *dlg_rect )
 	//--------------------------------------------------------------------------
 	// Get width and height of the button.
 	//--------------------------------------------------------------------------
-	hButtonBitmap = LoadResourceBitmap( Main::hModule, BUTTON_REG, &hpal, TRUE );
+	hButtonBitmap = LoadResourceBitmap( Main::hModule, BUTTON_REG, &hpal, true );
 	if ( hButtonBitmap ) {
 		GetObject( hButtonBitmap, sizeof( BITMAP ), (LPTSTR)&button_bm );
 		width	= button_bm.bmWidth;
@@ -2648,7 +2648,7 @@ BOOL CALLBACK  Dialog_Box_Proc( HWND window_handle, UINT message, WPARAM w_param
 ///				if( rect.right <= 640 ) {
 //					b640X480 = TRUE;
 //				} else if( rect.right <= 800 ) {
-					b800X600 = TRUE;
+					b800X600 = true;
 //				}
 
 				//=======================================================================
@@ -3337,7 +3337,7 @@ BOOL CALLBACK  Dialog_Box_Proc( HWND window_handle, UINT message, WPARAM w_param
 									RECT src_rect, dst_rect;
 
 									strcpy( szButtonBitmap, ButtonList[i]->Return_Bitmap( ));
-									hButtonBitmap = LoadResourceBitmap( Main::hInstance, szButtonBitmap, &hpal, TRUE );
+									hButtonBitmap = LoadResourceBitmap( Main::hInstance, szButtonBitmap, &hpal, true );
 									if ( hButtonBitmap ) {
 
 										GetObject( hButtonBitmap, sizeof( BITMAP ), (LPTSTR)&bm );

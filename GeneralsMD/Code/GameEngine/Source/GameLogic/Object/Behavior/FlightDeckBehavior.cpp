@@ -146,7 +146,7 @@ FlightDeckBehavior::FlightDeckBehavior( Thing *thing, const ModuleData* moduleDa
 		m_rampUpFrame[ i ] = 0;
 		m_catapultSystemFrame[ i ] = 0;
 		m_lowerRampFrame[ i ] = 0;
-		m_rampUp[ i ] = FALSE;
+		m_rampUp[ i ] = false;
 	}
 
   m_thingTemplate = nullptr;
@@ -264,7 +264,7 @@ void FlightDeckBehavior::buildInfo(Bool createUnits)
 		//Get the creation bones and store them as well
 		locations = data->m_runwayInfo[ col ].m_creationBoneNames;
 		info.m_creation.clear();
-		Bool firstTime = TRUE;
+		Bool firstTime = true;
 		for( it = locations.begin(); it != locations.end(); it++ )
 		{
 			Coord3D pos;
@@ -275,7 +275,7 @@ void FlightDeckBehavior::buildInfo(Bool createUnits)
 
 			if( firstTime )
 			{
-				firstTime = FALSE;
+				firstTime = false;
 				info.m_startOrient = mtx.Get_Z_Rotation();
 				info.m_startTransform = mtx;
 			}
@@ -774,7 +774,7 @@ Bool FlightDeckBehavior::isAbleToGiveUpParkingSpace( Object *jet )
 	//If we're airborne or non-existent, someone else can have my spot if they need it.
 	if( !jet || jet->isAirborneTarget() )
 	{
-		return TRUE;
+		return true;
 	}
 
 	JetAIUpdate *ai = (JetAIUpdate*)jet->getAI();
@@ -789,7 +789,7 @@ Bool FlightDeckBehavior::isAbleToGiveUpParkingSpace( Object *jet )
 			if( command == AICMD_ENTER || m_designatedCommand == AICMD_IDLE )
 			{
 				ai->friend_purgePendingCommand();
-				return FALSE;
+				return false;
 			}
 
 			//But make sure we're not waiting to takeoff!
@@ -798,13 +798,13 @@ Bool FlightDeckBehavior::isAbleToGiveUpParkingSpace( Object *jet )
 			{
 				if( it->m_inUseByForTakeoff == jet->getID() )
 				{
-					return FALSE;
+					return false;
 				}
 			}
-			return TRUE;
+			return true;
 		}
 	}
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -826,13 +826,13 @@ Bool FlightDeckBehavior::isInPositionToTakeoff( const Object &jet ) const
 				Real distanceSqr = ThePartitionManager->getDistanceSquared( &jet, &m_spaces[ i ].m_prep, FROM_CENTER_2D );
 				if( distanceSqr < 10.0f )
 				{
-					return TRUE;
+					return true;
 				}
-				return FALSE;
+				return false;
 			}
 		}
 	}
-	return FALSE;
+	return false;
 }
 
 
@@ -846,16 +846,16 @@ Bool FlightDeckBehavior::isAbleToMoveForward( const Object &jet ) const
 		if( jetAI->isIdle() )
 		{
 			//We're idle (not moving)
-			return TRUE;
+			return true;
 		}
 
 		//We might be rearming... if so, allow it.
 		if( jetAI->isReloading() )
 		{
-			return TRUE;
+			return true;
 		}
 	}
-	return FALSE;
+	return false;
 }
 
 
@@ -891,7 +891,7 @@ Bool FlightDeckBehavior::calcBestParkingAssignment( ObjectID id, Coord3D *pos, I
 	//Search for the front-most available space that doesn't have any planes blocking it. So start from
 	//the back and keep looking at empty spaces until we find one with a plane blocking.
 
-	Bool checkForPlaneInWay = FALSE;
+	Bool checkForPlaneInWay = false;
 	std::vector<FlightDeckInfo>::iterator bestIt = m_spaces.end();
 	Object *bestJet = nullptr;
 	Int bestIndex = 0, index = 0;
@@ -924,10 +924,10 @@ Bool FlightDeckBehavior::calcBestParkingAssignment( ObjectID id, Coord3D *pos, I
 				}
 
 				//Promoted forward.
-				return TRUE;
+				return true;
 			}
 			//Did not get promoted forward.
-			return FALSE;
+			return false;
 		}
 		if( thatIt->m_runway == runway )
 		{
@@ -939,7 +939,7 @@ Bool FlightDeckBehavior::calcBestParkingAssignment( ObjectID id, Coord3D *pos, I
 					bestIt = thatIt;
 					bestJet = nonIdleJet;
 					bestIndex = index;
-					checkForPlaneInWay = TRUE;
+					checkForPlaneInWay = true;
 					if( pos )
 					{
 						pos->set( thatIt->m_prep );
@@ -949,7 +949,7 @@ Bool FlightDeckBehavior::calcBestParkingAssignment( ObjectID id, Coord3D *pos, I
 			else if( checkForPlaneInWay  )
 			{
 				//Ugh, there's a plane parked between us and the best spot!
- 				checkForPlaneInWay = FALSE;
+ 				checkForPlaneInWay = false;
 				if( pos )
 				{
 					pos->set( myIt->m_prep ); //reset the original position.
@@ -959,7 +959,7 @@ Bool FlightDeckBehavior::calcBestParkingAssignment( ObjectID id, Coord3D *pos, I
 		}
 	}
 	//Did not get promoted forward
-	return FALSE;
+	return false;
 }
 
 
@@ -1139,7 +1139,7 @@ UpdateSleepTime FlightDeckBehavior::update()
 		std::vector<FlightDeckInfo>::iterator tempIt;
 		Int spaceID = 0;
 
-		Bool complete[ MAX_RUNWAYS ] = { FALSE, FALSE };
+		Bool complete[ MAX_RUNWAYS ] = { false, false };
 		for( std::vector<FlightDeckInfo>::iterator it = m_spaces.begin(); it != m_spaces.end(); it++, spaceID++ )
 		{
 			Object *nonIdleJet = TheGameLogic->findObjectByID( it->m_objectInSpace );
@@ -1188,7 +1188,7 @@ UpdateSleepTime FlightDeckBehavior::update()
 						//Determine if the first plane in each row has completed a move. We want to lag the
 						//additional planes instead of moving them all simultaneously. So this is the exit
 						//condition if one plane per runway has been bumped.
-						complete[ it->m_runway ] = TRUE;
+						complete[ it->m_runway ] = true;
 						m_nextCleanupFrame = now + data->m_humanFollowFrames;
 					}
 					//Break through and advance to the next spot!
@@ -1235,12 +1235,12 @@ UpdateSleepTime FlightDeckBehavior::update()
 	}
 
 	//If the carrier has at least one aircraft, then allow it to attack.
-	Bool hasAircraft = FALSE;
+	Bool hasAircraft = false;
 	for( it = m_spaces.begin(); it != m_spaces.end(); it++ )
 	{
 		if( it->m_objectInSpace != INVALID_ID )
 		{
-			hasAircraft = TRUE;
+			hasAircraft = true;
 			break;
 		}
 	}
@@ -1258,7 +1258,7 @@ UpdateSleepTime FlightDeckBehavior::update()
 				//Handle making the ramp going up and holding the launch until it's completely up.
 				if( !m_rampUp[ i ] )
 				{
-					m_rampUp[ i ] = TRUE;
+					m_rampUp[ i ] = true;
 					m_rampUpFrame[ i ] = now + data->m_launchRampFrames;
 					m_lowerRampFrame[ i ] = FOREVER;
 					//****MAX_RUNWAYS***** if defined beyond 3, then this code will need to be rewritten or more modelcondition flags will
@@ -1298,7 +1298,7 @@ UpdateSleepTime FlightDeckBehavior::update()
 		//Handle lowering the ramp after the fighter has been launched.
 		if( m_rampUp[ i ] && m_lowerRampFrame[ i ] <= now )
 		{
-			m_rampUp[ i ] = FALSE;
+			m_rampUp[ i ] = false;
 			//****MAX_RUNWAYS***** if defined beyond 3, then this code will need to be rewritten or more modelcondition flags will
 			//                     need to be added.
 			ModelConditionFlagType opening = (ModelConditionFlagType)(MODELCONDITION_DOOR_2_OPENING + i * NUM_MODELCONDITION_DOOR_STATES);
@@ -1464,29 +1464,29 @@ Bool FlightDeckBehavior::hasTakeoffOrders()
 	switch( m_designatedCommand )
 	{
 		case AICMD_GUARD_POSITION:
-			return TRUE;
+			return true;
 
 		case AICMD_ATTACK_POSITION:
-			return TRUE;
+			return true;
 
 		case AICMD_ATTACKMOVE_TO_POSITION:
-			return TRUE;
+			return true;
 
 		case AICMD_FORCE_ATTACK_OBJECT:
 		case AICMD_ATTACK_OBJECT:
 			if( target )
 			{
-				return TRUE;
+				return true;
 			}
 			m_designatedCommand = AICMD_NO_COMMAND;
 			m_designatedTarget = INVALID_ID;
-			return FALSE;
+			return false;
 
 		case AICMD_IDLE:
-			return FALSE;
+			return false;
 
 		default:
-			return FALSE;
+			return false;
 	}
 }
 
@@ -1553,7 +1553,7 @@ void FlightDeckBehavior::xfer( Xfer *xfer )
 	if( xfer->getXferMode() == XFER_LOAD )
 	{
 		// first, build our info, so it won't be overwritten later.
-		buildInfo(FALSE); // False, because the planes are going to save themselves.  We don't re-create them
+		buildInfo(false); // False, because the planes are going to save themselves.  We don't re-create them
 	}
 
 	// spaces info count and data

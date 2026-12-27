@@ -134,7 +134,7 @@ Bool StdFile::open( const Char *filename, Int access )
 {
 	if( !File::open( filename, access) )
 	{
-		return FALSE;
+		return false;
 	}
 
 	/* here we translate WSYS file access to the std C equivalent */
@@ -173,13 +173,13 @@ Bool StdFile::open( const Char *filename, Int access )
 		}
 	}
 
-	return TRUE;
+	return true;
 
 error:
 
 	close();
 
-	return FALSE;
+	return false;
 }
 
 //=================================================================

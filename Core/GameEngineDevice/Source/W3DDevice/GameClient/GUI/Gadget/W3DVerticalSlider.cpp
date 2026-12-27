@@ -83,7 +83,7 @@ void W3DGadgetVerticalSliderDraw( GameWindow *window,
 	window->winGetSize( &size.x, &size.y );
 
 	// get the right colors
-	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == FALSE )
+	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == false )
 	{
 
 		backBorder		= GadgetSliderGetDisabledBorderColor( window );
@@ -153,7 +153,7 @@ void W3DGadgetVerticalSliderImageDraw( GameWindow *window,
 	yOffset = instData->m_imageOffset.y;
 
 	// get the right images
-	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == FALSE )
+	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == false )
 	{
 
 		topImage					= GadgetSliderGetDisabledImageTop( window );

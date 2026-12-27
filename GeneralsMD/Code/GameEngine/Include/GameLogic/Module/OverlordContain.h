@@ -71,9 +71,9 @@ public:
 	virtual Bool isGarrisonable() const override;	///< can this unit be Garrisoned? (ick)
   virtual Bool isBustable() const override { return false;};	///< can this container get busted by bunkerbuster? (ick)
 	virtual Bool isHealContain() const override { return false; } ///< true when container only contains units while healing (not a transport!)
-	virtual Bool isTunnelContain() const override { return FALSE; }
+	virtual Bool isTunnelContain() const override { return false; }
 	virtual Bool isImmuneToClearBuildingAttacks() const override { return true; }
-  virtual Bool isSpecialOverlordStyleContainer() const override {return TRUE;}
+  virtual Bool isSpecialOverlordStyleContainer() const override {return true;}
 	virtual Bool isPassengerAllowedToFire( ObjectID id = INVALID_ID ) const override;	///< Hey, can I shoot out of this container?
 
 
@@ -89,8 +89,8 @@ public:
 	virtual Bool isValidContainerFor(const Object* obj, Bool checkCapacity) const override;
 	virtual void addToContain( Object *obj ) override;				///< add 'obj' to contain list
 	virtual void addToContainList( Object *obj ) override;		///< The part of AddToContain that inheritors can override (Can't do whole thing because of all the private stuff involved)
-	virtual void removeFromContain( Object *obj, Bool exposeStealthUnits = FALSE ) override;	///< remove 'obj' from contain list
-	virtual void removeAllContained( Bool exposeStealthUnits = FALSE ) override;				///< remove all objects on contain list
+	virtual void removeFromContain( Object *obj, Bool exposeStealthUnits = false ) override;	///< remove 'obj' from contain list
+	virtual void removeAllContained( Bool exposeStealthUnits = false ) override;				///< remove all objects on contain list
 	virtual Bool isEnclosingContainerFor( const Object *obj ) const override;	///< Does this type of Contain Visibly enclose its contents?
 	virtual Bool isDisplayedOnControlBar() const override;///< Does this container display its contents on the ControlBar?
 	virtual Bool isKickOutOnCapture() override;// The bunker may want to, but we certainly don't

@@ -100,7 +100,7 @@ void SendStatsToOtherPlayers(const GameInfo *game)
 {
 	PeerRequest req;
 	req.peerRequestType = PeerRequest::PEERREQUEST_UTMPLAYER;
-	req.UTM.isStagingRoom = TRUE;
+	req.UTM.isStagingRoom = true;
 	req.id = "STATS/";
 	AsciiString fullStr;
 	PSPlayerStats fullStats = TheGameSpyPSMessageQueue->findPlayerStatsByID(TheGameSpyInfo->getLocalProfileID());
@@ -137,7 +137,7 @@ static Bool isShuttingDown = false;
 static Bool buttonPushed = false;
 static const char *nextScreen = nullptr;
 static Bool raiseMessageBoxes = false;
-static Bool launchGameNext = FALSE;
+static Bool launchGameNext = false;
 
 // window ids ------------------------------------------------------------------------------
 static NameKeyType parentWOLGameSetupID = NAMEKEY_INVALID;
@@ -254,7 +254,7 @@ void PopBackToLobby()
 	}
 }
 
-void updateMapStartSpots( GameInfo *myGame, GameWindow *buttonMapStartPositions[], Bool onLoadScreen = FALSE );
+void updateMapStartSpots( GameInfo *myGame, GameWindow *buttonMapStartPositions[], Bool onLoadScreen = false );
 void positionStartSpots( GameInfo *myGame, GameWindow *buttonMapStartPositions[], GameWindow *mapWindow);
 void positionStartSpots(AsciiString mapName, GameWindow *buttonMapStartPositions[], GameWindow *mapWindow);
 void WOLPositionStartSpots()
@@ -537,7 +537,7 @@ static void handleColorSelection(int index)
 
 		if (color >= -1 && color < TheMultiplayerSettings->getNumColors())
 		{
-			Bool colorAvailable = TRUE;
+			Bool colorAvailable = true;
 			if(color != -1 )
 			{
 				for(Int i=0; i <MAX_SLOTS; i++)
@@ -545,7 +545,7 @@ static void handleColorSelection(int index)
 					GameSlot *checkSlot = myGame->getSlot(i);
 					if(color == checkSlot->getColor() && slot != checkSlot)
 					{
-						colorAvailable = FALSE;
+						colorAvailable = false;
 						break;
 					}
 				}
@@ -574,7 +574,7 @@ static void handleColorSelection(int index)
 			hostName.translate(myGame->getSlot(0)->getName());
 			PeerRequest req;
 			req.peerRequestType = PeerRequest::PEERREQUEST_UTMPLAYER;
-			req.UTM.isStagingRoom = TRUE;
+			req.UTM.isStagingRoom = true;
 			req.id = "REQ/";
 			req.nick = hostName.str();
 			req.options = options.str();
@@ -632,7 +632,7 @@ static void handlePlayerTemplateSelection(int index)
 			hostName.translate(myGame->getSlot(0)->getName());
 			PeerRequest req;
 			req.peerRequestType = PeerRequest::PEERREQUEST_UTMPLAYER;
-			req.UTM.isStagingRoom = TRUE;
+			req.UTM.isStagingRoom = true;
 			req.id = "REQ/";
 			req.nick = hostName.str();
 			req.options = options.str();
@@ -654,20 +654,20 @@ static void handleStartPositionSelection(Int player, int startPos)
 
 		if (startPos == slot->getStartPos())
 			return;
-		Bool skip = FALSE;
+		Bool skip = false;
 		if (startPos < 0)
 		{
-			skip = TRUE;
+			skip = true;
 		}
 
 		if(!skip)
 		{
-			Bool isAvailable = TRUE;
+			Bool isAvailable = true;
 			for(Int i = 0; i < MAX_SLOTS; ++i)
 			{
 				if(i != player && myGame->getSlot(i)->getStartPos() == startPos)
 				{
-					isAvailable = FALSE;
+					isAvailable = false;
 					break;
 				}
 			}
@@ -695,7 +695,7 @@ static void handleStartPositionSelection(Int player, int startPos)
 				hostName.translate(myGame->getSlot(0)->getName());
 				PeerRequest req;
 				req.peerRequestType = PeerRequest::PEERREQUEST_UTMPLAYER;
-				req.UTM.isStagingRoom = TRUE;
+				req.UTM.isStagingRoom = true;
 				req.id = "REQ/";
 				req.nick = hostName.str();
 				req.options = options.str();
@@ -740,7 +740,7 @@ static void handleTeamSelection(int index)
 			hostName.translate(myGame->getSlot(0)->getName());
 			PeerRequest req;
 			req.peerRequestType = PeerRequest::PEERREQUEST_UTMPLAYER;
-			req.UTM.isStagingRoom = TRUE;
+			req.UTM.isStagingRoom = true;
 			req.id = "REQ/";
 			req.nick = hostName.str();
 			req.options = options.str();
@@ -759,7 +759,7 @@ static void handleStartingCashSelection()
     GadgetComboBoxGetSelectedPos(comboBoxStartingCash, &selIndex);
 
     Money startingCash;
-    startingCash.deposit( (UnsignedInt)(uintptr_t)GadgetComboBoxGetItemData( comboBoxStartingCash, selIndex ), FALSE, FALSE );
+    startingCash.deposit( (UnsignedInt)(uintptr_t)GadgetComboBoxGetItemData( comboBoxStartingCash, selIndex ), false, false );
     myGame->setStartingCash( startingCash );
     myGame->resetAccepted();
 
@@ -802,8 +802,8 @@ static void handleLimitSuperweaponsClick()
 
 static void StartPressed()
 {
-	Bool isReady = TRUE;
-	Bool allHaveMap = TRUE;
+	Bool isReady = true;
+	Bool allHaveMap = true;
 	Int playerCount = 0;
 	Int humanCount = 0;
 	GameSpyStagingRoom *myGame = TheGameSpyInfo->getCurrentStagingRoom();
@@ -813,7 +813,7 @@ static void StartPressed()
 	// see if everyone's accepted and count the number of players in the game
 	UnicodeString mapDisplayName;
 	const MapMetaData *mapData = TheMapCache->findMap( myGame->getMap() );
-	Bool willTransfer = TRUE;
+	Bool willTransfer = true;
 	if (mapData)
 	{
 		mapDisplayName.format(L"%ls", mapData->m_displayName.str());
@@ -827,15 +827,15 @@ static void StartPressed()
 	int i = 0;
 	for( ; i < MAX_SLOTS; i++ )
 	{
-		if ((myGame->getSlot(i)->isAccepted() == FALSE) && (myGame->getSlot(i)->isHuman() == TRUE))
+		if ((myGame->getSlot(i)->isAccepted() == false) && (myGame->getSlot(i)->isHuman() == true))
 		{
-			isReady = FALSE;
+			isReady = false;
 			if (!myGame->getSlot(i)->hasMap() && !willTransfer)
 			{
 				UnicodeString msg;
 				msg.format(TheGameText->fetch("GUI:PlayerNoMap"), myGame->getSlot(i)->getName().str(), mapDisplayName.str());
 				TheGameSpyInfo->addText(msg, GameSpyColor[GSCOLOR_DEFAULT], listboxGameSetupChat);
-				allHaveMap = FALSE;
+				allHaveMap = false;
 			}
 		}
 		if(myGame->getSlot(i)->isOccupied() && myGame->getSlot(i)->getPlayerTemplate() != PLAYERTEMPLATE_OBSERVER)
@@ -928,10 +928,10 @@ static void StartPressed()
 
 		// we've started, there's no going back
 		// i.e. disable the back button.
-		buttonBack->winEnable(FALSE);
+		buttonBack->winEnable(false);
 		GameWindow *buttonBuddy = TheWindowManager->winGetWindowFromId(nullptr, NAMEKEY("GameSpyGameOptionsMenu.wnd:ButtonCommunicator"));
 		if (buttonBuddy)
-			buttonBuddy->winEnable(FALSE);
+			buttonBuddy->winEnable(false);
 		GameSpyCloseOverlay(GSOVERLAY_BUDDY);
 
 		*TheGameSpyGame = *myGame;
@@ -942,7 +942,7 @@ static void StartPressed()
 		TheGameSpyInfo->addText(TheGameText->fetch("GUI:NotifiedStartIntent"), GameSpyColor[GSCOLOR_DEFAULT], listboxGameSetupChat);
 		PeerRequest req;
 		req.peerRequestType = PeerRequest::PEERREQUEST_UTMROOM;
-		req.UTM.isStagingRoom = TRUE;
+		req.UTM.isStagingRoom = true;
 		req.id = "HWS/";
 		req.options = "true";
 		TheGameSpyPeerMessageQueue->addRequest(req);
@@ -978,7 +978,7 @@ void WOLDisplayGameOptions()
 	updateMapStartSpots(TheGameSpyInfo->getCurrentStagingRoom(), buttonMapStartPosition);
 
   //If our display does not match the current state of game settings, update the checkbox.
-  Bool isUsingStats = TheGameSpyInfo->getCurrentStagingRoom()->getUseStats() ? TRUE : FALSE;
+  Bool isUsingStats = TheGameSpyInfo->getCurrentStagingRoom()->getUseStats() ? true : false;
   if (GadgetCheckBoxIsChecked(checkBoxUseStats) != isUsingStats)
   {
   	GadgetCheckBoxSetChecked(checkBoxUseStats, isUsingStats);
@@ -1015,7 +1015,7 @@ void WOLDisplayGameOptions()
       Int selectedIndex;
       GadgetComboBoxGetSelectedPos( comboBoxStartingCash, &selectedIndex );
       if ( index != selectedIndex )
-        GadgetComboBoxSetSelectedPos(comboBoxStartingCash, index, TRUE);
+        GadgetComboBoxSetSelectedPos(comboBoxStartingCash, index, true);
 
       break;
     }
@@ -1057,7 +1057,7 @@ void WOLDisplaySlotList()
 
 			if (genericPingWindow[i])
 			{
-				genericPingWindow[i]->winHide(FALSE);
+				genericPingWindow[i]->winHide(false);
 				Int ping = slot->getPingAsInt();
 				if (ping < TheGameSpyConfig->getPingCutoffGood())
 				{
@@ -1076,7 +1076,7 @@ void WOLDisplaySlotList()
 		else
 		{
 			if (genericPingWindow[i])
-				genericPingWindow[i]->winHide(TRUE);
+				genericPingWindow[i]->winHide(true);
 		}
 	}
 }
@@ -1146,18 +1146,18 @@ void InitWOLGameGadgets()
     checkBoxLimitSuperweapons->winEnable( false );
     comboBoxStartingCash->winEnable( false );
 		NameKeyType labelID = TheNameKeyGenerator->nameToKey("GameSpyGameOptionsMenu.wnd:StartingCashLabel");
-		TheWindowManager->winGetWindowFromId(parentWOLGameSetup, labelID)->winEnable( FALSE );
+		TheWindowManager->winGetWindowFromId(parentWOLGameSetup, labelID)->winEnable( false );
   }
 
 	if (isUsingStats)
 	{
 		// Recorded stats games can never limit superweapons, limit armies, or have inflated starting cash.
 		// This should probably be enforced at the gamespy level as well, to prevent exploits.
-		checkBoxLimitSuperweapons->winEnable( FALSE );
-		comboBoxStartingCash->winEnable( FALSE );
-		checkBoxLimitArmies->winEnable( FALSE );
+		checkBoxLimitSuperweapons->winEnable( false );
+		comboBoxStartingCash->winEnable( false );
+		checkBoxLimitArmies->winEnable( false );
 		NameKeyType labelID = TheNameKeyGenerator->nameToKey("GameSpyGameOptionsMenu.wnd:StartingCashLabel");
-		TheWindowManager->winGetWindowFromId(parentWOLGameSetup, labelID)->winEnable( FALSE );
+		TheWindowManager->winGetWindowFromId(parentWOLGameSetup, labelID)->winEnable( false );
 	}
 
 	windowMap->winSetTooltipFunc(MapSelectorTooltip);
@@ -1188,7 +1188,7 @@ void InitWOLGameGadgets()
 		staticTextPlayer[i] = TheWindowManager->winGetWindowFromId( parentWOLGameSetup, staticTextPlayerID[i] );
 		staticTextPlayer[i]->winSetTooltipFunc(playerTooltip);
 		if (TheGameSpyInfo->amIHost())
-			staticTextPlayer[i]->winHide(TRUE);
+			staticTextPlayer[i]->winHide(true);
 
 		if(theGameInfo->getLocalSlotNum() != i)
 		{
@@ -1249,15 +1249,15 @@ void InitWOLGameGadgets()
 //			buttonStartPosition[i]->winHide(TRUE);
 
 		if(i !=0 && buttonAccept[i])
-			buttonAccept[i]->winHide(TRUE);
+			buttonAccept[i]->winHide(true);
 	}
 
 	if( buttonAccept[0] )
-		buttonAccept[0]->winEnable(TRUE);
+		buttonAccept[0]->winEnable(true);
 
 	if (buttonBack != nullptr)
 	{
-		buttonBack->winEnable(TRUE);
+		buttonBack->winEnable(true);
 	}
 		//GadgetButtonSetEnabledColor(buttonAccept[0], GameSpyColor[GSCOLOR_ACCEPT_TRUE]);
 }
@@ -1299,7 +1299,7 @@ void DeinitWOLGameGadgets()
 static Bool initDone = false;
 UnsignedInt lastSlotlistTime = 0;
 UnsignedInt enterTime = 0;
-Bool initialAcceptEnable = FALSE;
+Bool initialAcceptEnable = false;
 //-------------------------------------------------------------------------------------------------
 /** Initialize the Lan Game Options Menu */
 //-------------------------------------------------------------------------------------------------
@@ -1307,7 +1307,7 @@ void WOLGameSetupMenuInit( WindowLayout *layout, void *userData )
 {
 	if (TheGameSpyGame && TheGameSpyGame->isGameInProgress())
 	{
-		TheGameSpyGame->setGameInProgress(FALSE);
+		TheGameSpyGame->setGameInProgress(false);
 
 		// check if we were disconnected
 		Int disconReason;
@@ -1333,7 +1333,7 @@ void WOLGameSetupMenuInit( WindowLayout *layout, void *userData )
 		if (TheGameSpyPeerMessageQueue && TheGameSpyPeerMessageQueue->isConnected())
 		{
 			DEBUG_LOG(("We're still connected, so pushing back on the lobby"));
-			TheShell->push("Menus/WOLCustomLobby.wnd", TRUE);
+			TheShell->push("Menus/WOLCustomLobby.wnd", true);
 		}
 		return;
 	}
@@ -1345,12 +1345,12 @@ void WOLGameSetupMenuInit( WindowLayout *layout, void *userData )
 	nextScreen = nullptr;
 	buttonPushed = false;
 	isShuttingDown = false;
-	launchGameNext = FALSE;
+	launchGameNext = false;
 
 	//initialize the gadgets
-	EnableSlotListUpdates(FALSE);
+	EnableSlotListUpdates(false);
 	InitWOLGameGadgets();
-	EnableSlotListUpdates(TRUE);
+	EnableSlotListUpdates(true);
 	TheGameSpyInfo->registerTextWindow(listboxGameSetupChat);
 
 	//The dialog needs to react differently depending on whether it's the host or not.
@@ -1399,7 +1399,7 @@ void WOLGameSetupMenuInit( WindowLayout *layout, void *userData )
 		std::map<AsciiString, MapMetaData>::iterator it = TheMapCache->find(lowerMap);
 		if (it != TheMapCache->end())
 		{
-			hostSlot->setMapAvailability(TRUE);
+			hostSlot->setMapAvailability(true);
 			game->setMapCRC( it->second.m_CRC );
 			game->setMapSize( it->second.m_filesize );
 
@@ -1411,7 +1411,7 @@ void WOLGameSetupMenuInit( WindowLayout *layout, void *userData )
 		WOLDisplayGameOptions();
 
 		// TheSuperHackers @tweak disable the combo box for the host's player name
-		comboBoxPlayer[0]->winEnable(FALSE);
+		comboBoxPlayer[0]->winEnable(false);
 	}
 	else
 	{
@@ -1423,7 +1423,7 @@ void WOLGameSetupMenuInit( WindowLayout *layout, void *userData )
 		AsciiString aName;
 		aName.translate(uName);
 		req.peerRequestType = PeerRequest::PEERREQUEST_UTMPLAYER;
-		req.UTM.isStagingRoom = TRUE;
+		req.UTM.isStagingRoom = true;
 		req.id = "REQ/";
 		req.nick = aName.str();
 		options.format("PlayerTemplate=%d", customPref.getPreferredFaction());
@@ -1445,25 +1445,25 @@ void WOLGameSetupMenuInit( WindowLayout *layout, void *userData )
 		for (Int i = 0; i < MAX_SLOTS; ++i)
 		{
 			//I'm a client, disable the controls I can't touch.
-			comboBoxPlayer[i]->winEnable(FALSE);
+			comboBoxPlayer[i]->winEnable(false);
 
-			comboBoxColor[i]->winEnable(FALSE);
-			comboBoxPlayerTemplate[i]->winEnable(FALSE);
-			comboBoxTeam[i]->winEnable(FALSE);
+			comboBoxColor[i]->winEnable(false);
+			comboBoxPlayerTemplate[i]->winEnable(false);
+			comboBoxTeam[i]->winEnable(false);
 //			buttonStartPosition[i]->winEnable(FALSE);
-			buttonMapStartPosition[i]->winEnable(FALSE);
+			buttonMapStartPosition[i]->winEnable(false);
 
 		}
 		buttonStart->winSetText(TheGameText->fetch("GUI:Accept"));
-		buttonStart->winEnable( FALSE );
-		buttonSelectMap->winEnable( FALSE );
-    checkBoxLimitSuperweapons->winEnable( FALSE ); // Can look but only host can touch
-    comboBoxStartingCash->winEnable( FALSE );      // Ditto
-		initialAcceptEnable = FALSE;
+		buttonStart->winEnable( false );
+		buttonSelectMap->winEnable( false );
+    checkBoxLimitSuperweapons->winEnable( false ); // Can look but only host can touch
+    comboBoxStartingCash->winEnable( false );      // Ditto
+		initialAcceptEnable = false;
 	}
 
 	// Show the Menu
-	layout->hide( FALSE );
+	layout->hide( false );
 
 	// Make sure the text fields are clear
 	GadgetListBoxReset( listboxGameSetupChat );
@@ -1492,7 +1492,7 @@ static void shutdownComplete( WindowLayout *layout )
 	isShuttingDown = false;
 
 	// hide the layout
-	layout->hide( TRUE );
+	layout->hide( true );
 
 	// our shutdown is complete
 	TheShell->shutdownComplete( layout, (nextScreen != nullptr) );
@@ -1535,7 +1535,7 @@ void WOLGameSetupMenuShutdown( WindowLayout *layout, void *userData )
 		WOLMapSelectLayout = nullptr;
 	}
 	parentWOLGameSetup = nullptr;
-	EnableSlotListUpdates(FALSE);
+	EnableSlotListUpdates(false);
 	DeinitWOLGameGadgets();
 	if (TheEstablishConnectionsMenu != nullptr)
 	{
@@ -1604,7 +1604,7 @@ void WOLGameSetupMenuUpdate( WindowLayout * layout, void *userData)
 			}
 
 			Int allowedMessages = TheGameSpyInfo->getMaxMessagesPerUpdate();
-			Bool sawImportantMessage = FALSE;
+			Bool sawImportantMessage = false;
 			PeerResponse resp;
 			while (allowedMessages-- && !sawImportantMessage && TheGameSpyPeerMessageQueue->getResponse( resp ))
 			{
@@ -1612,7 +1612,7 @@ void WOLGameSetupMenuUpdate( WindowLayout * layout, void *userData)
 				{
 				case PeerResponse::PEERRESPONSE_DISCONNECT:
 					{
-						sawImportantMessage = TRUE;
+						sawImportantMessage = true;
 						AsciiString disconMunkee;
 						disconMunkee.format("GUI:GSDisconReason%d", resp.discon.reason);
 
@@ -1691,7 +1691,7 @@ void WOLGameSetupMenuUpdate( WindowLayout * layout, void *userData)
 		PeerResponse resp;
 
 		Int allowedMessages = TheGameSpyInfo->getMaxMessagesPerUpdate();
-		Bool sawImportantMessage = FALSE;
+		Bool sawImportantMessage = false;
 		while (allowedMessages-- && !sawImportantMessage)
 		{
 
@@ -1719,7 +1719,7 @@ void WOLGameSetupMenuUpdate( WindowLayout * layout, void *userData)
 				break;
 			case PeerResponse::PEERRESPONSE_GAMESTART:
 				{
-					sawImportantMessage = TRUE;
+					sawImportantMessage = true;
 					GameSpyStagingRoom *myGame = TheGameSpyInfo->getCurrentStagingRoom();
 					if (!myGame || !myGame->isInGame())
 						break;
@@ -1731,10 +1731,10 @@ void WOLGameSetupMenuUpdate( WindowLayout * layout, void *userData)
 
 					// we've started, there's no going back
 					// i.e. disable the back button.
-					buttonBack->winEnable(FALSE);
+					buttonBack->winEnable(false);
 					GameWindow *buttonBuddy = TheWindowManager->winGetWindowFromId(nullptr, NAMEKEY("GameSpyGameOptionsMenu.wnd:ButtonCommunicator"));
 					if (buttonBuddy)
-						buttonBuddy->winEnable(FALSE);
+						buttonBuddy->winEnable(false);
 					GameSpyCloseOverlay(GSOVERLAY_BUDDY);
 
 					*TheGameSpyGame = *myGame;
@@ -1765,7 +1765,7 @@ void WOLGameSetupMenuUpdate( WindowLayout * layout, void *userData)
 					{
 						break;
 					}
-					sawImportantMessage = TRUE;
+					sawImportantMessage = true;
 					PlayerInfo p;
 					fillPlayerInfo(&resp, &p);
 					TheGameSpyInfo->updatePlayerInfo(p);
@@ -1790,7 +1790,7 @@ void WOLGameSetupMenuUpdate( WindowLayout * layout, void *userData)
 							// ditch him
 							PeerRequest req;
 							req.peerRequestType = PeerRequest::PEERREQUEST_UTMPLAYER;
-							req.UTM.isStagingRoom = TRUE;
+							req.UTM.isStagingRoom = true;
 							req.id = "KICK/";
 							req.nick = p.m_name.str();
 							req.options = "GameStarted";
@@ -1846,7 +1846,7 @@ void WOLGameSetupMenuUpdate( WindowLayout * layout, void *userData)
 								// ditch him
 								PeerRequest req;
 								req.peerRequestType = PeerRequest::PEERREQUEST_UTMPLAYER;
-								req.UTM.isStagingRoom = TRUE;
+								req.UTM.isStagingRoom = true;
 								req.id = "KICK/";
 								req.nick = p.m_name.str();
 								req.options = "GameFull";
@@ -1863,7 +1863,7 @@ void WOLGameSetupMenuUpdate( WindowLayout * layout, void *userData)
 
 			case PeerResponse::PEERRESPONSE_PLAYERLEFT:
 				{
-					sawImportantMessage = TRUE;
+					sawImportantMessage = true;
 					PlayerInfo p;
 					fillPlayerInfo(&resp, &p);
 					TheGameSpyInfo->playerLeftGroupRoom(resp.nick.c_str());
@@ -1920,7 +1920,7 @@ void WOLGameSetupMenuUpdate( WindowLayout * layout, void *userData)
 
 			case PeerResponse::PEERRESPONSE_DISCONNECT:
 				{
-					sawImportantMessage = TRUE;
+					sawImportantMessage = true;
 					UnicodeString title, body;
 					AsciiString disconMunkee;
 					disconMunkee.format("GUI:GSDisconReason%d", resp.discon.reason);
@@ -1935,7 +1935,7 @@ void WOLGameSetupMenuUpdate( WindowLayout * layout, void *userData)
 
 			case PeerResponse::PEERRESPONSE_ROOMUTM:
 				{
-					sawImportantMessage = TRUE;
+					sawImportantMessage = true;
 #if defined(RTS_DEBUG)
 					if (g_debugSlots)
 					{
@@ -2062,7 +2062,7 @@ void WOLGameSetupMenuUpdate( WindowLayout * layout, void *userData)
 									asciiName.translate(hostName);
 									PeerRequest req;
 									req.peerRequestType = PeerRequest::PEERREQUEST_UTMPLAYER;
-									req.UTM.isStagingRoom = TRUE;
+									req.UTM.isStagingRoom = true;
 									req.id = "MAP";
 									req.nick = asciiName.str();
 									req.options = (game->getSlot(newLocalSlotNum)->hasMap())?"1":"0";
@@ -2072,7 +2072,7 @@ void WOLGameSetupMenuUpdate( WindowLayout * layout, void *userData)
 										UnicodeString text;
 										UnicodeString mapDisplayName;
 										const MapMetaData *mapData = TheMapCache->findMap( game->getMap() );
-										Bool willTransfer = TRUE;
+										Bool willTransfer = true;
 										if (mapData)
 										{
 											mapDisplayName.format(L"%ls", mapData->m_displayName.str());
@@ -2092,8 +2092,8 @@ void WOLGameSetupMenuUpdate( WindowLayout * layout, void *userData)
 								}
 								if (!initialAcceptEnable)
 								{
-									buttonStart->winEnable( TRUE );
-									initialAcceptEnable = TRUE;
+									buttonStart->winEnable( true );
+									initialAcceptEnable = true;
 								}
 							}
 							else
@@ -2159,7 +2159,7 @@ void WOLGameSetupMenuUpdate( WindowLayout * layout, void *userData)
 
 			case PeerResponse::PEERRESPONSE_PLAYERUTM:
 				{
-					sawImportantMessage = TRUE;
+					sawImportantMessage = true;
 					if (strcmp(resp.command.c_str(), "STATS") == 0)
 					{
 						PSPlayerStats stats = TheGameSpyPSMessageQueue->parsePlayerKVPairs(resp.commandOptions.c_str());
@@ -2220,7 +2220,7 @@ void WOLGameSetupMenuUpdate( WindowLayout * layout, void *userData)
 									// tell the host the user doesn't have the map
 									UnicodeString mapDisplayName;
 									const MapMetaData *mapData = TheMapCache->findMap( game->getMap() );
-									Bool willTransfer = TRUE;
+									Bool willTransfer = true;
 									if (mapData)
 									{
 										mapDisplayName.format(L"%ls", mapData->m_displayName.str());
@@ -2261,7 +2261,7 @@ void WOLGameSetupMenuUpdate( WindowLayout * layout, void *userData)
 								{
 									if (val >= -1 && val < TheMultiplayerSettings->getNumColors() && val != slot->getColor() && slot->getPlayerTemplate() != PLAYERTEMPLATE_OBSERVER)
 									{
-										Bool colorAvailable = TRUE;
+										Bool colorAvailable = true;
 										if(val != -1 )
 										{
 											for(Int i=0; i <MAX_SLOTS; i++)
@@ -2269,7 +2269,7 @@ void WOLGameSetupMenuUpdate( WindowLayout * layout, void *userData)
 												GameSlot *checkSlot = game->getSlot(i);
 												if(val == checkSlot->getColor() && slot != checkSlot)
 												{
-													colorAvailable = FALSE;
+													colorAvailable = false;
 													break;
 												}
 											}
@@ -2316,7 +2316,7 @@ void WOLGameSetupMenuUpdate( WindowLayout * layout, void *userData)
 								{
 									if (val >= -1 && val < MAX_SLOTS && val != slot->getStartPos() && slot->getPlayerTemplate() != PLAYERTEMPLATE_OBSERVER)
 									{
-										Bool startPosAvailable = TRUE;
+										Bool startPosAvailable = true;
 										if(val != -1)
 										{
 											for(Int i=0; i <MAX_SLOTS; i++)
@@ -2324,7 +2324,7 @@ void WOLGameSetupMenuUpdate( WindowLayout * layout, void *userData)
 												GameSlot *checkSlot = game->getSlot(i);
 												if(val == checkSlot->getStartPos() && slot != checkSlot)
 												{
-													startPosAvailable = FALSE;
+													startPosAvailable = false;
 													break;
 												}
 											}
@@ -2480,7 +2480,7 @@ Bool handleGameSetupSlashCommands(UnicodeString uText)
 
 	if (message.getCharAt(0) != '/')
 	{
-		return FALSE; // not a slash command
+		return false; // not a slash command
 	}
 
 	AsciiString remainder = message.str() + 1;
@@ -2493,30 +2493,30 @@ Bool handleGameSetupSlashCommands(UnicodeString uText)
 		UnicodeString s;
 		s.format(L"Hosting qr2:%d thread:%d", getQR2HostingStatus(), isThreadHosting);
 		TheGameSpyInfo->addText(s, GameSpyColor[GSCOLOR_DEFAULT], nullptr);
-		return TRUE; // was a slash command
+		return true; // was a slash command
 	}
 	else if (token == "me" && uText.getLength()>4)
 	{
-		TheGameSpyInfo->sendChat(UnicodeString(uText.str()+4), TRUE, nullptr);
-		return TRUE; // was a slash command
+		TheGameSpyInfo->sendChat(UnicodeString(uText.str()+4), true, nullptr);
+		return true; // was a slash command
 	}
 #if defined(RTS_DEBUG)
 	else if (token == "slots")
 	{
 		g_debugSlots = !g_debugSlots;
 		TheGameSpyInfo->addText(L"Toggled SlotList debug", GameSpyColor[GSCOLOR_DEFAULT], nullptr);
-		return TRUE; // was a slash command
+		return true; // was a slash command
 	}
 	else if (token == "discon")
 	{
 		PeerRequest req;
 		req.peerRequestType = PeerRequest::PEERREQUEST_LOGOUT;
 		TheGameSpyPeerMessageQueue->addRequest( req );
-		return TRUE;
+		return true;
 	}
 #endif // defined(RTS_DEBUG)
 
-	return FALSE; // not a slash command
+	return false; // not a slash command
 }
 
 static Int getNextSelectablePlayer(Int start)
@@ -2582,7 +2582,7 @@ WindowMsgHandledType WOLGameSetupMenuSystem( GameWindow *window, UnsignedInt msg
 			{
 				// if we're givin the opportunity to take the keyboard focus we must say we want it
 				if( mData1 == TRUE )
-					*(Bool *)mData2 = TRUE;
+					*(Bool *)mData2 = true;
 
 				return MSG_HANDLED;
 			}
@@ -2630,7 +2630,7 @@ WindowMsgHandledType WOLGameSetupMenuSystem( GameWindow *window, UnsignedInt msg
 							  {
 								  PeerRequest req;
 								  req.peerRequestType = PeerRequest::PEERREQUEST_UTMPLAYER;
-								  req.UTM.isStagingRoom = TRUE;
+								  req.UTM.isStagingRoom = true;
 								  AsciiString aName;
 								  aName.translate(myGame->getSlot(i)->getName());
 								  req.nick = aName.str();
@@ -2705,13 +2705,13 @@ WindowMsgHandledType WOLGameSetupMenuSystem( GameWindow *window, UnsignedInt msg
 					txtInput.trim();
 					// Echo the user's input to the chat window
 					if (!txtInput.isEmpty())
-						TheGameSpyInfo->sendChat(txtInput, FALSE, nullptr); // 'emote' button is now carriage-return
+						TheGameSpyInfo->sendChat(txtInput, false, nullptr); // 'emote' button is now carriage-return
 				}
 				else if ( controlID == buttonSelectMapID )
 				{
 					WOLMapSelectLayout = TheWindowManager->winCreateLayout( "Menus/WOLMapSelectMenu.wnd" );
 					WOLMapSelectLayout->runInit();
-					WOLMapSelectLayout->hide( FALSE );
+					WOLMapSelectLayout->hide( false );
 					WOLMapSelectLayout->bringForward();
 				}
 				else if ( controlID == buttonStartID )
@@ -2734,7 +2734,7 @@ WindowMsgHandledType WOLGameSetupMenuSystem( GameWindow *window, UnsignedInt msg
 						asciiName.translate(hostName);
 						PeerRequest req;
 						req.peerRequestType = PeerRequest::PEERREQUEST_UTMPLAYER;
-						req.UTM.isStagingRoom = TRUE;
+						req.UTM.isStagingRoom = true;
 						req.id = "accept";
 						req.nick = asciiName.str();
 						req.options = "true";

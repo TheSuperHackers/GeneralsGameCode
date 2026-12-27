@@ -67,7 +67,7 @@ int ReplaySimulation::simulateReplaysInThisProcess(const std::vector<AsciiString
 				numErrors++;
 			if (!s_isRunning)
 				break;
-			TheGameEngine->setQuitting(FALSE);
+			TheGameEngine->setQuitting(false);
 		}
 		s_isRunning = false;
 		s_replayIndex = 0;
@@ -252,7 +252,7 @@ std::vector<AsciiString> ReplaySimulation::resolveFilenameWildcards(const std::v
 			}
 
 			FilenameList files;
-			TheLocalFileSystem->getFileListInDirectory(dir2.str(), dir1.str(), wildcard, files, FALSE);
+			TheLocalFileSystem->getFileListInDirectory(dir2.str(), dir1.str(), wildcard, files, false);
 			for (FilenameList::iterator it = files.begin(); it != files.end(); ++it)
 			{
 				AsciiString file;

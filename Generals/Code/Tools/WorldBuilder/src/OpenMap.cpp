@@ -64,12 +64,12 @@ END_MESSAGE_MAP()
 
 void OpenMap::OnSystemMaps()
 {
-	populateMapListbox( TRUE );
+	populateMapListbox( true );
 }
 
 void OpenMap::OnUserMaps()
 {
-	populateMapListbox( FALSE );
+	populateMapListbox( false );
 }
 
 void OpenMap::OnBrowse()

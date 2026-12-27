@@ -183,7 +183,7 @@ Int APIENTRY WinMain(HINSTANCE hInstance,
 	MSG msg;
 	Int returnValue;
 	HACCEL hAccelTable;
-	Bool quit = FALSE;
+	Bool quit = false;
 
 	// initialize the memory manager early
 	initMemoryManager();
@@ -218,7 +218,7 @@ Int APIENTRY WinMain(HINSTANCE hInstance,
 	// see if we have any messages to process, a nullptr window handle tells the
 	// OS to look at the main window associated with the calling thread, us!
 	//
-	while( quit == FALSE )
+	while( quit == false )
 	{
 
 		// is there is message ready for us?
@@ -234,7 +234,7 @@ Int APIENTRY WinMain(HINSTANCE hInstance,
 
 				// check for quitting
 				if( returnValue == 0 )
-					quit = TRUE;
+					quit = true;
 
 				// translate accelerator messages
 				if( !TranslateAccelerator( msg.hwnd, hAccelTable, &msg ) )
