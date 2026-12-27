@@ -997,13 +997,20 @@ Bool PathfindCell::waterGround(const PathfindCell& targetCell, const PathfindCel
 {
 	CellType targetType = targetCell.getType();
 	CellType srcType = sourceCell.getType();
-	if ((targetType == CELL_CLEAR &&
-	     (srcType & CELL_WATER)))
+
+#if RETAIL_COMPATIBLE_PATHFINDING
+	if (targetType == CELL_CLEAR && (srcType & CELL_WATER))
+#else
+	if (targetType == CELL_CLEAR && srcType == CELL_WATER))
+#endif
 	{
 		return true;
 	}
-	if ((srcType == CELL_CLEAR &&
-	     (targetType & CELL_WATER)))
+#if RETAIL_COMPATIBLE_PATHFINDING
+	if (srcType == CELL_CLEAR && (targetType & CELL_WATER))
+#else
+	if (srcType == CELL_CLEAR && targetType == CELL_WATER))
+#endif
 	{
 		return true;
 	}
