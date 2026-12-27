@@ -1048,11 +1048,12 @@ Bool PathfindCell::terrain(const PathfindCell& targetCell, const PathfindCell& s
 	{
 		srcType = CELL_CLEAR;
 	}
-	if (targetType == srcType)
-	{
-		return true;
-	}
-	return false;
+
+#if RTS_GENERALS && RETAIL_COMPATIBLE_PATHFINDING
+	return targetType == srcType;
+#else
+	return targetType == CELL_CLEAR && srcType == CELL_CLEAR;
+#endif
 }
 
 Bool PathfindCell::crusherGround(const PathfindCell& targetCell, const PathfindCell& sourceCell)
