@@ -1003,6 +1003,14 @@ void WaterTracksRenderSystem::saveTracks()
 	}
 }
 
+// Must match the 20-byte wave record in the .wak file, with the fields in this order.
+struct WaveRecord
+{
+	Vector2 start;
+	Vector2 end;
+	waveType type;
+};
+
 void WaterTracksRenderSystem::loadTracks()
 {
 
@@ -1022,8 +1030,7 @@ void WaterTracksRenderSystem::loadTracks()
 	WaterTracksObj *umod;
 	Int trackCount=0;
 	Int flipU=0;
-	Vector2 startPos,endPos;
-	waveType wtype;
+	WaveRecord wave;
 
 	if (file)
 	{
@@ -1032,30 +1039,32 @@ void WaterTracksRenderSystem::loadTracks()
 		file->seek(0, File::START);
 		for (Int i=0; i<trackCount; i++)
 		{
-		tryagain:
-			file->read(&startPos,sizeof(startPos));
-			file->read(&endPos,sizeof(endPos));
-			file->read(&wtype,sizeof(wtype));
-			//Check if this track already exists.
-			if (findTrack(startPos,endPos,wtype))
-			{	i++;
-				goto tryagain;
-			}
+			// TheSuperHackers @bugfix 27/12/2026 Stop at the end of the file and skip unknown wave types.
+			// The wave count and the wave types come from the file and can be wrong if the file is damaged.
+			if (file->read(&wave,sizeof(wave)) != (Int)sizeof(wave))
+				break;
 
-			umod=bindTrack(wtype);
+			if (wave.type < WaveTypeFirst || wave.type >= WaveTypeMax)
+				continue;
+
+			//Check if this track already exists.
+			if (findTrack(wave.start,wave.end,wave.type))
+				continue;
+
+			umod=bindTrack(wave.type);
 			if (umod)
 			{
 				//umod->init(1.5f*MAP_XY_FACTOR,Vector2(0,0),Vector2(1,1),"wave256.tga");
 				flipU ^= 1;	//toggle flip state
-				umod->init(waveTypeInfo[wtype].m_finalHeight,waveTypeInfo[wtype].m_finalWidth,startPos,endPos,waveTypeInfo[wtype].m_textureName,0);
+				umod->init(waveTypeInfo[wave.type].m_finalHeight,waveTypeInfo[wave.type].m_finalWidth,wave.start,wave.end,waveTypeInfo[wave.type].m_textureName,0);
 				umod->m_flipU=flipU;
 
-				if (waveTypeInfo[wtype].m_secondWaveTimeOffset)	//check if we need a second wave to follow
+				if (waveTypeInfo[wave.type].m_secondWaveTimeOffset)	//check if we need a second wave to follow
 				{
-					umod=bindTrack(wtype);
+					umod=bindTrack(wave.type);
 					if (umod)
 					{
-						umod->init(waveTypeInfo[wtype].m_finalHeight,waveTypeInfo[wtype].m_finalWidth,startPos,endPos,waveTypeInfo[wtype].m_textureName,waveTypeInfo[wtype].m_secondWaveTimeOffset);
+						umod->init(waveTypeInfo[wave.type].m_finalHeight,waveTypeInfo[wave.type].m_finalWidth,wave.start,wave.end,waveTypeInfo[wave.type].m_textureName,waveTypeInfo[wave.type].m_secondWaveTimeOffset);
 						umod->m_flipU = !flipU;
 					}
 				}
