@@ -103,15 +103,15 @@ UpdateSleepTime FloatUpdate::update()
 
 		// get the height of the water here
 		Real waterZ;
-		TheTerrainLogic->isUnderwater( pos->x, pos->y, &waterZ );
-
-		// snap to the water surface
-		Coord3D newPos;
-		newPos.x = pos->x;
-		newPos.y = pos->y;
-		newPos.z = waterZ;
-		getObject()->setPosition( &newPos );
-
+		if (TheTerrainLogic->isUnderwater(pos->x, pos->y, &waterZ))
+		{
+			// snap to the water surface
+			Coord3D newPos;
+			newPos.x = pos->x;
+			newPos.y = pos->y;
+			newPos.z = waterZ;
+			getObject()->setPosition(&newPos);
+		}
 	}
 
 	Drawable *draw = getObject()->getDrawable();
