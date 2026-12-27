@@ -307,7 +307,6 @@ Int WaterTracksObj::render(DX8VertexBufferClass	*vertexBuffer, Int batchStart)
 	VertexFormatXYZDUV1 *vb;
 	Vector2	waveTailOrigin,waveFrontOrigin;
 	Real	ooWaveDirLen=1.0f/m_waveDir.Length();	//one over length
-	Real	waterHeight;
 	Real	waveAlpha;
 	Real	widthFrac;
 	Real	heightFrac;
@@ -436,6 +435,7 @@ Int WaterTracksObj::render(DX8VertexBufferClass	*vertexBuffer, Int batchStart)
 
 	//First insert tail of wave:
 	Vector2 testPoint(waveTailOrigin);
+	Real waterHeight = 0.0f;
 	TheTerrainLogic->isUnderwater(testPoint.X,testPoint.Y,&waterHeight);
 	vb->x=	testPoint.X;
 	vb->y=	testPoint.Y;
