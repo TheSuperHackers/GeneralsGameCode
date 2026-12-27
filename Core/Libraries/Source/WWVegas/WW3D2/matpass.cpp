@@ -35,7 +35,6 @@
  * 06/27/02 KM Changes to max texture stage caps															*
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
-
 #include "matpass.h"
 #include "vertmaterial.h"
 #include "shader.h"
@@ -44,80 +43,76 @@
 #include "dx8wrapper.h"
 #include "Renderer.h"
 
-
 bool MaterialPassClass::EnablePerPolygonCulling = true;
 
-
-MaterialPassClass::MaterialPassClass() :
-	Shader(0),
-	Material(nullptr),
-	CullVolume(nullptr),
-	EnableOnTranslucentMeshes(true)
+MaterialPassClass::MaterialPassClass()
+	: Shader(0)
+	, Material(nullptr)
+	, CullVolume(nullptr)
+	, EnableOnTranslucentMeshes(true)
 {
-	for (int i=0; i<MAX_TEX_STAGES; i++) {
+	for (int i = 0; i < MAX_TEX_STAGES; i++)
+	{
 		Texture[i] = nullptr;
 	}
 }
 
 MaterialPassClass::~MaterialPassClass()
 {
-	for (int i=0; i<MAX_TEX_STAGES; i++) {
+	for (int i = 0; i < MAX_TEX_STAGES; i++)
+	{
 		REF_PTR_RELEASE(Texture[i]);
 	}
 	REF_PTR_RELEASE(Material);
 }
-
 
 // Plug our material settings into D3D.
 void MaterialPassClass::Install_Materials() const
 {
 	Renderer::Set_Material(Peek_Material());
 	Renderer::Set_Shader(Peek_Shader());
-	for (int i=0;i<Renderer::Get_Max_Textures_Per_Pass();++i)
+	for (int i = 0; i < Renderer::Get_Max_Textures_Per_Pass(); ++i)
 	{
-		Renderer::Set_Texture(i,Peek_Texture(i));
+		Renderer::Set_Texture(i, Peek_Texture(i));
 	}
 }
 
-
 // The texture can be nullptr.
-void MaterialPassClass::Set_Texture(TextureClass * tex,int stage)
+void MaterialPassClass::Set_Texture(TextureClass* tex, int stage)
 {
 	WWASSERT(stage >= 0);
 	WWASSERT(stage < MAX_TEX_STAGES);
 
-	REF_PTR_SET(Texture[stage],tex);
+	REF_PTR_SET(Texture[stage], tex);
 }
-
 
 void MaterialPassClass::Set_Shader(ShaderClass shader)
 {
 	Shader = shader;
-	Shader.Enable_Fog ("MaterialPassClass");
+	Shader.Enable_Fog("MaterialPassClass");
 }
 
-
-void MaterialPassClass::Set_Material(VertexMaterialClass * mat)
+void MaterialPassClass::Set_Material(VertexMaterialClass* mat)
 {
-	REF_PTR_SET(Material,mat);
+	REF_PTR_SET(Material, mat);
 }
 
-
-TextureClass * MaterialPassClass::Get_Texture(int stage) const
+TextureClass* MaterialPassClass::Get_Texture(int stage) const
 {
 	WWASSERT(stage >= 0);
 	WWASSERT(stage < MAX_TEX_STAGES);
 
-	if (Texture[stage]) {
+	if (Texture[stage])
+	{
 		Texture[stage]->Add_Ref();
 	}
 	return Texture[stage];
 }
 
-
-VertexMaterialClass * MaterialPassClass::Get_Material() const
+VertexMaterialClass* MaterialPassClass::Get_Material() const
 {
-	if (Material) {
+	if (Material)
+	{
 		Material->Add_Ref();
 	}
 	return Material;

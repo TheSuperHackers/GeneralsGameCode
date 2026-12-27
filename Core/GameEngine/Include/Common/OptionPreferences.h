@@ -104,7 +104,7 @@ public:
 	Int getIdealStaticGameDetail();
 	Real getGammaValue();
 	Int getTextureReduction();
-	void getResolution(Int *xres, Int *yres);
+	void getResolution(Int* xres, Int* yres);
 	Bool get3DShadowsEnabled();
 	Bool get2DShadowsEnabled();
 	Bool getCloudShadowsEnabled();

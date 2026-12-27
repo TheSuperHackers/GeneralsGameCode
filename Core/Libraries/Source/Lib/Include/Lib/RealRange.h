@@ -27,7 +27,7 @@
 // real-valued range defined by low and high values
 struct RealRange
 {
-	Real lo, hi;							// low and high values of the range
+	Real lo, hi;    // low and high values of the range
 
 	void zero()
 	{
@@ -42,9 +42,9 @@ struct RealRange
 
 	// combine the given range with us such that we now encompass
 	// both ranges
-	void combine( RealRange &other )
+	void combine(RealRange& other)
 	{
-		lo = std::min( other.lo, lo );
-		hi = std::max( other.hi, hi );
+		lo = std::min(other.lo, lo);
+		hi = std::max(other.hi, hi);
 	}
 };

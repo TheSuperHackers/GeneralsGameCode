@@ -36,7 +36,7 @@
 class AudioManager;
 class GameLogic;
 class GameClient;
-class MessageStream;															///< @todo Create a MessageStreamInterface abstract class
+class MessageStream;    ///< @todo Create a MessageStreamInterface abstract class
 class FileSystem;
 class Keyboard;
 class LocalFileSystem;
@@ -53,72 +53,70 @@ class ParticleSystemManager;
 class GameEngine : public SubsystemInterface
 {
 public:
-
 	GameEngine();
 	virtual ~GameEngine() override;
 
-	virtual void init() override;								///< Init engine by creating client and logic
-	virtual void reset() override;								///< reset system to starting state
-	virtual void update() override;							///< per frame update
+	virtual void init() override;    ///< Init engine by creating client and logic
+	virtual void reset() override;    ///< reset system to starting state
+	virtual void update() override;    ///< per frame update
 
-	virtual void execute();											/**< The "main loop" of the game engine.
-																								 It will not return until the game exits. */
+	virtual void execute(); /**< The "main loop" of the game engine.
+	                           It will not return until the game exits. */
 
-	static Bool isTimeFrozen(); ///< Returns true if a script has frozen time.
-	static Bool isGameHalted(); ///< Returns true if the game is paused or the network is stalling.
+	static Bool isTimeFrozen();    ///< Returns true if a script has frozen time.
+	static Bool isGameHalted();    ///< Returns true if the game is paused or the network is stalling.
 
-	virtual void setQuitting( Bool quitting );				///< set quitting status
-	virtual Bool getQuitting();						///< is app getting ready to quit.
+	virtual void setQuitting(Bool quitting);    ///< set quitting status
+	virtual Bool getQuitting();    ///< is app getting ready to quit.
 
 	Int getExitCode() const { return m_exitCode; }
 	void setExitCode(Int exitCode) { m_exitCode = exitCode; }
 
 	virtual Bool isMultiplayerSession();
-	virtual void serviceWindowsOS() {};		///< service the native OS
-	virtual void setBusyState(Bool busyDisplay, Bool busySystem) {}	///< tell the OS to keep the display and/or system awake
+	virtual void serviceWindowsOS() {};    ///< service the native OS
+	virtual void setBusyState(Bool busyDisplay, Bool busySystem) {}    ///< tell the OS to keep the display and/or system awake
 	// Display a warning box to the user with the specified localized prompt, message, and
 	// buttons. (Feel free to add buttons as appropriate to the OSDisplayButtonType enum).
 	// This function will return the button pressed to close the dialog.
 	virtual OSDisplayButtonType displayWarningBox(AsciiString p, AsciiString m, UnsignedInt buttonFlags, UnsignedInt otherFlags) { return OSDBT_ERROR; }
-	virtual Bool isActive() {return m_isActive;}	///< returns whether app has OS focus.
+	virtual Bool isActive() { return m_isActive; }    ///< returns whether app has OS focus.
 	virtual void setIsActive(Bool isActive) { m_isActive = isActive; };
 
 protected:
-
 	virtual void resetSubsystems();
 
 	Bool canUpdateGameLogic(UnsignedInt logicTimeQueryFlags);
 	Bool canUpdateNetworkGameLogic();
 	Bool canUpdateRegularGameLogic(UnsignedInt logicTimeQueryFlags);
 
-	virtual FileSystem *createFileSystem();								///< Factory for FileSystem classes
-	virtual LocalFileSystem *createLocalFileSystem() = 0;	///< Factory for LocalFileSystem classes
-	virtual ArchiveFileSystem *createArchiveFileSystem() = 0;	///< Factory for ArchiveFileSystem classes
-	virtual GameLogic *createGameLogic() = 0;							///< Factory for GameLogic classes.
-	virtual GameClient *createGameClient() = 0;						///< Factory for GameClient classes.
-	virtual MessageStream *createMessageStream();					///< Factory for the message stream
-	virtual ModuleFactory *createModuleFactory() = 0;			///< Factory for modules
-	virtual ThingFactory *createThingFactory() = 0;				///< Factory for the thing factory
-	virtual FunctionLexicon *createFunctionLexicon() = 0;	///< Factory for Function Lexicon
-	virtual Radar *createRadar(Bool dummy) = 0;						///< Factory for radar
+	virtual FileSystem* createFileSystem();    ///< Factory for FileSystem classes
+	virtual LocalFileSystem* createLocalFileSystem() = 0;    ///< Factory for LocalFileSystem classes
+	virtual ArchiveFileSystem* createArchiveFileSystem() = 0;    ///< Factory for ArchiveFileSystem classes
+	virtual GameLogic* createGameLogic() = 0;    ///< Factory for GameLogic classes.
+	virtual GameClient* createGameClient() = 0;    ///< Factory for GameClient classes.
+	virtual MessageStream* createMessageStream();    ///< Factory for the message stream
+	virtual ModuleFactory* createModuleFactory() = 0;    ///< Factory for modules
+	virtual ThingFactory* createThingFactory() = 0;    ///< Factory for the thing factory
+	virtual FunctionLexicon* createFunctionLexicon() = 0;    ///< Factory for Function Lexicon
+	virtual Radar* createRadar(Bool dummy) = 0;    ///< Factory for radar
 	virtual ParticleSystemManager* createParticleSystemManager(Bool dummy) = 0;
-	virtual AudioManager *createAudioManager(Bool dummy) = 0;				///< Factory for Audio Manager
+	virtual AudioManager* createAudioManager(Bool dummy) = 0;    ///< Factory for Audio Manager
 
-	Real m_logicTimeAccumulator; ///< Frame time accumulated towards submitting a new logic frame
+	Real m_logicTimeAccumulator;    ///< Frame time accumulated towards submitting a new logic frame
 
-	Int m_exitCode; ///< process exit status after engine shutdown
-	Bool m_quitting; ///< true when we need to quit the game
-	Bool m_isActive; ///< app has OS focus.
+	Int m_exitCode;    ///< process exit status after engine shutdown
+	Bool m_quitting;    ///< true when we need to quit the game
+	Bool m_isActive;    ///< app has OS focus.
 };
 
-inline void GameEngine::setQuitting( Bool quitting ) { m_quitting = quitting; }
+inline void GameEngine::setQuitting(Bool quitting) { m_quitting = quitting; }
 inline Bool GameEngine::getQuitting() { return m_quitting; }
 
 // the game engine singleton
-extern GameEngine *TheGameEngine;
+extern GameEngine* TheGameEngine;
 
 /// This function creates a new game engine instance, and is device specific
-extern GameEngine *CreateGameEngine();
+extern GameEngine* CreateGameEngine();
 
 /// The entry point for the game system
 extern Int GameMain();

@@ -43,10 +43,9 @@ enum RequestType CPP_11(: Int)
 
 struct AudioRequest : public MemoryPoolObject
 {
-	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE( AudioRequest, "AudioRequest" )
+	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE(AudioRequest, "AudioRequest")
 
 public:
-
 	AudioRequest()
 		: m_request(AR_Play)
 		, m_pendingEvent(nullptr)
@@ -59,5 +58,5 @@ public:
 	RefCountPtr<DynamicAudioEventRTS> m_pendingEvent;
 	AudioHandle m_handleToInteractOn;
 	Bool m_requiresCheckForSample;
-	Bool m_requestStop; // Let the audio play and finish but stop looping if it is looping
+	Bool m_requestStop;    // Let the audio play and finish but stop looping if it is looping
 };

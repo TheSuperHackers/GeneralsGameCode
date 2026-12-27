@@ -42,57 +42,55 @@
 #include "scene.h"
 #include "statistics.h"
 
-
-
-LightClass::LightClass(LightType type) :
-	Type(type),
-	Flags(0),
-	CastShadows(false),
-	Intensity(1.0f),
-	Ambient(1,1,1),
-	Diffuse(1,1,1),
-	Specular(1,1,1),
-	NearAttenStart(0.0f),
-	NearAttenEnd(0.0f),
-	FarAttenStart(50.0f),
-	FarAttenEnd(100.0f),
-	SpotAngle(DEG_TO_RADF(45.0f)),
-	SpotAngleCos(0.707f),
-	SpotExponent(1.0f),
-	SpotDirection(0,0,1)//,
-	//Donut (false)
+LightClass::LightClass(LightType type)
+	: Type(type)
+	, Flags(0)
+	, CastShadows(false)
+	, Intensity(1.0f)
+	, Ambient(1, 1, 1)
+	, Diffuse(1, 1, 1)
+	, Specular(1, 1, 1)
+	, NearAttenStart(0.0f)
+	, NearAttenEnd(0.0f)
+	, FarAttenStart(50.0f)
+	, FarAttenEnd(100.0f)
+	, SpotAngle(DEG_TO_RADF(45.0f))
+	, SpotAngleCos(0.707f)
+	, SpotExponent(1.0f)
+	, SpotDirection(0, 0, 1)    //,
+// Donut (false)
 
 {
-	if (type == DIRECTIONAL) {
-		Set_Force_Visible(true);	// The light has no position so culling cant work.
+	if (type == DIRECTIONAL)
+	{
+		Set_Force_Visible(true);    // The light has no position so culling cant work.
 	}
 }
 
-
-LightClass::LightClass(const LightClass & src) :
-	Type(src.Type),
-	Flags(src.Flags),
-	CastShadows(src.CastShadows),
-	Intensity(src.Intensity),
-	Ambient(src.Ambient),
-	Diffuse(src.Diffuse),
-	Specular(src.Specular),
-	NearAttenStart(src.NearAttenStart),
-	NearAttenEnd(src.NearAttenEnd),
-	FarAttenStart(src.FarAttenStart),
-	FarAttenEnd(src.FarAttenEnd),
-	SpotAngle(src.SpotAngle),
-	SpotAngleCos(src.SpotAngleCos),
-	SpotExponent(src.SpotExponent),
-	SpotDirection(src.SpotDirection)
+LightClass::LightClass(const LightClass& src)
+	: Type(src.Type)
+	, Flags(src.Flags)
+	, CastShadows(src.CastShadows)
+	, Intensity(src.Intensity)
+	, Ambient(src.Ambient)
+	, Diffuse(src.Diffuse)
+	, Specular(src.Specular)
+	, NearAttenStart(src.NearAttenStart)
+	, NearAttenEnd(src.NearAttenEnd)
+	, FarAttenStart(src.FarAttenStart)
+	, FarAttenEnd(src.FarAttenEnd)
+	, SpotAngle(src.SpotAngle)
+	, SpotAngleCos(src.SpotAngleCos)
+	, SpotExponent(src.SpotExponent)
+	, SpotDirection(src.SpotDirection)
 {
 }
 
-
-LightClass & LightClass::operator = (const LightClass & that)
+LightClass& LightClass::operator=(const LightClass& that)
 {
-	if (this != &that) {
-		RenderObjClass::operator = (that);
+	if (this != &that)
+	{
+		RenderObjClass::operator=(that);
 
 		Type = that.Type;
 		Flags = that.Flags;
@@ -110,63 +108,55 @@ LightClass & LightClass::operator = (const LightClass & that)
 		SpotExponent = that.SpotExponent;
 		SpotDirection = that.SpotDirection;
 	}
-	return * this;
+	return *this;
 }
-
 
 LightClass::~LightClass()
 {
 }
 
-
-RenderObjClass * LightClass::Clone() const
+RenderObjClass* LightClass::Clone() const
 {
 	return W3DNEW LightClass(*this);
 }
 
-
 // Lights add themselves to the VP list when added.
-void LightClass::Notify_Added(SceneClass * scene)
+void LightClass::Notify_Added(SceneClass* scene)
 {
 	RenderObjClass::Notify_Added(scene);
-	scene->Register(this,SceneClass::LIGHT);
+	scene->Register(this, SceneClass::LIGHT);
 }
 
-
 // Lights remove themselves from the VP list when removed.
-void LightClass::Notify_Removed(SceneClass * scene)
+void LightClass::Notify_Removed(SceneClass* scene)
 {
-	scene->Unregister(this,SceneClass::LIGHT);
+	scene->Unregister(this, SceneClass::LIGHT);
 	RenderObjClass::Notify_Removed(scene);
 }
 
-
-
-void LightClass::Get_Obj_Space_Bounding_Sphere(SphereClass & sphere) const
+void LightClass::Get_Obj_Space_Bounding_Sphere(SphereClass& sphere) const
 {
-	sphere.Center.Set(0,0,0);
+	sphere.Center.Set(0, 0, 0);
 	sphere.Radius = Get_Attenuation_Range();
 }
 
-
-void LightClass::Get_Obj_Space_Bounding_Box(AABoxClass & box) const
+void LightClass::Get_Obj_Space_Bounding_Box(AABoxClass& box) const
 {
 	float r = Get_Attenuation_Range();
-	box.Center.Set(0,0,0);
-	box.Extent.Set(r,r,r);
+	box.Center.Set(0, 0, 0);
+	box.Extent.Set(r, r, r);
 }
 
-
-WW3DErrorType LightClass::Load_W3D(ChunkLoadClass & cload)
+WW3DErrorType LightClass::Load_W3D(ChunkLoadClass& cload)
 {
 	W3dLightStruct lightinfo;
 
 	cload.Open_Chunk();
 	WWASSERT(cload.Cur_Chunk_ID() == W3D_CHUNK_LIGHT_INFO);
-	cload.Read(&lightinfo,sizeof(lightinfo));
+	cload.Read(&lightinfo, sizeof(lightinfo));
 	cload.Close_Chunk();
 
-	switch(lightinfo.Attributes & W3D_LIGHT_ATTRIBUTE_TYPE_MASK)
+	switch (lightinfo.Attributes & W3D_LIGHT_ATTRIBUTE_TYPE_MASK)
 	{
 	case W3D_LIGHT_ATTRIBUTE_POINT:
 		Type = POINT;
@@ -183,38 +173,39 @@ WW3DErrorType LightClass::Load_W3D(ChunkLoadClass & cload)
 	Set_Intensity(lightinfo.Intensity);
 
 	Vector3 color;
-	W3dUtilityClass::Convert_Color(lightinfo.Ambient,&color);
+	W3dUtilityClass::Convert_Color(lightinfo.Ambient, &color);
 	Set_Ambient(color);
-	W3dUtilityClass::Convert_Color(lightinfo.Diffuse,&color);
+	W3dUtilityClass::Convert_Color(lightinfo.Diffuse, &color);
 	Set_Diffuse(color);
-	W3dUtilityClass::Convert_Color(lightinfo.Specular,&color);
+	W3dUtilityClass::Convert_Color(lightinfo.Specular, &color);
 	Set_Specular(color);
 
-	W3dSpotLightStruct				spotinfo;
-	W3dLightAttenuationStruct		atteninfo;
-	Vector3								vec;
+	W3dSpotLightStruct spotinfo;
+	W3dLightAttenuationStruct atteninfo;
+	Vector3 vec;
 
-	while (cload.Open_Chunk()) {
-		switch(cload.Cur_Chunk_ID())
+	while (cload.Open_Chunk())
+	{
+		switch (cload.Cur_Chunk_ID())
 		{
 		case W3D_CHUNK_SPOT_LIGHT_INFO:
-			cload.Read(&spotinfo,sizeof(spotinfo));
+			cload.Read(&spotinfo, sizeof(spotinfo));
 			Set_Spot_Angle(spotinfo.SpotAngle);
 			Set_Spot_Exponent(spotinfo.SpotExponent);
-			W3dUtilityClass::Convert_Vector(spotinfo.SpotDirection,&vec);
+			W3dUtilityClass::Convert_Vector(spotinfo.SpotDirection, &vec);
 			Set_Spot_Direction(vec);
 			break;
 
 		case W3D_CHUNK_NEAR_ATTENUATION:
-			cload.Read(&atteninfo,sizeof(atteninfo));
-			Set_Flag(NEAR_ATTENUATION,true);
-			Set_Near_Attenuation_Range(atteninfo.Start,atteninfo.End);
+			cload.Read(&atteninfo, sizeof(atteninfo));
+			Set_Flag(NEAR_ATTENUATION, true);
+			Set_Near_Attenuation_Range(atteninfo.Start, atteninfo.End);
 			break;
 
 		case W3D_CHUNK_FAR_ATTENUATION:
-			cload.Read(&atteninfo,sizeof(atteninfo));
-			Set_Flag(FAR_ATTENUATION,true);
-			Set_Far_Attenuation_Range(atteninfo.Start,atteninfo.End);
+			cload.Read(&atteninfo, sizeof(atteninfo));
+			Set_Flag(FAR_ATTENUATION, true);
+			Set_Far_Attenuation_Range(atteninfo.Start, atteninfo.End);
 			break;
 		}
 		cload.Close_Chunk();
@@ -223,15 +214,14 @@ WW3DErrorType LightClass::Load_W3D(ChunkLoadClass & cload)
 	return WW3D_ERROR_OK;
 }
 
-
-WW3DErrorType LightClass::Save_W3D(ChunkSaveClass & csave)
+WW3DErrorType LightClass::Save_W3D(ChunkSaveClass& csave)
 {
 	csave.Begin_Chunk(W3D_CHUNK_LIGHT);
 
 	csave.Begin_Chunk(W3D_CHUNK_LIGHT_INFO);
 
 	W3dLightStruct lightinfo;
-	memset(&lightinfo,0,sizeof(lightinfo));
+	memset(&lightinfo, 0, sizeof(lightinfo));
 
 	switch (Type)
 	{
@@ -246,64 +236,68 @@ WW3DErrorType LightClass::Save_W3D(ChunkSaveClass & csave)
 		break;
 	}
 
-	if (Are_Shadows_Enabled()) {
+	if (Are_Shadows_Enabled())
+	{
 		lightinfo.Attributes |= W3D_LIGHT_ATTRIBUTE_CAST_SHADOWS;
 	}
 
 	Vector3 color;
 	Get_Ambient(&color);
-	W3dUtilityClass::Convert_Color(color,(&lightinfo.Ambient));
+	W3dUtilityClass::Convert_Color(color, (&lightinfo.Ambient));
 	Get_Diffuse(&color);
-	W3dUtilityClass::Convert_Color(color,(&lightinfo.Diffuse));
+	W3dUtilityClass::Convert_Color(color, (&lightinfo.Diffuse));
 	Get_Specular(&color);
-	W3dUtilityClass::Convert_Color(color,(&lightinfo.Specular));
+	W3dUtilityClass::Convert_Color(color, (&lightinfo.Specular));
 
 	lightinfo.Intensity = Get_Intensity();
 
-	csave.Write(&lightinfo,sizeof(lightinfo));
+	csave.Write(&lightinfo, sizeof(lightinfo));
 	csave.End_Chunk();
 
-	if (Type == SPOT) {
+	if (Type == SPOT)
+	{
 		csave.Begin_Chunk(W3D_CHUNK_SPOT_LIGHT_INFO);
 
 		W3dSpotLightStruct spotinfo;
-		memset(&spotinfo,0,sizeof(spotinfo));
+		memset(&spotinfo, 0, sizeof(spotinfo));
 		spotinfo.SpotAngle = SpotAngle;
 		spotinfo.SpotExponent = SpotExponent;
 		spotinfo.SpotDirection.X = SpotDirection.X;
 		spotinfo.SpotDirection.Y = SpotDirection.Y;
 		spotinfo.SpotDirection.Z = SpotDirection.Z;
-		csave.Write(&spotinfo,sizeof(spotinfo));
+		csave.Write(&spotinfo, sizeof(spotinfo));
 
 		csave.End_Chunk();
 	}
 
-	if (Get_Flag(NEAR_ATTENUATION)) {
+	if (Get_Flag(NEAR_ATTENUATION))
+	{
 		csave.Begin_Chunk(W3D_CHUNK_NEAR_ATTENUATION);
 
-		double start,end;
-		Get_Near_Attenuation_Range(start,end);
+		double start, end;
+		Get_Near_Attenuation_Range(start, end);
 
 		W3dLightAttenuationStruct atten;
-		memset(&atten,0,sizeof(atten));
+		memset(&atten, 0, sizeof(atten));
 		atten.Start = start;
 		atten.End = end;
-		csave.Write(&atten,sizeof(atten));
+		csave.Write(&atten, sizeof(atten));
 
 		csave.End_Chunk();
 	}
 
-	if (Get_Flag(FAR_ATTENUATION)) {
+	if (Get_Flag(FAR_ATTENUATION))
+	{
 		csave.Begin_Chunk(W3D_CHUNK_FAR_ATTENUATION);
 
-		double start,end;
-		Get_Far_Attenuation_Range(start,end);
+		double start, end;
+		Get_Far_Attenuation_Range(start, end);
 
 		W3dLightAttenuationStruct atten;
-		memset(&atten,0,sizeof(atten));
+		memset(&atten, 0, sizeof(atten));
 		atten.Start = start;
 		atten.End = end;
-		csave.Write(&atten,sizeof(atten));
+		csave.Write(&atten, sizeof(atten));
 
 		csave.End_Chunk();
 	}
@@ -312,4 +306,3 @@ WW3DErrorType LightClass::Save_W3D(ChunkSaveClass & csave)
 
 	return WW3D_ERROR_OK;
 }
-

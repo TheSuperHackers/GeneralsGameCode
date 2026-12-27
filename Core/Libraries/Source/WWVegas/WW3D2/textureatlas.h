@@ -50,12 +50,12 @@ class TextureAtlasClass
 {
 public:
 	explicit TextureAtlasClass(int maxPacksPerFrame = TextureAtlas::DEFAULT_MAX_PACKS_PER_FRAME)
-	  : PacksThisFrame(0)
-	  , MaxPacksPerFrame(maxPacksPerFrame)
-	  , OutOfSpaceFrame(0)
-	  , PackFrame(0)
-	  , OutOfSpace(false)
-	  , AtlasDisabled(false)
+		: PacksThisFrame(0)
+		, MaxPacksPerFrame(maxPacksPerFrame)
+		, OutOfSpaceFrame(0)
+		, PackFrame(0)
+		, OutOfSpace(false)
+		, AtlasDisabled(false)
 	{}
 
 	struct TextureLocation

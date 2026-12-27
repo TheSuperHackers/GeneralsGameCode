@@ -47,7 +47,6 @@ END_MESSAGE_MAP()
 CW3DViewView::CW3DViewView()
 {
 	// TODO: add construction code here
-
 }
 
 CW3DViewView::~CW3DViewView()
@@ -87,12 +86,12 @@ void CW3DViewView::Dump(CDumpContext& dc) const
 	CView::Dump(dc);
 }
 
-CW3DViewDoc* CW3DViewView::GetDocument() // non-debug version is inline
+CW3DViewDoc* CW3DViewView::GetDocument()    // non-debug version is inline
 {
 	ASSERT(m_pDocument->IsKindOf(RUNTIME_CLASS(CW3DViewDoc)));
 	return (CW3DViewDoc*)m_pDocument;
 }
-#endif //RTS_DEBUG
+#endif    // RTS_DEBUG
 
 /////////////////////////////////////////////////////////////////////////////
 // CW3DViewView message handlers

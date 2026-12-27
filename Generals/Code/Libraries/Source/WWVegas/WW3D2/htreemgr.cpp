@@ -33,18 +33,17 @@
  *                                                                                             *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
-
 #include "htreemgr.h"
 #include "htree.h"
 #include "WWLib/chunkio.h"
 #include "WWDebug/wwmemlog.h"
 #include "w3dexclusionlist.h"
 
-
-HTreeManagerClass::HTreeManagerClass() :
-	NumTrees(0)
+HTreeManagerClass::HTreeManagerClass()
+	: NumTrees(0)
 {
-	for (int treeidx=0; treeidx < MAX_TREES; treeidx++) {
+	for (int treeidx = 0; treeidx < MAX_TREES; treeidx++)
+	{
 		TreePtr[treeidx] = nullptr;
 	}
 }
@@ -61,32 +60,34 @@ void HTreeManagerClass::Free()
 
 void HTreeManagerClass::Free_All_Trees()
 {
-	for (int treeidx=0; treeidx < MAX_TREES; treeidx++) {
+	for (int treeidx = 0; treeidx < MAX_TREES; treeidx++)
+	{
 		delete TreePtr[treeidx];
 		TreePtr[treeidx] = nullptr;
 	}
 	NumTrees = 0;
 }
 
-void HTreeManagerClass::Free_All_Trees_With_Exclusion_List(const W3DExclusionListClass & exclusion_list)
+void HTreeManagerClass::Free_All_Trees_With_Exclusion_List(const W3DExclusionListClass& exclusion_list)
 {
 	// For this system, since it is so simplistic, we simply loop over the array either deleting the tree
 	// or copying it to the new tail index if it is excluded.
 	int new_tail = 0;
 
-	int treeidx=0;
-	for (; treeidx < MAX_TREES; treeidx++) {
-		if (TreePtr[treeidx] != nullptr) {
-
-			if (exclusion_list.Is_Excluded(TreePtr[treeidx])) {
-
-				//WWDEBUG_SAY(("excluding tree %s",TreePtr[treeidx]->Get_Name()));
+	int treeidx = 0;
+	for (; treeidx < MAX_TREES; treeidx++)
+	{
+		if (TreePtr[treeidx] != nullptr)
+		{
+			if (exclusion_list.Is_Excluded(TreePtr[treeidx]))
+			{
+				// WWDEBUG_SAY(("excluding tree %s",TreePtr[treeidx]->Get_Name()));
 				TreePtr[new_tail] = TreePtr[treeidx];
 				new_tail++;
-
-			} else {
-
-				//WWDEBUG_SAY(("deleting tree %s",TreePtr[treeidx]->Get_Name()));
+			}
+			else
+			{
+				// WWDEBUG_SAY(("deleting tree %s",TreePtr[treeidx]->Get_Name()));
 				delete TreePtr[treeidx];
 				TreePtr[treeidx] = nullptr;
 			}
@@ -95,29 +96,30 @@ void HTreeManagerClass::Free_All_Trees_With_Exclusion_List(const W3DExclusionLis
 	NumTrees = new_tail;
 }
 
-int HTreeManagerClass::Load_Tree(ChunkLoadClass & cload)
+int HTreeManagerClass::Load_Tree(ChunkLoadClass& cload)
 {
 	WWMEMLOG(MEM_ANIMATION);
-	HTreeClass * newtree = W3DNEW HTreeClass;
+	HTreeClass* newtree = W3DNEW HTreeClass;
 
-	if (newtree == nullptr) {
+	if (newtree == nullptr)
+	{
 		goto Error;
 	}
 
-	if (newtree->Load_W3D(cload) != HTreeClass::OK) {
-
+	if (newtree->Load_W3D(cload) != HTreeClass::OK)
+	{
 		// load failed, delete and return error
 		delete newtree;
 		goto Error;
-
-	} else if (Get_Tree_ID(newtree->Get_Name()) != -1) {
-
+	}
+	else if (Get_Tree_ID(newtree->Get_Name()) != -1)
+	{
 		// tree with this name already exists, reject it!
 		delete newtree;
 		goto Error;
-
-	} else {
-
+	}
+	else
+	{
 		// ok, accept this hierarchy tree!
 		TreePtr[NumTrees] = newtree;
 		NumTrees++;
@@ -128,49 +130,53 @@ int HTreeManagerClass::Load_Tree(ChunkLoadClass & cload)
 Error:
 
 	return 1;
-
 }
 
-int HTreeManagerClass::Get_Tree_ID(const char * name)
+int HTreeManagerClass::Get_Tree_ID(const char* name)
 {
-	for (int i=0; i<NumTrees; i++) {
-		if (TreePtr[i] && (stricmp(name,TreePtr[i]->Get_Name()) == 0)) {
+	for (int i = 0; i < NumTrees; i++)
+	{
+		if (TreePtr[i] && (stricmp(name, TreePtr[i]->Get_Name()) == 0))
+		{
 			return i;
 		}
 	}
 	return -1;
 }
 
-char *HTreeManagerClass::Get_Tree_Name(const int idx)
+char* HTreeManagerClass::Get_Tree_Name(const int idx)
 {
-	if ((idx < NumTrees) && TreePtr[idx]) {
-		if (TreePtr[idx]) {
-			return (char *)TreePtr[idx]->Get_Name();
+	if ((idx < NumTrees) && TreePtr[idx])
+	{
+		if (TreePtr[idx])
+		{
+			return (char*)TreePtr[idx]->Get_Name();
 		}
 	}
 
 	return nullptr;
 }
 
-
-
-HTreeClass * HTreeManagerClass::Get_Tree(const char * name)
+HTreeClass* HTreeManagerClass::Get_Tree(const char* name)
 {
-	for (int i=0; i<NumTrees; i++) {
-		if (TreePtr[i] && (stricmp(name,TreePtr[i]->Get_Name()) == 0)) {
-
+	for (int i = 0; i < NumTrees; i++)
+	{
+		if (TreePtr[i] && (stricmp(name, TreePtr[i]->Get_Name()) == 0))
+		{
 			return TreePtr[i];
 		}
 	}
 	return nullptr;
 }
 
-
-HTreeClass * HTreeManagerClass::Get_Tree(int id)
+HTreeClass* HTreeManagerClass::Get_Tree(int id)
 {
-	if ((id >= 0) && (id < NumTrees)) {
+	if ((id >= 0) && (id < NumTrees))
+	{
 		return TreePtr[id];
-	} else {
+	}
+	else
+	{
 		return nullptr;
 	}
 }

@@ -32,92 +32,91 @@
  *                                                                                             *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
-#include	"always.h"
+#include "always.h"
 #include "BUFF.h"
-//#include	<stddef.h>
-
+// #include	<stddef.h>
 
 // WARNING: It is possible to construct a Buffer object that has a pointer but a size value of zero.
 // The Buffer object can still be used for its pointer, but any function that requires a size will
 // fail.
-Buffer::Buffer(void * buffer, long size) :
-	BufferPtr(buffer),
-	Size(size),
-	IsAllocated(false)
+Buffer::Buffer(void* buffer, long size)
+	: BufferPtr(buffer)
+	, Size(size)
+	, IsAllocated(false)
 {
-	if (buffer == nullptr && size > 0) {
+	if (buffer == nullptr && size > 0)
+	{
 		BufferPtr = W3DNEWARRAY char[size];
 		IsAllocated = true;
 	}
 }
-
 
 // Alternate constructor for char * pointer.
-Buffer::Buffer(char * buffer, long size) :
-	BufferPtr(buffer),
-	Size(size),
-	IsAllocated(false)
+Buffer::Buffer(char* buffer, long size)
+	: BufferPtr(buffer)
+	, Size(size)
+	, IsAllocated(false)
 {
-	if (buffer == nullptr && size > 0) {
+	if (buffer == nullptr && size > 0)
+	{
 		BufferPtr = W3DNEWARRAY char[size];
 		IsAllocated = true;
 	}
 }
-
 
 // Alternate constructor for void const * pointer.
-Buffer::Buffer(void const * buffer, long size) :
-	BufferPtr((void*)buffer),
-	Size(size),
-	IsAllocated(false)
+Buffer::Buffer(void const* buffer, long size)
+	: BufferPtr((void*)buffer)
+	, Size(size)
+	, IsAllocated(false)
 {
-	if (buffer == nullptr && size > 0) {
+	if (buffer == nullptr && size > 0)
+	{
 		BufferPtr = W3DNEWARRAY char[size];
 		IsAllocated = true;
 	}
 }
-
 
 // Self-allocating constructor for buffer object. This object is responsible for deleting the buffer
 // it allocated.
 // WARNING: There is no way to tell if the allocation failed. To verify, call Get_Buffer and compare
 // with nullptr.
-Buffer::Buffer(long size) :
-	BufferPtr(nullptr),
-	Size(size),
-	IsAllocated(false)
+Buffer::Buffer(long size)
+	: BufferPtr(nullptr)
+	, Size(size)
+	, IsAllocated(false)
 {
-	if (size > 0) {
+	if (size > 0)
+	{
 		BufferPtr = W3DNEWARRAY char[size];
 		IsAllocated = true;
 	}
 }
 
-
 // The ownership of the pointer remains with the original object. This prevents multiple deletion of
 // the same pointer.
-Buffer::Buffer(Buffer const & buffer) :
-	IsAllocated(false)
+Buffer::Buffer(Buffer const& buffer)
+	: IsAllocated(false)
 {
 	BufferPtr = buffer.BufferPtr;
 	Size = buffer.Size;
 }
 
-
 // Any buffer pointed to by the left hand buffer will be lost (possibly freed as a result).
-Buffer & Buffer::operator = (Buffer const & buffer)
+Buffer& Buffer::operator=(Buffer const& buffer)
 {
-	if (&buffer != this) {
-		if (IsAllocated) {
-			delete [] BufferPtr;
+	if (&buffer != this)
+	{
+		if (IsAllocated)
+		{
+			delete[] BufferPtr;
 		}
 		IsAllocated = false;
 		BufferPtr = buffer.BufferPtr;
 		Size = buffer.Size;
 	}
-	return(*this);
+	return (*this);
 }
-
 
 // Frees any buffer it is responsible for.
 Buffer::~Buffer()
@@ -125,13 +124,13 @@ Buffer::~Buffer()
 	Reset();
 }
 
-
 // If there was any buffer allocated or referred to by this object, it will be freed or dereferenced
 // as necessary.
 void Buffer::Reset()
 {
-	if (IsAllocated) {
-		delete [] BufferPtr;
+	if (IsAllocated)
+	{
+		delete[] BufferPtr;
 	}
 	BufferPtr = nullptr;
 	Size = 0;

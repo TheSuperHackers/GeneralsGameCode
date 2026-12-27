@@ -70,12 +70,12 @@
 
 // Define which libraries to use.
 #if defined(RTS_DEBUG)
-#  define HAS_ASSERTS
-#  define HAS_LOGS
+#define HAS_ASSERTS
+#define HAS_LOGS
 #endif
 
 #if !defined(RTS_DEBUG)
-#  define HAS_OPT
+#define HAS_OPT
 #endif
 
 // include all our public header files (use double quotes here)

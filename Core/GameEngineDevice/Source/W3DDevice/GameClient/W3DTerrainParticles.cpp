@@ -33,7 +33,7 @@
 #include "WWMath/vector4.h"
 #include "WWMath/wwmath.h"
 
-enum CPP_11( : UnsignedByte)
+enum CPP_11(: UnsignedByte)
 {
 	U_MIN = 1 << 0,
 	U_MAX = 1 << 1,
@@ -73,20 +73,20 @@ struct W3DTerrainParticles::ParticleContext
 };
 
 W3DTerrainParticles::W3DTerrainParticles()
-  : m_vertexLookup(TerrainParticles::MAX_VERTICES)
-  , m_numVertices(0)
-  , m_numIndices(0)
-  , m_texture(nullptr)
-  , m_pointLoc(nullptr)
-  , m_pointDiffuse(nullptr)
-  , m_pointSize(nullptr)
-  , m_pointOrientation(nullptr)
-  , m_pointCount(0)
-  , m_terrainInViewBounds()
-  , m_defaultPointSize(0.0f)
-  , m_defaultPointColor(1.0f, 1.0f, 1.0f)
-  , m_defaultPointAlpha(1.0f)
-  , m_defaultPointOrientation(0)
+	: m_vertexLookup(TerrainParticles::MAX_VERTICES)
+	, m_numVertices(0)
+	, m_numIndices(0)
+	, m_texture(nullptr)
+	, m_pointLoc(nullptr)
+	, m_pointDiffuse(nullptr)
+	, m_pointSize(nullptr)
+	, m_pointOrientation(nullptr)
+	, m_pointCount(0)
+	, m_terrainInViewBounds()
+	, m_defaultPointSize(0.0f)
+	, m_defaultPointColor(1.0f, 1.0f, 1.0f)
+	, m_defaultPointAlpha(1.0f)
+	, m_defaultPointOrientation(0)
 {
 	m_defaultDiffuse = DX8Wrapper::Convert_Color_Clamp(Vector4(m_defaultPointColor.X, m_defaultPointColor.Y, m_defaultPointColor.Z, m_defaultPointAlpha));
 }
@@ -118,7 +118,7 @@ void W3DTerrainParticles::render()
 		const IRegion2D bounds = calcTerrainBounds(*map, loc, projectedRadius);
 		if (bounds.width() < 2 || bounds.height() < 2)
 			continue;
-		
+
 		const UnsignedInt diffuse = m_pointDiffuse ? DX8Wrapper::Convert_Color_Clamp(m_pointDiffuse->Get_Array()[p]) : m_defaultDiffuse;
 
 		ParticleContext particle;

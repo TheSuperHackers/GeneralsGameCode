@@ -32,7 +32,6 @@
  *                                                                                             *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
-
 // SceneSetupDlg.cpp : implementation file
 //
 
@@ -40,15 +39,12 @@
 #include "max_sdk.h"
 #include <assert.h>
 
-static BOOL CALLBACK _thunk_dialog_proc (HWND hWnd, UINT uMsg, WPARAM wAparam, LPARAM lParam);
-
-
+static BOOL CALLBACK _thunk_dialog_proc(HWND hWnd, UINT uMsg, WPARAM wAparam, LPARAM lParam);
 
 /////////////////////////////////////////////////////////////////////////////
 // SceneSetupDlg dialog
 
-
-SceneSetupDlg::SceneSetupDlg(Interface *max_interface)
+SceneSetupDlg::SceneSetupDlg(Interface* max_interface)
 {
 	m_DamageCount = 0;
 	m_DamageOffset = -100.0f;
@@ -61,11 +57,10 @@ SceneSetupDlg::SceneSetupDlg(Interface *max_interface)
 	assert(max_interface != nullptr);
 }
 
-
 /////////////////////////////////////////////////////////////////////////////
 // SceneSetupDlg Protected Methods
 
-void SceneSetupDlg::SetEditInt (int control_id, int value)
+void SceneSetupDlg::SetEditInt(int control_id, int value)
 {
 	char buf[64];
 	sprintf(buf, "%d", value);
@@ -74,7 +69,7 @@ void SceneSetupDlg::SetEditInt (int control_id, int value)
 	SetWindowText(edit, buf);
 }
 
-void SceneSetupDlg::SetEditFloat (int control_id, float value)
+void SceneSetupDlg::SetEditFloat(int control_id, float value)
 {
 	char buf[64];
 	sprintf(buf, "%.0f", value);
@@ -83,7 +78,7 @@ void SceneSetupDlg::SetEditFloat (int control_id, float value)
 	SetWindowText(edit, buf);
 }
 
-int SceneSetupDlg::GetEditInt (int control_id)
+int SceneSetupDlg::GetEditInt(int control_id)
 {
 	char buf[64];
 	HWND edit = GetDlgItem(m_hWnd, control_id);
@@ -94,7 +89,7 @@ int SceneSetupDlg::GetEditInt (int control_id)
 	return value;
 }
 
-float SceneSetupDlg::GetEditFloat (int control_id)
+float SceneSetupDlg::GetEditFloat(int control_id)
 {
 	char buf[64];
 	HWND edit = GetDlgItem(m_hWnd, control_id);
@@ -105,7 +100,7 @@ float SceneSetupDlg::GetEditFloat (int control_id)
 	return value;
 }
 
-bool SceneSetupDlg::ValidateEditFloat (int control_id)
+bool SceneSetupDlg::ValidateEditFloat(int control_id)
 {
 	char buf[64];
 	HWND edit = GetDlgItem(m_hWnd, control_id);
@@ -121,12 +116,12 @@ bool SceneSetupDlg::ValidateEditFloat (int control_id)
 /////////////////////////////////////////////////////////////////////////////
 // SceneSetupDlg Public Methods
 
-int SceneSetupDlg::DoModal ()
+int SceneSetupDlg::DoModal()
 {
 	// Put up the dialog box.
 	BOOL result = DialogBoxParam(AppInstance, MAKEINTRESOURCE(IDD_SCENE_SETUP),
-							m_MaxInterface->GetMAXHWnd(), (DLGPROC)_thunk_dialog_proc,
-							(LPARAM)this);
+	                             m_MaxInterface->GetMAXHWnd(), (DLGPROC)_thunk_dialog_proc,
+	                             (LPARAM)this);
 
 	// Return IDOK if the user accepted the new settings.
 	return (result == 1) ? IDOK : IDCANCEL;
@@ -135,9 +130,9 @@ int SceneSetupDlg::DoModal ()
 /////////////////////////////////////////////////////////////////////////////
 // SceneSetupDlg DialogProc
 
-BOOL CALLBACK _thunk_dialog_proc (HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
+BOOL CALLBACK _thunk_dialog_proc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 {
-	static SceneSetupDlg *dialog = nullptr;
+	static SceneSetupDlg* dialog = nullptr;
 
 	if (uMsg == WM_INITDIALOG)
 	{
@@ -151,53 +146,48 @@ BOOL CALLBACK _thunk_dialog_proc (HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lP
 		return 0;
 }
 
-BOOL CALLBACK SceneSetupDlg::DialogProc (HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
+BOOL CALLBACK SceneSetupDlg::DialogProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
 {
 	switch (uMsg)
 	{
+	/*******************************************************************
+	 * WM_INITDIALOG
+	 *
+	 * Initialize all of the custom controls for the dialog box
+	 *
+	 *******************************************************************/
+	case WM_INITDIALOG:
 
-		/*******************************************************************
-		* WM_INITDIALOG
-		*
-		* Initialize all of the custom controls for the dialog box
-		*
-		*******************************************************************/
-		case WM_INITDIALOG:
+		OnInitDialog();
+		return TRUE;
 
-			OnInitDialog();
-			return TRUE;
+	/*******************************************************************
+	 * WM_COMMAND
+	 *
+	 *
+	 *******************************************************************/
+	case WM_COMMAND:
 
+		switch (LOWORD(wParam))
+		{
+		case IDOK:
 
-		/*******************************************************************
-		* WM_COMMAND
-		*
-		*
-		*******************************************************************/
-		case WM_COMMAND:
+			if (OnOK() == FALSE)
+				return TRUE;
 
-			switch (LOWORD(wParam))
-			{
-				case IDOK:
+			SetCursor(LoadCursor(nullptr, IDC_WAIT));
+			EndDialog(m_hWnd, 1);
+			break;
 
-					if (OnOK() == FALSE)
-						return TRUE;
-
-					SetCursor(LoadCursor(nullptr, IDC_WAIT));
-					EndDialog(m_hWnd, 1);
-					break;
-
-				case IDCANCEL:
-					EndDialog(m_hWnd, 0);
-					break;
-
-			}
-			return TRUE;
-
+		case IDCANCEL:
+			EndDialog(m_hWnd, 0);
+			break;
+		}
+		return TRUE;
 	}
 
 	return FALSE;
 }
-
 
 /////////////////////////////////////////////////////////////////////////////
 // SceneSetupDlg message handlers
@@ -245,14 +235,14 @@ BOOL SceneSetupDlg::OnOK()
 	if (!ValidateEditFloat(IDC_LOD_OFFSET))
 	{
 		MessageBox(m_hWnd, "You must enter a valid number for the LOD Offset.",
-			"Not a Number", MB_OK);
+		           "Not a Number", MB_OK);
 		SetFocus(GetDlgItem(m_hWnd, IDC_LOD_OFFSET));
 		return FALSE;
 	}
 	if (!ValidateEditFloat(IDC_DAMAGE_OFFSET))
 	{
 		MessageBox(m_hWnd, "You must enter a valid number for the Damage Offset.",
-			"Not a Number", MB_OK);
+		           "Not a Number", MB_OK);
 		SetFocus(GetDlgItem(m_hWnd, IDC_DAMAGE_OFFSET));
 		return FALSE;
 	}

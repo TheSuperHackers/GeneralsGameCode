@@ -33,11 +33,9 @@
  *                                                                                             *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
-
 #include "skindata.h"
 
-
-IOResult SkinDataClass::Save(ISave *isave)
+IOResult SkinDataClass::Save(ISave* isave)
 {
 	ULONG nb;
 
@@ -45,17 +43,20 @@ IOResult SkinDataClass::Save(ISave *isave)
 	** save the flags
 	*/
 	short flags = 0;
-	if (Valid) flags |= 0x01;
-	if (Held) flags |= 0x02;
+	if (Valid)
+		flags |= 0x01;
+	if (Held)
+		flags |= 0x02;
 
 	isave->BeginChunk(FLAGS_CHUNK);
-	isave->Write(&flags,sizeof(flags),&nb);
+	isave->Write(&flags, sizeof(flags), &nb);
 	isave->EndChunk();
 
 	/*
 	** Save the bit array of currently selected vertices
 	*/
-	if (VertSel.NumberSet() > 0) {
+	if (VertSel.NumberSet() > 0)
+	{
 		isave->BeginChunk(VERT_SEL_CHUNK);
 		VertSel.Save(isave);
 		isave->EndChunk();
@@ -68,51 +69,52 @@ IOResult SkinDataClass::Save(ISave *isave)
 	/*
 	** Save the vertex influence data
 	*/
-	if (VertData.Count() > 0) {
+	if (VertData.Count() > 0)
+	{
 		isave->BeginChunk(INFLUENCE_DATA_CHUNK);
-		isave->Write(VertData.Addr(0),VertData.Count() * sizeof(InfluenceStruct), &nb);
+		isave->Write(VertData.Addr(0), VertData.Count() * sizeof(InfluenceStruct), &nb);
 		isave->EndChunk();
 	}
 
 	return IO_OK;
 }
 
-
-IOResult SkinDataClass::Load(ILoad *iload)
+IOResult SkinDataClass::Load(ILoad* iload)
 {
 	ULONG nb;
 	short flags;
 	int n;
 	IOResult res;
 
-	while (IO_OK == (res=iload->OpenChunk())) {
+	while (IO_OK == (res = iload->OpenChunk()))
+	{
+		switch (iload->CurChunkID())
+		{
+		case FLAGS_CHUNK:
+			res = iload->Read(&flags, sizeof(flags), &nb);
+			Valid = (flags & 0x01);
+			Held = (flags & 0x02);
+			break;
 
-		switch (iload->CurChunkID())  {
+		case VERT_SEL_CHUNK:
+			res = VertSel.Load(iload);
+			break;
 
-			case FLAGS_CHUNK:
-				res = iload->Read(&flags,sizeof(flags),&nb);
-				Valid = (flags & 0x01);
-				Held = (flags & 0x02);
-				break;
+		case NAMED_SEL_SETS_CHUNK:
+			res = VertSelSets.Load(iload);
+			break;
 
-			case VERT_SEL_CHUNK:
-				res = VertSel.Load(iload);
-				break;
-
-			case NAMED_SEL_SETS_CHUNK:
-				res = VertSelSets.Load(iload);
-				break;
-
-			case INFLUENCE_DATA_CHUNK:
-				n = iload->CurChunkLength() / sizeof(InfluenceStruct);
-				VertData.SetCount(n);
-				res = iload->Read(VertData.Addr(0),n*sizeof(InfluenceStruct),&nb);
-				break;
+		case INFLUENCE_DATA_CHUNK:
+			n = iload->CurChunkLength() / sizeof(InfluenceStruct);
+			VertData.SetCount(n);
+			res = iload->Read(VertData.Addr(0), n * sizeof(InfluenceStruct), &nb);
+			break;
 		}
 
 		iload->CloseChunk();
 
-		if (res != IO_OK) {
+		if (res != IO_OK)
+		{
 			return res;
 		}
 	}
@@ -124,4 +126,3 @@ IOResult SkinDataClass::Load(ILoad *iload)
 
 	return IO_OK;
 }
-

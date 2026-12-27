@@ -43,14 +43,12 @@
 #include "w3dexclusionlist.h"
 #include "animatedsoundmgr.h"
 
-
 HAnimManagerClass::HAnimManagerClass()
 {
 	// Create the hash tables
-	AnimPtrTable = W3DNEW HashTableClass( 2048 );
-	MissingAnimTable = W3DNEW HashTableClass( 2048 );
+	AnimPtrTable = W3DNEW HashTableClass(2048);
+	MissingAnimTable = W3DNEW HashTableClass(2048);
 }
-
 
 HAnimManagerClass::~HAnimManagerClass()
 {
@@ -64,8 +62,7 @@ HAnimManagerClass::~HAnimManagerClass()
 	MissingAnimTable = nullptr;
 }
 
-
-int HAnimManagerClass::Load_Anim(ChunkLoadClass & cload)
+int HAnimManagerClass::Load_Anim(ChunkLoadClass& cload)
 {
 	WWMEMLOG(MEM_ANIMATION);
 
@@ -87,27 +84,32 @@ int HAnimManagerClass::Load_Anim(ChunkLoadClass & cload)
 	return 0;
 }
 
-
-int HAnimManagerClass::Load_Morph_Anim(ChunkLoadClass & cload)
+int HAnimManagerClass::Load_Morph_Anim(ChunkLoadClass& cload)
 {
-	HMorphAnimClass * newanim = W3DNEW HMorphAnimClass;
+	HMorphAnimClass* newanim = W3DNEW HMorphAnimClass;
 
-	if (newanim == nullptr) {
+	if (newanim == nullptr)
+	{
 		goto Error;
 	}
 
-	SET_REF_OWNER( newanim );
+	SET_REF_OWNER(newanim);
 
-	if (newanim->Load_W3D(cload) != HMorphAnimClass::OK) {
+	if (newanim->Load_W3D(cload) != HMorphAnimClass::OK)
+	{
 		// load failed!
 		newanim->Release_Ref();
 		goto Error;
-	} else if (Peek_Anim(newanim->Get_Name()) != nullptr) {
+	}
+	else if (Peek_Anim(newanim->Get_Name()) != nullptr)
+	{
 		// duplicate exists!
-		newanim->Release_Ref();	// Release the one we just loaded
+		newanim->Release_Ref();    // Release the one we just loaded
 		goto Error;
-	} else {
-		Add_Anim( newanim );
+	}
+	else
+	{
+		Add_Anim(newanim);
 		newanim->Release_Ref();
 	}
 
@@ -118,27 +120,32 @@ Error:
 	return 1;
 }
 
-
-int HAnimManagerClass::Load_Raw_Anim(ChunkLoadClass & cload)
+int HAnimManagerClass::Load_Raw_Anim(ChunkLoadClass& cload)
 {
-	HRawAnimClass * newanim = W3DNEW HRawAnimClass;
+	HRawAnimClass* newanim = W3DNEW HRawAnimClass;
 
-	if (newanim == nullptr) {
+	if (newanim == nullptr)
+	{
 		goto Error;
 	}
 
-	SET_REF_OWNER( newanim );
+	SET_REF_OWNER(newanim);
 
-	if (newanim->Load_W3D(cload) != HRawAnimClass::OK) {
+	if (newanim->Load_W3D(cload) != HRawAnimClass::OK)
+	{
 		// load failed!
 		newanim->Release_Ref();
 		goto Error;
-	} else if (Peek_Anim(newanim->Get_Name()) != nullptr) {
+	}
+	else if (Peek_Anim(newanim->Get_Name()) != nullptr)
+	{
 		// duplicate exists!
-		newanim->Release_Ref();	// Release the one we just loaded
+		newanim->Release_Ref();    // Release the one we just loaded
 		goto Error;
-	} else {
-		Add_Anim( newanim );
+	}
+	else
+	{
+		Add_Anim(newanim);
 		newanim->Release_Ref();
 	}
 
@@ -149,27 +156,32 @@ Error:
 	return 1;
 }
 
-
-int HAnimManagerClass::Load_Compressed_Anim(ChunkLoadClass & cload)
+int HAnimManagerClass::Load_Compressed_Anim(ChunkLoadClass& cload)
 {
-	HCompressedAnimClass * newanim = W3DNEW HCompressedAnimClass;
+	HCompressedAnimClass* newanim = W3DNEW HCompressedAnimClass;
 
-	if (newanim == nullptr) {
+	if (newanim == nullptr)
+	{
 		goto Error;
 	}
 
-	SET_REF_OWNER( newanim );
+	SET_REF_OWNER(newanim);
 
-	if (newanim->Load_W3D(cload) != HCompressedAnimClass::OK) {
+	if (newanim->Load_W3D(cload) != HCompressedAnimClass::OK)
+	{
 		// load failed!
 		newanim->Release_Ref();
 		goto Error;
-	} else if (Peek_Anim(newanim->Get_Name()) != nullptr) {
+	}
+	else if (Peek_Anim(newanim->Get_Name()) != nullptr)
+	{
 		// duplicate exists!
-		newanim->Release_Ref();	// Release the one we just loaded
+		newanim->Release_Ref();    // Release the one we just loaded
 		goto Error;
-	} else {
-		Add_Anim( newanim );
+	}
+	else
+	{
+		Add_Anim(newanim);
 		newanim->Release_Ref();
 	}
 
@@ -180,28 +192,28 @@ Error:
 	return 1;
 }
 
-HAnimClass * HAnimManagerClass::Peek_Anim(const char * name)
+HAnimClass* HAnimManagerClass::Peek_Anim(const char* name)
 {
-	return (HAnimClass*)AnimPtrTable->Find( name );
+	return (HAnimClass*)AnimPtrTable->Find(name);
 }
 
-
-HAnimClass * HAnimManagerClass::Get_Anim(const char * name)
+HAnimClass* HAnimManagerClass::Get_Anim(const char* name)
 {
-	HAnimClass * anim = Peek_Anim( name );
-	if ( anim != nullptr ) {
+	HAnimClass* anim = Peek_Anim(name);
+	if (anim != nullptr)
+	{
 		anim->Add_Ref();
 	}
 	return anim;
 }
 
-
 void HAnimManagerClass::Free_All_Anims()
 {
 	// Make an iterator, and release all ptrs
-	HAnimManagerIterator it( *this );
-	for( it.First(); !it.Is_Done(); it.Next() ) {
-		HAnimClass *anim = it.Get_Current_Anim();
+	HAnimManagerIterator it(*this);
+	for (it.First(); !it.Is_Done(); it.Next())
+	{
+		HAnimClass* anim = it.Get_Current_Anim();
 		anim->Release_Ref();
 	}
 
@@ -209,56 +221,57 @@ void HAnimManagerClass::Free_All_Anims()
 	AnimPtrTable->Reset();
 }
 
-void HAnimManagerClass::Free_All_Anims_With_Exclusion_List(const W3DExclusionListClass & exclusion_list)
+void HAnimManagerClass::Free_All_Anims_With_Exclusion_List(const W3DExclusionListClass& exclusion_list)
 {
 	// Remove and Release_Ref any animation not in the exclusion list.
-	HAnimManagerIterator it( *this );
-	for( it.First(); !it.Is_Done(); it.Next() ) {
-		HAnimClass *anim = it.Get_Current_Anim();
+	HAnimManagerIterator it(*this);
+	for (it.First(); !it.Is_Done(); it.Next())
+	{
+		HAnimClass* anim = it.Get_Current_Anim();
 
-		if ((anim->Num_Refs() == 1) && (exclusion_list.Is_Excluded(anim) == false)) {
-			//WWDEBUG_SAY(("deleting HAnim %s",anim->Get_Name()));
+		if ((anim->Num_Refs() == 1) && (exclusion_list.Is_Excluded(anim) == false))
+		{
+			// WWDEBUG_SAY(("deleting HAnim %s",anim->Get_Name()));
 			AnimPtrTable->Remove(anim);
 			anim->Release_Ref();
 		}
-		//else
+		// else
 		//{
 		//	WWDEBUG_SAY(("keeping HAnim %s (ref %d)",anim->Get_Name(),anim->Num_Refs()));
-		//}
+		// }
 	}
 }
 
-
 // Create a list of the W3D files that are loaded.
-void HAnimManagerClass::Create_Asset_List(DynamicVectorClass<StringClass> & exclusion_list)
+void HAnimManagerClass::Create_Asset_List(DynamicVectorClass<StringClass>& exclusion_list)
 {
-	HAnimManagerIterator it( *this );
-	for( it.First(); !it.Is_Done(); it.Next() ) {
-		HAnimClass *anim = it.Get_Current_Anim();
+	HAnimManagerIterator it(*this);
+	for (it.First(); !it.Is_Done(); it.Next())
+	{
+		HAnimClass* anim = it.Get_Current_Anim();
 
 		// File that this anim came from should be the name after the '.'
 		// Anims are named in the format: <skeleton>.<animname>
-		const char * anim_name = anim->Get_Name();
-		const char * filename = strchr(anim_name,'.');
-		if (filename != nullptr) {
-			exclusion_list.Add(StringClass(filename+1));
+		const char* anim_name = anim->Get_Name();
+		const char* filename = strchr(anim_name, '.');
+		if (filename != nullptr)
+		{
+			exclusion_list.Add(StringClass(filename + 1));
 		}
 	}
 }
 
-
 // Adds an externally created animation to the manager.
-bool HAnimManagerClass::Add_Anim(HAnimClass *new_anim)
+bool HAnimManagerClass::Add_Anim(HAnimClass* new_anim)
 {
-	WWASSERT (new_anim != nullptr);
+	WWASSERT(new_anim != nullptr);
 
 	// Increment the refcount on the W3DNEW animation and add it to our table.
-	new_anim->Add_Ref ();
-	AnimPtrTable->Add( new_anim );
+	new_anim->Add_Ref();
+	AnimPtrTable->Add(new_anim);
 
 	return true;
 }
-
 
 /*
 ** Missing Anims
@@ -267,22 +280,23 @@ bool HAnimManagerClass::Add_Anim(HAnimClass *new_anim)
 ** so that if they are asked for again, we can quickly return nullptr, without searching the
 ** disk again.
 */
-void	HAnimManagerClass::Register_Missing( const char * name )
+void HAnimManagerClass::Register_Missing(const char* name)
 {
-	MissingAnimTable->Add( W3DNEW MissingAnimClass( name ) );
+	MissingAnimTable->Add(W3DNEW MissingAnimClass(name));
 }
 
-bool	HAnimManagerClass::Is_Missing( const char * name )
+bool HAnimManagerClass::Is_Missing(const char* name)
 {
-	return ( MissingAnimTable->Find( name ) != nullptr );
+	return (MissingAnimTable->Find(name) != nullptr);
 }
 
-void	HAnimManagerClass::Reset_Missing()
+void HAnimManagerClass::Reset_Missing()
 {
 	// Make an iterator, and release all ptrs
-	HashTableIteratorClass it( *MissingAnimTable );
-	for( it.First(); !it.Is_Done(); it.Next() ) {
-		MissingAnimClass *missing = (MissingAnimClass *)it.Get_Current();
+	HashTableIteratorClass it(*MissingAnimTable);
+	for (it.First(); !it.Is_Done(); it.Next())
+	{
+		MissingAnimClass* missing = (MissingAnimClass*)it.Get_Current();
 		delete missing;
 	}
 
@@ -290,12 +304,10 @@ void	HAnimManagerClass::Reset_Missing()
 	MissingAnimTable->Reset();
 }
 
-
 /*
 ** Iterator converter from HashableClass to HAnimClass
 */
-HAnimClass * HAnimManagerIterator::Get_Current_Anim()
+HAnimClass* HAnimManagerIterator::Get_Current_Anim()
 {
-	return (HAnimClass *)Get_Current();
+	return (HAnimClass*)Get_Current();
 }
-

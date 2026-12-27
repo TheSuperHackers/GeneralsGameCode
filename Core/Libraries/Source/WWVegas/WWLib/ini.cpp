@@ -42,14 +42,14 @@
  *                                                                                             *
  * - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - */
 
-#include	"always.h"
-#include	"b64pipe.h"
-#include	"b64straw.h"
-#include	"cstraw.h"
+#include "always.h"
+#include "b64pipe.h"
+#include "b64straw.h"
+#include "cstraw.h"
 #include "INI.h"
-#include	"readline.h"
-#include	"trim.h"
-#include	"win.h"
+#include "readline.h"
+#include "trim.h"
+#include "win.h"
 #include "XPIPE.h"
 #include "XSTRAW.h"
 #include <malloc.h>
@@ -61,18 +61,16 @@
 
 // recently transferred from ini.h
 #include "inisup.h"
-#include	"trect.h"
+#include "trect.h"
 #include "WWFILE.h"
 #include "PIPE.h"
-#include	"wwstring.h"
+#include "wwstring.h"
 #include "widestring.h"
 #include "nstrdup.h"
-
 
 // Instance of the static variables.
 bool INIClass::KeepBlankEntries = false;
 const int INIClass::MAX_LINE_LENGTH = 4096;
-
 
 INIEntry::~INIEntry()
 {
@@ -91,13 +89,13 @@ INISection::~INISection()
 
 bool INIClass::Is_Loaded() const
 {
-	return(!SectionList->Is_Empty());
+	return (!SectionList->Is_Empty());
 }
 
 void INIClass::Initialize()
 {
-	SectionList = W3DNEW List<INISection *> ();
-	SectionIndex = W3DNEW IndexClass<int, INISection *> ();
+	SectionList = W3DNEW List<INISection*>();
+	SectionIndex = W3DNEW IndexClass<int, INISection*>();
 	Filename = nstrdup("<unknown>");
 }
 
@@ -109,32 +107,29 @@ void INIClass::Shutdown()
 }
 
 INIClass::INIClass()
-:	Filename(nullptr)
+	: Filename(nullptr)
 {
 	Initialize();
 }
 
-INIClass::INIClass(FileClass & file)
-:	Filename(nullptr)
+INIClass::INIClass(FileClass& file)
+	: Filename(nullptr)
 {
 	Initialize();
 	Load(file);
 }
 
-
-
-INIClass::INIClass(const char *filename)
-:	Filename(nullptr)
+INIClass::INIClass(const char* filename)
+	: Filename(nullptr)
 {
 	Initialize();
-	FileClass *file=_TheFileFactory->Get_File(filename);
-	if ( file ) {
+	FileClass* file = _TheFileFactory->Get_File(filename);
+	if (file)
+	{
 		Load(*file);
 		_TheFileFactory->Return_File(file);
 	}
 }
-
-
 
 INIClass::~INIClass()
 {
@@ -142,24 +137,29 @@ INIClass::~INIClass()
 	Shutdown();
 }
 
-
 // Clears out a section (or all sections) of the INI data. If no section is specified, then the
 // entire INI data is cleared out. If an entry is specified, then only this specific entry (if
 // found) will be cleared.
-bool INIClass::Clear(char const * section, char const * entry)
+bool INIClass::Clear(char const* section, char const* entry)
 {
-	if (section == nullptr) {
+	if (section == nullptr)
+	{
 		SectionList->Delete();
 		SectionIndex->Clear();
 
 		delete[] Filename;
 		Filename = nstrdup("<unknown>");
-	} else {
-		INISection * secptr = Find_Section(section);
-		if (secptr != nullptr) {
-			if (entry != nullptr) {
-				INIEntry * entptr = secptr->Find_Entry(entry);
-				if (entptr != nullptr) {
+	}
+	else
+	{
+		INISection* secptr = Find_Section(section);
+		if (secptr != nullptr)
+		{
+			if (entry != nullptr)
+			{
+				INIEntry* entptr = secptr->Find_Entry(entry);
+				if (entptr != nullptr)
+				{
 					/*
 					**	Remove the entry from the entry index list.
 					*/
@@ -167,7 +167,9 @@ bool INIClass::Clear(char const * section, char const * entry)
 
 					delete entptr;
 				}
-			} else {
+			}
+			else
+			{
 				/*
 				**	Remove this section index from the section index list.
 				*/
@@ -178,44 +180,38 @@ bool INIClass::Clear(char const * section, char const * entry)
 		}
 	}
 
-	return(true);
+	return (true);
 }
 
-
 // Returns the name of the INI file (if available - "<unknown>" otherwise).
-const char * INIClass::Get_Filename () const
+const char* INIClass::Get_Filename() const
 {
 	return Filename;
 }
 
-
 // WARNING: This routine allocates memory.
-int INIClass::Load(FileClass & file)
+int INIClass::Load(FileClass& file)
 {
 	FileStraw fs(file);
 	delete[] Filename;
 	Filename = nstrdup(file.File_Name());
-	return(Load(fs));
+	return (Load(fs));
 }
 
-
-
 // WARNING: This routine allocates memory.
-int INIClass::Load(const char *filename)
+int INIClass::Load(const char* filename)
 {
 	file_auto_ptr file(_TheFileFactory, filename);
-	int retval=Load(*file);
+	int retval = Load(*file);
 	delete[] Filename;
 	Filename = nstrdup(filename);
 
-	return(retval);
+	return (retval);
 }
-
-
 
 // Merges with any existing INI data. Fails on duplicate entry CRCs. Treats "foobar=" as a valid
 // entry with value " " if KeepBlankEntries is set.
-int INIClass::Load(Straw & ffile)
+int INIClass::Load(Straw& ffile)
 {
 	bool end_of_file = false;
 	char buffer[MAX_LINE_LENGTH];
@@ -225,7 +221,8 @@ int INIClass::Load(Straw & ffile)
 	**	then the slower merging method of loading is required.
 	*/
 	bool merge = false;
-	if (Section_Count() > 0) {
+	if (Section_Count() > 0)
+	{
 		merge = true;
 	}
 
@@ -235,26 +232,30 @@ int INIClass::Load(Straw & ffile)
 	/*
 	**	Prescan until the first section is found.
 	*/
-	while (!end_of_file) {
+	while (!end_of_file)
+	{
 		Read_Line(file, buffer, sizeof(buffer), end_of_file);
-		if (end_of_file) return(false);
-		if (buffer[0] == '[' && strchr(buffer, ']') != nullptr) break;
+		if (end_of_file)
+			return (false);
+		if (buffer[0] == '[' && strchr(buffer, ']') != nullptr)
+			break;
 	}
 
-	if (merge) {
-
+	if (merge)
+	{
 		/*
 		**	Process a section. The buffer is prefilled with the section name line.
 		*/
-		while (!end_of_file) {
-
+		while (!end_of_file)
+		{
 			/*
 			**	Fetch the section name. Preserve it while the section's entries are
 			**	being parsed.
 			*/
 			buffer[0] = ' ';
-			char * ptr = strchr(buffer, ']');
-			if (ptr != nullptr) *ptr = '\0';
+			char* ptr = strchr(buffer, ']');
+			if (ptr != nullptr)
+				*ptr = '\0';
 			strtrim(buffer);
 			char section[64];
 			strlcpy(section, buffer, ARRAY_SIZE(section));
@@ -262,28 +263,31 @@ int INIClass::Load(Straw & ffile)
 			/*
 			**	Read in the entries of this section.
 			*/
-			while (!end_of_file) {
-
+			while (!end_of_file)
+			{
 				/*
 				**	If this line is the start of another section, then bail out
 				**	of the entry loop and let the outer section loop take
 				**	care of it.
 				*/
 				int len = Read_Line(file, buffer, sizeof(buffer), end_of_file);
-				if (buffer[0] == '[' && strchr(buffer, ']') != nullptr) break;
+				if (buffer[0] == '[' && strchr(buffer, ']') != nullptr)
+					break;
 
 				/*
 				**	Determine if this line is a comment or blank line. Throw it out if it is.
 				*/
 				Strip_Comments(buffer);
-				if (len == 0 || buffer[0] == ';' || buffer[0] == '=') continue;
+				if (len == 0 || buffer[0] == ';' || buffer[0] == '=')
+					continue;
 
 				/*
 				**	The line isn't an obvious comment. Make sure that there is the "=" character
 				**	at an appropriate spot.
 				*/
-				char * divider = strchr(buffer, '=');
-				if (!divider) continue;
+				char* divider = strchr(buffer, '=');
+				if (!divider)
+					continue;
 
 				/*
 				**	Split the line into entry and value sections. Be sure to catch the
@@ -293,64 +297,73 @@ int INIClass::Load(Straw & ffile)
 				*/
 				*divider++ = '\0';
 				strtrim(buffer);
-				if (!strlen(buffer)) continue;
+				if (!strlen(buffer))
+					continue;
 
 				strtrim(divider);
 				char space[] = " ";
-				if (!strlen(divider)) {
+				if (!strlen(divider))
+				{
 					if (KeepBlankEntries)
 						divider = space;
 					else
 						continue;
 				}
 
-				if (Put_String(section, buffer, divider) == false) {
-					return(false);
+				if (Put_String(section, buffer, divider) == false)
+				{
+					return (false);
 				}
 			}
 		}
-
-	} else {
+	}
+	else
+	{
 		/*
 		**	Process a section. The buffer is prefilled with the section name line.
 		*/
-		while (!end_of_file) {
-
+		while (!end_of_file)
+		{
 			buffer[0] = ' ';
-			char * ptr = strchr(buffer, ']');
-			if (ptr != nullptr) *ptr = '\0';
+			char* ptr = strchr(buffer, ']');
+			if (ptr != nullptr)
+				*ptr = '\0';
 			strtrim(buffer);
-			INISection * secptr = W3DNEW INISection(strdup(buffer));
-			if (secptr == nullptr) {
+			INISection* secptr = W3DNEW INISection(strdup(buffer));
+			if (secptr == nullptr)
+			{
 				Clear();
-				return(false);
+				return (false);
 			}
 
 			/*
 			**	Read in the entries of this section.
 			*/
-			while (!end_of_file) {
-
+			while (!end_of_file)
+			{
 				/*
 				**	If this line is the start of another section, then bail out
 				**	of the entry loop and let the outer section loop take
 				**	care of it.
 				*/
 				int len = Read_Line(file, buffer, sizeof(buffer), end_of_file);
-				if (buffer[0] == '[' && strchr(buffer, ']') != nullptr) break;
+				if (buffer[0] == '[' && strchr(buffer, ']') != nullptr)
+					break;
 
 				/*
 				**	Determine if this line is a comment or blank line. Throw it out if it is.
 				*/
 				Strip_Comments(buffer);
-				if (len == 0 || buffer[0] == ';' || buffer[0] == '=') continue;
+				if (len == 0 || buffer[0] == ';' || buffer[0] == '=')
+					continue;
 
 				/*
 				**	The line isn't an obvious comment. Make sure that there is the "=" character
 				**	at an appropriate spot.
 				*/
-				char * divider = strchr(buffer, '=');
-				if (!divider) continue;
+				char* divider = strchr(buffer, '=');
+				if (!divider)
+					continue;
 
 				/*
 				**	Split the line into entry and value sections. Be sure to catch the
@@ -360,27 +373,30 @@ int INIClass::Load(Straw & ffile)
 				*/
 				*divider++ = '\0';
 				strtrim(buffer);
-				if (!strlen(buffer)) continue;
+				if (!strlen(buffer))
+					continue;
 
 				strtrim(divider);
 				char space[] = " ";
-				if (!strlen(divider)) {
+				if (!strlen(divider))
+				{
 					if (KeepBlankEntries)
 						divider = space;
 					else
 						continue;
 				}
 
-
-				INIEntry * entryptr = W3DNEW INIEntry(strdup(buffer), strdup(divider));
-				if (entryptr == nullptr) {
+				INIEntry* entryptr = W3DNEW INIEntry(strdup(buffer), strdup(divider));
+				if (entryptr == nullptr)
+				{
 					delete secptr;
 					Clear();
-					return(false);
+					return (false);
 				}
 
 				// 12/09/97 EHC - check to see if an entry with this ID already exists
-				if (secptr->EntryIndex.Is_Present(entryptr->Index_ID())) {
+				if (secptr->EntryIndex.Is_Present(entryptr->Index_ID()))
+				{
 					DuplicateCRCError("INIClass::Load", secptr->Section, buffer);
 					delete entryptr;
 					continue;
@@ -394,60 +410,60 @@ int INIClass::Load(Straw & ffile)
 			**	All the entries for this section have been parsed. If this section is blank, then
 			**	don't bother storing it.
 			*/
-			if (secptr->EntryList.Is_Empty()) {
+			if (secptr->EntryList.Is_Empty())
+			{
 				delete secptr;
-			} else {
+			}
+			else
+			{
 				SectionIndex->Add_Index(secptr->Index_ID(), secptr);
 				SectionList->Add_Tail(secptr);
 			}
 		}
 	}
-	return(true);
+	return (true);
 }
 
-
 // All existing data in the file, if it was present, is replaced.
-int INIClass::Save(FileClass & file) const
+int INIClass::Save(FileClass& file) const
 {
 	FilePipe fp(file);
 	delete[] Filename;
 	Filename = nstrdup(file.File_Name());
-	return(Save(fp));
+	return (Save(fp));
 }
 
-
 // All existing data in the file, if it was present, is replaced.
-int INIClass::Save(const char *filename) const
+int INIClass::Save(const char* filename) const
 {
-	FileClass *file=_TheWritingFileFactory->Get_File(filename);
-	int retval=0;
-	if ( file ) {
-		retval=Save(*file);
+	FileClass* file = _TheWritingFileFactory->Get_File(filename);
+	int retval = 0;
+	if (file)
+	{
+		retval = Save(*file);
 		_TheWritingFileFactory->Return_File(file);
 	}
-	file=nullptr;
+	file = nullptr;
 
 	delete[] Filename;
 	Filename = nstrdup(filename);
 
-	return(retval);
+	return (retval);
 }
 
-
-
-int INIClass::Save(Pipe & pipe) const
+int INIClass::Save(Pipe& pipe) const
 {
 	int total = 0;
 
-	#ifdef _UNIX
-		const char *EOL="\n";
-	#else
-		const char *EOL="\r\n";
-	#endif
+#ifdef _UNIX
+	const char* EOL = "\n";
+#else
+	const char* EOL = "\r\n";
+#endif
 
-	INISection * secptr = SectionList->First();
-	while (secptr && secptr->Is_Valid()) {
-
+	INISection* secptr = SectionList->First();
+	while (secptr && secptr->Is_Valid())
+	{
 		/*
 		**	Output the section identifier.
 		*/
@@ -459,8 +475,9 @@ int INIClass::Save(Pipe & pipe) const
 		/*
 		**	Output all the entries and values in this section.
 		*/
-		INIEntry * entryptr = secptr->EntryList.First();
-		while (entryptr && entryptr->Is_Valid()) {
+		INIEntry* entryptr = secptr->EntryList.First();
+		while (entryptr && entryptr->Is_Valid())
+		{
 			total += pipe.Put(entryptr->Entry, strlen(entryptr->Entry));
 			total += pipe.Put("=", 1);
 			total += pipe.Put(entryptr->Value, strlen(entryptr->Value));
@@ -479,71 +496,71 @@ int INIClass::Save(Pipe & pipe) const
 	}
 	total += pipe.End();
 
-	return(total);
+	return (total);
 }
 
-
-INISection * INIClass::Find_Section(char const * section) const
+INISection* INIClass::Find_Section(char const* section) const
 {
-	if (section != nullptr) {
-//		long crc = CRCEngine()(section, strlen(section));
+	if (section != nullptr)
+	{
+		//		long crc = CRCEngine()(section, strlen(section));
 		long crc = CRC(section);
 
-		if (SectionIndex->Is_Present(crc)) {
-			return((*SectionIndex)[crc]);
+		if (SectionIndex->Is_Present(crc))
+		{
+			return ((*SectionIndex)[crc]);
 		}
 	}
-	return(nullptr);
+	return (nullptr);
 }
-
 
 int INIClass::Section_Count() const
 {
-	return(SectionIndex->Count());
+	return (SectionIndex->Count());
 }
 
-
-int INIClass::Entry_Count(char const * section) const
+int INIClass::Entry_Count(char const* section) const
 {
-	INISection * secptr = Find_Section(section);
-	if (secptr != nullptr) {
-		return(secptr->EntryIndex.Count());
+	INISection* secptr = Find_Section(section);
+	if (secptr != nullptr)
+	{
+		return (secptr->EntryIndex.Count());
 	}
-	return(0);
+	return (0);
 }
 
-
-INIEntry * INIClass::Find_Entry(char const * section, char const * entry) const
+INIEntry* INIClass::Find_Entry(char const* section, char const* entry) const
 {
-	INISection * secptr = Find_Section(section);
-	if (secptr != nullptr) {
-		return(secptr->Find_Entry(entry));
+	INISection* secptr = Find_Section(section);
+	if (secptr != nullptr)
+	{
+		return (secptr->Find_Entry(entry));
 	}
-	return(nullptr);
+	return (nullptr);
 }
-
 
 // The entry identifier is the text that appears to the left of the "=" character.
-char const * INIClass::Get_Entry(char const * section, int index) const
+char const* INIClass::Get_Entry(char const* section, int index) const
 {
-	INISection * secptr = Find_Section(section);
+	INISection* secptr = Find_Section(section);
 
-	if (secptr != nullptr && index < secptr->EntryIndex.Count()) {
-		INIEntry * entryptr = secptr->EntryList.First();
+	if (secptr != nullptr && index < secptr->EntryIndex.Count())
+	{
+		INIEntry* entryptr = secptr->EntryList.First();
 
-		while (entryptr != nullptr && entryptr->Is_Valid()) {
-			if (index == 0) return(entryptr->Entry);
+		while (entryptr != nullptr && entryptr->Is_Valid())
+		{
+			if (index == 0)
+				return (entryptr->Entry);
 			index--;
 			entryptr = entryptr->Next();
 		}
 	}
-	return(nullptr);
+	return (nullptr);
 }
 
-
-
 // Count how many entries begin with a certain prefix followed by a range of numbers.
-unsigned INIClass::Enumerate_Entries(const char *Section, const char * Entry_Prefix, unsigned StartNumber, unsigned EndNumber)
+unsigned INIClass::Enumerate_Entries(const char* Section, const char* Entry_Prefix, unsigned StartNumber, unsigned EndNumber)
 {
 	unsigned count = StartNumber;
 	bool present = false;
@@ -552,21 +569,21 @@ unsigned INIClass::Enumerate_Entries(const char *Section, const char * Entry_Pre
 	{
 		snprintf(entry, ARRAY_SIZE(entry), "%s%d", Entry_Prefix, count);
 		present = Is_Present(Section, entry);
-		if(present)
+		if (present)
 			count++;
-	} while(present && (count < EndNumber));
+	}
+	while (present && (count < EndNumber));
 
 	return (count - StartNumber);
 }
 
-
-
 // The data is converted into displayable form and then broken into lines that are stored in
 // sequence to the section. A section used to store data in this fashion can not be used for any
 // other entries.
-bool INIClass::Put_UUBlock(char const * section, void const * block, int len)
+bool INIClass::Put_UUBlock(char const* section, void const* block, int len)
 {
-	if (section == nullptr || block == nullptr || len < 1) return(false);
+	if (section == nullptr || block == nullptr || len < 1)
+		return (false);
 
 	Clear(section);
 
@@ -576,30 +593,32 @@ bool INIClass::Put_UUBlock(char const * section, void const * block, int len)
 
 	int counter = 1;
 
-	for (;;) {
+	for (;;)
+	{
 		char buffer[71];
 		char sbuffer[32];
 
-		int length = bstraw.Get(buffer, sizeof(buffer)-1);
+		int length = bstraw.Get(buffer, sizeof(buffer) - 1);
 		buffer[length] = '\0';
-		if (length == 0) break;
+		if (length == 0)
+			break;
 
 		sprintf(sbuffer, "%d", counter);
 		Put_String(section, sbuffer, buffer);
 		counter++;
 	}
-	return(true);
+	return (true);
 }
-
 
 // Decomposes all the entries in the specified section into a binary block of data. A section
 // processed by this routine can contain no other entries than those put there by a previous call to
 // Put_UUBlock.
 // WARNING: If the number of bytes retrieved exactly matches the length of the buffer specified,
 // then you might have a condition of buffer "overflow".
-int INIClass::Get_UUBlock(char const * section, void * block, int len) const
+int INIClass::Get_UUBlock(char const* section, void* block, int len) const
 {
-	if (section == nullptr) return(0);
+	if (section == nullptr)
+		return (0);
 
 	Base64Pipe b64pipe(Base64Pipe::DECODE);
 	BufferPipe bpipe(block, len);
@@ -608,7 +627,8 @@ int INIClass::Get_UUBlock(char const * section, void * block, int len) const
 
 	int total = 0;
 	int counter = Entry_Count(section);
-	for (int index = 0; index < counter; index++) {
+	for (int index = 0; index < counter; index++)
+	{
 		char buffer[128];
 
 		int length = Get_String(section, Get_Entry(section, index), "=", buffer, sizeof(buffer));
@@ -616,14 +636,10 @@ int INIClass::Get_UUBlock(char const * section, void * block, int len) const
 		total += outcount;
 	}
 	total += b64pipe.End();
-	return(total);
+	return (total);
 }
 
-
-
-
-
-const WideStringClass& INIClass::Get_Wide_String(WideStringClass& new_string, char const * section, char const * entry, unichar const * defvalue) const
+const WideStringClass& INIClass::Get_Wide_String(WideStringClass& new_string, char const* section, char const* entry, unichar const* defvalue) const
 {
 	unichar out[1024];
 	char buffer[1024];
@@ -633,81 +649,80 @@ const WideStringClass& INIClass::Get_Wide_String(WideStringClass& new_string, ch
 	b64pipe.Put_To(&bpipe);
 
 	int length = Get_String(section, entry, "", buffer, sizeof(buffer));
-	if (length == 0) {
+	if (length == 0)
+	{
 		new_string = defvalue;
-	} else {
+	}
+	else
+	{
 		int outcount = b64pipe.Put(buffer, length);
 		outcount += b64pipe.End();
 		new_string = out;
 	}
-	return(new_string);
+	return (new_string);
 }
 
-
-
-
-bool INIClass::Put_Wide_String(char const * section, char const * entry, unichar const * string)
+bool INIClass::Put_Wide_String(char const* section, char const* entry, unichar const* string)
 {
-	if (section == nullptr || entry == nullptr || string == nullptr) {
-		return(false);
+	if (section == nullptr || entry == nullptr || string == nullptr)
+	{
+		return (false);
 	}
 
 	WideStringClass temp_string(string, true);
 	int len = temp_string.Get_Length();
 
-	if (len == 0) {
+	if (len == 0)
+	{
 		Put_String(section, entry, "");
-	} else {
+	}
+	else
+	{
+		char* buffer = (char*)_alloca((len * 8) + 32);
 
-		char *buffer = (char*) _alloca((len * 8) + 32);
-
-		BufferStraw straw(string, (len*2) + 2);		// Convert from shorts to bytes, plus 2 for terminator.
+		BufferStraw straw(string, (len * 2) + 2);    // Convert from shorts to bytes, plus 2 for terminator.
 		Base64Straw bstraw(Base64Straw::ENCODE);
 		bstraw.Get_From(straw);
 
 		int new_length = 0;
 		int added = 0;
-		do {
+		do
+		{
 			added = bstraw.Get(buffer + new_length, 16);
 			new_length += added;
-		} while (added);
+		}
+		while (added);
 		buffer[new_length] = 0;
 		WWASSERT(new_length != 0);
 		Put_String(section, entry, buffer);
 	}
-	return(true);
+	return (true);
 }
 
-
-
-
-
-bool INIClass::Put_UUBlock(char const * section, char const *entry, void const * block, int len)
+bool INIClass::Put_UUBlock(char const* section, char const* entry, void const* block, int len)
 {
-	if (section == nullptr || block == nullptr || len < 1) return(false);
+	if (section == nullptr || block == nullptr || len < 1)
+		return (false);
 
 	BufferStraw straw(block, len);
 	Base64Straw bstraw(Base64Straw::ENCODE);
 	bstraw.Get_From(straw);
 
-	char *buffer = (char*) _alloca(len * 3);
+	char* buffer = (char*)_alloca(len * 3);
 	int length = bstraw.Get(buffer, (len * 3) - 1);
 
 	buffer[length] = '\0';
 	Put_String(section, entry, buffer);
 
-	return(true);
+	return (true);
 }
 
-
-
-
-
-
-int INIClass::Get_UUBlock(char const * section, char const *entry, void * block, int len) const
+int INIClass::Get_UUBlock(char const* section, char const* entry, void* block, int len) const
 {
-	if (section == nullptr) return(0);
-	if (entry == nullptr) return(0);
+	if (section == nullptr)
+		return (0);
+	if (entry == nullptr)
+		return (0);
 
 	Base64Pipe b64pipe(Base64Pipe::DECODE);
 	BufferPipe bpipe(block, len);
@@ -715,35 +730,29 @@ int INIClass::Get_UUBlock(char const * section, char const *entry, void * block,
 	b64pipe.Put_To(&bpipe);
 
 	int total = 0;
-	char *buffer = (char*) _alloca(len * 3);
+	char* buffer = (char*)_alloca(len * 3);
 
-	int length = Get_String(section, entry, "=", buffer, len*3);
+	int length = Get_String(section, entry, "=", buffer, len * 3);
 	int outcount = b64pipe.Put(buffer, length);
 	total += outcount;
 	total += b64pipe.End();
-	return(total);
+	return (total);
 }
-
-
-
-
-
-
-
 
 // The text is broken up into lines and each line is then stored as a numbered entry in the
 // specified section. A section used to store text in this way can not be used to hold any other
 // entries. The text is presumed to contain space characters scattered throughout it and that one
 // space between words and sentences is natural.
-bool INIClass::Put_TextBlock(char const * section, char const * text)
+bool INIClass::Put_TextBlock(char const* section, char const* text)
 {
-	if (section == nullptr) return(false);
+	if (section == nullptr)
+		return (false);
 
 	Clear(section);
 
 	int index = 1;
-	while (text != nullptr && *text != 0) {
-
+	while (text != nullptr && *text != 0)
+	{
 		char buffer[128];
 
 		strlcpy(buffer, text, 76);
@@ -755,18 +764,25 @@ bool INIClass::Put_TextBlock(char const * section, char const * text)
 		**	Scan backward looking for a good break position.
 		*/
 		int count = strlen(buffer);
-		if (count > 0) {
-			if (count >= 75) {
-				while (count) {
+		if (count > 0)
+		{
+			if (count >= 75)
+			{
+				while (count)
+				{
 					char c = buffer[count];
 
-					if (isspace(c)) break;
+					if (isspace(c))
+						break;
 					count--;
 				}
 
-				if (count == 0) {
+				if (count == 0)
+				{
 					break;
-				} else {
+				}
+				else
+				{
 					buffer[count] = '\0';
 				}
 			}
@@ -774,34 +790,38 @@ bool INIClass::Put_TextBlock(char const * section, char const * text)
 			strtrim(buffer);
 			Put_String(section, b, buffer);
 			index++;
-			text = ((char  *)text) + count;
-		} else {
+			text = ((char*)text) + count;
+		}
+		else
+		{
 			break;
 		}
 	}
-	return(true);
+	return (true);
 }
-
 
 // Formats all entries in the specified section into a block of normalized text. That is, text with
 // single spaces between each concatenated line. Use Put_TextBlock to build the entries in the
 // section. The text will, at most, fill the buffer with the last character being forced to null.
 // The trailing null is not counted in the returned length.
-int INIClass::Get_TextBlock(char const * section, char * buffer, int len) const
+int INIClass::Get_TextBlock(char const* section, char* buffer, int len) const
 {
-	if (len <= 0) return(0);
+	if (len <= 0)
+		return (0);
 
 	buffer[0] = '\0';
-	if (len <= 1) return(0);
+	if (len <= 1)
+		return (0);
 
 	int elen = Entry_Count(section);
 	int total = 0;
-	for (int index = 0; index < elen; index++) {
-
+	for (int index = 0; index < elen; index++)
+	{
 		/*
 		**	Add spacers between lines of fetched text.
 		*/
-		if (index > 0) {
+		if (index > 0)
+		{
 			*buffer++ = ' ';
 			len--;
 			total++;
@@ -813,178 +833,187 @@ int INIClass::Get_TextBlock(char const * section, char * buffer, int len) const
 		total += partial;
 		buffer += partial;
 		len -= partial;
-		if (len <= 1) break;
+		if (len <= 1)
+			break;
 	}
-	return(total);
+	return (total);
 }
-
 
 // Stores a signed integer into the INI data base. The format is generally only a cosmetic effect:
 // 0 is plain decimal, 1 is hexadecimal with trailing "h", 2 is hexadecimal with leading "$". The
 // Get_Int operation will interpret the value the same regardless of what format was used.
-bool INIClass::Put_Int(char const * section, char const * entry, int number, int format)
+bool INIClass::Put_Int(char const* section, char const* entry, int number, int format)
 {
 	char buffer[64];
 
-	switch (format) {
-		default:
-		case 0:
-			sprintf(buffer, "%d", number);
-			break;
+	switch (format)
+	{
+	default:
+	case 0:
+		sprintf(buffer, "%d", number);
+		break;
 
-		case 1:
-			sprintf(buffer, "%Xh", number);
-			break;
+	case 1:
+		sprintf(buffer, "%Xh", number);
+		break;
 
-		case 2:
-			sprintf(buffer, "$%X", number);
-			break;
+	case 2:
+		sprintf(buffer, "$%X", number);
+		break;
 	}
-	return(Put_String(section, entry, buffer));
+	return (Put_String(section, entry, buffer));
 }
 
-
 // All the formats written by Put_Int are understood.
-int INIClass::Get_Int(char const * section, char const * entry, int defvalue) const
+int INIClass::Get_Int(char const* section, char const* entry, int defvalue) const
 {
 	/*
 	**	Verify that the parameters are nominally correct.
 	*/
-	if (section == nullptr || entry == nullptr) return(defvalue);
+	if (section == nullptr || entry == nullptr)
+		return (defvalue);
 
-	INIEntry * entryptr = Find_Entry(section, entry);
-	if (entryptr && entryptr->Value != nullptr) {
-
-		if (*entryptr->Value == '$') {
+	INIEntry* entryptr = Find_Entry(section, entry);
+	if (entryptr && entryptr->Value != nullptr)
+	{
+		if (*entryptr->Value == '$')
+		{
 			sscanf(entryptr->Value, "$%x", &defvalue);
-		} else {
-			if (tolower(entryptr->Value[strlen(entryptr->Value)-1]) == 'h') {
+		}
+		else
+		{
+			if (tolower(entryptr->Value[strlen(entryptr->Value) - 1]) == 'h')
+			{
 				sscanf(entryptr->Value, "%xh", &defvalue);
-			} else {
+			}
+			else
+			{
 				defvalue = atoi(entryptr->Value);
 			}
 		}
 	}
-	return(defvalue);
+	return (defvalue);
 }
 
-
-
-bool INIClass::Put_Rect(char const * section, char const * entry, Rect const & value)
+bool INIClass::Put_Rect(char const* section, char const* entry, Rect const& value)
 {
 	char buffer[64];
 
 	sprintf(buffer, "%d,%d,%d,%d", value.X, value.Y, value.Width, value.Height);
-	return(Put_String(section, entry, buffer));
+	return (Put_String(section, entry, buffer));
 }
 
-
-Rect const INIClass::Get_Rect(char const * section, char const * entry, Rect const & defvalue) const
+Rect const INIClass::Get_Rect(char const* section, char const* entry, Rect const& defvalue) const
 {
 	char buffer[64];
 
-	if (Get_String(section, entry, "0,0,0,0", buffer, sizeof(buffer))) {
+	if (Get_String(section, entry, "0,0,0,0", buffer, sizeof(buffer)))
+	{
 		Rect retval = defvalue;
 		sscanf(buffer, "%d,%d,%d,%d", &retval.X, &retval.Y, &retval.Width, &retval.Height);
-		return(retval);
+		return (retval);
 	}
-	return(defvalue);
+	return (defvalue);
 }
 
-
-bool INIClass::Put_Hex(char const * section, char const * entry, int number)
+bool INIClass::Put_Hex(char const* section, char const* entry, int number)
 {
 	char buffer[64];
 
 	sprintf(buffer, "%X", number);
-	return(Put_String(section, entry, buffer));
+	return (Put_String(section, entry, buffer));
 }
 
-
-int INIClass::Get_Hex(char const * section, char const * entry, int defvalue) const
+int INIClass::Get_Hex(char const* section, char const* entry, int defvalue) const
 {
 	/*
 	**	Verify that the parameters are nominally correct.
 	*/
-	if (section == nullptr || entry == nullptr) return(defvalue);
+	if (section == nullptr || entry == nullptr)
+		return (defvalue);
 
-	INIEntry * entryptr = Find_Entry(section, entry);
-	if (entryptr && entryptr->Value != nullptr) {
+	INIEntry* entryptr = Find_Entry(section, entry);
+	if (entryptr && entryptr->Value != nullptr)
+	{
 		sscanf(entryptr->Value, "%x", &defvalue);
 	}
-	return(defvalue);
+	return (defvalue);
 }
 
-
-float INIClass::Get_Float(char const * section, char const * entry, float defvalue) const
+float INIClass::Get_Float(char const* section, char const* entry, float defvalue) const
 {
 	/*
 	**	Verify that the parameters are nominally correct.
 	*/
-	if (section == nullptr || entry == nullptr) return(defvalue);
+	if (section == nullptr || entry == nullptr)
+		return (defvalue);
 
-	INIEntry * entryptr = Find_Entry(section, entry);
-	if (entryptr != nullptr && entryptr->Value != nullptr) {
+	INIEntry* entryptr = Find_Entry(section, entry);
+	if (entryptr != nullptr && entryptr->Value != nullptr)
+	{
 		float val = defvalue;
 		sscanf(entryptr->Value, "%f", &val);
 		defvalue = val;
-		if (strchr(entryptr->Value, '%') != nullptr) {
+		if (strchr(entryptr->Value, '%') != nullptr)
+		{
 			defvalue /= 100.0f;
 		}
 	}
-	return(defvalue);
+	return (defvalue);
 }
 
-
-bool INIClass::Put_Float(char const * section, char const * entry, float number)
+bool INIClass::Put_Float(char const* section, char const* entry, float number)
 {
 	char buffer[64];
 
 	sprintf(buffer, "%f", number);
-	return(Put_String(section, entry, buffer));
+	return (Put_String(section, entry, buffer));
 }
 
-
-double INIClass::Get_Double(char const * section, char const * entry, double defvalue) const
+double INIClass::Get_Double(char const* section, char const* entry, double defvalue) const
 {
 	/*
 	**	Verify that the parameters are nominally correct.
 	*/
-	if (section == nullptr || entry == nullptr) return(defvalue);
+	if (section == nullptr || entry == nullptr)
+		return (defvalue);
 
-	INIEntry * entryptr = Find_Entry(section, entry);
-	if (entryptr != nullptr && entryptr->Value != nullptr) {
+	INIEntry* entryptr = Find_Entry(section, entry);
+	if (entryptr != nullptr && entryptr->Value != nullptr)
+	{
 		double val = defvalue;
 		sscanf(entryptr->Value, "%lf", &val);
 		defvalue = val;
-		if (strchr(entryptr->Value, '%') != nullptr) {
+		if (strchr(entryptr->Value, '%') != nullptr)
+		{
 			defvalue /= 100.0f;
 		}
 	}
-	return(defvalue);
+	return (defvalue);
 }
 
-
-bool INIClass::Put_Double(char const * section, char const * entry, double number)
+bool INIClass::Put_Double(char const* section, char const* entry, double number)
 {
 	char buffer[64];
 
 	sprintf(buffer, "%lf", number);
-	return(Put_String(section, entry, buffer));
+	return (Put_String(section, entry, buffer));
 }
-
 
 // Any previous matching entry will be replaced. On a duplicate entry CRC, the strings are checked
 // for being identical.
-bool INIClass::Put_String(char const * section, char const * entry, char const * string)
+bool INIClass::Put_String(char const* section, char const* entry, char const* string)
 {
-	if (section == nullptr || entry == nullptr) return(false);
+	if (section == nullptr || entry == nullptr)
+		return (false);
 
-	INISection * secptr = Find_Section(section);
+	INISection* secptr = Find_Section(section);
 
-	if (secptr == nullptr) {
+	if (secptr == nullptr)
+	{
 		secptr = W3DNEW INISection(strdup(section));
-		if (secptr == nullptr) return(false);
+		if (secptr == nullptr)
+			return (false);
 		SectionList->Add_Tail(secptr);
 		SectionIndex->Add_Index(secptr->Index_ID(), secptr);
 	}
@@ -992,83 +1021,93 @@ bool INIClass::Put_String(char const * section, char const * entry, char const *
 	/*
 	**	Remove the old entry if found and print debug message
 	*/
-	INIEntry * entryptr = secptr->Find_Entry(entry);
-	if (entryptr != nullptr) {
-      if (strcmp(entryptr->Entry, entry) != 0) {
-         DuplicateCRCError("INIClass::Put_String", section, entry);
-      } else {
+	INIEntry* entryptr = secptr->Find_Entry(entry);
+	if (entryptr != nullptr)
+	{
+		if (strcmp(entryptr->Entry, entry) != 0)
+		{
+			DuplicateCRCError("INIClass::Put_String", section, entry);
+		}
+		else
+		{
 #if 0
 			OutputDebugString("INIClass::Put_String - Duplicate Entry \"");
 	   	OutputDebugString(entry);
 		   OutputDebugString("\"\n");
 #endif
-      }
-   	secptr->EntryIndex.Remove_Index(entryptr->Index_ID());
-	   delete entryptr;
+		}
+		secptr->EntryIndex.Remove_Index(entryptr->Index_ID());
+		delete entryptr;
 	}
 
 	/*
 	**	Create and add the new entry.
 	*/
-	if (string != nullptr && strlen(string) > 0) {
+	if (string != nullptr && strlen(string) > 0)
+	{
 		entryptr = W3DNEW INIEntry(strdup(entry), strdup(string));
 
 		// If this assert fires, then the string will be truncated on load, because
 		// there will not be enough room in the loading buffer!
 		WWASSERT(strlen(string) < MAX_LINE_LENGTH);
 
-		if (entryptr == nullptr) {
-			return(false);
+		if (entryptr == nullptr)
+		{
+			return (false);
 		}
 		secptr->EntryList.Add_Tail(entryptr);
 		secptr->EntryIndex.Add_Index(entryptr->Index_ID(), entryptr);
 	}
-	return(true);
+	return (true);
 }
-
 
 // Retrieves the entire text to the right of the "=" character. The maximum string length that could
 // be retrieved will be one less than the buffer size, due to the forced trailing zero.
-int INIClass::Get_String(char const * section, char const * entry, char const * defvalue, char * buffer, int size) const
+int INIClass::Get_String(char const* section, char const* entry, char const* defvalue, char* buffer, int size) const
 {
 	/*
 	**	Verify that the parameters are nominally legal.
 	*/
-//	if (buffer != nullptr && size > 0) {
-//		buffer[0] = '\0';
-//	}
-	if (buffer == nullptr || size < 2 || section == nullptr || entry == nullptr) return(0);
+	//	if (buffer != nullptr && size > 0) {
+	//		buffer[0] = '\0';
+	//	}
+	if (buffer == nullptr || size < 2 || section == nullptr || entry == nullptr)
+		return (0);
 
 	/*
 	**	Fetch the entry string if it is present. If not, then the normal default
 	**	value will be used as the entry value.
 	*/
-	INIEntry * entryptr = Find_Entry(section, entry);
-	if (entryptr != nullptr && entryptr->Value != nullptr) {
+	INIEntry* entryptr = Find_Entry(section, entry);
+	if (entryptr != nullptr && entryptr->Value != nullptr)
+	{
 		defvalue = entryptr->Value;
 	}
 
 	/*
 	**	Fill in the buffer with the entry value and return with the length of the string.
 	*/
-	if (defvalue == nullptr) {
+	if (defvalue == nullptr)
+	{
 		buffer[0] = '\0';
-		return(0);
-	} else {
+		return (0);
+	}
+	else
+	{
 		strlcpy(buffer, defvalue, size);
 		strtrim(buffer);
-		return(strlen(buffer));
+		return (strlen(buffer));
 	}
 }
-
 
 /*
 ** GetString
 */
-const StringClass& INIClass::Get_String(StringClass& new_string, char const * section, char const * entry, char const * defvalue) const
+const StringClass& INIClass::Get_String(StringClass& new_string, char const* section, char const* entry, char const* defvalue) const
 {
-	if (section == nullptr || entry == nullptr) {
-		new_string="";
+	if (section == nullptr || entry == nullptr)
+	{
+		new_string = "";
 		return new_string;
 	}
 
@@ -1076,94 +1115,107 @@ const StringClass& INIClass::Get_String(StringClass& new_string, char const * se
 	**	Fetch the entry string if it is present. If not, then the normal default
 	**	value will be used as the entry value.
 	*/
-	INIEntry * entryptr = Find_Entry(section, entry);
-	if (entryptr != nullptr) {
+	INIEntry* entryptr = Find_Entry(section, entry);
+	if (entryptr != nullptr)
+	{
 		defvalue = entryptr->Value;
 	}
 
-	if (defvalue == nullptr) {
-		new_string="";
+	if (defvalue == nullptr)
+	{
+		new_string = "";
 		return new_string;
 	}
-	new_string=defvalue;
+	new_string = defvalue;
 	return new_string;
 }
 
-
-
 // Retrieves the entire text to the right of the "=" character.
-char *INIClass::Get_Alloc_String(char const * section, char const * entry, char const * defvalue) const
+char* INIClass::Get_Alloc_String(char const* section, char const* entry, char const* defvalue) const
 {
-	if (section == nullptr || entry == nullptr) return(nullptr);
+	if (section == nullptr || entry == nullptr)
+		return (nullptr);
 
 	/*
 	**	Fetch the entry string if it is present. If not, then the normal default
 	**	value will be used as the entry value.
 	*/
-	INIEntry * entryptr = Find_Entry(section, entry);
-	if (entryptr != nullptr) {
+	INIEntry* entryptr = Find_Entry(section, entry);
+	if (entryptr != nullptr)
+	{
 		defvalue = entryptr->Value;
 	}
 
-	if (defvalue == nullptr) return nullptr;
-	return(strdup(defvalue));
+	if (defvalue == nullptr)
+		return nullptr;
+	return (strdup(defvalue));
 }
 
-int INIClass::Get_List_Index(char const * section, char const * entry, int const defvalue, char *list[])
+int INIClass::Get_List_Index(char const* section, char const* entry, int const defvalue, char* list[])
 {
-	if (section == nullptr || entry == nullptr) return(0);
+	if (section == nullptr || entry == nullptr)
+		return (0);
 
-	INIEntry * entryptr = Find_Entry(section, entry);
-	if (entryptr == nullptr || entryptr->Value == nullptr) {
+	INIEntry* entryptr = Find_Entry(section, entry);
+	if (entryptr == nullptr || entryptr->Value == nullptr)
+	{
 		return defvalue;
 	}
 
-	for (int lp = 0; list[lp]; lp++) {
-		if (stricmp(entryptr->Value, list[lp]) == 0) {
+	for (int lp = 0; list[lp]; lp++)
+	{
+		if (stricmp(entryptr->Value, list[lp]) == 0)
+		{
 			return lp;
 		}
 		assert(lp < 1000);
 	}
 	return defvalue;
 }
-int INIClass::Get_Int_Bitfield(char const * section, char const * entry, int defvalue, char *list[])
+int INIClass::Get_Int_Bitfield(char const* section, char const* entry, int defvalue, char* list[])
 {
 	// if we can't find the entry or the entry is null just return the default value
-	INIEntry * entryptr = Find_Entry(section, entry);
-	if (entryptr == nullptr || entryptr->Value == nullptr) {
+	INIEntry* entryptr = Find_Entry(section, entry);
+	if (entryptr == nullptr || entryptr->Value == nullptr)
+	{
 		return defvalue;
 	}
 
 	// swim through the entry breaking it down into its token pieces and
 	// get the bitfield value for each piece.
 	// int count	= 0; (gth) initailized but not referenced...
-	int retval	= 0;
-	char *str	= strdup(entryptr->Value);
+	int retval = 0;
+	char* str = strdup(entryptr->Value);
 
-   int lp;
-	for (char *token = strtok(str, "|+"); token; token = strtok(nullptr, "|+")) {
-		for (lp = 0; list[lp]; lp++) {
+	int lp;
+	for (char* token = strtok(str, "|+"); token; token = strtok(nullptr, "|+"))
+	{
+		for (lp = 0; list[lp]; lp++)
+		{
 			// if this list entry matches our string token then we need
 			// to set this bit.
-			if (stricmp(token, list[lp]) == 0) {
+			if (stricmp(token, list[lp]) == 0)
+			{
 				retval |= (1 << lp);
 				break;
 			}
 		}
 		// if we reached the end of the list and found nothing then we need
 		// to assert since we have an unidentified value
-		if (list[lp] == nullptr) assert(lp < 1000);
+		if (list[lp] == nullptr)
+			assert(lp < 1000);
 	}
 	free(str);
 	return retval;
 }
 
-int *	INIClass::Get_Alloc_Int_Array(char const * section, char const * entry, int listend)
+int* INIClass::Get_Alloc_Int_Array(char const* section, char const* entry, int listend)
 {
-	int *retval = nullptr;
+	int* retval = nullptr;
 
-	INIEntry * entryptr = Find_Entry(section, entry);
-	if (entryptr == nullptr || entryptr->Value == nullptr) {
+	INIEntry* entryptr = Find_Entry(section, entry);
+	if (entryptr == nullptr || entryptr->Value == nullptr)
+	{
 		retval = W3DNEWARRAY int[1];
 		retval[0] = listend;
 
@@ -1173,19 +1225,21 @@ int *	INIClass::Get_Alloc_Int_Array(char const * section, char const * entry, in
 	// count all the tokens in the string.  Each token should represent an
 	// integer number.
 	int count = 0;
-	char *str = strdup(entryptr->Value);
-	char *token;
-	for (token = strtok(str, " "); token; token = strtok(nullptr, " ")) {
+	char* str = strdup(entryptr->Value);
+	char* token;
+	for (token = strtok(str, " "); token; token = strtok(nullptr, " "))
+	{
 		count++;
 	}
 	free(str);
 
 	// now that we know how many tokens there are in the string, allocate a int
 	// array to hold the tokens and parse out the actual values.
-	retval	= W3DNEWARRAY int[count+1];
-	count		= 0;
-	str		= strdup(entryptr->Value);
-	for (token = strtok(str, " "); token; token = strtok(nullptr, " ")) {
+	retval = W3DNEWARRAY int[count + 1];
+	count = 0;
+	str = strdup(entryptr->Value);
+	for (token = strtok(str, " "); token; token = strtok(nullptr, " "))
+	{
 		retval[count] = atoi(token);
 		count++;
 	}
@@ -1200,158 +1254,160 @@ int *	INIClass::Get_Alloc_Int_Array(char const * section, char const * entry, in
 }
 
 // The boolean value will be stored as "yes" or "no".
-bool INIClass::Put_Bool(char const * section, char const * entry, bool value)
+bool INIClass::Put_Bool(char const* section, char const* entry, bool value)
 {
-	if (value) {
-		return(Put_String(section, entry, "yes"));
-	} else {
-		return(Put_String(section, entry, "no"));
+	if (value)
+	{
+		return (Put_String(section, entry, "yes"));
+	}
+	else
+	{
+		return (Put_String(section, entry, "no"));
 	}
 }
 
-
 // The boolean value is interpreted using the standard boolean conventions. e.g., "Yes", "Y", "1",
 // "True", "T" are all considered to be a TRUE boolean value.
-bool INIClass::Get_Bool(char const * section, char const * entry, bool defvalue) const
+bool INIClass::Get_Bool(char const* section, char const* entry, bool defvalue) const
 {
 	/*
 	**	Verify that the parameters are nominally correct.
 	*/
-	if (section == nullptr || entry == nullptr) return(defvalue);
+	if (section == nullptr || entry == nullptr)
+		return (defvalue);
 
-	INIEntry * entryptr = Find_Entry(section, entry);
-	if (entryptr && entryptr->Value != nullptr) {
-		switch (toupper(*entryptr->Value)) {
-			case 'Y':
-			case 'T':
-			case '1':
-				return(true);
+	INIEntry* entryptr = Find_Entry(section, entry);
+	if (entryptr && entryptr->Value != nullptr)
+	{
+		switch (toupper(*entryptr->Value))
+		{
+		case 'Y':
+		case 'T':
+		case '1':
+			return (true);
 
-			case 'N':
-			case 'F':
-			case '0':
-				return(false);
+		case 'N':
+		case 'F':
+		case '0':
+			return (false);
 		}
 	}
-	return(defvalue);
+	return (defvalue);
 }
 
-
-bool INIClass::Put_Point(char const * section, char const * entry, TPoint2D<int> const & value)
+bool INIClass::Put_Point(char const* section, char const* entry, TPoint2D<int> const& value)
 {
 	char buffer[54];
 	sprintf(buffer, "%d,%d", value.X, value.Y);
-	return(Put_String(section, entry, buffer));
+	return (Put_String(section, entry, buffer));
 }
 
-
-TPoint2D<int> const INIClass::Get_Point(char const * section, char const * entry, TPoint2D<int> const & defvalue) const
+TPoint2D<int> const INIClass::Get_Point(char const* section, char const* entry, TPoint2D<int> const& defvalue) const
 {
 	char buffer[64];
-	if (Get_String(section, entry, "", buffer, sizeof(buffer))) {
-		int x,y;
+	if (Get_String(section, entry, "", buffer, sizeof(buffer)))
+	{
+		int x, y;
 		sscanf(buffer, "%d,%d", &x, &y);
-		return(TPoint2D<int>(x, y));
+		return (TPoint2D<int>(x, y));
 	}
-	return(defvalue);
+	return (defvalue);
 }
 
-
-bool INIClass::Put_Point(char const * section, char const * entry, TPoint3D<int> const & value)
+bool INIClass::Put_Point(char const* section, char const* entry, TPoint3D<int> const& value)
 {
 	char buffer[54];
 	sprintf(buffer, "%d,%d,%d", value.X, value.Y, value.Z);
-	return(Put_String(section, entry, buffer));
+	return (Put_String(section, entry, buffer));
 }
 
-
-TPoint3D<int> const INIClass::Get_Point(char const * section, char const * entry, TPoint3D<int> const & defvalue) const
+TPoint3D<int> const INIClass::Get_Point(char const* section, char const* entry, TPoint3D<int> const& defvalue) const
 {
 	char buffer[64];
-	if (Get_String(section, entry, "", buffer, sizeof(buffer))) {
-		int x,y,z;
+	if (Get_String(section, entry, "", buffer, sizeof(buffer)))
+	{
+		int x, y, z;
 		sscanf(buffer, "%d,%d,%d", &x, &y, &z);
-		return(TPoint3D<int>(x, y, z));
+		return (TPoint3D<int>(x, y, z));
 	}
-	return(defvalue);
+	return (defvalue);
 }
 
-
-bool INIClass::Put_Point(char const * section, char const * entry, TPoint3D<float> const & value)
+bool INIClass::Put_Point(char const* section, char const* entry, TPoint3D<float> const& value)
 {
 	char buffer[54];
 	sprintf(buffer, "%f,%f,%f", (float)value.X, (float)value.Y, (float)value.Z);
-	return(Put_String(section, entry, buffer));
+	return (Put_String(section, entry, buffer));
 }
 
-
-TPoint3D<float> const INIClass::Get_Point(char const * section, char const * entry, TPoint3D<float> const & defvalue) const
+TPoint3D<float> const INIClass::Get_Point(char const* section, char const* entry, TPoint3D<float> const& defvalue) const
 {
 	char buffer[64];
-	if (Get_String(section, entry, "", buffer, sizeof(buffer))) {
-		float x,y,z;
+	if (Get_String(section, entry, "", buffer, sizeof(buffer)))
+	{
+		float x, y, z;
 		sscanf(buffer, "%f,%f,%f", &x, &y, &z);
-		return(TPoint3D<float>(x, y, z));
+		return (TPoint3D<float>(x, y, z));
 	}
-	return(defvalue);
+	return (defvalue);
 }
 
-
-TPoint2D<float> const INIClass::Get_Point(char const * section, char const * entry, TPoint2D<float> const & defvalue) const
+TPoint2D<float> const INIClass::Get_Point(char const* section, char const* entry, TPoint2D<float> const& defvalue) const
 {
 	char buffer[64];
-	if (Get_String(section, entry, "", buffer, sizeof(buffer))) {
-		float x,y;
+	if (Get_String(section, entry, "", buffer, sizeof(buffer)))
+	{
+		float x, y;
 		sscanf(buffer, "%f,%f", &x, &y);
-		return(TPoint2D<float>(x, y));
+		return (TPoint2D<float>(x, y));
 	}
-	return(defvalue);
+	return (defvalue);
 }
-
 
 // This is used for internal database maintenance.
-INIEntry * INISection::Find_Entry(char const * entry) const
+INIEntry* INISection::Find_Entry(char const* entry) const
 {
-	if (entry != nullptr) {
-//		int crc = CRCEngine()(entry, strlen(entry));
+	if (entry != nullptr)
+	{
+		//		int crc = CRCEngine()(entry, strlen(entry));
 		int crc = CRC::String(entry);
-		if (EntryIndex.Is_Present(crc)) {
-			return(EntryIndex[crc]);
+		if (EntryIndex.Is_Present(crc))
+		{
+			return (EntryIndex[crc]);
 		}
 	}
-	return(nullptr);
+	return (nullptr);
 }
 
-
 // Leading and trailing blanks are also removed.
-void INIClass::Strip_Comments(char * buffer)
+void INIClass::Strip_Comments(char* buffer)
 {
-	if (buffer != nullptr) {
-		char * comment = strchr(buffer, ';');
-		if (comment) {
+	if (buffer != nullptr)
+	{
+		char* comment = strchr(buffer, ';');
+		if (comment)
+		{
 			*comment = '\0';
 			strtrim(buffer);
 		}
 	}
 }
 
-
 // Returns a (hopefully) unique 32-bit value for a string.
-int INIClass::CRC(const char *string)
+int INIClass::CRC(const char* string)
 {
 	// simply call the CRC class string evaluator.
 	return CRC::String(string);
 }
 
-
 // Displays debug information when a duplicate entry is found in an INI file. In Release mode under
 // Windows, a message box will be displayed.
 // WARNING: Will assert(0) and exit program. INI errors are considered fatal at this time.
-void INIClass::DuplicateCRCError(const char *message, const char *section, const char *entry)
+void INIClass::DuplicateCRCError(const char* message, const char* section, const char* entry)
 {
 	char buffer[512];
 	snprintf(buffer, sizeof(buffer), "%s - Duplicate Entry \"%s\" in section \"%s\" (%s)\n", message,
-		entry, section, Filename);
+	         entry, section, Filename);
 
 	OutputDebugString(buffer);
 	assert(0);
@@ -1363,9 +1419,7 @@ void INIClass::DuplicateCRCError(const char *message, const char *section, const
 #endif
 }
 
-
-void	INIClass::Keep_Blank_Entries (bool keep_blanks)
+void INIClass::Keep_Blank_Entries(bool keep_blanks)
 {
 	KeepBlankEntries = keep_blanks;
 }
-

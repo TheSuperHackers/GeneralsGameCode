@@ -43,7 +43,7 @@
 //-----------------------------------------------------------------------------
 ///////////////////////////////////////////////////////////////////////////////
 
-#include "PreRTS.h"	// This must go first in EVERY cpp file in the GameEngine
+#include "PreRTS.h"    // This must go first in EVERY cpp file in the GameEngine
 
 #include "Common/Dict.h"
 #include "Common/GameMemory.h"
@@ -60,21 +60,21 @@ void Dict::DictPair::copyFrom(DictPair* that)
 		clear();
 	}
 
-	switch(newType)
+	switch (newType)
 	{
-		case DICT_BOOL:
-		case DICT_INT:
-		case DICT_REAL:
-			*this = *that;
-			break;
-		case DICT_ASCIISTRING:
-			this->m_key = that->m_key;
-			*this->asAsciiString() = *that->asAsciiString();
-			break;
-		case DICT_UNICODESTRING:
-			this->m_key = that->m_key;
-			*this->asUnicodeString() = *that->asUnicodeString();
-			break;
+	case DICT_BOOL:
+	case DICT_INT:
+	case DICT_REAL:
+		*this = *that;
+		break;
+	case DICT_ASCIISTRING:
+		this->m_key = that->m_key;
+		*this->asAsciiString() = *that->asAsciiString();
+		break;
+	case DICT_UNICODESTRING:
+		this->m_key = that->m_key;
+		*this->asUnicodeString() = *that->asUnicodeString();
+		break;
 	}
 }
 
@@ -83,17 +83,17 @@ void Dict::DictPair::clear()
 {
 	switch (getType())
 	{
-		case DICT_BOOL:
-		case DICT_INT:
-		case DICT_REAL:
-			m_value = nullptr;
-			break;
-		case DICT_ASCIISTRING:
-			asAsciiString()->clear();
-			break;
-		case DICT_UNICODESTRING:
-			asUnicodeString()->clear();
-			break;
+	case DICT_BOOL:
+	case DICT_INT:
+	case DICT_REAL:
+		m_value = nullptr;
+		break;
+	case DICT_ASCIISTRING:
+		asAsciiString()->clear();
+		break;
+	case DICT_UNICODESTRING:
+		asUnicodeString()->clear();
+		break;
 	}
 }
 
@@ -112,7 +112,8 @@ void Dict::DictPair::setNameAndType(NameKeyType key, Dict::DataType type)
 #ifdef RTS_DEBUG
 void Dict::validate() const
 {
-	if (!m_data) return;
+	if (!m_data)
+		return;
 	DEBUG_ASSERTCRASH(m_data->m_refCount > 0, ("m_refCount is zero"));
 	DEBUG_ASSERTCRASH(m_data->m_refCount < 32000, ("m_refCount is suspiciously large"));
 	DEBUG_ASSERTCRASH(m_data->m_numPairsAllocated > 0, ("m_numPairsAllocated is zero"));
@@ -126,7 +127,7 @@ void Dict::validate() const
 Dict::DictPair* Dict::findPairByKey(NameKeyType key) const
 {
 	DEBUG_ASSERTCRASH(key != NAMEKEY_INVALID, ("invalid namekey!"));
-	DEBUG_ASSERTCRASH((UnsignedInt)key < (1L<<23), ("namekey too large!"));
+	DEBUG_ASSERTCRASH((UnsignedInt)key < (1L << 23), ("namekey too large!"));
 	if (!m_data)
 		return nullptr;
 	DictPair* base = m_data->peek();
@@ -149,11 +150,11 @@ Dict::DictPair* Dict::findPairByKey(NameKeyType key) const
 }
 
 // -----------------------------------------------------
-Dict::DictPair *Dict::ensureUnique(int numPairsNeeded, Bool preserveData, DictPair *pairToTranslate)
+Dict::DictPair* Dict::ensureUnique(int numPairsNeeded, Bool preserveData, DictPair* pairToTranslate)
 {
 	if (m_data &&
-			m_data->m_refCount == 1 &&
-			m_data->m_numPairsAllocated >= numPairsNeeded)
+	    m_data->m_refCount == 1 &&
+	    m_data->m_numPairsAllocated >= numPairsNeeded)
 	{
 		// no buffer manhandling is needed (it's already large enough, and unique to us)
 		return pairToTranslate;
@@ -164,14 +165,14 @@ Dict::DictPair *Dict::ensureUnique(int numPairsNeeded, Bool preserveData, DictPa
 	{
 		DEBUG_ASSERTCRASH(TheDynamicMemoryAllocator != nullptr, ("Cannot use dynamic memory allocator before its initialization. Check static initialization order."));
 		DEBUG_ASSERTCRASH(numPairsNeeded <= MAX_LEN, ("Dict::ensureUnique exceeds max pairs length %d with requested length %d", MAX_LEN, numPairsNeeded));
-		int minBytes = sizeof(Dict::DictPairData) + numPairsNeeded*sizeof(Dict::DictPair);
+		int minBytes = sizeof(Dict::DictPairData) + numPairsNeeded * sizeof(Dict::DictPair);
 		int actualBytes = TheDynamicMemoryAllocator->getActualAllocationSize(minBytes);
 		// note: be certain to alloc with zero; we'll take advantage of the fact that all-zero
 		// is a bit-pattern that happens to init all our pairs to legal values:
 		// type BOOL, key INVALID, value FALSE.
 		newData = (Dict::DictPairData*)TheDynamicMemoryAllocator->allocateBytes(actualBytes, "Dict::ensureUnique");
 		newData->m_refCount = 1;
-		newData->m_numPairsAllocated = (actualBytes - sizeof(Dict::DictPairData))/sizeof(Dict::DictPair);
+		newData->m_numPairsAllocated = (actualBytes - sizeof(Dict::DictPairData)) / sizeof(Dict::DictPair);
 		newData->m_numPairsUsed = 0;
 
 		if (preserveData && m_data)
@@ -197,7 +198,6 @@ Dict::DictPair *Dict::ensureUnique(int numPairsNeeded, Bool preserveData, DictPa
 	return pairToTranslate;
 }
 
-
 // -----------------------------------------------------
 void Dict::clear()
 {
@@ -222,23 +222,24 @@ void Dict::releaseData()
 }
 
 // -----------------------------------------------------
-Dict::Dict(Int numPairsToPreAllocate) : m_data(nullptr)
+Dict::Dict(Int numPairsToPreAllocate)
+	: m_data(nullptr)
 {
-
 	/*
-		This class plays some skanky games, in the name of memory and code
-		efficiency; it assumes all the data types will fit into a pointer.
-		This is currently true, but if that assumption ever changes, all hell
-		will break loose. So we do a quick check to assure this...
+	  This class plays some skanky games, in the name of memory and code
+	  efficiency; it assumes all the data types will fit into a pointer.
+	  This is currently true, but if that assumption ever changes, all hell
+	  will break loose. So we do a quick check to assure this...
 	*/
 	DEBUG_ASSERTCRASH(sizeof(Bool) <= sizeof(void*) &&
-										sizeof(Int) <= sizeof(void*) &&
-										sizeof(Real) <= sizeof(void*) &&
-										sizeof(AsciiString) <= sizeof(void*) &&
-										sizeof(UnicodeString) <= sizeof(void*), ("oops, this code needs attention"));
+	                    sizeof(Int) <= sizeof(void*) &&
+	                    sizeof(Real) <= sizeof(void*) &&
+	                    sizeof(AsciiString) <= sizeof(void*) &&
+	                    sizeof(UnicodeString) <= sizeof(void*),
+	                  ("oops, this code needs attention"));
 
 	if (numPairsToPreAllocate)
-		ensureUnique(numPairsToPreAllocate, false, nullptr);	// will throw on error
+		ensureUnique(numPairsToPreAllocate, false, nullptr);    // will throw on error
 }
 
 // -----------------------------------------------------
@@ -267,77 +268,87 @@ Dict::DataType Dict::getType(NameKeyType key) const
 }
 
 // -----------------------------------------------------
-Bool Dict::getBool(NameKeyType key, Bool *exists/*=nullptr*/) const
+Bool Dict::getBool(NameKeyType key, Bool* exists /*=nullptr*/) const
 {
 	validate();
 	DictPair* pair = findPairByKey(key);
 	if (pair && pair->getType() == DICT_BOOL)
 	{
-		if (exists) *exists = true;
+		if (exists)
+			*exists = true;
 		return *pair->asBool();
 	}
-	DEBUG_ASSERTCRASH(exists != nullptr, ("dict key missing, or of wrong type"));	// only assert if they didn't check result
-	if (exists) *exists = false;
+	DEBUG_ASSERTCRASH(exists != nullptr, ("dict key missing, or of wrong type"));    // only assert if they didn't check result
+	if (exists)
+		*exists = false;
 	return false;
 }
 
 // -----------------------------------------------------
-Int Dict::getInt(NameKeyType key, Bool *exists/*=nullptr*/) const
+Int Dict::getInt(NameKeyType key, Bool* exists /*=nullptr*/) const
 {
 	validate();
 	DictPair* pair = findPairByKey(key);
 	if (pair && pair->getType() == DICT_INT)
 	{
-		if (exists) *exists = true;
+		if (exists)
+			*exists = true;
 		return *pair->asInt();
 	}
-	DEBUG_ASSERTCRASH(exists != nullptr,("dict key missing, or of wrong type"));	// only assert if they didn't check result
-	if (exists) *exists = false;
+	DEBUG_ASSERTCRASH(exists != nullptr, ("dict key missing, or of wrong type"));    // only assert if they didn't check result
+	if (exists)
+		*exists = false;
 	return 0;
 }
 
 // -----------------------------------------------------
-Real Dict::getReal(NameKeyType key, Bool *exists/*=nullptr*/) const
+Real Dict::getReal(NameKeyType key, Bool* exists /*=nullptr*/) const
 {
 	validate();
 	DictPair* pair = findPairByKey(key);
 	if (pair && pair->getType() == DICT_REAL)
 	{
-		if (exists) *exists = true;
+		if (exists)
+			*exists = true;
 		return *pair->asReal();
 	}
-	DEBUG_ASSERTCRASH(exists != nullptr,("dict key missing, or of wrong type"));	// only assert if they didn't check result
-	if (exists) *exists = false;
+	DEBUG_ASSERTCRASH(exists != nullptr, ("dict key missing, or of wrong type"));    // only assert if they didn't check result
+	if (exists)
+		*exists = false;
 	return 0.0f;
 }
 
 // -----------------------------------------------------
-AsciiString Dict::getAsciiString(NameKeyType key, Bool *exists/*=nullptr*/) const
+AsciiString Dict::getAsciiString(NameKeyType key, Bool* exists /*=nullptr*/) const
 {
 	validate();
 	DictPair* pair = findPairByKey(key);
 	if (pair && pair->getType() == DICT_ASCIISTRING)
 	{
-		if (exists) *exists = true;
+		if (exists)
+			*exists = true;
 		return *pair->asAsciiString();
 	}
-	DEBUG_ASSERTCRASH(exists != nullptr,("dict key missing, or of wrong type"));	// only assert if they didn't check result
-	if (exists) *exists = false;
+	DEBUG_ASSERTCRASH(exists != nullptr, ("dict key missing, or of wrong type"));    // only assert if they didn't check result
+	if (exists)
+		*exists = false;
 	return AsciiString::TheEmptyString;
 }
 
 // -----------------------------------------------------
-UnicodeString Dict::getUnicodeString(NameKeyType key, Bool *exists/*=nullptr*/) const
+UnicodeString Dict::getUnicodeString(NameKeyType key, Bool* exists /*=nullptr*/) const
 {
 	validate();
 	DictPair* pair = findPairByKey(key);
 	if (pair && pair->getType() == DICT_UNICODESTRING)
 	{
-		if (exists) *exists = true;
+		if (exists)
+			*exists = true;
 		return *pair->asUnicodeString();
 	}
-	DEBUG_ASSERTCRASH(exists != nullptr,("dict key missing, or of wrong type"));	// only assert if they didn't check result
-	if (exists) *exists = false;
+	DEBUG_ASSERTCRASH(exists != nullptr, ("dict key missing, or of wrong type"));    // only assert if they didn't check result
+	if (exists)
+		*exists = false;
 	return UnicodeString::TheEmptyString;
 }
 
@@ -417,7 +428,7 @@ UnicodeString Dict::getNthUnicodeString(Int n) const
 }
 
 // -----------------------------------------------------
-Dict::DictPair *Dict::setPrep(NameKeyType key, Dict::DataType type)
+Dict::DictPair* Dict::setPrep(NameKeyType key, Dict::DataType type)
 {
 	DictPair* pair = findPairByKey(key);
 	Int pairsNeeded = getPairCount();
