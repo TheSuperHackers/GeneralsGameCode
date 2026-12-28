@@ -305,9 +305,13 @@ static bool Get_Supported_Texture_Format(WW3DFormat& format, DWORD usage, D3DRES
 		case WW3D_FORMAT_L8:
 			format=WW3D_FORMAT_X8R8G8B8;
 			break;
-		case WW3D_FORMAT_X1R5G5B5:
 		case WW3D_FORMAT_R3G3B2:
+			format=WW3D_FORMAT_X4R4G4B4;
+			break;
 		case WW3D_FORMAT_X4R4G4B4:
+			format=WW3D_FORMAT_X1R5G5B5;
+			break;
+		case WW3D_FORMAT_X1R5G5B5:
 			format=WW3D_FORMAT_R5G6B5;
 			break;
 		case WW3D_FORMAT_A4L4:
@@ -347,6 +351,7 @@ static bool Get_Supported_Texture_Format(WW3DFormat& format, DWORD usage, D3DRES
 
 static void Get_Supported_Texture_Size(unsigned& size, unsigned max_size, bool pow2, WW3DFormat format)
 {
+	size=std::max(size,1u);
 	if (pow2)
 	{
 		size=std::bit_ceil(size);
