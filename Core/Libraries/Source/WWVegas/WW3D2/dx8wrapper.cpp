@@ -351,7 +351,7 @@ static bool Get_Supported_Texture_Format(WW3DFormat& format, DWORD usage, D3DRES
 
 static void Get_Supported_Texture_Size(unsigned& size, unsigned max_size, bool pow2, WW3DFormat format)
 {
-	size=std::max(size,1u);
+	size=std::min(std::max(size,1u),max_size);
 	if (pow2)
 	{
 		size=std::bit_ceil(size);
