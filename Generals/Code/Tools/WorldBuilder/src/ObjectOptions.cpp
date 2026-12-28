@@ -293,7 +293,7 @@ BOOL ObjectOptions::OnInitDialog()
 
 				// strip out the path, and just keep the filename itself.
 				AsciiString token;
-				while (filename.getLength() > 0) {
+				while (!filename.isEmpty()) {
 					filename.nextToken(&token, "\\/");
 				}
 

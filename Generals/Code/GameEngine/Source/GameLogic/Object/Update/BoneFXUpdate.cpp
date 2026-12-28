@@ -320,17 +320,17 @@ void BoneFXUpdate::initTimes() {
 	Int now = TheGameLogic->getFrame();
 
 	for (i = 0; i < BONE_FX_MAX_BONES; ++i) {
-		if (d->m_fxList[m_curBodyState][i].locInfo.boneName.compare(AsciiString::TheEmptyString) != 0) {
+		if (!d->m_fxList[m_curBodyState][i].locInfo.boneName.isEmpty()) {
 			m_nextFXFrame[m_curBodyState][i] = now + REAL_TO_INT(d->m_fxList[m_curBodyState][i].gameLogicDelay.getValue());
 		} else {
 			m_nextFXFrame[m_curBodyState][i] = -1;
 		}
-		if (d->m_OCL[m_curBodyState][i].locInfo.boneName.compare(AsciiString::TheEmptyString) != 0) {
+		if (!d->m_OCL[m_curBodyState][i].locInfo.boneName.isEmpty()) {
 			m_nextOCLFrame[m_curBodyState][i] = now + REAL_TO_INT(d->m_OCL[m_curBodyState][i].gameLogicDelay.getValue());
 		} else {
 			m_nextOCLFrame[m_curBodyState][i] = -1;
 		}
-		if (d->m_particleSystem[m_curBodyState][i].locInfo.boneName.compare(AsciiString::TheEmptyString) != 0) {
+		if (!d->m_particleSystem[m_curBodyState][i].locInfo.boneName.isEmpty()) {
 			m_nextParticleSystemFrame[m_curBodyState][i] = now + REAL_TO_INT(d->m_particleSystem[m_curBodyState][i].gameClientDelay.getValue());
 		} else {
 			m_nextParticleSystemFrame[m_curBodyState][i] = -1;
@@ -510,19 +510,19 @@ void BoneFXUpdate::resolveBoneLocations() {
 	}
 
 	for (i = 0; i < BONE_FX_MAX_BONES; ++i) {
-		if (d->m_fxList[m_curBodyState][i].locInfo.boneName.compare(AsciiString::TheEmptyString) != 0)
+		if (!d->m_fxList[m_curBodyState][i].locInfo.boneName.isEmpty())
 		{
 			const BoneFXListInfo *info = &(d->m_fxList[m_curBodyState][i]);
 			drawable->getPristineBonePositions(info->locInfo.boneName.str(), 0, &m_FXBonePositions[m_curBodyState][i], nullptr, 1);
 		}
 
-		if (d->m_OCL[m_curBodyState][i].locInfo.boneName.compare(AsciiString::TheEmptyString) != 0)
+		if (!d->m_OCL[m_curBodyState][i].locInfo.boneName.isEmpty())
 		{
 			const BoneOCLInfo *info = &(d->m_OCL[m_curBodyState][i]);
 			drawable->getPristineBonePositions(info->locInfo.boneName.str(), 0, &m_OCLBonePositions[m_curBodyState][i], nullptr, 1);
 		}
 
-		if (d->m_particleSystem[m_curBodyState][i].locInfo.boneName.compare(AsciiString::TheEmptyString) != 0)
+		if (!d->m_particleSystem[m_curBodyState][i].locInfo.boneName.isEmpty())
 		{
 			const BoneParticleSystemInfo *info = &(d->m_particleSystem[m_curBodyState][i]);
 			drawable->getPristineBonePositions(info->locInfo.boneName.str(), 0, &m_PSBonePositions[m_curBodyState][i], nullptr, 1);
