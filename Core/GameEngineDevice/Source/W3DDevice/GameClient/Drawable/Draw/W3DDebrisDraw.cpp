@@ -236,37 +236,45 @@ void W3DDebrisDraw::doDrawModule(const Matrix3D* transformMtx)
 		};
 		static_assert(ARRAY_SIZE(TheAnimModes) == STATECOUNT, "Incorrect array size");
 
-		Int oldState = m_state;
-		Object* obj = getDrawable()->getObject();
-		constexpr const UnsignedInt MIN_FINAL_FRAMES = 3;
-		if (m_state != FINAL && obj != nullptr && !obj->isAboveTerrain() && m_frames > MIN_FINAL_FRAMES)
+		if (m_forceSetFinalState)
 		{
+			m_forceSetFinalState = false;
 			m_state = FINAL;
 		}
-		else if (m_state < FINAL && (isAnimationComplete(m_renderObject)))
+		else if (m_state < FINAL)
 		{
-			++m_state;
-		}
+			const Object* obj = getDrawable()->getObject();
+			constexpr const UnsignedInt MIN_FINAL_FRAMES = 3;
 
-		if (m_state >= ARRAY_SIZE(m_anims) || m_state >= ARRAY_SIZE(TheAnimModes))
+			if (m_frames++ > MIN_FINAL_FRAMES && obj != nullptr && !obj->isAboveTerrain())
+			{
+				m_state = FINAL;
+			}
+			else if (isAnimationComplete(m_renderObject))
+			{
+				++m_state;
+			}
+			else if (m_anims[m_state] == m_renderObject->Peek_Animation())
+			{
+				return;
+			}
+		}
+		else
 		{
-			++m_frames;
 			return;
 		}
 
-		HAnimClass* hanim = m_anims[m_state];
-		if (hanim != nullptr && (hanim != m_renderObject->Peek_Animation() || oldState != m_state))
+		if (HAnimClass* hanim = m_anims[m_state])
 		{
-			RenderObjClass::AnimMode m = TheAnimModes[m_state];
+			RenderObjClass::AnimMode mode = TheAnimModes[m_state];
 			if (m_state == FINAL)
 			{
 				FXList::doFXPos(m_fxFinal, getDrawable()->getPosition(), getDrawable()->getTransformMatrix(), 0, nullptr, 0.0f);
 				if (m_finalStop)
-					m = RenderObjClass::ANIM_MODE_MANUAL;
+					mode = RenderObjClass::ANIM_MODE_MANUAL;
 			}
-			m_renderObject->Set_Animation(hanim, 0, m);
+			m_renderObject->Set_Animation(hanim, 0, mode);
 		}
-		++m_frames;
 	}
 }
 
