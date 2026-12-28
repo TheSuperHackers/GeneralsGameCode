@@ -1674,8 +1674,8 @@ ObjectShroudStatus PartitionData::getShroudedStatus(Int playerIndex)
 			if (m_ghostObject)
 			{
 				//object is visible now so we no longer need a ghost object.
-				// TheSuperHackers @bugfix Do not test the previous status, because a building that an enemy
-				// captured inside the fog is shrouded and not fogged, but still has its old ghost object.
+				// TheSuperHackers @bugfix Always free the snapshot. A neutral building that was never seen by this
+				// player changes from fogged to shrouded when an enemy captures it, but keeps its snapshot.
 				m_ghostObject->freeSnapShot(playerIndex);
 			}
 		}
@@ -1687,8 +1687,6 @@ ObjectShroudStatus PartitionData::getShroudedStatus(Int playerIndex)
 			if (m_ghostObject)
 			{
 				//object is visible now so we no longer need a ghost object.
-				// TheSuperHackers @bugfix Do not test the previous status, because a building that an enemy
-				// captured inside the fog is shrouded and not fogged, but still has its old ghost object.
 				m_ghostObject->freeSnapShot(playerIndex);
 			}
 		}
