@@ -947,7 +947,7 @@ void MetaMap::generateMetaMap()
 		}
 	}
 	{
-		MetaMapRec *map = TheMetaMap->getMetaMapRec(GameMessage::MSG_META_TAKE_SCREENSHOT);
+		MetaMapRec *map = getMetaMapRec(GameMessage::MSG_META_TAKE_SCREENSHOT);
 		if (map->m_key == MK_NONE)
 		{
 			map->m_key = MK_F12;
@@ -957,7 +957,7 @@ void MetaMap::generateMetaMap()
 		}
 	}
 	{
-		MetaMapRec *map = TheMetaMap->getMetaMapRec(GameMessage::MSG_META_TAKE_SCREENSHOT_PNG);
+		MetaMapRec *map = getMetaMapRec(GameMessage::MSG_META_TAKE_SCREENSHOT_PNG);
 		if (map->m_key == MK_NONE)
 		{
 			map->m_key = MK_F12;
@@ -992,7 +992,7 @@ void MetaMap::generateMetaMap()
 	}
 	{
 		// Is useful for Generals and Zero Hour.
-		MetaMapRec *map = TheMetaMap->getMetaMapRec(GameMessage::MSG_META_DEMO_BEGIN_ADJUST_DEFAULTPITCH);
+		MetaMapRec *map = getMetaMapRec(GameMessage::MSG_META_DEMO_BEGIN_ADJUST_DEFAULTPITCH);
 		if (map->m_key == MK_NONE)
 		{
 			map->m_key = MK_COMMA;
@@ -1003,7 +1003,7 @@ void MetaMap::generateMetaMap()
 	}
 	{
 		// Is useful for Generals and Zero Hour.
-		MetaMapRec *map = TheMetaMap->getMetaMapRec(GameMessage::MSG_META_DEMO_END_ADJUST_DEFAULTPITCH);
+		MetaMapRec *map = getMetaMapRec(GameMessage::MSG_META_DEMO_END_ADJUST_DEFAULTPITCH);
 		if (map->m_key == MK_NONE)
 		{
 			map->m_key = MK_COMMA;
