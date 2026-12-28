@@ -46,7 +46,6 @@
 
 #include "GameNetwork/IPEnumeration.h"
 #include <Utility/algorithm_adapter.h>
-
 #include <Utility/bit_adapter.h>
 
 OptionPreferences::OptionPreferences()
