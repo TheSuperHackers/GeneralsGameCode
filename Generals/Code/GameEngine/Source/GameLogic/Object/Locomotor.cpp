@@ -1279,7 +1279,8 @@ void Locomotor::moveTowardsPositionTreads(Object* obj, PhysicsBehavior *physics,
 //	Real angle = obj->getOrientation();
 //	Real relAngle = ThePartitionManager->getRelativeAngle2D( obj, &goalPos );
 //	Real desiredAngle = angle + relAngle;
-	Real relAngle ;
+	// TheSuperHackers @bugfix Initialize the angle, because it is not set when the turn pivot is already at the goal.
+	Real relAngle = 0.0f;
 	PhysicsTurningType rotating = rotateTowardsPosition(obj, goalPos, &relAngle);
 	physics->setTurning(rotating);
 
