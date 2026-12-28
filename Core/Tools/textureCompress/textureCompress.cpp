@@ -176,7 +176,7 @@ void FileInfo::set( const WIN32_FIND_DATA& info )
 	filename = info.cFileName;
 	for (int i=0; i<filename.size(); ++i)
 	{
-		char c[2] = { tolower(info.cFileName[i]), 0 };
+		char c[2] = { (char)tolower(info.cFileName[i]), 0 };
 		filename.replace(i, 1, c, 1);
 	}
 	creationTime = FileTimeToTimet(info.ftCreationTime);
