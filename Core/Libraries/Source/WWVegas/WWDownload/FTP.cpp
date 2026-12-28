@@ -320,7 +320,7 @@ int Cftp::AsyncGetHostByName(char * szName, struct sockaddr_in &address )
 
 HRESULT  Cftp::ConnectToServer(LPCSTR szServerName)
 {
-	struct sockaddr_in  address;
+	struct sockaddr_in  address = { 0 };
 	unsigned long       uTemp;
 	unsigned long       serverIP;
 	char                buffer[ 256 ];
@@ -1389,7 +1389,7 @@ HRESULT  Cftp::GetNextFileBlock( LPCSTR szLocalFileName, int * piTotalRead )
 	const int max_data_len=10240;
 
 	char data[ max_data_len ];
-	int res, iReply;
+	int res, iReply = 0;
 
 	char downloadfilename[256];
 	GetDownloadFilename(szLocalFileName, downloadfilename, ARRAY_SIZE(downloadfilename));
