@@ -774,6 +774,7 @@ public:
 protected:
 
 	Bool isRedundantNetworkMessage(const GameMessage *msg) const;
+	Bool isRedundantNetworkMessageForSkirmish(const GameMessage* msg) const;
 
 	struct TranslatorData
 	{

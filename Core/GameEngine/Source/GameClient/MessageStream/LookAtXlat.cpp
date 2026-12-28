@@ -539,9 +539,7 @@ GameMessageDisposition LookAtTranslator::translateGameMessage(const GameMessage 
 
 			//if (TheGlobalData->m_saveCameraInReplay /*&& TheRecorder->getMode() != RECORDERMODETYPE_PLAYBACK *//**/&& (TheGameLogic->isInSinglePlayerGame() || TheGameLogic->isInSkirmishGame())/**/)
 			//if (TheGlobalData->m_saveCameraInReplay && (TheGameLogic->isInMultiplayerGame() || TheGameLogic->isInSinglePlayerGame() || TheGameLogic->isInSkirmishGame()))
-			if (TheGlobalData->m_saveCameraInReplay &&
-				(TheGameLogic->isInSinglePlayerGame() ||
-				 (TheGameLogic->isInSkirmishGame() && !ThePlayerList->getLocalPlayer()->isPlayerObserver())))
+			if (TheGlobalData->m_saveCameraInReplay && (TheGameLogic->isInSinglePlayerGame() || TheGameLogic->isInSkirmishGame()))
 			{
 				ViewLocation currentView;
 				TheTacticalView->getLocation(&currentView);
