@@ -1175,7 +1175,7 @@ Bool MessageStream::isRedundantNetworkMessage(const GameMessage *msg) const
 
 Bool MessageStream::isRedundantNetworkMessageForSkirmish(const GameMessage* msg) const
 {
-	if (!TheGameLogic->isInSkirmishGame() || !ThePlayerList->getLocalPlayer()->isPlayerObserver())
+	if (!TheGameLogic || !TheGameLogic->isInSkirmishGame() || !ThePlayerList->getLocalPlayer()->isPlayerObserver())
 	{
 		return false;
 	}
