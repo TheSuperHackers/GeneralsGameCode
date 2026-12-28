@@ -236,7 +236,7 @@ void W3DDebrisDraw::doDrawModule(const Matrix3D* transformMtx)
 
 		Int oldState = m_state;
 		Object* obj = getDrawable()->getObject();
-		const Int MIN_FINAL_FRAMES = 3;
+		constexpr const UnsignedInt MIN_FINAL_FRAMES = 3;
 		if (m_state != FINAL && obj != nullptr && !obj->isAboveTerrain() && m_frames > MIN_FINAL_FRAMES)
 		{
 			m_state = FINAL;
@@ -246,7 +246,7 @@ void W3DDebrisDraw::doDrawModule(const Matrix3D* transformMtx)
 			++m_state;
 		}
 
-		if (static_cast<UnsignedInt>(m_state) >= ARRAY_SIZE(m_anims) || static_cast<UnsignedInt>(m_state) >= ARRAY_SIZE(TheAnimModes))
+		if (m_state >= ARRAY_SIZE(m_anims) || m_state >= ARRAY_SIZE(TheAnimModes))
 		{
 			++m_frames;
 			return;
@@ -319,10 +319,10 @@ void W3DDebrisDraw::xfer( Xfer *xfer )
 		setAnimNames( m_animInitial, m_animFlying, m_animFinal, nullptr );
 
 	// state
-	xfer->xferInt( &m_state );
+	xfer->xferUnsignedInt( &m_state );
 
 	// frames
-	xfer->xferInt( &m_frames );
+	xfer->xferUnsignedInt( &m_frames );
 
 	// final stop
 	xfer->xferBool( &m_finalStop );
