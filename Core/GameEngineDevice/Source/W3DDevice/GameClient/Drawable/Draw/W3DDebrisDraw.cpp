@@ -58,6 +58,7 @@ W3DDebrisDraw::W3DDebrisDraw(Thing *thing, const ModuleData* moduleData) : DrawM
 	m_fxFinal = nullptr;
 	m_state = INITIAL;
 	m_frames = 0;
+	m_forceSetFinalState = false;
 	m_shadow = nullptr;
 	m_finalStop = false;
 }
@@ -171,6 +172,7 @@ void W3DDebrisDraw::setAnimNames(AsciiString initial, AsciiString flying, AsciiS
 	m_anims[FINAL] = finalAnim.isEmpty() ? nullptr : W3DDisplay::m_assetManager->Get_HAnim(finalAnim.str());
 	m_state = 0;
 	m_frames = 0;
+	m_forceSetFinalState = false;
 	m_fxFinal = finalFX;
 
 	m_animInitial = initial;
@@ -337,5 +339,8 @@ void W3DDebrisDraw::loadPostProcess()
 
 	// extend base class
 	DrawModule::loadPostProcess();
+
+	// TheSuperHackers @info Allow render object to go through the regular logic once to set the animation.
+	m_forceSetFinalState = (m_state >= FINAL);
 
 }

@@ -91,6 +91,7 @@ private:
 	const FXList*							m_fxFinal;
 	UnsignedInt								m_state;
 	UnsignedInt								m_frames;
+	Bool											m_forceSetFinalState;
 	Bool											m_finalStop;
 	Shadow*										m_shadow;													///< Updates/Renders shadows of this object
 
