@@ -245,6 +245,13 @@ void W3DDebrisDraw::doDrawModule(const Matrix3D* transformMtx)
 		{
 			++m_state;
 		}
+
+		if (static_cast<UnsignedInt>(m_state) >= ARRAY_SIZE(m_anims) || static_cast<UnsignedInt>(m_state) >= ARRAY_SIZE(TheAnimModes))
+		{
+			++m_frames;
+			return;
+		}
+
 		HAnimClass* hanim = m_anims[m_state];
 		if (hanim != nullptr && (hanim != m_renderObject->Peek_Animation() || oldState != m_state))
 		{
