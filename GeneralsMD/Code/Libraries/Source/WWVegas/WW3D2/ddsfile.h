@@ -151,6 +151,7 @@ struct LegacyDDSURFACEDESC2 {
 	LegacyDDSCAPS2 Caps;
 	unsigned TextureStage;
 };
+static_assert(sizeof(LegacyDDSURFACEDESC2) == 124, "Must match the DDS header size on disk");
 
 
 enum DDSType
