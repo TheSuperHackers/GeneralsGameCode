@@ -165,11 +165,15 @@ void NetCommandWrapperList::reset() {
 	}
 }
 
-Int NetCommandWrapperList::getPercentComplete(UnsignedShort wrappedCommandID)
+Int NetCommandWrapperList::getPercentComplete(UnsignedShort wrappedCommandID, UnsignedByte playerID)
 {
 	NetCommandWrapperListNode *temp = m_list;
 
-	while ((temp != nullptr) && (temp->getCommandID() != wrappedCommandID)) {
+#if RETAIL_COMPATIBLE_NETWORKING
+	while (temp != nullptr && temp->getCommandID() != wrappedCommandID) {
+#else
+	while (temp != nullptr && (temp->getCommandID() != wrappedCommandID || temp->getPlayerID() != playerID)) {
+#endif
 		temp = temp->m_next;
 	}
 
@@ -179,11 +183,15 @@ Int NetCommandWrapperList::getPercentComplete(UnsignedShort wrappedCommandID)
 	return temp->getPercentComplete();
 }
 
-void NetCommandWrapperList::processWrapper(NetCommandRef *ref) {
+void NetCommandWrapperList::processWrapper(NetCommandRef *ref, UnsignedByte playerID) {
 	NetCommandWrapperListNode *temp = m_list;
 	NetWrapperCommandMsg *msg = (NetWrapperCommandMsg *)(ref->getCommand());
 
-	while ((temp != nullptr) && (temp->getCommandID() != msg->getWrappedCommandID())) {
+#if RETAIL_COMPATIBLE_NETWORKING
+	while (temp != nullptr && temp->getCommandID() != msg->getWrappedCommandID()) {
+#else
+	while (temp != nullptr && (temp->getCommandID() != msg->getWrappedCommandID() || temp->getPlayerID() != playerID)) {
+#endif
 		temp = temp->m_next;
 	}
 
@@ -231,7 +239,11 @@ void NetCommandWrapperList::removeFromList(NetCommandWrapperListNode *node) {
 	NetCommandWrapperListNode *temp = m_list;
 	NetCommandWrapperListNode *prev = nullptr;
 
-	while ((temp != nullptr) && (temp->getCommandID() != node->getCommandID())) {
+#if RETAIL_COMPATIBLE_NETWORKING
+	while (temp != nullptr && temp->getCommandID() != node->getCommandID()) {
+#else
+	while (temp != nullptr && (temp->getCommandID() != node->getCommandID() || temp->getPlayerID() != node->getPlayerID())) {
+#endif
 		prev = temp;
 		temp = temp->m_next;
 	}

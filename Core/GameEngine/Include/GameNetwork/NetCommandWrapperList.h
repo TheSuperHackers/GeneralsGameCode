@@ -68,10 +68,10 @@ public:
 	void init();
 	void reset();
 
-	void processWrapper(NetCommandRef *ref);
+	void processWrapper(NetCommandRef *ref, UnsignedByte playerID);
 	NetCommandList * getReadyCommands();
 
-	Int getPercentComplete(UnsignedShort wrappedCommandID);
+	Int getPercentComplete(UnsignedShort wrappedCommandID, UnsignedByte playerID);
 
 protected:
 	void removeFromList(NetCommandWrapperListNode *node);
