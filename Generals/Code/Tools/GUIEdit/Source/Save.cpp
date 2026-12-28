@@ -96,7 +96,7 @@ static void writeBufferToFile( FILE *fp, char *buffer )
 {
 
 	// do the write
-	fprintf( fp, buffer );
+	fputs( buffer, fp );
 
 	//
 	// flush the file stream so that if errors occur and we don't properly
@@ -640,7 +640,7 @@ static Bool saveListboxData( GameWindow *window, FILE *fp, Int dataIndent )
 	{
 		for(Int i = 0; i < listData->columns; i++ )
 		{
-			sprintf( &buffer[ dataIndent ], "              COLUMNSWIDTH%%: %d,\n", listData->columnWidthPercentage[i] );
+			sprintf( &buffer[ dataIndent ], "              COLUMNSWIDTH: %d,\n", listData->columnWidthPercentage[i] );
 			writeBufferToFile( fp, buffer );
 		}
 	}
