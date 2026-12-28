@@ -51,6 +51,7 @@ NetCommandWrapperListNode::NetCommandWrapperListNode(NetWrapperCommandMsg *msg)
 	m_data = NEW UnsignedByte[m_totalDataLength];	// pool[]ify
 
 	m_commandID = msg->getWrappedCommandID();
+	m_playerID = msg->getPlayerID();
 }
 
 NetCommandWrapperListNode::~NetCommandWrapperListNode() {
@@ -74,6 +75,11 @@ Int NetCommandWrapperListNode::getPercentComplete() {
 
 UnsignedShort NetCommandWrapperListNode::getCommandID() {
 	return m_commandID;
+}
+
+UnsignedByte NetCommandWrapperListNode::getPlayerID() const
+{
+	return m_playerID;
 }
 
 UnsignedInt NetCommandWrapperListNode::getRawDataLength() {
