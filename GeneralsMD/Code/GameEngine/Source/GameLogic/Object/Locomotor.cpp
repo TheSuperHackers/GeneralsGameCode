@@ -2253,7 +2253,7 @@ PhysicsTurningType Locomotor::rotateObjAroundLocoPivot(Object* obj, const Coord3
 		// If we are very close to the goal, we twitch due to rounding error.  So just return. jba.
 		if (WWMath::Fabs(dx)<0.1f && WWMath::Fabs(dy)<0.1f)
 		{
-			// TheSuperHackers @bugfix Set the angle here as well, because the caller uses it to calculate the movement speed.
+			// TheSuperHackers @bugfix Set the angle here as well, as the caller may rely on it being initialized.
 			if (relAngle) *relAngle = 0.0f;
 			return TURN_NONE;
 		}
