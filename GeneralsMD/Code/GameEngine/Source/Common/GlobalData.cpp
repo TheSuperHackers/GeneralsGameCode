@@ -1073,7 +1073,8 @@ GlobalData::GlobalData()
 //-------------------------------------------------------------------------------------------------
 GlobalData::~GlobalData()
 {
-	DEBUG_ASSERTCRASH( TheWritableGlobalData->m_next == nullptr, ("~GlobalData: theOriginal is not original") );
+	// TheSuperHackers @bugfix DarBaala 29/12/2026 Allow deleting an override, only the original must have none left.
+	DEBUG_ASSERTCRASH( this != m_theOriginal || TheWritableGlobalData->m_next == nullptr, ("~GlobalData: theOriginal is not original") );
 
 	deleteInstance(m_weaponBonusSet);
 
@@ -1150,7 +1151,8 @@ void GlobalData::init()
 //-------------------------------------------------------------------------------------------------
 void GlobalData::reset()
 {
-	DEBUG_ASSERTCRASH(this == TheWritableGlobalData, ("calling reset on wrong GlobalData"));
+	// TheSuperHackers @bugfix DarBaala 29/12/2026 The registered subsystem is the original, also while an override is active.
+	DEBUG_ASSERTCRASH(this == GlobalData::m_theOriginal, ("calling reset on wrong GlobalData"));
 
 	//
 	// delete	any data instances that were loaded as an override and set the original
