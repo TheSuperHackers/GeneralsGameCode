@@ -4260,17 +4260,18 @@ void W3DModelDraw::loadPostProcess()
 // ------------------------------------------------------------------------------------------------
 void W3DModelDrawModuleData::crc( Xfer *x )
 {
-
-	// version
-	const XferVersion currentVersion = 1;
-	XferVersion version = currentVersion;
-	x->xferVersion( &version, currentVersion );
+#if RETAIL_COMPATIBLE_CRC
+	// TheSuperHackers @info This function previously called the xfer
+	// member function. Retain the xfer version for retail compatibility.
+	XferVersion version = 1;
+	x->xferUser(&version, sizeof(version));
+#endif
 
 	for (ModelConditionVector::iterator it = m_conditionStates.begin(); it != m_conditionStates.end(); ++it)
 	{
 		ModelConditionInfo *info = &(*it);
 		x->xferByte(&(info->m_validStuff));
-#if defined(RTS_DEBUG)
+#if RETAIL_COMPATIBLE_CRC && defined(RTS_DEBUG)
 		x->xferAsciiString(&(info->m_description));
 #endif
 		if (info->m_validStuff)
