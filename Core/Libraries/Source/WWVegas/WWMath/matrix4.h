@@ -163,6 +163,7 @@ public:
 	static WWINLINE void	Transform_Vector(const Matrix4x4 & tm,const Vector3 & in,Vector3 * out);
 	static WWINLINE void	Transform_Vector(const Matrix4x4 & tm,const Vector3 & in,Vector4 * out);
 	static WWINLINE void	Transform_Vector(const Matrix4x4 & tm,const Vector4 & in,Vector4 * out);
+	static WWINLINE Vector4	Transform_Vector_Pairwise(const Matrix4x4 & tm,const Vector4 & in);
 
 protected:
 
@@ -625,6 +626,19 @@ WWINLINE void	Matrix4x4::Transform_Vector(const Matrix4x4 & A,const Vector4 & in
 	out->Y = (A[1][0] * v->X + A[1][1] * v->Y + A[1][2] * v->Z + A[1][3] * v->W);
 	out->Z = (A[2][0] * v->X + A[2][1] * v->Y + A[2][2] * v->Z + A[2][3] * v->W);
 	out->W = (A[3][0] * v->X + A[3][1] * v->Y + A[3][2] * v->Z + A[3][3] * v->W);
+}
+
+// TheSuperHackers @info bobtista 23/12/2026 The order of additions matches D3DXVec4Transform and must not change,
+// because it affects the retail CRC. This takes a column vector like Transform_Vector. D3DXVec4Transform takes
+// a row vector. Both give the same result for a symmetric matrix such as the Bezier basis matrix.
+WWINLINE Vector4 Matrix4x4::Transform_Vector_Pairwise(const Matrix4x4 & A,const Vector4 & in)
+{
+	return Vector4(
+		(A[0].X * in.X + A[0].Y * in.Y) + (A[0].Z * in.Z + A[0].W * in.W),
+		(A[1].X * in.X + A[1].Y * in.Y) + (A[1].Z * in.Z + A[1].W * in.W),
+		(A[2].X * in.X + A[2].Y * in.Y) + (A[2].Z * in.Z + A[2].W * in.W),
+		(A[3].X * in.X + A[3].Y * in.Y) + (A[3].Z * in.Z + A[3].W * in.W)
+	);
 }
 
 
