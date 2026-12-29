@@ -231,8 +231,12 @@ void SlowDeathBehavior::beginSlowDeath(const DamageInfo *damageInfo)
 
 		}
 
-
+#if RETAIL_COMPATIBLE_CRC
 		// Ask game detail manager if we need to speedup all deaths to improve performance
+
+		// TheSuperHackers @info Using a timescale other than 1.0f does affect the game logic, but the slow death
+		// scale can be overridden by mods and maps, so removing this would likely only exacerbate the issue.
+		// The default INI files keep this inactive by setting the slow death scale to 1.0f.
 		Real timeScale = TheGameLODManager->getSlowDeathScale();
 		m_acceleratedTimeScale = 1.0f;	// assume normal death speed.
 
@@ -261,6 +265,23 @@ void SlowDeathBehavior::beginSlowDeath(const DamageInfo *damageInfo)
 				m_acceleratedTimeScale = timeScale;
 			}
 		}
+#else
+		if( getObject()->isKindOf( KINDOF_HULK ) && TheGameLogic->getHulkMaxLifetimeOverride() != -1 )
+		{
+			//Scripts don't want hulks around, so start sinking immediately!
+			m_sinkFrame = 1;
+			m_midpointFrame = (LOGICFRAMES_PER_SECOND/2) + 1;
+			m_destructionFrame = LOGICFRAMES_PER_SECOND + 1;
+			m_acceleratedTimeScale = 1.0f;
+		}
+		else
+		{
+			m_sinkFrame = (d->m_sinkDelay + GameLogicRandomValue(0, d->m_sinkDelayVariance));
+			m_destructionFrame = (d->m_destructionDelay + GameLogicRandomValue(0, d->m_destructionDelayVariance));
+			m_midpointFrame = GameLogicRandomValue( BEGIN_MIDPOINT_RATIO * m_destructionFrame, END_MIDPOINT_RATIO * m_destructionFrame );
+			m_acceleratedTimeScale = 1.0f;
+		}
+#endif
 
 		UnsignedInt now = TheGameLogic->getFrame();
 
@@ -384,6 +405,10 @@ UpdateSleepTime SlowDeathBehavior::update()
 	const SlowDeathBehaviorModuleData* d = getSlowDeathBehaviorModuleData();
 	Object* obj = getObject();
 
+#if RETAIL_COMPATIBLE_CRC
+	// TheSuperHackers @info Using a timescale other than 1.0f does affect the game logic, but the slow death
+	// scale can be overridden by mods and maps, so removing this would likely only exacerbate the issue.
+	// The default INI files keep this inactive by setting the slow death scale to 1.0f.
 	Real timeScale = TheGameLODManager->getSlowDeathScale();
 
 	// Check if we have normal time scale but LODManager is requesting acceleration
@@ -403,6 +428,7 @@ UpdateSleepTime SlowDeathBehavior::update()
 		m_destructionFrame = (Real)m_destructionFrame * timeScale;
 		m_acceleratedTimeScale = timeScale;
 	};
+#endif
 
 	UnsignedInt now = TheGameLogic->getFrame();
 
