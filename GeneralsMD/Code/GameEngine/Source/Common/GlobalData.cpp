@@ -1154,7 +1154,9 @@ void GlobalData::reset()
 	{
 
 		// get next instance
-		GlobalData* next = m_next;
+		// TheSuperHackers @bugfix DarBaala 29/12/2026 Read it from the latest override and not from this original instance,
+		// which has no next instance. This loop never ended after a match on a map with GameData in its map.ini.
+		GlobalData* next = TheWritableGlobalData->m_next;
 
 		// delete the head of the global data list (the latest override)
 		delete TheWritableGlobalData;
