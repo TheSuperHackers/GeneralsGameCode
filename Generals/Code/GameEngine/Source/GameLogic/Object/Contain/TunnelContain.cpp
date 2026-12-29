@@ -267,7 +267,11 @@ const ContainedItemsList* TunnelContain::getContainedItemsList() const
 	{
 		return owningPlayer->getTunnelSystem()->getContainedItemsList();
 	}
-	return nullptr;
+
+	// TheSuperHackers @bugfix Return an empty list instead of null, because callers do not test for null. A tunnel has
+	// no tunnel system when it belongs to the neutral player, for example after its owner is defeated.
+	static const ContainedItemsList s_emptyList;
+	return &s_emptyList;
 }
 
 UnsignedInt TunnelContain::getFullTimeForHeal() const
@@ -471,7 +475,8 @@ UpdateSleepTime TunnelContain::update()
 					Object *attacker = TheGameLogic->findObjectByID(attackerID);
 					if( attacker )
 					{
-						if (obj->getRelationship(attacker) == ENEMIES) {
+						// TheSuperHackers @bugfix The neutral player has no tunnel system.
+						if (tunnelSystem && obj->getRelationship(attacker) == ENEMIES) {
 							tunnelSystem->updateNemesis(attacker);
 						}
 					}
