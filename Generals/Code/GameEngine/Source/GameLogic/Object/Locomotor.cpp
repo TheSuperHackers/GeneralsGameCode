@@ -1279,7 +1279,7 @@ void Locomotor::moveTowardsPositionTreads(Object* obj, PhysicsBehavior *physics,
 //	Real angle = obj->getOrientation();
 //	Real relAngle = ThePartitionManager->getRelativeAngle2D( obj, &goalPos );
 //	Real desiredAngle = angle + relAngle;
-	Real relAngle ;
+	Real relAngle = 0.0f;
 	PhysicsTurningType rotating = rotateTowardsPosition(obj, goalPos, &relAngle);
 	physics->setTurning(rotating);
 
