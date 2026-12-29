@@ -261,28 +261,29 @@ UnicodeString ProductionPrerequisite::getRequiresList(const Player *player) cons
 		// we have an unfulfilled requirement
 		if (ownCount[i] == 0) {
 
-			// TheSuperHackers @bugfix Okladnoj 29/12/2026 Check that the required object exists as a map.ini can require an object that the game does not have.
-			const ThingTemplate *alternative = orRequirements[i] ? m_prereqUnits[i-1].unit : nullptr;
-			unit = m_prereqUnits[i].unit;
-			if (unit == nullptr)
-			{
-				unit = alternative;
-				alternative = nullptr;
-			}
-			if (unit == nullptr)
-				continue;
-
-			if (alternative != nullptr)
-			{
-				unitName = alternative->getDisplayName();
-				unitName.concat( L" " );
-				unitName.concat(TheGameText->fetch("CONTROLBAR:OrRequirement", nullptr));
-				unitName.concat( L" " );
-				requiresList.concat(unitName);
-			}
+			// TheSuperHackers @bugfix Okladnoj 29/12/2026 A map.ini can require an object that does not exist, so list only the objects that do.
+			Int firstAlternative = i;
+			while (orRequirements[firstAlternative])
+				firstAlternative--;
 
 			// get the requirement and then its name
-			unitName = unit->getDisplayName();
+			unitName.clear();
+			for (Int j = firstAlternative; j <= i; j++)
+			{
+				unit = m_prereqUnits[j].unit;
+				if (unit == nullptr)
+					continue;
+
+				if (!unitName.isEmpty())
+				{
+					unitName.concat( L" " );
+					unitName.concat(TheGameText->fetch("CONTROLBAR:OrRequirement", nullptr));
+					unitName.concat( L" " );
+				}
+				unitName.concat(unit->getDisplayName());
+			}
+			if (unitName.isEmpty())
+				continue;
 
 			// gets command button, and then modifies unitName
 			//CommandButton *cmdButton = TheControlBar->findCommandButton(unit->getName());
