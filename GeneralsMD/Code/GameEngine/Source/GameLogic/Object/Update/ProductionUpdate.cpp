@@ -826,6 +826,10 @@ UpdateSleepTime ProductionUpdate::update()
 
 				if( production->getProductionQuantityRemaining() == 0 )
 				{
+					// TheSuperHackers @bugfix Count the money spent on units as well, and not only on buildings and upgrades.
+					// An order is paid once, even when it produces several units.
+					player->getScoreKeeper()->addMoneySpent( production->m_objectToProduce->calcCostToBuild( player ) );
+
 					// remove this production entry so we can go on to the next if we are totally finished
 					removeFromProductionQueue( production );
 
