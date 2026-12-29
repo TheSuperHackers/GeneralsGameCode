@@ -198,6 +198,7 @@ public:
 	Real m_terrainHeightAtEdgeOfMap;
 	Real m_unitDamagedThresh;
 	Real m_unitReallyDamagedThresh;
+	Real m_minimumDamageThresh;
 	Real m_groundStiffness;
 	Real m_structureStiffness;
 	Real m_gravity;	// acceleration due to gravity, in dist/frame^2

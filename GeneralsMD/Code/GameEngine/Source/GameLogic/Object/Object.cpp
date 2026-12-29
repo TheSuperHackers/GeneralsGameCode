@@ -1915,6 +1915,12 @@ ObjectShroudStatus Object::getShroudedStatus(Int playerIndex) const
 //-------------------------------------------------------------------------------------------------
 void Object::attemptDamage( DamageInfo *damageInfo )
 {
+#if !RETAIL_COMPATIBLE_CRC
+	// TheSuperHackers @bugfix Stubbjax 29/12/2026 Prevent dummy weapons from producing damage effects and attack warnings.
+	if (!damageInfo->in.m_kill && damageInfo->in.m_amount <= TheGlobalData->m_minimumDamageThresh)
+		return;
+#endif
+
 	BodyModuleInterface* body = getBodyModule();
 	if (body)
 		body->attemptDamage( damageInfo );
