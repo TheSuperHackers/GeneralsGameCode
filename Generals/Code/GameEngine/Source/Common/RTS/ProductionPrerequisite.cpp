@@ -258,10 +258,20 @@ UnicodeString ProductionPrerequisite::getRequiresList(const Player *player) cons
 		// we have an unfulfilled requirement
 		if (ownCount[i] == 0) {
 
-			if(orRequirements[i])
+			// TheSuperHackers @bugfix Okladnoj 29/12/2026 Check that the required object exists as a map.ini can require an object that the game does not have.
+			const ThingTemplate *alternative = orRequirements[i] ? m_prereqUnits[i-1].unit : nullptr;
+			unit = m_prereqUnits[i].unit;
+			if (unit == nullptr)
 			{
-				unit = m_prereqUnits[i-1].unit;
-				unitName = unit->getDisplayName();
+				unit = alternative;
+				alternative = nullptr;
+			}
+			if (unit == nullptr)
+				continue;
+
+			if (alternative != nullptr)
+			{
+				unitName = alternative->getDisplayName();
 				unitName.concat( L" " );
 				unitName.concat(TheGameText->fetch("CONTROLBAR:OrRequirement", nullptr));
 				unitName.concat( L" " );
@@ -269,7 +279,6 @@ UnicodeString ProductionPrerequisite::getRequiresList(const Player *player) cons
 			}
 
 			// get the requirement and then its name
-			unit = m_prereqUnits[i].unit;
 			unitName = unit->getDisplayName();
 
 			// gets command button, and then modifies unitName
