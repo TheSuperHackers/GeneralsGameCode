@@ -1116,7 +1116,13 @@ GlobalData *GlobalData::newOverride()
 
 	// copy the data from the latest override (TheWritableGlobalData) to the newly created instance
 	DEBUG_ASSERTCRASH( TheWritableGlobalData, ("GlobalData::newOverride() - no existing data") );
+	WeaponBonusSet *weaponBonusSet = overrideData->m_weaponBonusSet;
 	*overrideData = *TheWritableGlobalData;
+
+	// TheSuperHackers @bugfix DarBaala 29/12/2026 Copy the weapon bonuses, because every instance deletes its own.
+	// The override shared the pointer of the original instance and deleted its weapon bonuses on reset.
+	*weaponBonusSet = *TheWritableGlobalData->m_weaponBonusSet;
+	overrideData->m_weaponBonusSet = weaponBonusSet;
 
 	//
 	// link the override to the previously created one, the link order is important here
