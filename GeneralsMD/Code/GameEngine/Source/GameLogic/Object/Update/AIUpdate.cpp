@@ -2586,10 +2586,14 @@ void AIUpdateInterface::joinTeam()
 		} else {
 			getStateMachine()->setGoalPosition(ai->getGoalPosition());
 		}
-		StateID	state = getCurrentStateID();
 		setLastCommandSource( CMD_FROM_AI );
 		// Match the state.
-		getStateMachine()->setState( state );
+#if RETAIL_COMPATIBLE_CRC
+		// TheSuperHackers @info The state machine was cleared so this always enters the default state.
+		getStateMachine()->setState( getCurrentStateID() );
+#else
+		getStateMachine()->setState( ai->getCurrentStateID() );
+#endif
 	}
 
 }
