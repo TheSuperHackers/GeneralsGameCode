@@ -4065,7 +4065,7 @@ StateReturnType AIFollowWaypointPathState::onEnter()
 
 
 	Real speed = FAST_AS_POSSIBLE;
-	if (m_moveAsGroup && m_currentWaypoint) {
+	if (m_moveAsGroup) {
 		obj->getTeam()->setCurrentWaypoint(m_currentWaypoint);
 		AIGroup *group = ai->getGroup();
 		if (group) {
@@ -4076,9 +4076,6 @@ StateReturnType AIFollowWaypointPathState::onEnter()
 			m_groupOffset.x = obj->getPosition()->x - center.x;
 			m_groupOffset.y = obj->getPosition()->y - center.y;
 		}
-	}
-	if (m_currentWaypoint==nullptr && m_moveAsGroup) {
-		m_currentWaypoint = obj->getTeam()->getCurrentWaypoint();
 	}
 	// set initial movement goal
 	computeGoal(m_moveAsGroup);
