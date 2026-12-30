@@ -2566,7 +2566,11 @@ void AIUpdateInterface::joinTeam()
 			// it's us.
 			continue;
 		}
+#if RETAIL_COMPATIBLE_CRC
 		else if (anObj->getAI())
+#else
+		else if (anObj->getAI() && !anObj->getAI()->isAiInDeadState())
+#endif
 		{
 			if( !anObj->isDisabledByType( DISABLED_HELD ) )
 			{
