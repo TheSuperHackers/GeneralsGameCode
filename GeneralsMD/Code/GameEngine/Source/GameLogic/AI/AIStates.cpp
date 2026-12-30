@@ -4035,7 +4035,7 @@ StateReturnType AIFollowWaypointPathState::onEnter()
 	m_currentWaypoint = ((AIStateMachine *)getMachine())->getGoalWaypoint();
 	AIUpdateInterface *ai = getMachineOwner()->getAI();
 
-	if (m_currentWaypoint == nullptr && !m_moveAsGroup)		return STATE_FAILURE;
+	if (m_currentWaypoint == nullptr) return STATE_FAILURE;
 
 	getMachine()->setGoalPosition(m_currentWaypoint->getLocation());
 
