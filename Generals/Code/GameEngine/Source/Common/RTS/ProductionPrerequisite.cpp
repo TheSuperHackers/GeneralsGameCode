@@ -250,7 +250,6 @@ UnicodeString ProductionPrerequisite::getRequiresList(const Player *player) cons
 	}
 
 	// check to see if anything is required
-	const ThingTemplate *unit;
 	UnicodeString unitName;
 	Bool firstRequirement = true;
 	for (i = 0; i < cnt; i++)
@@ -267,7 +266,7 @@ UnicodeString ProductionPrerequisite::getRequiresList(const Player *player) cons
 			unitName.clear();
 			for (Int j = firstAlternative; j <= i; j++)
 			{
-				unit = m_prereqUnits[j].unit;
+				const ThingTemplate *unit = m_prereqUnits[j].unit;
 				if (unit == nullptr)
 					continue;
 
@@ -277,8 +276,10 @@ UnicodeString ProductionPrerequisite::getRequiresList(const Player *player) cons
 					unitName.concat(TheGameText->fetch("CONTROLBAR:OrRequirement", nullptr));
 					unitName.concat( L" " );
 				}
+
 				unitName.concat(unit->getDisplayName());
 			}
+
 			if (unitName.isEmpty())
 				continue;
 
