@@ -2586,6 +2586,13 @@ void AIUpdateInterface::joinTeam()
 		} else {
 			getStateMachine()->setGoalPosition(ai->getGoalPosition());
 		}
+
+#if !RETAIL_COMPATIBLE_CRC
+		// TheSuperHackers @bugfix Use the team's current waypoint,
+		// as waypoint machine states expect the goal waypoint to be set.
+		getStateMachine()->setGoalWaypoint(team->getCurrentWaypoint());
+#endif
+
 		setLastCommandSource( CMD_FROM_AI );
 		// Match the state.
 #if RETAIL_COMPATIBLE_CRC
