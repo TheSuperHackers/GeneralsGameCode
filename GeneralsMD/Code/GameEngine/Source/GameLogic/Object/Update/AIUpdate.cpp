@@ -2566,7 +2566,11 @@ void AIUpdateInterface::joinTeam()
 			// it's us.
 			continue;
 		}
+#if RETAIL_COMPATIBLE_CRC
 		else if (anObj->getAI())
+#else
+		else if (anObj->getAI() && !anObj->getAI()->isAiInDeadState())
+#endif
 		{
 			if( !anObj->isDisabledByType( DISABLED_HELD ) )
 			{
@@ -2586,10 +2590,26 @@ void AIUpdateInterface::joinTeam()
 		} else {
 			getStateMachine()->setGoalPosition(ai->getGoalPosition());
 		}
-		StateID	state = getCurrentStateID();
-		setLastCommandSource( CMD_FROM_AI );
-		// Match the state.
-		getStateMachine()->setState( state );
+
+		setLastCommandSource(CMD_FROM_AI);
+
+#if RETAIL_COMPATIBLE_CRC
+		// TheSuperHackers @info The state machine was cleared so this always enters the default state.
+		getStateMachine()->setState(getCurrentStateID());
+#else
+		const Waypoint* waypoint = ai->getStateMachine()->getGoalWaypoint();
+		const StateID state = ai->getCurrentStateID();
+
+		if (state == AI_FOLLOW_WAYPOINT_PATH_AS_TEAM || state == AI_ATTACKFOLLOW_WAYPOINT_PATH_AS_TEAM)
+		{
+			waypoint = team->getCurrentWaypoint();
+		}
+
+		// TheSuperHackers @bugfix Set goal waypoint as waypoint machine states expect the goal waypoint to be set.
+		getStateMachine()->setGoalWaypoint(waypoint);
+
+		getStateMachine()->setState(state);
+#endif
 	}
 
 }
