@@ -211,9 +211,10 @@ void W3DPropBuffer::addProp(Int id, Coord3D location, Real angle,Real scale, con
 	m_props[m_numProps].m_robj->Set_Transform(mtx);
 	m_props[m_numProps].m_robj->Set_ObjectScale(scale);
 	m_props[m_numProps].propType = propType;
-	// Translate the bounding sphere of the model.
+	// Transform the bounding sphere of the model.
 	m_props[m_numProps].bounds = m_propTypes[propType].m_bounds;
-	m_props[m_numProps].bounds.Center += Vector3(location.x, location.y, location.z);
+	mtx.mulVector3(m_props[m_numProps].bounds.Center);
+	m_props[m_numProps].bounds.Radius *= scale;
 	// Initially set it invisible.  cull will update it's visiblity flag.
 	m_props[m_numProps].visible = false;
 
@@ -237,9 +238,10 @@ Bool W3DPropBuffer::updatePropPosition(Int id, const Coord3D &location, Real ang
 			m_props[i].location = location;
 			m_props[i].m_robj->Set_Transform(mtx);
 			m_props[i].m_robj->Set_ObjectScale(scale);
-			// Translate the bounding sphere of the model.
+			// Transform the bounding sphere of the model.
 			m_props[i].bounds = m_propTypes[m_props[i].propType].m_bounds;
-			m_props[i].bounds.Center += Vector3(location.x, location.y, location.z);
+			mtx.mulVector3(m_props[i].bounds.Center);
+			m_props[i].bounds.Radius *= scale;
 			m_anythingChanged = true;
 			return true;
 		}
@@ -281,7 +283,7 @@ void W3DPropBuffer::removePropsForConstruction(const Coord3D* pos, const Geometr
 		if (m_props[i].m_robj == nullptr) {
 			continue; // already deleted.
 		}
-		Real radius = m_props[i].bounds.Radius;
+		Real radius = m_propTypes[m_props[i].propType].m_bounds.Radius;
 		GeometryInfo info(GEOMETRY_CYLINDER, false, 5*radius, 2*radius, 2*radius);
 		if (ThePartitionManager->geomCollidesWithGeom( pos, geom, angle, &m_props[i].location, info, 0.0f)) {
 			// remove it [7/11/2003]
@@ -373,7 +375,13 @@ void W3DPropBuffer::drawProps(RenderInfoClass &rinfo)
 		if (m_props[i].ss <= OBJECTSHROUD_INVALID) {
 			continue;
 		}
-		if (TheTerrainRenderObject->getShroud() && m_props[i].ss != CELLSHROUD_CLEAR) {
+		const W3DShroud *shroud = TheTerrainRenderObject->getShroud();
+		Bool partlyShrouded = FALSE;
+		// TheSuperHackers @bugfix arcticdolphin 15/10/2026 Clear props that reach into shroud or fog keep the shroud pass
+		if (shroud && m_props[i].ss == OBJECTSHROUD_CLEAR) {
+			partlyShrouded = !shroud->isClearAt(m_props[i].bounds.Center.X, m_props[i].bounds.Center.Y, m_props[i].bounds.Radius);
+		}
+		if (shroud && (m_props[i].ss != OBJECTSHROUD_CLEAR || partlyShrouded)) {
 			rinfo.Push_Material_Pass(m_propShroudMaterialPass);
 			m_props[i].m_robj->Render(rinfo);
 			rinfo.Pop_Material_Pass();
