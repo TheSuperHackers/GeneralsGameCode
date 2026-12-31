@@ -1110,7 +1110,7 @@ void MessageStream::propagateMessages()
 	for( msg=TheCommandList->getFirstMessage(); msg; msg=next )
 	{
 		next = msg->next();
-		if (isRedundantNetworkMessage(msg))
+		if (isRedundantNetworkMessage(msg) || isRedundantNetworkMessageForSkirmish(msg))
 		{
 			deleteInstance(msg);
 		}
@@ -1171,6 +1171,26 @@ Bool MessageStream::isRedundantNetworkMessage(const GameMessage *msg) const
 	}
 
 	return false;
+}
+
+Bool MessageStream::isRedundantNetworkMessageForSkirmish(const GameMessage* msg) const
+{
+	if (!TheGameLogic || !TheGameLogic->isInSkirmishGame() || !ThePlayerList->getLocalPlayer()->isPlayerObserver())
+	{
+		return false;
+	}
+
+	// The local skirmish observer cannot affect the match, so its other messages do not need to be processed or recorded.
+	switch (msg->getType())
+	{
+	case GameMessage::MSG_CLEAR_GAME_DATA:
+	case GameMessage::MSG_LOGIC_CRC:
+	case GameMessage::MSG_ENABLE_RETALIATION_MODE:
+	case GameMessage::MSG_CLEAR_INGAME_POPUP_MESSAGE:
+		return false;
+	}
+
+	return true;
 }
 
 //------------------------------------------------------------------------------------------------
