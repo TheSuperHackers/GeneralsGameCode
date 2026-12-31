@@ -151,6 +151,13 @@ Bool PolygonTrigger::ParsePolygonTriggersDataChunk(DataChunkInput &file, DataChu
 	while (count>0) {
 		count--;
 		triggerName = file.readAsciiString();
+#if !RETAIL_COMPATIBLE_CRC
+		// TheSuperHackers @bugfix The map Twilight Flame misspells the outer perimeter of start position 5. Without the
+		// area, the skirmish AI at this position does not send most of its teams to attack.
+		if (triggerName == "OuterPerimter5") {
+			triggerName = "OuterPerimeter5";
+		}
+#endif
 		// TheSuperHackers @info Retail Generals does not know the layer name that Zero Hour stores in version 4 triggers,
 		// so it reads the following values from the wrong bytes. With an empty layer name, the first trigger is never a
 		// water area, and reading its points runs past the end of the file, so no further triggers are read.
