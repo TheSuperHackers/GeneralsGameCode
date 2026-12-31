@@ -38,6 +38,7 @@ public:
 
 	Bool isComplete();
 	UnsignedShort getCommandID();
+	UnsignedByte getPlayerID() const;
 	UnsignedInt getRawDataLength();
 	void copyChunkData(NetWrapperCommandMsg *msg);
 	UnsignedByte * getRawData();
@@ -48,6 +49,7 @@ public:
 
 protected:
 	UnsignedShort m_commandID;
+	UnsignedByte m_playerID;
 	UnsignedByte *m_data;
 	UnsignedInt m_totalDataLength;
 	Bool *m_chunksPresent;
@@ -66,10 +68,10 @@ public:
 	void init();
 	void reset();
 
-	void processWrapper(NetCommandRef *ref);
+	void processWrapper(NetCommandRef *ref, UnsignedByte playerID);
 	NetCommandList * getReadyCommands();
 
-	Int getPercentComplete(UnsignedShort wrappedCommandID);
+	Int getPercentComplete(UnsignedShort wrappedCommandID, UnsignedByte playerID);
 
 protected:
 	void removeFromList(NetCommandWrapperListNode *node);

@@ -669,11 +669,11 @@ void ConnectionManager::processWrapper(NetCommandRef *ref)
 	DEBUG_LOG_LEVEL(DEBUG_LEVEL_NET, ("ConnectionManager::processWrapper() - origProgress[%d] == %d for command %d",
 		m_localSlot, origProgress, commandID));
 
-	m_netCommandWrapperList->processWrapper(ref);
+	m_netCommandWrapperList->processWrapper(ref, ref->getCommand()->getPlayerID());
 
 	if (fcIt != s_fileCommandMap.end())
 	{
-		Int newProgress = m_netCommandWrapperList->getPercentComplete(commandID);
+		Int newProgress = m_netCommandWrapperList->getPercentComplete(commandID, ref->getCommand()->getPlayerID());
 		DEBUG_LOG_LEVEL(DEBUG_LEVEL_NET, ("ConnectionManager::processWrapper() - newProgress[%d] == %d for command %d",
 			m_localSlot, newProgress, commandID));
 		if (newProgress > origProgress && newProgress < 100)

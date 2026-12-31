@@ -325,8 +325,7 @@ NetCommandRef * Connection::processAck(NetCommandMsg *msg) {
  */
 NetCommandRef * Connection::processAck(UnsignedShort commandID, UnsignedByte originalPlayerID) {
 	NetCommandRef *temp = m_netCommandList->getFirstMessage();
-	while ((temp != nullptr) && ((temp->getCommand()->getID() != commandID) || (temp->getCommand()->getPlayerID() != originalPlayerID))) {
-
+	while (temp != nullptr && (temp->getCommand()->getID() != commandID || temp->getCommand()->getPlayerID() != originalPlayerID)) {
 		// cycle through the commands till we find the one we need to remove.
 		// Need to check for both the command ID and the player ID.
 		temp = temp->getNext();
