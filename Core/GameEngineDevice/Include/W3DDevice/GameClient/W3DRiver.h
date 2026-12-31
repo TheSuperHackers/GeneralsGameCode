@@ -18,6 +18,7 @@
 
 #pragma once
 
+class CameraClass;
 class PolygonTrigger;
 class TextureClass;
 
@@ -42,7 +43,7 @@ public:
 		UnsignedInt waterDiffuse;
 	};
 
-	Bool draw(PolygonTrigger *polygon, const RenderSettings &settings) const;
+	Bool draw(PolygonTrigger *polygon, const RenderSettings &settings, CameraClass *camera) const;
 
 private:
 	W3DRiver(const W3DRiver &);
