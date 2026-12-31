@@ -50,6 +50,8 @@ static const Int g_maxSerialLength = 23; // including the trailing '\0'
 
 struct LANMessage;
 
+Bool IsValidLANPlayerName(const WideChar* playerName);
+
 /**
  * The LANAPI class is used to instantiate a singleton which
  * implements the interface to all LAN broadcast communications.
@@ -284,6 +286,7 @@ public:
 	virtual ~LANAPI() override;
 
 	virtual void init() override;															///< Initialize or re-initialize the instance
+	Bool init(UnsignedInt localIP);
 	virtual void reset() override;															///< reset the logic system
 	virtual void update() override;														///< update the world
 

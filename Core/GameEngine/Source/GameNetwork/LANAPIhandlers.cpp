@@ -256,6 +256,11 @@ static Bool ContainsAnyReadableChars(const WideChar* playerName)
 	return false;
 }
 
+Bool IsValidLANPlayerName(const WideChar* playerName)
+{
+	return !ContainsInvalidChars(playerName) && ContainsAnyReadableChars(playerName);
+}
+
 void LANAPI::handleRequestJoin( LANMessage *msg, UnsignedInt senderIP )
 {
 	UnsignedInt responseIP = senderIP;	// need this cause the player may or may not be
@@ -349,7 +354,7 @@ void LANAPI::handleRequestJoin( LANMessage *msg, UnsignedInt senderIP )
 			// should not be in a player name. It should also not consist of only space characters.
 			if (canJoin)
 			{
-				if (ContainsInvalidChars(msg->name) || !ContainsAnyReadableChars(msg->name))
+				if (!IsValidLANPlayerName(msg->name))
 				{
 					// Just deny with a duplicate name reason, for backwards compatibility with retail
 					reply.messageType = LANMessage::MSG_JOIN_DENY;
