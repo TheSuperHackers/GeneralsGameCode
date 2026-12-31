@@ -54,6 +54,7 @@ public:
 	virtual void reset() override;
 
 private:
+	void drawParticlesOfType(ParticleSystem::ParticleAlignmentType alignment, RenderInfoClass& rinfo, const AABoxClass& bbox, Bool drawSmudge, UnsignedInt& pointCount);
 	Bool finishedBatch(const ParticleSystem& system, const RefCountPtr<TextureClass>& texture, const ShaderClass& shader);
 	void initializeBatch(const ParticleSystem& system, const RefCountPtr<TextureClass>& texture, const ShaderClass& shader);
 	void flushParticleBatch(RenderInfoClass& rinfo, UnsignedInt& pointCount);
