@@ -4260,7 +4260,43 @@ void W3DModelDraw::loadPostProcess()
 // ------------------------------------------------------------------------------------------------
 void W3DModelDrawModuleData::crc( Xfer *x )
 {
-	xfer(x);
+#if RETAIL_COMPATIBLE_CRC
+	// TheSuperHackers @info This function previously called the xfer
+	// member function. Retain the xfer version for retail compatibility.
+	XferVersion version = 1;
+	x->xferUser(&version, sizeof(version));
+#endif
+
+	for (ModelConditionVector::iterator it = m_conditionStates.begin(); it != m_conditionStates.end(); ++it)
+	{
+		ModelConditionInfo *info = &(*it);
+		x->xferByte(&(info->m_validStuff));
+#if RETAIL_COMPATIBLE_CRC && defined(RTS_DEBUG)
+		x->xferAsciiString(&(info->m_description));
+#endif
+		if (info->m_validStuff)
+		{
+			for (PristineBoneInfoMap::iterator bit = info->m_pristineBones.begin(); bit != info->m_pristineBones.end(); ++bit)
+			{
+				PristineBoneInfo *bone = &(bit->second);
+				x->xferInt(&(bone->boneIndex));
+				x->xferUser(&(bone->mtx), sizeof(Matrix3D));
+			}
+			Int i=0;
+			for (; i<MAX_TURRETS; ++i)
+			{
+				x->xferInt(&(info->m_turrets[i].m_turretAngleBone));
+				x->xferInt(&(info->m_turrets[i].m_turretPitchBone));
+			}
+			for (i=0; i<WEAPONSLOT_COUNT; ++i)
+			{
+				for (ModelConditionInfo::WeaponBarrelInfoVec::iterator wit = info->m_weaponBarrelInfoVec[i].begin(); wit != info->m_weaponBarrelInfoVec[i].end(); ++wit)
+				{
+					x->xferUser(&(wit->m_projectileOffsetMtx), sizeof(Matrix3D));
+				}
+			}
+		}
+	}
 }
 
 // ------------------------------------------------------------------------------------------------
