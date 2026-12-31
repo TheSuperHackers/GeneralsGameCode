@@ -101,7 +101,6 @@
 
 
 extern FlatHeightMapRenderObjClass *TheFlatHeightMap;
-extern HeightMapRenderObjClass *TheHeightMap;
 
 //-----------------------------------------------------------------------------
 //         Private Data
