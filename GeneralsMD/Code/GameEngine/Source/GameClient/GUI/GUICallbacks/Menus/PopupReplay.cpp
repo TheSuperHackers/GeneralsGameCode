@@ -248,7 +248,15 @@ static void saveReplay( UnicodeString filename )
 	}
 	else
 	{
-		translated.translate(filename);
+		// TheSuperHackers @bugfix Replace the characters that Windows does not allow in file names. With a colon the replay
+		// was written to an alternate data stream and did not show up in the list, although it was reported as saved.
+		UnicodeString allowed;
+		for (Int i = 0; i < filename.getLength(); ++i)
+		{
+			const WideChar c = filename.getCharAt(i);
+			allowed.concat(wcschr(L"\\/:*?\"<>|", c) != nullptr ? L'-' : c);
+		}
+		translated.translate(allowed);
 	}
 
 	AsciiString fullPath = TheRecorder->getReplayDir();
