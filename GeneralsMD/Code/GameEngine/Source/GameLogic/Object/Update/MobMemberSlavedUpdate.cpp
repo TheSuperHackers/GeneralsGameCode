@@ -280,12 +280,22 @@ UpdateSleepTime MobMemberSlavedUpdate::update()
 		m_catchUpCrisisTimer = 0; // I'm not too far from the nexus this frame
 
 		Int seed = GameLogicRandomValue( 0, 10 );
+#if RETAIL_COMPATIBLE_CRC
 		if ( seed == 1 )
 			myAI->chooseLocomotorSet(LOCOMOTORSET_WANDER);
 		else if ( seed == 2 )
 			myAI->chooseLocomotorSet(LOCOMOTORSET_PANIC);
 		else if ( seed == 3 )
 			myAI->chooseLocomotorSet(LOCOMOTORSET_NORMAL);
+#else // RETAIL_COMPATIBLE_CRC
+		// TheSuperHackers @bugfix Alan0v 24/12/2026 Prevent mob members from randomly dropping to wander speed while the nexus is marching.
+		if ( seed == 1 )
+			myAI->chooseLocomotorSet( masterAI->isMoving() ? LOCOMOTORSET_NORMAL : LOCOMOTORSET_WANDER );
+		else if ( seed == 2 )
+			myAI->chooseLocomotorSet( LOCOMOTORSET_PANIC );
+		else if ( seed == 3 )
+			myAI->chooseLocomotorSet( LOCOMOTORSET_NORMAL );
+#endif // RETAIL_COMPATIBLE_CRC
 	//	else if ( seed >= 5 ) // go towards mommy's goal
 	//	{
 	//		Coord3D destination = *me->getPosition();
