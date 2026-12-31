@@ -89,8 +89,9 @@ private:
 	RenderObjClass*						m_renderObject;										///< W3D Render object for this drawable
 	HAnimClass*								m_anims[STATECOUNT];
 	const FXList*							m_fxFinal;
-	Int												m_state;
-	Int												m_frames;
+	UnsignedInt								m_state;
+	UnsignedInt								m_frames;
+	Bool											m_forceSetFinalState;
 	Bool											m_finalStop;
 	Shadow*										m_shadow;													///< Updates/Renders shadows of this object
 

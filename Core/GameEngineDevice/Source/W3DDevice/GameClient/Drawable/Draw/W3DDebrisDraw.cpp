@@ -58,6 +58,7 @@ W3DDebrisDraw::W3DDebrisDraw(Thing *thing, const ModuleData* moduleData) : DrawM
 	m_fxFinal = nullptr;
 	m_state = INITIAL;
 	m_frames = 0;
+	m_forceSetFinalState = false;
 	m_shadow = nullptr;
 	m_finalStop = false;
 }
@@ -171,6 +172,7 @@ void W3DDebrisDraw::setAnimNames(AsciiString initial, AsciiString flying, AsciiS
 	m_anims[FINAL] = finalAnim.isEmpty() ? nullptr : W3DDisplay::m_assetManager->Get_HAnim(finalAnim.str());
 	m_state = 0;
 	m_frames = 0;
+	m_forceSetFinalState = false;
 	m_fxFinal = finalFX;
 
 	m_animInitial = initial;
@@ -234,30 +236,45 @@ void W3DDebrisDraw::doDrawModule(const Matrix3D* transformMtx)
 		};
 		static_assert(ARRAY_SIZE(TheAnimModes) == STATECOUNT, "Incorrect array size");
 
-		Int oldState = m_state;
-		Object* obj = getDrawable()->getObject();
-		const Int MIN_FINAL_FRAMES = 3;
-		if (m_state != FINAL && obj != nullptr && !obj->isAboveTerrain() && m_frames > MIN_FINAL_FRAMES)
+		if (m_forceSetFinalState)
 		{
+			m_forceSetFinalState = false;
 			m_state = FINAL;
 		}
-		else if (m_state < FINAL && (isAnimationComplete(m_renderObject)))
+		else if (m_state < FINAL)
 		{
-			++m_state;
+			const Object* obj = getDrawable()->getObject();
+			constexpr const UnsignedInt MIN_FINAL_FRAMES = 3;
+
+			if (m_frames++ > MIN_FINAL_FRAMES && obj != nullptr && !obj->isAboveTerrain())
+			{
+				m_state = FINAL;
+			}
+			else if (isAnimationComplete(m_renderObject))
+			{
+				++m_state;
+			}
+			else if (m_anims[m_state] == m_renderObject->Peek_Animation())
+			{
+				return;
+			}
 		}
-		HAnimClass* hanim = m_anims[m_state];
-		if (hanim != nullptr && (hanim != m_renderObject->Peek_Animation() || oldState != m_state))
+		else
 		{
-			RenderObjClass::AnimMode m = TheAnimModes[m_state];
+			return;
+		}
+
+		if (HAnimClass* hanim = m_anims[m_state])
+		{
+			RenderObjClass::AnimMode mode = TheAnimModes[m_state];
 			if (m_state == FINAL)
 			{
 				FXList::doFXPos(m_fxFinal, getDrawable()->getPosition(), getDrawable()->getTransformMatrix(), 0, nullptr, 0.0f);
 				if (m_finalStop)
-					m = RenderObjClass::ANIM_MODE_MANUAL;
+					mode = RenderObjClass::ANIM_MODE_MANUAL;
 			}
-			m_renderObject->Set_Animation(hanim, 0, m);
+			m_renderObject->Set_Animation(hanim, 0, mode);
 		}
-		++m_frames;
 	}
 }
 
@@ -312,10 +329,10 @@ void W3DDebrisDraw::xfer( Xfer *xfer )
 		setAnimNames( m_animInitial, m_animFlying, m_animFinal, nullptr );
 
 	// state
-	xfer->xferInt( &m_state );
+	xfer->xferUnsignedInt( &m_state );
 
 	// frames
-	xfer->xferInt( &m_frames );
+	xfer->xferUnsignedInt( &m_frames );
 
 	// final stop
 	xfer->xferBool( &m_finalStop );
@@ -330,5 +347,8 @@ void W3DDebrisDraw::loadPostProcess()
 
 	// extend base class
 	DrawModule::loadPostProcess();
+
+	// TheSuperHackers @info Allow render object to go through the regular logic once to set the animation.
+	m_forceSetFinalState = (m_state >= FINAL);
 
 }
