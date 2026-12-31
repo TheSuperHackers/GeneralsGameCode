@@ -102,9 +102,11 @@ protected:
 	Int							m_maxWaypoint;
 
 	AsciiString			m_readPlayerNames[MAX_PLAYER_COUNT];
+	Int						m_numReadPlayerNames;
 
 protected:
 	HTREEITEM addPlayer(Int playerIndx);
+	void discardReadData(ScriptList *scripts[], Int count, const SidesList &sidesBeforeImport, Int waypointLinksBeforeImport);
 	void addScriptList(HTREEITEM hPlayer, Int playerIndex, ScriptList *pSL);
 	void doDropOn(HTREEITEM hDrop, HTREEITEM hTarget);
 	Script *getCurScript();
