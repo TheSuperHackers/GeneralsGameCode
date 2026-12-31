@@ -1,5 +1,6 @@
 # g_googletest and z_googletest compile these sources together with the Core tests.
 set(DEPSI_GOOGLETEST_SRC
+    ICU/bidi_test.cpp
     ICU/utf8_test.cpp
     Utility/atomic_x86interlocked_test.cpp
     Utility/interlocked_x86asm_common.h
@@ -24,9 +25,9 @@ target_link_libraries(depsi_googletest INTERFACE
     deps_utility
 )
 
-# Runs the utf8 tests against linked ICU, while g_googletest and z_googletest run them against IcuLoader.
+# Runs the bidi and utf8 tests against linked ICU, while g_googletest and z_googletest run them against IcuLoader.
 if(TARGET deps_icu_linked)
-    add_executable(icu_linked_googletest ICU/utf8_test.cpp)
+    add_executable(icu_linked_googletest ICU/bidi_test.cpp ICU/utf8_test.cpp)
     target_link_libraries(icu_linked_googletest PRIVATE
         depsi_always
         deps_icu_linked

@@ -20,10 +20,10 @@
 
 #if defined(RTS_ICU_DYNAMIC)
 
-// Loads icu.dll on the first conversion and caches success or failure until unload.
-// Conversion calls and unload are serialized with a Windows critical section,
+// Loads icu.dll on the first call and caches success or failure until unload.
+// ICU calls and unload are serialized with a Windows critical section,
 // including on VC6. Function pointers stay private and cannot outlive the DLL.
-// An explicit unload releases the DLL and allows the next conversion to retry.
+// An explicit unload releases the DLL and allows the next call to retry.
 class IcuLoader
 {
 public:
@@ -31,6 +31,7 @@ public:
 	typedef unsigned short Char;
 	typedef int Char32;
 	typedef int ErrorCode;
+	typedef unsigned char Level;
 
 	static void unload();
 
@@ -39,6 +40,16 @@ public:
 	static bool fromUtf8(Char* dest, int capacity, int* length, const char* src, int srcLength, ErrorCode* error);
 	static bool toUtf8WithSub(char* dest, int capacity, int* length, const Char* src, int srcLength,
 		Char32 substitution, int* substitutions, ErrorCode* error);
+	static bool shapeArabic(const Char* src, int srcLength, Char* dest, int capacity, unsigned int options,
+		int* length, ErrorCode* error);
+
+	// Runs the bidi algorithm on one paragraph of text with the ubidi_setReorderingOptions options. level
+	// is the paragraph level to use, or UBIDI_DEFAULT_LTR to detect it, and receives the level used.
+	// When resultLength is not null, it receives the display length of the line of lineLength units at
+	// lineStart. dest then receives that line in display order, written with the ubidi_writeReordered
+	// options, and visualMap the logical index within the line of each display position.
+	static bool bidi(const Char* text, int length, Level* level, unsigned int reorderingOptions, int lineStart,
+		int lineLength, int* resultLength, Char* dest, unsigned short writeOptions, int* visualMap, ErrorCode* error);
 
 private:
 	IcuLoader();
