@@ -144,8 +144,8 @@ public:
 	virtual void reconnectProfile();
 	virtual void disconnectFromChat();
 
-	virtual void UTMRoom( RoomType roomType, const char *key, const char *val, Bool authenticate = FALSE );
-	virtual void UTMPlayer( const char *name, const char *key, const char *val, Bool authenticate = FALSE );
+	virtual void UTMRoom( RoomType roomType, const char *key, const char *val, Bool authenticate = false );
+	virtual void UTMPlayer( const char *name, const char *key, const char *val, Bool authenticate = false );
 	virtual void startGame();
 	virtual void leaveRoom( RoomType roomType );
 	virtual void setReady( Bool ready );
@@ -258,7 +258,7 @@ void GameSpyChat::update()
 			WindowLayout *layout = nullptr;
 			layout = TheWindowManager->winCreateLayout( "Menus/PopupLocaleSelect.wnd" );
 			layout->runInit();
-			layout->hide( FALSE );
+			layout->hide( false );
 			layout->bringForward();
 			TheWindowManager->winSetModal( layout->getFirstWindow() );
 		}
@@ -697,7 +697,7 @@ static void PlayerUTMCallback(PEER peer, const char * nick,
 				{
 					if (val >= -1 && val < TheMultiplayerSettings->getNumColors() && val != slot->getColor())
 					{
-						Bool colorAvailable = TRUE;
+						Bool colorAvailable = true;
 						if(val != -1 )
 						{
 							for(Int i=0; i <MAX_SLOTS; i++)
@@ -705,7 +705,7 @@ static void PlayerUTMCallback(PEER peer, const char * nick,
 								GameSlot *checkSlot = TheGameSpyGame->getSlot(i);
 								if(val == checkSlot->getColor() && slot != checkSlot)
 								{
-									colorAvailable = FALSE;
+									colorAvailable = false;
 									break;
 								}
 							}

@@ -502,7 +502,7 @@ void GameClient::update()
 			delete m_intro;
 			m_intro = nullptr;
 
-			TheShell->showShellMap(TRUE);
+			TheShell->showShellMap(true);
 			TheShell->showShell();
 
 			if (TheGlobalData->m_loadSaveGame.isNotEmpty())
@@ -735,26 +735,26 @@ Bool GameClient::isMovieAbortRequested()
 		if (io && BitIsSet(io->state, KEY_STATE_UP))
 		{
 			io->setUsed();
-			return TRUE;
+			return true;
 		}
 	}
 
 	if (TheGameEngine && TheGameEngine->getQuitting())
 	{
-		return TRUE;
+		return true;
 	}
 
 	if (TheMessageStream && TheMessageStream->containsMessageOfType(GameMessage::MSG_META_DEMO_INSTANT_QUIT))
 	{
-		return TRUE;
+		return true;
 	}
 
 	if (TheGameLogic && TheGameLogic->isQuitToDesktopRequested())
 	{
-		return TRUE;
+		return true;
 	}
 
-	return FALSE;
+	return false;
 }
 
 /** -----------------------------------------------------------------------------------------------
@@ -877,7 +877,7 @@ Bool GameClient::loadMap( AsciiString mapName )
 
 	assert( 0 );  // who calls this?
 
-	return TRUE;
+	return true;
 
 }
 
@@ -1059,7 +1059,7 @@ void GameClient::preloadAssets( TimeOfDay timeOfDay )
 	{
 
 		// if this isn't one of the objects that can be preloaded ignore it
-		if( tTemplate->isKindOf( KINDOF_PRELOAD ) == FALSE && !TheGlobalData->m_preloadEverything )
+		if( tTemplate->isKindOf( KINDOF_PRELOAD ) == false && !TheGlobalData->m_preloadEverything )
 			continue;
 
 		// create the drawable and do the preloading
@@ -1553,13 +1553,13 @@ void GameClient::xfer( Xfer *xfer )
 			Int numEntries = 0;
 			xfer->xferInt(&numEntries);
 			DEBUG_LOG(("Loading %d briefing lines", numEntries));
-			UpdateDiplomacyBriefingText(AsciiString::TheEmptyString, TRUE); // clear out briefing list first
+			UpdateDiplomacyBriefingText(AsciiString::TheEmptyString, true); // clear out briefing list first
 			while (numEntries-- > 0)
 			{
 				AsciiString tempStr;
 				xfer->xferAsciiString(&tempStr);
 				DEBUG_LOG(("'%s'", tempStr.str()));
-				UpdateDiplomacyBriefingText(tempStr, FALSE);
+				UpdateDiplomacyBriefingText(tempStr, false);
 			}
 		}
 	}

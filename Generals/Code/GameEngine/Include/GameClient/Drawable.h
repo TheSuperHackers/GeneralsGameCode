@@ -440,7 +440,7 @@ public:
 	void clearModelConditionFlags( const ModelConditionFlags& clr ) { ModelConditionFlags empty; clearAndSetModelConditionFlags(clr, empty); }
 	void setModelConditionFlags( const ModelConditionFlags& set ) { ModelConditionFlags empty; clearAndSetModelConditionFlags(empty, set); }
 	void clearAndSetModelConditionFlags( const ModelConditionFlags& clr, const ModelConditionFlags& set );
-	void replaceModelConditionFlags( const ModelConditionFlags &flags, Bool forceReplace = FALSE );
+	void replaceModelConditionFlags( const ModelConditionFlags &flags, Bool forceReplace = false );
 
 	Bool handleWeaponFireFX(
 							WeaponSlotType wslot,

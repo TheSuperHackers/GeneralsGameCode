@@ -222,7 +222,7 @@ GameFont *FontLibrary::getFont( AsciiString name, Int pointSize, Bool bold )
 
 	//DEBUG_LOG(("Font: Loading font '%s' %d point", font->nameString.str(), font->pointSize));
 	// load the device specific data pointer
-	if( loadFontData( font ) == FALSE )
+	if( loadFontData( font ) == false )
 	{
 
 		DEBUG_CRASH(( "getFont: Unable to load font data pointer '%s'", name.str() ));

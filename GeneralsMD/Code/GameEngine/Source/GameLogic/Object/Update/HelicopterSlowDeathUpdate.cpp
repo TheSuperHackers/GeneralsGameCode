@@ -157,7 +157,7 @@ HelicopterSlowDeathBehavior::HelicopterSlowDeathBehavior( Thing *thing, const Mo
 	m_forwardAngle = 0.0f;
 	m_forwardSpeed = 0.0f;
 	m_selfSpin = 0.0f;
-	m_selfSpinTowardsMax = FALSE;
+	m_selfSpinTowardsMax = false;
 	m_lastSelfSpinUpdateFrame = 0;
 	m_bladeFlyOffFrame = 0;
 	m_hitGroundFrame = 0;
@@ -217,7 +217,7 @@ void HelicopterSlowDeathBehavior::beginSlowDeath( const DamageInfo *damageInfo )
 	m_selfSpin = modData->m_minSelfSpin;
 
 	// we will start off changing the self spin towards the MaxSelfSpin
-	m_selfSpinTowardsMax = TRUE;
+	m_selfSpinTowardsMax = true;
 
 	// the fall of the helicopter
 	if( !getObject()->getAIUpdateInterface() )
@@ -234,7 +234,7 @@ void HelicopterSlowDeathBehavior::beginSlowDeath( const DamageInfo *damageInfo )
 	{
 
 		// where do the offset attachment to
-		if( modData->m_attachParticleBone.isEmpty() == FALSE )
+		if( modData->m_attachParticleBone.isEmpty() == false )
 		{
 			Drawable *draw = getObject()->getDrawable();
 
@@ -277,7 +277,7 @@ UpdateSleepTime HelicopterSlowDeathBehavior::update()
 	SlowDeathBehavior::update();
 
 	// get out of here if we're not activated yet
-	if( isSlowDeathActivated() == FALSE )
+	if( isSlowDeathActivated() == false )
 		return UPDATE_SLEEP_NONE;
 
 	// get the module data
@@ -310,7 +310,7 @@ UpdateSleepTime HelicopterSlowDeathBehavior::update()
 		{
 
 			// update the self spin
-			if( m_selfSpinTowardsMax == TRUE )
+			if( m_selfSpinTowardsMax == true )
 			{
 
 				// we're going towards the max self spin, increase it
@@ -319,7 +319,7 @@ UpdateSleepTime HelicopterSlowDeathBehavior::update()
 				{
 
 					m_selfSpin = modData->m_maxSelfSpin;  // cap at max
-					m_selfSpinTowardsMax = FALSE;					// now start changing spin towards min again
+					m_selfSpinTowardsMax = false;					// now start changing spin towards min again
 
 				}
 
@@ -333,7 +333,7 @@ UpdateSleepTime HelicopterSlowDeathBehavior::update()
 				{
 
 					m_selfSpin = modData->m_minSelfSpin;  // cap at min
-					m_selfSpinTowardsMax = TRUE;					// now start chaning spin towards max again
+					m_selfSpinTowardsMax = true;					// now start chaning spin towards max again
 
 				}
 
@@ -409,7 +409,7 @@ UpdateSleepTime HelicopterSlowDeathBehavior::update()
 
 
 
-	Bool hitATree = FALSE;
+	Bool hitATree = false;
 	// Here we want to make sure we crash if we collide with a tree on the way down
 	PhysicsBehavior *phys = copter->getPhysics();
 	if ( m_hitGroundFrame == 0 && phys )
@@ -419,7 +419,7 @@ UpdateSleepTime HelicopterSlowDeathBehavior::update()
 		if ( tree )
 		{
 			if (tree->isKindOf( KINDOF_SHRUBBERY ) )
-			hitATree = TRUE;
+			hitATree = true;
 		}
 	}
 

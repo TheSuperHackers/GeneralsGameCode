@@ -77,7 +77,7 @@ public:
 	virtual void init();
 	virtual void resetAccepted();															///< Reset the accepted flag on all players
 
-	void markGameAsQM() { m_isQM = TRUE; }
+	void markGameAsQM() { m_isQM = true; }
 	virtual void startGame(Int gameID);														///< Mark our game as started and record the game ID.
 	virtual Int getLocalSlotNum() const;				///< Get the local slot number, or -1 if we're not present
 

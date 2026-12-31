@@ -209,9 +209,9 @@ BOOL CALLBACK ImagePackerProc( HWND hWndDialog, UINT message,
 					Bool useBitmap;
 
 					if( IsDlgButtonChecked( hWndDialog, controlID ) == BST_CHECKED )
-						useBitmap = TRUE;
+						useBitmap = true;
 					else
-						useBitmap = FALSE;
+						useBitmap = false;
 
 					TheImagePacker->setUseTexturePreview( useBitmap );
 					UpdatePreviewWindow();
@@ -223,10 +223,10 @@ BOOL CALLBACK ImagePackerProc( HWND hWndDialog, UINT message,
 				// --------------------------------------------------------------------
 				case CHECK_GAP_GUTTER:
 				{
-					Bool enable = FALSE;
+					Bool enable = false;
 
 					if( IsDlgButtonChecked( hWndDialog, controlID ) == BST_CHECKED )
-						enable = TRUE;
+						enable = true;
 
 					EnableWindow( GetDlgItem( hWndDialog, STATIC_GAP_INFO ), enable );
 					EnableWindow( GetDlgItem( hWndDialog, EDIT_GUTTER ), enable );

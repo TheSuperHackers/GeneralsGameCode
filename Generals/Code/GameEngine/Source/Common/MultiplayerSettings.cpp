@@ -78,10 +78,10 @@ MultiplayerSettings::MultiplayerSettings()
 	m_maxBeaconsPerPlayer = 3;
 	m_startCountdownTimerSeconds = 0;
 	m_numColors = 0;
-	m_isShroudInMultiplayer = TRUE;
-	m_showRandomPlayerTemplate = TRUE;
-	m_showRandomStartPos = TRUE;
-	m_showRandomColor = TRUE;
+	m_isShroudInMultiplayer = true;
+	m_showRandomPlayerTemplate = true;
+	m_showRandomStartPos = true;
+	m_showRandomColor = true;
 	m_observerColor;
 	m_randomColor;
 

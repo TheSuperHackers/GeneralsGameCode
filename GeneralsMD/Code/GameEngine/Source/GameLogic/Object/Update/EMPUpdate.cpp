@@ -184,14 +184,14 @@ void EMPUpdate::doDisableAttack()
 	//blast to effect anything on the ground.
 	Object *producer = TheGameLogic->findObjectByID( object->getProducerID() );
 	Object *intendedVictim = nullptr;
-	Bool onlyEffectAirborne = FALSE;
-	Bool intendedVictimProcessed = FALSE;
+	Bool onlyEffectAirborne = false;
+	Bool intendedVictimProcessed = false;
 	if( producer && producer->getAI() )
 	{
 		intendedVictim = producer->getAI()->getCurrentVictim();
 		if( intendedVictim && intendedVictim->isAirborneTarget() )
 		{
-			onlyEffectAirborne = TRUE;
+			onlyEffectAirborne = true;
 		}
 	}
 
@@ -288,7 +288,7 @@ void EMPUpdate::doDisableAttack()
 			{
 				//We know the intended victim was in range. This will catch an edge case
 				//where the intended target is hit, but the range is off enough to not effect it.
-				intendedVictimProcessed = TRUE;
+				intendedVictimProcessed = true;
 			}
 
 			Drawable *drw = curVictim->getDrawable();
@@ -426,7 +426,7 @@ void EMPUpdate::loadPostProcess()
 LeafletDropBehavior::LeafletDropBehavior( Thing *thing, const ModuleData* moduleData ) : UpdateModule( thing, moduleData )
 {
 
-  m_fxFired = FALSE;
+  m_fxFired = false;
 	//s_lastInstanceSpunPositive = !s_lastInstanceSpunPositive; //TOGGLES STATIC BOOL
 
 	const LeafletDropBehaviorModuleData *data = getLeafletDropBehaviorModuleData();
@@ -468,7 +468,7 @@ UpdateSleepTime LeafletDropBehavior::update()
 		  sys->attachToObject(getObject());
 	  }
 
-    m_fxFired = TRUE; // hey, at least we tried.
+    m_fxFired = true; // hey, at least we tried.
   }
 
 

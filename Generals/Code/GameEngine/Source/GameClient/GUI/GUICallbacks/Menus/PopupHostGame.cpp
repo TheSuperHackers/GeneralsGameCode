@@ -437,7 +437,7 @@ WindowMsgHandledType PopupHostGameSystem( GameWindow *window, UnsignedInt msg, W
 
 			// if we're givin the opportunity to take the keyboard focus we must say we want it
 			if( mData1 == TRUE )
-				*(Bool *)mData2 = TRUE;
+				*(Bool *)mData2 = true;
 
 			break;
 
@@ -506,7 +506,7 @@ WindowMsgHandledType PopupHostGameSystem( GameWindow *window, UnsignedInt msg, W
 			{
 				parentPopup = nullptr;
 				GameSpyCloseOverlay(GSOVERLAY_GAMEOPTIONS);
-				SetLobbyAttemptHostJoin( FALSE );
+				SetLobbyAttemptHostJoin( false );
 			}
 			else if( controlID == buttonCreateGameID)
 			{
@@ -551,8 +551,8 @@ void createGame()
 	req.password = passwd.str();
 	CustomMatchPreferences customPref;
 	Bool aO = GadgetCheckBoxIsChecked(checkBoxAllowObservers);
-  Bool limitArmies = FALSE;
-  Bool useStats = TRUE;
+  Bool limitArmies = false;
+  Bool useStats = true;
 	customPref.setAllowsObserver(aO);
   customPref.setFactionsLimited( limitArmies );
   customPref.setUseStats( useStats );

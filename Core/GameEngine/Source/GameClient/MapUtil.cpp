@@ -133,7 +133,7 @@ static Bool ParseObjectDataChunk(DataChunkInput &file, DataChunkInfo *info, void
 
 	// create the map object
 	pThisOne = newInstance( MapObject )( loc, name, angle, flags, &d,
-														TheThingFactory->findTemplate( name, FALSE ) );
+														TheThingFactory->findTemplate( name, false ) );
 
 //DEBUG_LOG(("obj %s owner %s",name.str(),d.getAsciiString(TheKey_originalOwner).str()));
 
@@ -154,7 +154,7 @@ static Bool ParseObjectDataChunk(DataChunkInput &file, DataChunkInfo *info, void
 	}
 
 	deleteInstance(pThisOne);
-	return TRUE;
+	return true;
 }
 
 static Bool ParseObjectsDataChunk(DataChunkInput &file, DataChunkInfo *info, void *userData)
@@ -223,7 +223,7 @@ static Bool loadMap( AsciiString filename )
 
 	if( !fileStrm.open(filename) )
 	{
-		return FALSE;
+		return false;
 	}
 
 	ChunkInputStream *pStrm = &fileStrm;
@@ -242,7 +242,7 @@ static Bool loadMap( AsciiString filename )
 	m_mapDX = m_width  - 2*m_borderSize;
 	m_mapDY = m_height - 2*m_borderSize;
 
-	return TRUE;
+	return true;
 }
 
 static void resetMap()
@@ -431,7 +431,7 @@ void MapCache::updateCache()
 #endif
 		if (buildMapCache)
 		{
-			const Bool isOfficial = TRUE;
+			const Bool isOfficial = true;
 			const Bool filterByAllowedMaps = !m_allowedMaps.empty();
 
 			if (loadMapsFromDisk(mapDir, isOfficial, filterByAllowedMaps))
@@ -439,21 +439,21 @@ void MapCache::updateCache()
 				writeCacheINI(mapDir);
 			}
 		}
-		m_doCreateStandardMapCacheINI = FALSE;
+		m_doCreateStandardMapCacheINI = false;
 	}
 
 	// Load user map cache first.
 	if (m_doLoadUserMapCacheINI)
 	{
 		loadMapsFromMapCacheINI(userMapDir);
-		m_doLoadUserMapCacheINI = FALSE;
+		m_doLoadUserMapCacheINI = false;
 	}
 
 	// Load user maps from disk and update any discrepancies from the map cache.
-	if (loadMapsFromDisk(userMapDir, FALSE))
+	if (loadMapsFromDisk(userMapDir, false))
 	{
 		writeCacheINI(userMapDir);
-		m_doLoadStandardMapCacheINI = TRUE;
+		m_doLoadStandardMapCacheINI = true;
 	}
 
 	// Load standard maps from map cache last.
@@ -461,7 +461,7 @@ void MapCache::updateCache()
 	if (m_doLoadStandardMapCacheINI)
 	{
 		loadMapsFromMapCacheINI(mapDir);
-		m_doLoadStandardMapCacheINI = FALSE;
+		m_doLoadStandardMapCacheINI = false;
 	}
 }
 
@@ -474,14 +474,14 @@ void MapCache::prepareUnseenMaps( const AsciiString &mapDir )
 
 		if (mapName.startsWithNoCase(mapDir.str()))
 		{
-			it->second.m_doesExist = FALSE;
+			it->second.m_doesExist = false;
 		}
 	}
 }
 
 Bool MapCache::clearUnseenMaps( const AsciiString &mapDir )
 {
-	Bool erasedSomething = FALSE;
+	Bool erasedSomething = false;
 
 	MapCache::iterator it = begin();
 	while (it != end())
@@ -495,7 +495,7 @@ Bool MapCache::clearUnseenMaps( const AsciiString &mapDir )
 		if (mapName.startsWithNoCase(mapDir.str()) && !mapData.m_doesExist)
 		{
 			erase(it);
-			erasedSomething = TRUE;
+			erasedSomething = true;
 		}
 
 		it = next;
@@ -523,11 +523,11 @@ Bool MapCache::loadMapsFromDisk( const AsciiString &mapDir, Bool isOfficial, Boo
 	FilenameListIter filepathIt;
 	AsciiString toplevelPattern;
 	toplevelPattern.format("%s%c", mapDir.str(), getNativePathSeparator());
-	Bool mapListChanged = FALSE;
+	Bool mapListChanged = false;
 	AsciiString filenamepattern;
 	filenamepattern.format("*.%s", getMapExtension().str());
 
-	TheFileSystem->getFileListInDirectory(toplevelPattern, filenamepattern, filepathList, TRUE);
+	TheFileSystem->getFileListInDirectory(toplevelPattern, filenamepattern, filepathList, true);
 
 	filepathIt = filepathList.begin();
 
@@ -574,7 +574,7 @@ Bool MapCache::loadMapsFromDisk( const AsciiString &mapDir, Bool isOfficial, Boo
 
 	if (clearUnseenMaps(mapDir))
 	{
-		mapListChanged = TRUE;
+		mapListChanged = true;
 	}
 
 	return mapListChanged;
@@ -621,10 +621,10 @@ Bool MapCache::addMap(
 				}
 			}
 
-			it->second.m_doesExist = TRUE;
+			it->second.m_doesExist = true;
 
 //			DEBUG_LOG(("MapCache::addMap - found match for map %s", lowerFname.str()));
-			return FALSE;	// OK, it checks out.
+			return false;	// OK, it checks out.
 		}
 		DEBUG_LOG(("%s didn't match file in MapCache", fname.str()));
 		DEBUG_LOG(("size: %d / %d", fileInfo.sizeLow, md.m_filesize));
@@ -641,7 +641,7 @@ Bool MapCache::addMap(
 	md.m_fileName = lowerFname;
 	md.m_filesize = fileInfo.sizeLow;
 	md.m_isOfficial = isOfficial;
-	md.m_doesExist = TRUE;
+	md.m_doesExist = true;
 	md.m_waypoints.update();
 	md.m_numPlayers = md.m_waypoints.m_numStartSpots;
 	md.m_isMultiplayer = (md.m_numPlayers >= 2);
@@ -714,7 +714,7 @@ Bool MapCache::addMap(
 
 	resetMap();
 
-	return TRUE;
+	return true;
 }
 
 MapCache *TheMapCache = nullptr;
@@ -809,29 +809,29 @@ static Bool addMapToMapListbox(
 				const Int maxBrutalSlots = mapMetaData.m_numPlayers - 1;
 				if (lbData.maxBrutalImage != nullptr && numBrutal == maxBrutalSlots)
 				{
-					index = GadgetListBoxAddEntryImage( lbData.listbox, lbData.maxBrutalImage, index, 0, lbData.w, lbData.h, TRUE);
+					index = GadgetListBoxAddEntryImage( lbData.listbox, lbData.maxBrutalImage, index, 0, lbData.w, lbData.h, true);
 					imageItemData = 4;
 				}
 				else
 				{
-					index = GadgetListBoxAddEntryImage( lbData.listbox, lbData.brutalImage, index, 0, lbData.w, lbData.h, TRUE);
+					index = GadgetListBoxAddEntryImage( lbData.listbox, lbData.brutalImage, index, 0, lbData.w, lbData.h, true);
 					imageItemData = 3;
 				}
 			}
 			else if (numMedium)
 			{
 				imageItemData = 2;
-				index = GadgetListBoxAddEntryImage( lbData.listbox, lbData.mediumImage, index, 0, lbData.w, lbData.h, TRUE);
+				index = GadgetListBoxAddEntryImage( lbData.listbox, lbData.mediumImage, index, 0, lbData.w, lbData.h, true);
 			}
 			else if (numEasy)
 			{
 				imageItemData = 1;
-				index = GadgetListBoxAddEntryImage( lbData.listbox, lbData.easyImage, index, 0, lbData.w, lbData.h, TRUE);
+				index = GadgetListBoxAddEntryImage( lbData.listbox, lbData.easyImage, index, 0, lbData.w, lbData.h, true);
 			}
 			else
 			{
 				imageItemData = 0;
-				index = GadgetListBoxAddEntryImage( lbData.listbox, nullptr, index, 0, lbData.w, lbData.h, TRUE);
+				index = GadgetListBoxAddEntryImage( lbData.listbox, nullptr, index, 0, lbData.w, lbData.h, true);
 			}
 		}
 
@@ -1014,7 +1014,7 @@ Int populateMapListbox( GameWindow *listbox, Bool useSystemMaps, Bool isMultipla
 Bool isValidMap( AsciiString mapName, Bool isMultiplayer )
 {
 	if(!TheMapCache || mapName.isEmpty())
-		return FALSE;
+		return false;
 	TheMapCache->updateCache();
 
 	const MapMetaData *mapData = TheMapCache->findMap(mapName);
@@ -1064,7 +1064,7 @@ AsciiString getDefaultOfficialMap()
 Bool isOfficialMap( AsciiString mapName )
 {
 	if(!TheMapCache || mapName.isEmpty())
-		return FALSE;
+		return false;
 	TheMapCache->updateCache();
 	const MapMetaData *mapData = TheMapCache->findMap(mapName);
 	return mapData != nullptr && mapData->m_isOfficial;
@@ -1093,7 +1093,7 @@ static Bool copyFromBigToDir( const AsciiString& infile, const AsciiString& outf
 	if( file == nullptr )
 	{
 		DEBUG_CRASH(( "copyFromBigToDir - Error opening source file '%s'", infile.str() ));
-		return FALSE;
+		return false;
 	}
 
 	const Int fileSize = file->seek( 0, File::END );
@@ -1104,7 +1104,7 @@ static Bool copyFromBigToDir( const AsciiString& infile, const AsciiString& outf
 	file->close();
 	DEBUG_ASSERTCRASH( readOk, ( "copyFromBigToDir - Error reading from file '%s'", infile.str() ) );
 
-	Bool writeOk = FALSE;
+	Bool writeOk = false;
 	if( readOk )
 	{
 		File *filenew = TheFileSystem->openFile( outfile.str(), File::WRITE | File::CREATE | File::BINARY );
@@ -1284,7 +1284,7 @@ Bool parseMapPreviewChunk(DataChunkInput &file, DataChunkInfo *info, void *userD
 	REF_PTR_RELEASE(surface);
 	return true;
 */
-	return FALSE;
+	return false;
 }
 
 void findDrawPositions( Int startX, Int startY, Int width, Int height, Region3D extent,

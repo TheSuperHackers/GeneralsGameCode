@@ -130,7 +130,7 @@ void printObjects(Object *obj, void *userData)
 	else
 		line.format("  Obj#%d %s (%s) - (%g,%g) %s", obj->getID(), obj->getTemplate()->getName().str(),
 			obj->getName().str(), obj->getPosition()->x, obj->getPosition()->y, statusStr.str());
-	TheScriptEngine->AppendDebugMessage(line, FALSE);
+	TheScriptEngine->AppendDebugMessage(line, false);
 }
 
 #endif // defined(RTS_DEBUG)
@@ -282,11 +282,11 @@ enum{ DROPPED_MAX_PARTICLE_COUNT = 1000};
 static Bool canSelectionSalvage( const Object *targetObj)
 {
 	if (!targetObj) {
-		return FALSE;
+		return false;
 	}
 
 	if (!targetObj->isSalvageCrate()) {
-		return FALSE;
+		return false;
 	}
 
 	const DrawableList *drawList = TheInGameUI->getAllSelectedDrawables();
@@ -307,11 +307,11 @@ static Bool canSelectionSalvage( const Object *targetObj)
 		}
 
 		if (obj->isKindOf(KINDOF_SALVAGER)) {
-			return TRUE;
+			return true;
 		}
 	}
 
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -687,10 +687,10 @@ void pickAndPlayUnitVoiceResponse( const DrawableList *list, GameMessage::Type m
 				}
 
 				//Look for a specialty weapon fired via command button!
-				Bool specialtyWeapon = FALSE;
+				Bool specialtyWeapon = false;
 				if( msgType == GameMessage::MSG_DO_WEAPON_AT_OBJECT )
 				{
-					specialtyWeapon = TRUE;
+					specialtyWeapon = true;
 				}
 
 				Weapon *weapon = obj->getCurrentWeapon();
@@ -826,7 +826,7 @@ void pickAndPlayUnitVoiceResponse( const DrawableList *list, GameMessage::Type m
 					{
 						objectWithSound = obj;
 						soundToPlayPtr = &spmInterface->getInitiateSound();
-						skip = TRUE;
+						skip = true;
 					}
 				}
 				break;
@@ -835,7 +835,7 @@ void pickAndPlayUnitVoiceResponse( const DrawableList *list, GameMessage::Type m
 			case GameMessage::MSG_INTERNET_HACK:
 				objectWithSound = obj;
 				soundToPlayPtr = templ->getPerUnitSound( "VoiceHackInternet" );
-				skip = TRUE;
+				skip = true;
 				break;
 
 			default:
@@ -1019,7 +1019,7 @@ GameMessage::Type CommandTranslator::issueMoveToLocationCommand( const Coord3D *
 	GameMessage::Type msgType = GameMessage::MSG_INVALID;
 	Object *obj = drawableInWay ? drawableInWay->getObject() : nullptr;
 
-	Bool isForceAttackable = FALSE;
+	Bool isForceAttackable = false;
 	if (obj) {
 		isForceAttackable = obj->isKindOf(KINDOF_FORCEATTACKABLE);
 	}
@@ -1289,7 +1289,7 @@ GameMessage::Type CommandTranslator::issueSpecialPowerCommand( const CommandButt
 			//--------------------
 			GameMessage *teamMsg = TheMessageStream->appendMessage( GameMessage::MSG_CREATE_SELECTED_GROUP_NO_SOUND );
 			// creating a new team so pass in true
-			teamMsg->appendBooleanArgument( TRUE );
+			teamMsg->appendBooleanArgument( true );
 			teamMsg->appendObjectIDArgument( obj->getID() );
 
 			TheInGameUI->selectDrawable( obj->getDrawable() );
@@ -1688,7 +1688,7 @@ GameMessage::Type CommandTranslator::handleGuiCommand( const CommandButton *comm
 
 	resolveGuiCommandTarget( command, draw, obj );
 
-	Bool currentlyValid = FALSE;
+	Bool currentlyValid = false;
 	ObjectID objectID = obj ? obj->getID() : INVALID_ID;
 	switch( command->getCommandType() )
 	{
@@ -1726,7 +1726,7 @@ GameMessage::Type CommandTranslator::handleGuiCommand( const CommandButton *comm
 			currentlyValid = TheInGameUI->canSelectedObjectsEffectivelyUseWeapon( command, obj, pos, InGameUI::SELECTION_ANY );
 			break;
 		case GUI_COMMAND_COMBATDROP:
-			currentlyValid = !obj ? TRUE : TheInGameUI->canSelectedObjectsDoAction( InGameUI::ACTIONTYPE_COMBATDROP_INTO, obj, InGameUI::SELECTION_ANY );
+			currentlyValid = !obj ? true : TheInGameUI->canSelectedObjectsDoAction( InGameUI::ACTIONTYPE_COMBATDROP_INTO, obj, InGameUI::SELECTION_ANY );
 			break;
 	}
 
@@ -2310,12 +2310,12 @@ GameMessage::Type CommandTranslator::handleDefaultMoveCommand( Drawable *draw, D
 	//
 
 	//Before we issue a move order or hint, check to see if we can even move there!
-	Bool validQuickPath = FALSE;
+	Bool validQuickPath = false;
 	// Make sure to only to the check if the shroud is CLEARED.  If it is fogged or shrouded, SKIP THE CHECK.  jba [3/11/2003]
 	if( ThePartitionManager->getShroudStatusForPlayer( ThePlayerList->getLocalPlayer()->getPlayerIndex(), pos ) != CELLSHROUD_CLEAR )
 	{
 		//If it's in the shroud, pretend we can move there -- skip the check.
-		validQuickPath = TRUE;
+		validQuickPath = true;
 	}
 	else
 	{
@@ -2329,7 +2329,7 @@ GameMessage::Type CommandTranslator::handleDefaultMoveCommand( Drawable *draw, D
 			{
 				if ( ai->isQuickPathAvailable( pos ) )
 				{
-					validQuickPath = TRUE;
+					validQuickPath = true;
 					break;
 				}
 				// Wait! there are some units that CAN moveTo positions that Quickpath will reject,
@@ -2340,7 +2340,7 @@ GameMessage::Type CommandTranslator::handleDefaultMoveCommand( Drawable *draw, D
 				{
 					if ( TheTerrainLogic->isCliffCell( pos->x, pos->y ) )
 					{
-						validQuickPath = TRUE;// yeah, not really quick, but you know...
+						validQuickPath = true;// yeah, not really quick, but you know...
 						break;
 					}
 				}
@@ -2539,7 +2539,7 @@ GameMessage::Type CommandTranslator::evaluateContextCommand( Drawable *draw,
 		return handlePickUpPrisonerCommand( draw, obj, type );
 	}
 #endif
-	else if ( !draw && TheInGameUI->canSelectedObjectsDoAction( InGameUI::ACTIONTYPE_SET_RALLY_POINT, nullptr, InGameUI::SELECTION_ALL, FALSE ))
+	else if ( !draw && TheInGameUI->canSelectedObjectsDoAction( InGameUI::ACTIONTYPE_SET_RALLY_POINT, nullptr, InGameUI::SELECTION_ALL, false ))
 	{
 		return handleSetRallyPointCommand( pos, type );
 	}
@@ -2634,7 +2634,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 						GameMessage *teamMsg = TheMessageStream->appendMessage( GameMessage::MSG_CREATE_SELECTED_GROUP );
 
 						//New group or add to group? Passed in value is true if we are creating a new group.
-						teamMsg->appendBooleanArgument( TRUE );
+						teamMsg->appendBooleanArgument( true );
 
 						teamMsg->appendObjectIDArgument( object->getID() );
 
@@ -2649,7 +2649,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 			else
 			{
 				Drawable *newDrawable = nullptr;
-				Bool hack = FALSE;
+				Bool hack = false;
 				Drawable *selectedDrawable = TheInGameUI->getFirstSelectedDrawable();
 				Object *selectedObject = selectedDrawable->getObject();
 				if( selectedObject->isLocallyControlled() )
@@ -2659,10 +2659,10 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 					//temp = selectedDrawable;
 					for( ; temp != selectedDrawable; temp = temp->getPrevDrawable() )
 					{
-						if( hack == TRUE )
+						if( hack == true )
 						{
 							temp = temp->getNextDrawable();
-							hack = FALSE;
+							hack = false;
 						}
 						// if temp is null, set it to the last drawable and loop back to selected drawable
 						if( temp == nullptr )
@@ -2670,7 +2670,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 							for(temp = selectedDrawable; temp->getNextDrawable() != nullptr; temp = temp->getNextDrawable() )
 							{
 							}
-							hack = TRUE;
+							hack = true;
 						}
 						// else search for a previous selectable drawable
 						else
@@ -2694,7 +2694,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 						GameMessage *teamMsg = TheMessageStream->appendMessage( GameMessage::MSG_CREATE_SELECTED_GROUP );
 
 						//New group so pass in value true
-						teamMsg->appendBooleanArgument( TRUE );
+						teamMsg->appendBooleanArgument( true );
 						teamMsg->appendObjectIDArgument( newDrawable->getObject()->getID() );
 
 						// select the unit
@@ -2739,7 +2739,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 						GameMessage *teamMsg = TheMessageStream->appendMessage( GameMessage::MSG_CREATE_SELECTED_GROUP );
 
 						//New group or add to group? Passed in value is true if we are creating a new group.
-						teamMsg->appendBooleanArgument( TRUE );
+						teamMsg->appendBooleanArgument( true );
 
 						teamMsg->appendObjectIDArgument( object->getID() );
 
@@ -2755,7 +2755,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 			{
 				Drawable *newDrawable = nullptr;
 				TheGameClient->getDrawableList();
-				Bool hack = FALSE; // takes care of when for loop skips firstdrawable
+				Bool hack = false; // takes care of when for loop skips firstdrawable
 				Drawable *selectedDrawable = TheInGameUI->getFirstSelectedDrawable();
 				Object *selectedObject = selectedDrawable->getObject();
 				if( selectedObject->isLocallyControlled() )
@@ -2765,10 +2765,10 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 					//temp = selectedDrawable;
 					for( temp; temp != selectedDrawable; temp = temp->getNextDrawable() )
 					{
-						if( hack == TRUE )
+						if( hack == true )
 						{
 							temp = TheGameClient->firstDrawable();
-							hack = FALSE;
+							hack = false;
 							if( temp == selectedDrawable )
 							{
 								break;
@@ -2778,7 +2778,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 						if( temp == nullptr )
 						{
 							temp = TheGameClient->firstDrawable();
-							hack = TRUE;
+							hack = true;
 							const Object *tempObject = temp->getObject();
 							// must take case of this case here or else the loop will break without getting newDrawable
 							if( tempObject && temp->getNextDrawable() == selectedDrawable && !temp->isSelected() &&
@@ -2809,7 +2809,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 						GameMessage *teamMsg = TheMessageStream->appendMessage( GameMessage::MSG_CREATE_SELECTED_GROUP );
 
 						//New group so pass in value true
-						teamMsg->appendBooleanArgument( TRUE );
+						teamMsg->appendBooleanArgument( true );
 						teamMsg->appendObjectIDArgument( newDrawable->getObject()->getID() );
 
 						// select the unit
@@ -2858,7 +2858,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 						// create a new group.
 						GameMessage *teamMsg = TheMessageStream->appendMessage( GameMessage::MSG_CREATE_SELECTED_GROUP );
 						//New group so pass in value true
-						teamMsg->appendBooleanArgument( TRUE );
+						teamMsg->appendBooleanArgument( true );
 						teamMsg->appendObjectIDArgument( object->getID() );
 						TheInGameUI->selectDrawable( temp );
 
@@ -2876,7 +2876,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 			else
 			{
 				Drawable *newDrawable = nullptr;
-				Bool hack = FALSE;
+				Bool hack = false;
 				Drawable *selectedDrawable = TheInGameUI->getFirstSelectedDrawable();
 				Object *selectedObject = selectedDrawable->getObject();
 				if( selectedObject->isLocallyControlled() )
@@ -2886,10 +2886,10 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 					//temp = selectedDrawable;
 					for( ; temp != selectedDrawable; temp = temp->getPrevDrawable() )
 					{
-						if( hack == TRUE )
+						if( hack == true )
 						{
 							temp = temp->getNextDrawable();
-							hack = FALSE;
+							hack = false;
 						}
 						// if temp is null, set it to the last drawable and loop back to selected drawable
 						if( temp == nullptr )
@@ -2897,7 +2897,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 							for(temp = selectedDrawable; temp->getNextDrawable() != nullptr; temp = temp->getNextDrawable() )
 							{
 							}
-							hack = TRUE;
+							hack = true;
 						}
 						// else search for a previous selectable drawable
 						else
@@ -2921,7 +2921,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 						GameMessage *teamMsg = TheMessageStream->appendMessage( GameMessage::MSG_CREATE_SELECTED_GROUP );
 
 						//New group so pass in value true
-						teamMsg->appendBooleanArgument( TRUE );
+						teamMsg->appendBooleanArgument( true );
 						teamMsg->appendObjectIDArgument( newDrawable->getObject()->getID() );
 
 						// select the unit
@@ -2966,7 +2966,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 						GameMessage *teamMsg = TheMessageStream->appendMessage( GameMessage::MSG_CREATE_SELECTED_GROUP );
 
 						//New group or add to group? Passed in value is true if we are creating a new group.
-						teamMsg->appendBooleanArgument( TRUE );
+						teamMsg->appendBooleanArgument( true );
 
 						teamMsg->appendObjectIDArgument( object->getID() );
 
@@ -2982,7 +2982,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 			{
 				Drawable *newDrawable = nullptr;
 				TheGameClient->getDrawableList();
-				Bool hack = FALSE; // takes care of when for loop skips firstdrawable
+				Bool hack = false; // takes care of when for loop skips firstdrawable
 				Drawable *selectedDrawable = TheInGameUI->getFirstSelectedDrawable();
 				Object *selectedObject = selectedDrawable->getObject();
 				if( selectedObject->isLocallyControlled() )
@@ -2992,10 +2992,10 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 					//temp = selectedDrawable;
 					for( temp; temp != selectedDrawable; temp = temp->getNextDrawable() )
 					{
-						if( hack == TRUE )
+						if( hack == true )
 						{
 							temp = TheGameClient->firstDrawable();
-							hack = FALSE;
+							hack = false;
 							if( temp == selectedDrawable )
 							{
 								break;
@@ -3005,7 +3005,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 						if( temp == nullptr )
 						{
 							temp = TheGameClient->firstDrawable();
-							hack = TRUE;
+							hack = true;
 							const Object *tempObject = temp->getObject();
 							// must take case of this case here or else the loop will break without getting newDrawable
 							if( tempObject && temp->getNextDrawable() == selectedDrawable && !temp->isSelected() &&
@@ -3037,7 +3037,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 						GameMessage *teamMsg = TheMessageStream->appendMessage( GameMessage::MSG_CREATE_SELECTED_GROUP );
 
 						//New group so pass in value true
-						teamMsg->appendBooleanArgument( TRUE );
+						teamMsg->appendBooleanArgument( true );
 						teamMsg->appendObjectIDArgument( newDrawable->getObject()->getID() );
 
 						// select the unit
@@ -3090,7 +3090,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 			GameMessage *teamMsg = TheMessageStream->appendMessage( GameMessage::MSG_CREATE_SELECTED_GROUP );
 
 			//New group so pass in value true
-			teamMsg->appendBooleanArgument( TRUE );
+			teamMsg->appendBooleanArgument( true );
 			teamMsg->appendObjectIDArgument( hero->getID() );
 
 			// select the unit
@@ -3133,12 +3133,12 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 			disqualifyingKindofs.set(KINDOF_DOZER);
 			disqualifyingKindofs.set(KINDOF_HARVESTER);
 			disqualifyingKindofs.set(KINDOF_IGNORES_SELECT_ALL);
-			Bool selectAircraft = FALSE;
+			Bool selectAircraft = false;
 
 			if( t == GameMessage::MSG_META_SELECT_ALL_AIRCRAFT )
 			{
 				requiredKindofs.set(KINDOF_AIRCRAFT);
-				selectAircraft = TRUE;
+				selectAircraft = true;
 			}
 
 			//Kris: Patch 1.03. We need to deselect all the units if any of the units we have selected
@@ -3314,7 +3314,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 		case GameMessage::MSG_META_DIPLOMACY:
 			if (TheGameLogic->isInGame() && !TheGameLogic->isInShellGame())
 			{
-				ToggleDiplomacy( FALSE );
+				ToggleDiplomacy( false );
 			}
 			else if( TheShell && TheShell->isShellActive() && TheGameSpyBuddyMessageQueue)
 				GameSpyToggleOverlay(GSOVERLAY_BUDDY);
@@ -3401,11 +3401,11 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 		{
 			if (TheGlobalData)
 			{
-				static Bool isLowDetails = FALSE;
-				static Bool oldShadowVolumsValue = TRUE;
-				static Bool oldLightMapValue = TRUE;
-				static Bool oldCloudMap = TRUE;
-				static Bool oldBehindBuildingMarkers = TRUE;
+				static Bool isLowDetails = false;
+				static Bool oldShadowVolumsValue = true;
+				static Bool oldLightMapValue = true;
+				static Bool oldCloudMap = true;
+				static Bool oldBehindBuildingMarkers = true;
 				static Int oldMaxParticleCount = 0;
 				if(isLowDetails)
 				{
@@ -3420,16 +3420,16 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 				else
 				{
 					oldShadowVolumsValue = TheGlobalData->m_useShadowVolumes;
-					TheWritableGlobalData->m_useShadowVolumes = FALSE;
+					TheWritableGlobalData->m_useShadowVolumes = false;
 
 					oldLightMapValue = TheGlobalData->m_useLightMap;
-					TheWritableGlobalData->m_useLightMap = FALSE;
+					TheWritableGlobalData->m_useLightMap = false;
 
 					oldCloudMap = TheGlobalData->m_useCloudMap;
-					TheWritableGlobalData->m_useCloudMap = FALSE;
+					TheWritableGlobalData->m_useCloudMap = false;
 
 					oldBehindBuildingMarkers = TheGameLogic->getShowBehindBuildingMarkers();
-					TheGameLogic->setShowBehindBuildingMarkers(FALSE);
+					TheGameLogic->setShowBehindBuildingMarkers(false);
 
 					oldMaxParticleCount = TheGlobalData->m_maxParticleCount;
 					TheWritableGlobalData->m_maxParticleCount = DROPPED_MAX_PARTICLE_COUNT;
@@ -3573,13 +3573,13 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 			{
 				if (TheGameLogic->isGamePaused())
 				{
-					TheGameLogic->setGamePaused(FALSE);
+					TheGameLogic->setGamePaused(false);
 				}
 				else
 				{
-					Bool pause = TRUE;
-					Bool pauseMusic = FALSE;
-					Bool pauseInput = FALSE;
+					Bool pause = true;
+					Bool pauseMusic = false;
+					Bool pauseInput = false;
 					TheGameLogic->setGamePaused(pause, pauseMusic, pauseInput);
 				}
 				disp = DESTROY_MESSAGE;
@@ -3591,8 +3591,8 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 		{
 			if (!TheGameLogic->isInMultiplayerGame())
 			{
-				TheGameLogic->setGamePaused(FALSE);
-				TheGameLogic->setGamePausedInFrame(TheGameLogic->getFrame() + 1, TRUE);
+				TheGameLogic->setGamePaused(false);
+				TheGameLogic->setGamePausedInFrame(TheGameLogic->getFrame() + 1, true);
 				disp = DESTROY_MESSAGE;
 			}
 			break;
@@ -4155,7 +4155,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 
 		case GameMessage::MSG_META_DEMO_INSTANT_QUIT:
 		{
-			TheGameLogic->quit(TRUE);
+			TheGameLogic->quit(true);
 			disp = DESTROY_MESSAGE;
 			break;
 		}
@@ -4285,12 +4285,12 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 
 				if(TheGameLogic->getShowBehindBuildingMarkers())
 				{
-					TheGameLogic->setShowBehindBuildingMarkers(FALSE);
+					TheGameLogic->setShowBehindBuildingMarkers(false);
 					TheInGameUI->message("GUI:ShowBehindBuildings");
 				}
 				else
 				{
-					TheGameLogic->setShowBehindBuildingMarkers(TRUE);
+					TheGameLogic->setShowBehindBuildingMarkers(true);
 					TheInGameUI->message("GUI:HideBehindBuildings");
 				}
 			}
@@ -4326,7 +4326,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 				if (hide)
 					HideControlBar();
 				else
-					ShowControlBar(FALSE);
+					ShowControlBar(false);
 				TheDisplay->toggleLetterBox();
 			}
 			disp = DESTROY_MESSAGE;
@@ -4392,7 +4392,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 			if (mode == 0)
 			{
 				//First turn on wireframe
-				TheTacticalView->set3DWireFrameMode(TRUE);
+				TheTacticalView->set3DWireFrameMode(true);
 				mode++;
 				disp = DESTROY_MESSAGE;
 				break;
@@ -4414,7 +4414,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 					TheTacticalView->setViewFilterMode(FM_VIEW_CROSSFADE_FB_MASK);
 					TheTacticalView->setViewFilter(FT_VIEW_CROSSFADE);
 					TheTacticalView->setFadeParameters(60,-1);
-					TheTacticalView->set3DWireFrameMode(FALSE);
+					TheTacticalView->set3DWireFrameMode(false);
 					mode++;
 				}
 			}
@@ -5168,9 +5168,9 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 		{
 			AsciiString line;
 			line.format("*******************************");
-			TheScriptEngine->AppendDebugMessage(line, FALSE);
+			TheScriptEngine->AppendDebugMessage(line, false);
 			line.format("Dumping player object counts");
-			TheScriptEngine->AppendDebugMessage(line, FALSE);
+			TheScriptEngine->AppendDebugMessage(line, false);
 			for (Int i=0; i<MAX_PLAYER_COUNT; ++i)
 			{
 				Player *pPlayer = ThePlayerList->getNthPlayer(i);
@@ -5180,12 +5180,12 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 				Int numObjects = 0;
 				pPlayer->iterateObjects( countObjects, &numObjects );
 				line.format("Player %d (%ls) has %d non-dead objects", i, pPlayer->getPlayerDisplayName().str(), numObjects);
-				TheScriptEngine->AppendDebugMessage(line, FALSE);
+				TheScriptEngine->AppendDebugMessage(line, false);
 
 				if (numObjects && (numObjects <= 5 || t == GameMessage::MSG_META_DEBUG_DUMP_ALL_PLAYER_OBJECTS))
 				{
 					line = "Objects are:";
-					TheScriptEngine->AppendDebugMessage(line, FALSE);
+					TheScriptEngine->AppendDebugMessage(line, false);
 					pPlayer->iterateObjects( printObjects, nullptr );
 				}
 			}
@@ -5620,7 +5620,7 @@ GameMessageDisposition CommandTranslator::translateGameMessage(const GameMessage
 		//-----------------------------------------------------------------------------------------
 		case GameMessage::MSG_META_DEMO_PERFORM_STATISTICAL_DUMP:
 			//Dump performance statistics for this frame.
-			TheWritableGlobalData->m_dumpPerformanceStatistics = TRUE;
+			TheWritableGlobalData->m_dumpPerformanceStatistics = true;
 
 			TheInGameUI->messageNoFormat( TheGameText->FETCH_OR_SUBSTITUTE_FORMAT("GUI:DebugPerformStatisticalDump",
 				L"Statistics dump made on frame: %d", TheGameLogic->getFrame() ) );

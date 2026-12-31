@@ -224,49 +224,49 @@ GameLogic::GameLogic()
 {
 	m_background = nullptr;
 	m_CRC = 0;
-	m_isInUpdate = FALSE;
+	m_isInUpdate = false;
 
 	m_rankPointsToAddAtGameStart = 0;
 
 	for(Int i = 0; i < MAX_SLOTS; i++)
 	{
-		m_progressComplete[i] = FALSE;
+		m_progressComplete[i] = false;
 		m_progressCompleteTimeout[i] = 0;
 	}
 
-	m_shouldValidateCRCs = FALSE;
+	m_shouldValidateCRCs = false;
 
-	m_startNewGame = FALSE;
+	m_startNewGame = false;
 
 	m_frame = 0;
-	m_hasUpdated = FALSE;
+	m_hasUpdated = false;
 	m_frameObjectsChangedTriggerAreas = 0;
 	m_width = 0;
 	m_height = 0;
 	m_objList = nullptr;
 	m_curUpdateModule = nullptr;
 	m_nextObjID = INVALID_ID;
-	m_startNewGame = FALSE;
+	m_startNewGame = false;
 	m_gameMode = GAME_NONE;
 	m_rankLevelLimit = 1000;
 	m_pauseFrame = 0;
-	m_gamePaused = FALSE;
-	m_pauseSound = FALSE;
-	m_pauseMusic = FALSE;
-	m_pauseInput = FALSE;
-	m_inputEnabledMemory = TRUE;
-	m_mouseVisibleMemory = TRUE;
-	m_logicTimeScaleEnabledMemory = FALSE;
+	m_gamePaused = false;
+	m_pauseSound = false;
+	m_pauseMusic = false;
+	m_pauseInput = false;
+	m_inputEnabledMemory = true;
+	m_mouseVisibleMemory = true;
+	m_logicTimeScaleEnabledMemory = false;
 	m_loadScreen = nullptr;
-	m_forceGameStartByTimeOut = FALSE;
+	m_forceGameStartByTimeOut = false;
 #ifdef DUMP_PERF_STATS
 	m_overallFailedPathfinds = 0;
 #endif
 
-	m_loadingMap = FALSE;
-	m_loadingSave = FALSE;
-	m_clearingGameData = FALSE;
-	m_quitToDesktopAfterMatch = FALSE;
+	m_loadingMap = false;
+	m_loadingSave = false;
+	m_clearingGameData = false;
+	m_quitToDesktopAfterMatch = false;
 
 #if RTS_GENERALS && defined(_MSC_VER) && _MSC_VER < 1300
 	m_onUnitProducedZeroInit = false;
@@ -397,7 +397,7 @@ void GameLogic::init()
 	//DEBUG_ASSERTCRASH(ThePlayerList, ("null ThePlayerList"));
 	//ThePlayerList->setLocalPlayer(0);
 	reset();
-	m_isInUpdate = FALSE;
+	m_isInUpdate = false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -409,13 +409,13 @@ void GameLogic::reset()
 	m_controlBarOverrides.clear();
 
 	m_pauseFrame = 0;
-	m_pauseSound = FALSE;
-	m_pauseMusic = FALSE;
-	m_inputEnabledMemory = TRUE;
-	m_mouseVisibleMemory = TRUE;
-	m_logicTimeScaleEnabledMemory = FALSE;
-	pauseGameLogic(FALSE);
-	pauseGameInput(FALSE);
+	m_pauseSound = false;
+	m_pauseMusic = false;
+	m_inputEnabledMemory = true;
+	m_mouseVisibleMemory = true;
+	m_logicTimeScaleEnabledMemory = false;
+	pauseGameLogic(false);
+	pauseGameInput(false);
 
 	setFPMode();
 
@@ -442,10 +442,10 @@ void GameLogic::reset()
 	m_CRC = 0;
 	for(Int i = 0; i < MAX_SLOTS; ++i)
 	{
-		m_progressComplete[i] = FALSE;
+		m_progressComplete[i] = false;
 		m_progressCompleteTimeout[i] = 0;
 	}
-	m_forceGameStartByTimeOut = FALSE;
+	m_forceGameStartByTimeOut = false;
 
 	delete TheStatsCollector;
 	TheStatsCollector = nullptr;
@@ -454,7 +454,7 @@ void GameLogic::reset()
 	m_objectTOC.clear();
 
 	m_frame = 0;
-	m_hasUpdated = FALSE;
+	m_hasUpdated = false;
 	m_width = DEFAULT_WORLD_WIDTH;
 	m_height = DEFAULT_WORLD_HEIGHT;
 	m_objList = nullptr;
@@ -468,10 +468,10 @@ void GameLogic::reset()
 	m_sleepyUpdates.clear();
 	m_curUpdateModule = nullptr;
 
-	m_isScoringEnabled = TRUE;
-	m_showBehindBuildingMarkers = TRUE;
-	m_drawIconUI = TRUE;
-	m_showDynamicLOD = TRUE;
+	m_isScoringEnabled = true;
+	m_showBehindBuildingMarkers = true;
+	m_drawIconUI = true;
+	m_showDynamicLOD = true;
 	m_scriptHulkMaxLifetimeOverride = -1;
 
 	// Clean up any water transparency overrides that were generated for this map.
@@ -565,7 +565,7 @@ static void placeNetworkBuildingsForPlayer(Int slotNum, const GameSlot *pSlot, P
 		return;
 
 	pPlayer->onStructureCreated(nullptr, conYard);
-	pPlayer->onStructureConstructionComplete(nullptr, conYard, FALSE);
+	pPlayer->onStructureConstructionComplete(nullptr, conYard, false);
 
 	//pos.x -= conYard->getGeometryInfo().getBoundingSphereRadius()/2;
 	pos.y -= conYard->getGeometryInfo().getBoundingSphereRadius()/2;
@@ -616,7 +616,7 @@ LoadScreen *GameLogic::getLoadScreen( Bool loadingSaveGame )
 	case GAME_SINGLE_PLAYER:
 	{
 		Campaign* currentCampaign = TheCampaignManager->getCurrentCampaign();
-		if( currentCampaign && loadingSaveGame == FALSE )
+		if( currentCampaign && loadingSaveGame == false )
 		{
 			if ( currentCampaign->m_isChallengeCampaign)
 			{
@@ -727,9 +727,9 @@ static void populateRandomSideAndColor( GameInfo *game )
 
 		// TheSuperHackers @logic-client-separation helmutbuhler 11/04/2025
 		// TheChallengeGenerals belongs to client, we shouldn't depend on that here.
-		Bool disallowLockedGenerals = TRUE;
+		Bool disallowLockedGenerals = true;
 		const GeneralPersona *general = TheChallengeGenerals->getGeneralByTemplateName(ptTest->getName());
-		Bool startsLocked = general ? !general->isStartingEnabled() : FALSE;
+		Bool startsLocked = general ? !general->isStartingEnabled() : false;
 		if (disallowLockedGenerals && startsLocked)
 			continue;
 
@@ -847,11 +847,11 @@ static void populateRandomStartPosition( GameInfo *game )
 	}
 
 	// see if a start spot has been chosen at all yet
-	Bool hasStartSpotBeenPicked = FALSE;
+	Bool hasStartSpotBeenPicked = false;
 	Bool taken[MAX_SLOTS];
 	for (i=0; i<MAX_SLOTS; ++i)
 	{
-		taken[i] = (i<numPlayers)?FALSE:TRUE;
+		taken[i] = (i<numPlayers)?false:true;
 	}
 	for (i=0; i<MAX_SLOTS; ++i)
 	{
@@ -863,8 +863,8 @@ static void populateRandomStartPosition( GameInfo *game )
 		Int posIdx = slot->getStartPos();
 		if (posIdx >= 0 || posIdx >= numPlayers)
 		{
-			hasStartSpotBeenPicked = TRUE;
-			taken[posIdx] = TRUE;
+			hasStartSpotBeenPicked = true;
+			taken[posIdx] = true;
 		}
 	}
 
@@ -918,7 +918,7 @@ static void populateRandomStartPosition( GameInfo *game )
 				}
 				DEBUG_ASSERTCRASH(farthestIndex >= 0, ("Couldn't find a farthest spot!"));
 				slot->setStartPos(farthestIndex);
-				taken[farthestIndex] = TRUE;
+				taken[farthestIndex] = true;
 			}
 			else
 			{
@@ -932,8 +932,8 @@ static void populateRandomStartPosition( GameInfo *game )
 				}
 				DEBUG_LOG(("Setting start position %d to %d (random choice)", i, posIdx));
 				slot->setStartPos(posIdx);
-				taken[posIdx] = TRUE;
-				hasStartSpotBeenPicked = TRUE;
+				taken[posIdx] = true;
+				hasStartSpotBeenPicked = true;
 			}
 		}
 	}
@@ -968,9 +968,9 @@ static void populateRandomStartPosition( GameInfo *game )
 					posIdx = -1;
 			}
 			DEBUG_LOG(("Setting start position %d to %d (random choice)", i, posIdx));
-			hasStartSpotBeenPicked = TRUE;
+			hasStartSpotBeenPicked = true;
 			slot->setStartPos(posIdx);
-			taken[posIdx] = TRUE;
+			taken[posIdx] = true;
 			if( team > -1 )
 				teamPosIdx[team] = posIdx;  //remember where this team is
 		} else
@@ -1015,7 +1015,7 @@ static void populateRandomStartPosition( GameInfo *game )
 
 				DEBUG_ASSERTCRASH(farthestIndex >= 0, ("Couldn't find a farthest spot!"));
 				slot->setStartPos(farthestIndex);
-				taken[farthestIndex] = TRUE;
+				taken[farthestIndex] = true;
 				if( team > -1 )
 					teamPosIdx[team] = farthestIndex;  //remember where this team is
 			}
@@ -1036,7 +1036,7 @@ static void populateRandomStartPosition( GameInfo *game )
 				}
 				DEBUG_ASSERTCRASH( closestDist < FLT_MAX, ("Couldn't find a closest starting position!"));
 				slot->setStartPos(closestIdx);
-				taken[closestIdx] = TRUE;
+				taken[closestIdx] = true;
 			}
 		}
 	}
@@ -1137,7 +1137,7 @@ void GameLogic::startNewGame( Bool loadingSaveGame )
 	{
 		if (m_quitToDesktopAfterMatch && TheGameEngine)
 		{
-			TheGameEngine->setQuitting(TRUE);
+			TheGameEngine->setQuitting(true);
 		}
 	}
 }
@@ -1154,7 +1154,7 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 
 	// reset the frame counter
 	m_frame = 0;
-	m_hasUpdated = FALSE;
+	m_hasUpdated = false;
 
 #ifdef DEBUG_CRC
 	// TheSuperHackers @info helmutbuhler 04/09/2025
@@ -1162,9 +1162,9 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 	CRCDebugStartNewGame();
 #endif
 
-	setLoadingMap( TRUE );
+	setLoadingMap( true );
 
-	if( loadingSaveGame == FALSE )
+	if( loadingSaveGame == false )
 	{
 
 		// record pristine map name when we're loading from the map (not a save game)
@@ -1181,7 +1181,7 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 
 		}
 
-		if( m_startNewGame == FALSE )
+		if( m_startNewGame == false )
 		{
 			/// @todo: Here is where we would look at the game mode & play an intro movie or something.
 			// Failing that, we just set the flag so the actual game can start from a uniform
@@ -1198,13 +1198,13 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 				m_loadScreen = getLoadScreen( loadingSaveGame );
 				if(m_loadScreen)
 				{
-					TheWritableGlobalData->m_loadScreenRender = TRUE;	///< mark it so only a few select things are rendered during load
+					TheWritableGlobalData->m_loadScreenRender = true;	///< mark it so only a few select things are rendered during load
 					m_loadScreen->init(nullptr);
 				}
 
 			}
 
-			m_startNewGame = TRUE;
+			m_startNewGame = true;
 			return;
 
 		}
@@ -1218,11 +1218,11 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 	// for save games, we read this value out of the save game file and it is important
 	// that we preserve it as we load and execute the game
 	//
-	if( loadingSaveGame == FALSE )
+	if( loadingSaveGame == false )
 		m_nextObjID = (ObjectID)1;
 
-	TheWritableGlobalData->m_loadScreenRender = TRUE;	///< mark it so only a few select things are rendered during load
-	TheWritableGlobalData->m_TiVOFastMode = FALSE;	//always disable the TIVO fast-forward mode at the start of a new game.
+	TheWritableGlobalData->m_loadScreenRender = true;	///< mark it so only a few select things are rendered during load
+	TheWritableGlobalData->m_TiVOFastMode = false;	//always disable the TIVO fast-forward mode at the start of a new game.
 
 	Campaign* currentCampaign = TheCampaignManager->getCurrentCampaign();
 	Bool isChallengeCampaign = m_gameMode == GAME_SINGLE_PLAYER && currentCampaign && currentCampaign->m_isChallengeCampaign;
@@ -1276,7 +1276,7 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 
 	checkForDuplicateColors( TheGameInfo );
 
-	Bool isSkirmishOrSkirmishReplay = FALSE;
+	Bool isSkirmishOrSkirmishReplay = false;
 	if (TheGameInfo)
 	{
 		for (Int i=0; i<MAX_SLOTS; ++i)
@@ -1289,7 +1289,7 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 
 			if (slot->isAI())
 			{
-				isSkirmishOrSkirmishReplay = TRUE;
+				isSkirmishOrSkirmishReplay = true;
 			}
 		}
 	} else {
@@ -1312,7 +1312,7 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 		m_loadScreen = getLoadScreen( loadingSaveGame );
 		if(m_loadScreen)
 		{
-			TheMouse->setVisibility(FALSE);
+			TheMouse->setVisibility(false);
 			m_loadScreen->init(TheGameInfo);
 
 			updateLoadProgress( LOAD_PROGRESS_START );
@@ -1326,8 +1326,8 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 	}
 	setFPMode();
 	if(TheCampaignManager)
-		TheCampaignManager->SetVictorious(FALSE);
-	m_startNewGame = FALSE;
+		TheCampaignManager->SetVictorious(false);
+	m_startNewGame = false;
 
 	// update the loadscreen
 	if(m_loadScreen)
@@ -1370,7 +1370,7 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 
 			if (!slot || !slot->isHuman())
 			{
-				m_progressComplete[i] = TRUE;
+				m_progressComplete[i] = true;
 				lastHeardFrom(i);
 			}
 
@@ -1410,8 +1410,8 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 				teamPlayerName.format("player%d", j);
 				// if our team is None, or our team is not equal to their team,
 				// then their our enemy
-				Bool isEnemy = FALSE;
-				if(team == -1 || teamSlot->getTeamNumber() != team ) isEnemy = TRUE;
+				Bool isEnemy = false;
+				if(team == -1 || teamSlot->getTeamNumber() != team ) isEnemy = true;
 				DEBUG_LOG(("Player %d is %s", j, (isEnemy)?"enemy":"ally"));
 
 				if (isEnemy)
@@ -1501,7 +1501,7 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 		// Always add in an observer Player
 		Dict d;
 		d.setAsciiString(TheKey_playerName, "ReplayObserver");
-		d.setBool(TheKey_playerIsHuman, TRUE);
+		d.setBool(TheKey_playerIsHuman, true);
 		d.setUnicodeString(TheKey_playerDisplayName, L"Observer");
 		const PlayerTemplate* pt;
 		pt = ThePlayerTemplateStore->findPlayerTemplate( TheNameKeyGenerator->nameToKey("FactionObserver") );
@@ -1514,7 +1514,7 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 		d.setInt(TheKey_playerColor, TheMultiplayerSettings->getColor(0)->getColor());
 		d.setInt(TheKey_playerNightColor, TheMultiplayerSettings->getColor(0)->getNightColor());
 		d.setInt(TheKey_multiplayerStartIndex, 0);
-		d.setBool(TheKey_multiplayerIsLocal, FALSE);
+		d.setBool(TheKey_multiplayerIsLocal, false);
 
 		TheSidesList->addSide(&d);
 		d.clear();
@@ -1676,11 +1676,11 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 		Player *player = ThePlayerList->getNthPlayer(i);
 		if (player->isPlayerObserver())
 		{
-			TheRadar->forceOn(i, TRUE);
+			TheRadar->forceOn(i, true);
 		}
 	}
 
-	TheInGameUI->setClientQuiet( FALSE ); // okay to start beeping and stuff
+	TheInGameUI->setClientQuiet( false ); // okay to start beeping and stuff
 
 	// Tell the multiplayer victory condition singleton that the players are created
 	TheVictoryConditions->cachePlayerPtrs();
@@ -1818,8 +1818,8 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 	}
 
 	if (TheRecorder && TheRecorder->isMultiplayer()) {
-		useTrees = TRUE; // Always use trees in multiplayer, cause we want it to sync properly. jba.
-		forceFluffToProp = TRUE; // Always do client side fluff - faster, and syncs properly. jba.
+		useTrees = true; // Always use trees in multiplayer, cause we want it to sync properly. jba.
+		forceFluffToProp = true; // Always do client side fluff - faster, and syncs properly. jba.
 	}
 
 	if( loadingSaveGame ) {
@@ -2001,9 +2001,9 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 
 				// TheSuperHackers @logic-client-separation helmutbuhler 11/04/2025
 				// TheChallengeGenerals belongs to client, we shouldn't depend on that here.
-				Bool disallowLockedGenerals = TRUE;
+				Bool disallowLockedGenerals = true;
 				const GeneralPersona *general = TheChallengeGenerals->getGeneralByTemplateName(pt->getName());
-				Bool startsLocked = general ? !general->isStartingEnabled() : FALSE;
+				Bool startsLocked = general ? !general->isStartingEnabled() : false;
 				if (disallowLockedGenerals && startsLocked)
 					continue;
 
@@ -2050,7 +2050,7 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 	}
 
 	//put this here somewhat randomly.
-	TheControlBar->hideCommunicator( FALSE );
+	TheControlBar->hideCommunicator( false );
 
 	// update the loadscreen
 	updateLoadProgress(LOAD_PROGRESS_POST_PRELOAD_ASSETS);
@@ -2120,7 +2120,7 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 
 
 	// final step, run newMap for all players
-	if( loadingSaveGame == FALSE )
+	if( loadingSaveGame == false )
 		ThePlayerList->newMap();
 
 	if ( isChallengeCampaign )
@@ -2173,7 +2173,7 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 
 
 	// reset all the skill points in a single player game
-	if(loadingSaveGame == FALSE && isInSinglePlayerGame())
+	if(loadingSaveGame == false && isInSinglePlayerGame())
 	{
 		for (Int i=0; i<MAX_PLAYER_COUNT; ++i)
 		{
@@ -2206,7 +2206,7 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 	}
 
 	// if we're in a load game, don't fade yet
-	if(loadingSaveGame == FALSE && TheTransitionHandler != nullptr && m_loadScreen)
+	if(loadingSaveGame == false && TheTransitionHandler != nullptr && m_loadScreen)
 	{
 		TheFramePacer->reset();
 		TheTransitionHandler->setGroup("FadeWholeScreen");
@@ -2225,7 +2225,7 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 
 	if(m_loadScreen)
 	{
-		TheMouse->setVisibility(TRUE);
+		TheMouse->setVisibility(true);
 
 /*
 		//
@@ -2252,7 +2252,7 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 				TheShell->push( "Menus/MainMenu.wnd" );
 			else if (TheShell->top())
 			{
-				TheShell->top()->hide(FALSE);
+				TheShell->top()->hide(false);
 				TheShell->top()->bringForward();
 			}
 			HideControlBar();
@@ -2289,7 +2289,7 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 //		ShowControlBar();
 
 	}
-	TheTacticalView->setOkToAdjustHeight(TRUE);
+	TheTacticalView->setOkToAdjustHeight(true);
 
 // If defined, the game times various units.
 #ifdef DO_UNIT_TIMINGS
@@ -2303,7 +2303,7 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 	// Turn off shadows
 	TheWritableGlobalData->m_useShadowVolumes = false;
 #ifdef DEBUG_CRASHING
-	TheWritableGlobalData->m_debugIgnoreAsserts = TRUE;
+	TheWritableGlobalData->m_debugIgnoreAsserts = true;
 #endif
 
 	// Just look somewhere.  lookAt does some terrain specific setup, so it is good
@@ -2331,7 +2331,7 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 			if (player && player->isPlayerActive())
 			{
 				// we need to iterate their objects, and select the first Command Center we find
-				Bool alreadyFound = FALSE;
+				Bool alreadyFound = false;
 				player->iterateObjects(findAndSelectCommandCenter, &alreadyFound);
 			}
 		}
@@ -2343,14 +2343,14 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 	}
 	else
 	{
-		ShowControlBar(FALSE);
+		ShowControlBar(false);
 	}
 
 #ifdef DO_UNIT_TIMINGS
 	// Turn off the UI
 	HideControlBar();
 #endif
-	TheWritableGlobalData->m_loadScreenRender = FALSE;	///< mark to resume rendering as normal
+	TheWritableGlobalData->m_loadScreenRender = false;	///< mark to resume rendering as normal
 
 	// if we're in a gamespy game, mark us as playing
 	if (TheGameSpyBuddyMessageQueue && TheGameSpyGame && isInInternetGame())
@@ -2364,7 +2364,7 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 		TheGameSpyBuddyMessageQueue->addRequest(req);
 	}
 
-  if( loadingSaveGame == FALSE )
+  if( loadingSaveGame == false )
   {
     // Drawables need to do some work on level start; give them a chance to do it
     Drawable * drawable = TheGameClient->getDrawableList();
@@ -2378,7 +2378,7 @@ void GameLogic::tryStartNewGame( Bool loadingSaveGame )
 
 	//ReAllows quit menu to work during loading scene
 	//setGameLoading(FALSE);
-	setLoadingMap( FALSE );
+	setLoadingMap( false );
 
 #ifdef DUMP_PERF_STATS
 	GetPrecisionTimer(&endTime64);
@@ -2422,8 +2422,8 @@ static void findAndSelectCommandCenter(Object *obj, void* alreadyFound)
 {
 	if (!((*(Bool*)alreadyFound)) && obj->isKindOf(KINDOF_COMMANDCENTER) )
 	{
-		((*(Bool*)alreadyFound)) = TRUE;
-		TheGameLogic->selectObject(obj, TRUE, obj->getControllingPlayer()->getPlayerMask(), obj->isLocallyControlled());
+		((*(Bool*)alreadyFound)) = true;
+		TheGameLogic->selectObject(obj, true, obj->getControllingPlayer()->getPlayerMask(), obj->isLocallyControlled());
 
 	}
 }
@@ -2601,7 +2601,7 @@ void GameLogic::processDestroyList()
 void GameLogic::processCommandList( CommandList *list )
 {
 	m_cachedCRCs.clear();
-	m_shouldValidateCRCs = FALSE;
+	m_shouldValidateCRCs = false;
 
 	GameMessage* msg;
 
@@ -2615,7 +2615,7 @@ void GameLogic::processCommandList( CommandList *list )
 
 	if (m_shouldValidateCRCs && !TheNetwork->sawCRCMismatch())
 	{
-		Bool sawCRCMismatch = FALSE;
+		Bool sawCRCMismatch = false;
 		Int numPlayers = 0;
 		DEBUG_ASSERTCRASH(TheNetwork, ("No Network!"));
 		if (TheNetwork)
@@ -2629,11 +2629,11 @@ void GameLogic::processCommandList( CommandList *list )
 			if (m_cachedCRCs.size() < numPlayers)
 			{
 				DEBUG_CRASH(("Not enough CRCs!"));
-				sawCRCMismatch = TRUE;
+				sawCRCMismatch = true;
 			}
 			else
 			{
-				Bool hasReferenceCRC = FALSE;
+				Bool hasReferenceCRC = false;
 				UnsignedInt referenceCRC = 0;
 
 				for (CachedCRCMap::const_iterator it = m_cachedCRCs.begin(); it != m_cachedCRCs.end(); ++it)
@@ -2648,7 +2648,7 @@ void GameLogic::processCommandList( CommandList *list )
 
 					if (!hasReferenceCRC)
 					{
-						hasReferenceCRC = TRUE;
+						hasReferenceCRC = true;
 						referenceCRC = crc;
 						continue;
 					}
@@ -2656,7 +2656,7 @@ void GameLogic::processCommandList( CommandList *list )
 					if (referenceCRC != crc)
 					{
 						DEBUG_CRASH(("CRC mismatch!"));
-						sawCRCMismatch = TRUE;
+						sawCRCMismatch = true;
 					}
 				}
 			}
@@ -3474,13 +3474,13 @@ static void unitTimings()
 			const ThingTemplate* btt = g_UT_curThing;
 
 #ifndef SINGLE_UNIT
-      Bool unspecified = FALSE;
+      Bool unspecified = false;
 			if (btt->getDefaultOwningSide() != sides[side])
       {
         if (sides[side] == "*")
         {
           if ( btt->getDefaultOwningSide().isEmpty() )// wildcard for unspecified side
-            unspecified = TRUE;
+            unspecified = true;
           else
             continue;
         }
@@ -3533,7 +3533,7 @@ static void unitTimings()
 	      nullptr
       };
 
-      Bool skip = FALSE;
+      Bool skip = false;
 
       for ( Int test = 0; test < sizeof( illegalTemplateNames ) ; ++test )
       {
@@ -3542,17 +3542,17 @@ static void unitTimings()
 
         if (btt->getName().startsWith(illegalTemplateNames[test]))
         {
-          skip = TRUE;
+          skip = true;
           break;
         }
         if (btt->getName().endsWith(illegalTemplateNames[test]))
         {
-          skip = TRUE;
+          skip = true;
           break;
         }
         if (btt->getName() == illegalTemplateNames[test] )
         {
-          skip = TRUE;
+          skip = true;
           break;
         }
       }
@@ -3681,7 +3681,7 @@ void GameLogic::update()
 	USE_PERF_TIMER(GameLogic_update)
 	PROFILER_SECTION_COLOR(0x4CAF50);
 
-	LatchRestore<Bool> inUpdateLatch(m_isInUpdate, TRUE);
+	LatchRestore<Bool> inUpdateLatch(m_isInUpdate, true);
 #ifdef DO_UNIT_TIMINGS
 	unitTimings();
 #endif
@@ -3698,8 +3698,8 @@ void GameLogic::update()
 		Total_Load_3D_Assets=0;
 	#endif
 
-		startNewGame( FALSE );
-		m_startNewGame = FALSE;
+		startNewGame( false );
+		m_startNewGame = false;
 
 	#ifdef DUMP_PERF_STATS
 		__int64 freq64;
@@ -3728,7 +3728,7 @@ void GameLogic::update()
 			DEBUG_LOG(("Command line save is not supported in multiplayer or replay games"));
 			TheWritableGlobalData->m_saveAtFrame = 0;
 			TheGameEngine->setExitCode(1);
-			TheGameEngine->setQuitting(TRUE);
+			TheGameEngine->setQuitting(true);
 			return;
 		}
 
@@ -3739,7 +3739,7 @@ void GameLogic::update()
 			DEBUG_LOG(("Command line save to '%s' at frame %d returned %d", saveName.str(), m_frame, (Int)saveResult.saveCode));
 			TheWritableGlobalData->m_saveAtFrame = 0;
 			TheGameEngine->setExitCode(saveResult.saveCode == SC_OK ? 0 : 1);
-			TheGameEngine->setQuitting(TRUE);
+			TheGameEngine->setQuitting(true);
 			return;
 		}
 	}
@@ -3771,7 +3771,7 @@ void GameLogic::update()
 	// TheSuperHackers @info The local player of a network game only goes in game on logic frame 1.
 	// Retail clients therefore never sent the CRC of logic frame 0, and their replays do not contain it.
 	if (generateForMP && m_frame == 0 && rts::isMultiplayerGame(TheRecorder->getGameMode()))
-		generateForMP = FALSE;
+		generateForMP = false;
 #endif
 #ifdef DEBUG_CRC
 	Bool generateForSolo = isSoloGameOrReplay && ((m_frame && (m_frame%100 == 0)) ||
@@ -3953,7 +3953,7 @@ void GameLogic::update()
 	if (!m_startNewGame)
 	{
 		m_frame++;
-		m_hasUpdated = TRUE;
+		m_hasUpdated = true;
 	}
 }
 
@@ -3961,14 +3961,14 @@ void GameLogic::update()
 // ------------------------------------------------------------------------------------------------
 void GameLogic::preUpdate()
 {
-	m_hasUpdated = FALSE;
+	m_hasUpdated = false;
 
 	if (m_pauseFrame == m_frame && m_pauseFrame != 0)
 	{
 		m_pauseFrame = 0;
-		Bool pause = TRUE;
-		Bool pauseMusic = FALSE;
-		Bool pauseInput = FALSE;
+		Bool pause = true;
+		Bool pauseMusic = false;
+		Bool pauseInput = false;
 		setGamePaused(pause, pauseMusic, pauseInput);
 	}
 }
@@ -4149,7 +4149,7 @@ void GameLogic::destroyObject( Object *obj )
 
 // ------------------------------------------------------------------------------------------------
 // ------------------------------------------------------------------------------------------------
-Bool inCRCGen = FALSE;
+Bool inCRCGen = false;
 UnsignedInt GameLogic::getCRC( Int mode, AsciiString deepCRCFileName )
 {
 	if (mode != CRC_RECALC)
@@ -4281,7 +4281,7 @@ UnsignedInt GameLogic::getCRC( Int mode, AsciiString deepCRCFileName )
 void GameLogic::exitGame()
 {
 	// TheSuperHackers @fix The logic update must not be halted to process the game exit message.
-	setGamePaused(FALSE);
+	setGamePaused(false);
 	TheScriptEngine->forceUnfreezeTime();
 	TheScriptEngine->doUnfreezeTime();
 
@@ -4313,7 +4313,7 @@ void GameLogic::quit(Bool toDesktop)
 			if (isInMultiplayerGame() && !isInSkirmishGame() && TheGameInfo && !TheGameInfo->isSandbox())
 			{
 				GameMessage *msg = TheMessageStream->appendMessage(GameMessage::MSG_SELF_DESTRUCT);
-				msg->appendBooleanArgument(TRUE);
+				msg->appendBooleanArgument(true);
 			}
 		}
 
@@ -4322,7 +4322,7 @@ void GameLogic::quit(Bool toDesktop)
 			TheRecorder->stopRecording();
 		}
 
-		setGamePaused(FALSE);
+		setGamePaused(false);
 
 		if (TheScriptEngine && isNotLoading)
 		{
@@ -4334,7 +4334,7 @@ void GameLogic::quit(Bool toDesktop)
 		{
 			if (isInMultiplayerGame())
 			{
-				m_quitToDesktopAfterMatch = TRUE;
+				m_quitToDesktopAfterMatch = true;
 				if (isNotLoading)
 				{
 					exitGame();
@@ -4358,13 +4358,13 @@ void GameLogic::quit(Bool toDesktop)
 	{
 		if (!isInMultiplayerGame())
 		{
-			TheGameEngine->setQuitting(TRUE);
+			TheGameEngine->setQuitting(true);
 		}
 	}
 
 	if (TheInGameUI)
 	{
-		TheInGameUI->setClientQuiet(TRUE);
+		TheInGameUI->setClientQuiet(true);
 	}
 }
 
@@ -4432,7 +4432,7 @@ void GameLogic::setGamePausedInFrame( UnsignedInt frame, Bool disableLogicTimeSc
 		if (disableLogicTimeScale)
 		{
 			m_logicTimeScaleEnabledMemory = TheFramePacer->isLogicTimeScaleEnabled();
-			TheFramePacer->enableLogicTimeScale(FALSE);
+			TheFramePacer->enableLogicTimeScale(false);
 		}
 	}
 }
@@ -4470,8 +4470,8 @@ void GameLogic::pauseGameLogic(Bool paused)
 
 	if (!paused && m_logicTimeScaleEnabledMemory)
 	{
-		m_logicTimeScaleEnabledMemory = FALSE;
-		TheFramePacer->enableLogicTimeScale(TRUE);
+		m_logicTimeScaleEnabledMemory = false;
+		TheFramePacer->enableLogicTimeScale(true);
 	}
 }
 
@@ -4555,13 +4555,13 @@ void GameLogic::pauseGameInput(Bool paused)
 		m_mouseVisibleMemory = TheMouse->getVisibility();
 
 		// Make sure the mouse is visible and the cursor is an arrow
-		TheMouse->setVisibility(TRUE);
+		TheMouse->setVisibility(true);
 		TheMouse->setCursor( Mouse::ARROW );
 
 		// if Input is enabled, disable it
 		if(m_inputEnabledMemory)
 		{
-			TheInGameUI->setInputEnabled(FALSE);
+			TheInGameUI->setInputEnabled(false);
 		}
 	}
 	else
@@ -4570,7 +4570,7 @@ void GameLogic::pauseGameInput(Bool paused)
 		TheMouse->setVisibility(m_mouseVisibleMemory);
 		if(m_inputEnabledMemory)
 		{
-			TheInGameUI->setInputEnabled(TRUE);
+			TheInGameUI->setInputEnabled(true);
 		}
 	}
 }
@@ -4595,13 +4595,13 @@ void GameLogic::processProgressComplete(Int playerId)
 		DEBUG_CRASH(("GameLogic::processProgressComplete, Invalid playerid was passed in %d", playerId));
 		return;
 	}
-	if(m_progressComplete[playerId] == TRUE)
+	if(m_progressComplete[playerId] == true)
 	{
 		DEBUG_LOG(("GameLogic::processProgressComplete, playerId %d is marked TRUE already yet we're trying to mark him as true again", playerId));
 		return;
 	}
 	DEBUG_LOG(("Progress Complete for Player %d", playerId));
-	m_progressComplete[playerId] = TRUE;
+	m_progressComplete[playerId] = true;
 	lastHeardFrom(playerId);
 }
 
@@ -4612,15 +4612,15 @@ Bool GameLogic::isProgressComplete()
 {
 	//If we're not in a network game, always return true
 	if(!isInMultiplayerGame() || !TheNetwork || m_forceGameStartByTimeOut)
-		return TRUE;
+		return true;
 
 	// Only loop on the Number of players we got in here
 	for(Int i =0; i < MAX_SLOTS; ++i)
 	{
 		if(!m_progressComplete[i])
-			return FALSE;
+			return false;
 	}
-	return TRUE;
+	return true;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -4651,7 +4651,7 @@ void GameLogic::testTimeOut()
 			return;
 	}
 	// if we made it this far, that means everyone has timed out.
-	m_forceGameStartByTimeOut = TRUE;
+	m_forceGameStartByTimeOut = true;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -4659,7 +4659,7 @@ void GameLogic::testTimeOut()
 void GameLogic::timeOutGameStart()
 {
 	DEBUG_LOG(("We got the Force TimeOut Start Message"));
-	m_forceGameStartByTimeOut = TRUE;
+	m_forceGameStartByTimeOut = true;
 }
 
 // ------------------------------------------------------------------------------------------------

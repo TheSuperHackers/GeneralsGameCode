@@ -50,7 +50,7 @@ public:
 	void update(ConnectionManager *conMgr);
 
 	void processDisconnectCommand(NetCommandRef *ref, ConnectionManager *conMgr);
-	void allCommandsReady(UnsignedInt frame, ConnectionManager *conMgr, Bool waitForPacketRouter = TRUE);
+	void allCommandsReady(UnsignedInt frame, ConnectionManager *conMgr, Bool waitForPacketRouter = true);
 	void nextFrame(UnsignedInt frame, ConnectionManager *conMgr);
 	Bool allowedToContinue();			///< Allow the next frame to go through?
 	void playerHasAdvancedAFrame(Int slot, UnsignedInt frame); ///< this player has advanced to that frame.

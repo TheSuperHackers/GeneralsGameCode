@@ -106,9 +106,9 @@ const FieldParse TerrainRoadType::m_terrainBridgeFieldParseTable[] =
 	Bool damageTransition;
 	token = ini->getNextSubToken( "Transition" );
 	if( stricmp( token, "Damage" ) == 0 )
-		damageTransition = TRUE;
+		damageTransition = true;
 	else if( stricmp( token, "Repair" ) == 0 )
-		damageTransition = FALSE;
+		damageTransition = false;
 	else
 	{
 
@@ -162,9 +162,9 @@ const FieldParse TerrainRoadType::m_terrainBridgeFieldParseTable[] =
 	Bool damageTransition;
 	token = ini->getNextSubToken( "Transition" );
 	if( stricmp( token, "Damage" ) == 0 )
-		damageTransition = TRUE;
+		damageTransition = true;
 	else if( stricmp( token, "Repair" ) == 0 )
-		damageTransition = FALSE;
+		damageTransition = false;
 	else
 	{
 
@@ -207,7 +207,7 @@ const FieldParse TerrainRoadType::m_terrainBridgeFieldParseTable[] =
 TerrainRoadType::TerrainRoadType()
 {
 
-	m_isBridge = FALSE;
+	m_isBridge = false;
 	m_id = 0;
 	m_next = nullptr;
 	m_roadWidth = 0.0f;
@@ -350,7 +350,7 @@ TerrainRoadType *TerrainRoadCollection::newRoad( AsciiString name )
 	road->friend_setID( m_idCounter++ );
 
 	// is not a bridge
-	road->friend_setBridge( FALSE );
+	road->friend_setBridge( false );
 
 	// set defaults from the default road
 	TerrainRoadType *defaultRoad = findRoad( "DefaultRoad" );
@@ -386,7 +386,7 @@ TerrainRoadType *TerrainRoadCollection::newBridge( AsciiString name )
 	bridge->friend_setID( m_idCounter++ );
 
 	// is a bridge
-	bridge->friend_setBridge( TRUE );
+	bridge->friend_setBridge( true );
 
 	// set defaults from the default bridge
 	TerrainRoadType *defaultBridge = findBridge( "DefaultBridge" );
@@ -440,7 +440,7 @@ TerrainRoadType *TerrainRoadCollection::newBridge( AsciiString name )
 TerrainRoadType *TerrainRoadCollection::nextRoad( TerrainRoadType *road )
 {
 
-	DEBUG_ASSERTCRASH( road->isBridge() == FALSE, ("nextRoad: road not a road") );
+	DEBUG_ASSERTCRASH( road->isBridge() == false, ("nextRoad: road not a road") );
 	return road->friend_getNext();
 
 }
@@ -464,7 +464,7 @@ Int TerrainRoadCollection::roadCount()
 TerrainRoadType *TerrainRoadCollection::nextBridge( TerrainRoadType *bridge )
 {
 
-	DEBUG_ASSERTCRASH( bridge->isBridge() == TRUE, ("nextBridge, bridge is not a bridge") );
+	DEBUG_ASSERTCRASH( bridge->isBridge() == true, ("nextBridge, bridge is not a bridge") );
 	return bridge->friend_getNext();
 
 }

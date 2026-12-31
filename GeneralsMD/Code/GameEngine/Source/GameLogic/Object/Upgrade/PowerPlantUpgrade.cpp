@@ -60,7 +60,7 @@ void PowerPlantUpgrade::onDelete()
 {
 
 	// if we haven't been upgraded there is nothing to clean up
-	if( isAlreadyUpgraded() == FALSE )
+	if( isAlreadyUpgraded() == false )
 		return;
 
 	// remove the power bonus from the player
@@ -69,7 +69,7 @@ void PowerPlantUpgrade::onDelete()
 		player->removePowerBonus( getObject() );
 
 	// this upgrade module is now "not upgraded"
-	setUpgradeExecuted(FALSE);
+	setUpgradeExecuted(false);
 
 }
 
@@ -79,7 +79,7 @@ void PowerPlantUpgrade::onCapture( Player *oldOwner, Player *newOwner )
 {
 
 	// do nothing if we haven't upgraded yet
-	if( isAlreadyUpgraded() == FALSE )
+	if( isAlreadyUpgraded() == false )
 		return;
 
 	if (getObject()->isDisabled())
@@ -90,7 +90,7 @@ void PowerPlantUpgrade::onCapture( Player *oldOwner, Player *newOwner )
 	{
 
 		oldOwner->removePowerBonus( getObject() );
-		setUpgradeExecuted(FALSE);
+		setUpgradeExecuted(false);
 
 	}
 
@@ -99,7 +99,7 @@ void PowerPlantUpgrade::onCapture( Player *oldOwner, Player *newOwner )
 	{
 
 		newOwner->addPowerBonus( getObject() );
-		setUpgradeExecuted(TRUE);
+		setUpgradeExecuted(true);
 
 	}
 
@@ -122,7 +122,7 @@ void PowerPlantUpgrade::upgradeImplementation()
 	{
 		ppui = (*umi)->getPowerPlantUpdateInterface();
 		if( ppui )
-			ppui->extendRods(TRUE);
+			ppui->extendRods(true);
 	}
 
 }

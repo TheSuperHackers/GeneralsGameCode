@@ -145,30 +145,30 @@ Bool CreateCrateDie::testVeterancyLevel( CrateTemplate const *currentCrateData )
 Bool CreateCrateDie::testKillerType( CrateTemplate const *currentCrateData, Object *killer )
 {
 	if( killer == nullptr )
-		return FALSE;
+		return false;
 
 	// Must match the whole group of bits set in the KilledBy description (most likely One).
 	if( ! killer->getTemplate()->isKindOfMulti( currentCrateData->m_killedByTypeKindof, KINDOFMASK_NONE ) )
-		return FALSE;
+		return false;
 
-	return TRUE;
+	return true;
 }
 
 Bool CreateCrateDie::testKillerScience( CrateTemplate const *currentCrateData, Object *killer )
 {
 	if( killer == nullptr )
-		return FALSE;
+		return false;
 
 	// killer's player must have the listed science
 	Player *killerPlayer = killer->getControllingPlayer();
 
 	if( killerPlayer == nullptr )
-		return FALSE;
+		return false;
 
 	if( ! killerPlayer->hasScience( currentCrateData->m_killerScience ) )
-		return FALSE;
+		return false;
 
-	return TRUE;
+	return true;
 }
 
 Object *CreateCrateDie::createCrate( CrateTemplate const *currentCrateData )
@@ -201,7 +201,7 @@ Object *CreateCrateDie::createCrate( CrateTemplate const *currentCrateData )
 	if( crateType == nullptr )
 		return nullptr;
 
-	Bool spotFound = FALSE;
+	Bool spotFound = false;
 	Coord3D creationPoint;
 	FindPositionOptions fpOptions;
 
@@ -214,7 +214,7 @@ Object *CreateCrateDie::createCrate( CrateTemplate const *currentCrateData )
 		spotFound = true;
 	} else if( ThePartitionManager->findPositionAround( &centerPoint, &fpOptions, &creationPoint ) )
 	{
-		spotFound = TRUE;
+		spotFound = true;
 	}
 	else
 	{
@@ -226,7 +226,7 @@ Object *CreateCrateDie::createCrate( CrateTemplate const *currentCrateData )
 		fpOptions.flags = FPF_NONE;
 		if( ThePartitionManager->findPositionAround( &centerPoint, &fpOptions, &creationPoint ) )
 		{
-			spotFound = TRUE;
+			spotFound = true;
 		}
 	}
 

@@ -153,7 +153,7 @@ void LanguageFilter::unHaxor(UnicodeString &word) {
 // returning true means that there are more words in the file.
 Bool LanguageFilter::readWord(File *file1, WideChar *buf) {
 	Int index = 0;
-	Bool retval = TRUE;
+	Bool retval = true;
 	Int val = 0;
 
 	WideChar c;
@@ -161,7 +161,7 @@ Bool LanguageFilter::readWord(File *file1, WideChar *buf) {
 	val = file1->read(&c, sizeof(WideChar));
 	if ((val == -1) || (val == 0)) {
 		buf[index] = 0;
-		return FALSE;
+		return false;
 	}
 	buf[index] = c;
 
@@ -175,7 +175,7 @@ Bool LanguageFilter::readWord(File *file1, WideChar *buf) {
 		if ((c == WEOF) || (c == L' ')) {
 			buf[index] = 0;
 			if (c == WEOF) {
-				retval = FALSE;
+				retval = false;
 			}
 			break;
 		}

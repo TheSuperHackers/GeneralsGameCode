@@ -55,7 +55,7 @@
 HelixContainModuleData::HelixContainModuleData()
 {
 //	m_initialPayload.count = 0;
-  m_drawPips = TRUE;
+  m_drawPips = true;
 
 }
 
@@ -93,7 +93,7 @@ HelixContain::HelixContain( Thing *thing, const ModuleData *moduleData ) :
 								 TransportContain( thing, moduleData )
 {
 
-  m_payloadCreated = FALSE;
+  m_payloadCreated = false;
   m_portableStructureID = INVALID_ID;
 
 }
@@ -156,7 +156,7 @@ void HelixContain::createPayload()
 	ContainModuleInterface *contain = object->getContain();
 	if( contain )
   {
-		contain->enableLoadSounds( FALSE );
+		contain->enableLoadSounds( false );
 
 	  TemplateNameList list = self->m_payloadTemplateNameData;
 	  TemplateNameIterator iter = list.begin();
@@ -181,11 +181,11 @@ void HelixContain::createPayload()
       ++iter;
     }
 
-		contain->enableLoadSounds( TRUE );
+		contain->enableLoadSounds( true );
 
   }
 
-	m_payloadCreated = TRUE;
+	m_payloadCreated = true;
 
 }
 
@@ -309,7 +309,7 @@ void HelixContain::removeFromContain( Object *obj, Bool exposeStealthUnits )
 Bool HelixContain::isValidContainerFor(const Object* obj, Bool checkCapacity) const
 {
   if ( obj->isKindOf( KINDOF_PORTABLE_STRUCTURE ) && INVALID_ID == m_portableStructureID )
-    return TRUE;
+    return true;
 
 	return TransportContain::isValidContainerFor( obj, checkCapacity );
 }
@@ -333,7 +333,7 @@ const Object *HelixContain::friend_getRider() const
 Bool HelixContain::isEnclosingContainerFor( const Object *obj ) const
 {
   if ( m_portableStructureID != INVALID_ID && m_portableStructureID == obj->getID() )
-    return FALSE;
+    return false;
 
 
   return TransportContain::isEnclosingContainerFor( obj );
@@ -368,10 +368,10 @@ Bool HelixContain::isPassengerAllowedToFire( ObjectID id ) const
   // RIDERS ARE ALWAYS ALLOWED TO FIRE (GATTLING CANNONS)
 
   if ( getObject() && getObject()->getContainedBy() ) // nested containment voids firing, always
-    return FALSE;
+    return false;
 
   if ( m_portableStructureID != INVALID_ID && m_portableStructureID == id )
-    return TRUE;
+    return true;
   else
   {
     const Object *rider = TheGameLogic->findObjectByID( id );
@@ -379,7 +379,7 @@ Bool HelixContain::isPassengerAllowedToFire( ObjectID id ) const
       return TransportContain::isPassengerAllowedToFire( id );//extend
   }
 
-  return FALSE;
+  return false;
 
 }
 

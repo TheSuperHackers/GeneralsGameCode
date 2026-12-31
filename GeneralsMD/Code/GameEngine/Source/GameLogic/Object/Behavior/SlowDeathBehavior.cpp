@@ -490,7 +490,7 @@ void SlowDeathBehavior::onDie( const DamageInfo *damageInfo )
 	}
 
 	// deselect this unit for all players.
-	TheGameLogic->deselectObject(obj, PLAYERMASK_ALL, TRUE);
+	TheGameLogic->deselectObject(obj, PLAYERMASK_ALL, true);
 
 	Int total = 0;
 	BehaviorModule** update = obj->getBehaviorModules();

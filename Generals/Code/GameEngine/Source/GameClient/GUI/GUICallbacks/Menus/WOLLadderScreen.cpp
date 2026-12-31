@@ -54,7 +54,7 @@ static GameWindow *windowLadder = nullptr;
 //-------------------------------------------------------------------------------------------------
 void WOLLadderScreenInit( WindowLayout *layout, void *userData )
 {
-	TheShell->showShellMap(TRUE);
+	TheShell->showShellMap(true);
 
 	// get ids for our children controls
 	parentWindowID = TheNameKeyGenerator->nameToKey( "WOLLadderScreen.wnd:LadderParent" );
@@ -69,7 +69,7 @@ void WOLLadderScreenInit( WindowLayout *layout, void *userData )
 //	PopulateReplayFileListbox(listboxReplayFiles);
 
 	// show menu
-	layout->hide( FALSE );
+	layout->hide( false );
 
 	// set keyboard focus to main parent
 	TheWindowManager->winSetFocus( parentWindow );
@@ -83,7 +83,7 @@ void WOLLadderScreenShutdown( WindowLayout *layout, void *userData )
 {
 
 	// hide menu
-	layout->hide( TRUE );
+	layout->hide( true );
 
 	// our shutdown is complete
 	TheShell->shutdownComplete( layout );
@@ -181,7 +181,7 @@ WindowMsgHandledType WOLLadderScreenSystem( GameWindow *window, UnsignedInt msg,
 
 			// if we're givin the opportunity to take the keyboard focus we must say we want it
 			if( mData1 == TRUE )
-				*(Bool *)mData2 = TRUE;
+				*(Bool *)mData2 = true;
 
 			return MSG_HANDLED;
 

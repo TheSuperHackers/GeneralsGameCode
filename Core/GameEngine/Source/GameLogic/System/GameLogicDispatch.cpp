@@ -149,7 +149,7 @@ static void doSetRallyPoint( Object *obj, const Coord3D& pos )
 	NameKeyType key = NAMEKEY( "BasicHumanLocomotor" );
 	LocomotorSet locomotorSet;
 	locomotorSet.addLocomotor( TheLocomotorStore->findLocomotorTemplate( key ) );
-	if( TheAI->pathfinder()->clientSafeQuickDoesPathExist( locomotorSet, obj->getPosition(), &pos ) == FALSE )
+	if( TheAI->pathfinder()->clientSafeQuickDoesPathExist( locomotorSet, obj->getPosition(), &pos ) == false )
 	{
 
 		// user feedback
@@ -257,7 +257,7 @@ void GameLogic::clearGameData( Bool showScoreScreen )
 		return;
 	}
 
-	setClearingGameData( TRUE );
+	setClearingGameData( true );
 
 //	m_background = TheWindowManager->winCreateLayout("Menus/BlankWindow.wnd");
 //	DEBUG_ASSERTCRASH(m_background,("We Couldn't Load Menus/BlankWindow.wnd"));
@@ -267,15 +267,15 @@ void GameLogic::clearGameData( Bool showScoreScreen )
 	if(TheStatsCollector)
 		TheStatsCollector->writeFileEnd();
 
-	TheScriptActions->closeWindows(FALSE); // Close victory or defeat windows.
+	TheScriptActions->closeWindows(false); // Close victory or defeat windows.
 
-	Bool shellGame = FALSE;
+	Bool shellGame = false;
 	if ((!isInShellGame() || !isInGame()) && showScoreScreen && !TheGlobalData->m_headless)
 	{
-		shellGame = TRUE;
+		shellGame = true;
 		TheTransitionHandler->setGroup("FadeWholeScreen");
 		TheShell->push("Menus/ScoreScreen.wnd");
-		TheShell->showShell(FALSE); // by passing in false, we don't want to run the Init on the shell screen we just pushed on
+		TheShell->showShell(false); // by passing in false, we don't want to run the Init on the shell screen we just pushed on
 		TheTransitionHandler->reverse("FadeWholeScreen");
 
 		void FixupScoreScreenMovieWindow();
@@ -294,10 +294,10 @@ void GameLogic::clearGameData( Bool showScoreScreen )
 //	if(shellGame)
 
 
-	if (TheGlobalData->m_initialFile.isEmpty() == FALSE || m_quitToDesktopAfterMatch)
+	if (TheGlobalData->m_initialFile.isEmpty() == false || m_quitToDesktopAfterMatch)
 	{
-		TheGameEngine->setQuitting(TRUE);
-		m_quitToDesktopAfterMatch = FALSE;
+		TheGameEngine->setQuitting(true);
+		m_quitToDesktopAfterMatch = false;
 	}
 
 #if defined(RTS_DEBUG)
@@ -305,14 +305,14 @@ void GameLogic::clearGameData( Bool showScoreScreen )
 	if (commandLineSavePending)
 	{
 		DEBUG_LOG(("Game ended before command line save at frame %d", TheGlobalData->m_saveAtFrame));
-		TheGameEngine->setQuitting(TRUE);
+		TheGameEngine->setQuitting(true);
 	}
 #endif
 
 	HideControlBar();
 	closeWindows();
 
-	TheMouse->setVisibility(TRUE);
+	TheMouse->setVisibility(true);
 
 	if(m_background)
 	{
@@ -321,7 +321,7 @@ void GameLogic::clearGameData( Bool showScoreScreen )
 		m_background = nullptr;
 	}
 
-	setClearingGameData( FALSE );
+	setClearingGameData( false );
 
 }
 
@@ -340,7 +340,7 @@ void GameLogic::prepareNewGame( GameMode gameMode, GameDifficulty diff, Int rank
 	{
 		m_background = TheWindowManager->winCreateLayout("Menus/BlankWindow.wnd");
 		DEBUG_ASSERTCRASH(m_background,("We Couldn't Load Menus/BlankWindow.wnd"));
-		m_background->hide(FALSE);
+		m_background->hide(false);
 		m_background->bringForward();
 	}
 	m_background->getFirstWindow()->winClearStatus(WIN_STATUS_IMAGE);
@@ -358,7 +358,7 @@ void GameLogic::prepareNewGame( GameMode gameMode, GameDifficulty diff, Int rank
 	if(!isInShellGame())
 		TheShell->hideShell();
 
-	m_startNewGame = FALSE;
+	m_startNewGame = false;
 
 }
 
@@ -909,7 +909,7 @@ bool GameLogic::onNewGame(MAYBE_UNUSED GameMessage *msg)
 	prepareNewGame( gameMode, diff, rankPoints );
 
 	// start new game
-	startNewGame( FALSE );
+	startNewGame( false );
 
 	return true;
 }
@@ -1973,7 +1973,7 @@ bool GameLogic::onDozerCancelConstruct(MAYBE_UNUSED GameMessage *msg, AIGroupPtr
 	{
 		Money *money = msgPlayer->getMoney();
 		UnsignedInt amount = building->getTemplate()->calcCostToBuild( msgPlayer );
-		money->deposit( amount, TRUE, FALSE );
+		money->deposit( amount, true, false );
 	}
 
 	//
@@ -2048,7 +2048,7 @@ bool GameLogic::onCreateSelectedGroup(MAYBE_UNUSED GameMessage *msg)
 {
 	Player *msgPlayer = getMessagePlayer(msg);
 	Bool createNewGroup = msg->getArgument( 0 )->boolean;
-	Bool firstObject = TRUE;
+	Bool firstObject = true;
 
 	for (Int i = 1; i < msg->getArgumentCount(); ++i) {
 		Object *obj = findObjectByID( msg->getArgument( i )->objectID );
@@ -2057,7 +2057,7 @@ bool GameLogic::onCreateSelectedGroup(MAYBE_UNUSED GameMessage *msg)
 		}
 
 		selectObject(obj, createNewGroup && firstObject, msgPlayer->getPlayerMask());
-		firstObject = FALSE;
+		firstObject = false;
 	}
 
 	return true;
@@ -2430,7 +2430,7 @@ bool GameLogic::onLogicCrc(MAYBE_UNUSED GameMessage *msg)
 			if (!TheDebugIgnoreSyncErrors)
 			{
 #endif
-				m_shouldValidateCRCs = TRUE;
+				m_shouldValidateCRCs = true;
 #if defined(RTS_DEBUG)
 			}
 #endif

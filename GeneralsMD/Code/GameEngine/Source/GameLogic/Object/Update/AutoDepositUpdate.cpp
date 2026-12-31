@@ -102,8 +102,8 @@ void parseUpgradePair( INI *ini, void *instance, void *store, const void *userDa
 AutoDepositUpdate::AutoDepositUpdate( Thing *thing, const ModuleData* moduleData ) : UpdateModule( thing, moduleData )
 {
 	m_depositOnFrame = TheGameLogic->getFrame() + getAutoDepositUpdateModuleData()->m_depositFrame;
-	m_awardInitialCaptureBonus = FALSE;
-	m_initialized = FALSE;
+	m_awardInitialCaptureBonus = false;
+	m_initialized = false;
 }
 //-------------------------------------------------------------------------------------------------
 //-------------------------------------------------------------------------------------------------
@@ -135,7 +135,7 @@ void AutoDepositUpdate::awardInitialCaptureBonus( Player *player )
 		TheInGameUI->addFloatingText( moneyString, &pos, color );
 	}
 
-	m_awardInitialCaptureBonus = FALSE;
+	m_awardInitialCaptureBonus = false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -149,8 +149,8 @@ UpdateSleepTime AutoDepositUpdate::update()
 		if (!m_initialized) {
 			// Note - we have to set these in update, because during load the team is set,
 			// and we don't want to award initial bonus on load.  jba :)
-			m_awardInitialCaptureBonus = TRUE;
-			m_initialized = TRUE;
+			m_awardInitialCaptureBonus = true;
+			m_initialized = true;
 		}
 		m_depositOnFrame = TheGameLogic->getFrame() + modData->m_depositFrame;
 

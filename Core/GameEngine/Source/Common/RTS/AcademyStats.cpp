@@ -103,8 +103,8 @@ void AcademyStats::init( const Player *player )
 	}
 
 	m_nextUpdateFrame = TheGameLogic->getFrame() + FRAMES_BETWEEN_UPDATES;
-	m_firstUpdate = TRUE;
-	m_unknownSide = FALSE;
+	m_firstUpdate = true;
+	m_unknownSide = false;
 
 	//Init the player and cache some important information.
 	m_player = player;
@@ -117,7 +117,7 @@ void AcademyStats::init( const Player *player )
 	{
 		//Admittedly, this is a massive violation of data driven design. Shame on me!
 		//Unknown side... don't provide ANY advice. Simplicity reasons.
-		m_unknownSide = TRUE;
+		m_unknownSide = true;
 	}
 
 	//Find the command set for our dozer... so we can extract information about things
@@ -162,7 +162,7 @@ void AcademyStats::init( const Player *player )
 	//CUT!!!
 
 	//2) Did player run out of money before building a supply center?
-	m_spentCashBeforeBuildingSupplyCenter = FALSE;
+	m_spentCashBeforeBuildingSupplyCenter = false;
 	m_supplyCentersBuilt = 0;
 	if( !m_supplyCenterTemplate )
 	{
@@ -170,7 +170,7 @@ void AcademyStats::init( const Player *player )
 	}
 
 	//3) Did player build radar (if applicable)?
-	m_researchedRadar = FALSE;
+	m_researchedRadar = false;
 
 	//4) Did player build any dozers/workers?
 	m_peonsBuilt = 0;
@@ -213,11 +213,11 @@ void AcademyStats::init( const Player *player )
 	//+------------------------------+
 
 	//15) Selected a strategy center battle plan?
-	m_hadAStrategyCenter = FALSE;
-	m_choseAStrategyForCenter = FALSE;
+	m_hadAStrategyCenter = false;
+	m_choseAStrategyForCenter = false;
 
 	//16) Placed units inside tunnel network?
-	m_hadATunnelNetwork = FALSE;
+	m_hadATunnelNetwork = false;
 	m_unitsEnteredTunnelNetwork = 0;
 
 	//17) Player used control groups?
@@ -249,13 +249,13 @@ void AcademyStats::init( const Player *player )
 	m_doubleClickAttackMoveOrdersGiven = 0;
 
   //27) Built barracks within 5 minutes?
-	m_builtBarracksWithinFiveMinutes = FALSE;
+	m_builtBarracksWithinFiveMinutes = false;
 
 	//28) Built war factory within 10 minutes?
-	m_builtWarFactoryWithinTenMinutes = FALSE;
+	m_builtWarFactoryWithinTenMinutes = false;
 
 	//29) Built tech structure within 15 minutes?
-	m_builtTechStructureWithinFifteenMinutes = FALSE;
+	m_builtTechStructureWithinFifteenMinutes = false;
 
 	//30) No income for 2 minutes?
 	m_lastIncomeFrame = 0;
@@ -315,7 +315,7 @@ void AcademyStats::update()
 				UnsignedInt amount = money->countMoney();
 				if( amount < m_supplyCenterCost )
 				{
-					m_spentCashBeforeBuildingSupplyCenter = TRUE;
+					m_spentCashBeforeBuildingSupplyCenter = true;
 				}
 			}
 		}
@@ -348,7 +348,7 @@ void AcademyStats::update()
 
 		if( isFirstUpdate() )
 		{
-			setFirstUpdate( FALSE );
+			setFirstUpdate( false );
 		}
 
 	}
@@ -406,13 +406,13 @@ void AcademyStats::recordProduction( const Object *obj, const Object *constructo
 	//15) Selected a strategy center battle plan?
 	if( obj->isKindOf( KINDOF_FS_STRATEGY_CENTER ) )
 	{
-		m_hadAStrategyCenter = TRUE;
+		m_hadAStrategyCenter = true;
 	}
 
 	//16) Placed units inside tunnel network?
 	if( obj->getContain() && obj->getContain()->isTunnelContain() )
 	{
-		m_hadATunnelNetwork = TRUE;
+		m_hadATunnelNetwork = true;
 	}
 
 	//18) Built secondary income building?
@@ -426,7 +426,7 @@ void AcademyStats::recordProduction( const Object *obj, const Object *constructo
 	{
 		if( TheGameLogic->getFrame() <= 300 * LOGICFRAMES_PER_SECOND )
 		{
-			m_builtBarracksWithinFiveMinutes = TRUE;
+			m_builtBarracksWithinFiveMinutes = true;
 		}
 	}
 
@@ -435,7 +435,7 @@ void AcademyStats::recordProduction( const Object *obj, const Object *constructo
 	{
 		if( TheGameLogic->getFrame() <= 600 * LOGICFRAMES_PER_SECOND )
 		{
-			m_builtWarFactoryWithinTenMinutes = TRUE;
+			m_builtWarFactoryWithinTenMinutes = true;
 		}
 	}
 
@@ -444,7 +444,7 @@ void AcademyStats::recordProduction( const Object *obj, const Object *constructo
 	{
 		if( TheGameLogic->getFrame() <= 900 * LOGICFRAMES_PER_SECOND )
 		{
-			m_builtTechStructureWithinFifteenMinutes = TRUE;
+			m_builtTechStructureWithinFifteenMinutes = true;
 		}
 	}
 
@@ -462,7 +462,7 @@ void AcademyStats::recordUpgrade( const UpgradeTemplate *upgrade, Bool granted )
 	//3) Did player build radar (if applicable)?
 	if( upgrade->getAcademyClassificationType() == ACT_UPGRADE_RADAR )
 	{
-		m_researchedRadar = TRUE;
+		m_researchedRadar = true;
 	}
 
 	//11) Did player upgrade anything?
@@ -1059,14 +1059,14 @@ Bool AcademyStats::calculateAcademyAdvice( AcademyAdviceInfo *info )
 
 	if( m_unknownSide )
 	{
-		return FALSE;
+		return false;
 	}
 
 	//Sanity
 	if( !info )
 	{
 		DEBUG_CRASH( ("AcademyStats::calculateAcademyAdvice() was passed in null AcademyAdviceInfo.") );
-		return FALSE;
+		return false;
 	}
 
 	//It's possible to play a perfect game and not need any advice.

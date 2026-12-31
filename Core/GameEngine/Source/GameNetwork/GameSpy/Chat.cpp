@@ -247,12 +247,12 @@ void GameSpyInfo::addChat( PlayerInfo p, UnicodeString msg, Bool isPublic, Bool 
 		{
 			const WideChar *buff = msg.str();
 			Int length =  msg.getLength();
-			Bool hasUnicode = FALSE;
+			Bool hasUnicode = false;
 			for(Int i = 0; i < length; ++i)
 			{
 				if(buff[i] >= 256)
 				{
-					hasUnicode = TRUE;
+					hasUnicode = true;
 					break;
 				}
 			}

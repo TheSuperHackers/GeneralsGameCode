@@ -77,7 +77,7 @@
 
 WaterTracksRenderSystem *TheWaterTracksRenderSystem=nullptr;	///< singleton for track drawing system.
 
-static Bool pauseWaves=FALSE;
+static Bool pauseWaves=false;
 
 enum waveType CPP_11(: Int)
 {
@@ -1123,7 +1123,7 @@ void TestWaterUpdate()
 	static Int loadTracksReset=1;
 	static Int changeTypeReset=1;
 
-	pauseWaves=FALSE;
+	pauseWaves=false;
 
 	if (doInit)
 	{
@@ -1338,7 +1338,7 @@ void TestWaterUpdate()
 //			OutputDebugString (buffer);
 			}
 
-			pauseWaves=TRUE;
+			pauseWaves=true;
 		}
 	}
 }

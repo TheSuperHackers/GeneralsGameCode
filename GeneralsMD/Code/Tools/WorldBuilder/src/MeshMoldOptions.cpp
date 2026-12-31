@@ -84,7 +84,7 @@ BOOL MeshMoldOptions::OnInitDialog()
 		Int					i;
 
 		FilenameList filenameList;
-		TheFileSystem->getFileListInDirectory(".\\data\\Editor\\Molds\\", "*.w3d", filenameList, FALSE);
+		TheFileSystem->getFileListInDirectory(".\\data\\Editor\\Molds\\", "*.w3d", filenameList, false);
 
 		if (filenameList.size() > 0) {
 			HTREEITEM child = nullptr;

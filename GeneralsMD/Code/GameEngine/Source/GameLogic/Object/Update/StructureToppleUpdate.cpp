@@ -191,7 +191,7 @@ void StructureToppleUpdate::onDie( const DamageInfo *damageInfo )
 		ai->markAsDead();
 
 	// Deselect the object for all players.
-	TheGameLogic->deselectObject(getObject(), PLAYERMASK_ALL, TRUE);
+	TheGameLogic->deselectObject(getObject(), PLAYERMASK_ALL, true);
 
 	beginStructureTopple(damageInfo);
 }

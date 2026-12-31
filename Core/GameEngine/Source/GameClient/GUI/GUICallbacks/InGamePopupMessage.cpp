@@ -78,7 +78,7 @@ static GameWindow *staticTextMessage = nullptr;
 static GameWindow *buttonOk = nullptr;
 
 
-static Bool pause = FALSE;
+static Bool pause = false;
 //-----------------------------------------------------------------------------
 // PUBLIC FUNCTIONS ///////////////////////////////////////////////////////////
 //-----------------------------------------------------------------------------
@@ -130,7 +130,7 @@ void InGamePopupMessageInit( WindowLayout *layout, void *userData )
 
 	TheWindowManager->winSetFocus( parent );
 
-	parent->winHide(FALSE);
+	parent->winHide(false);
 	parent->winBringToTop();
 }
 
@@ -215,7 +215,7 @@ WindowMsgHandledType InGamePopupMessageSystem( GameWindow *window, UnsignedInt m
 
 			// if we're givin the opportunity to take the keyboard focus we must say we want it
 			if( mData1 == TRUE )
-				*(Bool *)mData2 = TRUE;
+				*(Bool *)mData2 = true;
 
 			break;
 

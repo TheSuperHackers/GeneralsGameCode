@@ -141,12 +141,12 @@ void TexturePage::extendToRowIfOpen( char *src,
 		// see if this pixel is "open", again we prefer to check the
 		// alpha channel if present, otherwise we say black is "open"
 		//
-		Bool otherOpen = FALSE;
+		Bool otherOpen = false;
 		if( buffBPP == 4 )
 		{
 
 			if( otherAlpha == 0 )
-				otherOpen = TRUE;
+				otherOpen = true;
 
 		}
 		else
@@ -155,12 +155,12 @@ void TexturePage::extendToRowIfOpen( char *src,
 			if( otherColor[ 0 ] == 0 &&
 					otherColor[ 1 ] == 0 &&
 					otherColor[ 2 ] == 0 )
-				otherOpen = TRUE;
+				otherOpen = true;
 
 		}
 
 		// copy pixel data from 'src' to 'row' if 'row' is "open"
-		if( otherOpen == TRUE )
+		if( otherOpen == true )
 		{
 			char alpha;
 			char color[ 3 ];
@@ -266,7 +266,7 @@ void TexturePage::extendImageEdges( Byte *destBuffer,
 				  ((destHeight - 1 - (image->m_pagePos.lo.y + y)) * destWidth * destBPP ) +
 				  (image->m_pagePos.lo.x * destBPP);
 
-		prevPixel = FALSE;
+		prevPixel = false;
 		for( x = 0; x < imageWidth; x++ )
 		{
 
@@ -294,12 +294,12 @@ void TexturePage::extendImageEdges( Byte *destBuffer,
 			// we will use just the mask comparison, if not we will compare the
 			// colors with black (0,0,0) being an "empty" pixel
 			//
-			currPixel = FALSE;
+			currPixel = false;
 			if( destBPP == 4 )
 			{
 
 				if( alpha != 0 )
-					currPixel = TRUE;
+					currPixel = true;
 
 			}
 			else
@@ -308,7 +308,7 @@ void TexturePage::extendImageEdges( Byte *destBuffer,
 				if( color[ 0 ] != 0 &&
 						color[ 1 ] != 0 &&
 						color[ 2 ] != 0 )
-					currPixel = TRUE;
+					currPixel = true;
 
 			}
 
@@ -318,7 +318,7 @@ void TexturePage::extendImageEdges( Byte *destBuffer,
 			// the top and bottom edges because they are attempted to be
 			// extended into when we detect an edge change moving across x
 			//
-			if( currPixel == TRUE && x == imageWidth - 1 &&
+			if( currPixel == true && x == imageWidth - 1 &&
 					BitIsSet( image->m_fitBits, ImageInfo::FIT_XBORDER_RIGHT ) )
 			{
 
@@ -351,7 +351,7 @@ void TexturePage::extendImageEdges( Byte *destBuffer,
 			// if we have a pixel here, attempt to extend it to the above
 			// or below row if that spot is empty
 			//
-			if( currPixel == TRUE )
+			if( currPixel == true )
 				extendToRowIfOpen( ptr, destWidth, destBPP, extendAlpha,
 													 imageHeight, image->m_fitBits, x, y );
 
@@ -359,7 +359,7 @@ void TexturePage::extendImageEdges( Byte *destBuffer,
 			// if we've crossed from empty<->filled either extend that pixel
 			// left or right
 			//
-			if( prevPixel == FALSE && currPixel == TRUE )
+			if( prevPixel == false && currPixel == true )
 			{
 
 				//
@@ -380,7 +380,7 @@ void TexturePage::extendImageEdges( Byte *destBuffer,
 				}
 
 			}
-			else if( prevPixel == TRUE && currPixel == FALSE )
+			else if( prevPixel == true && currPixel == false )
 			{
 
 				//
@@ -424,7 +424,7 @@ void TexturePage::extendImageEdges( Byte *destBuffer,
 			// source location is in the 4 corners of the image ... if so we will
 			// extend that pixel DIAGONALLY out to make a complete extended rectangle
 			//
-			if( currPixel == TRUE )
+			if( currPixel == true )
 			{
 				char *dst = nullptr;
 
@@ -515,18 +515,18 @@ Bool TexturePage::addImageData( Byte *destBuffer,
 
 	// sanity
 	if( destBuffer == nullptr || image == nullptr )
-		return FALSE;
+		return false;
 
 	// load the real image data for the source
 	Targa source;
-	if( source.Load( image->m_path, TGAF_IMAGE, FALSE ) != 0 )
+	if( source.Load( image->m_path, TGAF_IMAGE, false ) != 0 )
 	{
 		char buffer[ _MAX_PATH + 32 ];
 
 		sprintf( buffer, "Error loading source file '%s'\n", image->m_path );
 		DEBUG_CRASH( (buffer) );
 		MessageBox( nullptr, buffer, "Cannot Load Source File", MB_OK | MB_ICONERROR );
-		return FALSE;
+		return false;
 
 	}
 
@@ -546,7 +546,7 @@ Bool TexturePage::addImageData( Byte *destBuffer,
 	Int count;
 	Int x, y;
 
-	if( BitIsSet( image->m_status, ImageInfo::ROTATED90C ) == FALSE )
+	if( BitIsSet( image->m_status, ImageInfo::ROTATED90C ) == false )
 	{
 
 		//
@@ -676,9 +676,9 @@ Bool TexturePage::addImageData( Byte *destBuffer,
 											destHeight,
 											destBPP,
 											image,
-											FALSE );
+											false );
 
-	return TRUE;  // all done
+	return true;  // all done
 
 }
 
@@ -713,7 +713,7 @@ Bool TexturePage::lineUsed( Int sx, Int sy, Int ex, Int ey )
 
 	}
 
-	return FALSE;  // it's open!
+	return false;  // it's open!
 
 }
 
@@ -897,7 +897,7 @@ Bool TexturePage::addImage( ImageInfo *image )
 	{
 
 		DEBUG_ASSERTCRASH( image, ("TexturePage::addImage: null image!") );
-		return TRUE;  // say it was added
+		return true;  // say it was added
 
 	}
 
@@ -913,13 +913,13 @@ Bool TexturePage::addImage( ImageInfo *image )
 	// normally, and once with the image rotated 90 degrees clockwise
 	//
 	Int triesLeft = 2;
-	Bool tryRotate = FALSE;
+	Bool tryRotate = false;
 	while( triesLeft )
 	{
 
 		// try the rotated image the second time around
 		if( triesLeft == 1 )
-			tryRotate = TRUE;
+			tryRotate = true;
 
 		// we've now 'used up' a try
 		triesLeft--;
@@ -959,7 +959,7 @@ Bool TexturePage::addImage( ImageInfo *image )
 				// a rotated image this time we have to swap the coords
 				// around a little bit
 				//
-				if( tryRotate == FALSE )
+				if( tryRotate == false )
 				{
 
 					// normal, non-rotated image
@@ -1123,7 +1123,7 @@ Bool TexturePage::addImage( ImageInfo *image )
 				// need to swap the size dimension in the image structure
 				// when copying the image data
 				//
-				if( tryRotate == TRUE )
+				if( tryRotate == true )
 					BitSet( image->m_status, ImageInfo::ROTATED90C );
 
 				//
@@ -1153,7 +1153,7 @@ Bool TexturePage::addImage( ImageInfo *image )
 					m_imageList->m_prevPageImage = image;
 				m_imageList = image;
 
-				return TRUE;  // success
+				return true;  // success
 
 			}
 
@@ -1162,7 +1162,7 @@ Bool TexturePage::addImage( ImageInfo *image )
 	}
 
 	// no space
-	return FALSE;
+	return false;
 
 }
 
@@ -1175,7 +1175,7 @@ Bool TexturePage::generateTexture()
 
 	// sanity
 	if( m_imageList == nullptr )
-		return FALSE;
+		return false;
 
 	// sanity
 	DEBUG_ASSERTCRASH( m_packedImage == nullptr, ("The packed image list must be null before generating texture") );
@@ -1190,7 +1190,7 @@ Bool TexturePage::generateTexture()
 		sprintf( buffer, "Unable to allocate new targa to generate texture\n" );
 		DEBUG_ASSERTCRASH( m_targa, (buffer) );
 		MessageBox( nullptr, buffer, "Internal Error", MB_OK | MB_ICONERROR );
-		return FALSE;
+		return false;
 
 	}
 
@@ -1221,7 +1221,7 @@ Bool TexturePage::generateTexture()
 		MessageBox( nullptr, buffer, "Internal Error", MB_OK | MB_ICONERROR );
 		BitSet( m_status, PAGE_ERROR );
 		BitSet( m_status, CANT_ALLOCATE_PACKED_IMAGE );
-		return FALSE;
+		return false;
 
 	}
 
@@ -1240,12 +1240,12 @@ Bool TexturePage::generateTexture()
 	{
 
 		if( addImageData( m_packedImage, m_size.x, m_size.y,
-											bpp, image ) == FALSE )
+											bpp, image ) == false )
 		{
 
 			BitSet( m_status, PAGE_ERROR );
 			BitSet( m_status, CANT_ADD_IMAGE_DATA );
-			return FALSE;
+			return false;
 
 		}
 
@@ -1254,7 +1254,7 @@ Bool TexturePage::generateTexture()
 	// set this data into the targa structure
 	m_targa->SetImage( m_packedImage, bufferSize );
 
-	return TRUE;  // success
+	return true;  // success
 
 }
 
@@ -1272,7 +1272,7 @@ Bool TexturePage::writeFile( char *baseFilename )
 
 		BitSet( m_status, PAGE_ERROR );
 		BitSet( m_status, NO_TEXTURE_DATA );
-		return FALSE;
+		return false;
 
 	}
 
@@ -1282,11 +1282,11 @@ Bool TexturePage::writeFile( char *baseFilename )
 					 baseFilename, getID() );
 
 	// write the file
-	Bool error = FALSE;
+	Bool error = false;
 	long flags = TGAF_IMAGE;
-	if( TheImagePacker->getCompressTextures() == TRUE )
+	if( TheImagePacker->getCompressTextures() == true )
 		BitSet( flags, TGAF_COMPRESS );
-	error = m_targa->Save( filePath, flags , FALSE );
+	error = m_targa->Save( filePath, flags , false );
 
 	if( error != 0 )
 	{

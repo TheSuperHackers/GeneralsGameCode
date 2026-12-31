@@ -160,7 +160,7 @@ static const BlockParse theTypeTable[] =
 Bool INI::isValidINIFilename( const char *filename )
 {
 	if( filename == nullptr )
-		return FALSE;
+		return false;
 
 	return endsWithNoCase(filename, ".ini");
 }
@@ -181,7 +181,7 @@ INI::INI()
 	m_loadType					= INI_LOAD_INVALID;
 	m_lineNum						= 0;
 	m_buffer[0]					= 0;
-	m_endOfFile					= FALSE;
+	m_endOfFile					= false;
 #ifdef DEBUG_CRASHING
 	m_curBlockStart[0]	= 0;
 #endif
@@ -327,7 +327,7 @@ void INI::unPrepFile()
 	m_filename = "None";
 	m_loadType = INI_LOAD_INVALID;
 	m_lineNum = 0;
-	m_endOfFile = FALSE;
+	m_endOfFile = false;
 	s_xfer = nullptr;
 }
 
@@ -385,8 +385,8 @@ UnsignedInt INI::load( AsciiString filename, INILoadType loadType, Xfer *pXfer )
 	{
 
 		// read all lines in the file
-		DEBUG_ASSERTCRASH( m_endOfFile == FALSE, ("INI::load, EOF at the beginning!") );
-		while( m_endOfFile == FALSE )
+		DEBUG_ASSERTCRASH( m_endOfFile == false, ("INI::load, EOF at the beginning!") );
+		while( m_endOfFile == false )
 		{
 			// read this line
 			readLine();
@@ -668,9 +668,9 @@ void INI::parseBitInInt32( INI *ini, void *instance, void *store, const void* us
 {
 	// translate string yes/no into TRUE/FALSE
 	if( stricmp( token, "yes" ) == 0 )
-		return TRUE;
+		return true;
 	else if( stricmp( token, "no" ) == 0 )
-		return FALSE;
+		return false;
 	else
 	{
 		DEBUG_CRASH(("invalid boolean token %s -- expected Yes or No",token));
@@ -761,14 +761,14 @@ AsciiString INI::getNextQuotedAsciiString()
 		}
 		else
 		{	int strLen=0;
-			Bool done=FALSE;
+			Bool done=false;
 			if ((strLen=strlen(token)) > 1)
 			{
 				strlcpy(buff, &token[1], ARRAY_SIZE(buff));	//skip the starting quote
 				//Check for end of quoted string.  Checking here fixes cases where quoted string on same line with other data.
 				if (buff[strLen-2]=='"')	//skip ending quote if present
 				{	buff[strLen-2]='\0';
-					done=TRUE;
+					done=true;
 				}
 			}
 
@@ -1505,7 +1505,7 @@ void INI::initFromINIMultiProc( void *what, BuildMultiIniFieldProc proc )
 //-------------------------------------------------------------------------------------------------
 void INI::initFromINIMulti( void *what, const MultiIniFieldParse& parseTableList )
 {
-	Bool done = FALSE;
+	Bool done = false;
 
 	if( what == nullptr )
 	{
@@ -1527,7 +1527,7 @@ void INI::initFromINIMulti( void *what, const MultiIniFieldParse& parseTableList
 
 			if( stricmp( field, getEndToken() ) == 0 )
 			{
-				done = TRUE;
+				done = true;
 			}
 			else
 			{
@@ -1572,10 +1572,10 @@ void INI::initFromINIMulti( void *what, const MultiIniFieldParse& parseTableList
 		}
 
 		// sanity check for reaching end of file with no closing end token
-		if( done == FALSE && INI::isEOF() == TRUE )
+		if( done == false && INI::isEOF() == true )
 		{
 
-			done = TRUE;
+			done = true;
 			DEBUG_CRASH( ("Error parsing block '%s', in INI file '%s'.  Missing '%s' token",
 												 m_curBlockStart, getFilename().str(), getEndToken()) );
 			throw INI_MISSING_END_TOKEN;

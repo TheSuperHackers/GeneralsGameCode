@@ -152,7 +152,7 @@ WindowMsgHandledType GadgetComboBoxInput( GameWindow *window, UnsignedInt msg,
 				ICoord2D newSize;
 				Int listX =0;
 				Int multiplier;
-				comboData->dontHide = FALSE;
+				comboData->dontHide = false;
 				AudioEventRTS buttonClick("GUIClick");
 
 				if( TheAudio )
@@ -167,7 +167,7 @@ WindowMsgHandledType GadgetComboBoxInput( GameWindow *window, UnsignedInt msg,
 					// If the Listbox isn't showing, Show it.
 					if(listBox->winIsHidden())
 					{
-						listBox->winHide(FALSE);
+						listBox->winHide(false);
 						window->winGetSize(&winSize.x, &winSize.y);
 						WinInstanceData *listInstData = listBox->winGetInstanceData();
 						ListboxData *listData = (ListboxData *)listBox->winGetUserData();
@@ -180,22 +180,22 @@ WindowMsgHandledType GadgetComboBoxInput( GameWindow *window, UnsignedInt msg,
 							listX = winSize.x;// + 16;
 
 							if(listData->upButton)
-								listData->upButton->winHide(TRUE);
+								listData->upButton->winHide(true);
 							if(listData->downButton)
-								listData->downButton->winHide(TRUE);
+								listData->downButton->winHide(true);
 							if(listData->slider)
-								listData->slider->winHide(TRUE);
+								listData->slider->winHide(true);
 						}
 						else
 						{
 							multiplier = comboData->maxDisplay;
 							listX = winSize.x;
 							if(listData->upButton)
-								listData->upButton->winHide(FALSE);
+								listData->upButton->winHide(false);
 							if(listData->downButton)
-								listData->downButton->winHide(FALSE);
+								listData->downButton->winHide(false);
 							if(listData->slider)
-								listData->slider->winHide(FALSE);
+								listData->slider->winHide(false);
 
 						}
 
@@ -300,7 +300,7 @@ void HideListBox(GameWindow * window)
 
 	if(!listBox->winIsHidden())
 	{
-		listBox->winHide(TRUE);
+		listBox->winHide(true);
 		GameWindow *editBox = GadgetComboBoxGetEditBox(window);
 		editBox->winGetSize(&winSize.x, &winSize.y);
 		window->winGetSize(&newSize.x, &newSize.y);
@@ -381,7 +381,7 @@ WindowMsgHandledType GadgetComboBoxSystem( GameWindow *window, UnsignedInt msg,
 			if(listBox)
 			{
 				if( !listBox->winIsHidden() && mData2 == TRUE )
-					comboData->dontHide = TRUE;
+					comboData->dontHide = true;
 
 				GadgetListBoxSetSelected(listBox, (Int)mData1);
 			}
@@ -427,9 +427,9 @@ WindowMsgHandledType GadgetComboBoxSystem( GameWindow *window, UnsignedInt msg,
 		{
 				if((GameWindow *) mData1 == comboData->listBox)
 				{
-					if( comboData->dontHide == TRUE )
+					if( comboData->dontHide == true )
 					{
-						comboData->dontHide = FALSE;
+						comboData->dontHide = false;
 					}
 					else
 						HideListBox(window);
@@ -526,11 +526,11 @@ WindowMsgHandledType GadgetComboBoxSystem( GameWindow *window, UnsignedInt msg,
 					multiplier = comboData->entryCount;
 					listX = winSize.x + 16;
 					if(listData->upButton)
-						listData->upButton->winHide(TRUE);
+						listData->upButton->winHide(true);
 					if(listData->downButton)
-						listData->downButton->winHide(TRUE);
+						listData->downButton->winHide(true);
 					if(listData->slider)
-						listData->slider->winHide(TRUE);
+						listData->slider->winHide(true);
 				}
 				else
 				{
@@ -538,11 +538,11 @@ WindowMsgHandledType GadgetComboBoxSystem( GameWindow *window, UnsignedInt msg,
 					multiplier = comboData->maxDisplay;
 					listX = winSize.x;
 					if(listData->upButton)
-						listData->upButton->winHide(FALSE);
+						listData->upButton->winHide(false);
 					if(listData->downButton)
-						listData->downButton->winHide(FALSE);
+						listData->downButton->winHide(false);
 					if(listData->slider)
-						listData->slider->winHide(FALSE);
+						listData->slider->winHide(false);
 				}
 				newSize.y = ((TheWindowManager->winFontHeight( listInstData->getFont() ) ) * multiplier) + multiplier * 2 + 4;
 				listBox->winSetPosition(0, editBoxSize.y);
@@ -620,12 +620,12 @@ WindowMsgHandledType GadgetComboBoxSystem( GameWindow *window, UnsignedInt msg,
 																					mData1,
 																					window->winGetWindowId() );
 
-			Bool wantsFocus = FALSE;
+			Bool wantsFocus = false;
 			GameWindow *editBox = GadgetComboBoxGetEditBox(window);
 			// we need to tell the text entry box to take the focus.
 			TheWindowManager->winSendSystemMsg( editBox, GWM_INPUT_FOCUS, mData1, (WindowMsgData)&wantsFocus );
 
-			*(Bool*)mData2 = TRUE;
+			*(Bool*)mData2 = true;
 			break;
 
 		}
@@ -641,7 +641,7 @@ WindowMsgHandledType GadgetComboBoxSystem( GameWindow *window, UnsignedInt msg,
 				ICoord2D newSize;
 				Int listX =0;
 				Int multiplier;
-				comboData->dontHide = FALSE;
+				comboData->dontHide = false;
 				GameWindow *listBox = GadgetComboBoxGetListBox(window);
 				if (listBox)
 				{
@@ -649,7 +649,7 @@ WindowMsgHandledType GadgetComboBoxSystem( GameWindow *window, UnsignedInt msg,
 					// If the Listbox isn't showing, Show it.
 					if(listBox->winIsHidden())
 					{
-						listBox->winHide(FALSE);
+						listBox->winHide(false);
 						window->winGetSize(&winSize.x, &winSize.y);
 						WinInstanceData *listInstData = listBox->winGetInstanceData();
 						ListboxData *listData = (ListboxData *)listBox->winGetUserData();
@@ -662,22 +662,22 @@ WindowMsgHandledType GadgetComboBoxSystem( GameWindow *window, UnsignedInt msg,
 							listX = winSize.x;// + 16;
 
 							if(listData->upButton)
-								listData->upButton->winHide(TRUE);
+								listData->upButton->winHide(true);
 							if(listData->downButton)
-								listData->downButton->winHide(TRUE);
+								listData->downButton->winHide(true);
 							if(listData->slider)
-								listData->slider->winHide(TRUE);
+								listData->slider->winHide(true);
 						}
 						else
 						{
 							multiplier = comboData->maxDisplay;
 							listX = winSize.x;
 							if(listData->upButton)
-								listData->upButton->winHide(FALSE);
+								listData->upButton->winHide(false);
 							if(listData->downButton)
-								listData->downButton->winHide(FALSE);
+								listData->downButton->winHide(false);
 							if(listData->slider)
-								listData->slider->winHide(FALSE);
+								listData->slider->winHide(false);
 
 						}
 
@@ -900,7 +900,7 @@ UnicodeString GadgetComboBoxGetText( GameWindow *comboBox )
 		return UnicodeString::TheEmptyString;
 
 	// verify that this is a combo box
-	if( BitIsSet( comboBox->winGetStyle(), GWS_COMBO_BOX ) == FALSE )
+	if( BitIsSet( comboBox->winGetStyle(), GWS_COMBO_BOX ) == false )
 		return UnicodeString::TheEmptyString;
 
 	return GadgetTextEntryGetText( GadgetComboBoxGetEditBox(comboBox) );

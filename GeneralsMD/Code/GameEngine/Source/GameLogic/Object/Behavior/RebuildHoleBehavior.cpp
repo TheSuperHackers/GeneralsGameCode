@@ -134,7 +134,7 @@ void RebuildHoleBehavior::newWorkerRespawnProcess( Object *existingWorker )
 	// "here again" (able to be selected, targeted by the AI etc) because it's the
 	// "focus" of this small area again
 	//
-	getObject()->maskObject( FALSE );
+	getObject()->maskObject( false );
 
 }
 
@@ -255,7 +255,7 @@ UpdateSleepTime RebuildHoleBehavior::update()
 																						hole->getPosition(),
 																						hole->getOrientation(),
 																						hole->getControllingPlayer(),
-																						TRUE );
+																						true );
 					else
 						ai->aiResumeConstruction( reconstructing, CMD_FROM_AI );
 
@@ -286,7 +286,7 @@ UpdateSleepTime RebuildHoleBehavior::update()
 					// cause the focus in this area (while reconstruction is happening) is the
 					// actual reconstructing building
 					//
-					hole->maskObject( TRUE );
+					hole->maskObject( true );
 
 					transferBombs( reconstructing );
 

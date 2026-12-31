@@ -104,7 +104,7 @@ ParticleInfo::ParticleInfo()
 	m_vel.zero();
 
 	m_lifetime = 0;
-	m_particleUpTowardsEmitter = FALSE;
+	m_particleUpTowardsEmitter = false;
 
 }
 
@@ -308,7 +308,7 @@ Particle::Particle( ParticleSystem *system, const ParticleInfo *info )
 {
 	m_system = system;
 
-	m_isCulled = FALSE;
+	m_isCulled = false;
 	m_accel.x = 0.0f;
 	m_accel.y = 0.0f;
 	m_accel.z = 0.0f;
@@ -385,7 +385,7 @@ Particle::Particle( ParticleSystem *system, const ParticleInfo *info )
 
 	m_colorScale = info->m_colorScale;
 
-	m_inSystemList = m_inOverallList = FALSE;
+	m_inSystemList = m_inOverallList = false;
 	m_systemPrev = m_systemNext = m_overallPrev = m_overallNext = nullptr;
 
 	m_xferSystemUnderControl = false;
@@ -882,8 +882,8 @@ ParticleSystemInfo::ParticleSystemInfo()
 
 	m_driftVelocity.zero();
 	m_gravity = 0.0f;
-	m_isEmissionVolumeHollow = FALSE;
-	m_isOneShot = FALSE;
+	m_isEmissionVolumeHollow = false;
+	m_isOneShot = false;
 	m_slavePosOffset.zero();
 	m_systemLifetime = 0;
 
@@ -1912,10 +1912,10 @@ Particle *ParticleSystem::createParticle( const ParticleInfo *info,
 	// loading and creating particle systems from the save games) we need to check a few
 	// restrictions before this particle can really be created
 	//
-	if( forceCreate == FALSE )
+	if( forceCreate == false )
 	{
 
-		if (TheGlobalData->m_useFX == FALSE)
+		if (TheGlobalData->m_useFX == false)
 			return nullptr;
 
 		//
@@ -2087,7 +2087,7 @@ const ParticleInfo *ParticleSystem::generateParticleInfo( Int particleNum, Int p
 // ------------------------------------------------------------------------------------------------
 Bool ParticleSystem::update( Int localPlayerIndex  )
 {
-	if (TheGlobalData->m_useFX == FALSE)
+	if (TheGlobalData->m_useFX == false)
 		return false;
 
 	// do initial delay ... note, this currently delays the lifetime
@@ -2150,7 +2150,7 @@ Bool ParticleSystem::update( Int localPlayerIndex  )
 							if (m_attachedSystemName.isEmpty() == false)
 							{
 								const ParticleSystemTemplate *tmp = TheParticleSystemManager->findTemplate( m_attachedSystemName );
-								ParticleSystem *sys = TheParticleSystemManager->createParticleSystem( tmp, TRUE );
+								ParticleSystem *sys = TheParticleSystemManager->createParticleSystem( tmp, true );
 								if (sys)
 								{
 									sys->setControlParticle( p );
@@ -2392,7 +2392,7 @@ ParticleSystem::VisibilityState ParticleSystem::updateVisibility( Int localPlaye
 // ------------------------------------------------------------------------------------------------
 void ParticleSystem::draw(Real timeScale)
 {
-	if (TheGlobalData->m_useFX == FALSE)
+	if (TheGlobalData->m_useFX == false)
 		return;
 
 	if (m_delayLeft != 0)
@@ -2565,7 +2565,7 @@ void ParticleSystem::addParticle( Particle *particleToAdd )
 
 	m_systemParticlesTail = particleToAdd;
 	particleToAdd->m_systemNext = nullptr;
-	particleToAdd->m_inSystemList = TRUE;
+	particleToAdd->m_inSystemList = true;
 
 	++m_particleCount;
 
@@ -2594,7 +2594,7 @@ void ParticleSystem::removeParticle( Particle *particleToRemove )
 		m_systemParticlesTail = particleToRemove->m_systemPrev;
 
 	particleToRemove->m_systemNext = particleToRemove->m_systemPrev = nullptr;
-	particleToRemove->m_inSystemList = FALSE;
+	particleToRemove->m_inSystemList = false;
 	--m_particleCount;
 }
 
@@ -2828,7 +2828,7 @@ void ParticleSystem::xfer( Xfer *xfer )
 		{
 
 			// create a new particle
-			particle = createParticle( info, priority, TRUE );
+			particle = createParticle( info, priority, true );
 
 			// sanity
 			DEBUG_ASSERTCRASH( particle, ("ParticleSystem::xfer - Unable to create particle for loading") );
@@ -2868,7 +2868,7 @@ void ParticleSystem::loadPostProcess()
 		m_slaveSystem = TheParticleSystemManager->findParticleSystem( m_slaveSystemID );
 
 		// sanity
-		if( m_slaveSystem == nullptr || m_slaveSystem->isDestroyed() == TRUE )
+		if( m_slaveSystem == nullptr || m_slaveSystem->isDestroyed() == true )
 		{
 
 			DEBUG_CRASH(( "ParticleSystem::loadPostProcess - m_slaveSystem is null or destroyed" ));
@@ -2895,7 +2895,7 @@ void ParticleSystem::loadPostProcess()
 		m_masterSystem = TheParticleSystemManager->findParticleSystem( m_masterSystemID );
 
 		// sanity
-		if( m_masterSystem == nullptr || m_masterSystem->isDestroyed() == TRUE )
+		if( m_masterSystem == nullptr || m_masterSystem->isDestroyed() == true )
 		{
 
 			DEBUG_CRASH(( "ParticleSystem::loadPostProcess - m_masterSystem is null or destroyed" ));
@@ -3523,7 +3523,7 @@ void ParticleSystemManager::addParticle( Particle *particleToAdd, ParticlePriori
 
 	m_allParticlesTail[ priority ] = particleToAdd;
 	particleToAdd->m_overallNext = nullptr;
-	particleToAdd->m_inOverallList = TRUE;
+	particleToAdd->m_inOverallList = true;
 
 	++m_particleCount;
 
@@ -3554,7 +3554,7 @@ void ParticleSystemManager::removeParticle( Particle *particleToRemove)
 		m_allParticlesTail[ priority ] = particleToRemove->m_overallPrev;
 
 	particleToRemove->m_overallNext = particleToRemove->m_overallPrev = nullptr;
-	particleToRemove->m_inOverallList = FALSE;
+	particleToRemove->m_inOverallList = false;
 	--m_particleCount;
 
 
@@ -3672,7 +3672,7 @@ void ParticleSystemManager::xfer( Xfer *xfer )
 			system = *it;
 
 			// ignore destroyed systems and non-saveable systems
-			if( system->isDestroyed() == TRUE || system->isSaveable() == FALSE )	{
+			if( system->isDestroyed() == true || system->isSaveable() == false )	{
 				AsciiString mtString;
 				xfer->xferAsciiString(&mtString); // write null string as key for destroyed system.
 				continue;
@@ -3721,7 +3721,7 @@ void ParticleSystemManager::xfer( Xfer *xfer )
 			// Particle systems originally were assigned an incrementing system ID in the constructor that did not
 			// always match the ID that was xfer'd. When using findParticleSystem this would cause master/slave lookups to fail.
 			// Defer registering particle systems to ParticleSystemManager until the system ID is properly restored.
-			system = newInstance(ParticleSystem)( systemTemplate, INVALID_PARTICLE_SYSTEM_ID, FALSE );
+			system = newInstance(ParticleSystem)( systemTemplate, INVALID_PARTICLE_SYSTEM_ID, false );
 
 			// read system data
 			xfer->xferSnapshot( system );

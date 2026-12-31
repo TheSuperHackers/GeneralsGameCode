@@ -158,7 +158,7 @@ void StructureCollapseUpdate::onDie( const DamageInfo *damageInfo )
 		ai->markAsDead();
 
 	// deselect this object for all players.
-	TheGameLogic->deselectObject(getObject(), PLAYERMASK_ALL, TRUE);
+	TheGameLogic->deselectObject(getObject(), PLAYERMASK_ALL, true);
 
 	beginStructureCollapse(damageInfo);
 }

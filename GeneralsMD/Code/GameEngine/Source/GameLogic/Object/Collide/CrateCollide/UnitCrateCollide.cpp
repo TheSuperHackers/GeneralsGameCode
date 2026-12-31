@@ -60,7 +60,7 @@ Bool UnitCrateCollide::executeCrateBehavior( Object *other )
 
 	if( unitType == nullptr )
 	{
-		return FALSE;
+		return false;
 	}
 
 	for( UnsignedInt unitIndex = 0; unitIndex < unitCount; unitIndex++ )
@@ -88,7 +88,7 @@ Bool UnitCrateCollide::executeCrateBehavior( Object *other )
 	soundToPlay.setObjectID( other->getID() );
 	TheAudio->addAudioEvent(&soundToPlay);
 
-	return TRUE;
+	return true;
 }
 
 // ------------------------------------------------------------------------------------------------

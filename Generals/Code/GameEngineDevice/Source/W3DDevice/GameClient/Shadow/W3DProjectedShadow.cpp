@@ -222,7 +222,7 @@ W3DProjectedShadowManager::~W3DProjectedShadowManager()
 
 	ReleaseResources();
 	m_dynamicRenderTarget = nullptr;
-	m_renderTargetHasAlpha = FALSE;
+	m_renderTargetHasAlpha = false;
 	delete m_shadowContext;
 	REF_PTR_RELEASE(m_shadowCamera);
 	delete m_W3DShadowTextureManager;
@@ -250,7 +250,7 @@ Bool W3DProjectedShadowManager::init()
 	m_shadowContext= NEW SpecialRenderInfoClass(*m_shadowCamera,SpecialRenderInfoClass::RENDER_SHADOW);
 	m_shadowContext->light_environment = &m_shadowLightEnv;
 
-	return TRUE;
+	return true;
 }
 
 
@@ -263,10 +263,10 @@ Bool W3DProjectedShadowManager::ReAcquireResources()
 
 	DEBUG_ASSERTCRASH(m_dynamicRenderTarget == nullptr, ("Acquire of existing shadow render target"));
 
-	m_renderTargetHasAlpha=TRUE;
+	m_renderTargetHasAlpha=true;
 	if ((m_dynamicRenderTarget=DX8Wrapper::Create_Render_Target (DEFAULT_RENDER_TARGET_WIDTH, DEFAULT_RENDER_TARGET_HEIGHT, WW3D_FORMAT_A8R8G8B8)) == nullptr)
 	{
-			m_renderTargetHasAlpha=FALSE;
+			m_renderTargetHasAlpha=false;
 
 			//failed to get a render target with alpha.
 			//try again without.
@@ -286,7 +286,7 @@ Bool W3DProjectedShadowManager::ReAcquireResources()
 		D3DPOOL_DEFAULT,
 		&shadowDecalIndexBufferD3D
 	)))
-		return FALSE;
+		return false;
 
 	if (shadowDecalVertexBufferD3D == nullptr)
 	{
@@ -300,10 +300,10 @@ Bool W3DProjectedShadowManager::ReAcquireResources()
 			D3DPOOL_DEFAULT,
 			&shadowDecalVertexBufferD3D
 		)))
-			return FALSE;
+			return false;
 	}
 
-	return TRUE;
+	return true;
 }
 
 void W3DProjectedShadowManager::ReleaseResources()
@@ -1494,11 +1494,11 @@ Shadow* W3DProjectedShadowManager::addDecal(Shadow::ShadowTypeInfo *shadowInfo)
 {
 	W3DShadowTexture *st=nullptr;
 	ShadowType shadowType=SHADOW_NONE;		/// type of projection
-	Bool	allowWorldAlign=FALSE;	/// wrap shadow around world geometry - else align perpendicular to local z-axis.
+	Bool	allowWorldAlign=false;	/// wrap shadow around world geometry - else align perpendicular to local z-axis.
 	Real	decalSizeX=0.0f;
 	Real	decalSizeY=0.0f;
 
-	Bool	allowSunDirection=FALSE;
+	Bool	allowSunDirection=false;
 	Char texture_name[ARRAY_SIZE(shadowInfo->m_ShadowName)];
 
 	if (!shadowInfo)
@@ -1598,13 +1598,13 @@ Shadow* W3DProjectedShadowManager::addDecal(RenderObjClass *robj, Shadow::Shadow
 {
 	W3DShadowTexture *st=nullptr;
 	ShadowType shadowType=SHADOW_NONE;		/// type of projection
-	Bool	allowWorldAlign=FALSE;	/// wrap shadow around world geometry - else align perpendicular to local z-axis.
+	Bool	allowWorldAlign=false;	/// wrap shadow around world geometry - else align perpendicular to local z-axis.
 	Real	decalSizeX=0.0f;
 	Real	decalSizeY=0.0f;
 	Real	decalOffsetX=0.0f;
 	Real	decalOffsetY=0.0f;
 
-	Bool	allowSunDirection=FALSE;
+	Bool	allowSunDirection=false;
 	Char texture_name[ARRAY_SIZE(shadowInfo->m_ShadowName)];
 
 	if (!robj || !shadowInfo)
@@ -1721,13 +1721,13 @@ W3DProjectedShadow* W3DProjectedShadowManager::addShadow(RenderObjClass *robj, S
 	W3DShadowTexture *st=nullptr;
 	static char	defaultDecalName[]={"shadow.tga"};
 	ShadowType shadowType=SHADOW_NONE;		/// type of projection
-	Bool	allowWorldAlign=FALSE;	/// wrap shadow around world geometry - else align perpendicular to local z-axis.
+	Bool	allowWorldAlign=false;	/// wrap shadow around world geometry - else align perpendicular to local z-axis.
 	Real	decalSizeX=0.0f;
 	Real	decalSizeY=0.0f;
 	Real	decalOffsetX=0.0f;
 	Real	decalOffsetY=0.0f;
 
-	Bool	allowSunDirection=FALSE;
+	Bool	allowSunDirection=false;
 	Char texture_name[ARRAY_SIZE(shadowInfo->m_ShadowName)];
 
 
@@ -1917,7 +1917,7 @@ W3DProjectedShadow* W3DProjectedShadowManager::createDecalShadow(Shadow::ShadowT
 	W3DShadowTexture *st=nullptr;
 	static char	defaultDecalName[]={"shadow.tga"};
 	ShadowType shadowType=SHADOW_DECAL;		/// type of projection
-	Bool	allowWorldAlign=FALSE;	/// wrap shadow around world geometry - else align perpendicular to local z-axis.
+	Bool	allowWorldAlign=false;	/// wrap shadow around world geometry - else align perpendicular to local z-axis.
 	Real	decalSizeX=0.0f;
 	Real	decalSizeY=0.0f;
 	Real	decalOffsetX=0.0f;
@@ -2112,9 +2112,9 @@ W3DProjectedShadow::W3DProjectedShadow()
 	m_shadowProjector=nullptr;
 	m_lastObjPosition.Set(0,0,0);
 	m_type = SHADOW_NONE;		/// type of projection
-	m_allowWorldAlign = FALSE;	/// wrap shadow around world geometry - else align perpendicular to local z-axis.
-	m_isEnabled = TRUE;
-	m_isInvisibleEnabled = FALSE;
+	m_allowWorldAlign = false;	/// wrap shadow around world geometry - else align perpendicular to local z-axis.
+	m_isEnabled = true;
+	m_isInvisibleEnabled = false;
 	for (Int i=0; i<MAX_SHADOW_LIGHTS; i++)
 		m_shadowTexture[i]=nullptr;
 }
@@ -2451,7 +2451,7 @@ Bool	W3DShadowTextureManager::isMissing( const char * name )
 /** Create shadow geometry from a reference W3D RenderObject*/
 int W3DShadowTextureManager::createTexture(RenderObjClass *robj, const char *name)
 {
-	Bool res=FALSE;
+	Bool res=false;
 
 	W3DShadowTexture * newTexture = NEW W3DShadowTexture;
 
@@ -2464,7 +2464,7 @@ int W3DShadowTextureManager::createTexture(RenderObjClass *robj, const char *nam
 
 	res=newTexture->init(robj);
 
-	if (res != TRUE)
+	if (res != true)
 	{
 		// load failed!
 		newTexture->Release_Ref();

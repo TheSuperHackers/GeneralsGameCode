@@ -139,7 +139,7 @@ class	LList
 		LListNode*		lastNode();												///< Returns last node in list
 		LListNode*		getNode( Int index );										///< Returns node in list addressed by the zero-based index passed
 		void					setSortMode( SortMode new_mode );				///< Sets the sorting mode for the Add() operation
-		void					addToEndOfGroup( Bool yes = TRUE );			///< Add node to end or start of group with same priority
+		void					addToEndOfGroup( Bool yes = true );			///< Add node to end or start of group with same priority
 		Bool					isEmpty();												///< Returns whether or not the the list is empty
 		void					clear();													///< Deletes all items in the list. Use with care!!
 		void					merge( LList *list );										///< Move the contents of the specified list in to this list
@@ -157,7 +157,7 @@ inline		Bool					LListNode::inList() { return m_prev != this; };
 inline		Bool					LListNode::isHead() { return ( m_item == (void*)&this->m_item ); };
 inline		Int						LListNode::priority() { return m_pri; };
 inline		void					LListNode::setPriority( Int new_pri ) { m_pri = new_pri; };
-inline		void					LListNode::autoDelete() { m_autoDelete = TRUE; };
+inline		void					LListNode::autoDelete() { m_autoDelete = true; };
 inline		void*					LListNode::item() { return m_item; };
 inline		void					LListNode::setItem( void *item ) { m_item = item; };
 

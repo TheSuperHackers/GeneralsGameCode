@@ -296,13 +296,13 @@ bool CD_Volume_Verification ( int cd_drive, char *volume_label, char *volume_to_
 			}
 
 			if ( _stricmp( volume_to_find, volume_name ) == 0) {
-				return TRUE;
+				return true;
 			}
 
 			if ( !count ) {
 				count++;
 			} else {
-				return FALSE;
+				return false;
 			}
 
 		} else {
@@ -312,7 +312,7 @@ bool CD_Volume_Verification ( int cd_drive, char *volume_label, char *volume_to_
 			** CD changer it may require time to swap the disks so don't return
 			** immediately if the error is ROR_NOT_READY
 			*/
-			return FALSE;
+			return false;
 		}
 	}
 }

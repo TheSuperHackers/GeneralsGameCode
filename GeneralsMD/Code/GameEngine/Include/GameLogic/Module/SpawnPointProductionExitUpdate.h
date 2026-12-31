@@ -74,7 +74,7 @@ public:
 	// virtual destructor prototype provided by memory pool declaration
 
 	// Required funcs to fulfill interface requirements
-	virtual Bool isExitBusy() const override {return FALSE;}	///< Contain style exiters are getting the ability to space out exits, so ask this before reserveDoor as a kind of no-commitment check.
+	virtual Bool isExitBusy() const override {return false;}	///< Contain style exiters are getting the ability to space out exits, so ask this before reserveDoor as a kind of no-commitment check.
 	virtual ExitDoorType reserveDoorForExit( const ThingTemplate* objType, Object *specificObject ) override;
 	virtual void exitObjectViaDoor( Object *newObj, ExitDoorType exitDoor ) override;
 	virtual void unreserveDoorForExit( ExitDoorType exitDoor ) override;

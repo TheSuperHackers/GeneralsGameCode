@@ -72,7 +72,7 @@ public:
 		Get a template by database name. Returns null if not found.
 		Does not resolve the final override.
 	*/
-	const ThingTemplate *findTemplate( const AsciiString& name, Bool check = TRUE ) { return findTemplateInternal( name, check ); }
+	const ThingTemplate *findTemplate( const AsciiString& name, Bool check = true ) { return findTemplateInternal( name, check ); }
 
 	/**
 		Get a template by ID. Returns null if not found.
@@ -119,7 +119,7 @@ private:
 		NOTE: this is protected since it returns a NON-CONST template, and
 		folks outside of the template system itself shouldn't get access...
 	*/
-	ThingTemplate *findTemplateInternal( const AsciiString& name, Bool check = TRUE );
+	ThingTemplate *findTemplateInternal( const AsciiString& name, Bool check = true );
 
 	ThingTemplate					*m_firstTemplate;			///< head of linked list
 	UnsignedShort					m_nextTemplateID;			///< next available ID for templates

@@ -124,7 +124,7 @@ void ControlBar::populateOCLTimer( Object *creatorObject )
 	}
 	else
 	{
-		win->winHide(TRUE);
+		win->winHide(true);
 	}
 
 	// set the text percent and bar of our timer we are displaying

@@ -302,7 +302,7 @@ static void computeTotalHeight( GameWindow *window )
 			Int cellHeight = 0;
 			if(list->listData[i].cell[j].cellType == LISTBOX_TEXT)
 			{
-				if( BitIsSet( window->winGetStatus(), WIN_STATUS_ONE_LINE ) == TRUE )
+				if( BitIsSet( window->winGetStatus(), WIN_STATUS_ONE_LINE ) == true )
 				{
 					cellHeight = TheWindowManager->winFontHeight( instData->getFont() );
 				}
@@ -330,7 +330,7 @@ static void computeTotalHeight( GameWindow *window )
 
 	list->totalHeight = height;
 
-	adjustDisplay( window, 0, TRUE );
+	adjustDisplay( window, 0, true );
 }
 
 // addImageEntry ==============================================================
@@ -493,7 +493,7 @@ static Int addEntry( UnicodeString *string, Int color, Int row, Int column, Game
 	if( !listRow->cell[column].data )
 		listRow->cell[column].data = (void *) TheDisplayStringManager->newDisplayString();
 	displayString = (DisplayString *) listRow->cell[column].data;
-	if ( BitIsSet( window->winGetStatus(), WIN_STATUS_ONE_LINE ) == FALSE )
+	if ( BitIsSet( window->winGetStatus(), WIN_STATUS_ONE_LINE ) == false )
 		displayString->setWordWrap( width );
 	displayString->setText( *string );
 
@@ -520,7 +520,7 @@ static Int addEntry( UnicodeString *string, Int color, Int row, Int column, Game
 			listRow->height = rowHeight;
 			listRow->listHeight = totalHeight + rowsAdded;
 			list->totalHeight += (rowHeight - oldRowHeight) + rowsAdded;
-			adjustDisplay( window, 0, TRUE );
+			adjustDisplay( window, 0, true );
 		}
 	}
 	else
@@ -589,7 +589,7 @@ WindowMsgHandledType GadgetListBoxInput( GameWindow *window, UnsignedInt msg,
 						if( list->selectPos == -1 )
 						{
 							list->selectPos = 0;
-							adjustDisplay( window, 0, TRUE );
+							adjustDisplay( window, 0, true );
 						}
 						else if( list->selectPos < list->endPos - 1 )
 						{
@@ -605,16 +605,16 @@ WindowMsgHandledType GadgetListBoxInput( GameWindow *window, UnsignedInt msg,
 
 								if ( cellTop < displayTop )
 								{
-									adjustDisplay(window, -1, TRUE );
+									adjustDisplay(window, -1, true );
 								}
 								else if ( cellBottom < displayBottom )
 								{
-									adjustDisplay(window, 0, TRUE );
+									adjustDisplay(window, 0, true );
 									break;
 								}
 								else
 								{
-									adjustDisplay(window, 1, TRUE );
+									adjustDisplay(window, 1, true );
 								}
 							}
 
@@ -640,7 +640,7 @@ WindowMsgHandledType GadgetListBoxInput( GameWindow *window, UnsignedInt msg,
 						if( list->selectPos == -1 )
 						{
 							list->selectPos = 0;
-							adjustDisplay( window, 0, TRUE );
+							adjustDisplay( window, 0, true );
 						}
 						else if( list->selectPos > 0 )
 						{
@@ -652,16 +652,16 @@ WindowMsgHandledType GadgetListBoxInput( GameWindow *window, UnsignedInt msg,
 								if( list->listData[list->selectPos].listHeight - list->listData[list->selectPos].height < list->displayPos )
 								{
 									list->displayPos = list->listData[list->selectPos].listHeight +1;
-									adjustDisplay( window, -1, TRUE );
+									adjustDisplay( window, -1, true );
 								}
 								else if( list->listData[list->selectPos].listHeight > list->displayPos  + list->displayHeight)
 								{
 									list->displayPos = list->listData[list->selectPos].listHeight - list->displayHeight;
-									adjustDisplay(window, 1, TRUE);
+									adjustDisplay(window, 1, true);
 								}
 								else
 								{
-									adjustDisplay(window, 0, TRUE);
+									adjustDisplay(window, 0, true);
 									break;
 								}
 							}
@@ -732,8 +732,8 @@ WindowMsgHandledType GadgetListBoxInput( GameWindow *window, UnsignedInt msg,
 										list->selectPos = position;
 										Int prevPos = getListboxTopEntry(list);
 										//list->displayPos = list->listData[position].listHeight - list->displayHeight;
-										adjustDisplay(window, position - prevPos, TRUE);
-										foundIt = TRUE;
+										adjustDisplay(window, position - prevPos, true);
+										foundIt = true;
 										break;
 									}
 								}
@@ -765,7 +765,7 @@ WindowMsgHandledType GadgetListBoxInput( GameWindow *window, UnsignedInt msg,
 				break;
 
 			if (list->listData[list->endPos - 1].listHeight > list->displayHeight + list->displayPos)
-				adjustDisplay( window, 1, TRUE );
+				adjustDisplay( window, 1, true );
 
 			break;
 
@@ -777,7 +777,7 @@ WindowMsgHandledType GadgetListBoxInput( GameWindow *window, UnsignedInt msg,
 			if( list->endPos <= 0)
 			 break;
 
-			adjustDisplay( window, -1, TRUE );
+			adjustDisplay( window, -1, true );
 			break;
 
 		}
@@ -836,7 +836,7 @@ WindowMsgHandledType GadgetListBoxInput( GameWindow *window, UnsignedInt msg,
 																					temp );
 				//break;
 			}
-			if( (i == oldPos) && (list->forceSelect == FALSE) )
+			if( (i == oldPos) && (list->forceSelect == false) )
 			{
 				list->selectPos = -1;
 			}
@@ -1021,7 +1021,7 @@ WindowMsgHandledType GadgetListBoxMultiInput( GameWindow *window, UnsignedInt ms
 //			Int mousex = mData1 & 0xFFFF;
 			Int mousey = mData1 >> 16;
 			Int x, y, i;
-			Bool removed = FALSE;
+			Bool removed = false;
 
 			window->winGetScreenPosition( &x, &y );
 
@@ -1059,14 +1059,14 @@ WindowMsgHandledType GadgetListBoxMultiInput( GameWindow *window, UnsignedInt ms
 				if( list->selections[i] == selectPos )
 				{
 					removeSelection( list, i );
-					removed = TRUE;
+					removed = true;
 					break;
 				}
 
 				i++;
 			}
 
-			if( removed == FALSE )
+			if( removed == false )
 			{
 				list->selections[ i] = selectPos;
 				list->selections[ i + 1 ] = -1;
@@ -1178,7 +1178,7 @@ WindowMsgHandledType GadgetListBoxMultiInput( GameWindow *window, UnsignedInt ms
 			if( list->downButton )
 			{
 				if( list->displayPos + list->displayHeight <= list->totalHeight )
-					adjustDisplay( window, 1, TRUE );
+					adjustDisplay( window, 1, true );
 			}
 			break;
 
@@ -1189,7 +1189,7 @@ WindowMsgHandledType GadgetListBoxMultiInput( GameWindow *window, UnsignedInt ms
 			if( list->upButton )
 			{
 				if( list->displayPos > 0 )
-					adjustDisplay( window, -1, TRUE );
+					adjustDisplay( window, -1, true );
 			}
 			break;
 
@@ -1305,12 +1305,12 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 			if( (GameWindow *)mData1 == list->upButton )
 			{
 				if( list->displayPos > 0 )
-					adjustDisplay( window, -1, TRUE );
+					adjustDisplay( window, -1, true );
 			}
 			else if( (GameWindow *)mData1 == list->downButton )
 			{
 				if( list->displayPos + list->displayHeight <= list->totalHeight )
-					adjustDisplay( window, 1, TRUE );
+					adjustDisplay( window, 1, true );
 			}
 
 			break;
@@ -1324,12 +1324,12 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 			if( (GameWindow *)mData1 == list->upButton )
 			{
 				if( list->displayPos > 0 )
-					adjustDisplay( window, -1, TRUE );
+					adjustDisplay( window, -1, true );
 			}
 			else if( (GameWindow *)mData1 == list->downButton )
 			{
 				if( list->displayPos + list->displayHeight <= list->totalHeight )
-					adjustDisplay( window, 1, TRUE );
+					adjustDisplay( window, 1, true );
 			}
 
 			break;
@@ -1385,7 +1385,7 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 
 			list->totalHeight = 0;
 
-			adjustDisplay( window, 0, TRUE );
+			adjustDisplay( window, 0, true );
 			break;
 
 		}
@@ -1450,7 +1450,7 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 		// ------------------------------------------------------------------------
 		case GLM_ADD_ENTRY:
 		{
-			Bool success = TRUE;
+			Bool success = true;
 			Int addedIndex = -1;
 			AddMessageStruct *addInfo = (AddMessageStruct*)mData1;
 			if (addInfo->row >= list->insertPos)
@@ -1467,7 +1467,7 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 					if( list->autoPurge )
 						TheWindowManager->winSendSystemMsg( window, GLM_SCROLL_BUFFER, 1, 0 );
 					else
-						success = FALSE;
+						success = false;
 				}
 			}
 			else if (addInfo->row != -1 && !addInfo->overwrite && list->insertPos == list->listLength)
@@ -1476,7 +1476,7 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 				if( list->autoPurge )
 					TheWindowManager->winSendSystemMsg( window, GLM_SCROLL_BUFFER, 1, 0 );
 				else
-					success = FALSE;
+					success = false;
 			}
 
 			if(success)
@@ -1490,7 +1490,7 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 					addedIndex = addImageEntry( (const Image *)addInfo->data, mData2, addInfo->row, addInfo->column, window, addInfo->overwrite,addInfo->width, addInfo->height );
 				}
 				else
-					success = FALSE;
+					success = false;
 			}
 
 			if( success )
@@ -1499,7 +1499,7 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 				if( list->autoScroll )
 				{
 
-					while( TRUE )
+					while( true )
 					{
 						// If off bottom of screen, scroll and try again.
 						// we use -1 because insertPos was increased in addEntry
@@ -1507,7 +1507,7 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 						{
 							if( list->listData[(list->insertPos - 1)].listHeight >=
 									(list->displayPos + list->displayHeight) )
-								adjustDisplay( window, 1, TRUE );
+								adjustDisplay( window, 1, true );
 							else
 								break;
 						}
@@ -1515,7 +1515,7 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 						{
 							if( list->listData[( row )].listHeight >=
 									(list->displayPos + list->displayHeight) )
-								adjustDisplay( window, 1, TRUE );
+								adjustDisplay( window, 1, true );
 							else
 								break;
 						}
@@ -1574,21 +1574,21 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 			if( list->multiSelect )
 			{
 				Int i = 0;
-				Bool removed = FALSE;
+				Bool removed = false;
 
 				while( list->selections[i] >= 0 )
 				{
 					if( list->selections[i] == (Int)mData1 )
 					{
 						removeSelection( list, i );
-						removed = TRUE;
+						removed = true;
 						break;
 					}
 
 					i++;
 				}
 
-				if( removed == FALSE )
+				if( removed == false )
 				{
 					list->selections[i] = (Int)mData1;
 					list->selections[i+1] = -1;
@@ -1683,7 +1683,7 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 					else
 						list->displayPos = 0;
 
-					adjustDisplay( window, 0, TRUE );
+					adjustDisplay( window, 0, true );
 
 				}
 
@@ -1779,7 +1779,7 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 			}
 
 			if( list->displayPos > 0 )
-				adjustDisplay( window, (-1 * mData1), TRUE );
+				adjustDisplay( window, (-1 * mData1), true );
 
 			computeTotalHeight( window );
 
@@ -1930,7 +1930,7 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 			{
 				list->displayPos = list->totalHeight - list->displayHeight;
 			}
-			adjustDisplay( window, 0, TRUE );
+			adjustDisplay( window, 0, true );
 			break;
 
 		}
@@ -2000,7 +2000,7 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 																					mData1,
 																					window->winGetWindowId() );
 
-			*(Bool*)mData2 = TRUE;
+			*(Bool*)mData2 = true;
 			break;
 
 		}
@@ -2016,7 +2016,7 @@ WindowMsgHandledType GadgetListBoxSystem( GameWindow *window, UnsignedInt msg,
 			if( list->displayPos < 0)
 				list->displayPos = 0;
 
-			adjustDisplay( window, 0, FALSE );
+			adjustDisplay( window, 0, false );
 			break;
 
 		}
@@ -2178,7 +2178,7 @@ UnicodeString GadgetListBoxGetTextAndColor( GameWindow *listbox, Color *color, I
 		return UnicodeString::TheEmptyString;
 
 	// verify that this is a list box
-	if( BitIsSet( listbox->winGetStyle(), GWS_SCROLL_LISTBOX ) == FALSE )
+	if( BitIsSet( listbox->winGetStyle(), GWS_SCROLL_LISTBOX ) == false )
 		return UnicodeString::TheEmptyString;
 	TextAndColor tAndC;
 	//UnicodeString result;
@@ -2314,7 +2314,7 @@ void GadgetListboxCreateScrollbar( GameWindow *listbox )
 	Int top;
 	Int bottom;
 	UnsignedInt status = listbox->winGetStatus();
-	Bool title = FALSE;
+	Bool title = false;
 	Int width, height;
 
 	// get width and height of listbox
@@ -2322,7 +2322,7 @@ void GadgetListboxCreateScrollbar( GameWindow *listbox )
 
 	// do we have a title
 	if( listbox->winGetTextLength() )
-		title = TRUE;
+		title = true;
 
 	// remove unwanted status bits.
 	status &= ~(WIN_STATUS_BORDER | WIN_STATUS_HIDDEN | WIN_STATUS_NO_INPUT);
@@ -2355,7 +2355,7 @@ void GadgetListboxCreateScrollbar( GameWindow *listbox )
 																						 status | WIN_STATUS_ACTIVE | WIN_STATUS_ENABLED,
 																						 width - buttonWidth -2, top+2,
 																						 buttonWidth, buttonHeight,
-																						 &winInstData, nullptr, TRUE );
+																						 &winInstData, nullptr, true );
 
 	// ----------------------------------------------------------------------
 	// Create Bottom Button
@@ -2375,7 +2375,7 @@ void GadgetListboxCreateScrollbar( GameWindow *listbox )
 																							 width - buttonWidth -2,
 																							 (top + bottom - buttonHeight -2),
 																							 buttonWidth, buttonHeight,
-																							 &winInstData, nullptr, TRUE );
+																							 &winInstData, nullptr, true );
 
 	// ----------------------------------------------------------------------
 	// create the slider
@@ -2404,10 +2404,10 @@ void GadgetListboxCreateScrollbar( GameWindow *listbox )
 																					width - sliderButtonWidth - 2,
 																					(top + buttonHeight + 3),
 																					sliderButtonWidth, bottom - (2 * buttonHeight) - 6,
-																					&winInstData, &sData, nullptr, TRUE );
+																					&winInstData, &sData, nullptr, true );
 
 	// we now have all the scrollbar parts, this better be set :)
-	listData->scrollBar = TRUE;
+	listData->scrollBar = true;
 
 }
 
@@ -2443,7 +2443,7 @@ void GadgetListBoxAddMultiSelect( GameWindow *listbox )
 		      listboxData->listLength * sizeof(Int) );
 
 	// set mutliselect flag
-	listboxData->multiSelect = TRUE;
+	listboxData->multiSelect = true;
 
 	// adjust the input procedure for the listbox
 	listbox->winSetInputFunc( GadgetListBoxMultiInput );
@@ -2460,7 +2460,7 @@ void GadgetListBoxRemoveMultiSelect( GameWindow *listbox )
 	delete[]( listData->selections );
 	listData->selections = nullptr;
 
-	listData->multiSelect = FALSE;
+	listData->multiSelect = false;
 
 	// adjust the input procedure for the listbox
 	listbox->winSetInputFunc( GadgetListBoxInput );
@@ -2724,16 +2724,16 @@ Int GadgetListBoxGetBottomVisibleEntry( GameWindow *window )
 bool GadgetListBoxIsFull(GameWindow *window)
 {
 	if (!window)
-		return FALSE;
+		return false;
 	ListboxData *listData = (ListboxData *)window->winGetUserData();
 	if (!listData)
-		return FALSE;
+		return false;
 
 	Int entry = getListboxBottomEntry(listData);
 	if(listData->listData[entry].listHeight >= listData->displayPos + listData->displayHeight - 5)
-		return TRUE;
+		return true;
 	else
-		return FALSE;
+		return false;
 }
 
 //-------------------------------------------------------------------------------------------------

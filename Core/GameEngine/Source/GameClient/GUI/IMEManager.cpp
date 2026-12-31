@@ -362,7 +362,7 @@ Char*		IMEManager::getMessageName( IMEManager::MessageInfo *msgTable, Int value 
 void		IMEManager::buildFlagsString( IMEManager::MessageInfo *msgTable, Int value, AsciiString &string )
 {
 	string.clear();
-	Bool first = TRUE;
+	Bool first = true;
 
 	if ( msgTable )
 	{
@@ -373,7 +373,7 @@ void		IMEManager::buildFlagsString( IMEManager::MessageInfo *msgTable, Int value
 				if ( !first )
 				{
 					string.concat( "|" );
-					first = FALSE;
+					first = false;
 				}
 				string.concat( msgTable->name );
 			}
@@ -501,7 +501,7 @@ IMEManager::IMEManager()
 	m_candidateCount(0),
 	m_candidateString(nullptr),
 	m_compositionStringLength(0),
-	m_composing(FALSE),
+	m_composing(false),
 	m_disabled(0),
 	m_result(0),
 	m_indexBase(1),
@@ -514,7 +514,7 @@ IMEManager::IMEManager()
 	m_pageSize(0),
 	m_pageStart(0),
 	m_selectedIndex(0),
-	m_unicodeIME(FALSE)
+	m_unicodeIME(false)
 {
 }
 
@@ -568,7 +568,7 @@ void IMEManager::init()
 
 	if ( m_candidateWindow )
 	{
-		m_candidateWindow->winHide( TRUE );
+		m_candidateWindow->winHide( true );
 
 		// find text area window
 		NameKeyType id = TheNameKeyGenerator->nameToKey( "IMECandidateWindow.wnd:TextArea" );
@@ -594,7 +594,7 @@ void IMEManager::init()
 
 	if ( m_statusWindow )
 	{
-		m_statusWindow->winHide( TRUE );
+		m_statusWindow->winHide( true );
 	}
 
 	// attach IMEManager to each window
@@ -682,9 +682,9 @@ Bool IMEManager::serviceIMEMessage(	void *windowsHandle, UnsignedInt message,	In
 				{
 					TheWindowManager->winSendInputMsg( m_window, GWM_IME_CHAR, (wParam & 0xffff), lParam );
 					m_result = 0;
-					return TRUE;
+					return true;
 				}
-				return FALSE;
+				return false;
 			}
 
 			// --------------------------------------------------------------------
@@ -700,29 +700,29 @@ Bool IMEManager::serviceIMEMessage(	void *windowsHandle, UnsignedInt message,	In
 				{
 					TheWindowManager->winSendInputMsg( m_window, GWM_IME_CHAR, (wParam & 0xffff), lParam );
 					m_result = 0;
-					return TRUE;
+					return true;
 				}
-				return FALSE;
+				return false;
 			}
 
 			// --------------------------------------------------------------------
       case WM_IME_SELECT:
 					DEBUG_LOG(("IMM: WM_IME_SELECT"));
-				return FALSE;
+				return false;
       case WM_IME_STARTCOMPOSITION:
         //The WM_IME_STARTCOMPOSITION message is sent immediately before an
         //IME generates a composition string as a result of a user's keystroke.
         //
-				m_composing = TRUE;
+				m_composing = true;
 				m_compositionCharsDisplayed = 0;
 				updateCompositionString();
         m_result = 1;
-				return TRUE;
+				return true;
 			// --------------------------------------------------------------------
       case WM_IME_ENDCOMPOSITION:
 			{
 				//First remove the composition characters
-				m_composing = FALSE;
+				m_composing = false;
 				while (m_compositionCharsDisplayed > 0)
 				{
 					//if cursor has moved since start of composition, we need to move it back using backspace message
@@ -730,7 +730,7 @@ Bool IMEManager::serviceIMEMessage(	void *windowsHandle, UnsignedInt message,	In
 					m_compositionCharsDisplayed--;
 				}
 				closeCandidateList(0);
-				return TRUE;
+				return true;
 				// I removed the rest of this message handler because we update
 				// the strings real time inside WM_IME_COMPOSITION
 				// instead of waiting for user to enter separator. -MW
@@ -742,7 +742,7 @@ Bool IMEManager::serviceIMEMessage(	void *windowsHandle, UnsignedInt message,	In
         //which will pass the message to  the default IME window.
         //
 
-				m_composing = FALSE; // reset this flag before calling GWM_IME_CHAR
+				m_composing = false; // reset this flag before calling GWM_IME_CHAR
 
 				if ( m_window )
 				{
@@ -755,7 +755,7 @@ Bool IMEManager::serviceIMEMessage(	void *windowsHandle, UnsignedInt message,	In
 					}
 				}
 				m_result = 1;
-				return TRUE;
+				return true;
 			}
 			// --------------------------------------------------------------------
 			case WM_IME_COMPOSITION:
@@ -778,7 +778,7 @@ Bool IMEManager::serviceIMEMessage(	void *windowsHandle, UnsignedInt message,	In
 				{
 					if ( m_window )
 					{
-						m_composing = FALSE; // reset this flag before calling GWM_IME_CHAR
+						m_composing = false; // reset this flag before calling GWM_IME_CHAR
 
 						while (m_compositionCharsDisplayed > 0)
 						{
@@ -803,7 +803,7 @@ Bool IMEManager::serviceIMEMessage(	void *windowsHandle, UnsignedInt message,	In
 					//we are supposed to display the composition character without moving the cursor. (it's a candidate).
 					if (m_window)
 					{
-						m_composing = FALSE; // reset this flag before calling GWM_IME_CHAR
+						m_composing = false; // reset this flag before calling GWM_IME_CHAR
 
 						while (m_compositionCharsDisplayed > 0)
 						{
@@ -820,7 +820,7 @@ Bool IMEManager::serviceIMEMessage(	void *windowsHandle, UnsignedInt message,	In
 							ch++;
 							m_compositionCharsDisplayed++;
 						}
-						m_composing = TRUE; // reset this flag before calling GWM_IME_CHAR
+						m_composing = true; // reset this flag before calling GWM_IME_CHAR
 					}
 				}
 				else
@@ -829,7 +829,7 @@ Bool IMEManager::serviceIMEMessage(	void *windowsHandle, UnsignedInt message,	In
 					//we are supposed to display the composition character without moving the cursor. (it's a candidate).
 					if (m_window)
 					{
-						m_composing = FALSE; // reset this flag before calling GWM_IME_CHAR
+						m_composing = false; // reset this flag before calling GWM_IME_CHAR
 
 						while (m_compositionCharsDisplayed > 0)
 						{
@@ -846,12 +846,12 @@ Bool IMEManager::serviceIMEMessage(	void *windowsHandle, UnsignedInt message,	In
 							ch++;
 							m_compositionCharsDisplayed++;
 						}
-						m_composing = TRUE; // reset this flag before calling GWM_IME_CHAR
+						m_composing = true; // reset this flag before calling GWM_IME_CHAR
 					}
 				}
 
 				m_result = 1;
-				return TRUE;
+				return true;
 			}
 			// --------------------------------------------------------------------
 			case WM_IME_SETCONTEXT:
@@ -863,7 +863,7 @@ Bool IMEManager::serviceIMEMessage(	void *windowsHandle, UnsignedInt message,	In
 				updateProperties();
 				//ignore for now
 				m_result = 0;
-				return FALSE;
+				return false;
 			}
 
 
@@ -889,7 +889,7 @@ Bool IMEManager::serviceIMEMessage(	void *windowsHandle, UnsignedInt message,	In
 						// open candidate window
 						openCandidateList( lParam );
 						m_result =  1;
-						return TRUE;
+						return true;
 					}
 					case IMN_CLOSECANDIDATE:
 					{
@@ -900,7 +900,7 @@ Bool IMEManager::serviceIMEMessage(	void *windowsHandle, UnsignedInt message,	In
 						//
 						closeCandidateList( lParam );
 						m_result =  1;
-						return TRUE;
+						return true;
 					}
 
 					case IMN_CHANGECANDIDATE:
@@ -913,13 +913,13 @@ Bool IMEManager::serviceIMEMessage(	void *windowsHandle, UnsignedInt message,	In
 						//
 						updateCandidateList( lParam );
 						m_result =  1;
-				 	  return TRUE;
+				 	  return true;
 					}
 					case IMN_GUIDELINE:              //This message is sent when an IME is about to show an error message or other data.
 					{
 						// display error message
 						m_result = 1;
-						return FALSE;
+						return false;
 					}
 
 					case IMN_SETCONVERSIONMODE:      //This message is sent when the conversion mode of the input context is updated.
@@ -927,7 +927,7 @@ Bool IMEManager::serviceIMEMessage(	void *windowsHandle, UnsignedInt message,	In
 						#ifdef DEBUG_IME
 						printConversionStatus();
 						#endif
-						return FALSE;
+						return false;
 					}
 
 					case IMN_SETSENTENCEMODE:        //This message is sent when the sentence mode of the input context is updated.
@@ -935,7 +935,7 @@ Bool IMEManager::serviceIMEMessage(	void *windowsHandle, UnsignedInt message,	In
 						#ifdef DEBUG_IME
 						printSentenceStatus();
 						#endif
-						return FALSE;
+						return false;
 					}
 /*
 					// pass the reset on through to the installed IME
@@ -955,7 +955,7 @@ Bool IMEManager::serviceIMEMessage(	void *windowsHandle, UnsignedInt message,	In
 */
 				default:
 						m_result =  1;
-						return TRUE;
+						return true;
 				}
 				break;
 		}
@@ -970,11 +970,11 @@ Bool IMEManager::serviceIMEMessage(	void *windowsHandle, UnsignedInt message,	In
         //
         //I'm not sure what to do here.
         m_result = 1;
-				return TRUE;
+				return true;
 			}
    }
 
-	return FALSE;
+	return false;
 }
 
 //============================================================================
@@ -1255,7 +1255,7 @@ void IMEManager::openCandidateList( Int candidateFlags )
 	updateCandidateList( candidateFlags );
   resizeCandidateWindow( m_pageSize );
 
-	m_candidateWindow->winHide( FALSE );
+	m_candidateWindow->winHide( false );
 	m_candidateWindow->winBringToTop();
 	TheWindowManager->winSetModal( m_candidateWindow );
 
@@ -1318,7 +1318,7 @@ void IMEManager::closeCandidateList( Int candidateFlags  )
 {
 	if ( m_candidateWindow != nullptr )
 	{
-		m_candidateWindow->winHide( TRUE );
+		m_candidateWindow->winHide( true );
 		TheWindowManager->winUnsetModal( m_candidateWindow );
 	}
 
@@ -1355,14 +1355,14 @@ void IMEManager::updateCandidateList( Int candidateFlags  )
 	{
 		if ( candidateFlags & candidate )
 		{
-			Bool unicode = TRUE;
+			Bool unicode = true;
 			unsigned long listCount = 0;
 
 			Int size = ImmGetCandidateListCountW( m_context, &listCount );
 
 			if ( size <= 0 )
 			{
-				unicode = FALSE;
+				unicode = false;
 				size = ImmGetCandidateListCountA( m_context, &listCount );
 				if ( size <= 0 )
 				{
@@ -1382,7 +1382,7 @@ void IMEManager::updateCandidateList( Int candidateFlags  )
 
 			CANDIDATELIST *clist = (CANDIDATELIST*) buffer;
 
-			Bool ok = TRUE ;
+			Bool ok = true ;
 			Int bytesCopied;
 
 			if ( unicode )
@@ -1397,7 +1397,7 @@ void IMEManager::updateCandidateList( Int candidateFlags  )
 			if ( bytesCopied == 0 || bytesCopied > size )
 			{
 				DEBUG_ASSERTCRASH(bytesCopied < size,("IME candidate buffer overrun"));
-				ok = FALSE;
+				ok = false;
 			}
 
 			if ( ok && clist->dwStyle != IME_CAND_UNKNOWN && clist->dwStyle != IME_CAND_CODE  )
@@ -1579,7 +1579,7 @@ void IMEManager::openStatusWindow()
 	{
 		return;
 	}
-	m_statusWindow->winHide( FALSE );
+	m_statusWindow->winHide( false );
 }
 
 //============================================================================
@@ -1593,7 +1593,7 @@ void IMEManager::closeStatusWindow()
 		return;
 	}
 
-	m_statusWindow->winHide( TRUE );
+	m_statusWindow->winHide( true );
 }
 
 //============================================================================

@@ -158,12 +158,12 @@ void LANAPI::OnHasMap( UnsignedInt playerIP, Bool status )
 		{
 			UnicodeString mapDisplayName;
 			const MapMetaData *mapData = TheMapCache->findMap( m_currentGame->getMap() );
-			Bool willTransfer = TRUE;
+			Bool willTransfer = true;
 			if (mapData)
 			{
 				mapDisplayName.format(L"%ls", mapData->m_displayName.str());
 				if (mapData->m_isOfficial)
-					willTransfer = FALSE;
+					willTransfer = false;
 			}
 			else
 			{
@@ -215,7 +215,7 @@ void LANAPI::OnGameStart()
     }
 		pref.write();
 
-		m_isInLANMenu = FALSE;
+		m_isInLANMenu = false;
 
 		//m_currentGame->startGame(0);
 
@@ -247,7 +247,7 @@ void LANAPI::OnGameStart()
 			removeGame(m_currentGame);
 			delete m_currentGame;
 			m_currentGame = nullptr;
-			m_inLobby = TRUE;
+			m_inLobby = true;
 
 			delete TheNetwork;
 			TheNetwork = nullptr;
@@ -363,7 +363,7 @@ void LANAPI::OnGameOptions( UnsignedInt playerIP, Int playerSlot, AsciiString op
 				{
 					if (val >= -1 && val < TheMultiplayerSettings->getNumColors() && val != slot->getColor() && slot->getPlayerTemplate() != PLAYERTEMPLATE_OBSERVER)
 					{
-						Bool colorAvailable = TRUE;
+						Bool colorAvailable = true;
 						if(val != -1 )
 						{
 							for(Int i=0; i <MAX_SLOTS; i++)
@@ -371,7 +371,7 @@ void LANAPI::OnGameOptions( UnsignedInt playerIP, Int playerSlot, AsciiString op
 								LANGameSlot *checkSlot = m_currentGame->getLANSlot(i);
 								if(val == checkSlot->getColor() && slot != checkSlot)
 								{
-									colorAvailable = FALSE;
+									colorAvailable = false;
 									break;
 								}
 							}
@@ -409,14 +409,14 @@ void LANAPI::OnGameOptions( UnsignedInt playerIP, Int playerSlot, AsciiString op
 
 					if (val >= -1 && val < MAX_SLOTS && val != slot->getStartPos())
 					{
-						Bool startPosAvailable = TRUE;
+						Bool startPosAvailable = true;
 						if(val != -1)
 							for(Int i=0; i <MAX_SLOTS; i++)
 							{
 								LANGameSlot *checkSlot = m_currentGame->getLANSlot(i);
 								if(val == checkSlot->getStartPos() && slot != checkSlot)
 								{
-									startPosAvailable = FALSE;
+									startPosAvailable = false;
 									break;
 								}
 							}

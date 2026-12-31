@@ -95,7 +95,7 @@ Int APIENTRY WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance,
 		return 0;
 
 	// initialize the system
-	if( TheImagePacker->init() == FALSE )
+	if( TheImagePacker->init() == false )
 	{
 
 		delete TheImagePacker;

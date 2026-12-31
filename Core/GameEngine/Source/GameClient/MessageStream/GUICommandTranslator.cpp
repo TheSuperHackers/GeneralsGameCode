@@ -59,7 +59,7 @@ enum CommandStatus
 
 PickAndPlayInfo::PickAndPlayInfo()
 {
-	m_air = FALSE;
+	m_air = false;
 	m_drawTarget = nullptr;
 	m_weaponSlot = nullptr;
 	m_specialPowerType = SPECIAL_INVALID;
@@ -87,7 +87,7 @@ static Object *validUnderCursor( const ICoord2D *mouse, const CommandButton *com
 	Object *pickObj = nullptr;
 
 	// pick a drawable at the mouse location
-	Drawable *pick = TheTacticalView->pickDrawable( mouse, FALSE, pickType );
+	Drawable *pick = TheTacticalView->pickDrawable( mouse, false, pickType );
 
 	// only continue if there is something there
 	if( pick && pick->getObject() )
@@ -161,10 +161,10 @@ static CommandStatus doFireWeaponCommand( const CommandButton *command, const IC
 		// setup the pick type ... some commands allow us to target shrubbery
 		PickType pickType = PICK_TYPE_SELECTABLE;
 
-		if( BitIsSet( command->getOptions(), ALLOW_SHRUBBERY_TARGET ) == TRUE )
+		if( BitIsSet( command->getOptions(), ALLOW_SHRUBBERY_TARGET ) == true )
 			pickType = (PickType)((Int)pickType | (Int)PICK_TYPE_SHRUBBERY);
 
-		if( BitIsSet( command->getOptions(), ALLOW_MINE_TARGET ) == TRUE )
+		if( BitIsSet( command->getOptions(), ALLOW_MINE_TARGET ) == true )
 			pickType = (PickType)((Int)pickType | (Int)PICK_TYPE_MINES);
 
 		// get the target object under the cursor
@@ -492,7 +492,7 @@ GameMessageDisposition GUICommandTranslator::translateGameMessage(const GameMess
 				// get out of GUI command mode if we completed the command one way or another
 				if( commandStatus == COMMAND_COMPLETE )
 				{
-					TheInGameUI->setPreventLeftClickDeselectionInAlternateMouseModeForOneClick( TRUE );
+					TheInGameUI->setPreventLeftClickDeselectionInAlternateMouseModeForOneClick( true );
 					TheInGameUI->setGUICommand( nullptr );
 				}
 			}

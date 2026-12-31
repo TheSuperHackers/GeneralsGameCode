@@ -59,10 +59,10 @@ class W3DRenderObjectSnapshot : public Snapshot
 {
 	friend W3DGhostObject;
 
-	W3DRenderObjectSnapshot(RenderObjClass *m_parentRobj, DrawableInfo *drawInfo, Bool cloneParentRobj = TRUE);
+	W3DRenderObjectSnapshot(RenderObjClass *m_parentRobj, DrawableInfo *drawInfo, Bool cloneParentRobj = true);
 	~W3DRenderObjectSnapshot() {REF_PTR_RELEASE(m_robj);}
 
-	inline void update(RenderObjClass *robj, DrawableInfo *drawInfo, Bool cloneParentRobj = TRUE);	///<refresh the current snapshot with latest state
+	inline void update(RenderObjClass *robj, DrawableInfo *drawInfo, Bool cloneParentRobj = true);	///<refresh the current snapshot with latest state
 	inline Bool addToScene(); ///< add this fogged render object to the scene.
 	inline Bool removeFromScene(); ///< remove this fogged render object from the scene.
 
@@ -126,7 +126,7 @@ void W3DRenderObjectSnapshot::update(RenderObjClass *robj, DrawableInfo *drawInf
 {
 	REF_PTR_RELEASE(m_robj);
 
-	if( cloneParentRobj == TRUE )
+	if( cloneParentRobj == true )
 	{
 		m_robj = robj->Clone();
 		m_robj->Set_ObjectColor(robj->Get_ObjectColor());
@@ -272,7 +272,7 @@ void W3DRenderObjectSnapshot::xfer( Xfer *xfer )
 		{
 			// need to cast to HLod if we can to validate the hierarchy
 			if( subObject->Class_ID() == RenderObjClass::CLASSID_HLOD )
-				((HLodClass *)subObject)->Friend_Set_Hierarchy_Valid( TRUE );
+				((HLodClass *)subObject)->Friend_Set_Hierarchy_Valid( true );
 		}
 
 		// release reference to sub object
@@ -281,7 +281,7 @@ void W3DRenderObjectSnapshot::xfer( Xfer *xfer )
 	}
 
 	// tell W3D that the transforms for our sub objects are all OK cause we've done them ourselves
-	m_robj->Set_Sub_Object_Transforms_Dirty( FALSE );
+	m_robj->Set_Sub_Object_Transforms_Dirty( false );
 
 }
 
@@ -718,7 +718,7 @@ void W3DGhostObject::xfer( Xfer *xfer )
 				disableUVAnimations(renderObject);
 
 				// we're loading, allocate new snapshot
-				objectSnapshot = NEW W3DRenderObjectSnapshot( renderObject, &m_drawableInfo, FALSE );
+				objectSnapshot = NEW W3DRenderObjectSnapshot( renderObject, &m_drawableInfo, false );
 
 				// attach to list
 				if( prevObjectSnapshot )
@@ -1186,10 +1186,10 @@ void W3DGhostObjectManager::xfer( Xfer *xfer )
 			("W3DGhostObjectManager::xfer - The used module list is not null upon load, but should be!") );
 
 		// now it's time to unlock the ghost objects for loading
-		DEBUG_ASSERTCRASH( m_saveLockGhostObjects == TRUE,
+		DEBUG_ASSERTCRASH( m_saveLockGhostObjects == true,
 			("W3DGhostObjectManager::xfer - Ghost object manager is not save locked, but should be") );
 
-		TheGhostObjectManager->saveLockGhostObjects( FALSE );
+		TheGhostObjectManager->saveLockGhostObjects( false );
 
 		// read all ghost objects
 		GhostObject *ghostObject;

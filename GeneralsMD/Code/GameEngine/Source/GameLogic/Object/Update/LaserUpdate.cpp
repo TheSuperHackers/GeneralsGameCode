@@ -85,7 +85,7 @@ LaserRadiusUpdate::LaserRadiusUpdate()
 //-------------------------------------------------------------------------------------------------
 LaserUpdate::LaserUpdate( Thing *thing, const ModuleData* moduleData ) : ClientUpdateModule( thing, moduleData )
 {
-	m_dirty = FALSE;
+	m_dirty = false;
 	m_endPos.zero();
 	m_startPos.zero();
 	m_particleSystemID = INVALID_PARTICLE_SYSTEM_ID;
@@ -151,7 +151,7 @@ void LaserUpdate::updateStartPos()
 	}
 
 	if( !(m_startPos == oldStartPos) ) // No != operator.  Heh.
-		m_dirty = TRUE;
+		m_dirty = true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -166,7 +166,7 @@ void LaserUpdate::updateEndPos()
 	const Drawable *targetDrawable = TheGameClient->findDrawableByID(m_targetID);
 	Bool targetDead = (targetDrawable && targetDrawable->getObject())
 										? targetDrawable->getObject()->isEffectivelyDead()
-										: FALSE;
+										: false;
 	if( targetDrawable == nullptr || targetDead )
 	{
 		// If here, we used to track something, but now it is gone.  So make our end point pierce through
@@ -191,7 +191,7 @@ void LaserUpdate::updateEndPos()
 	}
 
 	if( !(m_endPos == oldEndPos) ) // No != operator.  Heh.
-		m_dirty = TRUE;
+		m_dirty = true;
 }
 
 //-------------------------------------------------------------------------------------------------

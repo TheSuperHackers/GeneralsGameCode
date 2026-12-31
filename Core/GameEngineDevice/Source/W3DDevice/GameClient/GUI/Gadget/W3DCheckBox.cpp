@@ -82,7 +82,7 @@ static void drawCheckBoxText( GameWindow *window, WinInstanceData *instData )
 	window->winGetSize( &size.x, &size.y );
 
 	// get the right text color
-	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == FALSE )
+	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == false )
 	{
 		textColor = window->winGetDisabledTextColor();
 		dropColor = window->winGetDisabledTextBorderColor();
@@ -143,7 +143,7 @@ void W3DGadgetCheckBoxDraw( GameWindow *window, WinInstanceData *instData )
 	// get the colors we should be using to draw, see GadgetCheckBox.h
 	// draw appropriate state, see GadgetCheckBox.h for info
 	//
-	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == FALSE )
+	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == false )
 	{
 
 		// disabled background
@@ -271,7 +271,7 @@ void W3DGadgetCheckBoxImageDraw( GameWindow *window, WinInstanceData *instData )
 	// get the colors we should be using to draw, see GadgetCheckBoxButton.h
 	// draw appropriate state, see GadgetCheckBoxButton.h for info
 	//
-	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == FALSE )
+	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == false )
 	{
 
 		// disabled background

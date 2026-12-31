@@ -94,7 +94,7 @@ Bool ObjectTypes::isInSet(const AsciiString& objectType) const
 Bool ObjectTypes::isInSet(const ThingTemplate* objectType) const
 {
 	if (!objectType) {
-		return FALSE;
+		return false;
 	}
 
 	return isInSet(objectType->getName());
@@ -124,11 +124,11 @@ Bool ObjectTypes::canBuildAny(Player *player)
 	for (it = m_objectTypes.begin(); it != m_objectTypes.end(); ++it) {
 		const ThingTemplate *templ = TheThingFactory->findTemplate(*it);
 		if (templ && player->canBuild(templ)) {
-			return TRUE;
+			return true;
 		}
 	}
 
-	return FALSE;
+	return false;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -176,7 +176,7 @@ void ObjectTypes::xfer(Xfer *xfer)
 	{
 
 		// sanity, the vector should be empty when loading
-		if( m_objectTypes.empty() == FALSE )
+		if( m_objectTypes.empty() == false )
 		{
 
 			DEBUG_CRASH(( "ObjectTypes::xfer - m_objectTypes vector should be empty but is not!" ));

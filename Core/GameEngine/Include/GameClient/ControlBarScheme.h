@@ -256,7 +256,7 @@ public:
 	void drawBackground( ICoord2D offset );	///< draw function to be called within a w3d draw procedure for the background
 
 	void setControlBarSchemeByPlayer(Player *p);																				///< Based off the playerTemplate, pick the right scheme for the control bar
-	void setControlBarSchemeByPlayerTemplate( const PlayerTemplate *pt, Bool useSmall = FALSE);
+	void setControlBarSchemeByPlayerTemplate( const PlayerTemplate *pt, Bool useSmall = false);
 	void setControlBarScheme(AsciiString schemeName);																										///< SchemeName must be a valid INI entry
 
 	// parse Functions for the INI file

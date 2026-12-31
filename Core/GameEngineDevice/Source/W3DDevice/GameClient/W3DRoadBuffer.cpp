@@ -1626,7 +1626,7 @@ void W3DRoadBuffer::addMapObjects()
 				curRoad.m_widthInTexture = road->getRoadWidthInTexture();
 				curRoad.m_scale = road->getRoadWidth();
 				curRoad.m_uniqueID = road->getID();
-				found = TRUE;
+				found = true;
 			}
 #ifdef LOAD_TEST_ASSETS
 			const Real DEFAULT_SCALE = 30;

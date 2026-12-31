@@ -62,13 +62,13 @@ SalvageCrateCollide::~SalvageCrateCollide()
 Bool SalvageCrateCollide::isValidToExecute( const Object *other ) const
 {
 	if( ! CrateCollide::isValidToExecute( other ) )
-		return FALSE;
+		return false;
 
 	// Only salvage units can pick up a Salvage crate
 	if( ! other->getTemplate()->isKindOf( KINDOF_SALVAGER ) )
-		return FALSE;
+		return false;
 
-	return TRUE;
+	return true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -116,54 +116,54 @@ Bool SalvageCrateCollide::executeCrateBehavior( Object *other )
 
 	other->getControllingPlayer()->getAcademyStats()->recordSalvageCollected();
 
-	return TRUE;
+	return true;
 }
 
 // ------------------------------------------------------------------------------------------------
 Bool SalvageCrateCollide::eligibleForWeaponSet( Object *other )
 {
 	if( other == nullptr )
-		return FALSE;
+		return false;
 
 	// A kindof marks eligibility, and you must not be fully upgraded
 	if( !other->isKindOf(KINDOF_WEAPON_SALVAGER) )
-		return FALSE;
+		return false;
 	if( other->testWeaponSetFlag(WEAPONSET_CRATEUPGRADE_TWO) )
-		return FALSE;
+		return false;
 
-	return TRUE;
+	return true;
 }
 
 // ------------------------------------------------------------------------------------------------
 Bool SalvageCrateCollide::eligibleForArmorSet( Object *other )
 {
 	if( other == nullptr )
-		return FALSE;
+		return false;
 
 	// A kindof marks eligibility, and you must not be fully upgraded
 	if( !other->isKindOf(KINDOF_ARMOR_SALVAGER) )
-		return FALSE;
+		return false;
 	if( other->testArmorSetFlag(ARMORSET_CRATE_UPGRADE_TWO) )
-		return FALSE;
+		return false;
 
-	return TRUE;
+	return true;
 }
 
 // ------------------------------------------------------------------------------------------------
 Bool SalvageCrateCollide::eligibleForLevel( Object *other )
 {
 	if( other == nullptr )
-		return FALSE;
+		return false;
 
 	// Sorry, you are max level
 	if( other->getExperienceTracker()->getVeterancyLevel() == LEVEL_HEROIC )
-		return FALSE;
+		return false;
 
 	// Sorry, you can't gain levels
 	if( !other->getExperienceTracker()->isTrainable() )
-		return FALSE;
+		return false;
 
-	return TRUE;
+	return true;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -171,13 +171,13 @@ Bool SalvageCrateCollide::testWeaponChance()
 {
 	const SalvageCrateCollideModuleData *md = getSalvageCrateCollideModuleData();
 	if( md->m_weaponChance == 1.0f )
-		return TRUE; // don't waste a random number for a 100%
+		return true; // don't waste a random number for a 100%
 
 	Real randomNumber = GameLogicRandomValueReal( 0, 1 );
 	if( randomNumber < md->m_weaponChance )
-		return TRUE;
+		return true;
 
-	return FALSE;
+	return false;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -185,13 +185,13 @@ Bool SalvageCrateCollide::testLevelChance()
 {
 	const SalvageCrateCollideModuleData *md = getSalvageCrateCollideModuleData();
 	if( md->m_levelChance == 1.0f )
-		return TRUE; // don't waste a random number for a 100%
+		return true; // don't waste a random number for a 100%
 
 	Real randomNumber = GameLogicRandomValueReal( 0, 1 );
 	if( randomNumber < md->m_levelChance )
-		return TRUE;
+		return true;
 
-	return FALSE;
+	return false;
 }
 
 // ------------------------------------------------------------------------------------------------

@@ -144,10 +144,10 @@ Bool HotKeyManager::executeHotKey( const AsciiString& keyIn )
 	key.toLower();
 	HotKeyMap::iterator it = m_hotKeyMap.find(key);
 	if( it == m_hotKeyMap.end() )
-		return FALSE;
+		return false;
 	GameWindow *win = it->second.m_win;
 	if( !win )
-		return FALSE;
+		return false;
 	if( !BitIsSet( win->winGetStatus(), WIN_STATUS_HIDDEN ) )
 	{
 		if( BitIsSet( win->winGetStatus(), WIN_STATUS_ENABLED ) )
@@ -161,7 +161,7 @@ Bool HotKeyManager::executeHotKey( const AsciiString& keyIn )
  			{
  				TheAudio->addAudioEvent( &buttonClick );
  			}
-			return TRUE;
+			return true;
  		}
 
 		AudioEventRTS disabledClick( "GUIClickDisabled" );
@@ -170,7 +170,7 @@ Bool HotKeyManager::executeHotKey( const AsciiString& keyIn )
 			TheAudio->addAudioEvent( &disabledClick );
 		}
 	}
-	return FALSE;
+	return false;
 }
 
 //-----------------------------------------------------------------------------

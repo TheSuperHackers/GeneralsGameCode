@@ -98,7 +98,7 @@ void DamDie::onDie( const DamageInfo *damageInfo )
 	{
 
 		// only care about water waves
-		if( obj->isKindOf( KINDOF_WAVEGUIDE ) == FALSE )
+		if( obj->isKindOf( KINDOF_WAVEGUIDE ) == false )
 			continue;
 
 		// clear any disabled status of the water wave

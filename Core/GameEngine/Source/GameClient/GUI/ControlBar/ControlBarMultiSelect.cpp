@@ -93,7 +93,7 @@ void ControlBar::addCommonCommands( Drawable *draw, Bool firstDrawable )
 			m_commonCommands[ i ] = nullptr;
 			if (m_commandWindows[ i ])
 			{
-				m_commandWindows[ i ]->winHide( TRUE );
+				m_commandWindows[ i ]->winHide( true );
 			}
 			// After Every change to the m_commandWIndows, we need to show fill in the missing blanks with the images
 	// removed from multiplayer branch
@@ -110,7 +110,7 @@ void ControlBar::addCommonCommands( Drawable *draw, Bool firstDrawable )
 	// easy case, if we're adding the first drawable we simply just add any of the commands
 	// in its set that can be multi-select commands to the common command set
 	//
-	if( firstDrawable == TRUE )
+	if( firstDrawable == true )
 	{
 
 		// just add each command that is classified as a common command
@@ -123,15 +123,15 @@ void ControlBar::addCommonCommands( Drawable *draw, Bool firstDrawable )
 			command = commandSet->getCommandButton(i);
 
 			// add if present and can be used in a multi select
-			if( command && BitIsSet( command->getOptions(), OK_FOR_MULTI_SELECT ) == TRUE )
+			if( command && BitIsSet( command->getOptions(), OK_FOR_MULTI_SELECT ) == true )
 			{
 
 				// put it in the common command set
 				m_commonCommands[ i ] = command;
 
 				// show and enable this control
-				m_commandWindows[ i ]->winHide( FALSE );
-				m_commandWindows[ i ]->winEnable( TRUE );
+				m_commandWindows[ i ]->winHide( false );
+				m_commandWindows[ i ]->winEnable( true );
 
 				// set the command into the control
 				setControlCommand( m_commandWindows[ i ], command );
@@ -165,8 +165,8 @@ void ControlBar::addCommonCommands( Drawable *draw, Bool firstDrawable )
 				m_commonCommands[ i ] = command;
 
 				// show and enable this control
-				m_commandWindows[ i ]->winHide( FALSE );
-				m_commandWindows[ i ]->winEnable( TRUE );
+				m_commandWindows[ i ]->winHide( false );
+				m_commandWindows[ i ]->winEnable( true );
 
 				// set the command into the control
 				setControlCommand( m_commandWindows[ i ], command );
@@ -186,7 +186,7 @@ void ControlBar::addCommonCommands( Drawable *draw, Bool firstDrawable )
 				// hide the window control cause it should have been made visible from a command
 				// that was placed in this common 'slot' earlier
 				//
-				m_commandWindows[ i ]->winHide( TRUE );
+				m_commandWindows[ i ]->winHide( true );
 			}
 
 		}
@@ -206,8 +206,8 @@ void ControlBar::addCommonCommands( Drawable *draw, Bool firstDrawable )
 void ControlBar::populateMultiSelect()
 {
 	Drawable *draw;
-	Bool firstDrawable = TRUE;
-	Bool portraitSet = FALSE;
+	Bool firstDrawable = true;
+	Bool portraitSet = false;
 	const Image *portrait = nullptr;
 	Object *portraitObj = nullptr;
 
@@ -219,7 +219,7 @@ void ControlBar::populateMultiSelect()
 	{
 		if (m_commandWindows[ i ])
 		{
-			m_commandWindows[ i ]->winHide( TRUE );
+			m_commandWindows[ i ]->winHide( true );
 		}
 	}
 
@@ -232,7 +232,7 @@ void ControlBar::populateMultiSelect()
 	const DrawableList *selectedDrawables = TheInGameUI->getAllSelectedDrawables();
 
 	// sanity
-	DEBUG_ASSERTCRASH( selectedDrawables->empty() == FALSE, ("populateMultiSelect: Drawable list is empty") );
+	DEBUG_ASSERTCRASH( selectedDrawables->empty() == false, ("populateMultiSelect: Drawable list is empty") );
 
 	// loop through all the selected drawables
 	for( DrawableListCIt it = selectedDrawables->begin();
@@ -263,18 +263,18 @@ void ControlBar::populateMultiSelect()
 			addCommonCommands( draw, firstDrawable );
 
 			// not adding the first drawable anymore
-			firstDrawable = FALSE;
+			firstDrawable = false;
 
 			//
 			// keep track of the portrait images, if all units selected have the same portrait
 			// we will display it in the right HUD, otherwise we won't
 			//
-			if( portraitSet == FALSE )
+			if( portraitSet == false )
 			{
 
 				portrait = draw->getTemplate()->getSelectedPortraitImage();
 				portraitObj = draw->getObject();
-				portraitSet = TRUE;
+				portraitSet = true;
 
 			}
 			else if( draw->getTemplate()->getSelectedPortraitImage() != portrait )
@@ -313,7 +313,7 @@ void ControlBar::updateContextMultiSelect()
 	const DrawableList *selectedDrawables = TheInGameUI->getAllSelectedDrawables();
 
 	// sanity
-	DEBUG_ASSERTCRASH( selectedDrawables->empty() == FALSE, ("populateMultiSelect: Drawable list is empty") );
+	DEBUG_ASSERTCRASH( selectedDrawables->empty() == false, ("populateMultiSelect: Drawable list is empty") );
 
 	// loop through all the selected drawable IDs
 	for( DrawableListCIt it = selectedDrawables->begin();
@@ -345,7 +345,7 @@ void ControlBar::updateContextMultiSelect()
 			if (!win) continue;
 
 			// don't consider hidden windows
-			if( win->winIsHidden() == TRUE )
+			if( win->winIsHidden() == true )
 				continue;
 
 			// get the command
@@ -363,21 +363,21 @@ void ControlBar::updateContextMultiSelect()
 			switch( availability )
 			{
 				case COMMAND_HIDDEN:
-					win->winHide( TRUE );
+					win->winHide( true );
 					break;
 				case COMMAND_RESTRICTED:
-					win->winEnable( FALSE );
+					win->winEnable( false );
 					break;
 				case COMMAND_NOT_READY:
-					win->winEnable( FALSE );
+					win->winEnable( false );
 					win->winSetStatus( WIN_STATUS_NOT_READY );
 					break;
 				case COMMAND_CANT_AFFORD:
-					win->winEnable( FALSE );
+					win->winEnable( false );
 					win->winSetStatus( WIN_STATUS_ALWAYS_COLOR );
 					break;
 				default:
-					win->winEnable( TRUE );
+					win->winEnable( true );
 					break;
 			}
 
@@ -404,7 +404,7 @@ void ControlBar::updateContextMultiSelect()
 		if (! m_commandWindows[ i ]) continue;
 
 		// don't consider hidden commands
-		if( m_commandWindows[ i ]->winIsHidden() == TRUE )
+		if( m_commandWindows[ i ]->winIsHidden() == true )
 			continue;
 
 		// don't consider slots that don't have commands
@@ -413,9 +413,9 @@ void ControlBar::updateContextMultiSelect()
 
 		// check the count of objects that can do the command and enable/disable the control,
 		if( objectsThatCanDoCommand[ i ] > 0 )
-			m_commandWindows[ i ]->winEnable( TRUE );
+			m_commandWindows[ i ]->winEnable( true );
 		else
-			m_commandWindows[ i ]->winEnable( FALSE );
+			m_commandWindows[ i ]->winEnable( false );
 
 	}
 

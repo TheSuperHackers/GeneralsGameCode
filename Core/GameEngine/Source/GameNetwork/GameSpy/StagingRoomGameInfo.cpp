@@ -763,7 +763,7 @@ AsciiString GameSpyStagingRoom::generateLadderGameResultsPacket()
 
 void GameSpyStagingRoom::launchGame()
 {
-	setGameInProgress(TRUE);
+	setGameInProgress(true);
 
 	// Set up the game network
 	AsciiString user;

@@ -255,7 +255,7 @@ Win32Mouse::Win32Mouse()
 		for (Int j=0; j<MAX_2D_CURSOR_DIRECTIONS; j++)
 			cursorResources[i][j]=nullptr;
 	m_directionFrame=0; //points up.
-	m_lostFocus = FALSE;
+	m_lostFocus = false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -282,7 +282,7 @@ void Win32Mouse::init()
 	// moves report the current cursor position and not deltas, our mouse
 	// needs to process those positions as absolute and not relative
 	//
-	m_inputMovesAbsolute = TRUE;
+	m_inputMovesAbsolute = true;
 
 }
 
@@ -380,7 +380,7 @@ void Win32Mouse::initCursorResources()
 						m_cursorInfo[cursor].textureName.str());
 
 				// check for a MOD cursor.
-				Bool loaded = FALSE;
+				Bool loaded = false;
 				const std::vector<AsciiString>& modDirs = TheGlobalData->m_modDirs;
 				for (std::vector<AsciiString>::const_iterator it = modDirs.begin(); it != modDirs.end(); ++it)
 				{
@@ -390,7 +390,7 @@ void Win32Mouse::initCursorResources()
 					if (TheLocalFileSystem->doesFileExist(fname.str()))
 					{
 						cursorResources[cursor][direction]=LoadCursorFromFile(fname.str());
-						loaded = TRUE;
+						loaded = true;
 						break;
 					}
 				}

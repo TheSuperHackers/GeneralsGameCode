@@ -82,26 +82,26 @@ Bool SabotageSuperweaponCrateCollide::isValidToExecute( const Object *other ) co
 	if( !CrateCollide::isValidToExecute(other) )
 	{
 		//Extend functionality.
-		return FALSE;
+		return false;
 	}
 
 	if( other->isEffectivelyDead() )
 	{
 		//Can't sabotage dead structures
-		return FALSE;
+		return false;
 	}
 
 	if( !other->isKindOf( KINDOF_FS_SUPERWEAPON ) && !other->isKindOf( KINDOF_FS_STRATEGY_CENTER ) )
 	{
 		//We can only sabotage superweapon structures.
-		return FALSE;
+		return false;
 	}
 
 #if !RETAIL_COMPATIBLE_CRC
 	if (other->getStatusBits().testForAny(MAKE_OBJECT_STATUS_MASK2(OBJECT_STATUS_UNDER_CONSTRUCTION, OBJECT_STATUS_SOLD)))
 	{
 		// TheSuperHackers @bugfix Stubbjax 03/08/2025 Can't enter something being sold or under construction.
-		return FALSE;
+		return false;
 	}
 #endif
 
@@ -109,10 +109,10 @@ Bool SabotageSuperweaponCrateCollide::isValidToExecute( const Object *other ) co
 	if( r != ENEMIES )
 	{
 		//Can only sabotage enemy buildings.
-		return FALSE;
+		return false;
 	}
 
-	return TRUE;
+	return true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -152,7 +152,7 @@ Bool SabotageSuperweaponCrateCollide::executeCrateBehavior( Object *other )
 		sp->startPowerRecharge();
 	}
 
-	return TRUE;
+	return true;
 }
 
 // ------------------------------------------------------------------------------------------------

@@ -49,10 +49,10 @@ HeightDieUpdateModuleData::HeightDieUpdateModuleData()
 {
 
 	m_targetHeightAboveTerrain = 0.0f;
-	m_targetHeightIncludesStructures = FALSE;
-	m_onlyWhenMovingDown = FALSE;
+	m_targetHeightIncludesStructures = false;
+	m_onlyWhenMovingDown = false;
 	m_destroyAttachedParticlesAtHeight = -1.0f;
-	m_snapToGroundOnDeath = FALSE;
+	m_snapToGroundOnDeath = false;
 	m_initialDelay = 0;
 
 }
@@ -89,8 +89,8 @@ void HeightDieUpdateModuleData::buildFieldParse(MultiIniFieldParse& p)
 HeightDieUpdate::HeightDieUpdate( Thing *thing, const ModuleData* moduleData )
 																: UpdateModule( thing, moduleData )
 {
-	m_hasDied = FALSE;
-	m_particlesDestroyed = FALSE;
+	m_hasDied = false;
+	m_particlesDestroyed = false;
 	m_lastPosition.x = -1.0f;
 	m_lastPosition.y = -1.0f;
 	m_lastPosition.z = -1.0f;
@@ -136,15 +136,15 @@ UpdateSleepTime HeightDieUpdate::update()
 	// get our current position
 	const Coord3D *pos = getObject()->getPosition();
 
-	Bool directionOK = TRUE;
-	if( m_hasDied == FALSE )
+	Bool directionOK = true;
+	if( m_hasDied == false )
 	{
 
 		if( modData->m_onlyWhenMovingDown )
 		{
 
 			if( pos->z >= m_lastPosition.z )
-				directionOK = FALSE;
+				directionOK = false;
 
 		}
 
@@ -174,7 +174,7 @@ UpdateSleepTime HeightDieUpdate::update()
 		// if we consider objects under us ... we will die when we are the specified distance above
 		// those objects
 		//
-		if( modData->m_targetHeightIncludesStructures == TRUE )
+		if( modData->m_targetHeightIncludesStructures == true )
 		{
 
 			// scan all objects in the radius of our extent and find the tallest height among them
@@ -236,7 +236,7 @@ UpdateSleepTime HeightDieUpdate::update()
 			getObject()->kill();
 
 			// we have died ... don't do this again
-			m_hasDied = TRUE;
+			m_hasDied = true;
 
 		}
 
@@ -246,14 +246,14 @@ UpdateSleepTime HeightDieUpdate::update()
 	// if our height is below the destroy attached particles height above the terrain, clean
 	// them up from the particle system
 	//
-	if( m_particlesDestroyed == FALSE && pos->z < modData->m_destroyAttachedParticlesAtHeight && (m_hasDied || directionOK) )
+	if( m_particlesDestroyed == false && pos->z < modData->m_destroyAttachedParticlesAtHeight && (m_hasDied || directionOK) )
 	{
 
 		// destroy them
 		TheParticleSystemManager->destroyAttachedSystems( getObject() );
 
 		// don't do this again
-		m_particlesDestroyed = TRUE;
+		m_particlesDestroyed = true;
 
 	}
 

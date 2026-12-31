@@ -83,7 +83,7 @@ public:
 		m_depositFrame = 0;
 		m_depositAmount = 0;
 		m_initialCaptureBonus = 0;
-		m_isActualMoney = TRUE;
+		m_isActualMoney = true;
 		m_upgradeBoost.clear();
 	}
 

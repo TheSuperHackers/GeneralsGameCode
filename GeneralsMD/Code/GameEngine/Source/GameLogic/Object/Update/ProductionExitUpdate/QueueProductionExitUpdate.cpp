@@ -85,11 +85,11 @@ void QueueProductionExitUpdate::exitObjectViaDoor( Object *newObj, ExitDoorType 
 		loc.Set( md->m_unitCreatePoint.x, md->m_unitCreatePoint.y, md->m_unitCreatePoint.z );
 		transform->Transform_Vector( *transform, loc, &loc );
 
-		Bool creationInAir = FALSE;
+		Bool creationInAir = false;
 		if( TheTerrainLogic )
 		{
 			if( loc.Z != TheTerrainLogic->getGroundHeight( loc.X, loc.Y ) )
-				creationInAir = TRUE;
+				creationInAir = true;
 		}
 		// make sure the point is on the terrain
 		if( creationInAir && !md->m_allowAirborneCreationData )
@@ -166,7 +166,7 @@ Bool QueueProductionExitUpdate::getExitPosition( Coord3D& exitPosition ) const
 {
 	const Object *obj = getObject();
 	if (!obj)
-		return FALSE;
+		return false;
 
 	const Matrix3D *transform = obj->getTransformMatrix();
 
@@ -180,7 +180,7 @@ Bool QueueProductionExitUpdate::getExitPosition( Coord3D& exitPosition ) const
 	exitPosition.y = loc.Y;
 	exitPosition.z = loc.Z;
 
-	return TRUE;
+	return true;
 
 }
 
@@ -205,7 +205,7 @@ Bool QueueProductionExitUpdate::isFreeToExit() const
 
 	if ( stillBursting )
 	{
-		return TRUE;
+		return true;
 	}
 
 	return ( ! stillDelaying );
@@ -289,7 +289,7 @@ Bool QueueProductionExitUpdate::getNaturalRallyPoint( Coord3D& rallyPoint, Bool 
 	const Matrix3D *transform = getObject()->getTransformMatrix();
 	transform->Transform_Vector( *transform, p, &p );
 	rallyPoint.x = p.X; rallyPoint.y = p.Y; rallyPoint.z = p.Z;
-	return TRUE;
+	return true;
 }
 
 // ------------------------------------------------------------------------------------------------

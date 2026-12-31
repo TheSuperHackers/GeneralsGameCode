@@ -330,7 +330,7 @@ static void shutdownComplete( WindowLayout *layout )
 	isShuttingDown = false;
 
 	// hide the layout
-	layout->hide( TRUE );
+	layout->hide( true );
 
 	// our shutdown is complete
 	TheShell->shutdownComplete( layout, (nextScreen != nullptr) );
@@ -455,7 +455,7 @@ void WOLLoginMenuInit( WindowLayout *layout, void *userData )
 	{
 		if ( GadgetStaticTextGetText( esrbTitle ).getLength() < 2 )
 		{
-			esrbParent->winHide(TRUE);
+			esrbParent->winHide(true);
 		}
 	}
 
@@ -606,7 +606,7 @@ void WOLLoginMenuInit( WindowLayout *layout, void *userData )
 		// look for cached nicks to add
 		AsciiString lastName;
 		AsciiString lastEmail;
-		Bool markCheckBox = FALSE;
+		Bool markCheckBox = false;
 		UserPreferences::const_iterator it = loginPref->find("lastName");
 		if (it != loginPref->end())
 		{
@@ -650,7 +650,7 @@ void WOLLoginMenuInit( WindowLayout *layout, void *userData )
 			pass.translate(year);
 			GadgetTextEntrySetText(textEntryYear, pass);
 
-			markCheckBox = TRUE;
+			markCheckBox = true;
 		}
 
 		// fill in list of nicks for selected email, selecting the most recent
@@ -671,13 +671,13 @@ void WOLLoginMenuInit( WindowLayout *layout, void *userData )
 		if (selectedPos >= 0)
 		{
 			GadgetComboBoxSetSelectedPos(comboBoxLoginName, selectedPos);
-			markCheckBox = TRUE;
+			markCheckBox = true;
 		}
 		// always start with not storing information
 		if( markCheckBox)
-			GadgetCheckBoxSetChecked(checkBoxRememberPassword, TRUE);
+			GadgetCheckBoxSetChecked(checkBoxRememberPassword, true);
 		else
-			GadgetCheckBoxSetChecked(checkBoxRememberPassword, FALSE);
+			GadgetCheckBoxSetChecked(checkBoxRememberPassword, false);
 #ifdef ALLOW_NON_PROFILED_LOGIN
 	}
 	else
@@ -703,17 +703,17 @@ void WOLLoginMenuInit( WindowLayout *layout, void *userData )
 	}
 #endif // ALLOW_NON_PROFILED_LOGIN
 
-	EnableLoginControls(TRUE);
+	EnableLoginControls(true);
 
 	// Show Menu
-	layout->hide( FALSE );
+	layout->hide( false );
 
 	// Set Keyboard to Main Parent
 
 	RaiseGSMessageBox();
 
 	OptionPreferences optionPref;
-	if (!optionPref.getBool("SawTOS", TRUE))
+	if (!optionPref.getBool("SawTOS", true))
 	{
 		TheWindowManager->winSendSystemMsg( parentWOLLogin, GBM_SELECTED,
 																			(WindowMsgData)buttonTOS, buttonTOSID );
@@ -849,7 +849,7 @@ void WOLLoginMenuUpdate( WindowLayout * layout, void *userData)
 					title = TheGameText->fetch( "GUI:GSErrorTitle" );
 					body = TheGameText->fetch( disconMunkee );
 					GSMessageBoxOk( title, body );
-					EnableLoginControls( TRUE );
+					EnableLoginControls( true );
 
 					// kill & restart the threads
 					AsciiString motd = TheGameSpyInfo->getMOTD();
@@ -875,7 +875,7 @@ void WOLLoginMenuUpdate( WindowLayout * layout, void *userData)
 		title = TheGameText->fetch( "GUI:GSErrorTitle" );
 		body = TheGameText->fetch( disconMunkee );
 		GSMessageBoxOk( title, body );
-		EnableLoginControls( TRUE );
+		EnableLoginControls( true );
 
 		// kill & restart the threads
 		AsciiString motd = TheGameSpyInfo->getMOTD();
@@ -942,28 +942,28 @@ static Bool isNickOkay(UnicodeString nick)
 
 	Int len = nick.getLength();
 	if (len == 0)
-		return TRUE;
+		return true;
 
 	if (len == 1 && nick.getCharAt(0) == L'-')
-		return FALSE;
+		return false;
 
 	WideChar newChar = nick.getCharAt(len-1);
 	if (wcschr(legalIRCChars, newChar) == nullptr)
-		return FALSE;
+		return false;
 
-	return TRUE;
+	return true;
 }
 
 static Bool isAgeOkay(AsciiString &month, AsciiString &day, AsciiString year)
 {
 	if(month.isEmpty() || day.isEmpty() || year.isEmpty() || year.getLength() != 4)
-		return FALSE;
+		return false;
 
 	Int monthInt = atoi(month.str());
 	Int dayInt = atoi(day.str());
 
 	if(monthInt > 12 || dayInt > 31)
-		return FALSE;
+		return false;
 		// setup date buffer for local region date format
 	month.format("%02.2d",monthInt);
 	day.format("%02.2d",dayInt);
@@ -978,9 +978,9 @@ static Bool isAgeOkay(AsciiString &month, AsciiString &day, AsciiString year)
 	Int sysVal = atoi(dateBuffer);
 	Int userVal = atoi(year.str());
 	if(sysVal - userVal >= 14)
-		return TRUE;
+		return true;
 	else if( sysVal - userVal <= 12)
-		return FALSE;
+		return false;
 
 	GetDateFormat( LOCALE_SYSTEM_DEFAULT,
 								 0, nullptr,
@@ -989,9 +989,9 @@ static Bool isAgeOkay(AsciiString &month, AsciiString &day, AsciiString year)
 	sysVal = atoi(dateBuffer);
 	userVal = atoi(month.str());
 	if(sysVal - userVal >0 )
-		return TRUE;
+		return true;
 	else if( sysVal -userVal < 0 )
-		return FALSE;
+		return false;
 //	month.format("%02.2d",userVal);
 	GetDateFormat( LOCALE_SYSTEM_DEFAULT,
 								 0, nullptr,
@@ -1000,9 +1000,9 @@ static Bool isAgeOkay(AsciiString &month, AsciiString &day, AsciiString year)
 	sysVal = atoi(dateBuffer);
 	userVal = atoi(day.str());
 	if(sysVal - userVal< 0)
-		return FALSE;
+		return false;
 //	day.format("%02.2d",userVal);
-	return TRUE;
+	return true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1031,7 +1031,7 @@ WindowMsgHandledType WOLLoginMenuSystem( GameWindow *window, UnsignedInt msg,
 			{
 				// if we're givin the opportunity to take the keyboard focus we must say we want it
 				if( mData1 == TRUE )
-					*(Bool *)mData2 = TRUE;
+					*(Bool *)mData2 = true;
 
 				return MSG_HANDLED;
 			}
@@ -1249,7 +1249,7 @@ WindowMsgHandledType WOLLoginMenuSystem( GameWindow *window, UnsignedInt msg,
 							strlcpy(req.arg.login.nick, login.str(), ARRAY_SIZE(req.arg.login.nick));
 							strlcpy(req.arg.login.email, email.str(), ARRAY_SIZE(req.arg.login.email));
 							strlcpy(req.arg.login.password, password.str(), ARRAY_SIZE(req.arg.login.password));
-							req.arg.login.hasFirewall = TRUE;
+							req.arg.login.hasFirewall = true;
 
 							TheGameSpyInfo->setLocalBaseName( login );
 							//TheGameSpyInfo->setLocalProfileID( resp.player.profileID );
@@ -1271,7 +1271,7 @@ WindowMsgHandledType WOLLoginMenuSystem( GameWindow *window, UnsignedInt msg,
 								loginPref->addLogin(email, login, password, date);
 							}
 
-							EnableLoginControls( FALSE );
+							EnableLoginControls( false );
 
 							// fire off some pings
 							startPings();
@@ -1301,7 +1301,7 @@ WindowMsgHandledType WOLLoginMenuSystem( GameWindow *window, UnsignedInt msg,
 					else
 					{
 						// not the profile screen - switch to it
-						buttonPushed = TRUE;
+						buttonPushed = true;
 						nextScreen = "Menus/GameSpyLoginProfile.wnd";
 						TheShell->pop();
 					}
@@ -1363,7 +1363,7 @@ WindowMsgHandledType WOLLoginMenuSystem( GameWindow *window, UnsignedInt msg,
 							{
 								loginPref->forgetLogin(email);
 							}
-							EnableLoginControls( FALSE );
+							EnableLoginControls( false );
 
 							// fire off some pings
 							startPings();
@@ -1406,7 +1406,7 @@ WindowMsgHandledType WOLLoginMenuSystem( GameWindow *window, UnsignedInt msg,
 							(*loginPref)["lastName"] = login;
 							loginPref->erase("lastEmail");
 							(*loginPref)["useProfiles"] = "no";
-							EnableLoginControls( FALSE );
+							EnableLoginControls( false );
 
 							// fire off some pings
 							startPings();
@@ -1417,7 +1417,7 @@ WindowMsgHandledType WOLLoginMenuSystem( GameWindow *window, UnsignedInt msg,
 				}
 				else if ( controlID == buttonTOSID )
 				{
-					parentTOS->winHide(FALSE);
+					parentTOS->winHide(false);
 					// The terms of service are a UTF-8 text file.
 					GadgetListBoxReset(listboxTOS);
 					AsciiString fileName;
@@ -1453,20 +1453,20 @@ WindowMsgHandledType WOLLoginMenuSystem( GameWindow *window, UnsignedInt msg,
 						theFile->close();
 						theFile = nullptr;
 					}
-					EnableLoginControls( FALSE );
-					buttonBack->winEnable(FALSE);
+					EnableLoginControls( false );
+					buttonBack->winEnable(false);
 
 				}
 				else if ( controlID == buttonTOSOKID )
 				{
-					EnableLoginControls( TRUE );
+					EnableLoginControls( true );
 
-					parentTOS->winHide(TRUE);
+					parentTOS->winHide(true);
 
 					OptionPreferences optionPref;
 					optionPref["SawTOS"] = "yes";
 					optionPref.write();
-					buttonBack->winEnable(TRUE);
+					buttonBack->winEnable(true);
 				}
 				break;
 			}

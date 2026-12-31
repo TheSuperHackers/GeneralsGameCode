@@ -117,12 +117,12 @@ struct TrackPoint
 		m_distanceFromPrev = 0;
 		m_distanceFromFirst = 0;
 		m_handle = 0xfacade;
-		m_isFirstPoint = FALSE;
-		m_isLastPoint = FALSE;
-		m_isTunnelOrBridge = FALSE;
-		m_isStation = FALSE;
-		m_isDisembark = FALSE;
-		m_isPingPong = FALSE;
+		m_isFirstPoint = false;
+		m_isLastPoint = false;
+		m_isTunnelOrBridge = false;
+		m_isStation = false;
+		m_isDisembark = false;
+		m_isPingPong = false;
 	};
 
 
@@ -158,8 +158,8 @@ struct TrainTrack
 	void clear()
 	{
 		m_pointList.clear();
-		m_isLooping = FALSE;
-		m_isValid = FALSE;
+		m_isLooping = false;
+		m_isValid = false;
 		m_refCount = 0;
 		m_length = 0.0f;
 	};
@@ -220,9 +220,9 @@ public:
 
 	// PhysicsBehavior methods
 	virtual void onCollide( Object *other, const Coord3D *loc, const Coord3D *normal ) override;
-	virtual Bool wouldLikeToCollideWith(const Object* other) const override {return FALSE;}; // will need to add this!
-	virtual Bool isHijackedVehicleCrateCollide() const override {return FALSE;};
-	virtual Bool isCarBombCrateCollide() const override {return FALSE;};
+	virtual Bool wouldLikeToCollideWith(const Object* other) const override {return false;}; // will need to add this!
+	virtual Bool isHijackedVehicleCrateCollide() const override {return false;};
+	virtual Bool isCarBombCrateCollide() const override {return false;};
 	virtual Bool isRailroad() const override;
 	virtual UpdateSleepTime update() override;
 
@@ -256,7 +256,7 @@ protected:
 	void updatePositionTrackDistance( PullInfo *pullerInfo, PullInfo *myInfo );
 	void loadTrackData();
 	void createCarriages();
-	void FindPosByPathDistance( Coord3D *pos, const Real dist, const Real length, Bool setState = FALSE );
+	void FindPosByPathDistance( Coord3D *pos, const Real dist, const Real length, Bool setState = false );
 	void playImpactSound(Object *victim, const Coord3D *impactPosition);
 
 	StationTask m_nextStationTask;

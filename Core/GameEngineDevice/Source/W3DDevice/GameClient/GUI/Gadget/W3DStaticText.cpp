@@ -96,13 +96,13 @@ static void drawStaticTextText( GameWindow *window, WinInstanceData *instData,
 	//	wordWrap = 95;
 	text->setWordWrap(wordWrap);
 	if( BitIsSet(window->winGetStatus(), WIN_STATUS_WRAP_CENTERED)		)
-		text->setWordWrapCentered(TRUE);
+		text->setWordWrapCentered(true);
 	else
-		text->setWordWrapCentered(FALSE);
+		text->setWordWrapCentered(false);
 	if( BitIsSet( window->winGetStatus(), WIN_STATUS_HOTKEY_TEXT ) && TheGlobalData)
-		text->setUseHotkey(TRUE, TheGlobalData->m_hotKeyTextColor);
+		text->setUseHotkey(true, TheGlobalData->m_hotKeyTextColor);
 	else
-		text->setUseHotkey(FALSE, 0);
+		text->setUseHotkey(false, 0);
 
 
 	// how much space will this text take up
@@ -158,7 +158,7 @@ void W3DGadgetStaticTextDraw( GameWindow *window, WinInstanceData *instData )
 	window->winGetSize( &size.x, &size.y );
 
 	// get the colors we will use
-	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == FALSE )
+	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == false )
 	{
 
 		backColor					= GadgetStaticTextGetDisabledColor( window );
@@ -225,7 +225,7 @@ void W3DGadgetStaticTextImageDraw( GameWindow *window, WinInstanceData *instData
 	window->winGetSize( &size.x, &size.y );
 
 	// get the colors we will use
-	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == FALSE )
+	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == false )
 	{
 
 		image							= GadgetStaticTextGetDisabledImage( window );

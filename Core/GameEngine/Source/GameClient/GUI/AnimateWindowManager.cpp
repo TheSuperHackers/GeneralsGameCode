@@ -78,8 +78,8 @@ AnimateWindow::AnimateWindow()
 
 	m_restPos.x = m_restPos.y = 0;
 	m_vel.x = m_vel.y = 0.0f;
-	m_needsToFinish = FALSE;
-	m_isFinished = FALSE;
+	m_needsToFinish = false;
+	m_isFinished = false;
 	m_endTime = 0;
 	m_startTime = 0;
 }
@@ -132,8 +132,8 @@ AnimateWindowManager::AnimateWindowManager()
 	m_spiral = NEW ProcessAnimateWindowSpiral;
 	m_slideFromBottomTimed = NEW ProcessAnimateWindowSlideFromBottomTimed;
 	m_winList.clear();
-	m_needsUpdate = FALSE;
-	m_reverse = FALSE;
+	m_needsUpdate = false;
+	m_reverse = false;
 	m_winMustFinishList.clear();
 }
 AnimateWindowManager::~AnimateWindowManager()
@@ -158,8 +158,8 @@ void AnimateWindowManager::init()
 {
 	clearWinList(m_winList);
 	clearWinList(m_winMustFinishList);
-	m_needsUpdate = FALSE;
-	m_reverse = FALSE;
+	m_needsUpdate = false;
+	m_reverse = false;
 }
 
 void AnimateWindowManager::reset()
@@ -167,8 +167,8 @@ void AnimateWindowManager::reset()
 	resetToRestPosition();
 	clearWinList(m_winList);
 	clearWinList(m_winMustFinishList);
-	m_needsUpdate = FALSE;
-	m_reverse = FALSE;
+	m_needsUpdate = false;
+	m_reverse = false;
 }
 
 // TheSuperHackers @tweak bobtista 04/08/2026 Advances the animations by a fractional base rate frame
@@ -183,7 +183,7 @@ void AnimateWindowManager::update()
 	if(m_needsUpdate)
 	{
 		AnimateWindowList::iterator it = m_winMustFinishList.begin();
-		m_needsUpdate = FALSE;
+		m_needsUpdate = false;
 
 		while (it != m_winMustFinishList.end())
 		{
@@ -199,12 +199,12 @@ void AnimateWindowManager::update()
 				if(m_reverse)
 				{
 					if(!processAnim->reverseAnimateWindow(animWin, deltaFrames))
-						m_needsUpdate = TRUE;
+						m_needsUpdate = true;
 				}
 				else
 				{
 					if(!processAnim->updateAnimateWindow(animWin, deltaFrames))
-						m_needsUpdate = TRUE;
+						m_needsUpdate = true;
 				}
 			}
 
@@ -270,7 +270,7 @@ void AnimateWindowManager::registerGameWindow(GameWindow *win, AnimTypes animTyp
 	if(needsToFinish)
 	{
 		m_winMustFinishList.push_back(animWin);
-		m_needsUpdate = TRUE;
+		m_needsUpdate = true;
 	}
 	else
 		m_winList.push_back(animWin);
@@ -319,8 +319,8 @@ ProcessAnimateWindow *AnimateWindowManager::getProcessAnimate( AnimTypes animTyp
 void AnimateWindowManager::reverseAnimateWindow()
 {
 
-	m_reverse = TRUE;
-	m_needsUpdate = TRUE;
+	m_reverse = true;
+	m_needsUpdate = true;
 	ProcessAnimateWindow *processAnim = nullptr;
 
 	UnsignedInt maxDelay = 0;
@@ -354,7 +354,7 @@ void AnimateWindowManager::reverseAnimateWindow()
 			processAnim->initReverseAnimateWindow( animWin, maxDelay );
 		}
 
-		animWin->setFinished(FALSE);
+		animWin->setFinished(false);
 		it ++;
 	}
 
@@ -372,7 +372,7 @@ void AnimateWindowManager::reverseAnimateWindow()
 
 		if(processAnim)
 			processAnim->initReverseAnimateWindow(animWin);
-		animWin->setFinished(FALSE);
+		animWin->setFinished(false);
 		it ++;
 	}
 
@@ -381,8 +381,8 @@ void AnimateWindowManager::reverseAnimateWindow()
 void AnimateWindowManager::resetToRestPosition()
 {
 
-	m_reverse = TRUE;
-	m_needsUpdate = TRUE;
+	m_reverse = true;
+	m_needsUpdate = true;
 
 	AnimateWindowList::iterator it = m_winMustFinishList.begin();
 	while (it != m_winMustFinishList.end())

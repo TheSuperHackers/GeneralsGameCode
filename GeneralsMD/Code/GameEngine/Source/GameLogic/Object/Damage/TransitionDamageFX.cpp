@@ -55,19 +55,19 @@ TransitionDamageFXModuleData::TransitionDamageFXModuleData()
 			m_fxList[ i ][ j ].locInfo.loc.y = 0.0f;
 			m_fxList[ i ][ j ].locInfo.loc.z = 0.0f;
 			m_fxList[ i ][ j ].locInfo.locType = FX_DAMAGE_LOC_TYPE_COORD;
-			m_fxList[ i ][ j ].locInfo.randomBone = FALSE;
+			m_fxList[ i ][ j ].locInfo.randomBone = false;
 			m_OCL[ i ][ j ].ocl = nullptr;
 			m_OCL[ i ][ j ].locInfo.loc.x = 0.0f;
 			m_OCL[ i ][ j ].locInfo.loc.y = 0.0f;
 			m_OCL[ i ][ j ].locInfo.loc.z = 0.0f;
 			m_OCL[ i ][ j ].locInfo.locType = FX_DAMAGE_LOC_TYPE_COORD;
-			m_OCL[ i ][ j ].locInfo.randomBone = FALSE;
+			m_OCL[ i ][ j ].locInfo.randomBone = false;
 			m_particleSystem[ i ][ j ].particleSysTemplate = nullptr;
 			m_particleSystem[ i ][ j ].locInfo.loc.x = 0.0f;
 			m_particleSystem[ i ][ j ].locInfo.loc.y = 0.0f;
 			m_particleSystem[ i ][ j ].locInfo.loc.z = 0.0f;
 			m_particleSystem[ i ][ j ].locInfo.locType = FX_DAMAGE_LOC_TYPE_COORD;
-			m_particleSystem[ i ][ j ].locInfo.randomBone = FALSE;
+			m_particleSystem[ i ][ j ].locInfo.randomBone = false;
 
 		}
 
@@ -261,7 +261,7 @@ static Coord3D getLocalEffectPos( const FXLocInfo *locInfo, Drawable *draw, cons
 	if( locInfo->locType == FX_DAMAGE_LOC_TYPE_BONE && draw )
 	{
 
-		if( locInfo->randomBone == FALSE )
+		if( locInfo->randomBone == false )
 		{
 			Coord3D pos;
 

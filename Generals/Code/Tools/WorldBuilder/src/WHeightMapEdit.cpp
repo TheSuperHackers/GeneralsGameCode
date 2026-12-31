@@ -425,7 +425,7 @@ void WorldHeightMapEdit::loadDirectoryOfImages(const char *pFilePath)
 	}
 
 	FilenameList filenameList;
-	TheFileSystem->getFileListInDirectory(AsciiString(dirBuf), "*.*", filenameList, TRUE);
+	TheFileSystem->getFileListInDirectory(AsciiString(dirBuf), "*.*", filenameList, true);
 
 	if (filenameList.empty()) {
 		return;
@@ -2158,7 +2158,7 @@ Bool WorldHeightMapEdit::selectInvalidTeam()
 	}
 
 	MapObject *obj;
-	Bool anySelected = FALSE;
+	Bool anySelected = false;
 	for (obj=MapObject::TheMapObjectListPtr; obj; obj=obj->getNext()) {
 		if (obj->getFlag(FLAG_ROAD_FLAGS)) {
 			continue;
@@ -2173,7 +2173,7 @@ Bool WorldHeightMapEdit::selectInvalidTeam()
 			{
 				invalidTeamNames.insert("");
 				obj->setSelected(true);
-				anySelected = TRUE;
+				anySelected = true;
 				continue;
 			}
 
@@ -2185,7 +2185,7 @@ Bool WorldHeightMapEdit::selectInvalidTeam()
 			{
 				invalidTeamNames.insert(name);
 				obj->setSelected(true);
-				anySelected = TRUE;
+				anySelected = true;
 			}
 		}
 	}

@@ -80,7 +80,7 @@ MobMemberSlavedUpdate::MobMemberSlavedUpdate( Thing *thing, const ModuleData* mo
 	m_mobState = MOB_STATE_NONE;
 	m_primaryVictimID = INVALID_ID;
 	m_squirrellinessRatio = 0;
-	m_isSelfTasking = FALSE;
+	m_isSelfTasking = false;
 	m_catchUpCrisisTimer = 0;
 
 	// MDC: moving to GameLogicRandomValue.  This does not need to be synced, but having it so makes searches *so* much nicer.
@@ -315,12 +315,12 @@ UpdateSleepTime MobMemberSlavedUpdate::update()
 			{
 				if ( myAI->getLastCommandSource() != CMD_FROM_AI ) // I may have been told to attack directly more recently
 				{
-					Object *newTarget = myAI->getNextMoodTarget( FALSE, FALSE );
+					Object *newTarget = myAI->getNextMoodTarget( false, false );
 					if ( newTarget && ( newTarget != victim) ) // if there is someone else around to attack
 					{
 						victim = newTarget;
 						myAI->aiAttackObject( newTarget, 999, CMD_FROM_AI ); // go ahead and do it
-						m_isSelfTasking = TRUE;
+						m_isSelfTasking = true;
 					}
 				}
 
@@ -336,7 +336,7 @@ UpdateSleepTime MobMemberSlavedUpdate::update()
 				{
 			///		myAI->aiIdle( CMD_FROM_AI );// auto acquire mode
 				}
-				m_isSelfTasking = FALSE;
+				m_isSelfTasking = false;
 			}
 		}
 		else

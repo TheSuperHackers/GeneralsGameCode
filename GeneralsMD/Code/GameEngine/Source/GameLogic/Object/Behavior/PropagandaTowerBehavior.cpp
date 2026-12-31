@@ -85,7 +85,7 @@ PropagandaTowerBehaviorModuleData::PropagandaTowerBehaviorModuleData()
 	m_pulseFX = nullptr;
 	m_upgradeRequired = nullptr;
 	m_upgradedPulseFX = nullptr;
-	m_affectsSelf = FALSE;
+	m_affectsSelf = false;
 
 }
 
@@ -244,7 +244,7 @@ UpdateSleepTime PropagandaTowerBehavior::update()
 		{
 
 			// give any bonus to this object
-			effectLogic( obj, TRUE, getPropagandaTowerBehaviorModuleData() );
+			effectLogic( obj, true, getPropagandaTowerBehaviorModuleData() );
 
 			// record this element as the previous one found in the list
 			prev = curr;
@@ -297,15 +297,15 @@ void PropagandaTowerBehavior::effectLogic( Object *obj, Bool giving,
 	// if giving the effect
 	if( giving )
 	{
-		if ( obj->hasAnyDamageWeapon() == TRUE )
+		if ( obj->hasAnyDamageWeapon() == true )
 		{
-			if( obj->testWeaponBonusCondition( WEAPONBONUSCONDITION_ENTHUSIASTIC ) == FALSE )
+			if( obj->testWeaponBonusCondition( WEAPONBONUSCONDITION_ENTHUSIASTIC ) == false )
 				obj->setWeaponBonusCondition( WEAPONBONUSCONDITION_ENTHUSIASTIC );
 
 
 			if (effectUpgraded)
 			{
-				if (obj->testWeaponBonusCondition( WEAPONBONUSCONDITION_SUBLIMINAL ) == FALSE)
+				if (obj->testWeaponBonusCondition( WEAPONBONUSCONDITION_SUBLIMINAL ) == false)
 					obj->setWeaponBonusCondition( WEAPONBONUSCONDITION_SUBLIMINAL );
 			}
 
@@ -360,7 +360,7 @@ void PropagandaTowerBehavior::removeAllInfluence()
 
 		obj = TheGameLogic->findObjectByID( o->objectID );
 		if( obj )
-			effectLogic( obj, FALSE, getPropagandaTowerBehaviorModuleData() );
+			effectLogic( obj, false, getPropagandaTowerBehaviorModuleData() );
 
 	}
 
@@ -386,7 +386,7 @@ void PropagandaTowerBehavior::doScan()
 	ObjectTracker *newInsideList = nullptr;
 
 	// The act of scanning is when we play our effect
-	Bool upgradePresent = FALSE;
+	Bool upgradePresent = false;
 	if( m_upgradeRequired )
 	{
 
@@ -428,7 +428,7 @@ void PropagandaTowerBehavior::doScan()
 	}
 
 
-  Bool doFX = TRUE;
+  Bool doFX = true;
     // if it is us, or if it is he and we do see him
   Object *overlord = us->getContainedBy();
   if ( overlord )
@@ -436,7 +436,7 @@ void PropagandaTowerBehavior::doScan()
 	  if ( us->getControllingPlayer() != rts::getObservedOrLocalPlayer() )// dealing with someone else's tower
     {
       if ( overlord->testStatus( OBJECT_STATUS_STEALTHED ) && !overlord->testStatus( OBJECT_STATUS_DETECTED ) )
-        doFX = FALSE;// so they don't give up their position
+        doFX = false;// so they don't give up their position
 
     }
 
@@ -463,14 +463,14 @@ void PropagandaTowerBehavior::doScan()
 	{
 		if ( us->testStatus( OBJECT_STATUS_STEALTHED ) && !us->testStatus( OBJECT_STATUS_DETECTED ) )
 		{
-			doFX = FALSE;// Certainly don't play if we ourselves are stealthed.
+			doFX = false;// Certainly don't play if we ourselves are stealthed.
 		}
 	}
 
   if ( doFX )
   {
     // play the right pulse
-	  if( upgradePresent == TRUE )
+	  if( upgradePresent == true )
 		  FXList::doFXObj( modData->m_upgradedPulseFX, us );
 	  else
 		  FXList::doFXObj( modData->m_pulseFX, us );
@@ -532,7 +532,7 @@ void PropagandaTowerBehavior::doScan()
 
 			obj = TheGameLogic->findObjectByID( curr->objectID );
 			if( obj )
-				effectLogic( obj, FALSE, modData );
+				effectLogic( obj, false, modData );
 
 		}
 

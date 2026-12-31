@@ -271,15 +271,15 @@ inline Bool WaterRenderObjClass::worldToGridSpace(Real worldX, Real worldY, Real
 	gridY = ooGridCellSize * (dx * m_gridDirectionY.X + dy * m_gridDirectionY.Y);
 
 	if (gridX < 0)
-		return FALSE;
+		return false;
 	if (gridX > m_gridCellsX-1 )
-		return FALSE;
+		return false;
 	if (gridY < 0)
-		return FALSE;
+		return false;
 	if (gridY > m_gridCellsY-1 )
-		return FALSE;
+		return false;
 
-	return TRUE;
+	return true;
 }
 
 extern WaterRenderObjClass *TheWaterRenderObj; ///<global water rendering object

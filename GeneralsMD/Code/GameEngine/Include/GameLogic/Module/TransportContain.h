@@ -83,8 +83,8 @@ public:
 	virtual void onRemoving( Object *obj ) override;			///< object no longer contains 'obj'
 	virtual UpdateSleepTime update() override;							///< called once per frame
 
-	virtual Bool isRiderChangeContain() const override { return FALSE; }
-  virtual Bool isSpecialOverlordStyleContainer() const override {return FALSE;}
+	virtual Bool isRiderChangeContain() const override { return false; }
+  virtual Bool isSpecialOverlordStyleContainer() const override {return false;}
 
 	virtual Int getContainMax() const override;
 
@@ -93,7 +93,7 @@ public:
 	virtual Bool isExitBusy() const override;	///< Contain style exiters are getting the ability to space out exits, so ask this before reserveDoor as a kind of no-commitment check.
 	virtual ExitDoorType reserveDoorForExit( const ThingTemplate* objType, Object *specificObject ) override;
 	virtual void unreserveDoorForExit( ExitDoorType exitDoor ) override;
-	virtual Bool isDisplayedOnControlBar() const override {return TRUE;}///< Does this container display its contents on the ControlBar?
+	virtual Bool isDisplayedOnControlBar() const override {return true;}///< Does this container display its contents on the ControlBar?
 
 protected:
 

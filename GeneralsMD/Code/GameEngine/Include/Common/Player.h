@@ -475,7 +475,7 @@ public:
 		size. It fills in the array to the correct counts. This is handy because we must traverse
 		the player's list-of-objects only once.
 	*/
-	void countObjectsByThingTemplate(Int numTmplates, const ThingTemplate* const * things, Bool ignoreDead, Int *counts, Bool ignoreUnderConstruction = TRUE ) const;
+	void countObjectsByThingTemplate(Int numTmplates, const ThingTemplate* const * things, Bool ignoreDead, Int *counts, Bool ignoreUnderConstruction = true ) const;
 
 	/**
 		simply returns the number of buildings owned by this player

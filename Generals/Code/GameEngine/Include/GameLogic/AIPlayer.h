@@ -114,7 +114,7 @@ public:
 		m_stopQueueing(false),
 		m_reinforcementID(INVALID_ID),
 		m_frameStarted(0),
-		m_priorityBuild(FALSE)
+		m_priorityBuild(false)
 	{
 	}
 

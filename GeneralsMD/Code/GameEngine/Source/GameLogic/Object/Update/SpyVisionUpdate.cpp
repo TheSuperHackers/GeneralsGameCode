@@ -45,8 +45,8 @@ SpyVisionUpdate::SpyVisionUpdate( Thing *thing, const ModuleData* moduleData ) :
 {
 	m_deactivateFrame = 0;
 	setWakeFrame(getObject(), UPDATE_SLEEP_FOREVER);
-	m_currentlyActive = FALSE;
-	m_resetTimersNextUpdate = FALSE;
+	m_currentlyActive = false;
+	m_resetTimersNextUpdate = false;
 	m_disabledUntilFrame = 0;
 }
 
@@ -66,7 +66,7 @@ void SpyVisionUpdate::activateSpyVision( UnsignedInt duration )
 	else
 		m_deactivateFrame = now + duration;
 
-	doActivationWork( getObject()->getControllingPlayer(), TRUE );
+	doActivationWork( getObject()->getControllingPlayer(), true );
 
 	if( duration == 0 )
 		setWakeFrame(getObject(), UPDATE_SLEEP_FOREVER);
@@ -84,14 +84,14 @@ void SpyVisionUpdate::setDisabledUntilFrame( UnsignedInt frame )
 		//Turn off the spy vision now since we are disabled
 		if( m_currentlyActive )
 		{
-			doActivationWork( getObject()->getControllingPlayer(), FALSE );
+			doActivationWork( getObject()->getControllingPlayer(), false );
 		}
 
 		//When should we wake up?
 		m_disabledUntilFrame = frame;
 
 		//Mark it so we can turn it on again on next update.
-		m_resetTimersNextUpdate = TRUE;
+		m_resetTimersNextUpdate = true;
 
 		//Now sleep until the disabled has expired. If it's expired again when we come back due to another
 		//sabotage or something else... we'll do the same thing over again.
@@ -101,7 +101,7 @@ void SpyVisionUpdate::setDisabledUntilFrame( UnsignedInt frame )
 	{
 		// Else it is a wakeup message.  Update does the turning on.
 		m_disabledUntilFrame = now;
-		m_resetTimersNextUpdate = TRUE;
+		m_resetTimersNextUpdate = true;
 		setWakeFrame(getObject(), UPDATE_SLEEP_NONE);
 	}
 }
@@ -113,8 +113,8 @@ void SpyVisionUpdate::onCapture( Player *oldOwner, Player *newOwner )
 	if( m_currentlyActive )
 	{
 		// If on, flick the switch real fast to get everything to update for the new owner
-		doActivationWork( oldOwner, FALSE );
-		doActivationWork( newOwner, TRUE );
+		doActivationWork( oldOwner, false );
+		doActivationWork( newOwner, true );
 	}
 }
 
@@ -140,14 +140,14 @@ UpdateSleepTime SpyVisionUpdate::update()
 	//immediately, but only for self powered objects.
 	if( m_resetTimersNextUpdate )
 	{
-		m_resetTimersNextUpdate = FALSE;
+		m_resetTimersNextUpdate = false;
 
 		if( data->m_selfPowered )
 		{
 			if( data->m_selfPoweredInterval == 0 )
 			{
 				//It's an always on self-powered special. So turn it back on now.
-				doActivationWork( getObject()->getControllingPlayer(), TRUE );
+				doActivationWork( getObject()->getControllingPlayer(), true );
 				return UPDATE_SLEEP( UPDATE_SLEEP_FOREVER );
 			}
 			else
@@ -161,13 +161,13 @@ UpdateSleepTime SpyVisionUpdate::update()
 	if( m_currentlyActive && (m_deactivateFrame <= TheGameLogic->getFrame()) )
 	{
 		// Turn off SpyVision.
-		doActivationWork( getObject()->getControllingPlayer(), FALSE );
+		doActivationWork( getObject()->getControllingPlayer(), false );
 
 		m_deactivateFrame = 0;
 	}
 	else if( !m_currentlyActive && data->m_selfPowered )
 	{
-		doActivationWork( getObject()->getControllingPlayer(), TRUE );
+		doActivationWork( getObject()->getControllingPlayer(), true );
 		if( data->m_selfPoweredDuration == 0 )
 			m_deactivateFrame = UINT_MAX;
 		else
@@ -210,7 +210,7 @@ void SpyVisionUpdate::onDelete()
 	// If I was left on at the time of death, then turn me off.
 	if( m_currentlyActive )
 	{
-		doActivationWork( getObject()->getControllingPlayer(), FALSE );
+		doActivationWork( getObject()->getControllingPlayer(), false );
 	}
 }
 

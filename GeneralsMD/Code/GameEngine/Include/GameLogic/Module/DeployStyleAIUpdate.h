@@ -59,8 +59,8 @@ public:
 		m_packTime = 0;
 		m_resetTurretBeforePacking = false;
 		m_turretsFunctionOnlyWhenDeployed = false;
-		m_turretsMustCenterBeforePacking = FALSE;
-		m_manualDeployAnimations = FALSE;
+		m_turretsMustCenterBeforePacking = false;
+		m_manualDeployAnimations = false;
 	}
 
 	static void buildFieldParse(MultiIniFieldParse& p)
@@ -103,7 +103,7 @@ public:
 	UnsignedInt getPackTime()						const { return getDeployStyleAIUpdateModuleData()->m_packTime; }
 	Bool doTurretsFunctionOnlyWhenDeployed() const { return getDeployStyleAIUpdateModuleData()->m_turretsFunctionOnlyWhenDeployed; }
 	Bool doTurretsHaveToCenterBeforePacking() const { return getDeployStyleAIUpdateModuleData()->m_turretsMustCenterBeforePacking; }
-	void setMyState( DeployStateTypes StateID, Bool reverseDeploy = FALSE );
+	void setMyState( DeployStateTypes StateID, Bool reverseDeploy = false );
 
 protected:
 

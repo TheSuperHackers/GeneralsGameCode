@@ -149,7 +149,7 @@ class File
 
 inline Char* File::getName() { return m_name;};
 inline Int File::getAccess() { return m_access;};
-inline void File::deleteOnClose() { m_deleteOnClose = TRUE;};
+inline void File::deleteOnClose() { m_deleteOnClose = true;};
 
 
 

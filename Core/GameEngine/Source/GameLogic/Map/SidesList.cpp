@@ -881,10 +881,10 @@ void SidesList::xfer( Xfer *xfer )
 
 		// xfer script list data that can change
 		scriptList = getSideInfo( i )->getScriptList();
-		scriptListPresent = scriptList ? TRUE : FALSE;
+		scriptListPresent = scriptList ? true : false;
 		xfer->xferBool( &scriptListPresent );
-		if( (scriptList == nullptr && scriptListPresent == TRUE) ||
-				(scriptList != nullptr && scriptListPresent == FALSE) )
+		if( (scriptList == nullptr && scriptListPresent == true) ||
+				(scriptList != nullptr && scriptListPresent == false) )
 		{
 
 			DEBUG_CRASH(( "SidesList::xfer - script list missing/present mismatch" ));
@@ -935,7 +935,7 @@ m_buildingName(AsciiString::TheEmptyString)
 	m_location.zero();
 	m_rallyPointOffset.x = 0.0f;
 	m_rallyPointOffset.y = 0.0f;
-	m_selected = FALSE;
+	m_selected = false;
 
 	Int i;
 	for (i=0; i<MAX_RESOURCE_GATHERERS; i++)

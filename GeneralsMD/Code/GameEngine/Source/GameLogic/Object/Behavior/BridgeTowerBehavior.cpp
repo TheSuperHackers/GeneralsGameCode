@@ -125,8 +125,8 @@ void BridgeTowerBehavior::onDamage( DamageInfo *damageInfo )
 		//
 		Object *source = TheGameLogic->findObjectByID( damageInfo->in.m_sourceID );
 		if( source == nullptr ||
-			  (source->isKindOf( KINDOF_BRIDGE ) == FALSE &&
-				 source->isKindOf( KINDOF_BRIDGE_TOWER ) == FALSE) )
+			  (source->isKindOf( KINDOF_BRIDGE ) == false &&
+				 source->isKindOf( KINDOF_BRIDGE_TOWER ) == false) )
 		{
 
 			for( Int i = 0; i < BRIDGE_MAX_TOWERS; ++i )
@@ -206,8 +206,8 @@ void BridgeTowerBehavior::onHealing( DamageInfo *damageInfo )
 		//
 		Object *source = TheGameLogic->findObjectByID( damageInfo->in.m_sourceID );
 		if( source == nullptr ||
-			  (source->isKindOf( KINDOF_BRIDGE ) == FALSE &&
-				 source->isKindOf( KINDOF_BRIDGE_TOWER ) == FALSE) )
+			  (source->isKindOf( KINDOF_BRIDGE ) == false &&
+				 source->isKindOf( KINDOF_BRIDGE_TOWER ) == false) )
 		{
 
 			for( Int i = 0; i < BRIDGE_MAX_TOWERS; ++i )
@@ -269,7 +269,7 @@ BridgeTowerBehaviorInterface *BridgeTowerBehavior::getBridgeTowerBehaviorInterfa
 {
 
 	// sanity
-	if( obj == nullptr || obj->isKindOf( KINDOF_BRIDGE_TOWER ) == FALSE )
+	if( obj == nullptr || obj->isKindOf( KINDOF_BRIDGE_TOWER ) == false )
 		return nullptr;
 
 	BehaviorModule **bmi;

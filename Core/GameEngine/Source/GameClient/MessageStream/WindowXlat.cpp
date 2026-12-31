@@ -169,7 +169,7 @@ WindowTranslator::~WindowTranslator()
 GameMessageDisposition WindowTranslator::translateGameMessage(const GameMessage *msg)
 {
 	GameMessageDisposition disp = KEEP_MESSAGE;
-	Bool forceKeepMessage = FALSE;
+	Bool forceKeepMessage = false;
 	WinInputReturnCode returnCode = WIN_INPUT_NOT_USED;
 
 	if (TheTacticalView && TheTacticalView->isMouseLocked())
@@ -216,7 +216,7 @@ GameMessageDisposition WindowTranslator::translateGameMessage(const GameMessage 
 			if( TheInGameUI && TheInGameUI->isPlacementAnchored() )
 			{
 				//If we release the button outside
-				forceKeepMessage = TRUE;
+				forceKeepMessage = true;
 			}
 			FALLTHROUGH; //FALL THROUGH INTENTIONALLY!
 		}
@@ -245,7 +245,7 @@ GameMessageDisposition WindowTranslator::translateGameMessage(const GameMessage 
 			if( TheShell && TheShell->isShellActive() )
 				returnCode = WIN_INPUT_USED;
 
-			if ( TheInGameUI && TheInGameUI->getInputEnabled() == FALSE )
+			if ( TheInGameUI && TheInGameUI->getInputEnabled() == false )
 				returnCode = WIN_INPUT_USED;
 
 			break;
@@ -271,7 +271,7 @@ GameMessageDisposition WindowTranslator::translateGameMessage(const GameMessage 
 			if( TheShell && TheShell->isShellActive() )
 				returnCode = WIN_INPUT_USED;
 
-			if ( TheInGameUI && TheInGameUI->getInputEnabled() == FALSE )
+			if ( TheInGameUI && TheInGameUI->getInputEnabled() == false )
 				returnCode = WIN_INPUT_USED;
 
 			break;
@@ -296,7 +296,7 @@ GameMessageDisposition WindowTranslator::translateGameMessage(const GameMessage 
 			if( TheShell && TheShell->isShellActive() )
 				returnCode = WIN_INPUT_USED;
 
-			if ( TheInGameUI && TheInGameUI->getInputEnabled() == FALSE )
+			if ( TheInGameUI && TheInGameUI->getInputEnabled() == false )
 				returnCode = WIN_INPUT_USED;
 
 			break;
@@ -336,7 +336,7 @@ GameMessageDisposition WindowTranslator::translateGameMessage(const GameMessage 
 			// Otherwise it would be possible to call user camera actions during scripted camera scenes.
 			if(returnCode != WIN_INPUT_USED &&
 				(key != KEY_ESC) &&
-				(TheInGameUI && (TheInGameUI->getInputEnabled() == FALSE)) )
+				(TheInGameUI && (TheInGameUI->getInputEnabled() == false)) )
 			{
 				returnCode = WIN_INPUT_USED;
 			}

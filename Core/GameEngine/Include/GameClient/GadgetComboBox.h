@@ -65,7 +65,7 @@ extern void GadgetComboBoxSetText( GameWindow *comboBox, UnicodeString text );
 extern Int  GadgetComboBoxAddEntry( GameWindow *comboBox, UnicodeString text, Color color );
 extern void GadgetComboBoxReset( GameWindow *comboBox );
 
-extern void GadgetComboBoxSetSelectedPos( GameWindow *comboBox, Int selectedIndex, Bool dontHide = FALSE );
+extern void GadgetComboBoxSetSelectedPos( GameWindow *comboBox, Int selectedIndex, Bool dontHide = false );
 extern void GadgetComboBoxGetSelectedPos( GameWindow *comboBox, Int *selectedIndex );
 extern void GadgetComboBoxSetItemData( GameWindow *comboBox, Int index, void *data );
 extern void *GadgetComboBoxGetItemData( GameWindow *comboBox, Int index );

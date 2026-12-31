@@ -45,7 +45,7 @@ WindowLayout::WindowLayout()
 	m_windowTail = nullptr;
 	m_windowCount = 0;
 
-	m_hidden = FALSE;
+	m_hidden = false;
 
 	m_init = nullptr;
 	m_update = nullptr;
@@ -191,7 +191,7 @@ Bool WindowLayout::load( AsciiString filename )
 
 	// sanity
 	if( filename.isEmpty() )
-		return FALSE;
+		return false;
 
 	//
 	// when we create new windows they are always placed on the top
@@ -209,7 +209,7 @@ Bool WindowLayout::load( AsciiString filename )
 
 		DEBUG_ASSERTCRASH( target, ("WindowLayout::load - Failed to load layout") );
 		DEBUG_LOG(( "WindowLayout::load - Unable to load layout file '%s'", filename.str() ));
-		return FALSE;
+		return false;
 
 	}
 
@@ -247,7 +247,7 @@ Bool WindowLayout::load( AsciiString filename )
 	setUpdate( info.update );
 	setShutdown( info.shutdown );
 
-	return TRUE;  // success
+	return true;  // success
 
 }
 

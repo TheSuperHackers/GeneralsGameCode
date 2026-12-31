@@ -105,7 +105,7 @@ void INI::parseHeaderTemplateDefinition( INI *ini )
 HeaderTemplate::HeaderTemplate() :
 m_font(nullptr),
 m_point(0),
-m_bold(FALSE)
+m_bold(false)
 {
 	m_fontName.clear();
 	m_name.clear();

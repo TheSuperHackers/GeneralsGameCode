@@ -52,8 +52,8 @@ public:
 	FXListDieModuleData()
 	{
 		m_defaultDeathFX = nullptr;
-		m_orientToObject = TRUE;
-		m_initiallyActive = TRUE; //Patch 1.02 -- Craptacular HACK -- should default to FALSE but only ONE case sets it false out of 847!
+		m_orientToObject = true;
+		m_initiallyActive = true; //Patch 1.02 -- Craptacular HACK -- should default to FALSE but only ONE case sets it false out of 847!
 	}
 
 	static void buildFieldParse(MultiIniFieldParse& p)

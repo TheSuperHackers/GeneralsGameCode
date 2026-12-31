@@ -195,7 +195,7 @@ public:
 	virtual void stepView() override {}; ///< Update view for every fixed time step
 
 	virtual void setZoomLimited( Bool limit ) override {}			///< limit the zoom height
-	virtual Bool isZoomLimited() const override { return TRUE; }							///< get status of zoom limit
+	virtual Bool isZoomLimited() const override { return true; }							///< get status of zoom limit
 
 	virtual void setWidth( Int width ) override { m_width = width; }
 	virtual Int getWidth() override { return m_width; }
@@ -269,16 +269,16 @@ public:
 	virtual void setCameraLockDrawable(Drawable *drawable) override { }
 
 	virtual void setMouseLock( Bool mouseLocked ) override {}					///< lock/unlock the mouse input to the tactical view
-	virtual Bool isMouseLocked() override { return FALSE; }			///< is the mouse input locked to the tactical view?
+	virtual Bool isMouseLocked() override { return false; }			///< is the mouse input locked to the tactical view?
 
 	virtual void setFieldOfView( Real angle ) override {};							///< Set the horizontal field of view angle
 	virtual Real getFieldOfView() override {return 0;};										///< Get the horizontal field of view angle
 
-	virtual Bool setViewFilterMode(enum FilterModes) override {return FALSE;}	///<stub
+	virtual Bool setViewFilterMode(enum FilterModes) override {return false;}	///<stub
 	virtual void setViewFilterPos(const Coord3D *pos) override {};	///<stub
 	virtual void setFadeParameters(Int fadeFrames, Int direction) override {};	///<stub
 	virtual void set3DWireFrameMode(Bool enable) override { }; ///<stub
-	virtual Bool setViewFilter(		enum FilterTypes m_viewFilterMode) override { return FALSE;}	///<stub
+	virtual Bool setViewFilter(		enum FilterTypes m_viewFilterMode) override { return false;}	///<stub
 	virtual enum FilterModes	 getViewFilterMode() override {return (enum FilterModes)0;}			///< Turns on viewport special effect (black & white mode)
 	virtual enum FilterTypes	 getViewFilterType() override {return (enum FilterTypes)0;}			///< Turns on viewport special effect (black & white mode)
 
@@ -540,7 +540,7 @@ void WbView3d::ReAcquireResources()
 {
 	if (TheTerrainRenderObject) {
 		TheTerrainRenderObject->ReAcquireResources();
-		TheTerrainRenderObject->loadRoadsAndBridges(nullptr,FALSE);
+		TheTerrainRenderObject->loadRoadsAndBridges(nullptr,false);
 		TheTerrainRenderObject->worldBuilderUpdateBridgeTowers( m_assetManager, m_scene );
 	}
 	m_drawObject->initData();
@@ -1070,7 +1070,7 @@ void WbView3d::updateFenceListObjects(MapObject *pObject)
 			Real scale = 1.0;
 			AsciiString modelName = getModelNameAndScale(pMapObj, &scale, BODY_PRISTINE);
 			// set render object, or create if we need to
-			if( renderObj == nullptr && modelName.isEmpty() == FALSE &&
+			if( renderObj == nullptr && modelName.isEmpty() == false &&
 					!modelName.startsWith("No ") )
 			{
 
@@ -1204,7 +1204,7 @@ void WbView3d::invalBuildListItemInView(BuildListInfo *pBuildToInval)
 					scale = tTemplate->getAssetScale();
 				}
 				// set render object, or create if we need to
-				if( renderObj == nullptr && modelName.isEmpty() == FALSE &&
+				if( renderObj == nullptr && modelName.isEmpty() == false &&
 						!modelName.startsWith("No ") )
 				{
 
@@ -1213,8 +1213,8 @@ void WbView3d::invalBuildListItemInView(BuildListInfo *pBuildToInval)
 					{
 						//add correct type of shadow
 						Shadow::ShadowTypeInfo shadowInfo;
-						shadowInfo.allowUpdates=FALSE;	//shadow image will never update
-						shadowInfo.allowWorldAlign=TRUE;	//shadow image will wrap around world objects
+						shadowInfo.allowUpdates=false;	//shadow image will never update
+						shadowInfo.allowWorldAlign=true;	//shadow image will wrap around world objects
 						strlcpy(shadowInfo.m_ShadowName, tTemplate->getShadowTextureName().str(), ARRAY_SIZE(shadowInfo.m_ShadowName));
 						DEBUG_ASSERTCRASH(shadowInfo.m_ShadowName[0] != '\0', ("this should be validated in ThingTemplate now"));
 						shadowInfo.m_type=(ShadowType)tTemplate->getShadowType();
@@ -1478,7 +1478,7 @@ void WbView3d::invalObjectInView(MapObject *pMapObjIn)
 			Real scale = 1.0;
 			AsciiString modelName = getModelNameAndScale(pMapObj, &scale, curDamageState);
 			// set render object, or create if we need to
-			if( renderObj == nullptr && modelName.isEmpty() == FALSE &&
+			if( renderObj == nullptr && modelName.isEmpty() == false &&
 					!modelName.startsWith("No ") )
 			{
 
@@ -1489,8 +1489,8 @@ void WbView3d::invalObjectInView(MapObject *pMapObjIn)
 				if( m_showShadows )
 				{
 					Shadow::ShadowTypeInfo shadowInfo;
-					shadowInfo.allowUpdates=FALSE;	//shadow image will never update
-					shadowInfo.allowWorldAlign=TRUE;	//shadow image will wrap around world objects
+					shadowInfo.allowUpdates=false;	//shadow image will never update
+					shadowInfo.allowWorldAlign=true;	//shadow image will wrap around world objects
 					if (tTemplate && tTemplate->getShadowType() != SHADOW_NONE && !(pMapObj->getFlags() & FLAG_DONT_RENDER))
 					{
 						//add correct type of shadow
@@ -2055,7 +2055,7 @@ void WbView3d::redraw()
 	DEBUG_ASSERTCRASH((m_heightMapRenderObj),("oops"));
 	if (m_heightMapRenderObj) {
 		if (m_needToLoadRoads) {
-			m_heightMapRenderObj->loadRoadsAndBridges(nullptr,FALSE);
+			m_heightMapRenderObj->loadRoadsAndBridges(nullptr,false);
 			m_heightMapRenderObj->worldBuilderUpdateBridgeTowers( m_assetManager, m_scene );
 			m_needToLoadRoads = false;
 		}
@@ -2315,7 +2315,7 @@ void WbView3d::initWW3D()
 
 		WW3D::Enable_Static_Sort_Lists(true);
 		WW3D::Set_Thumbnail_Enabled(false);
-		WW3D::Set_Screen_UV_Bias( TRUE );  ///< this makes text look good :)
+		WW3D::Set_Screen_UV_Bias( true );  ///< this makes text look good :)
 
 		W3DShaderManager::init();
 		init3dScene();

@@ -239,9 +239,9 @@ void W3DWaypointBuffer::drawWaypoints(RenderInfoClass &rinfo)
 					points[ numPoints ].Set( Vector3( exitPoint.x, exitPoint.y, exitPoint.z ) );
 					numPoints++;
 
-					Bool boxWrap = TRUE;
+					Bool boxWrap = true;
 					Coord3D naturalRallyPoint;
-					if (exitInterface->getNaturalRallyPoint(naturalRallyPoint, FALSE))//FALSE means "without the extra offset"
+					if (exitInterface->getNaturalRallyPoint(naturalRallyPoint, false))//FALSE means "without the extra offset"
 					{
 						if( !naturalRallyPoint.equals( exitPoint ) )
 						{
@@ -251,7 +251,7 @@ void W3DWaypointBuffer::drawWaypoints(RenderInfoClass &rinfo)
 						else
 						{
 							//Helipad rally point -- so don't use box wrapping.
-							boxWrap = FALSE;
+							boxWrap = false;
 						}
 					}
 					else

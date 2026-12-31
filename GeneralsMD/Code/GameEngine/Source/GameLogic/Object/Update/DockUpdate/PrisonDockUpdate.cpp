@@ -64,12 +64,12 @@ Bool PrisonDockUpdate::action( Object *docker, Object *drone )
 
 	// sanity
 	if( docker == nullptr )
-		return FALSE;
+		return false;
 
 	// if docker has no contents, do nothing and stop the dock process
 	ContainModuleInterface *contain = docker->getContain();
 	if( contain && contain->getContainCount() == 0 )
-		return FALSE;
+		return false;
 
 	// unload the prisoners from the docker into us
 	AIUpdateInterface *ai = docker->getAIUpdateInterface();
@@ -82,7 +82,7 @@ Bool PrisonDockUpdate::action( Object *docker, Object *drone )
 	powAI->unloadPrisonersToPrison( getObject() );
 
 	// end docking
-	return FALSE;
+	return false;
 
 }
 

@@ -77,14 +77,14 @@ LANAPI::LANAPI() : m_transport(nullptr)
 	m_expiration = 0;
 	m_localIP = 0;
 	m_inLobby = true;
-	m_isInLANMenu = TRUE;
+	m_isInLANMenu = true;
 	m_currentGame = nullptr;
 	m_broadcastAddr = INADDR_BROADCAST;
 	m_directConnectRemoteIP = 0;
 	m_actionTimeout = 5000; // ms
 	m_lastUpdate = 0;
 	m_transport = new Transport;
-	m_isActive = TRUE;
+	m_isActive = true;
 }
 
 LANAPI::~LANAPI()
@@ -104,7 +104,7 @@ void LANAPI::init()
 	m_pendingAction = ACT_NONE;
 	m_expiration = 0;
 	m_inLobby = true;
-	m_isInLANMenu = TRUE;
+	m_isInLANMenu = true;
 	m_currentGame = nullptr;
 	m_directConnectRemoteIP = 0;
 
@@ -172,7 +172,7 @@ void LANAPI::reset()
 	m_pendingAction = ACT_NONE;
 	m_expiration = 0;
 	m_inLobby = true;
-	m_isInLANMenu = TRUE;
+	m_isInLANMenu = true;
 	m_currentGame = nullptr;
 
 }
@@ -332,9 +332,9 @@ void LANAPI::update()
 	}
 
 	// Let the UDP socket breathe
-	if ((m_transport->update() == FALSE) && (LANSocketErrorDetected == FALSE)) {
-		if (m_isInLANMenu == TRUE) {
-			LANSocketErrorDetected = TRUE;
+	if ((m_transport->update() == false) && (LANSocketErrorDetected == false)) {
+		if (m_isInLANMenu == true) {
+			LANSocketErrorDetected = true;
 		}
 	}
 
@@ -764,12 +764,12 @@ void LANAPI::RequestHasMap()
 		UnicodeString text;
 		UnicodeString mapDisplayName;
 		const MapMetaData *mapData = TheMapCache->findMap( m_currentGame->getMap() );
-		Bool willTransfer = TRUE;
+		Bool willTransfer = true;
 		if (mapData)
 		{
 			mapDisplayName.format(L"%ls", mapData->m_displayName.str());
 			if (mapData->m_isOfficial)
-				willTransfer = FALSE;
+				willTransfer = false;
 		}
 		else
 		{
@@ -1270,7 +1270,7 @@ void LANAPI::addPlayer( LANPlayer *player )
 
 Bool LANAPI::SetLocalIP( UnsignedInt localIP )
 {
-	Bool retval = TRUE;
+	Bool retval = true;
 	m_localIP = localIP;
 
 	m_transport->reset();
@@ -1295,8 +1295,8 @@ void LANAPI::setIsActive(Bool isActive) {
 	DEBUG_LOG(("LANAPI::setIsActive - entering"));
 	if (isActive != m_isActive) {
 		DEBUG_LOG(("LANAPI::setIsActive - m_isActive changed to %s", isActive ? "TRUE" : "FALSE"));
-		if (isActive == FALSE) {
-			if ((m_inLobby == FALSE) && (m_currentGame != nullptr)) {
+		if (isActive == false) {
+			if ((m_inLobby == false) && (m_currentGame != nullptr)) {
 				LANMessage msg;
 				fillInLANMessage( &msg );
 				msg.messageType = LANMessage::MSG_INACTIVE;

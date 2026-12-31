@@ -134,7 +134,7 @@ Bool RAMFile::open( const Char *filename, Int access )
 
 	if ( file == nullptr )
 	{
-		return FALSE;
+		return false;
 	}
 
 	Bool result = open( file );
@@ -143,7 +143,7 @@ Bool RAMFile::open( const Char *filename, Int access )
 
 	return result;
 
-	return TRUE;
+	return true;
 }
 
 //============================================================================
@@ -154,14 +154,14 @@ Bool RAMFile::open( File *file )
 {
 	if ( file == nullptr )
 	{
-		return FALSE;
+		return false;
 	}
 
 	Int access = file->getAccess();
 
 	if ( !File::open( file->getName(), access ))
 	{
-		return FALSE;
+		return false;
 	}
 
 	// read whole file in to memory
@@ -170,7 +170,7 @@ Bool RAMFile::open( File *file )
 
 	if ( m_data == nullptr )
 	{
-		return FALSE;
+		return false;
 	}
 
 	m_size = file->read( m_data, m_size );
@@ -179,12 +179,12 @@ Bool RAMFile::open( File *file )
 	{
 		delete [] m_data;
 		m_data = nullptr;
-		return FALSE;
+		return false;
 	}
 
 	m_pos = 0;
 
-	return TRUE;
+	return true;
 }
 
 //=================================================================

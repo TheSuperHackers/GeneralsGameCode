@@ -28,12 +28,12 @@ m_groundWaterZones(nullptr),
 m_groundRubbleZones(nullptr),
 m_crusherZones(nullptr),
 m_zonesAllocated(0),
-m_interactsWithBridge(FALSE)
+m_interactsWithBridge(false)
 {
 	m_cellOrigin.x = 0;
 	m_cellOrigin.y = 0;
 	m_firstZone = 0;
-	m_markedPassable = TRUE;
+	m_markedPassable = true;
 }
 
 ZoneBlock::~ZoneBlock()

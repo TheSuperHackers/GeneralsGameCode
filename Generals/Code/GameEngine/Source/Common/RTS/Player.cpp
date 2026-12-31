@@ -157,8 +157,8 @@ static void findClosestKindOf( Object *obj, void *userData )
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 
 #ifdef DEBUG_CRC
-#define CRCDUMPBATTLEPLANBONUSES(x,y,z) dumpBattlePlanBonuses(x, #x, y, z, __FILE__, __LINE__, FALSE)
-#define DUMPBATTLEPLANBONUSES(x,y,z) dumpBattlePlanBonuses(x, #x, y, z, __FILE__, __LINE__, TRUE)
+#define CRCDUMPBATTLEPLANBONUSES(x,y,z) dumpBattlePlanBonuses(x, #x, y, z, __FILE__, __LINE__, false)
+#define DUMPBATTLEPLANBONUSES(x,y,z) dumpBattlePlanBonuses(x, #x, y, z, __FILE__, __LINE__, true)
 AsciiString kindofMaskAsAsciiString(KindOfMaskType m)
 {
 	AsciiString s;
@@ -299,7 +299,7 @@ void PlayerRelationMap::loadPostProcess()
 //=============================================================================
 Player::Player( Int playerIndex )
 {
-	m_isPlayerDead = FALSE;
+	m_isPlayerDead = false;
 
 	m_playerIndex = playerIndex;
 
@@ -314,7 +314,7 @@ Player::Player( Int playerIndex )
 	m_defaultTeam = nullptr;
 	m_radarCount = 0;
 	m_disableProofRadarCount = 0;
-	m_radarDisabled = FALSE;
+	m_radarDisabled = false;
 	m_bombardBattlePlans = 0;
 	m_holdTheLineBattlePlans = 0;
 	m_searchAndDestroyBattlePlans = 0;
@@ -323,8 +323,8 @@ Player::Player( Int playerIndex )
 	m_visionSpiedMask = PLAYERMASK_NONE;
 	m_battlePlanBonuses = nullptr;
 	m_skillPointsModifier = 1.0f;
-	m_canBuildUnits = TRUE;
-	m_canBuildBase  = TRUE;
+	m_canBuildUnits = true;
+	m_canBuildBase  = true;
 	m_cashBountyPercent = 0.0f;
 	m_color = 0;
 	m_currentSelection = nullptr;
@@ -345,7 +345,7 @@ Player::Player( Int playerIndex )
 	}
 	m_attackedFrame = 0;
 
-	m_unitsShouldHunt = FALSE;
+	m_unitsShouldHunt = false;
 	init( nullptr );
 
 }
@@ -358,11 +358,11 @@ void Player::init(const PlayerTemplate* pt)
 	m_skillPointsModifier = 1.0f;
 	m_attackedFrame = 0;
 
-	m_isPlayerDead = FALSE;
+	m_isPlayerDead = false;
 
 	m_radarCount = 0;
 	m_disableProofRadarCount = 0;
-	m_radarDisabled = FALSE;
+	m_radarDisabled = false;
 
 	m_bombardBattlePlans = 0;
 	m_holdTheLineBattlePlans = 0;
@@ -402,17 +402,17 @@ void Player::init(const PlayerTemplate* pt)
 	m_canBuildUnits = true;
 	m_observer = false;
 	m_cashBountyPercent = 0.0f;
-	m_listInScoreScreen = TRUE;
+	m_listInScoreScreen = true;
 
-	m_unitsShouldHunt = FALSE;
+	m_unitsShouldHunt = false;
 
 #if defined(RTS_DEBUG)
-	m_DEMO_ignorePrereqs = FALSE;
-	m_DEMO_freeBuild = FALSE;
+	m_DEMO_ignorePrereqs = false;
+	m_DEMO_freeBuild = false;
 #endif
 
 #if defined(RTS_DEBUG) || defined(_ALLOW_DEBUG_CHEATS_IN_RELEASE)
-	m_DEMO_instantBuild = FALSE;
+	m_DEMO_instantBuild = false;
 #endif
 
 	if (pt)
@@ -435,11 +435,11 @@ void Player::init(const PlayerTemplate* pt)
 			// Note that copying the entire Money class instead would also copy the player index inside of it.
 			if ( TheGameInfo )
 			{
-				m_money.deposit( TheGameInfo->getStartingCash().countMoney(), FALSE, FALSE );
+				m_money.deposit( TheGameInfo->getStartingCash().countMoney(), false, false );
 			}
 			else
 			{
-				m_money.deposit( TheGlobalData->m_defaultStartingCash.countMoney(), FALSE, FALSE );
+				m_money.deposit( TheGlobalData->m_defaultStartingCash.countMoney(), false, false );
 			}
 		}
 
@@ -492,7 +492,7 @@ void Player::init(const PlayerTemplate* pt)
 
 	//Always off at the beginning of a game! Only GameLogic::update has
 	//the power to turn it on. Don't want to cause desyncs!
-	m_logicalRetaliationModeEnabled = FALSE;
+	m_logicalRetaliationModeEnabled = false;
 }
 
 //=============================================================================
@@ -1605,12 +1605,12 @@ void Player::onStructureConstructionComplete( Object *builder, Object *structure
 	TheAI->pathfinder()->addObjectToPathfindMap(structure);
 
 	// increment our scorekeeper
-	if (isRebuild == FALSE) {
+	if (isRebuild == false) {
 		m_scoreKeeper.addObjectBuilt(structure);
 		m_scoreKeeper.addMoneySpent(structure->getTemplate()->calcCostToBuild(this));
 	}
 
-	structure->friend_adjustPowerForPlayer(TRUE);
+	structure->friend_adjustPowerForPlayer(true);
 
 	// ai notification callback
 	if( m_ai )
@@ -1993,7 +1993,7 @@ void Player::killPlayer()
 		}
 	}
 
-	m_isPlayerDead = TRUE; // this is so OCLs don't ever again spawn useful units for us.
+	m_isPlayerDead = true; // this is so OCLs don't ever again spawn useful units for us.
 
 	for (it = m_playerTeamPrototypes.begin(); it != m_playerTeamPrototypes.end(); ++it) {
 		for (DLINK_ITERATOR<Team> iter = (*it)->iterate_TeamInstanceList(); !iter.done(); iter.advance()) {
@@ -2007,7 +2007,7 @@ void Player::killPlayer()
 	if (TheGameLogic->isInSinglePlayerGame()) {
 		if (getPlayerType()==PLAYER_COMPUTER) {
 			// This is an AI player in a solo mission - leave him alive so he can be used later. jba.
-			m_isPlayerDead = FALSE; // this is so we can later spawn useful units for us.
+			m_isPlayerDead = false; // this is so we can later spawn useful units for us.
 			return;
 		}
 	}
@@ -2033,7 +2033,7 @@ void Player::killPlayer()
 		// When fixing disguises for observers or fixing the team bug in the Contain classes, then this
 		// code can be used again.
 #if 0
-		becomingLocalPlayer(TRUE); // recalc disguises, etc
+		becomingLocalPlayer(true); // recalc disguises, etc
 #endif
 
 		if (TheControlBar )
@@ -2162,7 +2162,7 @@ void Player::transferAssetsFromThat(Player *that)
 	// transfer all his money
 	UnsignedInt allMoney = that->getMoney()->countMoney();
 	that->getMoney()->withdraw(allMoney);
-	getMoney()->deposit(allMoney, TRUE, FALSE);
+	getMoney()->deposit(allMoney, true, false);
 }
 
 //=============================================================================
@@ -2245,7 +2245,7 @@ void Player::ungarrisonAllUnits(CommandSourceType source)
 				// transport may not know where they are.
 				// And check for building so you don't unload transports in the ungarrison command
 				if( obj->isKindOf( KINDOF_STRUCTURE ) )
-					ai->aiEvacuate( FALSE, source);
+					ai->aiEvacuate( false, source);
 			}
 		}
 	}
@@ -2457,14 +2457,14 @@ Bool Player::addSkillPoints(Int delta)
 	Int levelCap = std::min( TheRankInfoStore->getRankLevelCount(), TheGameLogic->getRankLevelLimit() );
 	Int pointCap = TheRankInfoStore->getRankInfo(levelCap)->m_skillPointsNeeded; // Cap at lowest point of cap level, not highest.
 
-	Bool levelGained = FALSE;
+	Bool levelGained = false;
 	m_skillPoints = std::min( (m_skillPoints + delta), pointCap );
 	while( m_skillPoints >= m_levelUp )
 	{
 		// LevelUp gets increased as a side effect of setRankLevel, and this won't infinitely loop,
 		// because when there are no more levels to be gained, m_levelUp is set to INT_MAX.
 		setRankLevel( m_rankLevel + 1 );
-		levelGained = TRUE;
+		levelGained = true;
 	}
 
 	return levelGained;
@@ -3166,7 +3166,7 @@ void Player::removeRadar( Bool disableProof )
 void Player::disableRadar()
 {
 	Bool hadRadar = hasRadar();
-	m_radarDisabled = TRUE;
+	m_radarDisabled = true;
 
 	if( hadRadar &&
 		!hasRadar() && okToPlayRadarEdgeSound() )
@@ -3182,7 +3182,7 @@ void Player::disableRadar()
 void Player::enableRadar()
 {
 	Bool hadRadar = hasRadar();
-	m_radarDisabled = FALSE;
+	m_radarDisabled = false;
 
 	if( !hadRadar && hasRadar() && okToPlayRadarEdgeSound() )
 	{
@@ -3198,7 +3198,7 @@ void Player::enableRadar()
 Bool Player::hasRadar() const
 {
 	if( m_radarDisabled  && (m_disableProofRadarCount == 0) )
-		return FALSE;// Nope, no matter how many you have, if I say no, you don't have it
+		return false;// Nope, no matter how many you have, if I say no, you don't have it
 
 	// Otherwise, check if I actually do have it.
 	return m_radarCount > 0;
@@ -3881,20 +3881,20 @@ static void callHandleShroud( Object *obj, void * )
 // ------------------------------------------------------------------------------------------------
 void Player::setUnitsVisionSpied( Bool setting, PlayerIndex byWhom )
 {
-	Bool needRefresh = FALSE; // If this setting is an edge trigger on the reference count, I need
+	Bool needRefresh = false; // If this setting is an edge trigger on the reference count, I need
 	// to tell all of my guys to handleShroud so they will start/stop looking for the new team.
 
 	if( setting )
 	{
 		m_visionSpiedBy[ byWhom ] = m_visionSpiedBy[ byWhom ] + 1;
 		if( m_visionSpiedBy[ byWhom ] == 1 )
-			needRefresh = TRUE;
+			needRefresh = true;
 	}
 	else
 	{
 		m_visionSpiedBy[ byWhom ] = m_visionSpiedBy[ byWhom ] - 1;
 		if( m_visionSpiedBy[ byWhom ] == 0 )
-			needRefresh = TRUE;
+			needRefresh = true;
 	}
 
 	if( needRefresh )
@@ -3942,7 +3942,7 @@ Bool Player::isPlayerActive() const
 Bool Player::isPlayableSide() const
 {
 
-	return m_playerTemplate ? m_playerTemplate->isPlayableSide() : FALSE;
+	return m_playerTemplate ? m_playerTemplate->isPlayableSide() : false;
 
 }
 
@@ -4009,7 +4009,7 @@ void Player::xfer( Xfer *xfer )
 	if (version >= 7)
 	{
 		// TheSuperHackers @info The preorder flag is no longer used, but remains in the save data for compatibility.
-		Bool obsoleteIsPreorder = FALSE;
+		Bool obsoleteIsPreorder = false;
 		xfer->xferBool( &obsoleteIsPreorder );
 	}
 
@@ -4192,9 +4192,9 @@ void Player::xfer( Xfer *xfer )
 	}
 
 	// ai player data
-	Bool aiPlayerPresent = m_ai ? TRUE : FALSE;
+	Bool aiPlayerPresent = m_ai ? true : false;
 	xfer->xferBool( &aiPlayerPresent );
-	if( (aiPlayerPresent == TRUE && m_ai == nullptr) || (aiPlayerPresent == FALSE && m_ai != nullptr) )
+	if( (aiPlayerPresent == true && m_ai == nullptr) || (aiPlayerPresent == false && m_ai != nullptr) )
 	{
 
 		DEBUG_CRASH(( "Player::xfer - m_ai present/missing mismatch" ));
@@ -4205,10 +4205,10 @@ void Player::xfer( Xfer *xfer )
 		xfer->xferSnapshot( m_ai );
 
 	// resource gathering manager
-	Bool resourceGatheringManagerPresent = m_resourceGatheringManager ? TRUE : FALSE;
+	Bool resourceGatheringManagerPresent = m_resourceGatheringManager ? true : false;
 	xfer->xferBool( &resourceGatheringManagerPresent );
-	if( (resourceGatheringManagerPresent == TRUE && m_resourceGatheringManager == nullptr) ||
-			(resourceGatheringManagerPresent == FALSE && m_resourceGatheringManager != nullptr ) )
+	if( (resourceGatheringManagerPresent == true && m_resourceGatheringManager == nullptr) ||
+			(resourceGatheringManagerPresent == false && m_resourceGatheringManager != nullptr ) )
 	{
 
 		DEBUG_CRASH(( "Player::xfer - m_resourceGatheringManager present/missing mismatch" ));
@@ -4219,10 +4219,10 @@ void Player::xfer( Xfer *xfer )
 		xfer->xferSnapshot( m_resourceGatheringManager );
 
 	// tunnel tracking system
-	Bool tunnelTrackerPresent = m_tunnelSystem ? TRUE : FALSE;
+	Bool tunnelTrackerPresent = m_tunnelSystem ? true : false;
 	xfer->xferBool( &tunnelTrackerPresent );
-	if( (tunnelTrackerPresent == TRUE && m_tunnelSystem == nullptr) ||
-			(tunnelTrackerPresent == FALSE && m_tunnelSystem != nullptr) )
+	if( (tunnelTrackerPresent == true && m_tunnelSystem == nullptr) ||
+			(tunnelTrackerPresent == false && m_tunnelSystem != nullptr) )
 	{
 
 		DEBUG_CRASH(( "Player::xfer - m_tunnelSystem present/missing mismatch" ));
@@ -4330,7 +4330,7 @@ void Player::xfer( Xfer *xfer )
 	}
 	else
 	{
-		m_listInScoreScreen = TRUE;
+		m_listInScoreScreen = true;
 	}
 	// attacked by
 	xfer->xferUser( m_attackedBy, sizeof( Bool ) * MAX_PLAYER_COUNT );
@@ -4490,7 +4490,7 @@ void Player::xfer( Xfer *xfer )
 	}
 
 	// current squad selection
-	Bool currentSelectionPresent = m_currentSelection ? TRUE : FALSE;
+	Bool currentSelectionPresent = m_currentSelection ? true : false;
 	xfer->xferBool( &currentSelectionPresent );
 	if( currentSelectionPresent )
 	{
@@ -4536,7 +4536,7 @@ void Player::xfer( Xfer *xfer )
 		xfer->xferBool(&m_unitsShouldHunt);
 	}
 	else
-		m_unitsShouldHunt = FALSE;
+		m_unitsShouldHunt = false;
 
 }
 

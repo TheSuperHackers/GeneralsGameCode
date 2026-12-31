@@ -208,7 +208,7 @@ StateReturnType DozerActionPickActionPosState::update()
 		fpOptions.startAngle = v.toAngle();
 		if( ThePartitionManager->findPositionAround( goalObject->getPosition(),
 																								 &fpOptions,
-																								 &goalPos ) == FALSE )
+																								 &goalPos ) == false )
 		{
 
 			// return STATE_FAILURE; no, we don't ever want dozers to fail, particularly
@@ -487,7 +487,7 @@ StateReturnType DozerActionDoActionState::update()
 		return STATE_FAILURE;
 
 	// do the task
-	Bool complete = FALSE;
+	Bool complete = false;
 	switch( m_task )
 	{
 
@@ -641,7 +641,7 @@ StateReturnType DozerActionDoActionState::update()
 					}
 
 					// this will allow us to exit the state machine with success
-					complete = TRUE;
+					complete = true;
 
 					// move off to the end dock position if present
 					const Coord3D *endPos = dozerAI->getDockPoint( m_task, DOZER_DOCK_POINT_END );
@@ -674,12 +674,12 @@ StateReturnType DozerActionDoActionState::update()
 				TheInGameUI->message( "DOZER:RepairComplete" );
 
 				// we're now complete
-				complete = TRUE;
+				complete = true;
 
 			}
 			else
 			{
-				Bool canHeal = TRUE;
+				Bool canHeal = true;
 
 				// if we are repairing a bridge, create scaffolding over the bridge if we need to
 				if( goalObject->isKindOf( KINDOF_BRIDGE_TOWER ) )
@@ -701,8 +701,8 @@ StateReturnType DozerActionDoActionState::update()
 					BridgeBehaviorInterface *bbi = BridgeBehavior::getBridgeBehaviorInterfaceFromObject( bridgeObject );
 					DEBUG_ASSERTCRASH( bbi, ("Unable to find bridge interface from tower goal object during repair") );
 
-					if( bbi->isScaffoldInMotion() == TRUE )
-						canHeal = FALSE;
+					if( bbi->isScaffoldInMotion() == true )
+						canHeal = false;
 
 				}
 
@@ -761,7 +761,7 @@ StateReturnType DozerActionDoActionState::update()
 	}
 
 	// if we're complete with the task we exit success
-	if( complete == TRUE )
+	if( complete == true )
 	{
 
 		// this task is now complete, remove it from dozer consideration
@@ -905,7 +905,7 @@ static Object *findObjectToRepair( Object *dozer )
 	{
 
 		// ignore objects we cant repair
-		if( TheActionManager->canRepairObject( dozer, obj, CMD_FROM_AI ) == FALSE )
+		if( TheActionManager->canRepairObject( dozer, obj, CMD_FROM_AI ) == false )
 			continue;
 
 		// target the closest valid repair target
@@ -987,7 +987,7 @@ public:
 	{
 		m_idleTooLongTimestamp = 0;
 		m_idlePlayerNumber = 0;
-		m_isMarkedAsIdle   = FALSE;
+		m_isMarkedAsIdle   = false;
 	}
 	virtual StateReturnType update() override;
 	virtual StateReturnType onEnter() override;
@@ -1049,7 +1049,7 @@ StateReturnType DozerPrimaryIdleState::onEnter()
 	//
 	m_idleTooLongTimestamp = TheGameLogic->getFrame();
 		//if(TheGameLogic->getFrame() > m_idleNotifyTimestamp + NOTIFY_AFTER_TIME)
-	m_isMarkedAsIdle = FALSE;
+	m_isMarkedAsIdle = false;
 
 	getMachineOwner()->setWeaponSetFlag(WEAPONSET_MINE_CLEARING_DETAIL);//maybe go clear some mines, if I feel like it
 
@@ -1066,7 +1066,7 @@ void DozerPrimaryIdleState::onExit( StateExitType status )
 	{
 		TheInGameUI->removeIdleWorker(getMachineOwner(), m_idlePlayerNumber);
 		m_idlePlayerNumber = -1;
-		m_isMarkedAsIdle = FALSE;
+		m_isMarkedAsIdle = false;
 	}
 }
 
@@ -1096,7 +1096,7 @@ StateReturnType DozerPrimaryIdleState::update()
 	{
 		m_idlePlayerNumber = dozer->getControllingPlayer()->getPlayerIndex();
 		TheInGameUI->addIdleWorker(getMachineOwner());
-		m_isMarkedAsIdle = TRUE;
+		m_isMarkedAsIdle = true;
 		getMachineOwner()->setWeaponSetFlag(WEAPONSET_MINE_CLEARING_DETAIL);//maybe go clear some mines, if I feel like it
 
 	}
@@ -1104,7 +1104,7 @@ StateReturnType DozerPrimaryIdleState::update()
 	{
 		TheInGameUI->removeIdleWorker(getMachineOwner(), m_idlePlayerNumber);
 		m_idlePlayerNumber = -1;
-		m_isMarkedAsIdle = FALSE;
+		m_isMarkedAsIdle = false;
 	}
 
 	//
@@ -1119,7 +1119,7 @@ StateReturnType DozerPrimaryIdleState::update()
 	// try to go to the nearest command center
 	//
 	if( TheGameLogic->getFrame() - m_idleTooLongTimestamp > dozerAI->getBoredTime() &&
-			dozerAI->isAnyTaskPending() == FALSE )
+			dozerAI->isAnyTaskPending() == false )
 	{
 
 		//
@@ -1351,16 +1351,16 @@ Bool DozerPrimaryStateMachine::isBuildMostImportant( State *thisState, void* use
 	AIUpdateInterface *ai = dozer->getAIUpdateInterface();
 	if( !ai )
 	{
-		return FALSE;
+		return false;
 	}
 	DozerAIInterface *dozerAI = ai->getDozerAIInterface();
 	if( !dozerAI )
 	{
-		return FALSE;
+		return false;
 	}
 
 	if( !ai->isIdle() )
-		return FALSE;  // busy doing something else
+		return false;  // busy doing something else
 
 	// if the most important task is us then return true
 	DozerTask task = dozerAI->getMostRecentCommand();
@@ -1385,7 +1385,7 @@ Bool DozerPrimaryStateMachine::isRepairMostImportant( State *thisState, void* us
 	}
 
 	if( !ai->isIdle() )
-		return FALSE;  // busy doing something else
+		return false;  // busy doing something else
 
 	// if the most important task is us then return true
 	DozerTask task = dozerAI->getMostRecentCommand();
@@ -1410,7 +1410,7 @@ Bool DozerPrimaryStateMachine::isFortifyMostImportant( State *thisState, void* u
 	}
 
 	if( !ai->isIdle() )
-		return FALSE;  // busy doing something else
+		return false;  // busy doing something else
 
 	// if the most important task is us then return true
 	DozerTask task = dozerAI->getMostRecentCommand();
@@ -1467,7 +1467,7 @@ DozerAIUpdate::DozerAIUpdate( Thing *thing, const ModuleData* moduleData ) :
 		for( j = 0; j < DOZER_NUM_DOCK_POINTS; j++ )
 		{
 
-			m_dockPoint[ i ][ j ].valid = FALSE;
+			m_dockPoint[ i ][ j ].valid = false;
 			m_dockPoint[ i ][ j ].location.zero();
 
 		}
@@ -1614,20 +1614,20 @@ UpdateSleepTime DozerAIUpdate::update()
 
 		ObjectID taskTarget = getTaskTarget( currentTask );
 		Object *targetObject = TheGameLogic->findObjectByID( taskTarget );
-		Bool invalidTask = FALSE;
+		Bool invalidTask = false;
 
 		// validate the task and the target
 		// TheSuperHackers @bugfix Stubbjax 16/11/2025 Invalidate the task when the build scaffold is destroyed.
 		if( currentTask == DOZER_TASK_REPAIR &&
-				TheActionManager->canRepairObject( getObject(), targetObject, getLastCommandSource() ) == FALSE )
-			invalidTask = TRUE;
+				TheActionManager->canRepairObject( getObject(), targetObject, getLastCommandSource() ) == false )
+			invalidTask = true;
 #if !RETAIL_COMPATIBLE_CRC
 		else if (currentTask == DOZER_TASK_BUILD && targetObject == nullptr)
-			invalidTask = TRUE;
+			invalidTask = true;
 #endif
 
 		// cancel the task if it's now invalid
-		if( invalidTask == TRUE )
+		if( invalidTask == true )
 			cancelTask( currentTask );
 
 	}
@@ -1669,7 +1669,7 @@ Object *DozerAIUpdate::construct( const ThingTemplate *what,
 										 ("Dozer::Construct - The controlling player of the Dozer is not the owning player passed in") );
 
 	// if we're not rebuilding, we have a few checks to pass first for sanity
-	if( isRebuild == FALSE )
+	if( isRebuild == false )
 	{
 
 		// AI has weaker restriction on building
@@ -1716,7 +1716,7 @@ Object *DozerAIUpdate::construct( const ThingTemplate *what,
 	obj->setBuilder( getObject() );
 
 	// take the required money away from the player
-	if( isRebuild == FALSE )
+	if( isRebuild == false )
 	{
 		Money *money = owningPlayer->getMoney();
 
@@ -1767,11 +1767,11 @@ Bool DozerAIUpdate::canAcceptNewRepair( Object *obj )
 
 	// sanity
 	if( obj == nullptr )
-		return FALSE;
+		return false;
 
 	// if we're not repairing right now, we don't have any accept restrictions
 	if( getCurrentTask() != DOZER_TASK_REPAIR )
-		return TRUE;
+		return true;
 
 	// get current repair target
 	Object *currentRepair = TheGameLogic->findObjectByID( m_task[ DOZER_TASK_REPAIR ].m_targetObjectID );
@@ -1781,7 +1781,7 @@ Bool DozerAIUpdate::canAcceptNewRepair( Object *obj )
 
 		// check for same object
 		if( currentRepair == obj )
-			return FALSE;
+			return false;
 
 		// check for repairing any tower on the same bridge
 		if( currentRepair->isKindOf( KINDOF_BRIDGE_TOWER ) &&
@@ -1798,20 +1798,20 @@ Bool DozerAIUpdate::canAcceptNewRepair( Object *obj )
 			{
 
 				DEBUG_CRASH(( "Unable to find bridge tower interface on object" ));
-				return FALSE;
+				return false;
 
 			}
 
 			// if they are part of the same bridge, ignore this repair command
 			if( currentTowerInterface->getBridgeID() == newTowerInterface->getBridgeID() )
-				return FALSE;
+				return false;
 
 		}
 
 	}
 
 	// all is well
-	return TRUE;
+	return true;
 
 }
 
@@ -1823,11 +1823,11 @@ void DozerAIUpdate::privateRepair( Object *obj, CommandSourceType cmdSource )
 	Object *dozer = getObject();
 
 	// if we are already repairing this target do nothing
-	if( canAcceptNewRepair( obj ) == FALSE )
+	if( canAcceptNewRepair( obj ) == false )
 		return;
 
 	// sanity, if we can't repair the object then get out of there
-	if( TheActionManager->canRepairObject( dozer, obj, cmdSource ) == FALSE )
+	if( TheActionManager->canRepairObject( dozer, obj, cmdSource ) == false )
 		return;
 
 	// if this object is already actively being repaired by another dozertype we won't also try to go repair it
@@ -1881,7 +1881,7 @@ void DozerAIUpdate::privateResumeConstruction( Object *obj, CommandSourceType cm
 		return;
 
 	// make sure we can resume construction on this
-	if( TheActionManager->canResumeConstructionOf( getObject(), obj, cmdSource ) == FALSE )
+	if( TheActionManager->canResumeConstructionOf( getObject(), obj, cmdSource ) == false )
 		return;
 
 	// start the new task for construction
@@ -2003,7 +2003,7 @@ void DozerAIUpdate::newTask( DozerTask task, Object *target )
 	{
 
 		// handle getting two tasks
-		if( isTaskPending( task ) == TRUE )
+		if( isTaskPending( task ) == true )
 			cancelTask( task );
 
 		// get our object
@@ -2024,16 +2024,16 @@ void DozerAIUpdate::newTask( DozerTask task, Object *target )
 		if( task == DOZER_TASK_BUILD )
 			target->setBuilder( me );
 
-		m_dockPoint[ task ][ DOZER_DOCK_POINT_START ].valid			= TRUE;
+		m_dockPoint[ task ][ DOZER_DOCK_POINT_START ].valid			= true;
 		m_dockPoint[ task ][ DOZER_DOCK_POINT_START ].location	= position;
-		m_dockPoint[ task ][ DOZER_DOCK_POINT_ACTION ].valid		= TRUE;
+		m_dockPoint[ task ][ DOZER_DOCK_POINT_ACTION ].valid		= true;
 		m_dockPoint[ task ][ DOZER_DOCK_POINT_ACTION ].location = position;
 		Coord3D offset;
 		offset.set(position.x-target->getPosition()->x, position.y-target->getPosition()->y, 0);
 		offset.normalize();
 		offset.scale(5*PATHFIND_CELL_SIZE_F);
 		position.add(offset); // move away from the dock point at the end of build.
-		m_dockPoint[ task ][ DOZER_DOCK_POINT_END ].valid				= TRUE;
+		m_dockPoint[ task ][ DOZER_DOCK_POINT_END ].valid				= true;
 		m_dockPoint[ task ][ DOZER_DOCK_POINT_END ].location		= position;
 
 	}
@@ -2130,7 +2130,7 @@ Bool DozerAIUpdate::isTaskPending( DozerTask task )
 	// sanity
 	DEBUG_ASSERTCRASH( task >= 0 && task < DOZER_NUM_TASKS, ("Illegal dozer task '%d'", task) );
 
-	return m_task[ task ].m_targetObjectID != 0 ? TRUE : FALSE;
+	return m_task[ task ].m_targetObjectID != 0 ? true : false;
 
 }
 
@@ -2142,9 +2142,9 @@ Bool DozerAIUpdate::isAnyTaskPending()
 
 	for( Int i = 0; i < DOZER_NUM_TASKS; i++ )
 		if( isTaskPending( (DozerTask)i ) )
-			return TRUE;
+			return true;
 
-	return FALSE;
+	return false;
 
 }
 
@@ -2181,7 +2181,7 @@ void DozerAIUpdate::internalTaskComplete( DozerTask task )
 
 	// remove dock point info for this task
 	for( Int i = 0; i < DOZER_NUM_DOCK_POINTS; i++ )
-		m_dockPoint[ task ][ i ].valid = FALSE;
+		m_dockPoint[ task ][ i ].valid = false;
 
 }
 
@@ -2207,7 +2207,7 @@ void DozerAIUpdate::internalCancelTask( DozerTask task )
 
 	// remove dock point info for this task
 	for( Int i = 0; i < DOZER_NUM_DOCK_POINTS; i++ )
-		m_dockPoint[ task ][ i ].valid = FALSE;
+		m_dockPoint[ task ][ i ].valid = false;
 
 	// stop the dozer from moving
 	AIUpdateInterface *ai = getObject()->getAIUpdateInterface();

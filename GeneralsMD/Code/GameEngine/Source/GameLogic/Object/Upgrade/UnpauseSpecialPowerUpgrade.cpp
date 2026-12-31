@@ -91,7 +91,7 @@ void UnpauseSpecialPowerUpgrade::upgradeImplementation()
 
 		if( sp->getSpecialPowerTemplate() == getUnpauseSpecialPowerUpgradeModuleData()->m_specialPower )
 		{
-			sp->pauseCountdown( FALSE );
+			sp->pauseCountdown( false );
 
 			if (sp->startsReady())
 			{

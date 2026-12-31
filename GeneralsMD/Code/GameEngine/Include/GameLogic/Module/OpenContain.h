@@ -110,7 +110,7 @@ public:
 	virtual Bool isHijackedVehicleCrateCollide() const override { return false; }
 	virtual Bool isRailroad() const override { return false;}
 	virtual Bool isSalvageCrateCollide() const override { return false; }
-	virtual Bool isSabotageBuildingCrateCollide() const override { return FALSE; }
+	virtual Bool isSabotageBuildingCrateCollide() const override { return false; }
 
 	// UpdateModule
 	virtual UpdateSleepTime update() override;				///< called once per frame
@@ -129,9 +129,9 @@ public:
 	// our object changed position... react as appropriate.
 	virtual void containReactToTransformChange() override;
 
-	virtual Bool calcBestGarrisonPosition( Coord3D *sourcePos, const Coord3D *targetPos ) override { return FALSE; }
-	virtual Bool attemptBestFirePointPosition( Object *source, Weapon *weapon, Object *victim ) override { return FALSE; }
-	virtual Bool attemptBestFirePointPosition( Object *source, Weapon *weapon, const Coord3D *targetPos ) override { return FALSE; }
+	virtual Bool calcBestGarrisonPosition( Coord3D *sourcePos, const Coord3D *targetPos ) override { return false; }
+	virtual Bool attemptBestFirePointPosition( Object *source, Weapon *weapon, Object *victim ) override { return false; }
+	virtual Bool attemptBestFirePointPosition( Object *source, Weapon *weapon, const Coord3D *targetPos ) override { return false; }
 
 	///< if my object gets selected, then my visible passengers should, too
 	///< this gets called from
@@ -153,19 +153,19 @@ public:
 	virtual Bool isValidContainerFor(const Object* obj, Bool checkCapacity) const override;
 	virtual void addToContain( Object *obj ) override;				///< add 'obj' to contain list
 	virtual void addToContainList( Object *obj ) override;		///< The part of AddToContain that inheritors can override (Can't do whole thing because of all the private stuff involved)
-	virtual void removeFromContain( Object *obj, Bool exposeStealthUnits = FALSE ) override;	///< remove 'obj' from contain list
-	virtual void removeAllContained( Bool exposeStealthUnits = FALSE ) override;				///< remove all objects on contain list
+	virtual void removeFromContain( Object *obj, Bool exposeStealthUnits = false ) override;	///< remove 'obj' from contain list
+	virtual void removeAllContained( Bool exposeStealthUnits = false ) override;				///< remove all objects on contain list
 	virtual void killAllContained() override;				///< kill all objects on contain list
   virtual void harmAndForceExitAllContained( DamageInfo *info ) override; // apply canned damage against those contains
 	virtual Bool isEnclosingContainerFor( const Object *obj ) const override;	///< Does this type of Contain Visibly enclose its contents?
 	virtual Bool isPassengerAllowedToFire( ObjectID id = INVALID_ID ) const override;	///< Hey, can I shoot out of this container?
 
-  virtual void setPassengerAllowedToFire( Bool permission = TRUE ) override { m_passengerAllowedToFire = permission; }	///< Hey, can I shoot out of this container?
+  virtual void setPassengerAllowedToFire( Bool permission = true ) override { m_passengerAllowedToFire = permission; }	///< Hey, can I shoot out of this container?
 
   virtual void setOverrideDestination( const Coord3D * ) override {} ///< Instead of falling peacefully towards a clear spot, I will now aim here
-	virtual Bool isDisplayedOnControlBar() const override {return FALSE;}///< Does this container display its contents on the ControlBar?
+	virtual Bool isDisplayedOnControlBar() const override {return false;}///< Does this container display its contents on the ControlBar?
 	virtual Int getExtraSlotsInUse() override { return 0; }
-	virtual Bool isKickOutOnCapture() override { return TRUE; }///< By default, yes, all contain modules kick passengers out on capture
+	virtual Bool isKickOutOnCapture() override { return true; }///< By default, yes, all contain modules kick passengers out on capture
 
 	// contain list access
 	virtual void iterateContained( ContainIterateFunc func, void *userData, Bool reverse ) override;
@@ -182,7 +182,7 @@ public:
 	virtual Int getContainMax() const override;
 
 	// ExitInterface
-	virtual Bool isExitBusy() const override {return FALSE;}	///< Contain style exiters are getting the ability to space out exits, so ask this before reserveDoor as a kind of no-commitment check.
+	virtual Bool isExitBusy() const override {return false;}	///< Contain style exiters are getting the ability to space out exits, so ask this before reserveDoor as a kind of no-commitment check.
 	virtual ExitDoorType reserveDoorForExit( const ThingTemplate* objType, Object *specificObject ) override { return DOOR_1; }
 	virtual void exitObjectViaDoor( Object *newObj, ExitDoorType exitDoor ) override;
 	virtual void exitObjectInAHurry( Object *newObj ) override;
@@ -193,16 +193,16 @@ public:
 
 	virtual void setRallyPoint( const Coord3D *pos ) override;				///< define a "rally point" for units to move towards
 	virtual const Coord3D *getRallyPoint() const override;			///< define a "rally point" for units to move towards
-	virtual Bool getExitPosition(Coord3D& exitPosition ) const override { return FALSE; };					///< access to the "Door" position of the production object
-	virtual Bool getNaturalRallyPoint( Coord3D& rallyPoint, Bool offset = TRUE ) const override;			///< get the natural "rally point" for units to move towards
+	virtual Bool getExitPosition(Coord3D& exitPosition ) const override { return false; };					///< access to the "Door" position of the production object
+	virtual Bool getNaturalRallyPoint( Coord3D& rallyPoint, Bool offset = true ) const override;			///< get the natural "rally point" for units to move towards
 
 	virtual ExitInterface* getContainExitInterface() override { return this; }
 
 	virtual Bool isGarrisonable() const override { return false; }		///< can this unit be Garrisoned? (ick)
 	virtual Bool isBustable() const override { return false; }		///< can this container get busted by a bunkerbuster
 	virtual Bool isHealContain() const override { return false; } ///< true when container only contains units while healing (not a transport!)
-	virtual Bool isTunnelContain() const override { return FALSE; }
-	virtual Bool isRiderChangeContain() const override { return FALSE; }
+	virtual Bool isTunnelContain() const override { return false; }
+	virtual Bool isRiderChangeContain() const override { return false; }
 	virtual Bool isSpecialZeroSlotContainer() const override { return false; }
 	virtual Bool isImmuneToClearBuildingAttacks() const override { return true; }
   virtual Bool isSpecialOverlordStyleContainer() const override { return false; }
@@ -242,7 +242,7 @@ protected:
 	const ContainedItemsList& getContainList() const { return m_containList; }
 
 	void scatterToNearbyPosition(Object* obj);
-	void removeFromContainViaIterator( ContainedItemsList::iterator it, Bool exposeStealthUnits = FALSE );  ///< remove item from contain list
+	void removeFromContainViaIterator( ContainedItemsList::iterator it, Bool exposeStealthUnits = false );  ///< remove item from contain list
 	void removeFromPassengerViaIterator( ContainedItemsList::iterator it );///< remove item from passenger list
 
 	virtual void doLoadSound();

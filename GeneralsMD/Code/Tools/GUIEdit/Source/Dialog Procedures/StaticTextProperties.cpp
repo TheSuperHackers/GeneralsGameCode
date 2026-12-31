@@ -59,7 +59,7 @@
 ///////////////////////////////////////////////////////////////////////////////
 // PRIVATE DATA ///////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
-static Bool currCentered = FALSE;
+static Bool currCentered = false;
 
 // PUBLIC DATA ////////////////////////////////////////////////////////////////
 
@@ -85,7 +85,7 @@ static LRESULT CALLBACK staticTextPropertiesCallback( HWND hWndDialog,
 	// and names
 	//
 	if( HandleCommonDialogMessages( hWndDialog, message,
-																	wParam, lParam, &returnCode ) == TRUE )
+																	wParam, lParam, &returnCode ) == true )
 		return returnCode;
 
 	switch( message )
@@ -106,7 +106,7 @@ static LRESULT CALLBACK staticTextPropertiesCallback( HWND hWndDialog,
 				{
 
 					currCentered = 1 - currCentered;
-					if( currCentered == TRUE )
+					if( currCentered == true )
 						SetDlgItemText( hWndDialog, BUTTON_CENTERED, "Yes" );
 					else
 						SetDlgItemText( hWndDialog, BUTTON_CENTERED, "No" );
@@ -125,7 +125,7 @@ static LRESULT CALLBACK staticTextPropertiesCallback( HWND hWndDialog,
 						ImageAndColorInfo *info;
 
 						// save the common properties
-						if( SaveCommonDialogProperties( hWndDialog, window ) == FALSE )
+						if( SaveCommonDialogProperties( hWndDialog, window ) == false )
 							break;
 
 						// save the image and color data

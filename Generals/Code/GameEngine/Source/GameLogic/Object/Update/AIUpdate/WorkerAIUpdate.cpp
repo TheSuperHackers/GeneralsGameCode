@@ -87,7 +87,7 @@ WorkerAIUpdate::WorkerAIUpdate( Thing *thing, const ModuleData* moduleData ) :
 	//
 	// initialize the dozer machine to nullptr, we want to do this and create it during the update
 	// implementation because at this point we don't have the object all setup
-	m_isRebuild = FALSE;
+	m_isRebuild = false;
 	m_dozerMachine = nullptr;
 	for( Int i = 0; i < DOZER_NUM_TASKS; i++ )
 	{
@@ -95,7 +95,7 @@ WorkerAIUpdate::WorkerAIUpdate( Thing *thing, const ModuleData* moduleData ) :
 		m_task[ i ].m_taskOrderFrame = 0;
 		for( Int j = 0; j < DOZER_NUM_DOCK_POINTS; j++ )
 		{
-			m_dockPoint[ i ][ j ].valid = FALSE;
+			m_dockPoint[ i ][ j ].valid = false;
 			m_dockPoint[ i ][ j ].location.zero();
 		}
 	}
@@ -105,8 +105,8 @@ WorkerAIUpdate::WorkerAIUpdate( Thing *thing, const ModuleData* moduleData ) :
 
 	m_supplyTruckStateMachine = nullptr;
 	m_numberBoxes = 0;
-	m_forcePending = FALSE;
-	m_forcedBusyPending = FALSE;
+	m_forcePending = false;
+	m_forcedBusyPending = false;
 
 	m_workerMachine = nullptr;
 
@@ -273,20 +273,20 @@ UpdateSleepTime WorkerAIUpdate::update()
 		{
 			ObjectID taskTarget = getTaskTarget( currentTask );
 			Object *targetObject = TheGameLogic->findObjectByID( taskTarget );
-			Bool invalidTask = FALSE;
+			Bool invalidTask = false;
 
 			// validate the task and the target
 			// TheSuperHackers @bugfix Stubbjax 16/11/2025 Invalidate the task when the build scaffold is destroyed.
 			if( currentTask == DOZER_TASK_REPAIR &&
-					TheActionManager->canRepairObject( getObject(), targetObject, getLastCommandSource() ) == FALSE )
-				invalidTask = TRUE;
+					TheActionManager->canRepairObject( getObject(), targetObject, getLastCommandSource() ) == false )
+				invalidTask = true;
 #if !RETAIL_COMPATIBLE_CRC
 			else if (currentTask == DOZER_TASK_BUILD && targetObject == nullptr)
-				invalidTask = TRUE;
+				invalidTask = true;
 #endif
 
 			// cancel the task if it's now invalid
-			if( invalidTask == TRUE )
+			if( invalidTask == true )
 				cancelTask( currentTask );
 
 		}
@@ -346,7 +346,7 @@ Object *WorkerAIUpdate::construct( const ThingTemplate *what,
 										 ("Dozer::Construct - The controlling player of the Dozer is not the owning player passed in") );
 
 	// if we're not rebuilding, we have a few checks to pass first for sanity
-	if( isRebuild == FALSE )
+	if( isRebuild == false )
 	{
 
 		// AI has weaker restriction on building
@@ -398,7 +398,7 @@ Object *WorkerAIUpdate::construct( const ThingTemplate *what,
 	exitingSupplyTruckState();
 
 	// take the required money away from the player
-	if( isRebuild == FALSE )
+	if( isRebuild == false )
 	{
 		Money *money = owningPlayer->getMoney();
 
@@ -479,11 +479,11 @@ Bool WorkerAIUpdate::canAcceptNewRepair( Object *obj )
 
 	// sanity
 	if( obj == nullptr )
-		return FALSE;
+		return false;
 
 	// if we're not repairing right now, we don't have any accept restrictions
 	if( getCurrentTask() != DOZER_TASK_REPAIR )
-		return TRUE;
+		return true;
 
 	// get current repair target
 	Object *currentRepair = TheGameLogic->findObjectByID( m_task[ DOZER_TASK_REPAIR ].m_targetObjectID );
@@ -493,7 +493,7 @@ Bool WorkerAIUpdate::canAcceptNewRepair( Object *obj )
 
 		// check for same object
 		if( currentRepair == obj )
-			return FALSE;
+			return false;
 
 		// check for repairing any tower on the same bridge
 		if( currentRepair->isKindOf( KINDOF_BRIDGE_TOWER ) &&
@@ -510,20 +510,20 @@ Bool WorkerAIUpdate::canAcceptNewRepair( Object *obj )
 			{
 
 				DEBUG_CRASH(( "Unable to find bridge tower interface on object" ));
-				return FALSE;
+				return false;
 
 			}
 
 			// if they are part of the same bridge, ignore this repair command
 			if( currentTowerInterface->getBridgeID() == newTowerInterface->getBridgeID() )
-				return FALSE;
+				return false;
 
 		}
 
 	}
 
 	// all is well
-	return TRUE;
+	return true;
 
 }
 
@@ -563,11 +563,11 @@ void WorkerAIUpdate::privateRepair( Object *obj, CommandSourceType cmdSource )
 	Object *dozer = getObject();
 
 	// sanity, if we can't repair the object then get out of there
-	if( TheActionManager->canRepairObject( dozer, obj, cmdSource ) == FALSE )
+	if( TheActionManager->canRepairObject( dozer, obj, cmdSource ) == false )
 		return;
 
 	// if we are already repairing this target do nothing
-	if( canAcceptNewRepair( obj ) == FALSE )
+	if( canAcceptNewRepair( obj ) == false )
 		return;
 
 	//
@@ -593,7 +593,7 @@ void WorkerAIUpdate::privateResumeConstruction( Object *obj, CommandSourceType c
 		return;
 
 	// make sure we can resume construction on this
-	if( TheActionManager->canResumeConstructionOf( getObject(), obj, cmdSource ) == FALSE )
+	if( TheActionManager->canResumeConstructionOf( getObject(), obj, cmdSource ) == false )
 		return;
 
 	// start the new task for construction
@@ -625,7 +625,7 @@ void WorkerAIUpdate::newTask( DozerTask task, Object* target )
 	{
 
 		// handle getting two tasks
-		if( isTaskPending( task ) == TRUE )
+		if( isTaskPending( task ) == true )
 			cancelTask( task );
 
 		// get our object
@@ -646,11 +646,11 @@ void WorkerAIUpdate::newTask( DozerTask task, Object* target )
 		if( task == DOZER_TASK_BUILD )
 			target->setBuilder( me );
 
-		m_dockPoint[ task ][ DOZER_DOCK_POINT_START ].valid			= TRUE;
+		m_dockPoint[ task ][ DOZER_DOCK_POINT_START ].valid			= true;
 		m_dockPoint[ task ][ DOZER_DOCK_POINT_START ].location	= position;
-		m_dockPoint[ task ][ DOZER_DOCK_POINT_ACTION ].valid		= TRUE;
+		m_dockPoint[ task ][ DOZER_DOCK_POINT_ACTION ].valid		= true;
 		m_dockPoint[ task ][ DOZER_DOCK_POINT_ACTION ].location = position;
-		m_dockPoint[ task ][ DOZER_DOCK_POINT_END ].valid				= TRUE;
+		m_dockPoint[ task ][ DOZER_DOCK_POINT_END ].valid				= true;
 		m_dockPoint[ task ][ DOZER_DOCK_POINT_END ].location		= position;
 
 	}
@@ -763,7 +763,7 @@ Bool WorkerAIUpdate::isTaskPending( DozerTask task )
 	// sanity
 	DEBUG_ASSERTCRASH( task >= 0 && task < DOZER_NUM_TASKS, ("Illegal dozer task '%d'", task) );
 
-	return m_task[ task ].m_targetObjectID != 0 ? TRUE : FALSE;
+	return m_task[ task ].m_targetObjectID != 0 ? true : false;
 
 }
 
@@ -775,9 +775,9 @@ Bool WorkerAIUpdate::isAnyTaskPending()
 
 	for( Int i = 0; i < DOZER_NUM_TASKS; i++ )
 		if( isTaskPending( (DozerTask)i ) )
-			return TRUE;
+			return true;
 
-	return FALSE;
+	return false;
 
 }
 
@@ -814,7 +814,7 @@ void WorkerAIUpdate::internalTaskComplete( DozerTask task )
 
 	// remove dock point info for this task
 	for( Int i = 0; i < DOZER_NUM_DOCK_POINTS; i++ )
-		m_dockPoint[ task ][ i ].valid = FALSE;
+		m_dockPoint[ task ][ i ].valid = false;
 
 }
 
@@ -840,7 +840,7 @@ void WorkerAIUpdate::internalCancelTask( DozerTask task )
 
 	// remove dock point info for this task
 	for( Int i = 0; i < DOZER_NUM_DOCK_POINTS; i++ )
-		m_dockPoint[ task ][ i ].valid = FALSE;
+		m_dockPoint[ task ][ i ].valid = false;
 
 	// stop the dozer from moving
 	AIUpdateInterface *ai = getObject()->getAIUpdateInterface();
@@ -1130,7 +1130,7 @@ void WorkerAIUpdate::aiDoCommand(const AICommandParms* parms)
 Bool WorkerAIUpdate::loseOneBox()
 {
 	if( m_numberBoxes == 0 )
-		return FALSE;
+		return false;
 
 	m_numberBoxes--;
 
@@ -1140,7 +1140,7 @@ Bool WorkerAIUpdate::loseOneBox()
 		draw->updateDrawableSupplyStatus( getWorkerAIUpdateModuleData()->m_maxBoxesData, m_numberBoxes );
 	}
 
-	return TRUE;
+	return true;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -1148,7 +1148,7 @@ Bool WorkerAIUpdate::loseOneBox()
 Bool WorkerAIUpdate::gainOneBox( Int remainingStock )
 {
 	if( getWorkerAIUpdateModuleData() && m_numberBoxes >= getWorkerAIUpdateModuleData()->m_maxBoxesData )
-		return FALSE;
+		return false;
 
 	++m_numberBoxes;
 
@@ -1158,17 +1158,17 @@ Bool WorkerAIUpdate::gainOneBox( Int remainingStock )
 	{
 		Object* bestWarehouse = getObject()->getControllingPlayer()->getResourceGatheringManager()->findBestSupplyWarehouse( getObject() );
 
-		Bool playDepleted = FALSE;
+		Bool playDepleted = false;
 		if ( bestWarehouse )
 		{
 			//figure out whether the best one is considerably far from the previous one (current position)
 			Coord3D delta = *getObject()->getPosition();
 			delta.sub( *bestWarehouse->getPosition() );
 			if ( delta.length() > getWarehouseScanDistance()/4)
-			playDepleted = TRUE;
+			playDepleted = true;
 		}
 		else
-			playDepleted = TRUE;
+			playDepleted = true;
 
 		if (playDepleted && m_suppliesDepletedVoice.getEventName().isEmpty() == false)
 		{
@@ -1184,7 +1184,7 @@ Bool WorkerAIUpdate::gainOneBox( Int remainingStock )
 		draw->updateDrawableSupplyStatus( getWorkerAIUpdateModuleData()->m_maxBoxesData, m_numberBoxes );
 	}
 
-	return TRUE;
+	return true;
 }
 
 // ------------------------------------------------------------------------------------------------

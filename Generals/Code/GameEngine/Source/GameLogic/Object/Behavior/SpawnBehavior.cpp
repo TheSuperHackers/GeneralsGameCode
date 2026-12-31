@@ -73,19 +73,19 @@ SpawnBehavior::SpawnBehavior( Thing *thing, const ModuleData* moduleData )
 	else
 		m_oneShotCountdown = -1;
 
-	m_active = TRUE;
+	m_active = true;
 
 	m_replacementTimes.clear();
 	// The initializing of the initial bursters is handled in the first update @todo invent an object::postConstructionProcess() some day
 	m_initialBurstCountdown = md->m_initialBurst;
-	m_initialBurstTimesInited = FALSE;
+	m_initialBurstTimesInited = false;
 
 
 
 	m_aggregateHealth = md->m_aggregateHealth;
 
 	m_spawnCount = NONE_SPAWNED_YET;
-	m_active = TRUE;
+	m_active = true;
 	m_selfTaskingSpawnCount = 0;
 }
 
@@ -120,7 +120,7 @@ void SpawnBehavior::onDelete()
 			// and will *DESTROY* our spawned things if we ourselves are destroyed and they
 			// are still alive (such a case would be calling destroy object on us directly)
 			//
-			if( obj && obj->isEffectivelyDead() == FALSE )
+			if( obj && obj->isEffectivelyDead() == false )
 				TheGameLogic->destroyObject( obj );
 
 		}
@@ -135,7 +135,7 @@ void SpawnBehavior::onDie( const DamageInfo *damageInfo )
 	const SpawnBehaviorModuleData *modData = getSpawnBehaviorModuleData();
 
 	///@todo isDieApplicable should be called outside of the onDie call
-	if( modData->m_dieMuxData.isDieApplicable( getObject(), damageInfo ) == FALSE )
+	if( modData->m_dieMuxData.isDieApplicable( getObject(), damageInfo ) == false )
 		return;
 
 	for( objectIDListIterator iter = m_spawnIDs.begin();
@@ -178,7 +178,7 @@ void SpawnBehavior::onDie( const DamageInfo *damageInfo )
 			++it;
 
 			// kill it if not already dead
-			if( obj && obj->isEffectivelyDead() == FALSE )
+			if( obj && obj->isEffectivelyDead() == false )
 				obj->kill();
 
 		}
@@ -201,7 +201,7 @@ UpdateSleepTime SpawnBehavior::update()
 	const SpawnBehaviorModuleData* md = getSpawnBehaviorModuleData();
 	if ( ! m_initialBurstTimesInited )
 	{
-		m_initialBurstTimesInited = TRUE;
+		m_initialBurstTimesInited = true;
 
 		Bool runtimeProduced = getObject()->getProducerID()!=INVALID_ID; //this was produced by a production module, rather than a script or worldbuilder
 		Int now = TheGameLogic->getFrame();
@@ -267,25 +267,25 @@ UpdateSleepTime SpawnBehavior::update()
 Bool SpawnBehavior::maySpawnSelfTaskAI( Real maxSelfTaskersRatio )
 {
 	if ( m_spawnCount == 0)
-		return FALSE;
+		return false;
 	if ( maxSelfTaskersRatio == 0)
-		return FALSE;
+		return false;
 
 
 	//if my last attack command was from player or script, I need to forbid my spawn from disobeying that command
 	//otherwise (since my attack state was autoacquired my ny own ai), let them deviate by the ratio specified.
 	Object* obj = getObject();
 	if ( ! obj )
-		return FALSE;
+		return false;
 	AIUpdateInterface *ai = obj->getAI();
 	if ( ! ai )
-		return FALSE;
+		return false;
 
 	CommandSourceType lastAttackCommandSource = ai->getLastCommandSource();
 
 
 	if ( lastAttackCommandSource != CMD_FROM_AI )
-		return FALSE;
+		return false;
 
 
 	Real curSelfTaskersRatio = (Real)m_selfTaskingSpawnCount / (Real)m_spawnCount;
@@ -369,7 +369,7 @@ void SpawnBehavior::orderSlavesToGoIdle( CommandSourceType cmdSource )
 // ------------------------------------------------------------------------------------------------
 CanAttackResult SpawnBehavior::getCanAnySlavesAttackSpecificTarget( AbleToAttackType attackType, const Object *target, CommandSourceType cmdSource )
 {
-	Bool invalidShot = FALSE;
+	Bool invalidShot = false;
 	for( objectIDListIterator it = m_spawnIDs.begin(); it != m_spawnIDs.end(); ++it )
 	{
 		Object *obj = TheGameLogic->findObjectByID( *it );
@@ -387,7 +387,7 @@ CanAttackResult SpawnBehavior::getCanAnySlavesAttackSpecificTarget( AbleToAttack
 					break;
 
 				case ATTACKRESULT_INVALID_SHOT:
-					invalidShot = TRUE;
+					invalidShot = true;
 					break;
 
 				default:
@@ -407,7 +407,7 @@ CanAttackResult SpawnBehavior::getCanAnySlavesAttackSpecificTarget( AbleToAttack
 // ------------------------------------------------------------------------------------------------
 CanAttackResult SpawnBehavior::getCanAnySlavesUseWeaponAgainstTarget( AbleToAttackType attackType, const Object *victim, const Coord3D *pos, CommandSourceType cmdSource )
 {
-	Bool invalidShot = FALSE;
+	Bool invalidShot = false;
 	for( objectIDListIterator it = m_spawnIDs.begin(); it != m_spawnIDs.end(); ++it )
 	{
 		Object *obj = TheGameLogic->findObjectByID( *it );
@@ -425,7 +425,7 @@ CanAttackResult SpawnBehavior::getCanAnySlavesUseWeaponAgainstTarget( AbleToAtta
 					break;
 
 				case ATTACKRESULT_INVALID_SHOT:
-					invalidShot = TRUE;
+					invalidShot = true;
 					break;
 
 				default:
@@ -496,7 +496,7 @@ static void findClosestOrphan( Object *obj, void *userData )
 	OrphanData *orphanData = (OrphanData *)userData;
 
 	// if template doesn't match do nothing
-	if( obj->getTemplate()->isEquivalentTo( orphanData->m_matchTemplate ) == FALSE )
+	if( obj->getTemplate()->isEquivalentTo( orphanData->m_matchTemplate ) == false )
 		return;
 
 	// this object must be orphaned
@@ -558,22 +558,22 @@ Bool SpawnBehavior::createSpawn()
 	if( exitInterface == nullptr )
 	{
 		DEBUG_ASSERTCRASH( exitInterface != nullptr, ("Something cannot have SpawnBehavior without an exit interface") );
-		return FALSE;
+		return false;
 	}
 
 	ExitDoorType exitDoor = exitInterface->reserveDoorForExit(nullptr, nullptr);
 	if (exitDoor == DOOR_NONE_AVAILABLE)
-		return FALSE;
+		return false;
 
 	Object *newSpawn = nullptr;
 
 	// try to reclaim orphaned objects if possible
-	Bool reclaimedOrphan = FALSE;
-	if( md->m_canReclaimOrphans && md->m_isOneShotData == FALSE )
+	Bool reclaimedOrphan = false;
+	if( md->m_canReclaimOrphans && md->m_isOneShotData == false )
 	{
 		newSpawn = reclaimOrphanSpawn();
 		if( newSpawn )
-			reclaimedOrphan = TRUE;
+			reclaimedOrphan = true;
 	}
 
 													// This assures that an orphan has not just been reclaimed,
@@ -623,12 +623,12 @@ Bool SpawnBehavior::createSpawn()
 
 	m_spawnIDs.push_back( newSpawn->getID() );
 
-	if( reclaimedOrphan == FALSE )
+	if( reclaimedOrphan == false )
 	{
 		if ( md->m_exitByBudding )
 		{
 
-			Bool barracksExitSuccess = FALSE;
+			Bool barracksExitSuccess = false;
 
 			if ( m_initialBurstCountdown > 0 )
 			{
@@ -642,7 +642,7 @@ Bool SpawnBehavior::createSpawn()
 						barracksExitInterface->exitObjectViaDoor( newSpawn, barracksDoor );
 						newSpawn->setProducer(parent);//let parents producer exit him, but he thinks it was me
 						--m_initialBurstCountdown;
-						barracksExitSuccess = TRUE;
+						barracksExitSuccess = true;
 					}
 
 				}
@@ -702,7 +702,7 @@ Bool SpawnBehavior::createSpawn()
 	}
 
 
-	return TRUE;
+	return true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -740,13 +740,13 @@ void SpawnBehavior::onSpawnDeath( ObjectID deadSpawn, DamageInfo *damageInfo )
 //-------------------------------------------------------------------------------------------------
 void SpawnBehavior::stopSpawning()
 {
-	m_active = FALSE;
+	m_active = false;
 }
 
 //-------------------------------------------------------------------------------------------------
 void SpawnBehavior::startSpawning()
 {
-	m_active = TRUE;
+	m_active = true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -784,21 +784,21 @@ Bool SpawnBehavior::shouldTryToSpawn()
 
 	// Not if we are turned off
 	if( !m_active )
-		return FALSE;
+		return false;
 	if( getObject()->getStatusBits().test( OBJECT_STATUS_RECONSTRUCTING ) && modData->m_isOneShotData )
 	{
 		// If we are a Hole rebuild, not only should we not, but we should never ask again.
 		stopSpawning();
-		return FALSE;
+		return false;
 	}
 	// Not if we are under construction or being sold
 	if( getObject()->testStatus(OBJECT_STATUS_UNDER_CONSTRUCTION) || getObject()->testStatus(OBJECT_STATUS_SOLD) )
-		return FALSE;
+		return false;
 	// Not if we are civilian controlled
 	if( getObject()->isNeutralControlled() )
-		return FALSE;
+		return false;
 
-	return TRUE;
+	return true;
 }
 
 //********************************************************************
@@ -834,8 +834,8 @@ void SpawnBehavior::computeAggregateStates()
 	ExperienceTracker *expTracker = obj->getExperienceTracker();
 	VeterancyLevel vetLevel = expTracker->getVeterancyLevel();
 
-	Bool SomebodyIsSelected = FALSE;
-	Bool SomebodyIsNotSelected = FALSE;
+	Bool SomebodyIsSelected = false;
+	Bool SomebodyIsNotSelected = false;
 
 	Drawable *spawnDraw = nullptr;
 	Object *currentSpawn = nullptr;
@@ -887,11 +887,11 @@ void SpawnBehavior::computeAggregateStates()
 
 			if ( spawnDraw->isSelected() )
 			{
-				SomebodyIsSelected = TRUE;
+				SomebodyIsSelected = true;
 			}
 			else
 			{
-				SomebodyIsNotSelected = TRUE;
+				SomebodyIsNotSelected = true;
 			}
 
 			spawnCount++;
@@ -910,7 +910,7 @@ void SpawnBehavior::computeAggregateStates()
 	if ( SomebodyIsSelected && ( ! obj->getDrawable()->isSelected() || SomebodyIsNotSelected ) )
 	{
 		GameMessage *teamMsg = TheMessageStream->appendMessage( GameMessage::MSG_CREATE_SELECTED_GROUP );
-		teamMsg->appendBooleanArgument( FALSE );// not creating new team so pass false
+		teamMsg->appendBooleanArgument( false );// not creating new team so pass false
 
 		if ( SomebodyIsNotSelected ) // lets select everybody
 		{
@@ -926,8 +926,8 @@ void SpawnBehavior::computeAggregateStates()
 					if ( ! spawnDraw->isSelected())
 					{
 						TheInGameUI->selectDrawable( spawnDraw );
-						TheInGameUI->setDisplayedMaxWarning( FALSE );
-						teamMsg->appendBooleanArgument( FALSE );// not creating new team so pass false
+						TheInGameUI->setDisplayedMaxWarning( false );
+						teamMsg->appendBooleanArgument( false );// not creating new team so pass false
 						teamMsg->appendObjectIDArgument( currentSpawn->getID() );
 					}
 				}
@@ -937,8 +937,8 @@ void SpawnBehavior::computeAggregateStates()
 		if ( ! obj->getDrawable()->isSelected())
 		{
 			TheInGameUI->selectDrawable( obj->getDrawable() );
-			TheInGameUI->setDisplayedMaxWarning( FALSE );
-			teamMsg->appendBooleanArgument( FALSE );// not creating new team so pass false
+			TheInGameUI->setDisplayedMaxWarning( false );
+			teamMsg->appendBooleanArgument( false );// not creating new team so pass false
 			teamMsg->appendObjectIDArgument( obj->getID() );
 		}
 
@@ -1026,7 +1026,7 @@ void SpawnBehavior::xfer( Xfer *xfer )
 	{
 
 		m_spawnTemplate = nullptr;
-		if( name.isEmpty() == FALSE )
+		if( name.isEmpty() == false )
 		{
 
 			m_spawnTemplate = TheThingFactory->findTemplate( name );

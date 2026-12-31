@@ -48,10 +48,10 @@ Bool  getStringFromRegistry(HKEY root, AsciiString path, AsciiString key, AsciiS
 	if (returnValue == ERROR_SUCCESS)
 	{
 		val = (char *)buffer;
-		return TRUE;
+		return true;
 	}
 
-	return FALSE;
+	return false;
 }
 
 Bool getUnsignedIntFromRegistry(HKEY root, AsciiString path, AsciiString key, UnsignedInt& val)
@@ -71,10 +71,10 @@ Bool getUnsignedIntFromRegistry(HKEY root, AsciiString path, AsciiString key, Un
 	if (returnValue == ERROR_SUCCESS)
 	{
 		val = *(UnsignedInt *)buffer;
-		return TRUE;
+		return true;
 	}
 
-	return FALSE;
+	return false;
 }
 
 Bool setStringInRegistry( HKEY root, AsciiString path, AsciiString key, AsciiString val)
@@ -123,7 +123,7 @@ Bool GetStringFromGeneralsRegistry(AsciiString path, AsciiString key, AsciiStrin
 	DEBUG_LOG(("GetStringFromRegistry - looking in %s for key %s", fullPath.str(), key.str()));
 	if (getStringFromRegistry(HKEY_CURRENT_USER, fullPath.str(), key.str(), val))
 	{
-		return TRUE;
+		return true;
 	}
 
 	return getStringFromRegistry(HKEY_LOCAL_MACHINE, fullPath.str(), key.str(), val);
@@ -141,7 +141,7 @@ Bool GetStringFromRegistry(AsciiString path, AsciiString key, AsciiString& val)
 	DEBUG_LOG(("GetStringFromRegistry - looking in %s for key %s", fullPath.str(), key.str()));
 	if (getStringFromRegistry(HKEY_CURRENT_USER, fullPath.str(), key.str(), val))
 	{
-		return TRUE;
+		return true;
 	}
 
 	return getStringFromRegistry(HKEY_LOCAL_MACHINE, fullPath.str(), key.str(), val);
@@ -159,7 +159,7 @@ Bool GetUnsignedIntFromRegistry(AsciiString path, AsciiString key, UnsignedInt& 
 	DEBUG_LOG(("GetUnsignedIntFromRegistry - looking in %s for key %s", fullPath.str(), key.str()));
 	if (getUnsignedIntFromRegistry(HKEY_CURRENT_USER, fullPath.str(), key.str(), val))
 	{
-		return TRUE;
+		return true;
 	}
 
 	return getUnsignedIntFromRegistry(HKEY_LOCAL_MACHINE, fullPath.str(), key.str(), val);
@@ -167,13 +167,13 @@ Bool GetUnsignedIntFromRegistry(AsciiString path, AsciiString key, UnsignedInt& 
 
 AsciiString GetRegistryLanguage()
 {
-	static Bool cached = FALSE;
+	static Bool cached = false;
 	// NOTE: static causes a memory leak, but we have to keep it because the value is cached.
 	static AsciiString val = "english";
 	if (cached) {
 		return val;
 	} else {
-		cached = TRUE;
+		cached = true;
 	}
 
 	GetStringFromRegistry("", "Language", val);

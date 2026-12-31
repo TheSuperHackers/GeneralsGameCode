@@ -59,7 +59,7 @@ FireWeaponCollide::FireWeaponCollide( Thing *thing, const ModuleData* moduleData
 	m_collideWeapon(nullptr)
 {
 	m_collideWeapon = TheWeaponStore->allocateNewWeapon(getFireWeaponCollideModuleData()->m_collideWeaponTemplate, PRIMARY_WEAPON);
-	m_everFired = FALSE;
+	m_everFired = false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -99,16 +99,16 @@ Bool FireWeaponCollide::shouldFireWeapon()
 
 	//We need all required status or else we fail
 	if( !status.testForAll( d->m_requiredStatus ) )
-		return FALSE;
+		return false;
 
 	//If we have any forbidden statii, then fail
 	if( status.testForAny( d->m_forbiddenStatus ) )
-		return FALSE;
+		return false;
 
 	if( m_everFired && d->m_fireOnce )
-		return FALSE;// can only fire once ever
+		return false;// can only fire once ever
 
-	return TRUE;
+	return true;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -139,7 +139,7 @@ void FireWeaponCollide::xfer( Xfer *xfer )
 	CollideModule::xfer( xfer );
 
 	// weapon
-	Bool collideWeaponPresent = m_collideWeapon ? TRUE : FALSE;
+	Bool collideWeaponPresent = m_collideWeapon ? true : false;
 	xfer->xferBool( &collideWeaponPresent );
 	if( collideWeaponPresent )
 	{

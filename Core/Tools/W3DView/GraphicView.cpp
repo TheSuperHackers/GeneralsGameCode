@@ -500,15 +500,15 @@ CGraphicView::RepaintView
 		//	Render the background BMP
 		//
 		DWORD milliseconds = 0;
-		if (WW3D::Begin_Render (TRUE, TRUE, doc->GetBackgroundColor ()) == WW3D_ERROR_OK)
+		if (WW3D::Begin_Render (true, true, doc->GetBackgroundColor ()) == WW3D_ERROR_OK)
 		{
-			WW3D::Render (doc->Get2DScene (), doc->Get2DCamera (), FALSE, FALSE);
+			WW3D::Render (doc->Get2DScene (), doc->Get2DCamera (), false, false);
 
 			//
 			// Render the background scene
 			//
 			if (doc->GetBackgroundObjectName ().GetLength () > 0) {
-				WW3D::Render (doc->GetBackObjectScene (), doc->GetBackObjectCamera (), FALSE, FALSE);
+				WW3D::Render (doc->GetBackObjectScene (), doc->GetBackObjectCamera (), false, false);
 			}
 
 			//
@@ -519,7 +519,7 @@ CGraphicView::RepaintView
 			// Wait for all previous rendering to complete before starting benchmark.
 			DWORD profile_time = ::Get_CPU_Clock (pt_high);
 
-			WW3D::Render (doc->GetScene (), m_pCamera.Peek(), FALSE, FALSE);
+			WW3D::Render (doc->GetScene (), m_pCamera.Peek(), false, false);
 
 			// Wait for all rendering to complete before stopping benchmark.
 			milliseconds = (::Get_CPU_Clock (pt_high) - profile_time) / 1000;
@@ -527,7 +527,7 @@ CGraphicView::RepaintView
 			//
 			// Render the cursor
 			//
-			WW3D::Render (doc->GetCursorScene (), doc->Get2DCamera (), FALSE, FALSE);
+			WW3D::Render (doc->GetCursorScene (), doc->Get2DCamera (), false, false);
 
 			// Render the dazzles
 			doc->Render_Dazzles(m_pCamera.Peek());

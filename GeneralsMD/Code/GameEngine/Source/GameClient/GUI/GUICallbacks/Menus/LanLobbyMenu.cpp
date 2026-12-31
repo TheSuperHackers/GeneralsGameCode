@@ -63,11 +63,11 @@
 
 Bool LANisShuttingDown = false;
 Bool LANbuttonPushed = false;
-Bool LANSocketErrorDetected = FALSE;
+Bool LANSocketErrorDetected = false;
 char *LANnextScreen = nullptr;
 
 static Int	initialGadgetDelay = 2;
-static Bool justEntered = FALSE;
+static Bool justEntered = false;
 
 
 
@@ -167,12 +167,12 @@ Bool LANPreferences::usesSystemMapDir()
 {
 	OptionPreferences::const_iterator it = find("UseSystemMapDir");
 	if (it == end())
-		return TRUE;
+		return true;
 
 	if (stricmp(it->second.str(), "yes") == 0) {
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 AsciiString LANPreferences::getPreferredMap()
@@ -181,15 +181,15 @@ AsciiString LANPreferences::getPreferredMap()
 	LANPreferences::const_iterator it = find("Map");
 	if (it == end())
 	{
-		ret = getDefaultMap(TRUE);
+		ret = getDefaultMap(true);
 		return ret;
 	}
 
 	ret = QuotedPrintableToAsciiString(it->second);
 	ret.trim();
-	if (ret.isEmpty() || !isValidMap(ret, TRUE))
+	if (ret.isEmpty() || !isValidMap(ret, true))
 	{
-		ret = getDefaultMap(TRUE);
+		ret = getDefaultMap(true);
 		return ret;
 	}
 
@@ -270,7 +270,7 @@ Money LANPreferences::getStartingCash() const
   }
 
   Money money;
-  money.deposit( strtoul( it->second.str(), nullptr, 10 ), FALSE, FALSE );
+  money.deposit( strtoul( it->second.str(), nullptr, 10 ), false, false );
 
   return money;
 }
@@ -400,7 +400,7 @@ void LanLobbyMenuInit( WindowLayout *layout, void *userData )
 	listboxPlayers->winSetTooltipFunc(playerTooltip);
 
 	// Show Menu
-	layout->hide( FALSE );
+	layout->hide( false );
 
 	// Init LAN API Singleton
 	if (!TheLAN)
@@ -448,8 +448,8 @@ void LanLobbyMenuInit( WindowLayout *layout, void *userData )
 
 	// TheLAN->init() sets us to be in a LAN menu screen automatically.
 	TheLAN->init();
-	if (TheLAN->SetLocalIP(IP) == FALSE) {
-		LANSocketErrorDetected = TRUE;
+	if (TheLAN->SetLocalIP(IP) == false) {
+		LANSocketErrorDetected = true;
 	}
 
 	//Initialize the gadgets on the window
@@ -493,18 +493,18 @@ void LanLobbyMenuInit( WindowLayout *layout, void *userData )
 	//TheShell->showShellMap(FALSE);
 	//shellmapOn = FALSE;
 	// coming out of a game, re-load the shell map
-	TheShell->showShellMap(TRUE);
+	TheShell->showShellMap(true);
 
 	// check for MOTD
 	TheLAN->checkMOTD();
-	layout->hide(FALSE);
+	layout->hide(false);
 	layout->bringForward();
 
-	justEntered = TRUE;
+	justEntered = true;
 	initialGadgetDelay = 2;
 	GameWindow *win = TheWindowManager->winGetWindowFromId(nullptr, TheNameKeyGenerator->nameToKey("LanLobbyMenu.wnd:GadgetParent"));
 	if(win)
-		win->winHide(TRUE);
+		win->winHide(true);
 
 
 	// animate controls
@@ -526,7 +526,7 @@ static void shutdownComplete( WindowLayout *layout )
 	LANisShuttingDown = false;
 
 	// hide the layout
-	layout->hide( TRUE );
+	layout->hide( true );
 
 	// our shutdown is complete
 	TheShell->shutdownComplete( layout, (LANnextScreen != nullptr) );
@@ -567,7 +567,7 @@ void LanLobbyMenuShutdown( WindowLayout *layout, void *userData )
 	// if we are shutting down for an immediate pop, skip the animations
 	Bool popImmediate = *(Bool *)userData;
 
-	LANSocketErrorDetected = FALSE;
+	LANSocketErrorDetected = false;
 
 	if( popImmediate )
 	{
@@ -600,7 +600,7 @@ void LanLobbyMenuUpdate( WindowLayout * layout, void *userData)
 		{
 			TheTransitionHandler->setGroup("LanLobbyFade");
 			initialGadgetDelay = 2;
-			justEntered = FALSE;
+			justEntered = false;
 		}
 		else
 			initialGadgetDelay--;
@@ -612,8 +612,8 @@ void LanLobbyMenuUpdate( WindowLayout * layout, void *userData)
 	if (TheShell->isAnimFinished() && !LANbuttonPushed && TheLAN)
 		TheLAN->update();
 
-	if (LANSocketErrorDetected == TRUE) {
-		LANSocketErrorDetected = FALSE;
+	if (LANSocketErrorDetected == true) {
+		LANSocketErrorDetected = false;
 		DEBUG_LOG(("SOCKET ERROR!  BAILING!"));
 		MessageBoxOk(TheGameText->fetch("GUI:NetworkError"), TheGameText->fetch("GUI:SocketError"), nullptr);
 
@@ -702,7 +702,7 @@ WindowMsgHandledType LanLobbyMenuSystem( GameWindow *window, UnsignedInt msg,
 			{
 				// if we're givin the opportunity to take the keyboard focus we must say we want it
 				if( mData1 == TRUE )
-					*(Bool *)mData2 = TRUE;
+					*(Bool *)mData2 = true;
 
 				return MSG_HANDLED;
 			}
@@ -738,14 +738,14 @@ WindowMsgHandledType LanLobbyMenuSystem( GameWindow *window, UnsignedInt msg,
 					int rowSelected = mData2;
 					if( rowSelected < 0 )
 					{
-						HideGameInfoWindow(TRUE);
+						HideGameInfoWindow(true);
 						break;
 					}
 					LANGameInfo * theGame = TheLAN->LookupGameByListOffset(rowSelected);
 					if (theGame)
 						RefreshGameInfoWindow(theGame, theGame->getName());
 					else
-						HideGameInfoWindow(TRUE);
+						HideGameInfoWindow(true);
 
 				}
 				break;
@@ -770,7 +770,7 @@ WindowMsgHandledType LanLobbyMenuSystem( GameWindow *window, UnsignedInt msg,
 				}
 				else if ( controlID == buttonHostID )
 				{
-					TheLAN->RequestGameCreate( L"", FALSE);
+					TheLAN->RequestGameCreate( L"", false);
 
 				}
 				else if ( controlID == buttonClearID )

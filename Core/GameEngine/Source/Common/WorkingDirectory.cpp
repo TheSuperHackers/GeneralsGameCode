@@ -23,7 +23,7 @@
 namespace rts
 {
 
-Bool WorkingDirectory::s_hasSetWorkingDirectory = FALSE;
+Bool WorkingDirectory::s_hasSetWorkingDirectory = false;
 Char WorkingDirectory::s_startupWorkingDirectory[_MAX_PATH] = "";
 
 struct WorkingDirectoryInitializer
@@ -50,17 +50,17 @@ Bool WorkingDirectory::setWorkingDirectory(const char *path)
 	if (path == nullptr || path[0] == '\0')
 	{
 		DEBUG_LOG(("Cannot set an empty working directory"));
-		return FALSE;
+		return false;
 	}
 
 	if (::SetCurrentDirectory(path) == 0)
 	{
 		DEBUG_LOG(("Failed to set working directory to '%s' (error %d)", path, GetLastError()));
-		return FALSE;
+		return false;
 	}
 
-	s_hasSetWorkingDirectory = TRUE;
-	return TRUE;
+	s_hasSetWorkingDirectory = true;
+	return true;
 }
 
 Bool WorkingDirectory::setStartupWorkingDirectory()
@@ -68,7 +68,7 @@ Bool WorkingDirectory::setStartupWorkingDirectory()
 	if (!saveStartupWorkingDirectory())
 	{
 		DEBUG_LOG(("Startup working directory is unavailable"));
-		return FALSE;
+		return false;
 	}
 	return setWorkingDirectory(s_startupWorkingDirectory);
 }
@@ -82,19 +82,19 @@ Bool WorkingDirectory::setExecutableWorkingDirectory()
 	if (len == 0)
 	{
 		DEBUG_LOG(("Failed to get executable path for working directory (error %d)", GetLastError()));
-		return FALSE;
+		return false;
 	}
 	if (len >= ARRAY_SIZE(buffer))
 	{
 		DEBUG_LOG(("Executable path exceeds the working directory path buffer"));
-		return FALSE;
+		return false;
 	}
 
 	Char *pEnd = getLastPathSeparator(buffer);
 	if (pEnd == nullptr)
 	{
 		DEBUG_LOG(("Executable path has no directory: '%s'", buffer));
-		return FALSE;
+		return false;
 	}
 	// TheSuperHackers @bugfix For "C:\game.exe", retain "C:\" as the directory.
 	// Removing the backslash leaves "C:", which refers to that drive's current directory.

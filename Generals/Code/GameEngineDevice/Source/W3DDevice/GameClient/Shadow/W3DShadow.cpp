@@ -77,13 +77,13 @@ void DoShadows(RenderInfoClass & rinfo, Bool stencilPass)
 
 	//Projected shadows render first because they may fill the stencil buffer
 	//which will be used by the shadow volumes
-	if (stencilPass == FALSE  && TheW3DProjectedShadowManager)
+	if (stencilPass == false  && TheW3DProjectedShadowManager)
 	{
 			if (TheW3DShadowManager->isShadowScene())
 				projectionCount=TheW3DProjectedShadowManager->renderShadows(rinfo);
 	}
 
-	if (stencilPass == TRUE && TheW3DVolumetricShadowManager)
+	if (stencilPass == true && TheW3DVolumetricShadowManager)
 	{
 
 //		TheW3DShadowManager->loadTerrainShadows();
@@ -94,7 +94,7 @@ void DoShadows(RenderInfoClass & rinfo, Bool stencilPass)
 				TheW3DVolumetricShadowManager->renderShadows(projectionCount);
 	}
 	if (TheW3DShadowManager && stencilPass)	//reset so no more shadow processing this frame.
-		TheW3DShadowManager->queueShadows(FALSE);
+		TheW3DShadowManager->queueShadows(false);
 
 }
 
@@ -104,7 +104,7 @@ W3DShadowManager::W3DShadowManager()
 		("Creating new shadow managers without deleting old ones"));
 
 	m_shadowColor = 0x7fa0a0a0;
-	m_isShadowScene = FALSE;
+	m_isShadowScene = false;
 	m_stencilShadowMask = 0;	//all bits can be used for storing shadows.
 
 	Vector3 lightRay(-TheGlobalData->m_terrainLightPos[0].x,
@@ -129,17 +129,17 @@ W3DShadowManager::~W3DShadowManager()
 active for full duration of game*/
 Bool W3DShadowManager::init()
 {
-	Bool result=TRUE;
+	Bool result=true;
 
 	if	(TheW3DVolumetricShadowManager && TheW3DVolumetricShadowManager->init())
 	{
 		if (TheW3DVolumetricShadowManager->ReAcquireResources())
-			result = TRUE;
+			result = true;
 	}
 	if ( TheW3DProjectedShadowManager && TheW3DProjectedShadowManager->init())
 	{
 		if (TheW3DProjectedShadowManager->ReAcquireResources())
-			result = TRUE;
+			result = true;
 	}
 
 	return result;
@@ -158,12 +158,12 @@ void W3DShadowManager::Reset()
 
 Bool W3DShadowManager::ReAcquireResources()
 {
-	Bool result = TRUE;
+	Bool result = true;
 
 	if (TheW3DVolumetricShadowManager && !TheW3DVolumetricShadowManager->ReAcquireResources())
-		result = FALSE;
+		result = false;
 	if (TheW3DProjectedShadowManager && !TheW3DProjectedShadowManager->ReAcquireResources())
-		result = FALSE;
+		result = false;
 
 	return result;
 }

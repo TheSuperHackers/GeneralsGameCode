@@ -239,7 +239,7 @@ void RTS3DScene::flagOccludedObjects(CameraClass * camera)
 	RenderObjClass **occludee=m_potentialOccludees;
 	LineSegClass lineseg;
 	CastResultStruct result;
-	Bool hit=FALSE;
+	Bool hit=false;
 	Vector3 newEndPoint;
 	result.ComputeContactPoint=false;
 	RayCollisionTestClass raytest(lineseg,&result,COLL_TYPE_ALL,false,false);
@@ -278,7 +278,7 @@ void RTS3DScene::flagOccludedObjects(CameraClass * camera)
 				//Found an object closer than last closest object
 				//Adjust our results and refine search
 				raytest.CollidedRenderObj = robj;
-				hit=TRUE;
+				hit=true;
 				//reset the result space for next test
 				result.StartBad = false;
 				result.Fraction = 1.0f;
@@ -316,7 +316,7 @@ Bool RTS3DScene::castRay(RayCollisionTestClass & raytest, Bool testAll, Int coll
 	CastResultStruct result;
 	RayCollisionTestClass tempRayTest(raytest.Ray,&result);
 	Vector3 newEndPoint;
-	Bool hit=FALSE;
+	Bool hit=false;
 
 	tempRayTest.CollisionType = COLL_TYPE_ALL;
 	//check if a mesh is translucent before colliding with it. Skips headlights, etc.
@@ -356,7 +356,7 @@ Bool RTS3DScene::castRay(RayCollisionTestClass & raytest, Bool testAll, Int coll
 				//Found an object closer than last closest object
 				//Adjust our results and refine search
 				raytest.CollidedRenderObj = robj;
-				hit=TRUE;
+				hit=true;
 				//Refine search by making ray shorter
 				tempRayTest.Ray.Compute_Point(tempRayTest.Result->Fraction,&newEndPoint);
 				tempRayTest.Ray.Set(raytest.Ray.Get_P0(),newEndPoint);
@@ -558,11 +558,11 @@ void RTS3DScene::renderOneObject(RenderInfoClass &rinfo, RenderObjClass *robj, I
 {
 	Drawable *draw = nullptr;
 	DrawableInfo *drawInfo = nullptr;
-	Bool drawableHidden=FALSE;
+	Bool drawableHidden=false;
 	Object* obj = nullptr;
 	ObjectShroudStatus ss=OBJECTSHROUD_INVALID;
-	Bool doExtraMaterialPop=FALSE;
-	Bool doExtraFlagsPop=FALSE;
+	Bool doExtraMaterialPop=false;
+	Bool doExtraFlagsPop=false;
 	LightClass **sceneLights=m_globalLight;
 
 	if (robj->Class_ID() == RenderObjClass::CLASSID_IMAGE3D	)
@@ -588,7 +588,7 @@ void RTS3DScene::renderOneObject(RenderInfoClass &rinfo, RenderObjClass *robj, I
 	// infantry test does, here...
 	// the tint has been delegated to the getTint() stuff, below... MLorenzen
 	Vector3 ambient = Get_Ambient_Light();
-	if (draw && (drawableHidden=draw->isDrawableEffectivelyHidden()) != TRUE)
+	if (draw && (drawableHidden=draw->isDrawableEffectivelyHidden()) != true)
 	{
 #ifdef NOT_IN_USE
 		const Vector3* drawAmbient = draw->getAmbientLight();
@@ -694,14 +694,14 @@ void RTS3DScene::renderOneObject(RenderInfoClass &rinfo, RenderObjClass *robj, I
 				// THIS WILL EXPLICITLY SKIP THE FIRST PASS SO THAT HEATVISION ONLY WILL RENDER
 				rinfo.Push_Override_Flags(RenderInfoClass::RINFO_OVERRIDE_ADDITIONAL_PASSES_ONLY);
 				rinfo.Push_Material_Pass(m_heatVisionOnlyPass);
-				doExtraFlagsPop=TRUE;
+				doExtraFlagsPop=true;
 			}
 			else
 			{
 				//THIS CALLS FOR THE HEATVISION TO RENDER
 				rinfo.Push_Material_Pass(m_heatVisionMaterialPass);
 			}
-			doExtraMaterialPop=TRUE;
+			doExtraMaterialPop=true;
 		}
 	}
 	else
@@ -947,11 +947,11 @@ void RTS3DScene::Render(RenderInfoClass & rinfo)
 			Renderer::Set_Color_Write_Mask(RenderColorWrite_Alpha);
 			DX8Wrapper::Set_DX8_Render_State (D3DRS_ZBIAS, 0);
 			//Since all objects will be rendered with same material, disable resetting until all are done.
-			m_maskMaterialPass->setAllowUninstall(FALSE);
+			m_maskMaterialPass->setAllowUninstall(false);
 
 			Customized_Render(rinfo);	//render mask into alpha channel and fill z-buffer with depth values.
 			Flush(rinfo);
-			m_maskMaterialPass->setAllowUninstall(TRUE);
+			m_maskMaterialPass->setAllowUninstall(true);
 			m_maskMaterialPass->UnInstall_Materials();
 
 			Renderer::Set_Color_Write_Mask(RenderColorWrite_RGB);
@@ -974,12 +974,12 @@ void RTS3DScene::Render(RenderInfoClass & rinfo)
 
 			//We're only filling the z-buffer so ignore normal textures and state changes to speed things up.
 			m_customPassMode = SCENE_PASS_ALPHA_MASK;
-			m_maskMaterialPass->setAllowUninstall(FALSE);
+			m_maskMaterialPass->setAllowUninstall(false);
 
 			Customized_Render(rinfo);	//render mask into alpha channel and fill z-buffer with depth values.
 			Flush(rinfo);
 
-			m_maskMaterialPass->setAllowUninstall(TRUE);
+			m_maskMaterialPass->setAllowUninstall(true);
 			m_maskMaterialPass->UnInstall_Materials();
 
 			Renderer::Set_Color_Write_Mask(RenderColorWrite_RGB);
@@ -1150,7 +1150,7 @@ void RTS3DScene::Customized_Render( RenderInfoClass &rinfo )
 	if (TheW3DShadowManager && terrainObject && !ShaderClass::Is_Backface_Culling_Inverted() &&
 		Get_Extra_Pass_Polygon_Mode() == EXTRA_PASS_DISABLE)
 	{
-		TheW3DShadowManager->queueShadows(TRUE);
+		TheW3DShadowManager->queueShadows(true);
 	}
 
 	// only render particles once per frame
@@ -1193,7 +1193,7 @@ Int playerIndexToColorIndex(Int playerIndex)
 
 /**Utility function used to render a full screen quad with the specified color and
 stencil mask*/
-void renderStenciledPlayerColor( UnsignedInt color, UnsignedInt stencilRef, Bool clear=FALSE)
+void renderStenciledPlayerColor( UnsignedInt color, UnsignedInt stencilRef, Bool clear=false)
 {
 	struct _TRANSLITVERTEX {
 	    Vector4 p;
@@ -1447,7 +1447,7 @@ void RTS3DScene::flushOccludedObjectsIntoStencil(RenderInfoClass & rinfo)
 			//stencil shadows.  That's probably not enough since it will only allow 7 overlapping shadows.
 			//So we clear the stencil buffer, leaving only the MSB set on any occluded player pixels so that
 			//shadow code knows not to overwrite these pixels.
-			renderStenciledPlayerColor(0,0, TRUE);
+			renderStenciledPlayerColor(0,0, true);
 			TheW3DShadowManager->setStencilShadowMask(0x80808080);	//msb indicates occluded player pixels so ignore it when filling screen with shadow
 		}
 

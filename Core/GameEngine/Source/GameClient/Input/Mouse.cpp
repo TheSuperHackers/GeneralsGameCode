@@ -154,22 +154,22 @@ void Mouse::moveMouse( Int x, Int y, Int relOrAbs )
 //-------------------------------------------------------------------------------------------------
 void Mouse::updateMouseData()
 {
-	static Bool busy = FALSE;
+	static Bool busy = false;
 	Int index = 0;
 	UnsignedByte result;
 
 	// prevent reentrancy in the event we make this mouse multi-threaded
-	if( busy == FALSE )
+	if( busy == false )
 	{
 
-		busy = TRUE;
+		busy = true;
 
 		// Get latest mouse events from DirectX
 		do
 		{
 			do
 			{
-				result = getMouseEvent( &m_mouseEvents[ index ], TRUE );
+				result = getMouseEvent( &m_mouseEvents[ index ], true );
 			}
 			while( result == MOUSE_LOST );
 			index++;
@@ -177,7 +177,7 @@ void Mouse::updateMouseData()
 		while( (result != MOUSE_NONE) &&
 					 (index < sizeof( m_mouseEvents ) / sizeof( MouseIO )) );
 
-		busy = FALSE;
+		busy = false;
 
 	}
 
@@ -201,7 +201,7 @@ void Mouse::processMouseEvent( Int index )
 	m_currMouse.wheelPos = 0;
 
 	// what type of movement commands are we setup for
-	if( m_inputMovesAbsolute == TRUE )
+	if( m_inputMovesAbsolute == true )
 		movementType = MOUSE_MOVE_ABSOLUTE;
 	else
 		movementType = MOUSE_MOVE_RELATIVE;
@@ -401,9 +401,9 @@ Bool Mouse::isClick(
 	// TheSuperHackers @bugfix Now compares the distance in a circle instead of a rectangle.
 	if ( timeMsDelta > m_dragToleranceMS || mouseAnchorDelta.lengthSqr() > sqr(m_dragTolerance) )
 	{
-		return FALSE;
+		return false;
 	}
-	return TRUE;
+	return true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -419,16 +419,16 @@ Bool Mouse::isClick(
 {
 	if ( !isClick(mouseClickTimeMs0, mouseClickTimeMs1, mouseAnchor0, mouseAnchor1) )
 	{
-		return FALSE;
+		return false;
 	}
 
 	const Coord3D cameraPosDelta = cameraPos1 - cameraPos0;
 
 	if ( cameraPosDelta.lengthSqr() > sqr(m_dragTolerance3D) )
 	{
-		return FALSE;
+		return false;
 	}
-	return TRUE;
+	return true;
 }
 
 
@@ -451,7 +451,7 @@ CursorInfo::CursorInfo()
 	W3DModelName.clear();
 	W3DAnimName.clear();
 	W3DScale = 1.0f;
-	loop = TRUE;
+	loop = true;
 	//Assume hotspot is at the center of a 32x32 image.
 	hotSpotPosition.x=16;
 	hotSpotPosition.y=16;
@@ -470,13 +470,13 @@ Mouse::Mouse()
 	// device info
 	m_numButtons = 0;
 	m_numAxes = 0;
-	m_forceFeedback = FALSE;
+	m_forceFeedback = false;
 
 	m_dragTolerance = 0;
 	m_dragTolerance3D = 0;
 	m_dragToleranceMS = 0;
 	//m_tooltipString.clear();	// redundant
-	m_displayTooltip = FALSE;
+	m_displayTooltip = false;
 	m_tooltipDisplayString = nullptr;
   m_tooltipDelay = -1;  // default value
 	// initialize all the mouse io data
@@ -490,19 +490,19 @@ Mouse::Mouse()
 	m_maxY = 0;
 	m_eventsThisFrame = 0;
 
-	m_inputMovesAbsolute = FALSE;
+	m_inputMovesAbsolute = false;
 
 	m_currentCursor = ARROW;
 	if (TheGlobalData && TheGlobalData->m_winCursors)
 		m_currentRedrawMode = RM_WINDOWS;
 	else
 		m_currentRedrawMode = RM_W3D;//RM_WINDOWS;
-	m_visible = FALSE;
-	m_isCursorCaptured = FALSE;
+	m_visible = false;
+	m_isCursorCaptured = false;
 	m_tooltipFontName = "Times New Roman";
 	m_tooltipFontSize = 12;
-	m_tooltipFontIsBold = FALSE;
-	m_tooltipAnimateBackground = TRUE;
+	m_tooltipFontIsBold = false;
+	m_tooltipAnimateBackground = true;
 	m_tooltipFillTime = 50;
 	m_tooltipDelayTime = 50;
 
@@ -517,14 +517,14 @@ Mouse::Mouse()
 	m_tooltipWidth = 15.0f;
 	m_lastTooltipWidth = 0.0f;
 
-	m_useTooltipAltTextColor = FALSE;
-	m_useTooltipAltBackColor = FALSE;
-	m_adjustTooltipAltColor = FALSE;
+	m_useTooltipAltTextColor = false;
+	m_useTooltipAltBackColor = false;
+	m_adjustTooltipAltColor = false;
 
-	m_orthoCamera = FALSE;
+	m_orthoCamera = false;
 	m_orthoZoom = 1.0f;
 
-	m_isTooltipEmpty = TRUE;
+	m_isTooltipEmpty = true;
 
 	m_cursorTextDisplayString = nullptr;
 	m_cursorTextColor.red   = 255;
@@ -588,10 +588,10 @@ void Mouse::init()
 	// device info
 	m_numButtons = 2;  // by default just have 2 buttons
 	m_numAxes = 2;  // by default a normal mouse moves in a 2d plane
-	m_forceFeedback = FALSE;
+	m_forceFeedback = false;
 	onResolutionChanged();
 	m_tooltipString.clear();	// redundant
-	m_displayTooltip = FALSE;
+	m_displayTooltip = false;
 
 	// initialize all the mouse io data
 	memset( m_mouseEvents, 0, sizeof( m_mouseEvents ) );
@@ -603,7 +603,7 @@ void Mouse::init()
 	m_minY = 0;
 	m_maxY = 599;
 
-	m_inputMovesAbsolute = FALSE;
+	m_inputMovesAbsolute = false;
 	m_eventsThisFrame = 0;
 
 	m_currentCursor = ARROW;
@@ -727,12 +727,12 @@ void Mouse::createStreamMessages()
 		}
 
 		// display tooltip for current window
-		m_displayTooltip = TRUE;
+		m_displayTooltip = true;
 	}
 	else
 	{
 		//DEBUG_LOG(("%d %d %d %d", TheGameClient->getFrame(), delay, now, m_stillTime));
-		m_displayTooltip = FALSE;
+		m_displayTooltip = false;
 	}
 
 	for (Int i = 0; i < m_eventsThisFrame; ++i)
@@ -871,10 +871,10 @@ void Mouse::setCursorTooltip( UnicodeString tooltip, Int delay, const RGBColor *
 	m_isTooltipEmpty = tooltip.isEmpty();
   m_tooltipDelay = delay;
 
-	Bool forceRecalc = FALSE;
+	Bool forceRecalc = false;
 	if ( !tooltip.isEmpty() && width != m_lastTooltipWidth )
 	{
-		forceRecalc = TRUE;
+		forceRecalc = true;
 		Int widthInPixels = (Int)(TheDisplay->getWidth()*m_tooltipWidth*width);
 		if (widthInPixels < 10)
 		{
@@ -1159,7 +1159,7 @@ void Mouse::draw()
 void Mouse::resetTooltipDelay()
 {
 	m_stillTime = timeGetTime();
-	m_displayTooltip = FALSE;
+	m_displayTooltip = false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1357,7 +1357,7 @@ void Mouse::setCursor( MouseCursor cursor )
 		// if there is text present into the cursor info, set it into the mouse, otherwise
 		// just clear out the text for the cursor text
 		//
-		if( cursorInfo->cursorText.isEmpty() == FALSE )
+		if( cursorInfo->cursorText.isEmpty() == false )
 			setMouseText( TheGameText->fetch( cursorInfo->cursorText.str() ),
 										 &(cursorInfo->cursorTextColor),
 										 &(cursorInfo->cursorTextDropColor) );

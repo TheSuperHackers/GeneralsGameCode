@@ -83,6 +83,6 @@ protected:
 
 	/// This is the game logic execution function that all real CrateCollides will implement
 	virtual Bool executeCrateBehavior( Object *other ) override;
-	virtual Bool isRailroad() const override { return FALSE;};
-	virtual Bool isCarBombCrateCollide() const override { return TRUE; }
+	virtual Bool isRailroad() const override { return false;};
+	virtual Bool isCarBombCrateCollide() const override { return true; }
 };

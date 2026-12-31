@@ -376,7 +376,7 @@ LRESULT CALLBACK WndProc( HWND hWnd, UINT message,
 					}
 					else
 					{
-						TheGameEngine->setQuitting(TRUE);
+						TheGameEngine->setQuitting(true);
 					}
 				}
 				return 0;	//don't allow Windows to shutdown while game is running.
@@ -395,7 +395,7 @@ LRESULT CALLBACK WndProc( HWND hWnd, UINT message,
 					}
 					else
 					{
-						TheGameEngine->setQuitting(TRUE);
+						TheGameEngine->setQuitting(true);
 					}
 				}
 				return 0;

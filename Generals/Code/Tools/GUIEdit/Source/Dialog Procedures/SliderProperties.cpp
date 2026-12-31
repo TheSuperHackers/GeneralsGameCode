@@ -84,7 +84,7 @@ static LRESULT CALLBACK sliderPropertiesCallback( HWND hWndDialog,
 	// and names
 	//
 	if( HandleCommonDialogMessages( hWndDialog, message,
-																	wParam, lParam, &returnCode ) == TRUE )
+																	wParam, lParam, &returnCode ) == true )
 		return returnCode;
 
 	switch( message )
@@ -105,7 +105,7 @@ static LRESULT CALLBACK sliderPropertiesCallback( HWND hWndDialog,
 				{
 					ImageAndColorInfo *info;
 					GameWindow *window = TheEditor->getPropertyTarget();
-					Bool vert = FALSE;
+					Bool vert = false;
 
 					if( window )
 						vert = BitIsSet( window->winGetStyle(), GWS_VERT_SLIDER );
@@ -163,7 +163,7 @@ static LRESULT CALLBACK sliderPropertiesCallback( HWND hWndDialog,
 						Bool vert = BitIsSet( window->winGetStyle(), GWS_VERT_SLIDER );
 
 						// save the common properties
-						if( SaveCommonDialogProperties( hWndDialog, window ) == FALSE )
+						if( SaveCommonDialogProperties( hWndDialog, window ) == false )
 							break;
 
 						// save the image and color data

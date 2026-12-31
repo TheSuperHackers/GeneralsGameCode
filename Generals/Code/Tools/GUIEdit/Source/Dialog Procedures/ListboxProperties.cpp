@@ -236,7 +236,7 @@ static void removeScrollbar( GameWindow *listbox )
 	listData->slider = nullptr;
 
 	// remove the scrollbar flag from the listbox data
-	listData->scrollBar = FALSE;
+	listData->scrollBar = false;
 
 }
 
@@ -267,7 +267,7 @@ static LRESULT CALLBACK listboxPropertiesCallback( HWND hWndDialog,
 	// and names
 	//
 	if( HandleCommonDialogMessages( hWndDialog, message,
-																	wParam, lParam, &returnCode ) == TRUE )
+																	wParam, lParam, &returnCode ) == true )
 		return returnCode;
 
 	switch( message )
@@ -340,7 +340,7 @@ static LRESULT CALLBACK listboxPropertiesCallback( HWND hWndDialog,
 						ImageAndColorInfo *info;
 
 						// save the common properties
-						if( SaveCommonDialogProperties( hWndDialog, window ) == FALSE )
+						if( SaveCommonDialogProperties( hWndDialog, window ) == false )
 							break;
 
 						// save the image and color data
@@ -572,9 +572,9 @@ static LRESULT CALLBACK listboxPropertiesCallback( HWND hWndDialog,
 
 						// addition or subtraction of a scroll bar
 						Bool wantScrollBar = IsDlgButtonChecked( hWndDialog, CHECK_HAS_SCROLLBAR );
-						if( wantScrollBar == TRUE && listData->scrollBar == FALSE )
+						if( wantScrollBar == true && listData->scrollBar == false )
 							addScrollbar( window );
-						else if( wantScrollBar == FALSE && listData->scrollBar == TRUE )
+						else if( wantScrollBar == false && listData->scrollBar == true )
 							removeScrollbar( window );
 
 						// change in the size of the listbox
@@ -584,9 +584,9 @@ static LRESULT CALLBACK listboxPropertiesCallback( HWND hWndDialog,
 
 						// multi-select
 						Bool wantMultiSelect = IsDlgButtonChecked( hWndDialog, CHECK_MULTI_SELECT );
-						if( wantMultiSelect == TRUE && listData->multiSelect == FALSE )
+						if( wantMultiSelect == true && listData->multiSelect == false )
 							GadgetListBoxAddMultiSelect( window );
-						else if( wantMultiSelect == FALSE && listData->multiSelect == TRUE )
+						else if( wantMultiSelect == false && listData->multiSelect == true )
 							GadgetListBoxRemoveMultiSelect( window );
 
 

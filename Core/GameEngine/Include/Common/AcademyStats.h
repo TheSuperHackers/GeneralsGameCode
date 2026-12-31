@@ -99,8 +99,8 @@ public:
 	void recordGeneralsPointsSpent( Int points ) { m_generalsPointsSpent += points; }
 	void recordBuildingGarrisoned() { m_structuresGarrisoned++; }
 	void recordDragSelection() { m_dragSelectUnits++; }
-	void recordStrategyCenter() { m_hadAStrategyCenter = TRUE; }
-	void recordBattlePlanSelected() { m_choseAStrategyForCenter = TRUE; }
+	void recordStrategyCenter() { m_hadAStrategyCenter = true; }
+	void recordBattlePlanSelected() { m_choseAStrategyForCenter = true; }
 	void recordUnitEnteredTunnelNetwork() { m_unitsEnteredTunnelNetwork++; }
 	void recordControlGroupsUsed() { m_controlGroupsUsed++; }
 	void recordClearedGarrisonedBuilding() { m_clearedGarrisonedBuildings++; }

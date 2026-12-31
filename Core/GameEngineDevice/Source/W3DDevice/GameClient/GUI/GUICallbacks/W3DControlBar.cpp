@@ -228,7 +228,7 @@ void W3DPowerDraw( GameWindow *window, WinInstanceData *instData )
 			TheWindowManager->winDrawImage( centerBar,
 																			start.x, start.y,
 																			end.x, end.y );
-			TheDisplay->enableClipping(FALSE);
+			TheDisplay->enableClipping(false);
 		}
 
 //		// draw left end
@@ -403,7 +403,7 @@ void W3DPowerDrawA( GameWindow *window, WinInstanceData *instData )
 			TheWindowManager->winDrawImage( centerBar,
 																			start.x, start.y,
 																			end.x, end.y );
-			TheDisplay->enableClipping(FALSE);
+			TheDisplay->enableClipping(false);
 		}
 
 		// draw left end
@@ -579,7 +579,7 @@ void W3DCommandBarGenExpDraw( GameWindow *window, WinInstanceData *instData )
 			TheWindowManager->winDrawImage( centerBar,
 																			start.x, start.y,
 																			end.x, end.y );
-			TheDisplay->enableClipping(FALSE);
+			TheDisplay->enableClipping(false);
 		}
 
 		// draw left end
@@ -992,7 +992,7 @@ void W3DCommandBarHelpPopupDraw( GameWindow *window, WinInstanceData *instData )
 			TheWindowManager->winDrawImage( centerBar,
 																			start.x, start.y,
 																			end.x, end.y );
-			TheDisplay->enableClipping(FALSE);
+			TheDisplay->enableClipping(false);
 		}
 
 		// draw left end

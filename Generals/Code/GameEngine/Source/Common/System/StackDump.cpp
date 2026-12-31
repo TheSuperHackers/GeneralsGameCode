@@ -377,7 +377,7 @@ stack_frame.AddrFrame.Offset = myebp;
         stack_frame.AddrFrame.Offset = gsContext.Ebp;
 */
 
-		Bool stillgoing = TRUE;
+		Bool stillgoing = true;
 //	unsigned int cd = count;
 
 		// Skip some?

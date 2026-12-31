@@ -1341,11 +1341,11 @@ Bool BaseHeightMapRenderObjClass::evaluateAsVisibleCliff(Int xIndex, Int yIndex,
 		INT_TO_REAL(bytes[3]) * MAP_HEIGHT_SCALE,
 	};
 
-	Bool anyImpassable = FALSE;
+	Bool anyImpassable = false;
 
 	for (Int i = 1; i < 4 && !anyImpassable; ++i) {
 		if (WWMath::Fabs((heights[i] - heights[0]) / distance[i]) > valuesGreaterThanRad) {
-			anyImpassable = TRUE;
+			anyImpassable = true;
 		}
 	}
 
@@ -1427,7 +1427,7 @@ Bool BaseHeightMapRenderObjClass::getMaximumVisibleBox(const FrustumClass &frust
 	if (box)
 		box->Init(ClippedCorners,8);
 
-	return TRUE;
+	return true;
 }
 
 //=============================================================================
@@ -1509,11 +1509,11 @@ void BaseHeightMapRenderObjClass::recordShoreLineSortInfos()
 
 	//Find how many sortinfos we need.
 	Int shoreLineSortInfosSize = m_map->getXExtent()-1;
-	Bool shoreLineSortInfosXMajor=TRUE;
+	Bool shoreLineSortInfosXMajor=true;
 
 	if (shoreLineSortInfosSize <= (m_map->getYExtent()-1))
 	{	shoreLineSortInfosSize = m_map->getYExtent()-1;
-		shoreLineSortInfosXMajor=FALSE;
+		shoreLineSortInfosXMajor=false;
 	}
 
 	m_shoreLineSortInfosXMajor= shoreLineSortInfosXMajor;
@@ -1701,11 +1701,11 @@ void BaseHeightMapRenderObjClass::updateShorelineTiles(Int minX, Int minY, Int m
 
 	//we want to add the tiles in a certain order to make culling faster
 	//by default they are inserted in x-order
-	Bool shoreLineSortInfosXMajor=FALSE;
+	Bool shoreLineSortInfosXMajor=false;
 	if (!TheGlobalData->m_isWorldBuilder)	//we're in the game, not the builder
 	{
 		if ((m_map->getXExtent()-1) > (m_map->getYExtent()-1))
-			shoreLineSortInfosXMajor=TRUE;
+			shoreLineSortInfosXMajor=true;
 	}
 
 	if (shoreLineSortInfosXMajor)
@@ -2513,7 +2513,7 @@ void BaseHeightMapRenderObjClass::renderShoreLinesSorted(CameraClass *pCamera)
 	Renderer::Set_Color_Write_Mask(RenderColorWrite_Alpha);
 	DX8Wrapper::Set_DX8_Texture_Stage_State(0,  D3DTSS_TEXCOORDINDEX, 0);
 
-	Bool isDone=FALSE;
+	Bool isDone=false;
 	Int lastRenderedTile=0;
 
 	while (!isDone)

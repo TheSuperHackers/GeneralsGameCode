@@ -44,8 +44,8 @@ public:
 	NeutronBlastBehaviorModuleData()
 	{
 		m_blastRadius = 10.0f;
-		m_isAffectAirborne = TRUE;
-		m_affectAllies = TRUE;
+		m_isAffectAirborne = true;
+		m_affectAllies = true;
 	}
 
 	static void buildFieldParse( MultiIniFieldParse& p )

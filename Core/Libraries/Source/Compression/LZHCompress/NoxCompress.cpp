@@ -47,7 +47,7 @@ Bool DecompressFile		(char *infile, char *outfile)
 	// Parameter checking
 
 	if (( infile == nullptr ) || ( outfile == nullptr ))
-		return FALSE;
+		return false;
 
 	inFilePtr = fopen( infile, "rb" );
 	if ( inFilePtr )
@@ -72,7 +72,7 @@ Bool DecompressFile		(char *infile, char *outfile)
 		{
 			if (inBlock) DbgFree(inBlock);
 			if (outBlock) DbgFree(outBlock);
-			return FALSE;
+			return false;
 		}
 
 		// Read in a big chunk o file
@@ -101,14 +101,14 @@ Bool DecompressFile		(char *infile, char *outfile)
 
 		DEBUG_LOG(("Decompressed %s to %s, output size = %d", infile, outfile, rawSize));
 
-		Bool success = FALSE;
+		Bool success = false;
 		LZHLDestroyDecompressor(decompress);
 		outFilePtr = fopen(outfile, "wb");
 		if (outFilePtr)
 		{
 			fwrite (outBlock, rawSize, 1, outFilePtr);
 			fclose(outFilePtr);
-			success = TRUE;
+			success = true;
 		}
 
 		DbgFree(inBlock);
@@ -116,7 +116,7 @@ Bool DecompressFile		(char *infile, char *outfile)
 		return success;
 	}
 
-	return FALSE;
+	return false;
 }
 
 
@@ -134,7 +134,7 @@ Bool CompressFile			(char *infile, char *outfile)
 	// Parameter checking
 
 	if (( infile == nullptr ) || ( outfile == nullptr ))
-		return FALSE;
+		return false;
 
 	// Allocate the appropriate amount of memory
 	inFilePtr = fopen( infile, "rb" );
@@ -153,7 +153,7 @@ Bool CompressFile			(char *infile, char *outfile)
 		{
 			DbgFree(inBlock);
 			DbgFree(outBlock);
-			return FALSE;
+			return false;
 		}
 
 		// Read in a big chunk o file
@@ -170,7 +170,7 @@ Bool CompressFile			(char *infile, char *outfile)
 			compressedSize += compressed;
 		}
 
-		Bool success = FALSE;
+		Bool success = false;
 		LZHLDestroyCompressor(compressor);
 		outFilePtr = fopen(outfile, "wb");
 		if (outFilePtr)
@@ -179,7 +179,7 @@ Bool CompressFile			(char *infile, char *outfile)
 			fwrite(&rawSize, sizeof(UnsignedInt), 1, outFilePtr);
 			fwrite(outBlock, compressedSize, 1, outFilePtr);
 			fclose(outFilePtr);
-			success = TRUE;
+			success = true;
 		}
 
 		DbgFree(inBlock);
@@ -187,7 +187,7 @@ Bool CompressFile			(char *infile, char *outfile)
 		return success;
 	}
 
-	return FALSE;
+	return false;
 }
 
 Bool CompressPacket		(char *inPacket, char *outPacket)
@@ -195,9 +195,9 @@ Bool CompressPacket		(char *inPacket, char *outPacket)
 	// Parameter checking
 
 	if (( inPacket == nullptr ) || ( outPacket == nullptr ))
-		return FALSE;
+		return false;
 
-	return TRUE;
+	return true;
 }
 
 
@@ -206,8 +206,8 @@ Bool DecompressPacket	(char *inPacket, char *outPacket)
 	// Parameter checking
 
 	if (( inPacket == nullptr ) || ( outPacket == nullptr ))
-		return FALSE;
-	return TRUE;
+		return false;
+	return true;
 }
 
 
@@ -228,7 +228,7 @@ Bool DecompressMemory		(void *inBufferVoid, Int inSize, void *outBufferVoid, Int
 	// Parameter checking
 
 	if (( inBuffer == nullptr ) || ( outBuffer == nullptr ) || ( inSize < 4 ) || ( outSize == 0 ))
-		return FALSE;
+		return false;
 
 	// Get compressed size of file.
 	compressedSize = inSize;
@@ -259,7 +259,7 @@ Bool DecompressMemory		(void *inBufferVoid, Int inSize, void *outBufferVoid, Int
 
 	outSize = rawSize;
 
-	return TRUE;
+	return true;
 
 }
 
@@ -275,7 +275,7 @@ Bool CompressMemory			(void *inBufferVoid, Int inSize, void *outBufferVoid, Int&
 	// Parameter checking
 
 	if (( inBuffer == nullptr ) || ( outBuffer == nullptr ) || ( inSize < 4 ) || ( outSize == 0 ))
-		return FALSE;
+		return false;
 
 	rawSize = inSize;
 
@@ -292,5 +292,5 @@ Bool CompressMemory			(void *inBufferVoid, Int inSize, void *outBufferVoid, Int&
 
 	outSize = compressedSize;
 
-	return TRUE;
+	return true;
 }

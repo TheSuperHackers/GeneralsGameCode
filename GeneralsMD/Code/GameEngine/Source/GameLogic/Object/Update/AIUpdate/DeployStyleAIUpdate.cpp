@@ -106,7 +106,7 @@ UpdateSleepTime DeployStyleAIUpdate::update()
 
 	//Are we trying to attack something. If so, we need to be in range before we can do so.
 	Bool isTryingToAttack = getStateMachine()->isInAttackState();
-	Bool isInRange = FALSE;
+	Bool isInRange = false;
 
 	//Are we in guard mode? If so, are we idle... idle guarders deploy for fastest response against attackers.
 	Bool isInGuardIdleState = getStateMachine()->isInGuardIdleState();
@@ -168,7 +168,7 @@ UpdateSleepTime DeployStyleAIUpdate::update()
 				if( m_frameToWaitForDeploy != 0 )
 				{
 					//Reverse the undeploy at it's current frame!
-					setMyState( DEPLOY, TRUE );
+					setMyState( DEPLOY, true );
 				}
 				break;
 			case ALIGNING_TURRETS:
@@ -204,7 +204,7 @@ UpdateSleepTime DeployStyleAIUpdate::update()
 				if( m_frameToWaitForDeploy != 0 )
 				{
 					//Reverse the deploy at it's current frame!
-					setMyState( UNDEPLOY, TRUE );
+					setMyState( UNDEPLOY, true );
 				}
 				break;
 			case UNDEPLOY:

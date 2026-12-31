@@ -96,7 +96,7 @@ CBackgroundObjectDialog::OnInitDialog ()
     {
         // Loop through all the assets in the manager
         for (pObjEnum->First ();
-             pObjEnum->Is_Done () == FALSE;
+             pObjEnum->Is_Done () == false;
              pObjEnum->Next ())
         {
             LPCTSTR pszItemName = pObjEnum->Current_Item_Name ();

@@ -61,17 +61,17 @@ void AssaultTransportAIUpdate::reset()
 	for( int i = 0; i < m_currentMembers; i++ )
 	{
 		m_memberIDs[ i ] = INVALID_ID;
-		m_memberHealing[ i ] = FALSE;
-		m_newMember[ i ] = FALSE;
+		m_memberHealing[ i ] = false;
+		m_newMember[ i ] = false;
 	}
 	m_currentMembers = 0;
   m_attackMoveGoalPos.zero();
   m_designatedTarget = INVALID_ID;
 	m_state = IDLE;
 	m_framesRemaining = 0;
-	m_isAttackMove = FALSE;
-	m_isAttackObject = FALSE;
-	m_newOccupantsAreNewMembers = FALSE;
+	m_isAttackMove = false;
+	m_isAttackObject = false;
+	m_newOccupantsAreNewMembers = false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -92,13 +92,13 @@ void AssaultTransportAIUpdate::aiDoCommand(const AICommandParms* parms)
 				//Reset because we have been ordered to do something.
 				reset();
 				m_attackMoveGoalPos = parms->m_pos;
-				m_isAttackMove = TRUE;
+				m_isAttackMove = true;
 				break;
 			case AICMD_ATTACK_OBJECT:
 				//Reset because we have been ordered to do something.
 				reset();
 				//m_designatedTarget = parms->m_obj ? parms->m_obj->getID() : INVALID_ID;
-				m_isAttackObject = TRUE;
+				m_isAttackObject = true;
 				break;
 			case AICMD_IDLE:
 				m_designatedTarget = INVALID_ID;
@@ -174,15 +174,15 @@ UpdateSleepTime AssaultTransportAIUpdate::update()
 				{
 					//Just clean out last slot.
 					m_memberIDs[ i ]			= INVALID_ID;
-					m_memberHealing[ i ]	= FALSE;
-					m_newMember[ i ]			= FALSE;
+					m_memberHealing[ i ]	= false;
+					m_newMember[ i ]			= false;
 				}
 				if( ai )
 				{
 					//Important! Members of our assault transport must be allowed to chase down designated enemies.
 					//Generally only player commands allow this, so this flag allows AI commands to do the same.
 					//We need to turn this off though, because this ex-member is no longer under transport control.
-					ai->setAllowedToChase( FALSE );
+					ai->setAllowedToChase( false );
 				}
 				m_currentMembers--;
 			}
@@ -203,13 +203,13 @@ UpdateSleepTime AssaultTransportAIUpdate::update()
 			passengerIterator++;
 
 			//Make sure it isn't in our list already.
-			Bool found = FALSE;
+			Bool found = false;
 			for( int i = 0; i < m_currentMembers; i++ )
 			{
 				if( passenger->getID() == m_memberIDs[ i ] )
 				{
 					//He is in the list... so skip him.
-					found = TRUE;
+					found = true;
 					break;
 				}
 			}
@@ -228,24 +228,24 @@ UpdateSleepTime AssaultTransportAIUpdate::update()
 				{
 					//Important! Members of our assault transport must be allowed to chase down designated enemies.
 					//Generally only player commands allow this, so this flag allows AI commands to do the same.
-					passenger->getAI()->setAllowedToChase( TRUE );
+					passenger->getAI()->setAllowedToChase( true );
 				}
 
 				//Check if the passenger is wounded below threshold (if so make sure we heal him before ordering him to fight!)
 				if( isMemberWounded( passenger ) )
 				{
-					m_memberHealing[ m_currentMembers ] = TRUE;
+					m_memberHealing[ m_currentMembers ] = true;
 				}
 				if( m_newOccupantsAreNewMembers )
 				{
 					//New members won't eject out until a new attack order is issued.
-					m_newMember[ m_currentMembers ] = TRUE;
+					m_newMember[ m_currentMembers ] = true;
 				}
 
 				m_currentMembers++;
 			}
 		}
-		m_newOccupantsAreNewMembers = TRUE;
+		m_newOccupantsAreNewMembers = true;
 	}
 
 	if( isAttackPointless() )
@@ -390,16 +390,16 @@ Bool AssaultTransportAIUpdate::isAttackPointless() const
 			if( !m_newMember[ i ] )
 			{
 				//We have a non-new member, so attack is valid.
-				return FALSE;
+				return false;
 			}
 		}
 
 		//We are trying to attack, but can't because all our members are new.
-		return TRUE;
+		return true;
 	}
 
 	//We aren't trying to attack, so everything is good.
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -412,10 +412,10 @@ Bool AssaultTransportAIUpdate::isMemberWounded( const Object *member ) const
 		Real ratio = body->getHealth() / body->getMaxHealth();
 		if( ratio < data->m_membersGetHealedAtLifeRatio )
 		{
-			return TRUE;
+			return true;
 		}
 	}
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -426,10 +426,10 @@ Bool AssaultTransportAIUpdate::isMemberHealthy( const Object *member ) const
 	{
 		if( body->getHealth() == body->getMaxHealth() )
 		{
-			return TRUE;
+			return true;
 		}
 	}
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -475,7 +475,7 @@ void AssaultTransportAIUpdate::giveFinalOrders()
 				ai->aiAttackMoveToPosition( &m_attackMoveGoalPos, NO_MAX_SHOTS_LIMIT, CMD_FROM_PLAYER );
 			}
 
-			ai->setAllowedToChase( FALSE );
+			ai->setAllowedToChase( false );
 		}
 	}
 }

@@ -341,7 +341,7 @@ Bool AISkirmishPlayer::startTraining( WorkOrder *order, Bool busyOK, AsciiString
 		}
 	}
 
-	return FALSE;
+	return false;
 
 }
 
@@ -1170,7 +1170,7 @@ Bool AISkirmishPlayer::computeSuperweaponTarget(const SpecialPowerTemplate *powe
 		retPos->x += offset.x;
 		retPos->y += offset.y;
 		retPos->z = TheTerrainLogic->getGroundHeight(retPos->x, retPos->y);
-		return TRUE;
+		return true;
 	}
 
 	return AIPlayer::computeSuperweaponTarget(power, retPos, playerNdx, weaponRadius);

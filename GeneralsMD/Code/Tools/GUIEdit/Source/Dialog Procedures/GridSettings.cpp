@@ -81,11 +81,11 @@ static void initGridSettings( HWND hWndDialog )
 								 TheEditor->getGridResolution(), FALSE );
 
 	// check box for on/off
-	if( TheEditor->isGridVisible() == TRUE )
+	if( TheEditor->isGridVisible() == true )
 		CheckDlgButton( hWndDialog, CHECK_VISIBLE, BST_CHECKED );
 
 	// check box for grid snap on/off
-	if( TheEditor->isGridSnapOn() == TRUE )
+	if( TheEditor->isGridSnapOn() == true )
 		CheckDlgButton( hWndDialog, CHECK_SNAP_TO_GRID, BST_CHECKED );
 
 	// style

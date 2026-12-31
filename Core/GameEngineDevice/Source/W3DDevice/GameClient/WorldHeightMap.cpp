@@ -1365,7 +1365,7 @@ Bool WorldHeightMap::ParseObjectData(DataChunkInput &file, DataChunkInfo *info, 
 
 	// create the map object
 	pThisOne = newInstance( MapObject )( loc, name, angle, flags, &d,
-														TheThingFactory->findTemplate( name, FALSE ) );
+														TheThingFactory->findTemplate( name, false ) );
 
 //DEBUG_LOG(("obj %s owner %s",name.str(),d.getAsciiString(TheKey_originalOwner).str()));
 
@@ -2059,13 +2059,13 @@ Bool WorldHeightMap::getUVForTileIndex(Int ndx, Short tileNdx, float U[4], float
 Bool WorldHeightMap::getExtraAlphaUVData(Int xIndex, Int yIndex, float U[4], float V[4], UnsignedByte alpha[4], Bool *needFlip, Bool *cliff)
 {
 	Int ndx = (yIndex*m_width)+xIndex;
-	*needFlip = FALSE;
-	*cliff = FALSE;
+	*needFlip = false;
+	*cliff = false;
 
 	if ( (ndx>=0) && (ndx<m_dataSize) && m_tileNdxes) {
 		Short blendNdx = m_extraBlendTileNdxes[ndx];
 		if (blendNdx == 0) {
-			return FALSE;
+			return false;
 		} else {
 			*cliff = getUVForTileIndex(ndx, m_blendedTiles[blendNdx].blendNdx, U, V);
 			alpha[0] = alpha[1] = alpha[2] = alpha[3] = 0;
@@ -2098,7 +2098,7 @@ Bool WorldHeightMap::getExtraAlphaUVData(Int xIndex, Int yIndex, float U[4], flo
 					}
 				} else {
 					// Uninverted right diagonals need flipping.
-					*needFlip = TRUE;
+					*needFlip = true;
 					alpha[2] = 255;
 					if (m_blendedTiles[blendNdx].longDiagonal) {
 						alpha[1] = 255;
@@ -2109,7 +2109,7 @@ Bool WorldHeightMap::getExtraAlphaUVData(Int xIndex, Int yIndex, float U[4], flo
 			if (m_blendedTiles[blendNdx].leftDiagonal) {
 				if (m_blendedTiles[blendNdx].inverted & INVERTED_MASK) {
 					// Inverted left diagonals need flipping.
-					*needFlip = TRUE;
+					*needFlip = true;
 					alpha[0] = 255;
 					if (m_blendedTiles[blendNdx].longDiagonal) {
 						alpha[1] = 255;
@@ -2126,12 +2126,12 @@ Bool WorldHeightMap::getExtraAlphaUVData(Int xIndex, Int yIndex, float U[4], flo
 			if (m_blendedTiles[blendNdx].customBlendEdgeClass>=0) {
 				alpha[0] = alpha[1] = alpha[2] = alpha[3] = 0;
 				// No alpha blend, so never need to flip.
-				*needFlip = FALSE;
+				*needFlip = false;
 			}
 		}
 	}
 
-	return TRUE;
+	return true;
 }
 
 /** getAlphaUVData - Gets the texture coordinates to use with the alpha texture.

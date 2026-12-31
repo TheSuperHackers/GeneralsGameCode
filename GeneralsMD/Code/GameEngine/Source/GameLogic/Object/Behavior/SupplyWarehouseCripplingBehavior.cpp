@@ -127,14 +127,14 @@ void SupplyWarehouseCripplingBehavior::resetSelfHealSupression()
 void SupplyWarehouseCripplingBehavior::startCrippledEffects()
 {
 	DockUpdateInterface *myDock = getObject()->getDockUpdateInterface();
-	myDock->setDockCrippled( TRUE );
+	myDock->setDockCrippled( true );
 }
 
 // ------------------------------------------------------------------------------------------------
 void SupplyWarehouseCripplingBehavior::stopCrippledEffects()
 {
 	DockUpdateInterface *myDock = getObject()->getDockUpdateInterface();
-	myDock->setDockCrippled( FALSE );
+	myDock->setDockCrippled( false );
 }
 
 // ------------------------------------------------------------------------------------------------

@@ -146,13 +146,13 @@ static GameWindow *buttonMapStartPosition[MAX_SLOTS] = {0};
 WindowLayout *skirmishMapSelectLayout = nullptr;
 
 static Int	initialGadgetDelay = 2;
-static Bool justEntered = FALSE;
-static Bool buttonPushed = FALSE;
-static Bool stillNeedsToSetOptions = FALSE;
+static Bool justEntered = false;
+static Bool buttonPushed = false;
+static Bool stillNeedsToSetOptions = false;
 void skirmishUpdateSlotList();
 static void populateSkirmishBattleHonors();
 enum{ GREATER_NO_FPS_LIMIT = 60};
-Bool doUpdateSlotList = TRUE;
+Bool doUpdateSlotList = true;
 
 static Int getNextSelectablePlayer(Int start)
 {
@@ -268,12 +268,12 @@ Bool SkirmishPreferences::usesSystemMapDir()
 {
 	SkirmishPreferences::const_iterator it = find("UseSystemMapDir");
 	if (it == end())
-		return TRUE;
+		return true;
 
 	if (stricmp(it->second.str(), "yes") == 0) {
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 AsciiString SkirmishPreferences::getPreferredMap()
@@ -282,15 +282,15 @@ AsciiString SkirmishPreferences::getPreferredMap()
 	SkirmishPreferences::const_iterator it = find("Map");
 	if (it == end())
 	{
-		ret = getDefaultMap(TRUE);
+		ret = getDefaultMap(true);
 		return ret;
 	}
 
 	ret = FileSystem::normalizePathSeparators(QuotedPrintableToAsciiString(it->second));
 	ret.trim();
-	if (ret.isEmpty() || !isValidMap(ret, TRUE))
+	if (ret.isEmpty() || !isValidMap(ret, true))
 	{
-		ret = getDefaultMap(TRUE);
+		ret = getDefaultMap(true);
 		return ret;
 	}
 
@@ -325,7 +325,7 @@ Money SkirmishPreferences::getStartingCash() const
   }
 
   Money money;
-  money.deposit( strtoul( it->second.str(), nullptr, 10 ), FALSE, FALSE );
+  money.deposit( strtoul( it->second.str(), nullptr, 10 ), false, false );
 
   return money;
 }
@@ -344,7 +344,7 @@ void SkirmishPreferences::setStartingCash( const Money & startingCash )
 Bool SkirmishPreferences::write()
 {
 	if (!TheSkirmishGameInfo)
-		return FALSE;
+		return false;
 
 	AsciiString tmp;
 
@@ -400,7 +400,7 @@ void setFPSTextBox( Int sliderPos )
 	if(!staticTextGameSpeed)
 		return;
 	UnicodeString text;
-	staticTextGameSpeed->winEnable(TRUE);
+	staticTextGameSpeed->winEnable(true);
 	if(sliderPos > GREATER_NO_FPS_LIMIT)
 	{
 		// set static text to --
@@ -411,7 +411,7 @@ void setFPSTextBox( Int sliderPos )
 	else if( sliderPos == TheGlobalData->m_framesPerSecondLimit )
 	{
 		// set different color
-		staticTextGameSpeed->winEnable(FALSE);
+		staticTextGameSpeed->winEnable(false);
 	}
 	text.format(L"%2d", sliderPos);
 	GadgetStaticTextSetText(staticTextGameSpeed, text);
@@ -420,7 +420,7 @@ void setFPSTextBox( Int sliderPos )
 void reallyDoStart()
 {
 	if (TheGameLogic->isInGame())
-		TheGameLogic->clearGameData(FALSE);
+		TheGameLogic->clearGameData(false);
 
 	//NameKeyType sliderGameSpeedID = TheNameKeyGenerator->nameToKey( "SkirmishGameOptionsMenu.wnd:SliderGameSpeed" );
 	GameWindow *sliderGameSpeed = TheWindowManager->winGetWindowFromId( parentSkirmishGameOptions, sliderGameSpeedID );
@@ -434,7 +434,7 @@ void reallyDoStart()
   TheWritableGlobalData->m_mapName = TheSkirmishGameInfo->getMap();
   TheSkirmishGameInfo->startGame(0);
 
-		Bool isSkirmish = TRUE;
+		Bool isSkirmish = true;
 	const MapMetaData *md = TheMapCache->findMap(TheSkirmishGameInfo->getMap());
 	if (md)
 	{
@@ -463,7 +463,7 @@ void reallyDoStart()
 	}
 }
 
-Bool sandboxOk = FALSE;
+Bool sandboxOk = false;
 static void startPressed()
 {
 
@@ -474,13 +474,13 @@ static void startPressed()
 	std::map<AsciiString, MapMetaData>::iterator it = TheMapCache->find(lowerMap);
 	if (it == TheMapCache->end())
 	{
-		buttonPushed = FALSE;
+		buttonPushed = false;
 		MessageBoxOk(TheGameText->fetch("GUI:ErrorStartingGame"), TheGameText->fetch("GUI:CantFindMap"), nullptr);
 	}
 	MapMetaData mmd = it->second;
 	if(playerCount > mmd.m_numPlayers)
 	{
-		buttonPushed = FALSE;
+		buttonPushed = false;
 		UnicodeString msg;
 		msg.format(TheGameText->fetch("GUI:TooManyPlayers"), mmd.m_numPlayers);
 		MessageBoxOk(TheGameText->fetch("GUI:ErrorStartingGame"), msg, nullptr);
@@ -695,12 +695,12 @@ void positionStartSpots( AsciiString mapName, GameWindow *buttonMapStartPosition
 			mapWindow->winClearStatus(WIN_STATUS_IMAGE);
 		}
 
-		positionAdditionalImages(nullptr, mapWindow, TRUE);
+		positionAdditionalImages(nullptr, mapWindow, true);
 		for (Int i = 0; i < MAX_SLOTS; ++i)
 		{
 			if (buttonMapStartPositions[i] != nullptr)
 			{
-				buttonMapStartPositions[i]->winHide(TRUE);
+				buttonMapStartPositions[i]->winHide(true);
 			}
 		}
 	}
@@ -733,7 +733,7 @@ void positionStartSpots( AsciiString mapName, GameWindow *buttonMapStartPosition
 			}
 		}
 
-		positionAdditionalImages(&mmd, mapWindow, TRUE);
+		positionAdditionalImages(&mmd, mapWindow, true);
 
 		AsciiString waypointName;
 		Int i = 0;
@@ -747,7 +747,7 @@ void positionStartSpots( AsciiString mapName, GameWindow *buttonMapStartPosition
 				positionStartSpotControls(buttonMapStartPositions[i], mapWindow,pos, &mmd, buttonMapStartPositions);
 				if (buttonMapStartPositions[i] != nullptr)
 				{
-					buttonMapStartPositions[i]->winHide(FALSE);
+					buttonMapStartPositions[i]->winHide(false);
 				}
 			}
 			else
@@ -760,7 +760,7 @@ void positionStartSpots( AsciiString mapName, GameWindow *buttonMapStartPosition
 		{
 			if (buttonMapStartPositions[i] != nullptr)
 			{
-				buttonMapStartPositions[i]->winHide(TRUE);
+				buttonMapStartPositions[i]->winHide(true);
 			}
 		}
 	}
@@ -796,7 +796,7 @@ void updateMapStartSpots( GameInfo *myGame, GameWindow *buttonMapStartPositions[
     {
       if ( buttonMapStartPositions[i] != nullptr )
       {
-  			buttonMapStartPositions[i]->winHide(TRUE);
+  			buttonMapStartPositions[i]->winHide(true);
       }
     }
 		return;
@@ -889,7 +889,7 @@ static void handleColorSelection(int index)
 
 		if (color >= -1 && color < TheMultiplayerSettings->getNumColors())
 		{
-			Bool colorAvailable = TRUE;
+			Bool colorAvailable = true;
 			if(color != -1 )
 			{
 				for(Int i=0; i <MAX_SLOTS; i++)
@@ -897,7 +897,7 @@ static void handleColorSelection(int index)
 					GameSlot *checkSlot = myGame->getSlot(i);
 					if(checkSlot && color == checkSlot->getColor() && slot != checkSlot)
 					{
-						colorAvailable = FALSE;
+						colorAvailable = false;
 						break;
 					}
 				}
@@ -947,12 +947,12 @@ static void handleStartPositionSelection(int index, Int position)
 			return;
 		}
 
-		Bool isAvailable = TRUE;
+		Bool isAvailable = true;
 		for(Int i = 0; i < MAX_SLOTS; ++i)
 		{
 			if(i != index && myGame->getSlot(i)->getStartPos() == position)
 			{
-				isAvailable = FALSE;
+				isAvailable = false;
 				break;
 			}
 		}
@@ -994,7 +994,7 @@ static void handleStartingCashSelection()
     GadgetComboBoxGetSelectedPos(comboBoxStartingCash, &selIndex);
 
     Money startingCash;
-    startingCash.deposit( (UnsignedInt)(uintptr_t)GadgetComboBoxGetItemData( comboBoxStartingCash, selIndex ), FALSE, FALSE );
+    startingCash.deposit( (UnsignedInt)(uintptr_t)GadgetComboBoxGetItemData( comboBoxStartingCash, selIndex ), false, false );
     myGame->setStartingCash( startingCash );
   }
 }
@@ -1137,7 +1137,7 @@ void InitSkirmishGameGadgets()
 	{
 		PopulateColorComboBox(i, comboBoxColor, TheSkirmishGameInfo );
 		GadgetComboBoxSetSelectedPos(comboBoxColor[i], 0);
-		PopulatePlayerTemplateComboBox(i, comboBoxPlayerTemplate, TheSkirmishGameInfo, FALSE );
+		PopulatePlayerTemplateComboBox(i, comboBoxPlayerTemplate, TheSkirmishGameInfo, false );
 		PopulateTeamComboBox(i, comboBoxTeam, TheSkirmishGameInfo );
 
 //		if (buttonStartPosition[i])
@@ -1151,7 +1151,7 @@ void skirmishUpdateSlotList()
 {
   if(doUpdateSlotList)
   {
-    doUpdateSlotList = FALSE;
+    doUpdateSlotList = false;
 
 	  AsciiString lowerMap = TheSkirmishGameInfo->getMap();
 	  lowerMap.toLower();
@@ -1164,8 +1164,8 @@ void skirmishUpdateSlotList()
     UpdateSlotList( TheSkirmishGameInfo, comboBoxPlayer,
 										comboBoxColor, comboBoxPlayerTemplate,
 									  comboBoxTeam, nullptr, buttonStart, buttonMapStartPosition );
-		updateMapStartSpots(TheSkirmishGameInfo, buttonMapStartPosition, FALSE);
-    doUpdateSlotList = TRUE;
+		updateMapStartSpots(TheSkirmishGameInfo, buttonMapStartPosition, false);
+    doUpdateSlotList = true;
   }
 }
 void updateSkirmishGameOptions();
@@ -1208,7 +1208,7 @@ static const char *perPlayerGadgetsToHide[] =
 //-------------------------------------------------------------------------------------------------
 void updateSkirmishGameOptions()
 {
-	Bool isSkirmish = TRUE;
+	Bool isSkirmish = true;
 	const MapMetaData *md = TheMapCache->findMap(TheSkirmishGameInfo->getMap());
 	if (md)
 	{
@@ -1224,11 +1224,11 @@ void updateSkirmishGameOptions()
 	}
 	if (isSkirmish)
 	{
-		ShowUnderlyingGUIElements(TRUE, layoutFilename, parentName, gadgetsToHide, perPlayerGadgetsToHide );
+		ShowUnderlyingGUIElements(true, layoutFilename, parentName, gadgetsToHide, perPlayerGadgetsToHide );
 	}
 	else
 	{
-		ShowUnderlyingGUIElements(FALSE, layoutFilename, parentName, gadgetsToHide, perPlayerGadgetsToHide );
+		ShowUnderlyingGUIElements(false, layoutFilename, parentName, gadgetsToHide, perPlayerGadgetsToHide );
 		for (Int i=1; i<MAX_SLOTS; ++i)
 		{
 			GadgetComboBoxSetSelectedPos(comboBoxPlayer[i], 0);
@@ -1243,7 +1243,7 @@ void updateSkirmishGameOptions()
     Int value  = (Int)(intptr_t)GadgetComboBoxGetItemData(comboBoxStartingCash, index);
     if ( value == TheSkirmishGameInfo->getStartingCash().countMoney() )
     {
-      GadgetComboBoxSetSelectedPos(comboBoxStartingCash, index, TRUE);
+      GadgetComboBoxSetSelectedPos(comboBoxStartingCash, index, true);
       break;
     }
   }
@@ -1259,12 +1259,12 @@ void SkirmishGameOptionsMenuInit( WindowLayout *layout, void *userData )
 	if (TheGameEngine->getQuitting())
 		return;
 
-	stillNeedsToSetOptions = FALSE;
+	stillNeedsToSetOptions = false;
 
 	sliderGameSpeedID = TheNameKeyGenerator->nameToKey( "SkirmishGameOptionsMenu.wnd:SliderGameSpeed" );
 
-	sandboxOk = FALSE;
-  doUpdateSlotList = FALSE;
+	sandboxOk = false;
+  doUpdateSlotList = false;
   if( !TheSkirmishGameInfo )
 	{
     TheSkirmishGameInfo = NEW SkirmishGameInfo;
@@ -1286,10 +1286,10 @@ void SkirmishGameOptionsMenuInit( WindowLayout *layout, void *userData )
 
   TheSkirmishGameInfo->enterGame();
 
-  EnableSlotListUpdates(FALSE);
+  EnableSlotListUpdates(false);
 	//initialize the gadgets
 	InitSkirmishGameGadgets();
-  EnableSlotListUpdates(TRUE);
+  EnableSlotListUpdates(true);
 
   SkirmishPreferences prefs;
   GameSlot gSlot;
@@ -1353,28 +1353,28 @@ void SkirmishGameOptionsMenuInit( WindowLayout *layout, void *userData )
 
 	for (Int i = 0; i < MAX_SLOTS; ++i)
 	{
-		comboBoxColor[i]->winEnable(TRUE);
-		comboBoxPlayerTemplate[i]->winEnable(TRUE);
-		comboBoxTeam[i]->winEnable(TRUE);
+		comboBoxColor[i]->winEnable(true);
+		comboBoxPlayerTemplate[i]->winEnable(true);
+		comboBoxTeam[i]->winEnable(true);
 	}
 
 	// Show the Menu
-	layout->hide( FALSE );
+	layout->hide( false );
 
 	// Set Keyboard to Main Parent
 	TheWindowManager->winSetFocus( parentSkirmishGameOptions );
 
 	// animate controls
-  TheShell->showShellMap(TRUE);
+  TheShell->showShellMap(true);
 //	TheShell->registerWithAnimateManager(buttonExit, WIN_ANIMATION_SLIDE_RIGHT, TRUE, 1);
-  doUpdateSlotList = TRUE;
+  doUpdateSlotList = true;
   skirmishUpdateSlotList();
-	justEntered = TRUE;
+	justEntered = true;
 	initialGadgetDelay = 2;
 	GameWindow *win = TheWindowManager->winGetWindowFromId(nullptr, TheNameKeyGenerator->nameToKey("SkirmishGameOptionsMenu.wnd:SubParent"));
 	if(win)
-		win->winHide(TRUE);
-	buttonPushed = FALSE;
+		win->winHide(true);
+	buttonPushed = false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1384,7 +1384,7 @@ static void shutdownComplete( WindowLayout *layout )
 {
 
 	// hide the layout
-	layout->hide( TRUE );
+	layout->hide( true );
   TheShell->shutdownComplete( layout );
 
 	// our shutdown is complete
@@ -1445,10 +1445,10 @@ void SkirmishGameOptionsMenuUpdate( WindowLayout * layout, void *userData)
 	{
 		if(initialGadgetDelay == 1)
 		{
-			stillNeedsToSetOptions = TRUE;
+			stillNeedsToSetOptions = true;
 			TheWindowManager->winSetFocus( parentSkirmishGameOptions );
 			initialGadgetDelay = 2;
-			justEntered = FALSE;
+			justEntered = false;
 		}
 		else
 			initialGadgetDelay--;
@@ -1459,7 +1459,7 @@ void SkirmishGameOptionsMenuUpdate( WindowLayout * layout, void *userData)
 	if(stillNeedsToSetOptions && !TheGameLogic->isLoadingMap())
 	{
 		TheTransitionHandler->setGroup("SkirmishGameOptionsMenuFade");
-		stillNeedsToSetOptions = FALSE;
+		stillNeedsToSetOptions = false;
 	}
 
 	if(TheShell->isAnimFinished() && TheTransitionHandler->isFinished())
@@ -1533,7 +1533,7 @@ WindowMsgHandledType SkirmishGameOptionsMenuSystem( GameWindow *window, Unsigned
 			{
 				// if we're givin the opportunity to take the keyboard focus we must say we want it
 				if( mData1 == TRUE )
-					*(Bool *)mData2 = TRUE;
+					*(Bool *)mData2 = true;
 
 				return MSG_HANDLED;
 			}
@@ -1568,7 +1568,7 @@ WindowMsgHandledType SkirmishGameOptionsMenuSystem( GameWindow *window, Unsigned
             }
 				  }
         }
-				sandboxOk = FALSE;
+				sandboxOk = false;
         skirmishUpdateSlotList();
         break;
 			}
@@ -1595,7 +1595,7 @@ WindowMsgHandledType SkirmishGameOptionsMenuSystem( GameWindow *window, Unsigned
 					break;
 				if ( controlID == buttonExitID )
 				{
-					buttonPushed = TRUE;
+					buttonPushed = true;
           SkirmishPreferences prefs;
           prefs.write();
 					if( skirmishMapSelectLayout )
@@ -1617,17 +1617,17 @@ WindowMsgHandledType SkirmishGameOptionsMenuSystem( GameWindow *window, Unsigned
 //				}
 				else if ( controlID == buttonSelectMapID )
 				{
-					sandboxOk = FALSE;
+					sandboxOk = false;
 					//buttonBack->winEnable( false );
 					skirmishMapSelectLayout = TheWindowManager->winCreateLayout( "Menus/SkirmishMapSelectMenu.wnd" );
 					skirmishMapSelectLayout->runInit();
-					skirmishMapSelectLayout->hide( FALSE );
+					skirmishMapSelectLayout->hide( false );
 					skirmishMapSelectLayout->bringForward();
 
 				}
 				else if ( controlID == buttonStartID )
 				{
-					buttonPushed = TRUE;
+					buttonPushed = true;
           SkirmishPreferences prefs;
           prefs.write();
 					startPressed();
@@ -1682,7 +1682,7 @@ WindowMsgHandledType SkirmishGameOptionsMenuSystem( GameWindow *window, Unsigned
 								handleStartPositionSelection(nextPlayer, i);
 							}
 							skirmishUpdateSlotList();
-							sandboxOk = FALSE;
+							sandboxOk = false;
 						}
 					}
 				}
@@ -1716,7 +1716,7 @@ WindowMsgHandledType SkirmishGameOptionsMenuSystem( GameWindow *window, Unsigned
 							handleStartPositionSelection(playerIdxInPos, -1);
 						}
 						skirmishUpdateSlotList();
-						sandboxOk = FALSE;
+						sandboxOk = false;
 					}
 				}
 			}
@@ -1784,7 +1784,7 @@ void populateSkirmishBattleHonors()
 	}
 
 	ResetBattleHonorInsertion();
-	GadgetListBoxAddEntryImage(list, nullptr, 0, 0, 10, 10, TRUE, GameMakeColor(255,255,255,255));
+	GadgetListBoxAddEntryImage(list, nullptr, 0, 0, 10, 10, true, GameMakeColor(255,255,255,255));
 
 	// FIRST ROW OF HONORS
 	row = 1; column = 0;
@@ -1792,17 +1792,17 @@ void populateSkirmishBattleHonors()
 	// TEST FOR CHINA CAMPAIGN HONOR (GOLD, SILVER, BRONZE or GREYED OUT)
 	if (stats.getCHINACampaignComplete(DIFFICULTY_HARD))
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("ChinaCampaign_G"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("ChinaCampaign_G"), true,
 			BATTLE_HONOR_CAMPAIGN_CHINA, row, column);
 	}
 	else if (stats.getCHINACampaignComplete(DIFFICULTY_NORMAL))
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("ChinaCampaign_S"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("ChinaCampaign_S"), true,
 			BATTLE_HONOR_CAMPAIGN_CHINA, row, column);
 	}
 	else if (stats.getCHINACampaignComplete(DIFFICULTY_EASY))
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("ChinaCampaign_B"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("ChinaCampaign_B"), true,
 			BATTLE_HONOR_CAMPAIGN_CHINA, row, column);
 	}
 	else
@@ -1814,17 +1814,17 @@ void populateSkirmishBattleHonors()
 	// TEST FOR GLA CAMPAIGN HONOR (GOLD, SILVER, BRONZE or GREYED OUT)
 	if (stats.getGLACampaignComplete(DIFFICULTY_HARD))
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("GLACampaign_G"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("GLACampaign_G"), true,
 			BATTLE_HONOR_CAMPAIGN_GLA, row, column);
 	}
 	else if (stats.getGLACampaignComplete(DIFFICULTY_NORMAL))
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("GLACampaign_S"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("GLACampaign_S"), true,
 			BATTLE_HONOR_CAMPAIGN_GLA, row, column);
 	}
 	else if (stats.getGLACampaignComplete(DIFFICULTY_EASY))
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("GLACampaign_B"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("GLACampaign_B"), true,
 			BATTLE_HONOR_CAMPAIGN_GLA, row, column);
 	}
 	else
@@ -1836,17 +1836,17 @@ void populateSkirmishBattleHonors()
 	// TEST FOR GLA CAMPAIGN HONOR (GOLD, SILVER, BRONZE or GREYED OUT)
 	if (stats.getUSACampaignComplete(DIFFICULTY_HARD))
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("USACampaign_G"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("USACampaign_G"), true,
 			BATTLE_HONOR_CAMPAIGN_USA, row, column);
 	}
 	else if (stats.getUSACampaignComplete(DIFFICULTY_NORMAL))
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("USACampaign_S"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("USACampaign_S"), true,
 			BATTLE_HONOR_CAMPAIGN_USA, row, column);
 	}
 	else if (stats.getUSACampaignComplete(DIFFICULTY_EASY))
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("USACampaign_B"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("USACampaign_B"), true,
 			BATTLE_HONOR_CAMPAIGN_USA, row, column);
 	}
 	else
@@ -1856,39 +1856,39 @@ void populateSkirmishBattleHonors()
 	}
 
 	// TEST FOR GENERALS CHALLENGE HONOR (GOLD, SILVER, BRONZE or GREYED OUT)
-	Bool completedOnHard		= FALSE;
-	Bool completedOnNormal	= FALSE;
-	Bool completedOnEasy		= FALSE;
+	Bool completedOnHard		= false;
+	Bool completedOnNormal	= false;
+	Bool completedOnEasy		= false;
 	for (int i = 0; i < MAX_GLOBAL_GENERAL_TYPES; ++i)
 	{
 		if (stats.getChallengeCampaignComplete(i, DIFFICULTY_HARD))
-			completedOnHard = TRUE;
+			completedOnHard = true;
 
 		if (stats.getChallengeCampaignComplete(i, DIFFICULTY_NORMAL))
-			completedOnNormal = TRUE;
+			completedOnNormal = true;
 
 		if (stats.getChallengeCampaignComplete(i, DIFFICULTY_EASY))
-			completedOnEasy = TRUE;
+			completedOnEasy = true;
 	}
 
 	if (completedOnHard)
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Challenge_Gold"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Challenge_Gold"), true,
 			BATTLE_HONOR_CHALLENGE_MODE, row, column);
 	}
 	else if (completedOnNormal)
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Challenge_Silver"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Challenge_Silver"), true,
 			BATTLE_HONOR_CHALLENGE_MODE, row, column);
 	}
 	else if (completedOnEasy)
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Challenge_Bronz"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Challenge_Bronz"), true,
 			BATTLE_HONOR_CHALLENGE_MODE, row, column);
 	}
 	else
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Challenge_Bronz"), FALSE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Challenge_Bronz"), false,
 			BATTLE_HONOR_CHALLENGE_MODE, row, column);
 	}
 
@@ -1899,58 +1899,58 @@ void populateSkirmishBattleHonors()
 	// TEST FOR BATTLE TANK HONOR
 	InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorBattleTank"), (honors & BATTLE_HONOR_BATTLE_TANK),
 		BATTLE_HONOR_BATTLE_TANK, row, column);
-	GadgetListBoxAddEntryImage(list, nullptr, 2, 0, 10, 10, TRUE, GameMakeColor(255,255,255,255));
+	GadgetListBoxAddEntryImage(list, nullptr, 2, 0, 10, 10, true, GameMakeColor(255,255,255,255));
 
 	// NEXT ROW OF HONORS
 	row = 3; column = 0;
 
 	// TEST FOR ENDURANCE HONOR (GOLD, SILVER, BRONZE or GREYED OUT)
 	MapCache::const_iterator it;
-	Bool missingEasy = FALSE;
-	Bool missingMedium = FALSE;
-	Bool missingBrutal = FALSE;
+	Bool missingEasy = false;
+	Bool missingMedium = false;
+	Bool missingBrutal = false;
 	for (it = TheMapCache->begin(); it != TheMapCache->end(); ++it)
 	{
 		if (!it->second.m_isOfficial || !it->second.m_isMultiplayer)
 			continue;
 
-		Bool easy = TRUE;
-		Bool med = TRUE;
-		Bool hard = TRUE;
+		Bool easy = true;
+		Bool med = true;
+		Bool hard = true;
 		if (stats.getEnduranceMedal(it->first, SLOT_EASY_AI) == 0)
-			easy = FALSE;
+			easy = false;
 		if (stats.getEnduranceMedal(it->first, SLOT_MED_AI) == 0)
-			med = FALSE;
+			med = false;
 		if (stats.getEnduranceMedal(it->first, SLOT_BRUTAL_AI) == 0)
-			hard = FALSE;
+			hard = false;
 
 		if (!easy && !med && !hard)
-			missingEasy = TRUE;
+			missingEasy = true;
 
 		if (!med && !hard)
-			missingMedium = TRUE;
+			missingMedium = true;
 
 		if (!hard)
-			missingBrutal = TRUE;
+			missingBrutal = true;
 	}
 	if (!missingBrutal)
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Endurance_G"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Endurance_G"), true,
 			BATTLE_HONOR_ENDURANCE, row, column);
 	}
 	else if (!missingMedium)
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Endurance_S"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Endurance_S"), true,
 			BATTLE_HONOR_ENDURANCE, row, column);
 	}
 	else if (!missingEasy)
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Endurance_B"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Endurance_B"), true,
 			BATTLE_HONOR_ENDURANCE, row, column);
 	}
 	else
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Endurance_B"), FALSE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Endurance_B"), false,
 			BATTLE_HONOR_ENDURANCE, row, column);
 	}
 
@@ -1961,17 +1961,17 @@ void populateSkirmishBattleHonors()
 	// TEST FOR BLITZ HONOR
 	if (honors & BATTLE_HONOR_BLITZ5)
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorBlitz5"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorBlitz5"), true,
 			BATTLE_HONOR_BLITZ5, row, column);
 	}
 	else if (honors & BATTLE_HONOR_BLITZ10)
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorBlitz10"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorBlitz10"), true,
 			BATTLE_HONOR_BLITZ10, row, column);
 	}
 	else
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorBlitz10"), FALSE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorBlitz10"), false,
 			BATTLE_HONOR_BLITZ10, row, column);
 	}
 
@@ -1980,37 +1980,37 @@ void populateSkirmishBattleHonors()
 	uStr.format(L"%10d", streak);
 	if (streak >= 1000)
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorStreak_1000"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorStreak_1000"), true,
 			BATTLE_HONOR_STREAK, row, column, uStr, streak);
 	}
 	else if (streak >= 500)
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorStreak_500"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorStreak_500"), true,
 			BATTLE_HONOR_STREAK, row, column, uStr, streak);
 	}
 	else if (streak >= 100)
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorStreak_100"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorStreak_100"), true,
 			BATTLE_HONOR_STREAK, row, column, uStr, streak);
 	}
 	else if (streak >= 25)
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorStreak_G"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorStreak_G"), true,
 			BATTLE_HONOR_STREAK, row, column, uStr, streak);
 	}
 	else if (streak >= 10)
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorStreak_S"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorStreak_S"), true,
 			BATTLE_HONOR_STREAK, row, column, uStr, streak);
 	}
 	else if (streak >= 3)
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorStreak_B"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorStreak_B"), true,
 			BATTLE_HONOR_STREAK, row, column, uStr, streak);
 	}
 	else
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorStreak_B"), FALSE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("HonorStreak_B"), false,
 			BATTLE_HONOR_STREAK, row, column, uStr, streak);
 	}
 
@@ -2019,32 +2019,32 @@ void populateSkirmishBattleHonors()
 	uStr.format(L"%10d", totalWins);
 	if (totalWins >= 10000)
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Domination_10000"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Domination_10000"), true,
 			BATTLE_HONOR_DOMINATION, row, column, uStr, totalWins);
 	}
 	else if (totalWins >= 1000)
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Domination_1000"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Domination_1000"), true,
 			BATTLE_HONOR_DOMINATION, row, column, uStr, totalWins);
 	}
 	else if (totalWins >= 500)
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Domination_500"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Domination_500"), true,
 			BATTLE_HONOR_DOMINATION, row, column, uStr, totalWins);
 	}
 	else if (totalWins >= 100)
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Domination_100"), TRUE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Domination_100"), true,
 			BATTLE_HONOR_DOMINATION, row, column, uStr, totalWins);
 	}
 	else
 	{
-		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Domination_100"), FALSE,
+		InsertBattleHonor(list, TheMappedImageCollection->findImageByName("Domination_100"), false,
 			BATTLE_HONOR_DOMINATION, row, column, uStr, totalWins);
 	}
 
 	// TEST FOR ULTIMATE HONOR
-	Bool perfect = TRUE;
+	Bool perfect = true;
 	for (it = TheMapCache->begin(); it != TheMapCache->end(); ++it)
 	{
 		if (!it->second.m_isOfficial || !it->second.m_isMultiplayer)
@@ -2054,7 +2054,7 @@ void populateSkirmishBattleHonors()
 		Int numBrutalOpponentsBeaten = stats.getEnduranceMedal(it->first, SLOT_BRUTAL_AI);
 		if (numBrutalOpponentsBeaten < totalOpponentSlots)
 		{
-			perfect = FALSE;
+			perfect = false;
 			break;
 		}
 	}

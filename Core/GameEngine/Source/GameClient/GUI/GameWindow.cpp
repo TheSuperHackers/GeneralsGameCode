@@ -245,7 +245,7 @@ GameWindow *GameWindow::findPrevLeaf()
 		leaf = leaf->m_prev;
 
 		while( leaf->m_child &&
-					 BitIsSet( leaf->m_status, WIN_STATUS_TAB_STOP ) == FALSE )
+					 BitIsSet( leaf->m_status, WIN_STATUS_TAB_STOP ) == false )
 		{
 
 			leaf = leaf->m_child;
@@ -272,7 +272,7 @@ GameWindow *GameWindow::findPrevLeaf()
 				leaf = leaf->m_prev;
 
 				while( leaf->m_child &&
-							 BitIsSet( leaf->m_status, WIN_STATUS_TAB_STOP ) == FALSE )
+							 BitIsSet( leaf->m_status, WIN_STATUS_TAB_STOP ) == false )
 				{
 
 					leaf = leaf->m_child;
@@ -491,7 +491,7 @@ Int GameWindow::winActivate()
 
 	// activate it and unhide
 	BitSet( m_status, WIN_STATUS_ACTIVE );
-	winHide( FALSE );
+	winHide( false );
 
 	return WIN_ERR_OK;
 
@@ -612,9 +612,9 @@ Bool GameWindow::winPointInWindow( Int x, Int y )
 
 	if (x >= winX && x <= winX + width &&
 			y >= winY && y <= winY + height)
-		return TRUE;
+		return true;
 
-	return FALSE;
+	return false;
 
 }
 
@@ -1187,14 +1187,14 @@ Bool GameWindow::winIsChild( GameWindow *child )
 	{
 
 		if( this == child->m_parent )
-			return TRUE;
+			return true;
 
 		// set up tree
 		child = child->m_parent;
 
 	}
 
-	return FALSE;
+	return false;
 
 }
 
@@ -1399,7 +1399,7 @@ Int GameWindow::winSetCallbacks( GameWinInputFunc input,
 Int GameWindow::winDrawWindow()
 {
 
-	if( BitIsSet( m_status, WIN_STATUS_HIDDEN ) == FALSE && m_draw )
+	if( BitIsSet( m_status, WIN_STATUS_HIDDEN ) == false && m_draw )
 		m_draw( this, &m_instData );
 
 	return WIN_ERR_OK;
@@ -1490,7 +1490,7 @@ GameWindow *GameWindow::winPointInAnyChild( Int x, Int y, Bool ignoreHidden, Boo
 				y >= origin.y && y <= origin.y + child->m_size.y )
 		{
 
-			if( !(ignoreHidden == TRUE &&	BitIsSet( child->m_status, WIN_STATUS_HIDDEN )) )
+			if( !(ignoreHidden == true &&	BitIsSet( child->m_status, WIN_STATUS_HIDDEN )) )
 				return child->winPointInChild( x, y, ignoreEnableCheck );
 
 		}
@@ -1533,11 +1533,11 @@ WindowMsgHandledType GameWinBlockInput( GameWindow *window, UnsignedInt msg,
 	{
 		//stop drag selecting
 
-		TheSelectionTranslator->setLeftMouseButton(FALSE);
-		TheSelectionTranslator->setDragSelecting(FALSE);
+		TheSelectionTranslator->setLeftMouseButton(false);
+		TheSelectionTranslator->setDragSelecting(false);
 
-		TheTacticalView->setMouseLock( FALSE );
-		TheInGameUI->setSelecting( FALSE );
+		TheTacticalView->setMouseLock( false );
+		TheInGameUI->setSelecting( false );
 		TheInGameUI->endAreaSelectHint(nullptr);
 
 	}

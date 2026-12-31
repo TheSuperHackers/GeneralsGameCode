@@ -81,7 +81,7 @@ static LRESULT CALLBACK textEntryPropertiesCallback( HWND hWndDialog,
 	// and names
 	//
 	if( HandleCommonDialogMessages( hWndDialog, message,
-																	wParam, lParam, &returnCode ) == TRUE )
+																	wParam, lParam, &returnCode ) == true )
 		return returnCode;
 
 	switch( message )
@@ -108,7 +108,7 @@ static LRESULT CALLBACK textEntryPropertiesCallback( HWND hWndDialog,
 						ImageAndColorInfo *info;
 
 						// save the common properties
-						if( SaveCommonDialogProperties( hWndDialog, window ) == FALSE )
+						if( SaveCommonDialogProperties( hWndDialog, window ) == false )
 							break;
 
 						// save the image and color data
@@ -157,22 +157,22 @@ static LRESULT CALLBACK textEntryPropertiesCallback( HWND hWndDialog,
 						if( IsDlgButtonChecked( hWndDialog, RADIO_LETTERS_AND_NUMBERS ) )
 						{
 
-							entryData->alphaNumericalOnly = TRUE;
-							entryData->numericalOnly = FALSE;
+							entryData->alphaNumericalOnly = true;
+							entryData->numericalOnly = false;
 
 						}
 						else if( IsDlgButtonChecked( hWndDialog, RADIO_NUMBERS ) )
 						{
 
-							entryData->alphaNumericalOnly = FALSE;
-							entryData->numericalOnly = TRUE;
+							entryData->alphaNumericalOnly = false;
+							entryData->numericalOnly = true;
 
 						}
 						else
 						{
 
-							entryData->alphaNumericalOnly = FALSE;
-							entryData->numericalOnly = FALSE;
+							entryData->alphaNumericalOnly = false;
+							entryData->numericalOnly = false;
 
 						}
 

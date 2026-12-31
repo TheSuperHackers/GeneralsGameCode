@@ -52,9 +52,9 @@ Version::Version()
 	m_unicodeGitShortHash = buildUnicodeGitShortHash();
 	m_unicodeGitCommitTime = buildUnicodeGitCommitTime();
 #if defined(RTS_DEBUG)
-	m_showFullVersion = TRUE;
+	m_showFullVersion = true;
 #else
-	m_showFullVersion = FALSE;
+	m_showFullVersion = false;
 #endif
 }
 

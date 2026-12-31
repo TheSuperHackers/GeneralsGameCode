@@ -136,7 +136,7 @@ RiderChangeContain::RiderChangeContain( Thing *thing, const ModuleData *moduleDa
 {
 	m_extraSlotsInUse = 0;
 	m_frameExitNotBusy = 0;
-	m_containing = FALSE;
+	m_containing = false;
 	m_scuttledOnFrame = 0;
 }
 
@@ -156,12 +156,12 @@ RiderChangeContain::~RiderChangeContain()
 Bool RiderChangeContain::isValidContainerFor(const Object* rider, Bool checkCapacity) const
 {
 	//Don't check capacity because our rider will kick the other rider out!
-	if( TransportContain::isValidContainerFor( rider, FALSE ) )
+	if( TransportContain::isValidContainerFor( rider, false ) )
 	{
 		if( m_scuttledOnFrame != 0 )
 		{
 			//Scuttled... too late!
-			return FALSE;
+			return false;
 		}
 
 		//We can enter this bike... but now we need to extend the base functionality by limiting
@@ -173,11 +173,11 @@ Bool RiderChangeContain::isValidContainerFor(const Object* rider, Bool checkCapa
 			if( thing && thing->isEquivalentTo( rider->getTemplate() ) )
 			{
 				//We found a valid rider, so return success.
-				return TRUE;
+				return true;
 			}
 		}
 	}
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -185,11 +185,11 @@ Bool RiderChangeContain::isValidContainerFor(const Object* rider, Bool checkCapa
 void RiderChangeContain::onContaining( Object *rider, Bool wasSelected )
 {
 	Object *obj = getObject();
-	m_containing = TRUE;
+	m_containing = true;
 	//Remove our existing rider
 	if( m_payloadCreated )
 	{
-		obj->getAI()->aiEvacuateInstantly( TRUE, CMD_FROM_AI );
+		obj->getAI()->aiEvacuateInstantly( true, CMD_FROM_AI );
 	}
 
 	//If the rider is currently selected, transfer selection to the container and preserve other units
@@ -200,10 +200,10 @@ void RiderChangeContain::onContaining( Object *rider, Bool wasSelected )
 	{
 		//Create the selection message
 		GameMessage *teamMsg = TheMessageStream->appendMessage( GameMessage::MSG_CREATE_SELECTED_GROUP );
-		teamMsg->appendBooleanArgument( FALSE );// not creating new team so pass false
+		teamMsg->appendBooleanArgument( false );// not creating new team so pass false
 		teamMsg->appendObjectIDArgument( getObject()->getID() );
 		TheInGameUI->selectDrawable( containDraw );
-		TheInGameUI->setDisplayedMaxWarning( FALSE );
+		TheInGameUI->setDisplayedMaxWarning( false );
 	}
 
 	//Find the rider in the list and set the appropriate model condition
@@ -251,8 +251,8 @@ void RiderChangeContain::onContaining( Object *rider, Bool wasSelected )
 			// Workers and other untrainable riders from ranking up via the bike's experience tracker.
 			bikeTracker->setTrainable(riderTracker->isTrainable());
 #endif
-			bikeTracker->setVeterancyLevel( riderTracker->getVeterancyLevel(), FALSE );
-			riderTracker->setExperienceAndLevel( 0, FALSE );
+			bikeTracker->setVeterancyLevel( riderTracker->getVeterancyLevel(), false );
+			riderTracker->setExperienceAndLevel( 0, false );
 
 			break;
 		}
@@ -261,7 +261,7 @@ void RiderChangeContain::onContaining( Object *rider, Bool wasSelected )
 	//Extend base class
 	TransportContain::onContaining( rider, wasSelected );
 
-	m_containing = FALSE;
+	m_containing = false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -307,8 +307,8 @@ void RiderChangeContain::onRemoving( Object *rider )
 				ExperienceTracker *riderTracker = rider->getExperienceTracker();
 				ExperienceTracker *bikeTracker = bike->getExperienceTracker();
 				bikeTracker->resetTrainable();
-				riderTracker->setVeterancyLevel( bikeTracker->getVeterancyLevel(), FALSE );
-				bikeTracker->setExperienceAndLevel( 0, FALSE );
+				riderTracker->setVeterancyLevel( bikeTracker->getVeterancyLevel(), false );
+				bikeTracker->setExperienceAndLevel( 0, false );
 			}
 
 			break;
@@ -327,10 +327,10 @@ void RiderChangeContain::onRemoving( Object *rider )
 			if( bike->isLocallyControlled() && containDraw->isSelected() )
 			{
 				GameMessage *teamMsg = TheMessageStream->appendMessage( GameMessage::MSG_CREATE_SELECTED_GROUP );
-				teamMsg->appendBooleanArgument( FALSE );// not creating new team so pass false
+				teamMsg->appendBooleanArgument( false );// not creating new team so pass false
 				teamMsg->appendObjectIDArgument( rider->getID() );
 				TheInGameUI->selectDrawable( riderDraw );
-				TheInGameUI->setDisplayedMaxWarning( FALSE );
+				TheInGameUI->setDisplayedMaxWarning( false );
 
 				//Create the de-selection message for the container
 				teamMsg = TheMessageStream->appendMessage( GameMessage::MSG_REMOVE_FROM_SELECTED_GROUP );
@@ -414,7 +414,7 @@ ExitDoorType RiderChangeContain::reserveDoorForExit( const ThingTemplate* objTyp
 Bool RiderChangeContain::isExitBusy() const	///< Contain style exiters are getting the ability to space out exits, so ask this before reserveDoor as a kind of no-commitment check.
 {
 	// extend base class
-	return FALSE; //return TransportContain::isExitBusy();
+	return false; //return TransportContain::isExitBusy();
 }
 
 // ------------------------------------------------------------------------------------------------

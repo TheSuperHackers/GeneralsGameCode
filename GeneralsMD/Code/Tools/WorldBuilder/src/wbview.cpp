@@ -48,7 +48,7 @@ WbView::WbView() :
 	m_centerPt(15,40,0),
 	m_hysteresis(0),
 	m_lockAngle(false),
-	m_doLightFeedback(FALSE),
+	m_doLightFeedback(false),
 	m_pickConstraint(ES_NONE),
 	m_doRulerFeedback(RULER_NONE)
 {

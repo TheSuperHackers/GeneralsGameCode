@@ -709,7 +709,7 @@ Bool ScriptConditions::evaluateTeamAttackedByType(Parameter *pTeamParm, Paramete
 {
 	Team *theTeam = TheScriptEngine->getTeamNamed(pTeamParm->getString());
 	if (!theTeam) {
-		return FALSE;
+		return false;
 	}
 
 	ObjectTypesTemp types;
@@ -1434,16 +1434,16 @@ Bool ScriptConditions::evaluatePlayerSpecialPowerFromUnitTriggered(Parameter *pP
 		if (!pUnit)
 		{
 			// we cared about the source object, but it is dead.  No sense checking anymore, since we don't know it's objectID anymore. :P
-			return FALSE;
+			return false;
 		}
 		sourceID = pUnit->getID();
 	}
 
 	if (pPlayer)
 	{
-		return TheScriptEngine->isSpecialPowerTriggered(pPlayer->getPlayerIndex(), pSpecialPowerParm->getString(), TRUE, sourceID);
+		return TheScriptEngine->isSpecialPowerTriggered(pPlayer->getPlayerIndex(), pSpecialPowerParm->getString(), true, sourceID);
 	}
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1459,16 +1459,16 @@ Bool ScriptConditions::evaluatePlayerSpecialPowerFromUnitMidway(Parameter *pPlay
 		if (!pUnit)
 		{
 			// we cared about the source object, but it is dead.  No sense checking anymore, since we don't know it's objectID anymore. :P
-			return FALSE;
+			return false;
 		}
 		sourceID = pUnit->getID();
 	}
 
 	if (pPlayer)
 	{
-		return TheScriptEngine->isSpecialPowerMidway(pPlayer->getPlayerIndex(), pSpecialPowerParm->getString(), TRUE, sourceID);
+		return TheScriptEngine->isSpecialPowerMidway(pPlayer->getPlayerIndex(), pSpecialPowerParm->getString(), true, sourceID);
 	}
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1484,16 +1484,16 @@ Bool ScriptConditions::evaluatePlayerSpecialPowerFromUnitComplete(Parameter *pPl
 		if (!pUnit)
 		{
 			// we cared about the source object, but it is dead.  No sense checking anymore, since we don't know it's objectID anymore. :P
-			return FALSE;
+			return false;
 		}
 		sourceID = pUnit->getID();
 	}
 
 	if (pPlayer)
 	{
-		return TheScriptEngine->isSpecialPowerComplete(pPlayer->getPlayerIndex(), pSpecialPowerParm->getString(), TRUE, sourceID);
+		return TheScriptEngine->isSpecialPowerComplete(pPlayer->getPlayerIndex(), pSpecialPowerParm->getString(), true, sourceID);
 	}
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1509,16 +1509,16 @@ Bool ScriptConditions::evaluateUpgradeFromUnitComplete(Parameter *pPlayerParm, P
 		if (!pUnit)
 		{
 			// we cared about the source object, but it is dead.  No sense checking anymore, since we don't know it's objectID anymore. :P
-			return FALSE;
+			return false;
 		}
 		sourceID = pUnit->getID();
 	}
 
 	if (pPlayer)
 	{
-		return TheScriptEngine->isUpgradeComplete(pPlayer->getPlayerIndex(), pUpgradeParm->getString(), TRUE, sourceID);
+		return TheScriptEngine->isUpgradeComplete(pPlayer->getPlayerIndex(), pUpgradeParm->getString(), true, sourceID);
 	}
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1531,10 +1531,10 @@ Bool ScriptConditions::evaluateScienceAcquired(Parameter *pPlayerParm, Parameter
 	{
 		ScienceType science = TheScienceStore->getScienceFromInternalName(pScienceParm->getString());
 		if (science == SCIENCE_INVALID)
-			return FALSE;
-		return TheScriptEngine->isScienceAcquired(pPlayer->getPlayerIndex(), science, TRUE);
+			return false;
+		return TheScriptEngine->isScienceAcquired(pPlayer->getPlayerIndex(), science, true);
 	}
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1547,10 +1547,10 @@ Bool ScriptConditions::evaluateCanPurchaseScience(Parameter *pPlayerParm, Parame
 	{
 		ScienceType science = TheScienceStore->getScienceFromInternalName(pScienceParm->getString());
 		if (science == SCIENCE_INVALID)
-			return FALSE;
+			return false;
 		return pPlayer->isCapableOfPurchasingScience(science);
 	}
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1564,7 +1564,7 @@ Bool ScriptConditions::evaluateSciencePurchasePoints(Parameter *pPlayerParm, Par
 		Int pointsNeeded = pSciencePointParm->getInt();
 		return pPlayer->getSciencePurchasePoints() >= pointsNeeded;
 	}
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1871,7 +1871,7 @@ Bool ScriptConditions::evaluatePlayerDestroyedNOrMoreBuildings(Parameter *pPlaye
 	}
 
 	/// @todo CLH implement me!
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1933,7 +1933,7 @@ Bool ScriptConditions::evaluateTeamIsContained(Parameter *pTeamParm, Bool allCon
 		return false;
 	}
 
-	Bool anyConsidered = FALSE;
+	Bool anyConsidered = false;
 	for (DLINK_ITERATOR<Object> iter = pTeam->iterate_TeamMemberList(); !iter.done(); iter.advance()) {
 		Object *obj = iter.cur();
 		if (!obj) {
@@ -1952,22 +1952,22 @@ Bool ScriptConditions::evaluateTeamIsContained(Parameter *pTeamParm, Bool allCon
 
 		if (isContained) {
 			if (!allContained) {
-				return TRUE;
+				return true;
 			}
 		} else {
 			if (allContained) {
-				return FALSE;
+				return false;
 			}
 		}
 
-		anyConsidered = TRUE;
+		anyConsidered = true;
 	}
 
 	if (anyConsidered) {
 		return allContained;
 	}
 
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -2252,7 +2252,7 @@ Bool ScriptConditions::evaluateSkirmishUnownedFactionUnitComparison( Parameter *
 {
 	Player *player = ThePlayerList->getNeutralPlayer();
 	if (!player) {
-		return FALSE;
+		return false;
 	}
 
 	// Note: This looks slow, but in practice it shouldn't be. The neutral player shouldn't really ever
@@ -2291,7 +2291,7 @@ Bool ScriptConditions::evaluateSkirmishUnownedFactionUnitComparison( Parameter *
 	}
 
 	DEBUG_CRASH(("ScriptConditions::evaluateSkirmishUnownedFactionUnitComparison: Invalid comparison type. (jkmcd)"));
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -2299,7 +2299,7 @@ Bool ScriptConditions::evaluateSkirmishPlayerHasPrereqsToBuild( Parameter *pSkir
 {
 	Player *player = playerFromParam(pSkirmishPlayerParm);
 	if (!player) {
-		return FALSE;
+		return false;
 	}
 
 	ObjectTypesTemp types;
@@ -2313,7 +2313,7 @@ Bool ScriptConditions::evaluateSkirmishPlayerHasComparisonGarrisoned(Parameter *
 {
 	Player *player = playerFromParam(pSkirmishPlayerParm);
 	if (!player) {
-		return FALSE;
+		return false;
 	}
 
 	// Note: This looks slow, and probably is.
@@ -2356,7 +2356,7 @@ Bool ScriptConditions::evaluateSkirmishPlayerHasComparisonGarrisoned(Parameter *
 	}
 
 	DEBUG_CRASH(("ScriptConditions::evaluateSkirmishPlayerHasComparisonGarrisoned: Invalid comparison type. (jkmcd)"));
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -2364,7 +2364,7 @@ Bool ScriptConditions::evaluateSkirmishPlayerHasComparisonCapturedUnits(Paramete
 {
 	Player *player = playerFromParam(pSkirmishPlayerParm);
 	if (!player) {
-		return FALSE;
+		return false;
 	}
 
 	// Note: This looks slow, and probably is.
@@ -2402,7 +2402,7 @@ Bool ScriptConditions::evaluateSkirmishPlayerHasComparisonCapturedUnits(Paramete
 	}
 
 	DEBUG_CRASH(("ScriptConditions::evaluateSkirmishPlayerHasComparisonCapturedUnits: Invalid comparison type. (jkmcd)"));
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -2417,12 +2417,12 @@ Bool ScriptConditions::evaluateSkirmishPlayerHasUnitsInArea(Condition *pConditio
 {
 	Player *player = playerFromParam(pSkirmishPlayerParm);
 	if (!player) {
-		return FALSE;
+		return false;
 	}
 
 	PolygonTrigger *pTrig = TheScriptEngine->getQualifiedTriggerAreaByName(pTriggerParm->getString());
 	if (!pTrig) {
-		return FALSE;
+		return false;
 	}
 
 	Player::PlayerTeamList::const_iterator it;
@@ -2489,7 +2489,7 @@ Bool ScriptConditions::evaluateSkirmishSupplySourceSafe(Condition *pCondition, P
 	}
 	Player *player = playerFromParam(pSkirmishPlayerParm);
 	if (!player) {
-		return FALSE;
+		return false;
 	}
 	Bool isSafe = player->isSupplySourceSafe(pMinSupplyAmount->getInt());
 	pCondition->setCustomData(-1); // false.
@@ -2504,7 +2504,7 @@ Bool ScriptConditions::evaluateSkirmishSupplySourceAttacked(Parameter *pSkirmish
 {
 	Player *player = playerFromParam(pSkirmishPlayerParm);
 	if (!player) {
-		return FALSE;
+		return false;
 	}
 	return player->isSupplySourceAttacked();
 }
@@ -2514,7 +2514,7 @@ Bool ScriptConditions::evaluateSkirmishStartPosition(Parameter *pSkirmishPlayerP
 {
 	Player *player = playerFromParam(pSkirmishPlayerParm);
 	if (!player) {
-		return FALSE;
+		return false;
 	}
 	Int ndx = pStartNdx->getInt()-1;  // externally 1, 2, 3, internally 0, 1, 2.
 	Int startNdx = player->getMpStartIndex();
@@ -2526,12 +2526,12 @@ Bool ScriptConditions::evaluateSkirmishPlayerHasBeenAttackedByPlayer(Parameter *
 {
 	Player *player = playerFromParam(pSkirmishPlayerParm);
 	if (!player) {
-		return FALSE;
+		return false;
 	}
 
 	Player *srcPlayer = playerFromParam(pAttackedByParm);
 	if (!srcPlayer ) {
-		return FALSE;
+		return false;
 	}
 
 	return player->getAttackedBy(srcPlayer->getPlayerIndex());
@@ -2543,12 +2543,12 @@ Bool ScriptConditions::evaluateSkirmishPlayerIsOutsideArea(Condition *pCondition
 	// Even though these will be prechecked in the other function, we want to preflight here as well.
 	Player *player = playerFromParam(pSkirmishPlayerParm);
 	if (!player) {
-		return FALSE;
+		return false;
 	}
 
 	PolygonTrigger *pTrig = TheScriptEngine->getQualifiedTriggerAreaByName(pTriggerParm->getString());
 	if (!pTrig) {
-		return FALSE;
+		return false;
 	}
 
 	return !evaluateSkirmishPlayerHasUnitsInArea(pCondition, pSkirmishPlayerParm, pTriggerParm);
@@ -2559,12 +2559,12 @@ Bool ScriptConditions::evaluateSkirmishPlayerHasDiscoveredPlayer(Parameter *pSki
 {
 	Player *player = playerFromParam(pSkirmishPlayerParm);
 	if (!player) {
-		return FALSE;
+		return false;
 	}
 
 	Player *discoveredBy = playerFromParam(pDiscoveredByParm);
 	if (!discoveredBy) {
-		return FALSE;
+		return false;
 	}
 
 	Int discoveredByIndex = discoveredBy->getPlayerIndex();
@@ -2585,13 +2585,13 @@ Bool ScriptConditions::evaluateSkirmishPlayerHasDiscoveredPlayer(Parameter *pSki
 
 				ObjectShroudStatus shroudStatus = obj->getShroudedStatus(discoveredByIndex);
 				if (shroudStatus == OBJECTSHROUD_CLEAR || shroudStatus == OBJECTSHROUD_PARTIAL_CLEAR) {
-					return TRUE;
+					return true;
 				}
 			}
 		}
 	}
 
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -2606,7 +2606,7 @@ Bool ScriptConditions::evaluatePlayerLostObjectType(Parameter *pPlayerParm, Para
 {
 	Player *player = playerFromParam(pPlayerParm);
 	if (!player) {
-		return FALSE;
+		return false;
 	}
 
 	ObjectTypesTemp objs;
@@ -2619,7 +2619,7 @@ Bool ScriptConditions::evaluatePlayerLostObjectType(Parameter *pPlayerParm, Para
 	if (numTemplates > 0) {
 		player->countObjectsByThingTemplate(numTemplates, &(*templates.begin()), true, &(*counts.begin()));
 	} else {
-		return FALSE;
+		return false;
 	}
 
 	Int sumOfObjs = rts::sum(counts);

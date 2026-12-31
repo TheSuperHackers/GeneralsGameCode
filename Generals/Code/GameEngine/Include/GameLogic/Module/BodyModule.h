@@ -243,7 +243,7 @@ public:
 
 
 	virtual void setIndestructible( Bool indestructible ) override { }
-	virtual Bool isIndestructible() const override { return TRUE; }
+	virtual Bool isIndestructible() const override { return true; }
 
 	//Allows outside systems to apply defensive bonuses or penalties (they all stack as a multiplier!)
 	virtual void applyDamageScalar( Real scalar ) override { m_damageScalar *= scalar; }

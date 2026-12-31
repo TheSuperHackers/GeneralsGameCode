@@ -506,7 +506,7 @@ CBCommandStatus ControlBar::processCommandUI( GameWindow *control,
 				break;
 
 			// make sure the player can really make this
-			if( TheUpgradeCenter->canAffordUpgrade( ThePlayerList->getLocalPlayer(), upgradeT, TRUE ) == FALSE )
+			if( TheUpgradeCenter->canAffordUpgrade( ThePlayerList->getLocalPlayer(), upgradeT, true ) == false )
 			{
 				break;
 			}
@@ -541,7 +541,7 @@ CBCommandStatus ControlBar::processCommandUI( GameWindow *control,
 				break;
 
 			//Make sure the player can really make this
-			if( TheUpgradeCenter->canAffordUpgrade( ThePlayerList->getLocalPlayer(), upgradeT, TRUE ) == FALSE )
+			if( TheUpgradeCenter->canAffordUpgrade( ThePlayerList->getLocalPlayer(), upgradeT, true ) == false )
 			{
 				//Kris: Disabled because we can get a valid reason for not being able to afford the upgrade!
 				//TheInGameUI->message( "upgrade unsupported in commandprocessing." );
@@ -564,7 +564,7 @@ CBCommandStatus ControlBar::processCommandUI( GameWindow *control,
 				objID = obj->getID();
 
 			// make sure that the this object can actually build the upgrade
-			if( obj && (obj->hasUpgrade( upgradeT ) == TRUE || obj->affectedByUpgrade( upgradeT ) == FALSE) )
+			if( obj && (obj->hasUpgrade( upgradeT ) == true || obj->affectedByUpgrade( upgradeT ) == false) )
 				break;
 
 			// send the message
@@ -651,7 +651,7 @@ CBCommandStatus ControlBar::processCommandUI( GameWindow *control,
 			GameMessage *teamMsg = TheMessageStream->appendMessage( GameMessage::MSG_CREATE_SELECTED_GROUP );
 
 			//New group or add to group? Passed in value is true if we are creating a new group.
-			teamMsg->appendBooleanArgument( TRUE );
+			teamMsg->appendBooleanArgument( true );
 
 			//Iterate through the player's entire team and select each member that matches the template.
 			SelectObjectsInfo info;
@@ -723,7 +723,7 @@ CBCommandStatus ControlBar::processCommandUI( GameWindow *control,
 			// Cancel GUI command mode.
 			TheInGameUI->setGUICommand( nullptr );
 
-			if (BitIsSet(commandButton->getOptions(), NEED_TARGET_POS) == FALSE) {
+			if (BitIsSet(commandButton->getOptions(), NEED_TARGET_POS) == false) {
 				pickAndPlayUnitVoiceResponse( TheInGameUI->getAllSelectedDrawables(), GameMessage::MSG_EVACUATE );
 				TheMessageStream->appendMessage( GameMessage::MSG_EVACUATE );
 			}

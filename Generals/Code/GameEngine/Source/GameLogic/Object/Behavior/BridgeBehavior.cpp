@@ -231,12 +231,12 @@ BridgeBehavior::BridgeBehavior( Thing *thing, const ModuleData *moduleData )
 {
 	Int i;
 	m_scaffoldObjectIDList.clear();
-	m_scaffoldPresent = FALSE;
+	m_scaffoldPresent = false;
 
 	for( i = 0; i < BRIDGE_MAX_TOWERS; ++i )
 		m_towerID[ i ] = INVALID_ID;
 
-	m_fxResolved = FALSE;
+	m_fxResolved = false;
 	for( Int bodyState = BODY_PRISTINE; bodyState < BODYDAMAGETYPE_COUNT; ++bodyState )
 	{
 
@@ -351,22 +351,22 @@ void BridgeBehavior::resolveFX()
 
 			name = bridgeTemplate->getDamageToOCLString( (BodyDamageType)bodyState, i );
 			m_damageToOCL[ bodyState ][ i ] = TheObjectCreationListStore->findObjectCreationList( name.str() );
-			if( name.isEmpty() == FALSE && m_damageToOCL[ bodyState ][ i ] == nullptr )
+			if( name.isEmpty() == false && m_damageToOCL[ bodyState ][ i ] == nullptr )
 				DEBUG_CRASH(( "OCL list '%s' not found", name.str() ));
 
 			name = bridgeTemplate->getDamageToFXString( (BodyDamageType)bodyState, i );
 			m_damageToFX[ bodyState ][ i ] = TheFXListStore->findFXList( name.str() );
-			if( name.isEmpty() == FALSE && m_damageToFX[ bodyState ][ i ] == nullptr )
+			if( name.isEmpty() == false && m_damageToFX[ bodyState ][ i ] == nullptr )
 				DEBUG_CRASH(( "FX list '%s' not found", name.str() ));
 
 			name = bridgeTemplate->getRepairedToOCLString( (BodyDamageType)bodyState, i );
 			m_repairToOCL[ bodyState ][ i ] = TheObjectCreationListStore->findObjectCreationList( name.str() );
-			if( name.isEmpty() == FALSE && m_repairToOCL[ bodyState ][ i ] == nullptr )
+			if( name.isEmpty() == false && m_repairToOCL[ bodyState ][ i ] == nullptr )
 				DEBUG_CRASH(( "OCL list '%s' not found", name.str() ));
 
 			name = bridgeTemplate->getRepairedToFXString( (BodyDamageType)bodyState, i );
 			m_repairToFX[ bodyState ][ i ] = TheFXListStore->findFXList( name.str() );
-			if( name.isEmpty() == FALSE && m_repairToFX[ bodyState ][ i ] == nullptr )
+			if( name.isEmpty() == false && m_repairToFX[ bodyState ][ i ] == nullptr )
 				DEBUG_CRASH(( "FX list '%s' not found", name.str() ));
 
 		}
@@ -383,7 +383,7 @@ void BridgeBehavior::resolveFX()
 	}
 
 	// fx are now "resolved"
-	m_fxResolved = TRUE;
+	m_fxResolved = true;
 
 }
 
@@ -445,7 +445,7 @@ void BridgeBehavior::onDamage( DamageInfo *damageInfo )
 	// to all our towers
 	//
 	Object *source = TheGameLogic->findObjectByID( damageInfo->in.m_sourceID );
-	if( source == nullptr || source->isKindOf( KINDOF_BRIDGE_TOWER ) == FALSE )
+	if( source == nullptr || source->isKindOf( KINDOF_BRIDGE_TOWER ) == false )
 	{
 		Object *tower;
 
@@ -489,7 +489,7 @@ void BridgeBehavior::onHealing( DamageInfo *damageInfo )
 	// to all our towers
 	//
 	Object *source = TheGameLogic->findObjectByID( damageInfo->in.m_sourceID );
-	if( source == nullptr || source->isKindOf( KINDOF_BRIDGE_TOWER ) == FALSE )
+	if( source == nullptr || source->isKindOf( KINDOF_BRIDGE_TOWER ) == false )
 	{
 		Object *tower;
 
@@ -621,11 +621,11 @@ void BridgeBehavior::onBodyDamageStateChange( const DamageInfo* damageInfo,
 		m_deathFrame = 0;
 
 	// first resolve any fx stuff if we need to
-	if( m_fxResolved == FALSE )
+	if( m_fxResolved == false )
 		resolveFX();
 
 	// sanity
-	if( m_fxResolved == FALSE )
+	if( m_fxResolved == false )
 		return;
 
 	// sanity
@@ -755,7 +755,7 @@ UpdateSleepTime BridgeBehavior::update()
 				// spot somewhere on the bridge surface
 				//
 				boneName = (*fxIt).timeAndLocationInfo.boneName;
-				if( boneName.isEmpty() == FALSE )
+				if( boneName.isEmpty() == false )
 					us->getSingleLogicalBonePosition( boneName.str(), &pos, nullptr );
 				else if ( bridge && bridgeTemplate && bridgeInfo)//we have valid Terrain data for the bridge
 					getRandomSurfacePosition( bridgeTemplate, bridgeInfo, &pos );
@@ -788,7 +788,7 @@ UpdateSleepTime BridgeBehavior::update()
 				// spot somewhere on the bridge surface
 				//
 				boneName = (*oclIt).timeAndLocationInfo.boneName;
-				if( boneName.isEmpty() == FALSE )
+				if( boneName.isEmpty() == false )
 				{
 
 					//
@@ -930,7 +930,7 @@ void BridgeBehavior::handleObjectsOnBridgeOnDie()
 				continue;
 
 			// ignore objects that are not inside the bridge polygon
-			if( PointInsideArea2D( other->getPosition(), bridgePolygon, 4 ) == FALSE )
+			if( PointInsideArea2D( other->getPosition(), bridgePolygon, 4 ) == false )
 				continue;
 
 			// if object not on same layer as bridge do nothing
@@ -1023,7 +1023,7 @@ void BridgeBehavior::createScaffolding()
 {
 
 	// if we have scaffolding up already do nothing
-	if( m_scaffoldPresent == TRUE )
+	if( m_scaffoldPresent == true )
 		return;
 
 	// get the bridge world object
@@ -1273,10 +1273,10 @@ void BridgeBehavior::createScaffolding()
 	}
 
 	// scaffolding is now present
-	m_scaffoldPresent = TRUE;
+	m_scaffoldPresent = true;
 
 	// when scaffolding is present, a bridge cannot be used
-	TheAI->pathfinder()->changeBridgeState( bridge->getLayer(), FALSE );
+	TheAI->pathfinder()->changeBridgeState( bridge->getLayer(), false );
 
 }
 
@@ -1287,7 +1287,7 @@ void BridgeBehavior::removeScaffolding()
 {
 
 	// if we have no scaffolding, do nothing
-	if( m_scaffoldPresent == FALSE )
+	if( m_scaffoldPresent == false )
 		return;
 
 	// go through each object and tell them to reverse course
@@ -1315,7 +1315,7 @@ void BridgeBehavior::removeScaffolding()
 	m_scaffoldObjectIDList.clear();
 
 	// scaffolding is no longer present
-	m_scaffoldPresent = FALSE;
+	m_scaffoldPresent = false;
 
 	// when scaffolding is gone, a bridge can be used again if we're not in a rubble state
 	Object *us = getObject();
@@ -1326,7 +1326,7 @@ void BridgeBehavior::removeScaffolding()
 		Bridge *bridge = TheTerrainLogic->findBridgeAt( us->getPosition() );
 
 		if( bridge )
-			TheAI->pathfinder()->changeBridgeState( bridge->getLayer(), TRUE );
+			TheAI->pathfinder()->changeBridgeState( bridge->getLayer(), true );
 
 	}
 
@@ -1356,12 +1356,12 @@ Bool BridgeBehavior::isScaffoldInMotion()
 
 		// check in motion
 		if( bsbi->getCurrentMotion() != STM_STILL )
-			return TRUE;
+			return true;
 
 	}
 
 	// not in motion
-	return FALSE;
+	return false;
 
 }
 

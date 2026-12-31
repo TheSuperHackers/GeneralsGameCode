@@ -388,7 +388,7 @@ W3DAnimationInfo::~W3DAnimationInfo()
 void ModelConditionInfo::preloadAssets( TimeOfDay timeOfDay, Real scale )
 {
 	// load this asset
-	if( m_modelName.isEmpty() == FALSE )
+	if( m_modelName.isEmpty() == false )
 	{
 		TheDisplay->preloadModelAssets( m_modelName );
 	}
@@ -1041,7 +1041,7 @@ W3DModelDrawModuleData::W3DModelDrawModuleData() :
 	m_recoilSettle = SETTLE_RATE;
 
 
-  m_receivesDynamicLights = TRUE;
+  m_receivesDynamicLights = true;
 
 	// m_ignoreConditionStates defaults to all zero, which is what we want
 }
@@ -1718,7 +1718,7 @@ W3DModelDraw::W3DModelDraw(Thing *thing, const ModuleData* moduleData) : DrawMod
 	m_hexColor = 0;
 	m_renderObject = nullptr;
 	m_shadow = nullptr;
-	m_shadowEnabled = TRUE;
+	m_shadowEnabled = true;
 	m_terrainDecal = nullptr;
 	m_trackRenderObject = nullptr;
 	m_whichAnimInCurState = -1;
@@ -1760,7 +1760,7 @@ W3DModelDraw::W3DModelDraw(Thing *thing, const ModuleData* moduleData) : DrawMod
     // THE VAST MAJORITY OF THESE SHOULD BE TRUE
     if ( ! getW3DModelDrawModuleData()->m_receivesDynamicLights)
     {
-      draw->setReceivesDynamicLights( FALSE );
+      draw->setReceivesDynamicLights( false );
 		  DEBUG_LOG(("setReceivesDynamicLights = FALSE: %s", draw->getTemplate()->getName().str()));
     }
   }
@@ -1851,8 +1851,8 @@ void W3DModelDraw::allocateShadows()
 		Shadow::ShadowTypeInfo shadowInfo;
 		strlcpy(shadowInfo.m_ShadowName, tmplate->getShadowTextureName().str(), ARRAY_SIZE(shadowInfo.m_ShadowName));
 		DEBUG_ASSERTCRASH(shadowInfo.m_ShadowName[0] != '\0', ("this should be validated in ThingTemplate now"));
-		shadowInfo.allowUpdates			= FALSE;		//shadow image will never update
-		shadowInfo.allowWorldAlign	= TRUE;	//shadow image will wrap around world objects
+		shadowInfo.allowUpdates			= false;		//shadow image will never update
+		shadowInfo.allowWorldAlign	= true;	//shadow image will wrap around world objects
 		shadowInfo.m_type						= (ShadowType)tmplate->getShadowType();
 		shadowInfo.m_sizeX					= tmplate->getShadowSizeX();
 		shadowInfo.m_sizeY					= tmplate->getShadowSizeY();
@@ -1862,7 +1862,7 @@ void W3DModelDraw::allocateShadows()
 		if (m_shadow)
 		{	m_shadow->enableShadowInvisible(m_fullyObscuredByShroud);
 			if (m_renderObject->Is_Hidden() || !m_shadowEnabled)
-				m_shadow->enableShadowRender(FALSE);
+				m_shadow->enableShadowRender(false);
 		}
 	}
 }
@@ -2587,7 +2587,7 @@ void W3DModelDraw::recalcBonesForClientParticleSystems()
 		if (drawable != nullptr )
 		{
 
-			if( m_curState != nullptr && drawable->testDrawableStatus( DRAWABLE_STATUS_NO_STATE_PARTICLES ) == FALSE )
+			if( m_curState != nullptr && drawable->testDrawableStatus( DRAWABLE_STATUS_NO_STATE_PARTICLES ) == false )
 			{
 				for (std::vector<ParticleSysBoneInfo>::const_iterator it = m_curState->m_particleSysBones.begin(); it != m_curState->m_particleSysBones.end(); ++it)
 				{
@@ -2628,7 +2628,7 @@ void W3DModelDraw::recalcBonesForClientParticleSystems()
 						sys->attachToDrawable(drawable);
 
 						// important: mark it as do-not-save, since we'll just re-create it when we reload.
-						sys->setSaveable(FALSE);
+						sys->setSaveable(false);
 
 						if (drawable->isDrawableEffectivelyHidden() || m_fullyObscuredByShroud)
 						{
@@ -2700,7 +2700,7 @@ Bool W3DModelDraw::updateBonesForClientParticleSystems()
 
 	}
 
-	return TRUE;
+	return true;
 
 }
 
@@ -2723,8 +2723,8 @@ void W3DModelDraw::setTerrainDecal(TerrainDecalType type)
 
 	//create a new terrain decal
 	Shadow::ShadowTypeInfo decalInfo;
-	decalInfo.allowUpdates = FALSE;	//shadow image will never update
-	decalInfo.allowWorldAlign = TRUE;	//shadow image will wrap around world objects
+	decalInfo.allowUpdates = false;	//shadow image will never update
+	decalInfo.allowWorldAlign = true;	//shadow image will wrap around world objects
 	decalInfo.m_type = SHADOW_ALPHA_DECAL;
 
 	//decalInfo.m_type = SHADOW_ADDITIVE_DECAL;//temporary kluge to test graphics
@@ -2980,7 +2980,7 @@ void W3DModelDraw::setModelState(const ModelConditionInfo* newState)
 	// will never allow the placement of new ones if the status bit is set that tells us
 	// we should not automatically create particle systems for the model condition states
 	//
-	if( getDrawable()->testDrawableStatus( DRAWABLE_STATUS_NO_STATE_PARTICLES ) == FALSE )
+	if( getDrawable()->testDrawableStatus( DRAWABLE_STATUS_NO_STATE_PARTICLES ) == false )
 		m_needRecalcBoneParticleSystems = true;
 
 	// always stop particle systems now
@@ -3027,7 +3027,7 @@ void W3DModelDraw::setModelState(const ModelConditionInfo* newState)
 
 #if defined(RTS_DEBUG)	//art wants to see buildings without flags as a test.
 		if (TheGlobalData->m_hideGarrisonFlags && draw->isKindOf(KINDOF_STRUCTURE))
-			hideGarrisonFlags(TRUE);
+			hideGarrisonFlags(true);
 #endif
 
 		const ThingTemplate *tmplate = draw->getTemplate();
@@ -3050,8 +3050,8 @@ void W3DModelDraw::setModelState(const ModelConditionInfo* newState)
 			Shadow::ShadowTypeInfo shadowInfo;
 			strlcpy(shadowInfo.m_ShadowName, tmplate->getShadowTextureName().str(), ARRAY_SIZE(shadowInfo.m_ShadowName));
 			DEBUG_ASSERTCRASH(shadowInfo.m_ShadowName[0] != '\0', ("this should be validated in ThingTemplate now"));
-			shadowInfo.allowUpdates			= FALSE;		//shadow image will never update
-			shadowInfo.allowWorldAlign	= TRUE;	//shadow image will wrap around world objects
+			shadowInfo.allowUpdates			= false;		//shadow image will never update
+			shadowInfo.allowWorldAlign	= true;	//shadow image will wrap around world objects
 			shadowInfo.m_type						= (ShadowType)tmplate->getShadowType();
 			shadowInfo.m_sizeX					= tmplate->getShadowSizeX();
 			shadowInfo.m_sizeY					= tmplate->getShadowSizeY();
@@ -3096,8 +3096,8 @@ void W3DModelDraw::setModelState(const ModelConditionInfo* newState)
    		{
 
 				// for non bridge objects we adjust some collision types
-				if( obj->isKindOf( KINDOF_BRIDGE ) == FALSE &&
-						obj->isKindOf( KINDOF_BRIDGE_TOWER ) == FALSE )
+				if( obj->isKindOf( KINDOF_BRIDGE ) == false &&
+						obj->isKindOf( KINDOF_BRIDGE_TOWER ) == false )
 				{
 
 					if( obj->isKindOf( KINDOF_STRUCTURE ) && draw->getModelConditionFlags().test( MODELCONDITION_RUBBLE ) )
@@ -3126,8 +3126,8 @@ void W3DModelDraw::setModelState(const ModelConditionInfo* newState)
 			{
 				m_renderObject->Set_Hidden(TRUE);
 				if (m_shadow)
-					m_shadow->enableShadowRender(FALSE);
-				m_shadowEnabled = FALSE;
+					m_shadow->enableShadowRender(false);
+				m_shadowEnabled = false;
 			}
 
 			//
@@ -3648,7 +3648,7 @@ void W3DModelDraw::reactToTransformChange( const Matrix3D* oldMtx,
 		Object *obj = getDrawable()->getObject();
 		const Coord3D* pos = getDrawable()->getPosition();
 
-		if ( m_fullyObscuredByShroud || obj->testStatus( OBJECT_STATUS_STEALTHED ) == TRUE )
+		if ( m_fullyObscuredByShroud || obj->testStatus( OBJECT_STATUS_STEALTHED ) == true )
 		{
 				m_trackRenderObject->addCapEdgeToTrack(pos->x, pos->y);
 		}
@@ -4149,7 +4149,7 @@ void W3DModelDraw::xfer( Xfer *xfer )
 				HAnimClass *anim = hlod->Peek_Animation_And_Info( frame, numFrames, mode, dummy );
 
 				// animation data is present
-				Bool present = anim ? TRUE : FALSE;
+				Bool present = anim ? true : false;
 				xfer->xferBool( &present );
 
 				// if animation data is present
@@ -4173,7 +4173,7 @@ void W3DModelDraw::xfer( Xfer *xfer )
 			{
 
 				// animation data is *NOT* present
-				Bool present = FALSE;
+				Bool present = false;
 				xfer->xferBool( &present );
 
 			}
@@ -4238,7 +4238,7 @@ void W3DModelDraw::xfer( Xfer *xfer )
 	}
 
 	// when loading, update the sub objects if we have any
-	if( xfer->getXferMode() == XFER_LOAD && m_subObjectVec.empty() == FALSE )
+	if( xfer->getXferMode() == XFER_LOAD && m_subObjectVec.empty() == false )
 		updateSubObjects();
 
 }

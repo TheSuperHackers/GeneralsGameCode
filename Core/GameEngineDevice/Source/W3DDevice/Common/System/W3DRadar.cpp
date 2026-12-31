@@ -68,9 +68,9 @@ inline Bool legalRadarPoint( Int px, Int py )
 {
 
 	if( px < 0 || py < 0 || px >= RADAR_CELL_WIDTH || py >= RADAR_CELL_HEIGHT )
-		return FALSE;
+		return false;
 
-	return TRUE;
+	return true;
 
 }
 
@@ -178,7 +178,7 @@ void W3DRadar::deleteResources()
 //-------------------------------------------------------------------------------------------------
 void W3DRadar::reconstructViewBox()
 {
-	m_reconstructViewBox = FALSE;
+	m_reconstructViewBox = false;
 
 	Coord3D world[ 4 ];
 	ICoord2D radar[ 4 ];
@@ -570,18 +570,18 @@ void W3DRadar::drawEvents( Int pixelX, Int pixelY, Int width, Int height )
 	{
 
 		// only 'active' events actually have something to draw
-		if( m_event[ i ].active == TRUE && m_event[ i ].type != RADAR_EVENT_FAKE )
+		if( m_event[ i ].active == true && m_event[ i ].type != RADAR_EVENT_FAKE )
 		{
 
 			// if we haven't played the sound for this event, do it now that we can see it
-			if( m_event[ i ].soundPlayed == FALSE && m_event[i].type != RADAR_EVENT_BEACON_PULSE )
+			if( m_event[ i ].soundPlayed == false && m_event[i].type != RADAR_EVENT_BEACON_PULSE )
 			{
 				static AudioEventRTS eventSound("RadarEvent");
 				TheAudio->addAudioEvent( &eventSound );
 
 			}
 
-			m_event[ i ].soundPlayed = TRUE;
+			m_event[ i ].soundPlayed = true;
 
 			if ( m_event[ i ].type == RADAR_EVENT_BEACON_PULSE )
 				drawSingleBeaconEvent( pixelX, pixelY, width, height, i );
@@ -865,7 +865,7 @@ W3DRadar::W3DRadar()
 	m_textureWidth = RADAR_CELL_WIDTH;
 	m_textureHeight = RADAR_CELL_HEIGHT;
 
-	m_reconstructViewBox = TRUE;
+	m_reconstructViewBox = true;
 
 	for( Int i = 0; i < 4; i++ )
 	{
@@ -1054,7 +1054,7 @@ void W3DRadar::buildTerrainTexture( TerrainLogic *terrain )
 	RGBColor waterColor;
 
 	// we will want to reconstruct our new view box now
-	m_reconstructViewBox = TRUE;
+	m_reconstructViewBox = true;
 
 	// setup our water color
 	waterColor.red = TheWaterTransparency->m_radarColor.red;
@@ -1092,7 +1092,7 @@ void W3DRadar::buildTerrainTexture( TerrainLogic *terrain )
 			radarToWorld2D( &radarPoint, &worldPoint );
 
 			// check to see if this point is part of a working bridge
-			Bool workingBridge = FALSE;
+			Bool workingBridge = false;
 			bridge = TheTerrainLogic->findBridgeAt( &worldPoint );
 			if( bridge != nullptr )
 			{
@@ -1103,7 +1103,7 @@ void W3DRadar::buildTerrainTexture( TerrainLogic *terrain )
 					BodyModuleInterface *body = obj->getBodyModule();
 
 					if( body->getDamageState() != BODY_RUBBLE )
-						workingBridge = TRUE;
+						workingBridge = true;
 
 				}
 
@@ -1111,7 +1111,7 @@ void W3DRadar::buildTerrainTexture( TerrainLogic *terrain )
 
 			// create a color based on the Z height of the map
 			Real waterZ;
-			if( workingBridge == FALSE && terrain->isUnderwater( worldPoint.x, worldPoint.y, &waterZ ) )
+			if( workingBridge == false && terrain->isUnderwater( worldPoint.x, worldPoint.y, &waterZ ) )
 			{
 				const Int waterSamplesAway = 1;		// how many "tiles" from the center tile we will sample away
 																					// to average a color for the tile color
@@ -1547,7 +1547,7 @@ void W3DRadar::refreshObjects()
 // ------------------------------------------------------------------------------------------------
 void W3DRadar::notifyViewChanged()
 {
-	m_reconstructViewBox = TRUE;
+	m_reconstructViewBox = true;
 }
 
 

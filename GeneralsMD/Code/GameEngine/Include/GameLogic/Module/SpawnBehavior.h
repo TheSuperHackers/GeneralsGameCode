@@ -67,13 +67,13 @@ public:
 		m_spawnReplaceDelayData = 0;
 		m_spawnStartNumberData = 0;
 		m_initialBurst = 0;
-		m_isOneShotData = FALSE;
-		m_canReclaimOrphans = FALSE;
-		m_aggregateHealth = FALSE;
-		m_exitByBudding = FALSE;
+		m_isOneShotData = false;
+		m_canReclaimOrphans = false;
+		m_aggregateHealth = false;
+		m_exitByBudding = false;
 		m_spawnTemplateNameData.clear();
-		m_spawnedRequireSpawner = FALSE;
-		m_slavesHaveFreeWill = FALSE;
+		m_spawnedRequireSpawner = false;
+		m_slavesHaveFreeWill = false;
 	}
 
 	static void buildFieldParse(MultiIniFieldParse& p)

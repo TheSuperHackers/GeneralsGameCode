@@ -79,7 +79,7 @@ static GameWindow *parentMainMenu = nullptr;
 //-------------------------------------------------------------------------------------------------
 void CreditsMenuInit( WindowLayout *layout, void *userData )
 {
-	TheShell->showShellMap(FALSE);
+	TheShell->showShellMap(false);
 
 	delete TheCredits;
 	TheCredits = new CreditsManager;
@@ -91,7 +91,7 @@ void CreditsMenuInit( WindowLayout *layout, void *userData )
 
 
 	// show menu
-	layout->hide( FALSE );
+	layout->hide( false );
 
 	// set keyboard focus to main parent
 	TheWindowManager->winSetFocus( parentMainMenu );
@@ -100,7 +100,7 @@ void CreditsMenuInit( WindowLayout *layout, void *userData )
 
 	TheAudio->removeAudioEvent( AHSV_StopTheMusicFade );
 	AudioEventRTS event( "Credits" );
-	event.setShouldFade( TRUE );
+	event.setShouldFade( true );
 	TheAudio->addAudioEvent( &event );
 
 
@@ -114,10 +114,10 @@ void CreditsMenuShutdown( WindowLayout *layout, void *userData )
 	TheCredits->reset();
 	delete TheCredits;
 	TheCredits = nullptr;
-	TheShell->showShellMap(TRUE);
+	TheShell->showShellMap(true);
 
 	// hide menu
-	layout->hide( TRUE );
+	layout->hide( true );
 
 	// our shutdown is complete
 	TheShell->shutdownComplete( layout );
@@ -226,7 +226,7 @@ WindowMsgHandledType CreditsMenuSystem( GameWindow *window, UnsignedInt msg,
 
 			// if we're givin the opportunity to take the keyboard focus we must say we want it
 			if( mData1 == TRUE )
-				*(Bool *)mData2 = TRUE;
+				*(Bool *)mData2 = true;
 
 			return MSG_HANDLED;
 

@@ -159,50 +159,50 @@ static void setPasswordMode(PasswordMode mode)
 	{
 		case PASS_NONE:
 			if (passwordParent)
-				passwordParent->winHide(TRUE);
+				passwordParent->winHide(true);
 			if (badPasswordParent)
-				badPasswordParent->winHide(TRUE);
+				badPasswordParent->winHide(true);
 			if (buttonOk)
-				buttonOk->winEnable(TRUE);
+				buttonOk->winEnable(true);
 			if (buttonCancel)
-				buttonCancel->winEnable(TRUE);
+				buttonCancel->winEnable(true);
 			if (textEntryPassword)
-				textEntryPassword->winEnable(FALSE);
+				textEntryPassword->winEnable(false);
 			if (listboxLadderSelect)
-				listboxLadderSelect->winEnable(TRUE);
+				listboxLadderSelect->winEnable(true);
 			TheWindowManager->winSetFocus(listboxLadderSelect);
 			break;
 		case PASS_ENTRY:
 			if (passwordParent)
-				passwordParent->winHide(FALSE);
+				passwordParent->winHide(false);
 			if (badPasswordParent)
-				badPasswordParent->winHide(TRUE);
+				badPasswordParent->winHide(true);
 			if (buttonOk)
-				buttonOk->winEnable(FALSE);
+				buttonOk->winEnable(false);
 			if (buttonCancel)
-				buttonCancel->winEnable(FALSE);
+				buttonCancel->winEnable(false);
 			if (textEntryPassword)
 			{
-				textEntryPassword->winEnable(TRUE);
+				textEntryPassword->winEnable(true);
 				GadgetTextEntrySetText(textEntryPassword, UnicodeString::TheEmptyString);
 			}
 			if (listboxLadderSelect)
-				listboxLadderSelect->winEnable(FALSE);
+				listboxLadderSelect->winEnable(false);
 			TheWindowManager->winSetFocus(textEntryPassword);
 			break;
 		case PASS_ERROR:
 			if (passwordParent)
-				passwordParent->winHide(TRUE);
+				passwordParent->winHide(true);
 			if (badPasswordParent)
-				badPasswordParent->winHide(FALSE);
+				badPasswordParent->winHide(false);
 			if (buttonOk)
-				buttonOk->winEnable(FALSE);
+				buttonOk->winEnable(false);
 			if (buttonCancel)
-				buttonCancel->winEnable(FALSE);
+				buttonCancel->winEnable(false);
 			if (textEntryPassword)
-				textEntryPassword->winEnable(FALSE);
+				textEntryPassword->winEnable(false);
 			if (listboxLadderSelect)
-				listboxLadderSelect->winEnable(FALSE);
+				listboxLadderSelect->winEnable(false);
 			TheWindowManager->winSetFocus(parent);
 			break;
 	}
@@ -253,7 +253,7 @@ void PopupLadderSelectInit( WindowLayout *layout, void *userData )
 
 	setPasswordMode(PASS_NONE);
 
-	CustomMatchHideHostPopup(TRUE);
+	CustomMatchHideHostPopup(true);
 
 	// populate list box (based on whether we're in custom or quickmatch)
 	populateLadderListBox();
@@ -348,7 +348,7 @@ WindowMsgHandledType PopupLadderSelectSystem( GameWindow *window, UnsignedInt ms
 			parent = nullptr;
 			listboxLadderSelect = nullptr;
 			listboxLadderDetails = nullptr;
-			CustomMatchHideHostPopup(FALSE);
+			CustomMatchHideHostPopup(false);
 			break;
 		}
 
@@ -357,7 +357,7 @@ WindowMsgHandledType PopupLadderSelectSystem( GameWindow *window, UnsignedInt ms
 		{
 			// if we're given the opportunity to take the keyboard focus we must say we want it
 			if( mData1 == TRUE )
-				*(Bool *)mData2 = TRUE;
+				*(Bool *)mData2 = true;
 			break;
 		}
     //----------------------------------------------------------------------------------------------
@@ -655,7 +655,7 @@ WindowMsgHandledType RCGameDetailsMenuSystem( GameWindow *window, UnsignedInt ms
 							GameWindow *rcMenu = rcLayout->getFirstWindow();
 							rcMenu->winGetLayout()->runInit();
 							rcMenu->winBringToTop();
-							rcMenu->winHide(FALSE);
+							rcMenu->winHide(false);
 
 							rcMenu->winSetUserData((void *)selectedID);
 							TheWindowManager->winSetLoneWindow(rcMenu);

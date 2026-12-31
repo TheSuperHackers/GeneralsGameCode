@@ -156,13 +156,13 @@ public:
 	virtual Bool isValidContainerFor(const Object* obj, Bool checkCapacity) const = 0;
 	virtual void addToContain( Object *obj ) = 0;						///< add 'obj' to contain list
 	virtual void addToContainList( Object *obj ) = 0;		///< The part of AddToContain that inheritors can override (Can't do whole thing because of all the private stuff involved)
-	virtual void removeFromContain( Object *obj, Bool exposeStealthUnits = FALSE ) = 0;			///< remove 'obj' from contain list
-	virtual void removeAllContained( Bool exposeStealthUnits = FALSE ) = 0;									///< remove all objects on contain list
+	virtual void removeFromContain( Object *obj, Bool exposeStealthUnits = false ) = 0;			///< remove 'obj' from contain list
+	virtual void removeAllContained( Bool exposeStealthUnits = false ) = 0;									///< remove all objects on contain list
 	virtual void killAllContained() = 0;									///< kill all objects on contain list
   virtual void harmAndForceExitAllContained( DamageInfo *info ) = 0; // apply canned damage against those contains
 	virtual Bool isEnclosingContainerFor( const Object *obj ) const = 0;	///< Does this type of Contain Visibly enclose its contents?
 	virtual Bool isPassengerAllowedToFire( ObjectID id = INVALID_ID ) const = 0;	///< Hey, can I shoot out of this container?
-	virtual void setPassengerAllowedToFire( Bool permission = TRUE ) = 0;	///< Hey, can I shoot out of this container?
+	virtual void setPassengerAllowedToFire( Bool permission = true ) = 0;	///< Hey, can I shoot out of this container?
 	virtual void setOverrideDestination( const Coord3D * ) = 0; ///< Instead of falling peacefully towards a clear spot, I will now aim here
 	virtual Bool isDisplayedOnControlBar() const = 0;///< Does this container display its contents on the ControlBar?
 	virtual Int getExtraSlotsInUse() = 0;

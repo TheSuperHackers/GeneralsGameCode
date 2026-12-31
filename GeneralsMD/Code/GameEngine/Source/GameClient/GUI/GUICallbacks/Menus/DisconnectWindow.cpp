@@ -117,24 +117,24 @@ void ShowDisconnectWindow()
 		InitDisconnectWindow();
 
 		// show it
-		disconnectMenuLayout->hide( FALSE );
+		disconnectMenuLayout->hide( false );
 
 	}
 	else
 	{
 
-		disconnectMenuLayout->hide( FALSE );
+		disconnectMenuLayout->hide( false );
 
 	}
 
-	buttonVotePlayer1Window->winEnable(TRUE);
-	buttonVotePlayer2Window->winEnable(TRUE);
-	buttonVotePlayer3Window->winEnable(TRUE);
-	buttonVotePlayer4Window->winEnable(TRUE);
-	buttonVotePlayer5Window->winEnable(TRUE);
-	buttonVotePlayer6Window->winEnable(TRUE);
-	buttonVotePlayer7Window->winEnable(TRUE);
-	buttonQuitWindow->winEnable(TRUE);
+	buttonVotePlayer1Window->winEnable(true);
+	buttonVotePlayer2Window->winEnable(true);
+	buttonVotePlayer3Window->winEnable(true);
+	buttonVotePlayer4Window->winEnable(true);
+	buttonVotePlayer5Window->winEnable(true);
+	buttonVotePlayer6Window->winEnable(true);
+	buttonVotePlayer7Window->winEnable(true);
+	buttonQuitWindow->winEnable(true);
 	disconnectMenuLayout->bringForward();
 
 	GadgetListBoxReset(textDisplayWindow);
@@ -160,13 +160,13 @@ void HideDisconnectWindow()
 		InitDisconnectWindow();
 
 		// show it
-		disconnectMenuLayout->hide( TRUE );
+		disconnectMenuLayout->hide( true );
 
 	}
 	else
 	{
 
-		disconnectMenuLayout->hide( TRUE );
+		disconnectMenuLayout->hide( true );
 
 	}
 
@@ -201,28 +201,28 @@ WindowMsgHandledType DisconnectControlSystem( GameWindow *window, UnsignedInt ms
 
 			if (controlID == buttonQuitID) {
 				TheDisconnectMenu->quitGame();
-				buttonQuitWindow->winEnable(FALSE);
+				buttonQuitWindow->winEnable(false);
 			} else if (controlID == buttonVotePlayer1ID) {
 				TheDisconnectMenu->voteForPlayer(0);
-				buttonVotePlayer1Window->winEnable(FALSE);
+				buttonVotePlayer1Window->winEnable(false);
 			} else if (controlID == buttonVotePlayer2ID) {
 				TheDisconnectMenu->voteForPlayer(1);
-				buttonVotePlayer2Window->winEnable(FALSE);
+				buttonVotePlayer2Window->winEnable(false);
 			} else if (controlID == buttonVotePlayer3ID) {
 				TheDisconnectMenu->voteForPlayer(2);
-				buttonVotePlayer3Window->winEnable(FALSE);
+				buttonVotePlayer3Window->winEnable(false);
 			} else if (controlID == buttonVotePlayer4ID) {
 				TheDisconnectMenu->voteForPlayer(3);
-				buttonVotePlayer4Window->winEnable(FALSE);
+				buttonVotePlayer4Window->winEnable(false);
 			} else if (controlID == buttonVotePlayer5ID) {
 				TheDisconnectMenu->voteForPlayer(4);
-				buttonVotePlayer5Window->winEnable(FALSE);
+				buttonVotePlayer5Window->winEnable(false);
 			} else if (controlID == buttonVotePlayer6ID) {
 				TheDisconnectMenu->voteForPlayer(5);
-				buttonVotePlayer6Window->winEnable(FALSE);
+				buttonVotePlayer6Window->winEnable(false);
 			} else if (controlID == buttonVotePlayer7ID) {
 				TheDisconnectMenu->voteForPlayer(6);
-				buttonVotePlayer7Window->winEnable(FALSE);
+				buttonVotePlayer7Window->winEnable(false);
 			}
 
 			break;

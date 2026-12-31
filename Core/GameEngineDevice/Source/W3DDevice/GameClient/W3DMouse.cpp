@@ -74,10 +74,10 @@ void MouseThreadClass::Thread_Function()
 
 	while (running)
 	{
-		isThread=TRUE;
+		isThread=true;
 		if (TheMouse)
 			TheMouse->draw();
-		isThread=FALSE;
+		isThread=false;
 		Switch_Thread();
 	}
 }
@@ -102,7 +102,7 @@ W3DMouse::W3DMouse()
 	m_currentFMS= 1.0f/1000.0f;
 
 	m_camera = nullptr;
-	m_drawing = FALSE;
+	m_drawing = false;
 
 }
 
@@ -157,7 +157,7 @@ void W3DMouse::freePolygonAssets()
 Bool W3DMouse::releaseD3DCursorTextures(MouseCursor cursor)
 {
 	if (cursor == NONE || !cursorTextures[cursor][0])
-		return TRUE;	//no texture for this cursor or texture never loaded
+		return true;	//no texture for this cursor or texture never loaded
 
 	for (Int i=0; i<MAX_2D_CURSOR_ANIM_FRAMES; i++)
 	{
@@ -165,20 +165,20 @@ Bool W3DMouse::releaseD3DCursorTextures(MouseCursor cursor)
 		REF_PTR_RELEASE(cursorTextures[cursor][i]);
 	}
 
-	return TRUE;
+	return true;
 }
 
 /**Load the textures required to display the selected cursor*/
 Bool W3DMouse::loadD3DCursorTextures(MouseCursor cursor)
 {
 	if (cursor == NONE || cursorTextures[cursor][0])
-		return TRUE;	//no texture for this cursor or texture already loaded
+		return true;	//no texture for this cursor or texture already loaded
 
 	WW3DAssetManager *am=WW3DAssetManager::Get_Instance();
 	Int animFrames=m_cursorInfo[cursor].numFrames;
 
 	if (!animFrames)
-		return FALSE;	//no animation frames defined.
+		return false;	//no animation frames defined.
 
 	const char *baseName=m_cursorInfo[cursor].textureName.str();
 	char FrameName[64];
@@ -206,7 +206,7 @@ Bool W3DMouse::loadD3DCursorTextures(MouseCursor cursor)
 			m_currentFrames++;
 		}
 	}
-	return TRUE;
+	return true;
 }
 
 void W3DMouse::initD3DAssets()
@@ -339,7 +339,7 @@ void W3DMouse::init()
 	WWASSERT(!thread.Is_Running());
 
 
-	isThread=FALSE;
+	isThread=false;
 	if (m_currentRedrawMode == RM_DX8)
 		thread.Execute();
 	thread.Set_Priority(0);
@@ -392,7 +392,7 @@ void W3DMouse::setCursor( MouseCursor cursor )
 		SetCursor(nullptr);	//Kill Windows Cursor
 
 		LPDIRECT3DDEVICE8 m_pDev=DX8Wrapper::_Get_D3D_Device8();
-		Bool doImageChange=FALSE;
+		Bool doImageChange=false;
 
 		if (m_pDev != nullptr)
 		{
@@ -406,7 +406,7 @@ void W3DMouse::setCursor( MouseCursor cursor )
 				}
 			}
 			if (m_currentD3DSurface[0])
-				doImageChange=TRUE;
+				doImageChange=true;
 		}
 		//For DX8 Cursors, we continually set the image on every call even when
 		//it didn't change.  This is needed to prevent the cursor from flickering.
@@ -454,7 +454,7 @@ void W3DMouse::setCursor( MouseCursor cursor )
 				if (cursorModels[m_currentW3DCursor])
 				{
 					W3DDisplay::m_3DInterfaceScene->Add_Render_Object(cursorModels[m_currentW3DCursor]);
-					if (m_cursorInfo[m_currentW3DCursor].loop == FALSE && cursorAnims[m_currentW3DCursor])
+					if (m_cursorInfo[m_currentW3DCursor].loop == false && cursorAnims[m_currentW3DCursor])
 					{
 						cursorModels[m_currentW3DCursor]->Set_Animation(cursorAnims[m_currentW3DCursor], 0, RenderObjClass::ANIM_MODE_ONCE);
 					}
@@ -478,7 +478,7 @@ void W3DMouse::draw()
 {
 	CriticalSectionClass::LockClass m(mutex);
 
-	m_drawing = TRUE;
+	m_drawing = true;
 
 	//make sure the correct cursor image is selected
 	setCursor(m_currentCursor);
@@ -591,7 +591,7 @@ void W3DMouse::draw()
 	if (m_visible && !isThread)
 		drawTooltip();
 
-	m_drawing = FALSE;
+	m_drawing = false;
 }
 
 void W3DMouse::setRedrawMode(RedrawMode mode)

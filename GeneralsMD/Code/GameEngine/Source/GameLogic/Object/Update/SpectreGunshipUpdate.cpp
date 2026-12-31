@@ -190,7 +190,7 @@ Bool SpectreGunshipUpdate::initiateIntentToDoSpecialPower(const SpecialPowerTemp
 	if( m_specialPowerModule->getSpecialPowerTemplate() != specialPowerTemplate )
 	{
 		//Check to make sure our modules are connected.
-		return FALSE;
+		return false;
 	}
 
 	if( !BitIsSet( commandOptions, COMMAND_FIRED_BY_SCRIPT ) )
@@ -218,14 +218,14 @@ Bool SpectreGunshipUpdate::initiateIntentToDoSpecialPower(const SpecialPowerTemp
     if ( shipAI)
     {
      shipAI->chooseLocomotorSet( LOCOMOTORSET_PANIC );
-	    shipAI->getCurLocomotor()->setAllowInvalidPosition(TRUE);
-	    shipAI->getCurLocomotor()->setUltraAccurate(TRUE);	// set ultra-accurate just so AI won't try to adjust our dest
+	    shipAI->getCurLocomotor()->setAllowInvalidPosition(true);
+	    shipAI->getCurLocomotor()->setUltraAccurate(true);	// set ultra-accurate just so AI won't try to adjust our dest
     }
 
     Drawable *draw = gunShip->getDrawable();
     if ( draw )
       draw->clearAndSetModelConditionState( MODELCONDITION_DOOR_1_OPENING, MODELCONDITION_DOOR_1_CLOSING );
-    friend_enableAfterburners(TRUE);
+    friend_enableAfterburners(true);
 
     setLogicalStatus( GUNSHIP_STATUS_INSERTING ); // The gunship is en route to the tharget area, from map-edge
 
@@ -276,7 +276,7 @@ Bool SpectreGunshipUpdate::initiateIntentToDoSpecialPower(const SpecialPowerTemp
 		spModule->markSpecialPowerTriggered( &m_initialTargetPosition );
 	}
 
-	return TRUE;
+	return true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -478,14 +478,14 @@ UpdateSleepTime SpectreGunshipUpdate::update()
           if ( shipAI)
           {
             shipAI->chooseLocomotorSet( LOCOMOTORSET_NORMAL );
-	          shipAI->getCurLocomotor()->setAllowInvalidPosition(TRUE);
-	          shipAI->getCurLocomotor()->setUltraAccurate(TRUE);	// set ultra-accurate just so AI won't try to adjust our dest
+	          shipAI->getCurLocomotor()->setAllowInvalidPosition(true);
+	          shipAI->getCurLocomotor()->setUltraAccurate(true);	// set ultra-accurate just so AI won't try to adjust our dest
           }
 
           Drawable *draw = gunship->getDrawable();
           if ( draw )
             draw->clearAndSetModelConditionState( MODELCONDITION_DOOR_1_CLOSING, MODELCONDITION_DOOR_1_OPENING );
-          friend_enableAfterburners(FALSE);
+          friend_enableAfterburners(false);
 
         }
 
@@ -741,10 +741,10 @@ Bool SpectreGunshipUpdate::isFairDistanceFromShip( Object *target )
 
   Object *gunship = getObject();
   if ( !gunship )
-    return FALSE;
+    return false;
 
   if ( ! target )
-    return FALSE;
+    return false;
 
   const Coord3D *targetPosition = target->getPosition();
   const Coord3D *gunshipPosition = gunship->getPosition();
@@ -817,14 +817,14 @@ void SpectreGunshipUpdate::disengageAndDepartAO( Object *gunship )
     if ( shipAI)
     {
       shipAI->chooseLocomotorSet( LOCOMOTORSET_PANIC );
-	    shipAI->getCurLocomotor()->setAllowInvalidPosition(TRUE);
-	    shipAI->getCurLocomotor()->setUltraAccurate(TRUE);	// set ultra-accurate just so AI won't try to adjust our dest
+	    shipAI->getCurLocomotor()->setAllowInvalidPosition(true);
+	    shipAI->getCurLocomotor()->setUltraAccurate(true);	// set ultra-accurate just so AI won't try to adjust our dest
     }
 
     Drawable *draw = gunship->getDrawable();
     if ( draw )
       draw->clearAndSetModelConditionState( MODELCONDITION_DOOR_1_OPENING, MODELCONDITION_DOOR_1_CLOSING );
-          friend_enableAfterburners(TRUE);
+          friend_enableAfterburners(true);
 
 
   cleanUp();

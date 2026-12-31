@@ -82,7 +82,7 @@ OverchargeBehavior::OverchargeBehavior( Thing *thing, const ModuleData* moduleDa
 									 : UpdateModule( thing, moduleData )
 {
 
-	m_overchargeActive = FALSE;
+	m_overchargeActive = false;
 
 	// start off sleeping forever until we become active
 	setWakeFrame( getObject(), UPDATE_SLEEP_FOREVER );
@@ -123,7 +123,7 @@ UpdateSleepTime OverchargeBehavior::update()
 		{
 
 			// turn off the overcharge
-			enable( FALSE );
+			enable( false );
 
 			// do some UI info for the local user if this is theirs
 			if( us->isLocallyControlled() )
@@ -173,11 +173,11 @@ void OverchargeBehavior::enable( Bool enable )
 {
 	Object *us = getObject();
 
-	if( enable == FALSE )
+	if( enable == false )
 	{
 
 		// if we're turned on, turn off
-		if( m_overchargeActive == TRUE )
+		if( m_overchargeActive == true )
 		{
 
 			// make sure to NOT extend rods for purpose of maintaining proper model condition
@@ -186,7 +186,7 @@ void OverchargeBehavior::enable( Bool enable )
 			{
 				ppui = (*umi)->getPowerPlantUpdateInterface();
 				if( ppui )
-					ppui->extendRods(FALSE);
+					ppui->extendRods(false);
 			}
 
 			Player *player = us->getControllingPlayer();
@@ -194,7 +194,7 @@ void OverchargeBehavior::enable( Bool enable )
 				player->removePowerBonus(us);
 
 			// we are no longer active
-			m_overchargeActive = FALSE;
+			m_overchargeActive = false;
 
 			// sleep forever
 			setWakeFrame( us, UPDATE_SLEEP_FOREVER );
@@ -206,7 +206,7 @@ void OverchargeBehavior::enable( Bool enable )
 	{
 
 		// if we're turned off, turn on
-		if( m_overchargeActive == FALSE )
+		if( m_overchargeActive == false )
 		{
 
 			// make sure to extend rods for purpose of maintaining proper model condition
@@ -215,7 +215,7 @@ void OverchargeBehavior::enable( Bool enable )
 			{
 				ppui = (*umi)->getPowerPlantUpdateInterface();
 				if( ppui )
-					ppui->extendRods(TRUE);
+					ppui->extendRods(true);
 			}
 
 			// add the power bonus
@@ -224,7 +224,7 @@ void OverchargeBehavior::enable( Bool enable )
 				player->addPowerBonus(us);
 
 			// we are now active
-			m_overchargeActive = TRUE;
+			m_overchargeActive = true;
 
 			// need to update every frame now
 			setWakeFrame( us, UPDATE_SLEEP_NONE );
@@ -241,7 +241,7 @@ void OverchargeBehavior::onDelete()
 {
 
 	// if we haven't been upgraded there is nothing to clean up
-	if( m_overchargeActive == FALSE )
+	if( m_overchargeActive == false )
 		return;
 
 	// remove the power bonus from the player
@@ -249,7 +249,7 @@ void OverchargeBehavior::onDelete()
 	if( player )
 		player->removePowerBonus( getObject() );
 
-	m_overchargeActive = FALSE;
+	m_overchargeActive = false;
 
 }
 
@@ -259,7 +259,7 @@ void OverchargeBehavior::onCapture( Player *oldOwner, Player *newOwner )
 {
 
 	// do nothing if we haven't upgraded yet
-	if( m_overchargeActive == FALSE )
+	if( m_overchargeActive == false )
 		return;
 
 	if (getObject()->isDisabled())

@@ -158,7 +158,7 @@ UpdateSleepTime WeaponBonusUpdate::update()
 
 		if( currentObj->getContain() )
 		{
-			currentObj->getContain()->iterateContained(containIteratingDoTempWeaponBonus, &weaponBonusData, FALSE);
+			currentObj->getContain()->iterateContained(containIteratingDoTempWeaponBonus, &weaponBonusData, false);
 		}
 	}
 

@@ -87,7 +87,7 @@ static LRESULT CALLBACK radioButtonPropertiesCallback( HWND hWndDialog,
 	// and names
 	//
 	if( HandleCommonDialogMessages( hWndDialog, message,
-																	wParam, lParam, &returnCode ) == TRUE )
+																	wParam, lParam, &returnCode ) == true )
 		return returnCode;
 
 	switch( message )
@@ -123,7 +123,7 @@ static LRESULT CALLBACK radioButtonPropertiesCallback( HWND hWndDialog,
 						ImageAndColorInfo *info;
 
 						// save the common properties
-						if( SaveCommonDialogProperties( hWndDialog, window ) == FALSE )
+						if( SaveCommonDialogProperties( hWndDialog, window ) == false )
 							break;
 
 						// save the image and color data

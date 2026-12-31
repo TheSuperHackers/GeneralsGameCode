@@ -98,10 +98,10 @@ Bool ProjectileStreamUpdate::considerDying()
 	{
 		//If I have no projectiles to watch, and my master is dead, then yes, I want to die
 		if( TheGameLogic->findObjectByID(m_owningObject) == nullptr )
-			return TRUE;
+			return true;
 	}
 
-	return FALSE;
+	return false;
 }
 
 void ProjectileStreamUpdate::getAllPoints( Vector3 *points, Int *count )

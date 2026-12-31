@@ -99,8 +99,8 @@
 //=================================================================
 
 File::File()
-:	m_open(FALSE),
-	m_deleteOnClose(FALSE),
+:	m_open(false),
+	m_deleteOnClose(false),
 	m_access(NONE)
 {
 
@@ -136,7 +136,7 @@ Bool File::open( const Char *filename, Int access, size_t bufferSize )
 {
 	if( m_open )
 	{
-		return FALSE;
+		return false;
 	}
 
 	setName( filename );
@@ -144,13 +144,13 @@ Bool File::open( const Char *filename, Int access, size_t bufferSize )
 	if( (access & ( STREAMING | WRITE )) == ( STREAMING | WRITE ))
 	{
 		// illegal access
-		return FALSE;
+		return false;
 	}
 
 	if( (access & ( TEXT | BINARY)) == ( TEXT | BINARY ))
 	{
 		// illegal access
-		return FALSE;
+		return false;
 	}
 
 	if ( (access & (READ|WRITE)) == 0 )
@@ -169,8 +169,8 @@ Bool File::open( const Char *filename, Int access, size_t bufferSize )
 	}
 
 	m_access = access;
-	m_open = TRUE;
-	return TRUE;
+	m_open = true;
+	return true;
 }
 
 //=================================================================
@@ -186,7 +186,7 @@ void File::close()
 	if( m_open )
 	{
 		setName( "<no file>" );
-		m_open = FALSE;
+		m_open = false;
 		if ( m_deleteOnClose )
 		{
 			deleteInstance(this); // on special cases File object will delete itself when closing
@@ -201,7 +201,7 @@ void File::closeWithoutDelete()
 	if( m_open )
 	{
 		setName( "<no file>" );
-		m_open = FALSE;
+		m_open = false;
 	}
 }
 
@@ -244,7 +244,7 @@ Bool	File::print ( const Char *format, ...)
 
 	if ( ! (m_access & TEXT ) )
 	{
-		return FALSE;
+		return false;
 	}
 
 	va_list args;
@@ -255,8 +255,8 @@ Bool	File::print ( const Char *format, ...)
 	if ( len >= sizeof(buffer) )
 	{
 		// Big Problem
-		assert( FALSE );
-		return FALSE;
+		assert( false );
+		return false;
 	}
 
 	return (write ( buffer, len ) == len);

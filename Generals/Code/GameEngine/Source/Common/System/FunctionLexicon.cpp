@@ -625,7 +625,7 @@ char *FunctionLexicon::functionToName( void *func )
 //-------------------------------------------------------------------------------------------------
 Bool FunctionLexicon::validate()
 {
-	Bool valid = TRUE;
+	Bool valid = true;
 	Int i, j;
 	TableEntry *sourceEntry, *lookAtEntry;
 
@@ -663,7 +663,7 @@ Bool FunctionLexicon::validate()
 
 								DEBUG_LOG(( "WARNING! Function lexicon entries match same address! '%s' and '%s'",
 														sourceEntry->name, lookAtEntry->name ));
-								valid = FALSE;
+								valid = false;
 
 							}
 

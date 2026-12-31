@@ -826,7 +826,7 @@ static int readToEndOfQuote( FILE *file, char *in, char *out, char *wavefile, in
 	}
 
 	int len = 0;
-	while ( TRUE )
+	while ( true )
 	{
 		// get next char
 
@@ -1018,7 +1018,7 @@ static int getLabelCount( char *filename )
 		return 0;
 	}
 
-	while(TRUE)
+	while(true)
 	{
 		if( fscanf( fp, "%s", buffer ) == EOF )
 			break;
@@ -1068,7 +1068,7 @@ int CBabylonDlg::LoadStrFile ( TransDB *db, const char *filename, void (*cb) () 
 
 		local_info = global_info;
 		local_info.wave[0] = 0; // wave file name is only locally set
-		while( TRUE )
+		while( true )
 		{
 			if ( !fgets ( buffer, sizeof(buffer)-1, file ))
 			{

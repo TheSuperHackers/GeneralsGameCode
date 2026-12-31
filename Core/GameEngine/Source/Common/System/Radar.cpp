@@ -229,7 +229,7 @@ void Radar::clearAllEvents()
 	{
 
 		m_event[ i ].type = RADAR_EVENT_INVALID;
-		m_event[ i ].active = FALSE;
+		m_event[ i ].active = false;
 		m_event[ i ].createFrame = 0;
 		m_event[ i ].dieFrame = 0;
 		m_event[ i ].fadeFrame = 0;
@@ -244,7 +244,7 @@ void Radar::clearAllEvents()
 		m_event[ i ].worldLoc.z = 0.0f;
 		m_event[ i ].radarLoc.x = 0;
 		m_event[ i ].radarLoc.y = 0;
-		m_event[ i ].soundPlayed = FALSE;
+		m_event[ i ].soundPlayed = false;
 
 	}
 
@@ -286,9 +286,9 @@ void Radar::update()
 	for( i = 0; i < MAX_RADAR_EVENTS; i++ )
 	{
 
-		if( m_event[ i ].active == TRUE && m_event[ i ].createFrame &&
+		if( m_event[ i ].active == true && m_event[ i ].createFrame &&
 				thisFrame > m_event[ i ].dieFrame )
-			m_event[ i ].active = FALSE;
+			m_event[ i ].active = false;
 
 	}
 
@@ -378,8 +378,8 @@ Bool Radar::addObject( Object *obj )
 
 	// get the radar priority for this object
 	RadarPriorityType newPriority = obj->getRadarPriority();
-	if( isPriorityVisible( newPriority ) == FALSE )
-		return FALSE;
+	if( isPriorityVisible( newPriority ) == false )
+		return false;
 
 	// if this object is on the radar, remove it in favor of the new add
 	RadarObject **list;
@@ -418,7 +418,7 @@ Bool Radar::addObject( Object *obj )
 	// link object to master list at the head of it's priority section
 	linkRadarObject(newObj, list);
 
-	return TRUE;
+	return true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -448,7 +448,7 @@ Bool Radar::deleteFromList( Object *obj, RadarObject **list )
 			deleteInstance(radarObject);
 
 			// all done, object found and deleted
-			return TRUE;
+			return true;
 
 		}
 
@@ -458,7 +458,7 @@ Bool Radar::deleteFromList( Object *obj, RadarObject **list )
 	}
 
 	// object was not found in this list
-	return FALSE;
+	return false;
 
 }
 
@@ -470,17 +470,17 @@ Bool Radar::removeObject( Object *obj )
 
 	// sanity
 	if( obj->friend_getRadarData() == nullptr )
-		return FALSE;
+		return false;
 
-	if( deleteFromList( obj, &m_localObjectList ) == TRUE )
-		return TRUE;
-	else if( deleteFromList( obj, &m_objectList ) == TRUE )
-		return TRUE;
+	if( deleteFromList( obj, &m_localObjectList ) == true )
+		return true;
+	else if( deleteFromList( obj, &m_objectList ) == true )
+		return true;
 	else
 	{
 		DEBUG_CRASH( ("Radar: Tried to remove object '%s' which was not found",
 											 obj->getTemplate()->getName().str()) );
-		return FALSE;
+		return false;
 	}
 
 }
@@ -497,7 +497,7 @@ Bool Radar::radarToWorld2D( const ICoord2D *radar, Coord3D *world )
 
 	// sanity
 	if( radar == nullptr || world == nullptr )
-		return FALSE;
+		return false;
 
 	// get the coords
 	x = radar->x;
@@ -516,7 +516,7 @@ Bool Radar::radarToWorld2D( const ICoord2D *radar, Coord3D *world )
 	// translate to world
 	world->x = x * m_xSample;
 	world->y = y * m_ySample;
-  return TRUE;
+  return true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -528,12 +528,12 @@ Bool Radar::radarToWorld2D( const ICoord2D *radar, Coord3D *world )
 Bool Radar::radarToWorld( const ICoord2D *radar, Coord3D *world )
 {
   if (!radarToWorld2D(radar,world))
-    return FALSE;
+    return false;
 
 	// find the terrain height here
 	world->z = TheTerrainLogic->getGroundHeight( world->x, world->y );
 
-	return TRUE;  // valid translation
+	return true;  // valid translation
 
 }
 
@@ -547,7 +547,7 @@ Bool Radar::worldToRadar( const Coord3D *world, ICoord2D *radar )
 
 	// sanity
 	if( world == nullptr || radar == nullptr )
-		return FALSE;
+		return false;
 
 	// sanity check the world position
 //	if( world->x < m_mapExtent.lo.x || world->x > m_mapExtent.hi.x ||
@@ -573,7 +573,7 @@ Bool Radar::worldToRadar( const Coord3D *world, ICoord2D *radar )
 	if( radar->y >= RADAR_CELL_HEIGHT )
 		radar->y = RADAR_CELL_HEIGHT - 1;
 
-	return TRUE;  // valid translation
+	return true;  // valid translation
 
 }
 
@@ -588,7 +588,7 @@ Bool Radar::localPixelToRadar( const ICoord2D *pixel, ICoord2D *radar )
 
 	// sanity
 	if( pixel == nullptr || radar == nullptr )
-		return FALSE;
+		return false;
 
 	// get window size of the radar
 	ICoord2D size;
@@ -609,7 +609,7 @@ Bool Radar::localPixelToRadar( const ICoord2D *pixel, ICoord2D *radar )
 	// if the pixel is outsize of the adjusted radar area there are no logical coords
 	if( pixel->x < ul.x || pixel->x > lr.x ||
 			pixel->y < ul.y || pixel->y > lr.y )
-		return FALSE;
+		return false;
 
 	if( scaledWidth >= scaledHeight )
 	{
@@ -645,7 +645,7 @@ Bool Radar::localPixelToRadar( const ICoord2D *pixel, ICoord2D *radar )
 
 	}
 
-	return TRUE;
+	return true;
 
 }
 
@@ -658,11 +658,11 @@ Bool Radar::screenPixelToWorld( const ICoord2D *pixel, Coord3D *world )
 
 	// sanity
 	if( pixel == nullptr || world == nullptr )
-		return FALSE;
+		return false;
 
 	// if we have no radar window can't do the conversion
 	if( m_radarWindow == nullptr )
-		return FALSE;
+		return false;
 
 	// translate pixel coords to local pixel coords relative to the radar window
 	ICoord2D localPixel;
@@ -673,8 +673,8 @@ Bool Radar::screenPixelToWorld( const ICoord2D *pixel, Coord3D *world )
 
 	// translate local pixel to radar
 	ICoord2D radar;
-	if( localPixelToRadar( &localPixel, &radar ) == FALSE )
-		return FALSE;
+	if( localPixelToRadar( &localPixel, &radar ) == false )
+		return false;
 
 	// translate radar to world
 	return radarToWorld( &radar, world );
@@ -694,7 +694,7 @@ Object *Radar::objectUnderRadarPixel( const ICoord2D *pixel )
 
 	// convert pixel location to radar logical radar location
 	ICoord2D radar;
-	if( localPixelToRadar( pixel, &radar ) == FALSE )
+	if( localPixelToRadar( pixel, &radar ) == false )
 		return nullptr;
 
 	// object we will return
@@ -988,7 +988,7 @@ void Radar::internalCreateEvent( const Coord3D *world, RadarEventType type, Real
 
 	// add to the list of radar events
 	m_event[ m_nextFreeRadarEvent ].type = type;
-	m_event[ m_nextFreeRadarEvent ].active = TRUE;
+	m_event[ m_nextFreeRadarEvent ].active = true;
 	m_event[ m_nextFreeRadarEvent ].createFrame = TheGameLogic->getFrame();
 	m_event[ m_nextFreeRadarEvent ].dieFrame = TheGameLogic->getFrame() + LOGICFRAMES_PER_SECOND * secondsToLive;
 	m_event[ m_nextFreeRadarEvent ].fadeFrame = m_event[ m_nextFreeRadarEvent ].dieFrame - LOGICFRAMES_PER_SECOND * secondsBeforeDieToFade;
@@ -996,7 +996,7 @@ void Radar::internalCreateEvent( const Coord3D *world, RadarEventType type, Real
 	m_event[ m_nextFreeRadarEvent ].color2 = *color2;
 	m_event[ m_nextFreeRadarEvent ].worldLoc = *world;
 	m_event[ m_nextFreeRadarEvent ].radarLoc = radar;
-	m_event[ m_nextFreeRadarEvent ].soundPlayed = FALSE;
+	m_event[ m_nextFreeRadarEvent ].soundPlayed = false;
 
 	// record the index of this, our "last" radar event.
 	if ( type != RADAR_EVENT_BEACON_PULSE )
@@ -1026,11 +1026,11 @@ Bool Radar::getLastEventLoc( Coord3D *eventPos )
 
 		if( eventPos )
 			*eventPos = m_event[ m_lastRadarEvent ].worldLoc;
-		return TRUE;
+		return true;
 
 	}
 
-	return FALSE;  // no last event
+	return false;  // no last event
 
 }
 
@@ -1168,7 +1168,7 @@ Bool Radar::tryEvent( RadarEventType event, const Coord3D *pos )
 
 	// sanity
 	if( event <= RADAR_EVENT_INVALID || event >= RADAR_EVENT_NUM_EVENTS || pos == nullptr )
-		return FALSE;
+		return false;
 
 	// see if there was an event of this type within the given range within the given time
 	UnsignedInt currentFrame = TheGameLogic->getFrame();
@@ -1201,7 +1201,7 @@ Bool Radar::tryEvent( RadarEventType event, const Coord3D *pos )
 
 				// finally only reject making a new event of this existing one is "recent enough"
 				if( currentFrame - m_event[ i ].createFrame < framesBetweenEvents )
-					return FALSE;  // reject it
+					return false;  // reject it
 
 			}
 
@@ -1213,7 +1213,7 @@ Bool Radar::tryEvent( RadarEventType event, const Coord3D *pos )
 	createEvent( pos, event );
 
 	// return TRUE for successfully created event
-	return TRUE;
+	return true;
 
 }
 
@@ -1462,10 +1462,10 @@ Bool Radar::isPriorityVisible( RadarPriorityType priority )
 
 		case RADAR_PRIORITY_INVALID:
 		case RADAR_PRIORITY_NOT_ON_RADAR:
-			return FALSE;
+			return false;
 
 		default:
-			return TRUE;
+			return true;
 
 	}
 

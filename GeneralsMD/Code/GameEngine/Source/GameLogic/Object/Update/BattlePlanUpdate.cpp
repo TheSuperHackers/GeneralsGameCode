@@ -264,7 +264,7 @@ Bool BattlePlanUpdate::initiateIntentToDoSpecialPower(const SpecialPowerTemplate
 	if( m_specialPowerModule->getSpecialPowerTemplate() != specialPowerTemplate )
 	{
 		//Check to make sure our modules are connected.
-		return FALSE;
+		return false;
 	}
 
 	//Set the desired status based on the command button option!
@@ -283,11 +283,11 @@ Bool BattlePlanUpdate::initiateIntentToDoSpecialPower(const SpecialPowerTemplate
 	else
 	{
 		DEBUG_CRASH( ("Selected an unsupported strategy for strategy center.") );
-		return FALSE;
+		return false;
 	}
 
 	getObject()->getControllingPlayer()->getAcademyStats()->recordBattlePlanSelected();
-	return TRUE;
+	return true;
 }
 
 Bool BattlePlanUpdate::isPowerCurrentlyInUse( const CommandButton *command ) const
@@ -554,7 +554,7 @@ void BattlePlanUpdate::setStatus( TransitionStatus newStatus )
 
 					// display a message to *all* users
 					TheInGameUI->message( TheGameText->fetch( data->m_bombardmentMessageLabel ) );
-					if( m_bombardmentAnnouncement.getEventName().isEmpty() == FALSE )
+					if( m_bombardmentAnnouncement.getEventName().isEmpty() == false )
 					{
 						m_bombardmentAnnouncement.setPosition( obj->getPosition() );
 						TheAudio->addAudioEvent( &m_bombardmentAnnouncement );
@@ -573,7 +573,7 @@ void BattlePlanUpdate::setStatus( TransitionStatus newStatus )
 
 					// display a message to *all* users
 					TheInGameUI->message( TheGameText->fetch( data->m_holdTheLineMessageLabel ) );
-					if( m_holdTheLineAnnouncement.getEventName().isEmpty() == FALSE )
+					if( m_holdTheLineAnnouncement.getEventName().isEmpty() == false )
 					{
 						m_holdTheLineAnnouncement.setPosition( obj->getPosition() );
 						TheAudio->addAudioEvent( &m_holdTheLineAnnouncement );
@@ -592,7 +592,7 @@ void BattlePlanUpdate::setStatus( TransitionStatus newStatus )
 
 					// display a message to *all* users
 					TheInGameUI->message( TheGameText->fetch( data->m_searchAndDestroyMessageLabel ) );
-					if( m_searchAndDestroyAnnouncement.getEventName().isEmpty() == FALSE )
+					if( m_searchAndDestroyAnnouncement.getEventName().isEmpty() == false )
 					{
 						m_searchAndDestroyAnnouncement.setPosition( obj->getPosition() );
 						TheAudio->addAudioEvent( &m_searchAndDestroyAnnouncement );

@@ -437,7 +437,7 @@ bool StandardFileClass::Open( const char *no_path_file_name, int open_mode )
    	// not successful?
    	//
    	if ( File_Stream_Ptr == nullptr ) {
-   		return( FALSE );
+   		return( false );
    	}
 
 	//
@@ -452,12 +452,12 @@ bool StandardFileClass::Open( const char *no_path_file_name, int open_mode )
 	// successful, set name and open status
 	//
 	strncpy( File_Name, pathed_file_name, MAX_PATH_SIZE-1 );
-	Currently_Open = TRUE;
+	Currently_Open = true;
 
 	//
 	// success!
 	//
-	return( TRUE );
+	return( true );
 }
 
 //------------------------------------------------------------------------------
@@ -522,12 +522,12 @@ bool StandardFileClass::Close()
    	//
    	// error?
    	//
-   	if ( File_Stream_Ptr == nullptr || Currently_Open == FALSE ) {
+   	if ( File_Stream_Ptr == nullptr || Currently_Open == false ) {
        		//
          	// no success
          	//
          	ASSERT( FALSE );
-       		return( FALSE );
+       		return( false );
 	}
 
    	//
@@ -540,20 +540,20 @@ bool StandardFileClass::Close()
    	// reset file data
    	//
 	File_Stream_Ptr = nullptr;
-	Currently_Open = FALSE;
+	Currently_Open = false;
 
    	//
    	// error on close?
    	//
    	if ( status != 0 ) {
-   		return( FALSE );
+   		return( false );
    	}
 	#endif
 
 	//
 	// success!
 	//
-	return( TRUE );
+	return( true );
 }
 
 //------------------------------------------------------------------------------
@@ -596,7 +596,7 @@ int StandardFileClass::Read( void *buffer, unsigned long int bytes_to_read )
 	//
 	// error?
 	//
-	if ( File_Stream_Ptr == nullptr || Currently_Open == FALSE ) {
+	if ( File_Stream_Ptr == nullptr || Currently_Open == false ) {
    		//
 		// nothing read
 		//
@@ -676,7 +676,7 @@ int StandardFileClass::Write( void *buffer, unsigned long int bytes_to_write )
    	//
    	// error?
    	//
-   	if ( File_Stream_Ptr == nullptr || Currently_Open == FALSE ) {
+   	if ( File_Stream_Ptr == nullptr || Currently_Open == false ) {
        		//
          	// nothing written
          	//
@@ -741,11 +741,11 @@ bool StandardFileClass::Seek( int distance, int seek_file_position )
    	//
    	// error?
    	//
-   	if ( File_Stream_Ptr == nullptr || Currently_Open == FALSE ) {
+   	if ( File_Stream_Ptr == nullptr || Currently_Open == false ) {
        		//
          	// error
          	//
-      		return( FALSE );
+      		return( false );
 	}
 
 	//
@@ -755,9 +755,9 @@ bool StandardFileClass::Seek( int distance, int seek_file_position )
 
 	ASSERT( result == 0 );
 	if ( ! result ) {
-      	return( TRUE );
+      	return( true );
 	}
-	return( FALSE );
+	return( false );
 	#endif
 }
 
@@ -805,7 +805,7 @@ int StandardFileClass::Tell()
    	//
    	// error?
    	//
-   	if ( File_Stream_Ptr == nullptr || Currently_Open == FALSE ) {
+   	if ( File_Stream_Ptr == nullptr || Currently_Open == false ) {
        		//
          	// error
          	//
@@ -858,7 +858,7 @@ int StandardFileClass::Query_Size()
    	//
    	// error?
    	//
-   	if ( File_Stream_Ptr == nullptr || Currently_Open == FALSE ) {
+   	if ( File_Stream_Ptr == nullptr || Currently_Open == false ) {
        		//
          	// error
          	//
@@ -924,7 +924,7 @@ void StandardFileClass::Reset()
 	#if( SUPPORT_STREAMS )
 	File_Stream_Ptr = nullptr;
 	#endif
-	Currently_Open = FALSE;
+	Currently_Open = false;
 	File_Name[ 0 ] = '\0';
 }
 
@@ -937,7 +937,7 @@ int StandardFileClass::End_Of_File	()
 
 	#if( SUPPORT_STREAMS )
 	ASSERT( File_Stream_Ptr != nullptr );
-   	if ( File_Stream_Ptr == nullptr || Currently_Open == FALSE ) {
+   	if ( File_Stream_Ptr == nullptr || Currently_Open == false ) {
     	return( -1 );
 	}
    	return( feof( File_Stream_Ptr ));
@@ -948,7 +948,7 @@ int StandardFileClass::Flush ()
 {
 	#if( SUPPORT_STREAMS )
 	ASSERT( File_Stream_Ptr != nullptr );
-   	if ( File_Stream_Ptr == nullptr || Currently_Open == FALSE ) {
+   	if ( File_Stream_Ptr == nullptr || Currently_Open == false ) {
     	return( -1 );
 	}
    	return( fflush( File_Stream_Ptr ));
@@ -1503,9 +1503,9 @@ bool Full_Path_File_Exists( char const *file_name )
 	file_stream_ptr = fopen( file_name, "rb" );
 	if ( file_stream_ptr != nullptr ) {
    		fclose( file_stream_ptr );
-		return( TRUE );
+		return( true );
 	}
-	return( FALSE );
+	return( false );
 }
 
 //------------------------------------------------------------------------------
@@ -1528,9 +1528,9 @@ bool HD_File_Exists( char const *file_name )
 	file_stream_ptr = fopen( full_path, "rb" );
 	if ( file_stream_ptr != nullptr ) {
    		fclose( file_stream_ptr );
-		return( TRUE );
+		return( true );
 	}
-	return( FALSE );
+	return( false );
 }
 
 //------------------------------------------------------------------------------
@@ -1553,9 +1553,9 @@ bool CD_File_Exists( char const *file_name )
 	file_stream_ptr = fopen( full_path, "rb" );
 	if ( file_stream_ptr != nullptr ) {
    		fclose( file_stream_ptr );
-		return( TRUE );
+		return( true );
 	}
-	return( FALSE );
+	return( false );
 }
 
 

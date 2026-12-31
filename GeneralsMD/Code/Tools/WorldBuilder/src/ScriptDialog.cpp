@@ -319,7 +319,7 @@ void ScriptDialog::updateScriptWarning(Script *pScript)
 			Int i;
 			for (i=0; i<pCondition->getNumParameters(); i++) {
 				AsciiString warning;
-				warning = EditParameter::getWarningText(pCondition->getParameter(i), FALSE);
+				warning = EditParameter::getWarningText(pCondition->getParameter(i), false);
 				if (!warning.isEmpty()) {
 					pScript->setWarnings(true);
 					pCondition->setWarnings(true);
@@ -333,7 +333,7 @@ void ScriptDialog::updateScriptWarning(Script *pScript)
 		Int i;
 		for (i=0; i<pAction->getNumParameters(); i++) {
 			AsciiString warning;
-			warning = EditParameter::getWarningText(pAction->getParameter(i), TRUE);
+			warning = EditParameter::getWarningText(pAction->getParameter(i), true);
 			if (!warning.isEmpty()) {
 				pScript->setWarnings(true);
 				pAction->setWarnings(true);
@@ -415,7 +415,7 @@ void ScriptDialog::patchScriptParametersForGC(Script *pScript)
 			for (i=0; i<pCondition->getNumParameters(); i++) {
 				AsciiString warning;
 				Parameter *pParm = pCondition->getParameter(i);
-				warning = EditParameter::getWarningText(pParm, FALSE);
+				warning = EditParameter::getWarningText(pParm, false);
 				if (!warning.isEmpty()) {
 					if (pParm->getParameterType() == Parameter::OBJECT_TYPE)
 					{
@@ -426,7 +426,7 @@ void ScriptDialog::patchScriptParametersForGC(Script *pScript)
 						if (uiString.startsWith("GC_"))
 						{	swapString = ConvertToNonGCName(uiString, false);
 							pParm->friend_setString(swapString);
-							warning = EditParameter::getWarningText(pParm, FALSE);
+							warning = EditParameter::getWarningText(pParm, false);
 							if (!warning.isEmpty())
 							{
 								//Removing GC prefix didn't help, so restore original
@@ -449,7 +449,7 @@ void ScriptDialog::patchScriptParametersForGC(Script *pScript)
 		for (i=0; i<pAction->getNumParameters(); i++) {
 			AsciiString warning;
 			Parameter *pParm=pAction->getParameter(i);
-			warning = EditParameter::getWarningText(pParm, TRUE);
+			warning = EditParameter::getWarningText(pParm, true);
 			if (!warning.isEmpty()) {
 				if (pParm->getParameterType() == Parameter::OBJECT_TYPE)
 				{
@@ -460,7 +460,7 @@ void ScriptDialog::patchScriptParametersForGC(Script *pScript)
 					if (uiString.startsWith("GC_"))
 					{	swapString = ConvertToNonGCName(uiString,false);
 						pParm->friend_setString(swapString);
-						warning = EditParameter::getWarningText(pParm, FALSE);
+						warning = EditParameter::getWarningText(pParm, false);
 						if (!warning.isEmpty())
 						{
 							//Removing GC prefix didn't help, so restore original
@@ -825,7 +825,7 @@ void ScriptDialog::reloadPlayer(Int playerIndex, ScriptList *pSL)
 void ScriptDialog::updateSelection(ListType sel)
 {
 	CTreeCtrl *pTree = (CTreeCtrl*)GetDlgItem(IDC_SCRIPT_TREE);
-	HTREEITEM item = findItem(sel, TRUE);
+	HTREEITEM item = findItem(sel, true);
 	if (item) {
 		pTree->SelectItem(item);
 	}

@@ -36,9 +36,9 @@ DrawGroupInfo::DrawGroupInfo()
 {
 	m_fontName = "Arial";
 	m_fontSize = 10;
-	m_fontIsBold = FALSE;
+	m_fontIsBold = false;
 
-	m_usePlayerColor = TRUE;
+	m_usePlayerColor = true;
 	m_colorForText = GameMakeColor(255, 255, 255, 255);
 	m_colorForTextDropShadow = GameMakeColor(0, 0, 0, 255);
 
@@ -46,10 +46,10 @@ DrawGroupInfo::DrawGroupInfo()
 	m_dropShadowOffsetY = -1;
 
 	m_percentOffsetX = -0.05f;
-	m_usingPixelOffsetX = FALSE;
+	m_usingPixelOffsetX = false;
 
 	m_pixelOffsetY = -10;
-	m_usingPixelOffsetY = TRUE;
+	m_usingPixelOffsetY = true;
 }
 
 DrawGroupInfo *TheDrawGroupInfo = nullptr;

@@ -70,7 +70,7 @@ void W3DDependencyModelDrawModuleData::buildFieldParse(MultiIniFieldParse& p)
 //-------------------------------------------------------------------------------------------------
 W3DDependencyModelDraw::W3DDependencyModelDraw( Thing *thing, const ModuleData* moduleData ) : W3DModelDraw( thing, moduleData )
 {
-	m_dependencyCleared = FALSE;
+	m_dependencyCleared = false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -86,7 +86,7 @@ void W3DDependencyModelDraw::doDrawModule(const Matrix3D* transformMtx)
 	{
 		// We've been cleared by the thing we were waiting to draw, so we can draw.
 		W3DModelDraw::doDrawModule( transformMtx );
-		m_dependencyCleared = FALSE;
+		m_dependencyCleared = false;
 
 
     // A handy place to synchronize my drawable with container's
@@ -114,7 +114,7 @@ void W3DDependencyModelDraw::doDrawModule(const Matrix3D* transformMtx)
 //-------------------------------------------------------------------------------------------------
 void W3DDependencyModelDraw::notifyDrawModuleDependencyCleared()
 {
-	m_dependencyCleared = TRUE;
+	m_dependencyCleared = true;
 }
 
 // ------------------------------------------------------------------------------------------------

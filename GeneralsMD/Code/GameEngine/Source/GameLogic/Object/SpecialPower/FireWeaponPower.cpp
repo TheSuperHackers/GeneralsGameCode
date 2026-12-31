@@ -102,7 +102,7 @@ void FireWeaponPower::doSpecialPower( UnsignedInt commandOptions )
 	SpecialPowerModule::doSpecialPower( commandOptions );
 
 	Object *self = getObject();
-	self->reloadAllAmmo( TRUE );
+	self->reloadAllAmmo( true );
 
 	AIUpdateInterface *ai = self->getAI();
 	if( ai )
@@ -129,7 +129,7 @@ void FireWeaponPower::doSpecialPowerAtLocation( const Coord3D *loc, Real angle, 
 	SpecialPowerModule::doSpecialPowerAtLocation( loc, angle, commandOptions );
 
 	Object *self = getObject();
-	self->reloadAllAmmo( TRUE );
+	self->reloadAllAmmo( true );
 
 	AIUpdateInterface *ai = self->getAI();
 	if( ai )
@@ -156,7 +156,7 @@ void FireWeaponPower::doSpecialPowerAtObject( Object *obj, UnsignedInt commandOp
 	SpecialPowerModule::doSpecialPowerAtObject( obj, commandOptions );
 
 	Object *self = getObject();
-	self->reloadAllAmmo( TRUE );
+	self->reloadAllAmmo( true );
 
 	AIUpdateInterface *ai = self->getAI();
 	if( ai )

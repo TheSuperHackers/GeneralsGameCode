@@ -1036,7 +1036,7 @@ FontManagerClass::FontManagerClass ( HDC hdc )
 
 		GetClientRect( GetDesktopWindow(), &rect );
 		if( rect.right <= 640 ) {
-			b640X480 = TRUE;
+			b640X480 = true;
 		}
 
 		Msg( __LINE__, __FILE__, "FontManagerClass -- szFile = %s, szFilename = %s.", szFile, szFacename );
@@ -1221,9 +1221,9 @@ TTFontClass * Font_From_TPF ( TextPrintType flags )
 bool Is_True_Type_Font( TextPrintType flags )
 {
 	if (( flags == TPF_BUTTON_FONT ) || ( flags == TPF_TEXT_FONT )) {
-		return TRUE;
+		return true;
 	} else {
-		return FALSE;
+		return false;
 	}
 }
 

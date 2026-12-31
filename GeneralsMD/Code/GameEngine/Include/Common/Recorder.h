@@ -97,7 +97,7 @@ protected:
 		UnsignedInt readCRC();
 		int GetQueueSize() const { return m_data.size(); }
 		UnsignedInt getLocalPlayer() const { return m_localPlayer; }
-		void setSawCRCMismatch() { m_sawCRCMismatch = TRUE; }
+		void setSawCRCMismatch() { m_sawCRCMismatch = true; }
 		Bool sawCRCMismatch() const { return m_sawCRCMismatch; }
 
 	protected:

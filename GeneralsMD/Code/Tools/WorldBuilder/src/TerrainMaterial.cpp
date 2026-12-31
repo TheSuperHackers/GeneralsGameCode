@@ -276,7 +276,7 @@ HTREEITEM TerrainMaterial::findOrAdd(HTREEITEM parent, const char *pLabel)
 void TerrainMaterial::addTerrain(char *pPath, Int terrainNdx, HTREEITEM parent)
 {
 	TerrainType *terrain = TheTerrainTypes->findTerrain( WorldHeightMapEdit::getTexClassName( terrainNdx ) );
-	Bool doAdd = FALSE;
+	Bool doAdd = false;
 	char buffer[_MAX_PATH];
 	//
 	// if we have a 'terrain' entry, it means that our terrain index was properly defined
@@ -305,7 +305,7 @@ void TerrainMaterial::addTerrain(char *pPath, Int terrainNdx, HTREEITEM parent)
 		// set the name in the tree view to that of the entry
 		strlcpy(buffer, terrain->getName().str(), ARRAY_SIZE(buffer));
 
-		doAdd = TRUE;
+		doAdd = true;
 	}
  	else if (!WorldHeightMapEdit::getTexClassIsBlendEdge(terrainNdx))
 	{
@@ -328,7 +328,7 @@ void TerrainMaterial::addTerrain(char *pPath, Int terrainNdx, HTREEITEM parent)
 			}
 			buffer[i] = pPath[i];
 			buffer[i+1] = 0;  // terminate at next character
-			doAdd = TRUE;
+			doAdd = true;
 			i++;
 		}
 	}

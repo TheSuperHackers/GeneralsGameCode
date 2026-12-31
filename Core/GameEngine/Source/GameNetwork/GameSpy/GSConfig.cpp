@@ -129,7 +129,7 @@ protected:
 	 SectionList m_bools;
 };
 Bool SectionChecker::isInSection() {
-	Bool ret = FALSE;
+	Bool ret = false;
 	for (SectionList::const_iterator it = m_bools.begin(); it != m_bools.end(); ++it)
 	{
 		ret = ret || **it;
@@ -150,7 +150,7 @@ m_pingReps(1),
 m_pingTimeout(1000),
 m_pingCutoffGood(300),
 m_pingCutoffBad(600),
-m_restrictGamesToLobby(FALSE),
+m_restrictGamesToLobby(false),
 m_qmBotID(0),
 m_qmChannel(0)
 {
@@ -166,14 +166,14 @@ m_qmChannel(0)
 	m_rankPoints[9] = 2000;
 
 	AsciiString line;
-	Bool inPingServers = FALSE;
-	Bool inPingDuration = FALSE;
-	Bool inQMMaps = FALSE;
-	Bool inQMBot = FALSE;
-	Bool inManglers = FALSE;
-	Bool inVIP = FALSE;
-	Bool inNAT = FALSE;
-	Bool inCustom = FALSE;
+	Bool inPingServers = false;
+	Bool inPingDuration = false;
+	Bool inQMMaps = false;
+	Bool inQMBot = false;
+	Bool inManglers = false;
+	Bool inVIP = false;
+	Bool inNAT = false;
+	Bool inCustom = false;
 
 	SectionChecker sections;
 	sections.addVar(&inPingServers);
@@ -197,67 +197,67 @@ m_qmChannel(0)
 
 		if (!sections.isInSection() && line.compare("<PingServers>") == 0)
 		{
-			inPingServers = TRUE;
+			inPingServers = true;
 		}
 		else if (inPingServers && line.compare("</PingServers>") == 0)
 		{
-			inPingServers = FALSE;
+			inPingServers = false;
 		}
 		else if (!sections.isInSection() && line.compare("<PingDuration>") == 0)
 		{
-			inPingDuration = TRUE;
+			inPingDuration = true;
 		}
 		else if (inPingDuration && line.compare("</PingDuration>") == 0)
 		{
-			inPingDuration = FALSE;
+			inPingDuration = false;
 		}
 		else if (!sections.isInSection() && line.compare("<QMMaps>") == 0)
 		{
-			inQMMaps = TRUE;
+			inQMMaps = true;
 		}
 		else if (inQMMaps && line.compare("</QMMaps>") == 0)
 		{
-			inQMMaps = FALSE;
+			inQMMaps = false;
 		}
 		else if (!sections.isInSection() && line.compare("<Manglers>") == 0)
 		{
-			inManglers = TRUE;
+			inManglers = true;
 		}
 		else if (inManglers && line.compare("</Manglers>") == 0)
 		{
-			inManglers = FALSE;
+			inManglers = false;
 		}
 		else if (!sections.isInSection() && line.compare("<QMBot>") == 0)
 		{
-			inQMBot = TRUE;
+			inQMBot = true;
 		}
 		else if (inQMBot && line.compare("</QMBot>") == 0)
 		{
-			inQMBot = FALSE;
+			inQMBot = false;
 		}
 		else if (!sections.isInSection() && line.compare("<VIP>") == 0)
 		{
-			inVIP = TRUE;
+			inVIP = true;
 		}
 		else if (inVIP && line.compare("</VIP>") == 0)
 		{
-			inVIP = FALSE;
+			inVIP = false;
 		}
 		else if (!sections.isInSection() && line.compare("<NAT>") == 0)
 		{
-			inNAT = TRUE;
+			inNAT = true;
 		}
 		else if (inNAT && line.compare("</NAT>") == 0)
 		{
-			inNAT = FALSE;
+			inNAT = false;
 		}
 		else if (!sections.isInSection() && line.compare("<Custom>") == 0)
 		{
-			inCustom = TRUE;
+			inCustom = true;
 		}
 		else if (inCustom && line.compare("</Custom>") == 0)
 		{
-			inCustom = FALSE;
+			inCustom = false;
 		}
 		else if (inVIP)
 		{
@@ -463,12 +463,12 @@ Bool GameSpyConfig::getManglerLocation(Int index, AsciiString& host, UnsignedSho
 {
 	if (index < 0 || index >= m_manglerHosts.size())
 	{
-		return FALSE;
+		return false;
 	}
 
 	host = m_manglerHosts[index];
 	port = m_manglerPorts[index];
-	return TRUE;
+	return true;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////

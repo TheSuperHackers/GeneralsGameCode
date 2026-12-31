@@ -277,9 +277,9 @@ void SkirmishMapSelectMenuInit( WindowLayout *layout, void *userData )
 	GameWindow *radioButtonSystemMaps = TheWindowManager->winGetWindowFromId( parent, radioButtonSystemMapsID );
 	GameWindow *radioButtonUserMaps = TheWindowManager->winGetWindowFromId( parent, radioButtonUserMapsID );
 	if (usesSystemMapDir)
-		GadgetRadioSetSelection( radioButtonSystemMaps, FALSE );
+		GadgetRadioSetSelection( radioButtonSystemMaps, false );
 	else
-		GadgetRadioSetSelection( radioButtonUserMaps, FALSE );
+		GadgetRadioSetSelection( radioButtonUserMaps, false );
 
 	AsciiString tmpString;
 	for (Int i = 0; i < MAX_SLOTS; i++)
@@ -288,11 +288,11 @@ void SkirmishMapSelectMenuInit( WindowLayout *layout, void *userData )
 		buttonMapStartPositionID[i] = TheNameKeyGenerator->nameToKey( tmpString );
 		buttonMapStartPosition[i] = TheWindowManager->winGetWindowFromId( winMapPreview, buttonMapStartPositionID[i] );
 		DEBUG_ASSERTCRASH(buttonMapStartPosition[i], ("Could not find the ButtonMapStartPosition[%d]",i ));
-		buttonMapStartPosition[i]->winHide(TRUE);
-		buttonMapStartPosition[i]->winEnable(FALSE);
+		buttonMapStartPosition[i]->winHide(true);
+		buttonMapStartPosition[i]->winEnable(false);
 	}
 
-	showSkirmishGameOptionsUnderlyingGUIElements(FALSE);
+	showSkirmishGameOptionsUnderlyingGUIElements(false);
 
 	// get the listbox window
 	NameKeyType mapListID = TheNameKeyGenerator->nameToKey( "SkirmishMapSelectMenu.wnd:ListboxMap" );
@@ -303,12 +303,12 @@ void SkirmishMapSelectMenuInit( WindowLayout *layout, void *userData )
 			TheMapCache->updateCache();
 		if (usesSystemMapDir)
 		{
-			populateMapListbox( mapList, TRUE, TRUE, TheSkirmishGameInfo->getMap() );
+			populateMapListbox( mapList, true, true, TheSkirmishGameInfo->getMap() );
 		}
 		else
 		{
-			populateMapListbox( mapList, FALSE, FALSE, TheSkirmishGameInfo->getMap() );
-			populateMapListboxNoReset( mapList, FALSE, TRUE, TheSkirmishGameInfo->getMap() );
+			populateMapListbox( mapList, false, false, TheSkirmishGameInfo->getMap() );
+			populateMapListboxNoReset( mapList, false, true, TheSkirmishGameInfo->getMap() );
 		}
 		mapList->winSetTooltipFunc(mapListTooltipFunc);
 	}
@@ -322,7 +322,7 @@ void SkirmishMapSelectMenuShutdown( WindowLayout *layout, void *userData )
 {
 
 	// hide menu
-	layout->hide( TRUE );
+	layout->hide( true );
 
 	NullifyControls();
 
@@ -422,7 +422,7 @@ WindowMsgHandledType SkirmishMapSelectMenuSystem( GameWindow *window, UnsignedIn
 
 			// if we're givin the opportunity to take the keyboard focus we must say we want it
 			if( mData1 == TRUE )
-				*(Bool *)mData2 = TRUE;
+				*(Bool *)mData2 = true;
 
 			return MSG_HANDLED;
 
@@ -504,7 +504,7 @@ WindowMsgHandledType SkirmishMapSelectMenuSystem( GameWindow *window, UnsignedIn
 			{
 				if (TheMapCache)
 					TheMapCache->updateCache();
-				populateMapListbox( mapList, TRUE, TRUE, TheSkirmishGameInfo->getMap() );
+				populateMapListbox( mapList, true, true, TheSkirmishGameInfo->getMap() );
 				//LANPreferences pref;
 				//pref["UseSystemMapDir"] = "yes";
 				//pref.write();
@@ -513,15 +513,15 @@ WindowMsgHandledType SkirmishMapSelectMenuSystem( GameWindow *window, UnsignedIn
 			{
 				if (TheMapCache)
 					TheMapCache->updateCache();
-				populateMapListbox( mapList, FALSE, FALSE, TheSkirmishGameInfo->getMap() );
-				populateMapListboxNoReset( mapList, FALSE, TRUE, TheSkirmishGameInfo->getMap() );
+				populateMapListbox( mapList, false, false, TheSkirmishGameInfo->getMap() );
+				populateMapListboxNoReset( mapList, false, true, TheSkirmishGameInfo->getMap() );
 				//LANPreferences pref;
 				//pref["UseSystemMapDir"] = "no";
 				//pref.write();
 			}
 			else if ( controlID == buttonBack )
 			{
-				showSkirmishGameOptionsUnderlyingGUIElements(TRUE);
+				showSkirmishGameOptionsUnderlyingGUIElements(true);
 
 				if (skirmishMapSelectLayout)
 				{
@@ -585,7 +585,7 @@ WindowMsgHandledType SkirmishMapSelectMenuSystem( GameWindow *window, UnsignedIn
 					//if (mapFname)
 						//setupGameStart(mapFname);
 
-				showSkirmishGameOptionsUnderlyingGUIElements(TRUE);
+				showSkirmishGameOptionsUnderlyingGUIElements(true);
 				skirmishPositionStartSpots();
 				skirmishUpdateSlotList();
 

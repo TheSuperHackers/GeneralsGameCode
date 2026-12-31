@@ -43,7 +43,7 @@
 
 static Bool doFileTransfer( AsciiString filename, MapTransferLoadScreen *ls, Int mask )
 {
-	Bool fileTransferDone = FALSE;
+	Bool fileTransferDone = false;
 	Int fileTransferPercent = 0;
 	Int i;
 
@@ -55,11 +55,11 @@ static Bool doFileTransfer( AsciiString filename, MapTransferLoadScreen *ls, Int
 		ls->processTimeout(timeoutPeriod/1000);
 
 		ls->update(0);
-		fileTransferDone = FALSE;
+		fileTransferDone = false;
 		fileTransferPercent = 0;
 
 		UnsignedShort fileCommandID = 0;
-		Bool sentFile = FALSE;
+		Bool sentFile = false;
 		if (TheGameInfo->amIHost())
 		{
 			Sleep(500);
@@ -67,7 +67,7 @@ static Bool doFileTransfer( AsciiString filename, MapTransferLoadScreen *ls, Int
 		}
 		else
 		{
-			sentFile = TRUE;
+			sentFile = true;
 		}
 
 		DEBUG_LOG(("Starting file transfer loop"));
@@ -77,11 +77,11 @@ static Bool doFileTransfer( AsciiString filename, MapTransferLoadScreen *ls, Int
 			if (!sentFile && TheNetwork->areAllQueuesEmpty())
 			{
 				TheNetwork->sendFile(filename, mask, fileCommandID);
-				sentFile = TRUE;
+				sentFile = true;
 			}
 
 			// get the progress for each player, and take the min for our overall progress
-			fileTransferDone = TRUE;
+			fileTransferDone = true;
 			fileTransferPercent = 100;
 			for (i=1; i<MAX_SLOTS; ++i)
 			{
@@ -100,7 +100,7 @@ static Bool doFileTransfer( AsciiString filename, MapTransferLoadScreen *ls, Int
 			}
 			if (fileTransferPercent < 100)
 			{
-				fileTransferDone = FALSE;
+				fileTransferDone = false;
 				if (fileTransferPercent == 0)
 					ls->processProgress(0, fileTransferPercent, "MapTransfer:Preparing");
 				else
@@ -128,11 +128,11 @@ static Bool doFileTransfer( AsciiString filename, MapTransferLoadScreen *ls, Int
 
 		if (!fileTransferDone)
 		{
-			return FALSE;
+			return false;
 		}
 	}
 
-	return TRUE;
+	return true;
 }
 
 //-------------------------------------------------------------------------------------
@@ -216,12 +216,12 @@ Bool DoAnyMapTransfers(GameInfo *game)
 		}
 	}
 	if (!mask)
-		return TRUE;
+		return true;
 
 	TheShell->hideShell();
 	MapTransferLoadScreen *ls = NEW MapTransferLoadScreen;
 	ls->init(TheGameInfo);
-	Bool ok = TRUE;
+	Bool ok = true;
 	if (TheGameInfo->getMapContentsMask() & 2)
 		ok = doFileTransfer(GetPreviewFromMap(game->getMap()), ls, mask);
 	if (ok && TheGameInfo->getMapContentsMask() & 4)

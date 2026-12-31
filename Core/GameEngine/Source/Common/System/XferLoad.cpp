@@ -186,7 +186,7 @@ void XferLoad::xferSnapshot( Snapshot *snapshot )
 	snapshot->xfer( this );
 
 	// add this snapshot to the game state for later post processing if not restricted
-	if( BitIsSet( getOptions(), XO_NO_POST_PROCESSING ) == FALSE )
+	if( BitIsSet( getOptions(), XO_NO_POST_PROCESSING ) == false )
 		TheGameState->addPostProcessSnapshot( snapshot );
 
 }

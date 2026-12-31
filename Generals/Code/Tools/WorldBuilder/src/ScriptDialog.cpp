@@ -668,7 +668,7 @@ void ScriptDialog::reloadPlayer(Int playerIndex, ScriptList *pSL)
 void ScriptDialog::updateSelection(ListType sel)
 {
 	CTreeCtrl *pTree = (CTreeCtrl*)GetDlgItem(IDC_SCRIPT_TREE);
-	HTREEITEM item = findItem(sel, TRUE);
+	HTREEITEM item = findItem(sel, true);
 	if (item) {
 		pTree->SelectItem(item);
 	}

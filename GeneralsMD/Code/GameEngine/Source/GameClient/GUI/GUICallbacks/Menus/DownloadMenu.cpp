@@ -106,7 +106,7 @@ static void errorCallback()
 
 static void successQuitCallback()
 {
-	TheGameEngine->setQuitting( TRUE );
+	TheGameEngine->setQuitting( true );
 	closeDownloadWindow();
 
 	// Clean up game data.  No crashy-crash for you!
@@ -398,7 +398,7 @@ WindowMsgHandledType DownloadMenuSystem( GameWindow *window, UnsignedInt msg,
 
 			// if we're givin the opportunity to take the keyboard focus we must say we want it
 			if( mData1 == TRUE )
-				*(Bool *)mData2 = TRUE;
+				*(Bool *)mData2 = true;
 
 			break;
 

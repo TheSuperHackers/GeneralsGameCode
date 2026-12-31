@@ -92,7 +92,7 @@ static void shutdownComplete( WindowLayout *layout )
 	isShuttingDown = false;
 
 	// hide the layout
-	layout->hide( TRUE );
+	layout->hide( true );
 
 	// our shutdown is complete
 	TheShell->shutdownComplete( layout );
@@ -116,7 +116,7 @@ void SetDifficultyRadioButton()
 			{
 				NameKeyType radioButtonEasyAIID = TheNameKeyGenerator->nameToKey( "MapSelectMenu.wnd:RadioButtonEasyAI" );
 				GameWindow *radioButtonEasyAI = TheWindowManager->winGetWindowFromId( parent, radioButtonEasyAIID );
-				GadgetRadioSetSelection(radioButtonEasyAI, FALSE);
+				GadgetRadioSetSelection(radioButtonEasyAI, false);
 				s_AIDiff = DIFFICULTY_EASY;
 				break;
 			}
@@ -124,7 +124,7 @@ void SetDifficultyRadioButton()
 			{
 				NameKeyType radioButtonMediumAIID = TheNameKeyGenerator->nameToKey( "MapSelectMenu.wnd:RadioButtonMediumAI" );
 				GameWindow *radioButtonMediumAI = TheWindowManager->winGetWindowFromId( parent, radioButtonMediumAIID );
-				GadgetRadioSetSelection(radioButtonMediumAI, FALSE);
+				GadgetRadioSetSelection(radioButtonMediumAI, false);
 				s_AIDiff = DIFFICULTY_NORMAL;
 				break;
 			}
@@ -132,7 +132,7 @@ void SetDifficultyRadioButton()
 			{
 				NameKeyType radioButtonHardAIID = TheNameKeyGenerator->nameToKey( "MapSelectMenu.wnd:RadioButtonHardAI" );
 				GameWindow *radioButtonHardAI = TheWindowManager->winGetWindowFromId( parent, radioButtonHardAIID );
-				GadgetRadioSetSelection(radioButtonHardAI, FALSE);
+				GadgetRadioSetSelection(radioButtonHardAI, false);
 				s_AIDiff = DIFFICULTY_HARD;
 				break;
 			}
@@ -155,9 +155,9 @@ void MapSelectMenuInit( WindowLayout *layout, void *userData )
 	buttonPushed = false;
 	isShuttingDown = false;
 	startGame = false;
-	TheShell->showShellMap(TRUE);
+	TheShell->showShellMap(true);
 	// show menu
-	layout->hide( FALSE );
+	layout->hide( false );
 
 	OptionPreferences pref;
 	Bool usesSystemMapDir = pref.usesSystemMapDir();
@@ -185,8 +185,8 @@ void MapSelectMenuInit( WindowLayout *layout, void *userData )
 	GameWindow *buttonOK = TheWindowManager->winGetWindowFromId( nullptr, buttonOKID );
 
 
-	TheShell->registerWithAnimateManager(buttonBack, WIN_ANIMATION_SLIDE_RIGHT, TRUE,0);
-	TheShell->registerWithAnimateManager(buttonOK, WIN_ANIMATION_SLIDE_LEFT, TRUE, 0);
+	TheShell->registerWithAnimateManager(buttonBack, WIN_ANIMATION_SLIDE_RIGHT, true,0);
+	TheShell->registerWithAnimateManager(buttonOK, WIN_ANIMATION_SLIDE_LEFT, true, 0);
 
 	SetDifficultyRadioButton();
 
@@ -195,9 +195,9 @@ void MapSelectMenuInit( WindowLayout *layout, void *userData )
 	GameWindow *radioButtonSystemMaps = TheWindowManager->winGetWindowFromId( parent, radioButtonSystemMapsID );
 	GameWindow *radioButtonUserMaps = TheWindowManager->winGetWindowFromId( parent, radioButtonUserMapsID );
 	if (usesSystemMapDir)
-		GadgetRadioSetSelection( radioButtonSystemMaps, FALSE );
+		GadgetRadioSetSelection( radioButtonSystemMaps, false );
 	else
-		GadgetRadioSetSelection( radioButtonUserMaps, FALSE );
+		GadgetRadioSetSelection( radioButtonUserMaps, false );
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -337,7 +337,7 @@ WindowMsgHandledType MapSelectMenuSystem( GameWindow *window, UnsignedInt msg,
 
 			// if we're givin the opportunity to take the keyboard focus we must say we want it
 			if( mData1 == TRUE )
-				*(Bool *)mData2 = TRUE;
+				*(Bool *)mData2 = true;
 
 			return MSG_HANDLED;
 
@@ -370,7 +370,7 @@ WindowMsgHandledType MapSelectMenuSystem( GameWindow *window, UnsignedInt msg,
 			{
 				if (TheMapCache)
 					TheMapCache->updateCache();
-				populateMapListbox( mapList, TRUE, !showSoloMaps );
+				populateMapListbox( mapList, true, !showSoloMaps );
 				OptionPreferences pref;
 				pref["UseSystemMapDir"] = "yes";
 				pref.write();
@@ -379,7 +379,7 @@ WindowMsgHandledType MapSelectMenuSystem( GameWindow *window, UnsignedInt msg,
 			{
 				if (TheMapCache)
 					TheMapCache->updateCache();
-				populateMapListbox( mapList, FALSE, !showSoloMaps );
+				populateMapListbox( mapList, false, !showSoloMaps );
 				OptionPreferences pref;
 				pref["UseSystemMapDir"] = "no";
 				pref.write();

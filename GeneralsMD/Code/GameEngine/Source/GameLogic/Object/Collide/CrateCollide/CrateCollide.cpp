@@ -47,12 +47,12 @@
 //-------------------------------------------------------------------------------------------------
 CrateCollideModuleData::CrateCollideModuleData()
 {
-	m_isForbidOwnerPlayer = FALSE;
+	m_isForbidOwnerPlayer = false;
 	m_executeAnimationDisplayTimeInSeconds = 0.0f;
 	m_executeAnimationZRisePerSecond = 0.0f;
-	m_executeAnimationFades = TRUE;
-	m_isBuildingPickup = FALSE;
-	m_isHumanOnlyPickup = FALSE;
+	m_executeAnimationFades = true;
+	m_isBuildingPickup = false;
+	m_isHumanOnlyPickup = false;
 	m_allowMultiPickup = (RETAIL_COMPATIBLE_CRC != 0 || PRESERVE_MULTI_CRATE_PICKUP != 0);
 	m_executeFX = nullptr;
 	m_pickupScience = SCIENCE_INVALID;
@@ -122,7 +122,7 @@ void CrateCollide::onCollide( Object *other, const Coord3D *, const Coord3D * )
 		}
 
 		// play animation in the world at this spot if there is one
-		if( TheAnim2DCollection && modData->m_executionAnimationTemplate.isEmpty() == FALSE && TheGameLogic->getDrawIconUI() )
+		if( TheAnim2DCollection && modData->m_executionAnimationTemplate.isEmpty() == false && TheGameLogic->getDrawIconUI() )
 		{
 			Anim2DTemplate *animTemplate = TheAnim2DCollection->findTemplate( modData->m_executionAnimationTemplate );
 
@@ -143,49 +143,49 @@ Bool CrateCollide::isValidToExecute( const Object *other ) const
 {
 	//The ground never picks up a crate
 	if( other == nullptr )
-		return FALSE;
+		return false;
 
 	//Nothing Neutral can pick up any type of crate
 	if( other->isNeutralControlled() )
-		return FALSE;
+		return false;
 
 	const CrateCollideModuleData* md = getCrateCollideModuleData();
 	Bool validBuildingAttempt = md->m_isBuildingPickup && other->isKindOf( KINDOF_STRUCTURE );
 
 	// Must be a "Unit" type thing.  Real Game Object, not just Object
 	if( other->getAIUpdateInterface() == nullptr  &&  !validBuildingAttempt )// Building exception flag for Drop Zone
-		return FALSE;
+		return false;
 
 	// must match our kindof flags (if any)
 	if ( !other->isKindOfMulti(md->m_kindof, md->m_kindofnot) )
-		return FALSE;
+		return false;
 
 	if( other->isEffectivelyDead() )
-		return FALSE;
+		return false;
 
 	// crates cannot be claimed while in the air, except by buildings
 	if( getObject()->isAboveTerrain() && !validBuildingAttempt )
-		return FALSE;
+		return false;
 
 	// TheSuperHackers @bugfix Stubbjax 09/02/2026 Prevent the crate from being collected multiple times in a single frame.
 #if !RETAIL_COMPATIBLE_CRC
 	if (getObject()->isDestroyed() && !md->m_allowMultiPickup)
-		return FALSE;
+		return false;
 #endif
 
 	if( md->m_isForbidOwnerPlayer  &&  (getObject()->getControllingPlayer() == other->getControllingPlayer()) )
-		return FALSE; // Design has decreed this to not be picked up by the dead guy's team.
+		return false; // Design has decreed this to not be picked up by the dead guy's team.
 
 	if( md->m_isHumanOnlyPickup  &&  other->getControllingPlayer() && (other->getControllingPlayer()->getPlayerType() != PLAYER_HUMAN) )
-		return FALSE; // Human only mission crate
+		return false; // Human only mission crate
 
 	if( (md->m_pickupScience != SCIENCE_INVALID)  &&  other->getControllingPlayer()  &&  !other->getControllingPlayer()->hasScience(md->m_pickupScience) )
-		return FALSE; // Science required to pick this up
+		return false; // Science required to pick this up
 
 	if( other->isKindOf( KINDOF_PARACHUTE ) )
-		return FALSE;
+		return false;
 
-	return TRUE;
+	return true;
 }
 
 

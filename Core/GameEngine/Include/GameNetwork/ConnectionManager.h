@@ -67,7 +67,7 @@ public:
 	void sendLocalCommandDirect(NetCommandMsg *msg, UnsignedByte relay);		///< Send command directly to the players specified, doesn't go through packet router.
 	void sendLocalGameMessage(GameMessage *msg, UnsignedInt frame);
 	void sendCommand(NetCommandMsg *msg);
-	Bool allCommandsReady(UnsignedInt frame, Bool justTesting = FALSE);
+	Bool allCommandsReady(UnsignedInt frame, Bool justTesting = false);
 	void handleAllCommandsReady();
 	NetCommandList *getFrameCommandList(UnsignedInt frame);
 //	void AddConnection(User *user, UnsignedInt slot);

@@ -248,12 +248,12 @@ static Bool parseBitFlag( const char *flagString, UnsignedInt *bits,
 		if( stricmp( *c, flagString ) == 0 )
 		{
 			*bits |= (1 << i);
-			return TRUE;
+			return true;
 		}
 
 	}
 
-	return FALSE;
+	return false;
 
 }
 
@@ -289,7 +289,7 @@ static void parseBitString( const char *inBuffer, UnsignedInt *bits, ConstCharPt
 static void readUntilSemicolon( File *fp, char *buffer, int maxBufLen )
 {
 	int i = 0;
-	Bool start = TRUE;
+	Bool start = true;
 
 	while( i < maxBufLen )
 	{
@@ -301,14 +301,14 @@ static void readUntilSemicolon( File *fp, char *buffer, int maxBufLen )
 		if( isspace( buffer[ i ] ) )
 		{
 
-			if( start == FALSE )
+			if( start == false )
 				buffer[ i++ ] = ' ';
 
 		}
 		else
 		{
 
-			start = FALSE;
+			start = false;
 
 			if( buffer[ i ] == ';' )
 			{
@@ -456,7 +456,7 @@ static Bool parseColor( Color *color, char *buffer )
 
 	*color = TheWindowManager->winMakeColor( red, green, blue, 255 );
 
-  return TRUE;
+  return true;
 
 }
 
@@ -483,7 +483,7 @@ static Bool parseDefaultColor( Color *color, File *inFile, char *buffer )
   else
     parseColor( color, buffer );
 
-  return TRUE;
+  return true;
 
 }
 
@@ -506,7 +506,7 @@ static Bool parseDefaultFont( GameFont *font, File *inFile, char *buffer )
 //	if( *font == nullptr )
 //		return FALSE;
 
-	return TRUE;
+	return true;
 
 }
 
@@ -521,7 +521,7 @@ static Bool parseTooltip( const char *token, WinInstanceData *instData,
 	/// @todo need to parse the tooltip in multibyte here
 
 	instData->setTooltipText( tooltip );
-	return TRUE;
+	return true;
 
 }
 
@@ -599,7 +599,7 @@ static Bool parseScreenRect( const char *token, char *buffer,
 	*width = screenRegion.hi.x - screenRegion.lo.x;
 	*height = screenRegion.hi.y - screenRegion.lo.y;
 
-	return TRUE;
+	return true;
 
 }
 
@@ -617,7 +617,7 @@ static Bool parseImageOffset( const char *token, WinInstanceData *instData,
 	c = strtok( nullptr, " \t\n\r" );
 	instData->m_imageOffset.y = atoi( c );
 
-  return TRUE;
+  return true;
 
 }
 
@@ -661,7 +661,7 @@ static Bool parseFont( const char *token, WinInstanceData *instData,
 			instData->m_font = font;
 	}
 
-	return TRUE;
+	return true;
 
 }
 
@@ -688,7 +688,7 @@ static Bool parseName( const char *token, WinInstanceData *instData,
 	if( TheNameKeyGenerator )
 		instData->m_id = (Int)TheNameKeyGenerator->nameToKey( instData->m_decoratedNameString );
 
-	return TRUE;
+	return true;
 
 }
 
@@ -702,7 +702,7 @@ static Bool parseStatus( const char *token, WinInstanceData *instData,
   instData->m_status = 0;
   parseBitString( buffer, &instData->m_status, WindowStatusNames );
 
-  return TRUE;
+  return true;
 
 }
 
@@ -716,7 +716,7 @@ static Bool parseStyle( const char *token, WinInstanceData *instData,
   instData->m_style = 0;
   parseBitString( buffer, &instData->m_style, WindowStyleNames );
 
-  return TRUE;
+  return true;
 
 }
 
@@ -743,7 +743,7 @@ static Bool parseSystemCallback( const char *token, WinInstanceData *instData,
 	NameKeyType key = TheNameKeyGenerator->nameToKey( theSystemString );
 	systemFunc = TheFunctionLexicon->gameWinSystemFunc( key );
 
-	return TRUE;
+	return true;
 
 }
 
@@ -770,7 +770,7 @@ static Bool parseInputCallback( const char *token, WinInstanceData *instData,
 	NameKeyType key = TheNameKeyGenerator->nameToKey( theInputString );
 	inputFunc = TheFunctionLexicon->gameWinInputFunc( key );
 
-	return TRUE;
+	return true;
 
 }
 
@@ -797,7 +797,7 @@ static Bool parseTooltipCallback( const char *token, WinInstanceData *instData,
 	NameKeyType key = TheNameKeyGenerator->nameToKey( theTooltipString );
 	tooltipFunc = TheFunctionLexicon->gameWinTooltipFunc( key );
 
-	return TRUE;
+	return true;
 
 }
 
@@ -824,7 +824,7 @@ static Bool parseDrawCallback( const char *token, WinInstanceData *instData,
 	NameKeyType key = TheNameKeyGenerator->nameToKey( theDrawString );
 	drawFunc = TheFunctionLexicon->gameWinDrawFunc( key );
 
-	return TRUE;
+	return true;
 
 }
 
@@ -850,7 +850,7 @@ static Bool parseHeaderTemplate( const char *token, WinInstanceData *instData,
 
 	instData->m_headerTemplateName = c;
 
-	return TRUE;
+	return true;
 
 }
 
@@ -884,7 +884,7 @@ static Bool parseListboxData( const char *token, WinInstanceData *instData,
 	}
 	else
 	{
-		listData->scrollIfAtEnd = FALSE;
+		listData->scrollIfAtEnd = false;
 	}
 
 	// "AUTOPURGE"
@@ -926,7 +926,7 @@ static Bool parseListboxData( const char *token, WinInstanceData *instData,
 
 
 	// "
-	return TRUE;
+	return true;
 
 }
 
@@ -961,7 +961,7 @@ static Bool parseComboBoxData( const char *token, WinInstanceData *instData,
   scanBool( c, comboData->lettersAndNumbersOnly );
 
 
-  return TRUE;
+  return true;
 }
 
 // parseSliderData ============================================================
@@ -984,7 +984,7 @@ static Bool parseSliderData( const char *token, WinInstanceData *instData,
 	c = strtok( nullptr, seps );  // value
 	scanInt( c, sliderData->maxVal );
 
-	return TRUE;
+	return true;
 
 }
 
@@ -1003,7 +1003,7 @@ static Bool parseRadioButtonData( const char *token, WinInstanceData *instData,
 	c = strtok( nullptr, seps );  // value
 	scanInt( c, radioData->group );
 
-	return TRUE;
+	return true;
 
 }
 
@@ -1023,21 +1023,21 @@ static Bool parseTooltipText( const char *token, WinInstanceData *instData,
 		ptr++;
 	ptr++;  // skip the "
 	if(strlen( ptr ) == 1 )
-		return TRUE;
+		return true;
 	c = strtok( ptr, stringSeps );  // value
 	if( strlen( c ) >= MAX_TEXT_LABEL )
 	{
 
 		DEBUG_LOG(( "TextTooltip label '%s' is too long, max is '%d'", c, MAX_TEXT_LABEL ));
 		assert( 0 );
-		return FALSE;
+		return false;
 
 	}
 	instData->m_tooltipString.set(c);
 	instData->setTooltipText(TheGameText->fetch(c));
 
 
-  return TRUE;
+  return true;
 
 }
 
@@ -1055,7 +1055,7 @@ static Bool parseTooltipDelay( const char *token, WinInstanceData *instData,
 	c = strtok( buffer, seps );  // value
 	scanInt( c, instData->m_tooltipDelay );
 
-	return TRUE;
+	return true;
 
 }
 
@@ -1080,13 +1080,13 @@ static Bool parseText( const char *token, WinInstanceData *instData,
 
 		DEBUG_LOG(( "Text label '%s' is too long, max is '%d'", c, MAX_TEXT_LABEL ));
 		assert( 0 );
-		return FALSE;
+		return false;
 
 	}
 	instData->m_textLabelString = c;
 
 
-  return TRUE;
+  return true;
 
 }
 
@@ -1102,7 +1102,7 @@ static Bool parseTextColor( const char *token, WinInstanceData *instData,
 	UnsignedInt r, g, b, a;
 	Int i, states = 3;
 	TextDrawData *textData;
-	Bool first = TRUE;
+	Bool first = true;
 
 
 	for( i = 0; i < states; i++ )
@@ -1119,16 +1119,16 @@ static Bool parseTextColor( const char *token, WinInstanceData *instData,
 
 			DEBUG_LOG(( "Undefined state for text color" ));
 			assert( 0 );
-			return FALSE;
+			return false;
 
 		}
 
 		// color
-		if( first == TRUE )
+		if( first == true )
 			c = strtok( buffer, seps );  // label
 		else
 			c = strtok( nullptr, seps );  // label
-		first = FALSE;
+		first = false;
 		c = strtok( nullptr, seps );  // value
 		scanUnsignedInt( c, r );
 		c = strtok( nullptr, seps );  // value
@@ -1153,7 +1153,7 @@ static Bool parseTextColor( const char *token, WinInstanceData *instData,
 
 	}
 
-	return TRUE;
+	return true;
 
 }
 
@@ -1175,11 +1175,11 @@ static Bool parseStaticTextData( const char *token, WinInstanceData *instData,
 	// @todo: add these  to GUIEdit options and output
 	// These are initialized here because any TextData constructor would never get called.
 	// The behavior with these defaults is the same as it was before these members were added.
-	textData->centeredVertically = TRUE;
+	textData->centeredVertically = true;
 	textData->leftMargin = 7;
 	textData->topMargin = 7;
 
-	return TRUE;
+	return true;
 
 }
 
@@ -1218,7 +1218,7 @@ static Bool parseTextEntryData( const char *token, WinInstanceData *instData,
 	c = strtok( nullptr, seps );  // value
 	scanBool( c, entryData->aSCIIOnly );
 
-	return TRUE;
+	return true;
 
 }
 
@@ -1274,7 +1274,7 @@ static Bool parseTabControlData( const char *token, WinInstanceData *instData,
 		scanBool( c, tabControlData->subPaneDisabled[paneIndex] );
 	}
 
-	return TRUE;
+	return true;
 }
 
 // parseDrawData ==============================================================
@@ -1286,7 +1286,7 @@ static Bool parseDrawData( const char *token, WinInstanceData *instData,
 	Int i;
 	UnsignedInt r, g, b, a;
 	WinDrawData *drawData;
-	Bool first = TRUE;
+	Bool first = true;
 	char *c;
 	const char *seps = " :,\n\r\t";
 
@@ -1347,16 +1347,16 @@ static Bool parseDrawData( const char *token, WinInstanceData *instData,
 
 			DEBUG_LOG(( "ParseDrawData, undefined token '%s'", token ));
 			assert( 0 );
-			return FALSE;
+			return false;
 
 		}
 
 		// IMAGE: X
-		if( first == TRUE )
+		if( first == true )
 			c = strtok( buffer, seps );  // label
 		else
 			c = strtok( nullptr, seps );  // label
-		first = FALSE;
+		first = false;
 
 		c = strtok( nullptr, seps );  // value
 		if( strcmp( c, "NoImage" ) != 0 )
@@ -1389,7 +1389,7 @@ static Bool parseDrawData( const char *token, WinInstanceData *instData,
 
 	}
 
-	return TRUE;
+	return true;
 
 }
 
@@ -1553,11 +1553,11 @@ static Bool parseData( void **data, char *type, char *buffer )
 		{
 			eData.secretText = atoi(c);
 
-			if( eData.secretText != FALSE )
-				eData.secretText = TRUE;
+			if( eData.secretText != false )
+				eData.secretText = true;
 		}
 		else
-			eData.secretText = FALSE;
+			eData.secretText = false;
 
 		c = strtok( nullptr, " \t\n\r" );
 		if (c)
@@ -1568,9 +1568,9 @@ static Bool parseData( void **data, char *type, char *buffer )
 		}
 		else
 		{
-			eData.numericalOnly = FALSE;
-			eData.alphaNumericalOnly = FALSE;
-			eData.aSCIIOnly = FALSE;
+			eData.numericalOnly = false;
+			eData.alphaNumericalOnly = false;
+			eData.aSCIIOnly = false;
 		}
     *data = &eData;
 
@@ -1581,8 +1581,8 @@ static Bool parseData( void **data, char *type, char *buffer )
 	  c = strtok( buffer, " \t\n\r" );
     tData.centered = atoi(c);
 
-		if( tData.centered != FALSE )
-			tData.centered = TRUE;
+		if( tData.centered != false )
+			tData.centered = true;
 
 	  c = strtok( nullptr, " \t\n\r" );
 
@@ -1611,7 +1611,7 @@ static Bool parseData( void **data, char *type, char *buffer )
 	else
     *data = nullptr;
 
-  return TRUE;
+  return true;
 
 }
 
@@ -1669,7 +1669,7 @@ static GameWindow *createGadget( char *type,
     window = TheWindowManager->gogoGadgetPushButton( parent, status, x, y,
 																										 width, height,
 																										 instData,
-																										 instData->m_font, FALSE );
+																										 instData->m_font, false );
 
   }
 	else if( strcmp( type, "RADIOBUTTON" ) == 0 )
@@ -1695,7 +1695,7 @@ static GameWindow *createGadget( char *type,
     window = TheWindowManager->gogoGadgetRadioButton( parent, status, x, y,
 																											width, height,
 																											instData, rData,
-																											instData->m_font, FALSE );
+																											instData->m_font, false );
 
   }
 	else if( strcmp( type, "CHECKBOX" ) == 0 )
@@ -1705,7 +1705,7 @@ static GameWindow *createGadget( char *type,
     window = TheWindowManager->gogoGadgetCheckbox( parent, status, x, y,
 																									 width, height,
 																									 instData,
-																									 instData->m_font, FALSE );
+																									 instData->m_font, false );
 
   }
 	else if( strcmp( type, "TABCONTROL" ) == 0 )
@@ -1715,7 +1715,7 @@ static GameWindow *createGadget( char *type,
     window = TheWindowManager->gogoGadgetTabControl( parent, status, x, y,
 																										width, height,
 																										instData, tcData,
-																										instData->m_font, FALSE );
+																										instData->m_font, false );
 	}
 	else if( strcmp( type, "VERTSLIDER" ) == 0 )
 	{
@@ -1725,7 +1725,7 @@ static GameWindow *createGadget( char *type,
     window = TheWindowManager->gogoGadgetSlider( parent, status, x, y,
 																								 width, height,
 																								 instData, sData,
-																								 instData->m_font, FALSE );
+																								 instData->m_font, false );
 
 		//
 		// we know we've read in the slider thumb data in the definition file
@@ -1757,7 +1757,7 @@ static GameWindow *createGadget( char *type,
     window = TheWindowManager->gogoGadgetSlider( parent, status, x, y,
 																								 width, height,
 																								 instData, sData,
-																								 instData->m_font, FALSE );
+																								 instData->m_font, false );
 
 		//
 		// we know we've read in the slider thumb data in the definition file
@@ -1790,7 +1790,7 @@ static GameWindow *createGadget( char *type,
     window = TheWindowManager->gogoGadgetListBox( parent, status, x, y,
 																									width, height,
 																									instData, lData,
-																									instData->m_font, FALSE );
+																									instData->m_font, false );
 
 		//
 		// we know that in the file we have read the draw data for the listbox
@@ -1884,7 +1884,7 @@ static GameWindow *createGadget( char *type,
 		//initialize listbox data
 		cData->listboxData->listLength = 10;
 		cData->listboxData->autoScroll = 0;
-		cData->listboxData->scrollIfAtEnd = FALSE;
+		cData->listboxData->scrollIfAtEnd = false;
 		cData->listboxData->autoPurge = 0;
 		cData->listboxData->scrollBar = 1;
 		cData->listboxData->multiSelect = 0;
@@ -1897,7 +1897,7 @@ static GameWindow *createGadget( char *type,
     window = TheWindowManager->gogoGadgetComboBox( parent, status, x, y,
 																									width, height,
 																									instData, cData,
-																									instData->m_font, FALSE );
+																									instData->m_font, false );
 
 		GameWindow *dropDownButton = GadgetComboBoxGetDropDownButton( window );
 		if( dropDownButton )
@@ -2019,7 +2019,7 @@ static GameWindow *createGadget( char *type,
     window = TheWindowManager->gogoGadgetTextEntry( parent, status, x, y,
 																										width, height,
 																										instData, eData,
-																										instData->m_font, FALSE );
+																										instData->m_font, false );
 
   }
 	else if( strcmp( type, "STATICTEXT" ) == 0 )
@@ -2030,7 +2030,7 @@ static GameWindow *createGadget( char *type,
     window = TheWindowManager->gogoGadgetStaticText( parent, status, x, y,
 																										 width, height,
 																										 instData, tData,
-																										 instData->m_font, FALSE );
+																										 instData->m_font, false );
 
 
   }
@@ -2041,7 +2041,7 @@ static GameWindow *createGadget( char *type,
     window = TheWindowManager->gogoGadgetProgressBar( parent, status, x, y,
 																											width, height,
 																											instData,
-																											instData->m_font, FALSE );
+																											instData->m_font, false );
 
   }
 
@@ -2196,10 +2196,10 @@ static Bool parseChildWindows( GameWindow *window,
 		// Push the current window onto the stack so we know it's the parent
   pushWindow( window );
 
-	while( TRUE )
+	while( true )
 	{
 
-		if (inFile->scanString(asciibuf) == FALSE) {
+		if (inFile->scanString(asciibuf) == false) {
 			break;
 		}
 
@@ -2214,45 +2214,45 @@ static Bool parseChildWindows( GameWindow *window,
 		if (asciibuf.compare("ENABLEDCOLOR") == 0)
 		{
 
-			if( parseDefaultColor( &defEnabledColor, inFile, buffer ) == FALSE )
+			if( parseDefaultColor( &defEnabledColor, inFile, buffer ) == false )
 			{
-				return FALSE;
+				return false;
 			}
 
 		}
 		else if (asciibuf.compare("DISABLEDCOLOR") == 0)
 		{
 
-			if( parseDefaultColor( &defDisabledColor, inFile, buffer ) == FALSE )
+			if( parseDefaultColor( &defDisabledColor, inFile, buffer ) == false )
 			{
-				return FALSE;
+				return false;
 			}
 
 		}
 		else if (asciibuf.compare("HILITECOLOR") == 0)
 		{
 
-			if( parseDefaultColor( &defHiliteColor, inFile, buffer ) == FALSE )
+			if( parseDefaultColor( &defHiliteColor, inFile, buffer ) == false )
 			{
-				return FALSE;
+				return false;
 			}
 
 		}
 		else if (asciibuf.compare("SELECTEDCOLOR") == 0)
 		{
 
-			if( parseDefaultColor( &defSelectedColor, inFile, buffer ) == FALSE )
+			if( parseDefaultColor( &defSelectedColor, inFile, buffer ) == false )
 			{
-				return FALSE;
+				return false;
 			}
 
 		}
 		else if (asciibuf.compare("TEXTCOLOR") == 0)
 		{
 
-			if( parseDefaultColor( &defTextColor, inFile, buffer ) == FALSE )
+			if( parseDefaultColor( &defTextColor, inFile, buffer ) == false )
 			{
-				return FALSE;
+				return false;
 			}
 
 		}
@@ -2262,7 +2262,7 @@ static Bool parseChildWindows( GameWindow *window,
       // Parse window descriptions until the last END is read
 			if( parseWindow( inFile, buffer ) == nullptr )
 			{
-				return FALSE;
+				return false;
 			}
 
 		}
@@ -2276,14 +2276,14 @@ static Bool parseChildWindows( GameWindow *window,
 	{
 
     DEBUG_LOG(( "parseChildWindows: unmatched window on stack.  Corrupt stack or bad source" ));
-    return FALSE;
+    return false;
 
   }
 
 	if( BitIsSet( window->winGetStyle(), GWS_TAB_CONTROL ) )
 		GadgetTabControlFixupSubPaneList( window );//all children created, so re-fill SubPane array with children
 
-  return TRUE;
+  return true;
 
 }
 
@@ -2419,11 +2419,11 @@ static GameWindow *parseWindow( File *inFile, char *buffer )
 	readUntilSemicolon( inFile, buffer, WIN_BUFFER_LENGTH );
 	c = strtok( buffer, seps );
 	assert( strcmp( c, "SCREENRECT" ) == 0 );
-	if( parseScreenRect( c, buffer, &x, &y, &width, &height ) == FALSE )
+	if( parseScreenRect( c, buffer, &x, &y, &width, &height ) == false )
 		goto cleanupAndExit;
 
 	// parse all the field definitions
-	while( TRUE )
+	while( true )
 	{
 
 		// get token
@@ -2443,7 +2443,7 @@ static GameWindow *parseWindow( File *inFile, char *buffer )
 
 				readUntilSemicolon( inFile, buffer, WIN_BUFFER_LENGTH );
 
-				if (parse->parse( token, &instData, buffer, data ) == FALSE )
+				if (parse->parse( token, &instData, buffer, data ) == false )
 				{
 					DEBUG_LOG(( "parseGameObject: Error parsing %s", parse->name ));
 					goto cleanupAndExit;
@@ -2466,7 +2466,7 @@ static GameWindow *parseWindow( File *inFile, char *buffer )
 
 				readUntilSemicolon( inFile, buffer, WIN_BUFFER_LENGTH );
 
-				if( parseData( &data, type, buffer ) == FALSE )
+				if( parseData( &data, type, buffer ) == false )
 				{
 					DEBUG_LOG(( "parseGameWindow: Error parsing %s", parse->name ));
 					goto cleanupAndExit;
@@ -2501,7 +2501,7 @@ static GameWindow *parseWindow( File *inFile, char *buffer )
 					goto cleanupAndExit;
 
 				// Parses the CHILD's window info.
-				if( parseChildWindows( window, inFile, buffer ) == FALSE )
+				if( parseChildWindows( window, inFile, buffer ) == false )
 				{
 
 					TheWindowManager->winDestroy( window );
@@ -2557,7 +2557,7 @@ Bool parseInit( const char *token, char *buffer, UnsignedInt version, WindowLayo
 	info->initNameString = c;
 	info->init = TheFunctionLexicon->winLayoutInitFunc( TheNameKeyGenerator->nameToKey( info->initNameString ) );
 
-	return TRUE;  // success
+	return true;  // success
 
 }
 
@@ -2576,7 +2576,7 @@ Bool parseUpdate( const char *token, char *buffer, UnsignedInt version, WindowLa
 	info->updateNameString = c;
 	info->update = TheFunctionLexicon->winLayoutUpdateFunc( TheNameKeyGenerator->nameToKey( info->updateNameString ) );
 
-	return TRUE;  // success
+	return true;  // success
 
 }
 
@@ -2595,7 +2595,7 @@ Bool parseShutdown( const char *token, char *buffer, UnsignedInt version, Window
 	info->shutdownNameString = c;
 	info->shutdown = TheFunctionLexicon->winLayoutShutdownFunc( TheNameKeyGenerator->nameToKey( info->shutdownNameString ) );
 
-	return TRUE;  // success
+	return true;  // success
 
 }
 
@@ -2618,16 +2618,16 @@ Bool parseLayoutBlock( File *inFile, char *buffer, UnsignedInt version, WindowLa
 	char token[ 256 ];
 
 	AsciiString asciitoken;
-	if (inFile->scanString(asciitoken) == FALSE) {
-		return FALSE;
+	if (inFile->scanString(asciitoken) == false) {
+		return false;
 	}
 
 	// better be the layout block
 	if (asciitoken.compare("STARTLAYOUTBLOCK") != 0) {
-		return FALSE;
+		return false;
 	}
 
-	while( TRUE )
+	while( true )
 	{
 
 		// get next token
@@ -2655,8 +2655,8 @@ Bool parseLayoutBlock( File *inFile, char *buffer, UnsignedInt version, WindowLa
 				strlcpy(token, asciitoken.str(), ARRAY_SIZE(token));
 
 				// parse it
-				if( parse->parse( token, c, version, info ) == FALSE )
-					return FALSE;
+				if( parse->parse( token, c, version, info ) == false )
+					return false;
 
 				break;  // exit for
 
@@ -2666,7 +2666,7 @@ Bool parseLayoutBlock( File *inFile, char *buffer, UnsignedInt version, WindowLa
 
 	}
 
-	return TRUE;
+	return true;
 
 }
 
@@ -2686,7 +2686,7 @@ WindowLayout *GameWindowManager::winCreateLayout( AsciiString filename )
 	layout = newInstance(WindowLayout);
 
 	// load windows into layout
-	if( layout->load( filename ) == FALSE )
+	if( layout->load( filename ) == false )
 	{
 
 		deleteInstance(layout);
@@ -2784,7 +2784,7 @@ GameWindow *GameWindowManager::winCreateFromScript( AsciiString filenameString,
 	if( version >= 2 )
 	{
 
-		if( parseLayoutBlock( inFile, buffer, version, &scriptInfo ) == FALSE )
+		if( parseLayoutBlock( inFile, buffer, version, &scriptInfo ) == false )
 		{
 
 			DEBUG_LOG(( "WinCreateFromScript: Error parsing layout block" ));
@@ -2805,10 +2805,10 @@ GameWindow *GameWindowManager::winCreateFromScript( AsciiString filenameString,
 
 	}
 
-	while( TRUE )
+	while( true )
 	{
 
-		if (inFile->scanString(asciibuf) == FALSE) {
+		if (inFile->scanString(asciibuf) == false) {
 			break;
 		}
 
@@ -2819,7 +2819,7 @@ GameWindow *GameWindowManager::winCreateFromScript( AsciiString filenameString,
 		if (asciibuf.compare("ENABLEDCOLOR") == 0)
 		{
 
-			if( parseDefaultColor( &defEnabledColor, inFile, buffer ) == FALSE )
+			if( parseDefaultColor( &defEnabledColor, inFile, buffer ) == false )
 			{
 				inFile->close();
 				inFile = nullptr;
@@ -2830,7 +2830,7 @@ GameWindow *GameWindowManager::winCreateFromScript( AsciiString filenameString,
 		else if (asciibuf.compare("DISABLEDCOLOR") == 0)
 		{
 
-			if( parseDefaultColor( &defDisabledColor, inFile, buffer ) == FALSE )
+			if( parseDefaultColor( &defDisabledColor, inFile, buffer ) == false )
 			{
 				inFile->close();
 				inFile = nullptr;
@@ -2841,7 +2841,7 @@ GameWindow *GameWindowManager::winCreateFromScript( AsciiString filenameString,
 		else if (asciibuf.compare("HILITECOLOR") == 0)
 		{
 
-			if( parseDefaultColor( &defHiliteColor, inFile, buffer ) == FALSE )
+			if( parseDefaultColor( &defHiliteColor, inFile, buffer ) == false )
 			{
 				inFile->close();
 				inFile = nullptr;
@@ -2852,7 +2852,7 @@ GameWindow *GameWindowManager::winCreateFromScript( AsciiString filenameString,
 		else if (asciibuf.compare("SELECTEDCOLOR") == 0)
 		{
 
-			if( parseDefaultColor( &defSelectedColor, inFile, buffer ) == FALSE )
+			if( parseDefaultColor( &defSelectedColor, inFile, buffer ) == false )
 			{
 				inFile->close();
 				inFile = nullptr;
@@ -2863,7 +2863,7 @@ GameWindow *GameWindowManager::winCreateFromScript( AsciiString filenameString,
 		else if (asciibuf.compare("TEXTCOLOR") == 0)
 		{
 
-			if( parseDefaultColor( &defTextColor, inFile, buffer ) == FALSE )
+			if( parseDefaultColor( &defTextColor, inFile, buffer ) == false )
 			{
 				inFile->close();
 				inFile = nullptr;
@@ -2874,7 +2874,7 @@ GameWindow *GameWindowManager::winCreateFromScript( AsciiString filenameString,
 		else if (asciibuf.compare("BACKGROUNDCOLOR") == 0)
 		{
 
-			if( parseDefaultColor( &defBackgroundColor, inFile, buffer ) == FALSE )
+			if( parseDefaultColor( &defBackgroundColor, inFile, buffer ) == false )
 			{
 				inFile->close();
 				inFile = nullptr;
@@ -2885,7 +2885,7 @@ GameWindow *GameWindowManager::winCreateFromScript( AsciiString filenameString,
 		else if (asciibuf.compare("FONT") == 0)
 		{
 
-			if( parseDefaultFont( defFont, inFile, buffer ) == FALSE )
+			if( parseDefaultFont( defFont, inFile, buffer ) == false )
 			{
 				inFile->close();
 				inFile = nullptr;

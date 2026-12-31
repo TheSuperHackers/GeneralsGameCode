@@ -116,8 +116,8 @@ DeliverPayloadAIUpdate::DeliverPayloadAIUpdate( Thing *thing, const ModuleData* 
 	m_visibleItemsDelivered = 0;
 	m_deliveryDecal.clear();
 	m_previousDistanceSqr = 0;
-	m_freeToExit = FALSE;
-	m_acceptingCommands = TRUE;
+	m_freeToExit = false;
+	m_acceptingCommands = true;
 	m_diveState = DIVESTATE_PREDIVE;
 }
 
@@ -377,9 +377,9 @@ Bool DeliverPayloadAIUpdate::isCloseEnoughToTarget()
 
 
 	if ( allowedDistanceSqr > currentDistanceSqr )
-		return TRUE;
+		return true;
 
-	return FALSE;
+	return false;
 
 }
 
@@ -566,7 +566,7 @@ void DeliverPayloadStateMachine::loadPostProcess()
 	DeliverPayloadAIUpdate *ai = (DeliverPayloadAIUpdate*)owner->getAIUpdateInterface();
 	if( !ai )
 	{
-		return TRUE;
+		return true;
 	}
 	return ai->isOffMap();
 }

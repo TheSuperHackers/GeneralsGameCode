@@ -642,7 +642,7 @@ void Xfer::xferScienceVec( ScienceVec *scienceVec )
 	else if( getXferMode() == XFER_LOAD )
 	{
 		// vector should be empty at this point
-		if( scienceVec->empty() == FALSE )
+		if( scienceVec->empty() == false )
 		{
 			// Not worth an assert, since things can give you Sciences on creation.  Just handle it and load.
 			scienceVec->clear();

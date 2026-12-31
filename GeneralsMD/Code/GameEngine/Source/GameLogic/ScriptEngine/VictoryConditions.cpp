@@ -242,7 +242,7 @@ void VictoryConditions::update()
 				//MessageBoxOk(TheGameText->fetch("GUI:Defeat"), TheGameText->fetch("GUI:LocalDefeat"), nullptr);
 			}
 			m_localPlayerDefeated = true;	// don't check again
-			TheRadar->forceOn(localPlayer->getPlayerIndex(), TRUE);
+			TheRadar->forceOn(localPlayer->getPlayerIndex(), true);
 			SetInGameChatType( INGAME_CHAT_EVERYONE ); // can't chat to allies after death.  Only to other observers.
 		}
 	}
@@ -410,7 +410,7 @@ Bool VictoryConditions::isLocalAlliedDefeat()
 Bool VictoryConditions::isLocalDefeat()
 {
 	if (m_isObserver)
-		return FALSE;
+		return false;
 
 	return (m_localPlayerDefeated);
 }

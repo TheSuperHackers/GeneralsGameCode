@@ -132,7 +132,7 @@ WindowMsgHandledType GadgetPushButtonInput( GameWindow *window,
 			// if this is not a check-like button, clear any selected state when the
 			// move leaves the window area
 			//
-			if( BitIsSet( window->winGetStatus(), WIN_STATUS_CHECK_LIKE ) == FALSE )
+			if( BitIsSet( window->winGetStatus(), WIN_STATUS_CHECK_LIKE ) == false )
 				if( BitIsSet( instData->getState(), WIN_STATE_SELECTED ) )
 					BitClear( instData->m_state, WIN_STATE_SELECTED );
 			//TheWindowManager->winSetFocus( nullptr );
@@ -210,7 +210,7 @@ WindowMsgHandledType GadgetPushButtonInput( GameWindow *window,
 			// on the down press
 			//
 			if( BitIsSet( instData->getState(), WIN_STATE_SELECTED ) &&
-					BitIsSet( window->winGetStatus(), WIN_STATUS_CHECK_LIKE ) == FALSE )
+					BitIsSet( window->winGetStatus(), WIN_STATUS_CHECK_LIKE ) == false )
 			{
 
 				if (!buttonTriggersOnMouseDown(window)) {
@@ -299,7 +299,7 @@ WindowMsgHandledType GadgetPushButtonInput( GameWindow *window,
 				// on the down press
 				//
 				if( BitIsSet( instData->getState(), WIN_STATE_SELECTED ) &&
-						BitIsSet( window->winGetStatus(), WIN_STATUS_CHECK_LIKE ) == FALSE )
+						BitIsSet( window->winGetStatus(), WIN_STATUS_CHECK_LIKE ) == false )
 				{
 
 					TheWindowManager->winSendSystemMsg( instData->getOwner(), GBM_SELECTED_RIGHT,
@@ -345,7 +345,7 @@ WindowMsgHandledType GadgetPushButtonInput( GameWindow *window,
 						// on the down press
 						//
 						if( BitIsSet( instData->getState(), WIN_STATE_SELECTED ) &&
-								BitIsSet( window->winGetStatus(), WIN_STATUS_CHECK_LIKE ) == FALSE )
+								BitIsSet( window->winGetStatus(), WIN_STATUS_CHECK_LIKE ) == false )
 						{
 
 							TheWindowManager->winSendSystemMsg( instData->getOwner(), GBM_SELECTED,
@@ -478,9 +478,9 @@ WindowMsgHandledType GadgetPushButtonSystem( GameWindow *window, UnsignedInt msg
 																					(WindowMsgData)mData1,
 																					window->winGetWindowId() );
 			if( mData1 == FALSE )
-				*(Bool*)mData2 = FALSE;
+				*(Bool*)mData2 = false;
 			else
-				*(Bool*)mData2 = TRUE;
+				*(Bool*)mData2 = true;
 			break;
 
 		default:
@@ -509,7 +509,7 @@ void GadgetCheckLikeButtonSetVisualCheck( GameWindow *g, Bool checked )
 		return;
 
 	// sanity, must be a check like button
-	if( BitIsSet( g->winGetStatus(), WIN_STATUS_CHECK_LIKE ) == FALSE )
+	if( BitIsSet( g->winGetStatus(), WIN_STATUS_CHECK_LIKE ) == false )
 	{
 
 		DEBUG_CRASH(( "GadgetCheckLikeButtonSetVisualCheck: Window is not 'CHECK-LIKE'" ));
@@ -521,7 +521,7 @@ void GadgetCheckLikeButtonSetVisualCheck( GameWindow *g, Bool checked )
 	if( instData )
 	{
 
-		if( checked == TRUE )
+		if( checked == true )
 			BitSet( instData->m_state, WIN_STATE_SELECTED );
 		else
 			BitClear( instData->m_state, WIN_STATE_SELECTED );
@@ -537,12 +537,12 @@ Bool GadgetCheckLikeButtonIsChecked( GameWindow *g )
 
 	// sanity
 	if( g == nullptr )
-		return FALSE;
+		return false;
 
 	// get instance data
 	WinInstanceData *instData = g->winGetInstanceData();
 	if( instData == nullptr )
-		return FALSE;
+		return false;
 
 	// we just hold this "check like dual state thingy" using the selected state
 	return BitIsSet( instData->m_state, WIN_STATE_SELECTED );
@@ -601,7 +601,7 @@ PushButtonData * getNewPushButtonData()
 		return nullptr;
 
 	p->userData = nullptr;
-	p->drawBorder = FALSE;
+	p->drawBorder = false;
 	p->drawClock = NO_CLOCK;
 	p->overlayImage = nullptr;
 	return p;
@@ -624,7 +624,7 @@ static PushButtonData *getOrCreatePushButtonData( GameWindow *g )
 // GadgetButtonSetBorder ======================================================
 /** Set to draw the special borders in the game */
 //=============================================================================
-void GadgetButtonSetBorder( GameWindow *g, Color color, Bool drawBorder = TRUE )
+void GadgetButtonSetBorder( GameWindow *g, Color color, Bool drawBorder = true )
 {
 	if( g == nullptr )
 		return;

@@ -130,13 +130,13 @@ static GameWindow *gogoExMessageBox(Int x, Int y, Int width, Int height, Unsigne
 	if( (buttonFlags & MSG_BOX_OK) == MSG_BOX_OK)
 	{
 		buttonOk->winSetPosition(buttonX[0], buttonY[0]);
-		buttonOk->winHide(FALSE);
+		buttonOk->winHide(false);
 	}
 	else if( (buttonFlags & MSG_BOX_YES) == MSG_BOX_YES)
 	{
 		//Position the Yes if we have one
 		buttonYes->winSetPosition(buttonX[0], buttonY[0]);
-		buttonYes->winHide(FALSE);
+		buttonYes->winHide(false);
 	}
 
 	if((buttonFlags & (MSG_BOX_NO | MSG_BOX_CANCEL)) == (MSG_BOX_NO | MSG_BOX_CANCEL) )
@@ -144,20 +144,20 @@ static GameWindow *gogoExMessageBox(Int x, Int y, Int width, Int height, Unsigne
 		//If we have both the No and Cancel button, then the no should go in the middle position
 		buttonNo->winSetPosition(buttonX[1], buttonY[1]);
 		buttonCancel->winSetPosition(buttonX[2], buttonY[2]);
-		buttonNo->winHide(FALSE);
-		buttonCancel->winHide(FALSE);
+		buttonNo->winHide(false);
+		buttonCancel->winHide(false);
 	}
 	else if( (buttonFlags & MSG_BOX_NO) == MSG_BOX_NO)
 	{
 		//if we just have the no button, then position it in the right most spot
 		buttonNo->winSetPosition(buttonX[2], buttonY[2]);
-		buttonNo->winHide(FALSE);
+		buttonNo->winHide(false);
 	}
 	else if( (buttonFlags & MSG_BOX_CANCEL) == MSG_BOX_CANCEL)
 	{
 		//else if we just have the Cancel button, well, it should always go in the right spot
 		buttonCancel->winSetPosition(buttonX[2], buttonY[2]);
-		buttonCancel->winHide(FALSE);
+		buttonCancel->winHide(false);
 	}
 
 	// Fill the text into the text boxes
@@ -182,7 +182,7 @@ static GameWindow *gogoExMessageBox(Int x, Int y, Int width, Int height, Unsigne
 	parent->winSetSystemFunc(ExtendedMessageBoxSystem);
 
 	//make sure the dialog is showing and bring it to the top
-	parent->winHide(FALSE);
+	parent->winHide(false);
 	parent->winBringToTop();
 
 	return parent;
@@ -250,7 +250,7 @@ WindowMsgHandledType ExtendedMessageBoxSystem( GameWindow *window, UnsignedInt m
 
 			// if we're givin the opportunity to take the keyboard focus we must say we want it
 			if( mData1 == TRUE )
-				*(Bool *)mData2 = TRUE;
+				*(Bool *)mData2 = true;
 
 			break;
 

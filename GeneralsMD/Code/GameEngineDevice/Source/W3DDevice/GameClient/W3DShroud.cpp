@@ -80,7 +80,7 @@ W3DShroud::W3DShroud()
 	m_dstTextureWidth=m_numMaxVisibleCellsX=0;
 	m_dstTextureHeight=m_numMaxVisibleCellsY=0;
 	m_boderShroudLevel = (W3DShroudLevel)TheGlobalData->m_shroudAlpha;	//assume border is black
-	m_clearDstTexture = TRUE;	//force clearing of destination texture;
+	m_clearDstTexture = true;	//force clearing of destination texture;
 
 	m_cellWidth=DEFAULT_SHROUD_CELL_SIZE;
 	m_cellHeight=DEFAULT_SHROUD_CELL_SIZE;
@@ -99,7 +99,7 @@ W3DShroud::~W3DShroud()
 	delete [] m_finalFogData;
 	delete [] m_currentFogData;
 
-	m_drawFogOfWar=FALSE;
+	m_drawFogOfWar=false;
 }
 
 //-----------------------------------------------------------------------------
@@ -193,7 +193,7 @@ void W3DShroud::reset()
 	delete [] m_currentFogData;
 	m_currentFogData=nullptr;
 
-	m_clearDstTexture = TRUE;	//always refill the destination texture after a reset
+	m_clearDstTexture = true;	//always refill the destination texture after a reset
 }
 
 //-----------------------------------------------------------------------------
@@ -208,7 +208,7 @@ void W3DShroud::ReleaseResources()
 Bool W3DShroud::ReAcquireResources()
 {
 		if (!m_dstTextureWidth)
-			return TRUE;	//nothing to reacquire since shroud was never initialized with valid data
+			return true;	//nothing to reacquire since shroud was never initialized with valid data
 
 		DEBUG_ASSERTCRASH( m_pDstTexture == nullptr, ("ReAcquire of existing shroud texture"));
 
@@ -229,14 +229,14 @@ Bool W3DShroud::ReAcquireResources()
 			//could not create a valid texture
 			m_dstTextureWidth = 0;
 			m_dstTextureHeight = 0;
-			return FALSE;
+			return false;
 		}
 		m_pDstTexture->Get_Filter().Set_U_Addr_Mode(TextureFilterClass::TEXTURE_ADDRESS_CLAMP);
 		m_pDstTexture->Get_Filter().Set_V_Addr_Mode(TextureFilterClass::TEXTURE_ADDRESS_CLAMP);
 		m_pDstTexture->Get_Filter().Set_Mip_Mapping(TextureFilterClass::FILTER_TYPE_NONE);
-		m_clearDstTexture = TRUE;	//force clearing of destination texture first time it's used.
+		m_clearDstTexture = true;	//force clearing of destination texture first time it's used.
 
-		return TRUE;
+		return true;
 }
 
 //-----------------------------------------------------------------------------
@@ -445,7 +445,7 @@ void W3DShroud::fillBorderShroudData(W3DShroudLevel level, SurfaceClass* pDestSu
 void W3DShroud::setBorderShroudLevel(W3DShroudLevel level)
 {
 	m_boderShroudLevel = level;
-	m_clearDstTexture = TRUE;
+	m_clearDstTexture = true;
 }
 
 //-----------------------------------------------------------------------------
@@ -476,7 +476,7 @@ void W3DShroud::render(CameraClass *cam)
 		init(TheTerrainRenderObject->getMap(),m_cellWidth,m_cellHeight);
 		ThePartitionManager->refreshShroudForLocalPlayer();
 		m_drawFogOfWar=TheGlobalData->m_fogOfWarOn;
-		m_clearDstTexture=TRUE;
+		m_clearDstTexture=true;
 	}
 #endif
 
@@ -622,7 +622,7 @@ void W3DShroud::render(CameraClass *cam)
 	{
 		//we need to clear unused parts of the destination texture to a known
 		//color in order to keep map border in the state we want.
-		m_clearDstTexture=FALSE;
+		m_clearDstTexture=false;
 
 		fillBorderShroudData(m_boderShroudLevel, pDestSurface);
 	}
@@ -694,7 +694,7 @@ void W3DShroud::interpolateFogLevels(RECT *rect)
 					else
 						*startLevel += levelDelta;
 				}
-				setShroudLevel(i,j,*startLevel,TRUE);
+				setShroudLevel(i,j,*startLevel,true);
 			}
 	}
 }

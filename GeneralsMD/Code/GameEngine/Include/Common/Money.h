@@ -76,8 +76,8 @@ public:
 	}
 
 	/// returns the actual amount withdrawn, which may be less than you want. (sorry, can't go into debt...)
-	UnsignedInt withdraw(UnsignedInt amountToWithdraw, Bool playSound = TRUE);
-	void deposit(UnsignedInt amountToDeposit, Bool playSound = TRUE, Bool trackIncome = TRUE);
+	UnsignedInt withdraw(UnsignedInt amountToWithdraw, Bool playSound = true);
+	void deposit(UnsignedInt amountToDeposit, Bool playSound = true, Bool trackIncome = true);
 
 	void setStartingCash(UnsignedInt amount);
 	void updateIncomeBucket();

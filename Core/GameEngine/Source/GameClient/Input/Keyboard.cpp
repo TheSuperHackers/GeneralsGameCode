@@ -54,9 +54,9 @@ static Bool isCtrlShiftAltKey(KeyDefType key)
 		case KEY_RSHIFT:
 		case KEY_LALT:
 		case KEY_RALT:
-			return TRUE;
+			return true;
 		default:
-			return FALSE;
+			return false;
 	}
 }
 
@@ -204,7 +204,7 @@ void Keyboard::updateKeys()
 //-------------------------------------------------------------------------------------------------
 Bool Keyboard::checkKeyRepeat()
 {
-	Bool retVal = FALSE;
+	Bool retVal = false;
 	Int index = 0;
 	Int key;
 
@@ -247,7 +247,7 @@ Bool Keyboard::checkKeyRepeat()
 
 				m_keyRepeatTimeMsec[ key ] = now + Keyboard::KEY_REPEAT_INTERVAL_MSEC;
 
-				retVal = TRUE;
+				retVal = true;
 				break;  // exit for key
 
 			}
@@ -980,9 +980,9 @@ Bool Keyboard::isShift()
 {
 		if( m_modifiers & KEY_STATE_LSHIFT || m_modifiers & KEY_STATE_RSHIFT || m_modifiers & KEY_STATE_SHIFT2 )
 		{
-			return TRUE;
+			return true;
 		}
-		return FALSE;
+		return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -992,9 +992,9 @@ Bool Keyboard::isCtrl()
 {
 		if( m_modifiers & KEY_STATE_LCONTROL || m_modifiers & KEY_STATE_RCONTROL )
 		{
-			return TRUE;
+			return true;
 		}
-		return FALSE;
+		return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1004,9 +1004,9 @@ Bool Keyboard::isAlt()
 {
 	if( m_modifiers & KEY_STATE_LALT || m_modifiers & KEY_STATE_RALT )
 	{
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 

@@ -72,8 +72,8 @@ SupplyTruckAIUpdate::SupplyTruckAIUpdate( Thing *thing, const ModuleData* module
 	m_supplyTruckStateMachine = nullptr;
 	m_preferredDock = INVALID_ID;
 	m_numberBoxes = 0;
-	m_forcePending = FALSE;
-	m_forcedBusyPending = FALSE;
+	m_forcePending = false;
+	m_forcedBusyPending = false;
 	m_supplyTruckStateMachine = newInstance(SupplyTruckStateMachine)( getObject() );
 	m_supplyTruckStateMachine->initDefaultState();
 
@@ -130,7 +130,7 @@ Bool SupplyTruckAIUpdate::isAvailableForSupplying() const
 Bool SupplyTruckAIUpdate::loseOneBox()
 {
 	if( m_numberBoxes == 0 )
-		return FALSE;
+		return false;
 	--m_numberBoxes;
 
 	Drawable *draw = getObject()->getDrawable();
@@ -139,14 +139,14 @@ Bool SupplyTruckAIUpdate::loseOneBox()
 		draw->updateDrawableSupplyStatus( getSupplyTruckAIUpdateModuleData()->m_maxBoxesData, m_numberBoxes );
 	}
 
-	return TRUE;
+	return true;
 }
 
 //-------------------------------------------------------------------------------------------------
 Bool SupplyTruckAIUpdate::gainOneBox( Int remainingStock )
 {
 	if( getSupplyTruckAIUpdateModuleData() && m_numberBoxes >= getSupplyTruckAIUpdateModuleData()->m_maxBoxesData )
-		return FALSE;
+		return false;
 	++m_numberBoxes;
 
 
@@ -156,17 +156,17 @@ Bool SupplyTruckAIUpdate::gainOneBox( Int remainingStock )
 	{
 		Object* bestWarehouse = getObject()->getControllingPlayer()->getResourceGatheringManager()->findBestSupplyWarehouse( getObject() );
 
-		Bool playDepleted = FALSE;
+		Bool playDepleted = false;
 		if ( bestWarehouse )
 		{
 			//figure out whether the best one is considerably far from the previous one (current position)
 			Coord3D delta = *getObject()->getPosition();
 			delta.sub( *bestWarehouse->getPosition() );
 			if ( delta.length() > getWarehouseScanDistance()/4)
-			playDepleted = TRUE;
+			playDepleted = true;
 		}
 		else
-			playDepleted = TRUE;
+			playDepleted = true;
 
 		if (playDepleted && m_suppliesDepletedVoice.getEventName().isEmpty() == false)
 		{
@@ -181,7 +181,7 @@ Bool SupplyTruckAIUpdate::gainOneBox( Int remainingStock )
 		draw->updateDrawableSupplyStatus( getSupplyTruckAIUpdateModuleData()->m_maxBoxesData, m_numberBoxes );
 	}
 
-	return TRUE;
+	return true;
 }
 
 //----------------------------------------------------------------------------------------
@@ -189,7 +189,7 @@ void SupplyTruckAIUpdate::privateIdle(CommandSourceType cmdSource)
 {
 	// If the user gives a stop command, I have to turn off autopilot
 	if( cmdSource == CMD_FROM_PLAYER )
-		setForceBusyState(TRUE);
+		setForceBusyState(true);
 
 	AIUpdateInterface::privateIdle(cmdSource);
 }
@@ -303,7 +303,7 @@ public:
 			if( update )
 			{
 				// Turn off the Busy latch when we make it to Busy
-				update->setForceBusyState( FALSE );
+				update->setForceBusyState( false );
 			}
 		}
 

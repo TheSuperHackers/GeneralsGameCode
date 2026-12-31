@@ -141,7 +141,7 @@ public:
 		m_attackState = nullptr;
 		m_enterState = nullptr;
 	}
-	virtual Bool isAttack() const override { return m_attackState ? m_attackState->isAttack() : FALSE; }
+	virtual Bool isAttack() const override { return m_attackState ? m_attackState->isAttack() : false; }
 	virtual StateReturnType onEnter() override;
 	virtual StateReturnType update() override;
 	virtual void onExit( StateExitType status ) override;
@@ -164,8 +164,8 @@ class AIGuardIdleState : public State
 	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE(AIGuardIdleState, "AIGuardIdleState")
 public:
 	AIGuardIdleState( StateMachine *machine ) : State( machine, "AIGuardIdleState" ) { }
-	virtual Bool isAttack() const override { return FALSE; }
-	virtual Bool isGuardIdle() const override { return TRUE; }
+	virtual Bool isAttack() const override { return false; }
+	virtual Bool isGuardIdle() const override { return true; }
 	virtual StateReturnType onEnter() override;
 	virtual StateReturnType update() override;
 	virtual void onExit( StateExitType status ) override;
@@ -191,7 +191,7 @@ public:
 	{
 		m_attackState = nullptr;
 	}
-	virtual Bool isAttack() const override { return m_attackState ? m_attackState->isAttack() : FALSE; }
+	virtual Bool isAttack() const override { return m_attackState ? m_attackState->isAttack() : false; }
 	virtual StateReturnType onEnter() override;
 	virtual StateReturnType update() override;
 	virtual void onExit( StateExitType status ) override;
@@ -218,7 +218,7 @@ public:
 	{
 		m_nextReturnScanTime = 0;
 	}
-	virtual Bool isAttack() const override { return FALSE; }
+	virtual Bool isAttack() const override { return false; }
 	virtual StateReturnType onEnter() override;
 	virtual StateReturnType update() override;
 	virtual void onExit( StateExitType status ) override;
@@ -239,7 +239,7 @@ class AIGuardPickUpCrateState : public AIPickUpCrateState
 	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE(AIGuardPickUpCrateState, "AIGuardPickUpCrateState")
 public:
 	AIGuardPickUpCrateState( StateMachine *machine );
-	virtual Bool isAttack() const override { return FALSE; }
+	virtual Bool isAttack() const override { return false; }
 	virtual StateReturnType onEnter() override;
 	virtual StateReturnType update() override;
 	virtual void onExit( StateExitType status ) override;
@@ -252,7 +252,7 @@ class AIGuardAttackAggressorState : public State
 	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE(AIGuardAttackAggressorState, "AIGuardAttackAggressorState")
 public:
 	AIGuardAttackAggressorState( StateMachine *machine );
-	virtual Bool isAttack() const override { return m_attackState ? m_attackState->isAttack() : FALSE; }
+	virtual Bool isAttack() const override { return m_attackState ? m_attackState->isAttack() : false; }
 	virtual StateReturnType onEnter() override;
 	virtual StateReturnType update() override;
 	virtual void onExit( StateExitType status ) override;

@@ -81,32 +81,32 @@ Bool SabotageMilitaryFactoryCrateCollide::isValidToExecute( const Object *other 
 	if( !CrateCollide::isValidToExecute(other) )
 	{
 		//Extend functionality.
-		return FALSE;
+		return false;
 	}
 
 	if( other->isEffectivelyDead() )
 	{
 		//Can't sabotage dead structures
-		return FALSE;
+		return false;
 	}
 
 	if( other->isKindOf( KINDOF_AIRCRAFT_CARRIER ) )
 	{
 		//Can't sabotage that!
-		return FALSE;
+		return false;
 	}
 
 	if( !other->isKindOf( KINDOF_FS_BARRACKS ) && !other->isKindOf( KINDOF_FS_WARFACTORY ) && !other->isKindOf( KINDOF_FS_AIRFIELD ) )
 	{
 		//We can only sabotage military factory buildings.
-		return FALSE;
+		return false;
 	}
 
 #if !RETAIL_COMPATIBLE_CRC
 	if (other->getStatusBits().testForAny(MAKE_OBJECT_STATUS_MASK2(OBJECT_STATUS_UNDER_CONSTRUCTION, OBJECT_STATUS_SOLD)))
 	{
 		// TheSuperHackers @bugfix Stubbjax 03/08/2025 Can't enter something being sold or under construction.
-		return FALSE;
+		return false;
 	}
 #endif
 
@@ -114,10 +114,10 @@ Bool SabotageMilitaryFactoryCrateCollide::isValidToExecute( const Object *other 
 	if( r != ENEMIES )
 	{
 		//Can only sabotage enemy buildings.
-		return FALSE;
+		return false;
 	}
 
-	return TRUE;
+	return true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -147,7 +147,7 @@ Bool SabotageMilitaryFactoryCrateCollide::executeCrateBehavior( Object *other )
 	UnsignedInt frame = TheGameLogic->getFrame() + getSabotageMilitaryFactoryCrateCollideModuleData()->m_sabotageFrames;
 	other->setDisabledUntil( DISABLED_HACKED, frame );
 
-	return TRUE;
+	return true;
 }
 
 // ------------------------------------------------------------------------------------------------

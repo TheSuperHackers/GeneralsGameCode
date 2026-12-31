@@ -369,8 +369,8 @@ void ActiveBody::attemptDamage( DamageInfo *damageInfo )
 		damageInfo->in.m_sourceTemplate = damager->getTemplate();
 	}
 
-	Bool alreadyHandled = FALSE;
-	Bool allowModifier = TRUE;
+	Bool alreadyHandled = false;
+	Bool allowModifier = true;
 	Real amount = m_curArmor.adjustDamage(damageInfo->in.m_damageType, damageInfo->in.m_amount);
 
 	switch( damageInfo->in.m_damageType )
@@ -415,7 +415,7 @@ void ActiveBody::attemptDamage( DamageInfo *damageInfo )
 						{
 							//Removing the rider will scuttle the bike.
 							Object* rider = *(contain->getContainedItemsList()->begin());
-							ai->aiEvacuateInstantly(TRUE, CMD_FROM_AI);
+							ai->aiEvacuateInstantly(true, CMD_FROM_AI);
 
 							//Kill the rider.
 							if (damager)
@@ -428,7 +428,7 @@ void ActiveBody::attemptDamage( DamageInfo *damageInfo )
 				{
 					// Make it unmanned, so units can easily check the ability to "take control of it"
 					obj->setDisabled( DISABLED_UNMANNED );
-					TheGameLogic->deselectObject(obj, PLAYERMASK_ALL, TRUE);
+					TheGameLogic->deselectObject(obj, PLAYERMASK_ALL, true);
 
           if ( obj->getAI() )
             obj->getAI()->aiIdle( CMD_FROM_AI );
@@ -441,8 +441,8 @@ void ActiveBody::attemptDamage( DamageInfo *damageInfo )
 				//we captured a vehicle.
 	      ThePlayerList->getNeutralPlayer()->getAcademyStats()->recordVehicleSniped();
 			}
-			alreadyHandled = TRUE;
-			allowModifier = FALSE;
+			alreadyHandled = true;
+			allowModifier = false;
 			break;
 		}
 
@@ -480,8 +480,8 @@ void ActiveBody::attemptDamage( DamageInfo *damageInfo )
 
 				}
 			}
-			alreadyHandled = TRUE;
-			allowModifier = FALSE;
+			alreadyHandled = true;
+			allowModifier = false;
 			break;
 		}
 
@@ -490,8 +490,8 @@ void ActiveBody::attemptDamage( DamageInfo *damageInfo )
 			// Damage amount is msec time we set the status given in damageStatusType
 			Real realFramesToStatusFor = ConvertDurationFromMsecsToFrames(amount);
 			obj->doStatusDamage( damageInfo->in.m_damageStatusType , REAL_TO_INT_CEIL(realFramesToStatusFor) );
-			alreadyHandled = TRUE;
-			allowModifier = FALSE;
+			alreadyHandled = true;
+			allowModifier = false;
 			break;
 		}
 	}
@@ -506,8 +506,8 @@ void ActiveBody::attemptDamage( DamageInfo *damageInfo )
 		Bool wasSubdued = isSubdued();
 		internalAddSubdualDamage(amount);
 		Bool nowSubdued = m_maxHealth <= m_currentSubdualDamage;
-		alreadyHandled = TRUE;
-		allowModifier = FALSE;
+		alreadyHandled = true;
+		allowModifier = false;
 
 		if( wasSubdued != nowSubdued )
 		{
@@ -819,8 +819,8 @@ void ActiveBody::attemptHealing( DamageInfo *damageInfo )
 	// srj sez: sorry, once yer dead, yer dead.
 	// Special case for bridges, cause the system now things they're dead
 	///@todo we need to figure out what has changed so we don't have to hack this (CBD 11-1-2002)
-	if( obj->isKindOf( KINDOF_BRIDGE ) == FALSE &&
-			obj->isKindOf( KINDOF_BRIDGE_TOWER ) == FALSE &&
+	if( obj->isKindOf( KINDOF_BRIDGE ) == false &&
+			obj->isKindOf( KINDOF_BRIDGE_TOWER ) == false &&
 			obj->isEffectivelyDead())
 		return;
 
@@ -998,7 +998,7 @@ void ActiveBody::createParticleSystems( const AsciiString &boneBaseName,
 																									MAX_BONES,
 																									bonePositions,
 																									nullptr,
-																									FALSE );
+																									false );
 
 	// if no bones found nothing else to do
 	if( numBones == 0 )
@@ -1017,7 +1017,7 @@ void ActiveBody::createParticleSystems( const AsciiString &boneBaseName,
 	// create, in which case we place the particle systems at random bone locations
 	// but don't want to repeat any
 	//
-	Bool usedBoneIndices[ MAX_BONES ] = { FALSE };
+	Bool usedBoneIndices[ MAX_BONES ] = { false };
 
 	// create the particle systems
 	const Coord3D *pos;
@@ -1036,7 +1036,7 @@ void ActiveBody::createParticleSystems( const AsciiString &boneBaseName,
 		{
 
 			// ignore bone positions that have already been used
-			if( usedBoneIndices[ j ] == TRUE )
+			if( usedBoneIndices[ j ] == true )
 				continue;
 
 			// this spot is available, if count == boneIndex then use this index
@@ -1044,7 +1044,7 @@ void ActiveBody::createParticleSystems( const AsciiString &boneBaseName,
 			{
 
 				pos = &bonePositions[ j ];
-				usedBoneIndices[ j ] = TRUE;
+				usedBoneIndices[ j ] = true;
 				break;  // exit for j
 
 			}

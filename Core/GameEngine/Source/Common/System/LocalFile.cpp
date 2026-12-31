@@ -143,7 +143,7 @@ Bool LocalFile::open( const Char *filename, Int access, size_t bufferSize )
 	//USE_PERF_TIMER(LocalFile)
 	if( !File::open( filename, access) )
 	{
-		return FALSE;
+		return false;
 	}
 
 	/* here we translate WSYS file access to the std C equivalent */
@@ -273,14 +273,14 @@ Bool LocalFile::open( const Char *filename, Int access, size_t bufferSize )
 		}
 	}
 
-	return TRUE;
+	return true;
 
 error:
 
 	// TheSuperHackers @fix Instance must never delete itself in this function.
 	closeWithoutDelete();
 
-	return FALSE;
+	return false;
 }
 
 //=================================================================
@@ -536,7 +536,7 @@ Bool LocalFile::scanInt(Int &newInt)
 	} while ((val != 0) && (((c < '0') || (c > '9')) && (c != '-')));
 
 	if (val == 0) {
-		return FALSE;
+		return false;
 	}
 
 	do {
@@ -558,7 +558,7 @@ Bool LocalFile::scanInt(Int &newInt)
 	}
 
 	newInt = atoi(tempstr.str());
-	return TRUE;
+	return true;
 }
 
 //=================================================================
@@ -572,7 +572,7 @@ Bool LocalFile::scanReal(Real &newReal)
 	AsciiString tempstr;
 	Char c;
 	Int val;
-	Bool sawDec = FALSE;
+	Bool sawDec = false;
 
 	// skip the preceding white space
 	do {
@@ -584,13 +584,13 @@ Bool LocalFile::scanReal(Real &newReal)
 	} while ((val != 0) && (((c < '0') || (c > '9')) && (c != '-') && (c != '.')));
 
 	if (val == 0) {
-		return FALSE;
+		return false;
 	}
 
 	do {
 		tempstr.concat(c);
 		if (c == '.') {
-			sawDec = TRUE;
+			sawDec = true;
 		}
 #if USE_BUFFERED_IO
 		val = fread(&c, 1, 1, m_file);
@@ -608,7 +608,7 @@ Bool LocalFile::scanReal(Real &newReal)
 	}
 
 	newReal = atof(tempstr.str());
-	return TRUE;
+	return true;
 }
 
 //=================================================================
@@ -633,7 +633,7 @@ Bool LocalFile::scanString(AsciiString &newString)
 	} while ((val != 0) && (isspace(c)));
 
 	if (val == 0) {
-		return FALSE;
+		return false;
 	}
 
 	do {
@@ -653,7 +653,7 @@ Bool LocalFile::scanString(AsciiString &newString)
 #endif
 	}
 
-	return TRUE;
+	return true;
 }
 
 //=================================================================

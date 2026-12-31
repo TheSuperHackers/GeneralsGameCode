@@ -99,7 +99,7 @@ static_assert(ARRAY_SIZE(WeaponSetFlags::s_bitNameList) == WeaponSetFlags::NumBi
 void WeaponTemplateSet::clear()
 {
 	m_isReloadTimeShared = false;
-	m_isWeaponLockSharedAcrossSets = FALSE;
+	m_isWeaponLockSharedAcrossSets = false;
 	m_types.clear();
 	for (int i = 0; i < WEAPONSLOT_COUNT; ++i)
 	{
@@ -534,16 +534,16 @@ CanAttackResult WeaponSet::getAbleToAttackSpecificObject( AbleToAttackType attac
 	if (victim->testStatus(OBJECT_STATUS_NO_ATTACK_FROM_AI) && commandSource == CMD_FROM_AI)
 		return ATTACKRESULT_NOT_POSSIBLE;
 
-  Bool allowStealthToPreventAttacks = TRUE;
+  Bool allowStealthToPreventAttacks = true;
 	if (source->testStatus(OBJECT_STATUS_IGNORING_STEALTH) || sameOwnerForceAttack)
-		allowStealthToPreventAttacks = FALSE;
+		allowStealthToPreventAttacks = false;
   if( isForcedAttack( attackType ) && victim->isKindOf( KINDOF_DISGUISER ) )
   {
     // force-attack allows you to attack disguised things, which also happen to be stealthed.
     // since we normally disallow attacking stealthed things (even via force-fire), we check
     // for disguised and explicitly ignore stealth in that case
 		if( victim->testStatus( OBJECT_STATUS_DISGUISED ) )
-  	  allowStealthToPreventAttacks = FALSE;
+  	  allowStealthToPreventAttacks = false;
   }
 
 	// If an object is stealthed and hasn't been detected yet, then it is not a valid target to fire
@@ -623,7 +623,7 @@ CanAttackResult WeaponSet::getAbleToAttackSpecificObject( AbleToAttackType attac
 
 	// if the victim is contained within an enclosing container, it cannot be attacked directly
 	const Object* victimsContainer = victim->getContainedBy();
-	if (victimsContainer != nullptr && victimsContainer->getContain()->isEnclosingContainerFor(victim) == TRUE)
+	if (victimsContainer != nullptr && victimsContainer->getContain()->isEnclosingContainerFor(victim) == true)
 	{
 		return ATTACKRESULT_NOT_POSSIBLE;
 	}
@@ -693,20 +693,20 @@ CanAttackResult WeaponSet::getAbleToUseWeaponAgainstTarget( AbleToAttackType att
 	// times in odd ways in some cases. hence the getContainedBy() check.
 	//Kris: Dec 28 -- Now we're testing this for ALL objects, but we only abort if the object is immobile. We'll use the
 	//		  information later to determine if the unit must move before firing (cursor reasons).
-	Bool withinAttackRange = FALSE;
+	Bool withinAttackRange = false;
 	const Object *containedBy = source->getContainedBy();
-	Bool hasAWeaponInRange = FALSE;
-	Bool hasAWeapon				 = FALSE;
+	Bool hasAWeaponInRange = false;
+	Bool hasAWeapon				 = false;
 	for (Int slot = 0; slot < WEAPONSLOT_COUNT - 1; ++slot)
 	{
 		Weapon *weaponToTestForRange = m_weapons[ m_curWeapon ];
 		if ( weaponToTestForRange )
 		{
-			hasAWeapon = TRUE;
+			hasAWeapon = true;
 			if ((m_totalAntiMask & targetAntiMask) == 0)//we don't care to check for this weapon
 				continue;
 
-			Bool handled = FALSE;
+			Bool handled = false;
 			ContainModuleInterface *contain = containedBy ? containedBy->getContain() : nullptr;
 			if( contain && contain->isGarrisonable() && contain->isEnclosingContainerFor( source ))
 			{
@@ -718,7 +718,7 @@ CanAttackResult WeaponSet::getAbleToUseWeaponAgainstTarget( AbleToAttackType att
 				if( contain->calcBestGarrisonPosition( &goalPos, &targetPos) )
 				{
 					withinAttackRange = weaponToTestForRange->isSourceObjectWithGoalPositionWithinAttackRange( source, &goalPos, victim, &targetPos );
-					handled = TRUE;
+					handled = true;
 				}
 			}
 			else if( victim )
@@ -727,7 +727,7 @@ CanAttackResult WeaponSet::getAbleToUseWeaponAgainstTarget( AbleToAttackType att
 				withinAttackRange = weaponToTestForRange->isWithinAttackRange( source, pos );
 			if( withinAttackRange )
 			{
-				hasAWeaponInRange = TRUE;
+				hasAWeaponInRange = true;
 				break;
 			}
 		}
@@ -860,18 +860,18 @@ Bool WeaponSet::chooseBestWeaponForTarget(const Object* obj, const Object* victi
 	*/
 
 	if( isCurWeaponLocked() )
-		return TRUE; // I have been forced into choosing a specific weapon, so it is right until someone says otherwise
+		return true; // I have been forced into choosing a specific weapon, so it is right until someone says otherwise
 
 	if (victim == nullptr)
 	{
 		// Weapon lock is checked first for specific attack- ground powers.  Otherwise, we will reproduce the old behavior
 		// and make only Primary attack the ground.
 		m_curWeapon = PRIMARY_WEAPON;
-		return TRUE;
+		return true;
 	}
 
-	Bool found = FALSE;				// A Ready weapon has been found
-	Bool foundBackup = FALSE;	// An unready, but valid weapon has been found
+	Bool found = false;				// A Ready weapon has been found
+	Bool foundBackup = false;	// An unready, but valid weapon has been found
 
 	Real longestRange = 0.0f;
 	Real bestDamage = 0.0f;
@@ -1014,7 +1014,7 @@ Bool WeaponSet::chooseBestWeaponForTarget(const Object* obj, const Object* victi
 	{
 		// No ready weapon was found, so return the most suitable unready one.
 		m_curWeapon = currentDecisionBackup;
-		found = TRUE;
+		found = true;
 	}
 	else
 	{
@@ -1191,7 +1191,7 @@ void WeaponSet::clearLeechRangeModeForAllWeapons()
 		if( weapon )
 		{
 			//Just clear the leech range active flag.
-			weapon->setLeechRangeActive( FALSE );
+			weapon->setLeechRangeActive( false );
 		}
 	}
 }

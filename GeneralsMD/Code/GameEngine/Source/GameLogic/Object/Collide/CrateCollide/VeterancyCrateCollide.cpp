@@ -166,7 +166,7 @@ Bool VeterancyCrateCollide::executeCrateBehavior( Object *other )
 		TheScriptEngine->transferObjectName( getObject()->getName(), other );
 	}
 
-	return TRUE;
+	return true;
 }
 
 // ------------------------------------------------------------------------------------------------

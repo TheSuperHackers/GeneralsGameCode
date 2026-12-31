@@ -56,7 +56,7 @@ Anim2DTemplate::Anim2DTemplate( AsciiString name )
 	m_numFrames = NUM_FRAMES_INVALID;
 	m_framesBetweenUpdates = 0;
 	m_animMode = ANIM_2D_LOOP;
-	m_randomizeStartFrame = FALSE;
+	m_randomizeStartFrame = false;
 	m_nextTemplate = nullptr;
 
 }
@@ -628,7 +628,7 @@ void Anim2D::draw( Int x, Int y )
 	// frame numbers for animation instances that are registered with a system as the
 	// system will update them during its update phase
 	//
- 	if( m_collectionSystem == nullptr && BitIsSet( m_status, ANIM_2D_STATUS_FROZEN ) == FALSE )
+ 	if( m_collectionSystem == nullptr && BitIsSet( m_status, ANIM_2D_STATUS_FROZEN ) == false )
 		tryNextFrame();
 
 }
@@ -656,7 +656,7 @@ void Anim2D::draw( Int x, Int y, Int width, Int height )
 	// frame numbers for animation instances that are registered with a system as the
 	// system will update them during its update phase
 	//
- 	if( m_collectionSystem == nullptr && BitIsSet( m_status, ANIM_2D_STATUS_FROZEN ) == FALSE )
+ 	if( m_collectionSystem == nullptr && BitIsSet( m_status, ANIM_2D_STATUS_FROZEN ) == false )
 		tryNextFrame();
 
 }
@@ -759,7 +759,7 @@ void Anim2DCollection::update()
 	{
 
 		// try to update the frame
-		if( BitIsSet( anim->getStatus(), ANIM_2D_STATUS_FROZEN ) == FALSE )
+		if( BitIsSet( anim->getStatus(), ANIM_2D_STATUS_FROZEN ) == false )
 			anim->tryNextFrame();
 
 	}

@@ -70,7 +70,7 @@
 ///////////////////////////////////////////////////////////////////////////////
 // PRIVATE DATA ///////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////
-Bool EditWindow::m_classRegistered = FALSE;  ///< class registered flag
+Bool EditWindow::m_classRegistered = false;  ///< class registered flag
 const char *EditWindow::m_className = "EditWindowClass";  ///< edit window class name
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -336,7 +336,7 @@ void EditWindow::registerEditWindowClass()
 
 	// if successfully registered we don't ever need to do this again
 	if( atom != 0 )
-		m_classRegistered = TRUE;
+		m_classRegistered = true;
 
 }
 
@@ -357,7 +357,7 @@ EditWindow::EditWindow()
 	m_editWindowHWnd = nullptr;
 	m_assetManager = nullptr;
 	m_2DRender = nullptr;
-	m_w3dInitialized = FALSE;
+	m_w3dInitialized = false;
 
 	m_popupMenuClickPos.x = 0;
 	m_popupMenuClickPos.y = 0;
@@ -369,13 +369,13 @@ EditWindow::EditWindow()
 	m_dragMoveDest.x = 0;
 	m_dragMoveDest.y = 0;
 
-	m_dragSelecting = FALSE;
+	m_dragSelecting = false;
 	m_selectRegion.lo.x = 0;
 	m_selectRegion.lo.y = 0;
 	m_selectRegion.hi.x = 0;
 	m_selectRegion.hi.y = 0;
 
-	m_resizingWindow = FALSE;
+	m_resizingWindow = false;
 	m_windowToResize = nullptr;
 	m_resizeOrigin.x = 0;
 	m_resizeOrigin.y = 0;
@@ -391,7 +391,7 @@ EditWindow::EditWindow()
 	m_clipRegion.lo.y = 0;
 	m_clipRegion.hi.x = 0;
 	m_clipRegion.hi.y = 0;
-	m_isClippedEnabled = FALSE;
+	m_isClippedEnabled = false;
 
 }
 
@@ -416,7 +416,7 @@ void EditWindow::init( UnsignedInt clientWidth, UnsignedInt clientHeight )
 	ICoord2D size;
 
 	// register an edit window class with windows if not already done
-	if( m_classRegistered == FALSE )
+	if( m_classRegistered == false )
 		registerEditWindowClass();
 
 	// create 2D renderer
@@ -462,7 +462,7 @@ void EditWindow::init( UnsignedInt clientWidth, UnsignedInt clientHeight )
 	// initialize W3D
 	WWMath::Init();
 	WW3D::Init( m_editWindowHWnd );
-	WW3D::Set_Screen_UV_Bias( TRUE );  ///< this makes text look good :)
+	WW3D::Set_Screen_UV_Bias( true );  ///< this makes text look good :)
 	if( WW3D::Set_Render_Device( 0,
 															 m_size.x,
 															 m_size.y,
@@ -482,7 +482,7 @@ void EditWindow::init( UnsignedInt clientWidth, UnsignedInt clientHeight )
 	m_assetManager->Set_WW3D_Load_On_Demand( true );
 
 	// W3D is now initialized
-	m_w3dInitialized = TRUE;
+	m_w3dInitialized = true;
 
 	// set a timer for updating visual pulse drawing
 	SetTimer( m_editWindowHWnd, TIMER_EDIT_WINDOW_PULSE, 5, nullptr );
@@ -519,7 +519,7 @@ void EditWindow::shutdown()
 
 	// unregister our edit window class
 	UnregisterClass( m_className, TheEditor->getInstance() );
-	m_classRegistered = FALSE;
+	m_classRegistered = false;
 
 }
 
@@ -700,7 +700,7 @@ void EditWindow::mouseEvent( UnsignedInt windowsMessage,
 				// mouse movements will now resize the window in the selection list
 				m_windowToResize = TheEditor->getFirstSelected();
 				if( m_windowToResize )
-					m_resizingWindow = TRUE;
+					m_resizingWindow = true;
 
 				// save our mouse position for the resizing process
 				m_resizeOrigin = mouse;
@@ -717,14 +717,14 @@ void EditWindow::mouseEvent( UnsignedInt windowsMessage,
 					// if this window is not selected, then this window will become
 					// the selected window instead of anything else that is selected.
 					//
-					if( TheEditor->isWindowSelected( window ) == FALSE )
+					if( TheEditor->isWindowSelected( window ) == false )
 					{
 
 						//
 						// if control key is not down we clear selections, otherwise
 						// we will add this one to the select list
 						//
-						if( controlDown == FALSE )
+						if( controlDown == false )
 							TheEditor->clearSelections();
 
 						// select this window
@@ -738,7 +738,7 @@ void EditWindow::mouseEvent( UnsignedInt windowsMessage,
 						// this window is selected, if control is down we will
 						// unselect this window
 						//
-						if( controlDown == TRUE )
+						if( controlDown == true )
 							TheEditor->unSelectWindow( window );
 
 					}
@@ -765,7 +765,7 @@ void EditWindow::mouseEvent( UnsignedInt windowsMessage,
 				{
 
 					// start a drag selection box
-					m_dragSelecting = TRUE;
+					m_dragSelecting = true;
 					m_selectRegion.lo.x = x;
 					m_selectRegion.lo.y = y;
 					m_selectRegion.hi.x = x;
@@ -804,7 +804,7 @@ void EditWindow::mouseEvent( UnsignedInt windowsMessage,
 				TheEditor->selectWindowsInRegion( &m_selectRegion );
 
 				// stop a drag selection if in progress
-				m_dragSelecting = FALSE;
+				m_dragSelecting = false;
 
 			}
 			else if( m_resizingWindow )
@@ -835,7 +835,7 @@ void EditWindow::mouseEvent( UnsignedInt windowsMessage,
 				}
 
 				// go back to normal
-				m_resizingWindow = FALSE;
+				m_resizingWindow = false;
 				TheEditor->setMode( MODE_EDIT );
 
 			}
@@ -880,7 +880,7 @@ void EditWindow::mouseEvent( UnsignedInt windowsMessage,
 			if( window )
 			{
 
-				if( TheEditor->isWindowSelected( window ) == FALSE )
+				if( TheEditor->isWindowSelected( window ) == false )
 					TheEditor->clearSelections();
 
 				// select this window
@@ -933,7 +933,7 @@ Bool EditWindow::inCornerTolerance( ICoord2D *dest, ICoord2D *source,
 
 	// sanity
 	if( dest == nullptr || source == nullptr )
-		return FALSE;
+		return false;
 
 	/// @todo we should write PointInRegion() stuff again like it was in Nox
 
@@ -948,9 +948,9 @@ Bool EditWindow::inCornerTolerance( ICoord2D *dest, ICoord2D *source,
 			dest->x <= region.hi.x &&
 			dest->y >= region.lo.y &&
 			dest->y <= region.hi.y )
-		return TRUE;
+		return true;
 
-	return FALSE;
+	return false;
 
 }
 
@@ -966,7 +966,7 @@ Bool EditWindow::inLineTolerance( ICoord2D *dest,
 
 	// sanity
 	if( dest == nullptr || lineStart == nullptr || lineEnd == nullptr )
-		return FALSE;
+		return false;
 
 	// setup region
 	region.lo.x = lineStart->x - tolerance;
@@ -979,9 +979,9 @@ Bool EditWindow::inLineTolerance( ICoord2D *dest,
 			dest->x <= region.hi.x &&
 			dest->y >= region.lo.y &&
 			dest->y <= region.hi.y )
-		return TRUE;
+		return true;
 
-	return FALSE;
+	return false;
 
 }
 
@@ -1012,7 +1012,7 @@ void EditWindow::handleResizeAvailable( Int mouseX, Int mouseY )
 
 	// check for around top left corner
 	point = origin;
-	if( inCornerTolerance( &mouse, &point, tol ) == TRUE )
+	if( inCornerTolerance( &mouse, &point, tol ) == true )
 	{
 
 		TheEditor->setMode( MODE_RESIZE_TOP_LEFT );
@@ -1023,7 +1023,7 @@ void EditWindow::handleResizeAvailable( Int mouseX, Int mouseY )
 	// check for around bottom right corner
 	point.x = origin.x + size.x;
 	point.y = origin.y + size.y;
-	if( inCornerTolerance( &mouse, &point, tol ) == TRUE )
+	if( inCornerTolerance( &mouse, &point, tol ) == true )
 	{
 
 		TheEditor->setMode( MODE_RESIZE_BOTTOM_RIGHT );
@@ -1034,7 +1034,7 @@ void EditWindow::handleResizeAvailable( Int mouseX, Int mouseY )
 	// check for around top right corner
 	point.x = origin.x + size.x;
 	point.y = origin.y;
-	if( inCornerTolerance( &mouse, &point, tol ) == TRUE )
+	if( inCornerTolerance( &mouse, &point, tol ) == true )
 	{
 
 		TheEditor->setMode( MODE_RESIZE_TOP_RIGHT );
@@ -1045,7 +1045,7 @@ void EditWindow::handleResizeAvailable( Int mouseX, Int mouseY )
 	// check for around bottom left corner
 	point.x = origin.x;
 	point.y = origin.y + size.y;
-	if( inCornerTolerance( &mouse, &point, tol ) == TRUE )
+	if( inCornerTolerance( &mouse, &point, tol ) == true )
 	{
 
 		TheEditor->setMode( MODE_RESIZE_BOTTOM_LEFT );
@@ -1059,7 +1059,7 @@ void EditWindow::handleResizeAvailable( Int mouseX, Int mouseY )
 	lineStart = origin;
 	lineEnd.x = origin.x + size.x;
 	lineEnd.y = origin.y;
-	if( inLineTolerance( &mouse, &lineStart, &lineEnd, tol ) == TRUE )
+	if( inLineTolerance( &mouse, &lineStart, &lineEnd, tol ) == true )
 	{
 
 		TheEditor->setMode( MODE_RESIZE_TOP );
@@ -1072,7 +1072,7 @@ void EditWindow::handleResizeAvailable( Int mouseX, Int mouseY )
 	lineStart.y = origin.y + size.y;
 	lineEnd.x = origin.x + size.x;
 	lineEnd.y = origin.y + size.y;
-	if( inLineTolerance( &mouse, &lineStart, &lineEnd, tol ) == TRUE )
+	if( inLineTolerance( &mouse, &lineStart, &lineEnd, tol ) == true )
 	{
 
 		TheEditor->setMode( MODE_RESIZE_BOTTOM );
@@ -1084,7 +1084,7 @@ void EditWindow::handleResizeAvailable( Int mouseX, Int mouseY )
 	lineStart = origin;
 	lineEnd.x = origin.x;
 	lineEnd.y = origin.y + size.y;
-	if( inLineTolerance( &mouse, &lineStart, &lineEnd, tol ) == TRUE )
+	if( inLineTolerance( &mouse, &lineStart, &lineEnd, tol ) == true )
 	{
 
 		TheEditor->setMode( MODE_RESIZE_LEFT );
@@ -1097,7 +1097,7 @@ void EditWindow::handleResizeAvailable( Int mouseX, Int mouseY )
 	lineStart.y = origin.y;
 	lineEnd.x = origin.x + size.x;
 	lineEnd.y = origin.y + size.y;
-	if( inLineTolerance( &mouse, &lineStart, &lineEnd, tol ) == TRUE )
+	if( inLineTolerance( &mouse, &lineStart, &lineEnd, tol ) == true )
 	{
 
 		TheEditor->setMode( MODE_RESIZE_RIGHT );
@@ -1161,18 +1161,18 @@ void EditWindow::drawHiddenOutlines( GameWindow *windowList, Color c )
 	// draw outline for this window, we are hidden if we have the hidden
 	// status or any of our parents are hidden
 	//
-	Bool hidden = FALSE;
+	Bool hidden = false;
 	GameWindow *parent= windowList->winGetParent();
 	while( parent )
 	{
 
 		if( BitIsSet( parent->winGetStatus(), WIN_STATUS_HIDDEN ) )
-			hidden = TRUE;
+			hidden = true;
 		parent = parent->winGetParent();
 
 	}
 	if( BitIsSet( windowList->winGetStatus(), WIN_STATUS_HIDDEN ) )
-		hidden = TRUE;
+		hidden = true;
 	if( hidden )
 	{
 		ICoord2D pos;
@@ -1220,7 +1220,7 @@ void EditWindow::drawUIFeedback()
 												 GameMakeColor( 64, 64, color, 255 ) );
 
 	// if the grid is visible draw it on top of everything
-	if( TheEditor->isGridVisible() == TRUE )
+	if( TheEditor->isGridVisible() == true )
 		drawGrid();
 
 	// draw drag selection box
@@ -1565,7 +1565,7 @@ void EditWindow::drawLine( Int startX, Int startY,
 {
 
 	m_2DRender->Reset();
-	m_2DRender->Enable_Texturing( FALSE );
+	m_2DRender->Enable_Texturing( false );
 	m_2DRender->Add_Line( Vector2( startX, startY ), Vector2( endX, endY ),
 												lineWidth, lineColor );
 	m_2DRender->Render();
@@ -1582,7 +1582,7 @@ void EditWindow::drawOpenRect( Int startX, Int startY,
 {
 
 	m_2DRender->Reset();
-	m_2DRender->Enable_Texturing( FALSE );
+	m_2DRender->Enable_Texturing( false );
 	m_2DRender->Add_Outline( RectClass( startX, startY,
 																			startX + width, startY + height ),
 													 lineWidth, lineColor );
@@ -1602,7 +1602,7 @@ void EditWindow::drawFillRect( Int startX, Int startY,
 {
 
 	m_2DRender->Reset();
-	m_2DRender->Enable_Texturing( FALSE );
+	m_2DRender->Enable_Texturing( false );
 	m_2DRender->Add_Rect( RectClass( startX, startY,
 																	 startX + width, startY + height ),
 												0, 0, color );
@@ -1628,7 +1628,7 @@ void EditWindow::drawImage( const Image *image,
 	const Region2D *uv = image->getUV();
 
 	m_2DRender->Reset();
-	m_2DRender->Enable_Texturing( TRUE );
+	m_2DRender->Enable_Texturing( true );
 	m_2DRender->Set_Texture( image->getFilename().str() );
 
 	RectClass screen_rect(startX,startY,endX,endY);
@@ -1751,7 +1751,7 @@ void EditWindow::notifyWindowDeleted( GameWindow *window )
 
 		// get back to normal mode and clean up
 		m_windowToResize = nullptr;
-		m_resizingWindow = FALSE;
+		m_resizingWindow = false;
 		TheEditor->setMode( MODE_EDIT );
 
 	}

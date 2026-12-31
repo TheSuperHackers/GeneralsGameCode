@@ -129,14 +129,14 @@ public:
 	void hide( Bool hide );																	///< show/hide all shell layouts
 
 	// pseudo-stack operations for manipulating layouts
-	void push( AsciiString filename, Bool shutdownImmediate = FALSE );	///< load new screen on top, optionally doing an immediate shutdown
+	void push( AsciiString filename, Bool shutdownImmediate = false );	///< load new screen on top, optionally doing an immediate shutdown
 	void pop();																				///< pop top layout
 	void popImmediate();															///< pop now
-	void showShell( Bool runInit = TRUE );									///< init the top of stack
+	void showShell( Bool runInit = true );									///< init the top of stack
 	void hideShell();																	///< shutdown the top of stack
 	WindowLayout *top();															///< return top layout
 
-	void shutdownComplete( WindowLayout *layout, Bool impendingPush = FALSE );	///< layout has completed shutdown
+	void shutdownComplete( WindowLayout *layout, Bool impendingPush = false );	///< layout has completed shutdown
 
 	WindowLayout *findScreenByFilename( AsciiString filename );		///< find screen
 	Bool isShellActive() { return m_isShellActive; }  ///<	Returns true if the shell is active

@@ -220,4 +220,4 @@ class File : public MemoryPoolObject
 inline const char* File::getName() const { return m_nameStr.str(); }
 inline void File::setName( const char *name ) { m_nameStr.set(name); }
 inline Int File::getAccess() const { return m_access; }
-inline void File::deleteOnClose() { m_deleteOnClose = TRUE; }
+inline void File::deleteOnClose() { m_deleteOnClose = true; }

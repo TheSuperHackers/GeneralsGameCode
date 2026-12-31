@@ -116,13 +116,13 @@ void ReplaceObjectUpgrade::upgradeImplementation()
 
 	if( replacementObject->getControllingPlayer() )
 	{
-		replacementObject->getControllingPlayer()->onStructureConstructionComplete(nullptr, replacementObject, FALSE);
+		replacementObject->getControllingPlayer()->onStructureConstructionComplete(nullptr, replacementObject, false);
 
 		// TheSuperHackers @bugfix Stubbjax 26/05/2025 If the old object was selected, select the new one.
 		if (oldObjectSelected)
 		{
 			GameMessage* msg = TheMessageStream->appendMessage(GameMessage::MSG_CREATE_SELECTED_GROUP_NO_SOUND);
-			msg->appendBooleanArgument(TRUE);
+			msg->appendBooleanArgument(true);
 			msg->appendObjectIDArgument(replacementObject->getID());
 			TheInGameUI->selectDrawable(replacementObject->getDrawable());
 		}

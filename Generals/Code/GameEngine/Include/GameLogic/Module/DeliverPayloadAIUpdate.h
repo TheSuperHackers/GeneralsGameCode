@@ -282,12 +282,12 @@ public:
 		m_strafingWeaponSlot = (WeaponSlotType)-1;
 		m_visibleItemsDroppedPerInterval = 0;
 		m_inheritTransportVelocity = false;
-		m_isParachuteDirectly = FALSE;
+		m_isParachuteDirectly = false;
 		m_exitPitchRate = 0.0f;
 		m_strafeFX = nullptr;
 		m_strafeLength = 0.0f;
 		m_visiblePayloadWeaponTemplate = nullptr;
-		m_selfDestructObject = FALSE;
+		m_selfDestructObject = false;
 		m_deliveryDecalRadius = 0;
 		m_visibleDropBoneName.clear();
 		m_visiblePayloadTemplateName.clear();

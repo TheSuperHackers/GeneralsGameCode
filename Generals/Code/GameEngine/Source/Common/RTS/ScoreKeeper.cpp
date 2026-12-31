@@ -117,28 +117,28 @@ void ScoreKeeper::reset( Int playerIdx )
 
 void ScoreKeeper::addObjectBuilt( const Object *o)
 {
-	Bool addToCount = FALSE;
+	Bool addToCount = false;
 
-	if (TheGameLogic->isScoringEnabled() == FALSE) {
+	if (TheGameLogic->isScoringEnabled() == false) {
 		return;
 	}
 
 	if(o->getTemplate()->isKindOfMulti(scoringBuildingMask, KINDOFMASK_NONE))
 	{
 		++m_totalBuildingsBuilt;
-		addToCount = TRUE;
+		addToCount = true;
 	}
 	else if (o->getTemplate()->isKindOfMulti(scoringBuildingCreateMask, KINDOFMASK_NONE))
 	{
 		++m_totalBuildingsBuilt;
-		addToCount = TRUE;
+		addToCount = true;
 	}
 	else if(o->getTemplate()->isKindOf(KINDOF_INFANTRY) || o->getTemplate()->isKindOf(KINDOF_VEHICLE))
 	{
 		if (o->getTemplate()->isKindOf(KINDOF_SCORE) || o->getTemplate()->isKindOf(KINDOF_SCORE_CREATE))
 		{
 			++m_totalUnitsBuilt;
-			addToCount = TRUE;
+			addToCount = true;
 		}
 	}
 
@@ -180,27 +180,27 @@ Int ScoreKeeper::getTotalObjectsBuilt( const ThingTemplate *pTemplate )
 
 void ScoreKeeper::removeObjectBuilt( const Object *o)
 {
-	if (TheGameLogic->isScoringEnabled() == FALSE) {
+	if (TheGameLogic->isScoringEnabled() == false) {
 		return;
 	}
 
-	Bool removeFromCount = FALSE;
+	Bool removeFromCount = false;
 	if (o->getTemplate()->isKindOfMulti(scoringBuildingMask, KINDOFMASK_NONE))
 	{
 		--m_totalBuildingsBuilt;
-		removeFromCount = TRUE;
+		removeFromCount = true;
 	}
 	else if (o->getTemplate()->isKindOfMulti(scoringBuildingCreateMask, KINDOFMASK_NONE))
 	{
 		--m_totalBuildingsBuilt;
-		removeFromCount = TRUE;
+		removeFromCount = true;
 	}
 	else if (o->getTemplate()->isKindOf(KINDOF_INFANTRY) || o->getTemplate()->isKindOf(KINDOF_VEHICLE))
 	{
 		if (o->getTemplate()->isKindOf(KINDOF_SCORE) || o->getTemplate()->isKindOf(KINDOF_SCORE_CREATE))
 		{
 			--m_totalUnitsBuilt;
-			removeFromCount = TRUE;
+			removeFromCount = true;
 		}
 	}
 
@@ -216,11 +216,11 @@ void ScoreKeeper::removeObjectBuilt( const Object *o)
 
 void ScoreKeeper::addObjectCaptured( const Object *o )
 {
-	if (TheGameLogic->isScoringEnabled() == FALSE) {
+	if (TheGameLogic->isScoringEnabled() == false) {
 		return;
 	}
 
-	Bool addToCount = FALSE;
+	Bool addToCount = false;
 	if(o->getTemplate()->isKindOf(KINDOF_STRUCTURE))
 	{
 		if (o->getTemplate()->isKindOf(KINDOF_SCORE))
@@ -231,7 +231,7 @@ void ScoreKeeper::addObjectCaptured( const Object *o )
 		{
 			++m_totalTechBuildingsCaptured;
 		}
-		addToCount = TRUE;
+		addToCount = true;
 	}
 
 	if(addToCount)
@@ -249,25 +249,25 @@ void ScoreKeeper::addObjectCaptured( const Object *o )
 void ScoreKeeper::addObjectDestroyed( const Object *o)
 {
 
-	if (TheGameLogic->isScoringEnabled() == FALSE) {
+	if (TheGameLogic->isScoringEnabled() == false) {
 		return;
 	}
 
 	Int playerIdx = o->getControllingPlayer()->getPlayerIndex();
 
-	Bool addToCount = FALSE;
+	Bool addToCount = false;
 	if(o->getTemplate()->isKindOfMulti(scoringBuildingMask, KINDOFMASK_NONE))
 	{
 		if (!(o->testStatus(OBJECT_STATUS_UNDER_CONSTRUCTION))) {
 			++m_totalBuildingsDestroyed[playerIdx];
-			addToCount = TRUE;
+			addToCount = true;
 		}
 	}
 	else if (o->getTemplate()->isKindOfMulti(scoringBuildingDestroyMask, KINDOFMASK_NONE))
 	{
 		if (!(o->testStatus(OBJECT_STATUS_UNDER_CONSTRUCTION))) {
 			++m_totalBuildingsDestroyed[playerIdx];
-			addToCount = TRUE;
+			addToCount = true;
 		}
 	}
 	else if(o->getTemplate()->isKindOf(KINDOF_INFANTRY) || o->getTemplate()->isKindOf(KINDOF_VEHICLE))
@@ -276,7 +276,7 @@ void ScoreKeeper::addObjectDestroyed( const Object *o)
 		{
 			if (!(o->testStatus(OBJECT_STATUS_UNDER_CONSTRUCTION))) {
 				m_totalUnitsDestroyed[playerIdx]++;
-				addToCount = TRUE;
+				addToCount = true;
 			}
 		}
 	}
@@ -293,23 +293,23 @@ void ScoreKeeper::addObjectDestroyed( const Object *o)
 
 void ScoreKeeper::addObjectLost( const Object *o )
 {
-	if (TheGameLogic->isScoringEnabled() == FALSE) {
+	if (TheGameLogic->isScoringEnabled() == false) {
 		return;
 	}
 
-	Bool addToCount = FALSE;
+	Bool addToCount = false;
 	if(o->getTemplate()->isKindOfMulti(scoringBuildingMask, KINDOFMASK_NONE))
 	{
 		if (!(o->testStatus(OBJECT_STATUS_UNDER_CONSTRUCTION))) {
 			++m_totalBuildingsLost;
-			addToCount = TRUE;
+			addToCount = true;
 		}
 	}
 	else if (o->getTemplate()->isKindOfMulti(scoringBuildingDestroyMask, KINDOFMASK_NONE))
 	{
 		if (!(o->testStatus(OBJECT_STATUS_UNDER_CONSTRUCTION))) {
 			++m_totalBuildingsLost;
-			addToCount = TRUE;
+			addToCount = true;
 		}
 	}
 	else if(o->getTemplate()->isKindOf(KINDOF_INFANTRY) || o->getTemplate()->isKindOf(KINDOF_VEHICLE))
@@ -318,7 +318,7 @@ void ScoreKeeper::addObjectLost( const Object *o )
 		{
 			if (!(o->testStatus(OBJECT_STATUS_UNDER_CONSTRUCTION))) {
 				++m_totalUnitsLost;
-				addToCount = TRUE;
+				addToCount = true;
 			}
 		}
 	}

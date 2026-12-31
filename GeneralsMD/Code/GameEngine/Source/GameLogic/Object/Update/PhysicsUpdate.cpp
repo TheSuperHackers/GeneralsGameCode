@@ -693,7 +693,7 @@ UpdateSleepTime PhysicsBehavior::update()
 			if ( (WWMath::Fabs(m_vel.x) < STUN_RELIEF_EPSILON &&
 				    WWMath::Fabs(m_vel.y) < STUN_RELIEF_EPSILON &&
 				    WWMath::Fabs(m_vel.z) < STUN_RELIEF_EPSILON) ||
-           obj->isSignificantlyAboveTerrain() == FALSE )
+           obj->isSignificantlyAboveTerrain() == false )
 			{
 				setStunned(false);
 				getObject()->clearModelConditionState(MODELCONDITION_STUNNED);
@@ -1557,7 +1557,7 @@ Bool PhysicsBehavior::checkForOverlapCollision(Object *other)
 	Bool backCrushed = crusheeBody->getBackCrushed();
 	if( !(frontCrushed && backCrushed) )
 	{
-		Bool crushIt = FALSE;
+		Bool crushIt = false;
 
 		const Coord3D *dir = crusherMe->getUnitDirectionVector2D();
 		const Coord3D *crusheeDir = crusheeOther->getUnitDirectionVector2D();
@@ -1763,7 +1763,7 @@ Bool PhysicsBehavior::checkForOverlapCollision(Object *other)
 			if( (dot < 0)  &&  (distanceSquared < distanceTooFarSquared) )
 			{
 				// Past target point, but not too far in distance or angle.
-				crushIt = TRUE;
+				crushIt = true;
 			}
 		}
 		else if( crushTarget == FRONT_END_CRUSH )
@@ -1782,7 +1782,7 @@ Bool PhysicsBehavior::checkForOverlapCollision(Object *other)
 			if( (dot < 0)  &&  (distanceSquared < distanceTooFarSquared) )
 			{
 				// Past target point, but not too far in distance or angle.
-				crushIt = TRUE;
+				crushIt = true;
 			}
 		}
 		else if( crushTarget == BACK_END_CRUSH )
@@ -1801,7 +1801,7 @@ Bool PhysicsBehavior::checkForOverlapCollision(Object *other)
 			if( (dot < 0)  &&  (distanceSquared < distanceTooFarSquared) )
 			{
 				// Past target point, but not too far in distance or angle.
-				crushIt = TRUE;
+				crushIt = true;
 			}
 		}
 

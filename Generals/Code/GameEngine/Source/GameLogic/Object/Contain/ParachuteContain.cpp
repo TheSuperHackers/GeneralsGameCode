@@ -96,7 +96,7 @@ ParachuteContain::ParachuteContain( Thing *thing, const ModuleData *moduleData )
 	m_roll = 0;
 	m_pitchRate = 0;
 	m_rollRate = 0;
-	m_isLandingOverrideSet = FALSE;
+	m_isLandingOverrideSet = false;
 	m_startZ = NO_START_Z;
 
 	m_landingOverride.zero();
@@ -328,7 +328,7 @@ UpdateSleepTime ParachuteContain::update()
 				{
 					target = m_landingOverride;
 					if( parachuteAI->getCurLocomotor() )
-						parachuteAI->getCurLocomotor()->setUltraAccurate( TRUE );
+						parachuteAI->getCurLocomotor()->setUltraAccurate( true );
 				}
 				else
 				{
@@ -395,7 +395,7 @@ UpdateSleepTime ParachuteContain::update()
 				{
 					// Need to wait until after opening to do this, or else we are sending the message to the Freefall locomotor.
 					locomotor->setCloseEnoughDist( 10.0 );
-					locomotor->setCloseEnoughDist3D( FALSE );
+					locomotor->setCloseEnoughDist3D( false );
 				}
 			}
 
@@ -573,7 +573,7 @@ void ParachuteContain::setOverrideDestination( const Coord3D *dest )
 {
 	// Instead of trying to float straight down, I am going to nail this spot.
 	m_landingOverride = *dest;
-	m_isLandingOverrideSet = TRUE;
+	m_isLandingOverrideSet = true;
 }
 
 //-------------------------------------------------------------------------------------------------

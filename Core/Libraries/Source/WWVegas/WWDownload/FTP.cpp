@@ -130,7 +130,7 @@ static bool Use_Non_Blocking_Mode()
 	// Try and open the named key
 	regRetval=RegOpenKeyEx(HKEY_LOCAL_MACHINE,"SOFTWARE\\Westwood\\Earth And Beyond Beta 2",0,KEY_READ,&regKey);
 	if (regRetval!=ERROR_SUCCESS)
-		return(TRUE);		// default TRUE
+		return(true);		// default TRUE
 
 	// Fetch the flag
 	bufsiz=sizeof(value);
@@ -140,7 +140,7 @@ static bool Use_Non_Blocking_Mode()
 	RegCloseKey(regKey);
 
 	if ((regRetval!=ERROR_SUCCESS) || (type != REG_DWORD))
-		return(TRUE);
+		return(true);
 
 	return bool(value);
 }

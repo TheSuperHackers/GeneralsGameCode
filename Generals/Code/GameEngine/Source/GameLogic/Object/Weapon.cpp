@@ -263,7 +263,7 @@ WeaponTemplate::WeaponTemplate() : m_nextTemplate(nullptr)
 	m_deathType											= DEATH_NORMAL;
 	m_weaponSpeed										= 999999.0f;	// effectively instant
 	m_minWeaponSpeed								= 999999.0f;	// effectively instant
-	m_isScaleWeaponSpeed						= FALSE;
+	m_isScaleWeaponSpeed						= false;
 	m_weaponRecoil									= 0.0f;		// no recoil
 	m_minTargetPitch								= -PI;
 	m_maxTargetPitch								= PI;
@@ -303,11 +303,11 @@ WeaponTemplate::WeaponTemplate() : m_nextTemplate(nullptr)
 	m_historicBonusCount						= 0;
 	m_historicBonusRadius						= 0;
 	m_historicBonusWeapon						= nullptr;
-	m_leechRangeWeapon							= FALSE;
-	m_capableOfFollowingWaypoint		= FALSE;
-	m_isShowsAmmoPips								= FALSE;
-	m_allowAttackGarrisonedBldgs		= FALSE;
-	m_playFXWhenStealthed						= FALSE;
+	m_leechRangeWeapon							= false;
+	m_capableOfFollowingWaypoint		= false;
+	m_isShowsAmmoPips								= false;
+	m_allowAttackGarrisonedBldgs		= false;
+	m_playFXWhenStealthed						= false;
 	m_preAttackDelay								= 0;
 	m_continueAttackRange						= 0.0f;
 	m_infantryInaccuracyDist				= 0.0f;
@@ -923,7 +923,7 @@ UnsignedInt WeaponTemplate::fireWeaponTemplate
 			!isPlayFXWhenStealthed()													// and not a weapon marked to playwhenstealthed
 			)
 		{
-			handled = TRUE;		// then let's just pretend like we did the fx by returning true
+			handled = true;		// then let's just pretend like we did the fx by returning true
 		}
 		else
 		{
@@ -2414,7 +2414,7 @@ Bool Weapon::privateFireWeapon(
 	//
 	if( m_template->isLeechRangeWeapon() )
 	{
-		setLeechRangeActive( TRUE );
+		setLeechRangeActive( true );
 	}
 
 	//Special case damage type overrides requiring special handling.
@@ -2467,11 +2467,11 @@ Bool Weapon::privateFireWeapon(
 			if (m_ammoInClip <= 0 && m_template->getAutoReloadsClip())
 			{
 				reloadAmmo(sourceObj);
-				return TRUE;	// reloaded
+				return true;	// reloaded
 			}
 			else
 			{
-				return FALSE;	// did not reload
+				return false;	// did not reload
 			}
 		}
 
@@ -2608,7 +2608,7 @@ void Weapon::preFireWeapon( const Object *source, const Object *victim )
 		setPreAttackFinishedFrame( TheGameLogic->getFrame() + delay );
 		if( m_template->isLeechRangeWeapon() )
 		{
-			setLeechRangeActive( TRUE );
+			setLeechRangeActive( true );
 		}
 	}
 }
@@ -2722,23 +2722,23 @@ Bool Weapon::isDamageWeapon() const
 			//Kris @todo
 			//Evaluate a better way to handle this weapon type... doesn't fit being a damage weapon.
 			//May want to check if cargo can attack!
-			return TRUE;
+			return true;
 
 		case DAMAGE_DISARM:
-			return TRUE;	// hmm, can only "damage" mines, but still...
+			return true;	// hmm, can only "damage" mines, but still...
 
 		case DAMAGE_HACK:
-			return FALSE;
+			return false;
 	}
 
 	//Use no bonus
 	WeaponBonus whoCares;
 	if( m_template->getPrimaryDamage( whoCares ) > 0.0f || m_template->getSecondaryDamage( whoCares ) > 0.0f )
 	{
-		return TRUE;
+		return true;
 	}
 
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------

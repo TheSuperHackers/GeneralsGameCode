@@ -51,8 +51,8 @@ public:
 
 	SpyVisionUpdateModuleData()
 	{
-		m_needsUpgrade = FALSE;
-		m_selfPowered = FALSE;
+		m_needsUpgrade = false;
+		m_selfPowered = false;
 		m_selfPoweredDuration = 0;
 		m_selfPoweredInterval = 0;
 		m_spyOnKindof = KINDOFMASK_NONE;

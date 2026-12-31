@@ -83,7 +83,7 @@ void ControlBar::populateButtonProc( Object *obj, void *userData )
 	GadgetButtonDrawOverlayImage( info->inventoryButtons[ info->buttonIndex ], image );
 
 	// Enable the button
-	info->inventoryButtons[ info->buttonIndex ]->winEnable( TRUE );
+	info->inventoryButtons[ info->buttonIndex ]->winEnable( true );
 
 	// move to the next button index
 	info->buttonIndex++;
@@ -111,7 +111,7 @@ void ControlBar::populateStructureInventory( Object *building )
 	{
 		if( m_commandWindows[commandIndex] )
 		{
-			m_commandWindows[commandIndex]->winHide(TRUE);
+			m_commandWindows[commandIndex]->winHide(true);
 		}
 	}
 
@@ -124,12 +124,12 @@ void ControlBar::populateStructureInventory( Object *building )
 	/// @todo srj -- remove hard-coding here, please
 	const CommandButton *evacuateCommand = findCommandButton( "Command_Evacuate" );
 	setControlCommand( m_commandWindows[ EVACUATE_ID ], evacuateCommand );
-	m_commandWindows[ EVACUATE_ID ]->winEnable( FALSE );
+	m_commandWindows[ EVACUATE_ID ]->winEnable( false );
 
 	/// @todo srj -- remove hard-coding here, please
 	const CommandButton *stopCommand = findCommandButton( "Command_Stop" );
 	setControlCommand( m_commandWindows[ STOP_ID ], stopCommand );
-	m_commandWindows[ STOP_ID ]->winEnable( FALSE );
+	m_commandWindows[ STOP_ID ]->winEnable( false );
 
 	// get the inventory exit command to assign into the button
 	/// @todo srj -- remove hard-coding here, please
@@ -140,13 +140,13 @@ void ControlBar::populateStructureInventory( Object *building )
 	for( i = 0; i < MAX_STRUCTURE_INVENTORY_BUTTONS; i++ )
 	{
 		// show the window
-		m_commandWindows[ i ]->winHide( FALSE );
+		m_commandWindows[ i ]->winHide( false );
 
 		//
 		// disable the button for now, it will be enabled if there is something there
 		// for its contents
 		//
-		m_commandWindows[ i ]->winEnable( FALSE );
+		m_commandWindows[ i ]->winEnable( false );
 		m_commandWindows[ i ]->winSetStatus( WIN_STATUS_ALWAYS_COLOR );
 		m_commandWindows[ i ]->winClearStatus( WIN_STATUS_NOT_READY );
 
@@ -160,20 +160,20 @@ void ControlBar::populateStructureInventory( Object *building )
 		// we will completely hide the buttons that can't contain anything
 		//
 		if( i + 1 > contain->getContainMax() )
-			m_commandWindows[ i ]->winHide( TRUE );
+			m_commandWindows[ i ]->winHide( true );
 
 
 	}
 
 	// show the window
-	m_commandWindows[ EVACUATE_ID ]->winHide( FALSE );
-	m_commandWindows[ STOP_ID ]->winHide( FALSE );
+	m_commandWindows[ EVACUATE_ID ]->winHide( false );
+	m_commandWindows[ STOP_ID ]->winHide( false );
 
 	// if there is at least one item in there enable the evacuate and stop buttons
 	if( contain->getContainCount() != 0 )
 	{
-		m_commandWindows[ EVACUATE_ID ]->winEnable( TRUE );
-		m_commandWindows[ STOP_ID ]->winEnable( TRUE );
+		m_commandWindows[ EVACUATE_ID ]->winEnable( true );
+		m_commandWindows[ STOP_ID ]->winEnable( true );
 	}
 
 	//
@@ -185,7 +185,7 @@ void ControlBar::populateStructureInventory( Object *building )
 	info.buttonIndex = 0;
 	info.self = this;
 	info.inventoryButtons = m_commandWindows;
-	contain->iterateContained(populateButtonProc, &info, FALSE );
+	contain->iterateContained(populateButtonProc, &info, false );
 
 	//
 	// save how many items were contained by the object at this time so that we can update
@@ -207,7 +207,7 @@ void ControlBar::updateContextStructureInventory()
 	// in that case we want to unselect the building so that we can't see the contents
 	//
 	Player *localPlayer = ThePlayerList->getLocalPlayer();
-	if( source->isLocallyControlled() == FALSE &&
+	if( source->isLocallyControlled() == false &&
 			localPlayer->getRelationship( source->getTeam() ) != NEUTRAL )
 	{
 		Drawable *draw = source->getDrawable();

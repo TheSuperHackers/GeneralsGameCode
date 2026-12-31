@@ -262,7 +262,7 @@ void W3DTerrainVisual::init()
 																								TheGlobalData->m_vertexWaterAttenuationB[ waterSettingIndex ],
 																								TheGlobalData->m_vertexWaterAttenuationC[ waterSettingIndex ],
 																								TheGlobalData->m_vertexWaterAttenuationRange[ waterSettingIndex ] );
-	m_isWaterGridRenderingEnabled = FALSE;
+	m_isWaterGridRenderingEnabled = false;
 
 #ifdef DO_SEISMIC_SIMULATIONS
   m_seismicSimulationList.clear();
@@ -415,14 +415,14 @@ void W3DTerrainVisual::handleSeismicSimulations()
 
               }
     			    m_clientHeightMap->setRawHeight( x, y, heightToUse );
-              m_clientHeightMap->setSeismicUpdateFlag( x, y, TRUE );
+              m_clientHeightMap->setSeismicUpdateFlag( x, y, true );
             }
 
           }
         }
 
         if ( fallCount == 0 )
-          ssn->m_clean = TRUE;
+          ssn->m_clean = true;
 
       }
 
@@ -533,8 +533,8 @@ Bool W3DTerrainVisual::load( AsciiString filename )
 #endif
 
 	// enhancing functionality specific for W3D terrain
-	if( TerrainVisual::load( filename ) == FALSE )
-		return FALSE;  // failed
+	if( TerrainVisual::load( filename ) == false )
+		return false;  // failed
 
 	// open the terrain file
 	CachedFileInputStream fileStrm;
@@ -542,12 +542,12 @@ Bool W3DTerrainVisual::load( AsciiString filename )
 	{
 
 		REF_PTR_RELEASE( m_terrainRenderObject );
-		return FALSE;
+		return false;
 
 	}
 
 	if( m_terrainRenderObject == nullptr )
-		return FALSE;
+		return false;
 
 
   ChunkInputStream *pStrm = &fileStrm;
@@ -677,7 +677,7 @@ Bool W3DTerrainVisual::load( AsciiString filename )
 		m_waterRenderObject->load();
 	}
 
-	return TRUE;  // success
+	return true;  // success
 
 }
 
@@ -703,7 +703,7 @@ Bool W3DTerrainVisual::intersectTerrain( Coord3D *rayStart,
 																				 Coord3D *rayEnd,
 																				 Coord3D *result )
 {
-	Bool hit = FALSE;
+	Bool hit = false;
 
 	// sanity
 	if( rayStart == nullptr || rayEnd == nullptr )
@@ -887,9 +887,9 @@ Bool W3DTerrainVisual::getWaterGridHeight( Real worldX, Real worldY, Real *heigh
 	{
 		//point falls within grid, return correct height
 		m_waterRenderObject->getGridVertexHeight(REAL_TO_INT(gridX),REAL_TO_INT(gridY),height);
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -1145,7 +1145,7 @@ void W3DTerrainVisual::replaceSkyboxTextures(const AsciiString *oldTexName[5], c
 // ------------------------------------------------------------------------------------------------
 Bool W3DTerrainVisual::isXferEnabled() const
 {
-	return TheGlobalData->m_headless == FALSE;
+	return TheGlobalData->m_headless == false;
 }
 
 // ------------------------------------------------------------------------------------------------

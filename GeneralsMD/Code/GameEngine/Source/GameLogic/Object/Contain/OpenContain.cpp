@@ -68,18 +68,18 @@ OpenContainModuleData::OpenContainModuleData()
 {
 
 	m_containMax = CONTAIN_MAX_UNKNOWN;  // means we don't care, infinite, unassigned, whatever
-	m_passengersAllowedToFire = FALSE;
-	m_passengersInTurret = FALSE;
+	m_passengersAllowedToFire = false;
+	m_passengersInTurret = false;
 	m_numberOfExitPaths = 1;
 	m_damagePercentageToUnits = 0;
-	m_isBurnedDeathToUnits = TRUE;
+	m_isBurnedDeathToUnits = true;
 	m_doorOpenTime = 1;
 	m_allowInsideKindOf.clear(); m_allowInsideKindOf.flip();		// everything is allowed
 	m_forbidInsideKindOf.clear();	// nothing is forbidden
-	m_weaponBonusPassedToPassengers = FALSE;
- 	m_allowAlliesInside = TRUE;
- 	m_allowEnemiesInside = TRUE;
- 	m_allowNeutralInside = TRUE;
+	m_weaponBonusPassedToPassengers = false;
+ 	m_allowAlliesInside = true;
+ 	m_allowEnemiesInside = true;
+ 	m_allowNeutralInside = true;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -133,14 +133,14 @@ OpenContain::OpenContain( Thing *thing, const ModuleData* moduleData ) : UpdateM
 	m_doorCloseCountdown = 0;
 
 	m_rallyPoint.zero();
-	m_rallyPointExists = FALSE;
+	m_rallyPointExists = false;
 	m_conditionState.clear();
 	m_firePointStart = -1;
 	m_firePointNext = 0;
 	m_firePointSize = 0;
 	m_noFirePointsInArt = false;
 	m_whichExitPath = 1;
-	m_loadSoundsEnabled = TRUE;
+	m_loadSoundsEnabled = true;
 
   m_passengerAllowedToFire = getOpenContainModuleData()->m_passengersAllowedToFire;
   // overridable by setPass...()  in the parent interface (for use by upgrade module)
@@ -323,10 +323,10 @@ void OpenContain::addToContain( Object *rider )
 	}
 
 	Drawable *riderDraw = rider->getDrawable();
-	Bool wasSelected = FALSE;
+	Bool wasSelected = false;
 	if( riderDraw && riderDraw->isSelected() )
 	{
-		wasSelected = TRUE;
+		wasSelected = true;
 	}
 
 #if defined(RTS_DEBUG)
@@ -894,13 +894,13 @@ void OpenContain::onCollide( Object *other, const Coord3D *loc, const Coord3D *n
 				rider->getAI()->aiExit( getObject(), CMD_FROM_AI );
 			}
 			else
-				removeFromContain( rider, TRUE );
+				removeFromContain( rider, true );
 		}
 	}
 
 
 	// finally, we must have space to contain it.
-	if( !isValidContainerFor( other, TRUE ) )
+	if( !isValidContainerFor( other, true ) )
 		return;
 
 	addToContain(other);
@@ -957,8 +957,8 @@ Bool OpenContain::isValidContainerFor(const Object* obj, Bool checkCapacity) con
 	const OpenContainModuleData *modData = getOpenContainModuleData();
 
 	// if we have any kind of masks set then we must make that check
-	if (obj->isAnyKindOf( modData->m_allowInsideKindOf ) == FALSE ||
-			obj->isAnyKindOf( modData->m_forbidInsideKindOf ) == TRUE)
+	if (obj->isAnyKindOf( modData->m_allowInsideKindOf ) == false ||
+			obj->isAnyKindOf( modData->m_forbidInsideKindOf ) == true)
 	{
 		return false;
 	}
@@ -967,34 +967,34 @@ Bool OpenContain::isValidContainerFor(const Object* obj, Bool checkCapacity) con
  	// check relationship, note that this behavior is defined as the relation between
  	// 'obj' and the container 'us', and not the reverse
  	//
- 	Bool relationshipRestricted = FALSE;
+ 	Bool relationshipRestricted = false;
  	Relationship r = obj->getRelationship( us );
  	switch( r )
  	{
  		case ALLIES:
- 			if( modData->m_allowAlliesInside == FALSE )
- 				relationshipRestricted = TRUE;
+ 			if( modData->m_allowAlliesInside == false )
+ 				relationshipRestricted = true;
  			break;
 
  		case ENEMIES:
- 			if( modData->m_allowEnemiesInside == FALSE )
- 				relationshipRestricted = TRUE;
+ 			if( modData->m_allowEnemiesInside == false )
+ 				relationshipRestricted = true;
  			break;
 
  		case NEUTRAL:
- 			if( modData->m_allowNeutralInside == FALSE )
- 				relationshipRestricted = TRUE;
+ 			if( modData->m_allowNeutralInside == false )
+ 				relationshipRestricted = true;
  			break;
 
  		default:
  			DEBUG_CRASH(( "isValidContainerFor: Undefined relationship (%d) between '%s' and '%s'",
  										r, getObject()->getTemplate()->getName().str(),
  										obj->getTemplate()->getName().str() ));
- 			return FALSE;
+ 			return false;
 
  	}
- 	if( relationshipRestricted == TRUE )
- 		return FALSE;
+ 	if( relationshipRestricted == true )
+ 		return false;
 
 	// all is well
 	return true;
@@ -1228,13 +1228,13 @@ Bool OpenContain::isPassengerAllowedToFire( ObjectID id ) const
   //this flag is owned by opencontain, now, so that the upgrade can override the template data
   //M Lorenzen, 5/6/03
 	if( ! m_passengerAllowedToFire )
-		return FALSE;// Just no, no matter what.
+		return false;// Just no, no matter what.
 
 	// If we are ourselves contained, our passengers need to check with them if they get past us
 	if( getObject()->getContainedBy() != nullptr )
 		return getObject()->getContainedBy()->getContain()->isPassengerAllowedToFire();
 
-	return TRUE;// We say yes, and we are not inside something.
+	return true;// We say yes, and we are not inside something.
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1253,7 +1253,7 @@ void OpenContain::monitorConditionChanges()
 	{
 		currCondition = draw->getModelConditionFlags();
 		if(currCondition != m_conditionState )
-			stateChanged = TRUE;
+			stateChanged = true;
 	}
 
 	// on a state change we should redeploy our occupants
@@ -1309,14 +1309,14 @@ void OpenContain::putObjAtNextFirePoint( Object *obj )
 	if( m_firePointSize == 0 && m_noFirePointsInArt == false )
 	{
 
-		m_firePointSize = getObject()->getMultiLogicalBonePosition("FIREPOINT", MAX_FIRE_POINTS, nullptr, m_firePoints, TRUE );
+		m_firePointSize = getObject()->getMultiLogicalBonePosition("FIREPOINT", MAX_FIRE_POINTS, nullptr, m_firePoints, true );
 
 		//
 		// if there is still no firepoints in the art, we'll set a flag so that we don't
 		// ever go through the art stuff again
 		//
 		if( m_firePointSize == 0 )
-			m_noFirePointsInArt = TRUE;
+			m_noFirePointsInArt = true;
 
 	}
 
@@ -1324,7 +1324,7 @@ void OpenContain::putObjAtNextFirePoint( Object *obj )
 	// if there are no fire points in the art we just put the object at the center
 	// of the object
 	//
-	if( m_noFirePointsInArt == TRUE )
+	if( m_noFirePointsInArt == true )
 	{
 		const Coord3D *pos = getObject()->getPosition();
 
@@ -1444,7 +1444,7 @@ void OpenContain::markAllPassengersDetected()
 void OpenContain::onSelling()
 {
 	// An OpenContain tells everyone to leave.
-	orderAllPassengersToExit( CMD_FROM_AI, FALSE );
+	orderAllPassengersToExit( CMD_FROM_AI, false );
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1649,7 +1649,7 @@ Real OpenContain::getDamagePercentageToUnits()
 //-------------------------------------------------------------------------------------------------
 Bool OpenContain::isEnclosingContainerFor( const Object * ) const
 {
-	return TRUE;
+	return true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1704,7 +1704,7 @@ Bool OpenContain::getNaturalRallyPoint( Coord3D& rallyPoint, Bool offset )  cons
 	{
 		rallyPoint = *getObject()->getPosition();
 	}
-	return TRUE;
+	return true;
 }
 
 
@@ -1718,7 +1718,7 @@ Bool OpenContain::getNaturalRallyPoint( Coord3D& rallyPoint, Bool offset )  cons
 void testForAttackingProc( Object *obj, void *userData )
 {
 	Bool *info = (Bool*)userData;
-  if ( *info == TRUE )
+  if ( *info == true )
     return;
 
   *info = ( obj->testStatus( OBJECT_STATUS_IS_ATTACKING ) );
@@ -1728,9 +1728,9 @@ void testForAttackingProc( Object *obj, void *userData )
 //-------------------------------------------------------------------------------------------------
 Bool OpenContain::isAnyRiderAttacking() const
 {
-  Bool wellIsHe = FALSE;
+  Bool wellIsHe = false;
 
-	((ContainModuleInterface*)this)->iterateContained(testForAttackingProc, &wellIsHe, FALSE );
+	((ContainModuleInterface*)this)->iterateContained(testForAttackingProc, &wellIsHe, false );
 
   return wellIsHe;
 }
@@ -1795,7 +1795,7 @@ void OpenContain::xfer( Xfer *xfer )
 	{
 
 		// the containment list should be empty at this time
-		if( m_containList.empty() == FALSE )
+		if( m_containList.empty() == false )
 		{
 #if 1
 			// srj sez: yeah, it SHOULD be, but a few rogue things come into existence (via their ctor) preloaded
@@ -1898,7 +1898,7 @@ void OpenContain::xfer( Xfer *xfer )
 	{
 
 		// the map should be empty now
-		if( m_objectEnterExitInfo.empty() == FALSE )
+		if( m_objectEnterExitInfo.empty() == false )
 		{
 
 			DEBUG_CRASH(( "OpenContain::xfer - m_objectEnterExitInfo should be empty, but is not" ));
@@ -1946,7 +1946,7 @@ void OpenContain::loadPostProcess()
 	UpdateModule::loadPostProcess();
 
 	// the containment list should be empty at this time
-	if( m_containList.empty() == FALSE )
+	if( m_containList.empty() == false )
 	{
 
 		DEBUG_CRASH(( "OpenContain::loadPostProcess - Contain list should be empty before load but is not" ));
@@ -1980,7 +1980,7 @@ void OpenContain::loadPostProcess()
 
 		// remove this object from the world if we need to
 		if( isEnclosingContainerFor( obj ) )
-			addOrRemoveObjFromWorld( obj, FALSE );
+			addOrRemoveObjFromWorld( obj, false );
 
 		// record in the object who we are contained by
 		obj->friend_setContainedBy( us );

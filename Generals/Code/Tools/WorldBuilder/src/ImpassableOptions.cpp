@@ -35,7 +35,7 @@ ImpassableOptions::ImpassableOptions(CWnd* pParent, Real defaultSlope) :
 {
 	// nada to do
 	m_showImpassableAreas = TheTerrainRenderObject->getShowImpassableAreas();
-	TheTerrainRenderObject->setShowImpassableAreas(TRUE);
+	TheTerrainRenderObject->setShowImpassableAreas(true);
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -49,15 +49,15 @@ Bool ImpassableOptions::ValidateSlope()
 {
 	if (m_slopeToShow < 0.0f) {
 		m_slopeToShow = 0.0f;
-		return FALSE;
+		return false;
 	}
 
 	if (m_slopeToShow >= 90.0f) {
 		m_slopeToShow = 89.9f;
-		return FALSE;
+		return false;
 	}
 
-	return TRUE;
+	return true;
 }
 
 //-------------------------------------------------------------------------------------------------

@@ -97,7 +97,7 @@ static void drawButtonText( GameWindow *window, WinInstanceData *instData )
 	text->setWordWrapCentered( BitIsSet( instData->getStatus(), WIN_STATUS_WRAP_CENTERED ));
 	text->setWordWrap(size.x);
 	// get the right text color
-	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == FALSE )
+	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == false )
 	{
 		textColor = window->winGetDisabledTextColor();
 		dropColor = window->winGetDisabledTextBorderColor();
@@ -158,7 +158,7 @@ void W3DGadgetPushButtonDraw( GameWindow *window, WinInstanceData *instData )
 	// get pointer to image we want to draw depending on our state,
 	// see GadgetPushButton.h for info
 	//
-	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == FALSE )
+	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == false )
 	{
 
 		if( BitIsSet( instData->getState(), WIN_STATE_SELECTED ) )
@@ -326,7 +326,7 @@ void W3DGadgetPushButtonImageDrawOne( GameWindow *window,
 	{
 		//Certain buttons have the option to specify specific images for
 		//altered states. If they do, then we won't render the auto-overlay versions.
-		if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == FALSE )
+		if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == false )
 		{
 
 			if( BitIsSet( instData->getState(), WIN_STATE_SELECTED ) )
@@ -505,7 +505,7 @@ void W3DGadgetPushButtonImageDrawThree(GameWindow *window, WinInstanceData *inst
 	// get pointer to image we want to draw depending on our state,
 	// see GadgetPushButton.h for info
 	//
-	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == FALSE )
+	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == false )
 	{
 
 		if( BitIsSet( instData->getState(), WIN_STATE_SELECTED ) )
@@ -639,7 +639,7 @@ void W3DGadgetPushButtonImageDrawThree(GameWindow *window, WinInstanceData *inst
 			TheWindowManager->winDrawImage( centerImage,
 																			start.x, start.y,
 																			end.x, end.y );
-			TheDisplay->enableClipping(FALSE);
+			TheDisplay->enableClipping(false);
 		}
 
 		// draw left end

@@ -245,8 +245,8 @@ GameEngine::GameEngine()
 	// initialize to non garbage values
 	m_logicTimeAccumulator = 0.0f;
 	m_exitCode = 0;
-	m_quitting = FALSE;
-	m_isActive = FALSE;
+	m_quitting = false;
+	m_isActive = false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -675,22 +675,22 @@ void GameEngine::init()
 		{
 			// just quit, since the map cache has already updated
 			//populateMapListbox(nullptr, true, true);
-			m_quitting = TRUE;
+			m_quitting = true;
 		}
 
 		// load the initial shell screen
 		//TheShell->push( "Menus/MainMenu.wnd" );
 
 		// This allows us to run a map from the command line
-		if (TheGlobalData->m_initialFile.isEmpty() == FALSE)
+		if (TheGlobalData->m_initialFile.isEmpty() == false)
 		{
 			AsciiString fname = TheGlobalData->m_initialFile;
 			fname.toLower();
 
 			if (fname.endsWithNoCase(".map"))
 			{
-				TheWritableGlobalData->m_shellMapOn = FALSE;
-				TheWritableGlobalData->m_playIntro = FALSE;
+				TheWritableGlobalData->m_shellMapOn = false;
+				TheWritableGlobalData->m_playIntro = false;
 				TheWritableGlobalData->m_pendingFile = TheGlobalData->m_initialFile;
 
 				// shutdown the top, but do not pop it off the stack
@@ -710,7 +710,7 @@ void GameEngine::init()
 		{
 			if (TheMapCache->findMap(TheGlobalData->m_shellMapName) == nullptr)
 			{
-				TheWritableGlobalData->m_shellMapOn = FALSE;
+				TheWritableGlobalData->m_shellMapOn = false;
 			}
 		}
 
@@ -748,7 +748,7 @@ void GameEngine::reset()
 
 	WindowLayout *background = TheWindowManager->winCreateLayout("Menus/BlankWindow.wnd");
 	DEBUG_ASSERTCRASH(background,("We Couldn't Load Menus/BlankWindow.wnd"));
-	background->hide(FALSE);
+	background->hide(false);
 	background->bringForward();
 	background->getFirstWindow()->winClearStatus(WIN_STATUS_IMAGE);
 	Bool deleteNetwork = false;
@@ -939,7 +939,7 @@ void GameEngine::execute()
 							}
 							TheGameLogic->clearGameData();
 						}
-						TheGameEngine->setQuitting(TRUE);
+						TheGameEngine->setQuitting(true);
 					}
 				}
 			}
@@ -1028,7 +1028,7 @@ void updateTGAtoDDS()
 	}
 
 	FilenameList files;
-	TheLocalFileSystem->getFileListInDirectory("Art\\Textures\\", "", "*.tga", files, TRUE);
+	TheLocalFileSystem->getFileListInDirectory("Art\\Textures\\", "", "*.tga", files, true);
 	FilenameList::iterator it;
 	for (it = files.begin(); it != files.end(); ++it) {
 		AsciiString filenameTGA = *it;
@@ -1052,17 +1052,17 @@ void updateTGAtoDDS()
 		filenameDDS.truncateBy(3); // tga
 		filenameDDS.concat("dds");
 
-		Bool needsToBeUpdated = FALSE;
+		Bool needsToBeUpdated = false;
 		FileInfo infoDDS;
 		if (TheFileSystem->doesFileExist(filenameDDS.str())) {
 			TheFileSystem->getFileInfo(filenameDDS, &infoDDS);
 			if (infoTGA.timestampHigh > infoDDS.timestampHigh ||
 					(infoTGA.timestampHigh == infoDDS.timestampHigh &&
 					 infoTGA.timestampLow > infoDDS.timestampLow)) {
-				needsToBeUpdated = TRUE;
+				needsToBeUpdated = true;
 			}
 		} else {
-			needsToBeUpdated = TRUE;
+			needsToBeUpdated = true;
 		}
 
 		if (!needsToBeUpdated) {

@@ -81,6 +81,6 @@ protected:
 	/// This is the game logic execution function that all real CrateCollides will implement
 	virtual Bool executeCrateBehavior( Object *other ) override;
 
-	virtual Bool isSabotageBuildingCrateCollide() const override { return TRUE; }
+	virtual Bool isSabotageBuildingCrateCollide() const override { return true; }
 
 };

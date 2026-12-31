@@ -86,7 +86,7 @@ void Connection::init() {
 		m_latencies[i] = 0;
 	}
 	m_averageLatency = 0;
-	m_isQuitting = FALSE;
+	m_isQuitting = false;
 	m_quitTime = 0;
 }
 
@@ -211,14 +211,14 @@ void Connection::clearCommandsExceptFrom( Int playerIndex )
 
 Bool Connection::isQueueEmpty() {
 	if (m_netCommandList->getFirstMessage() == nullptr) {
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 void Connection::setQuitting()
 {
-	m_isQuitting = TRUE;
+	m_isQuitting = true;
 	m_quitTime = timeGetTime();
 	DEBUG_LOG(("Connection::setQuitting() at time %d", m_quitTime));
 }
@@ -230,7 +230,7 @@ void Connection::setQuitting()
 UnsignedInt Connection::doSend() {
 	Int numpackets = 0;
 	time_t curtime = timeGetTime();
-	Bool couldQueue = TRUE;
+	Bool couldQueue = true;
 
 	// Do this check first, since it's an important fail-safe
 	if (m_isQuitting && curtime > m_quitTime + MaxQuitFlushTime)
@@ -252,7 +252,7 @@ UnsignedInt Connection::doSend() {
 		NetPacket packet;
 		packet.setAddress(m_user->GetIPAddr(), m_user->GetPort());
 
-		Bool notDone = TRUE;
+		Bool notDone = true;
 
 		// add the command messages until either we run out of messages or the packet is full.
 		while ((msg != nullptr) && notDone) {
@@ -336,9 +336,9 @@ NetCommandRef * Connection::processAck(UnsignedShort commandID, UnsignedByte ori
 	}
 
 #if defined(RTS_DEBUG)
-	Bool doDebug = FALSE;
+	Bool doDebug = false;
 	if (temp->getCommand()->getNetCommandType() == NETCOMMANDTYPE_DISCONNECTFRAME) {
-		doDebug = TRUE;
+		doDebug = true;
 	}
 #endif
 
@@ -349,7 +349,7 @@ NetCommandRef * Connection::processAck(UnsignedShort commandID, UnsignedByte ori
 	m_latencies[index] = lat;
 
 #if defined(RTS_DEBUG)
-	if (doDebug == TRUE) {
+	if (doDebug == true) {
 		DEBUG_LOG(("Connection::processAck - disconnect frame command %d found, removing from command list.", commandID));
 	}
 #endif

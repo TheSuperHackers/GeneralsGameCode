@@ -118,7 +118,7 @@ UpdateSleepTime HealContain::update()
 		doneHealing = doHeal( obj, modData->m_framesForFullHeal );
 
 		// if we're done healing, we need to remove us from the healing container
-		if( doneHealing == TRUE )
+		if( doneHealing == true )
 		{
 			ExitDoorType exitDoor = reserveDoorForExit(obj->getTemplate(), obj);
 			if (exitDoor != DOOR_NONE_AVAILABLE)
@@ -136,7 +136,7 @@ UpdateSleepTime HealContain::update()
 // ------------------------------------------------------------------------------------------------
 Bool HealContain::doHeal( Object *obj, UnsignedInt framesForFullHeal )
 {
-	Bool doneHealing = FALSE;
+	Bool doneHealing = false;
 
 	// setup the healing damageInfo structure with all but the amount
 	DamageInfo healInfo;
@@ -158,7 +158,7 @@ Bool HealContain::doHeal( Object *obj, UnsignedInt framesForFullHeal )
 		body->attemptHealing( &healInfo );
 
 		// we're done healing
-		doneHealing = TRUE;
+		doneHealing = true;
 
 	}
 	else

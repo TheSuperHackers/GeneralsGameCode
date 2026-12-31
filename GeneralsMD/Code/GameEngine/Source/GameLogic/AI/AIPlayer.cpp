@@ -1174,7 +1174,7 @@ void AIPlayer::onUnitProduced( Object *factory, Object *unit )
 Bool AIPlayer::computeSuperweaponTarget(const SpecialPowerTemplate *power, Coord3D *retPos, Int playerNdx, Real weaponRadius)
 {
 
-  Bool success = FALSE;
+  Bool success = false;
 
 	Region2D bounds;
 	getPlayerStructureBounds(&bounds, playerNdx);
@@ -1219,12 +1219,12 @@ Bool AIPlayer::computeSuperweaponTarget(const SpecialPowerTemplate *power, Coord
 	Coord3D bestPos;
 	Int x, y, xDelta, yDelta, xIndex, yIndex, xStart, yStart;
 
-	Bool targetMilitaryUnits = TRUE;
+	Bool targetMilitaryUnits = true;
 	if( power->getSpecialPowerType() == SPECIAL_SNEAK_ATTACK )
 	{
 		//Military units will have a negative effect on where to drop the special power.
 		//We want to target rich areas that are poorly defended or undefended.
-		targetMilitaryUnits = FALSE;
+		targetMilitaryUnits = false;
 	}
 
 	//Randomize which way we iterate the grid. We don't always want to start in the bottom left corner incase
@@ -1349,20 +1349,20 @@ Int AIPlayer::getPlayerSuperweaponValue(Coord3D *center, Int playerNdx, Real rad
 				if (!pObj)
 					continue;
 
-				Bool applyNegValue = FALSE;
+				Bool applyNegValue = false;
 				if( !includeMilitaryUnits )
 				{
 					if( pObj->isKindOf( KINDOF_FS_BASE_DEFENSE ) || pObj->isKindOf( KINDOF_TECH_BASE_DEFENSE ) )
 					{
 						//Hostile structure
-						applyNegValue = TRUE;
+						applyNegValue = true;
 					}
 					else if( pObj->isKindOf( KINDOF_VEHICLE ) || pObj->isKindOf( KINDOF_INFANTRY ) )
 					{
 						if( !pObj->isKindOf( KINDOF_DOZER ) && !pObj->isKindOf( KINDOF_HARVESTER ) )
 						{
 							//Hostile unit.
-							applyNegValue = TRUE;
+							applyNegValue = true;
 						}
 					}
 				}
@@ -1434,7 +1434,7 @@ Bool AIPlayer::startTraining( WorkOrder *order, Bool busyOK, AsciiString teamNam
 		}
 	}
 
-	return FALSE;
+	return false;
 
 }
 
@@ -1465,7 +1465,7 @@ Object *AIPlayer::findFactory(const ThingTemplate *thing, Bool busyOK)
 			// If it doesn't produce, continue.
 			if (!pu) continue;
 			// if we can't create the unit do nothing
-			if( TheBuildAssistant->isPossibleToMakeUnit( factory, thing ) == FALSE )
+			if( TheBuildAssistant->isPossibleToMakeUnit( factory, thing ) == false )
 				continue;
 			// If the factory is not busy, return it.
 			Bool busy = pu->getProductionCount()>0;
@@ -1821,7 +1821,7 @@ void AIPlayer::buildUpgrade(const AsciiString &upgrade)
 
 
 	// No money.
-	if( TheUpgradeCenter->canAffordUpgrade( m_player, curUpgrade ) == FALSE ) {
+	if( TheUpgradeCenter->canAffordUpgrade( m_player, curUpgrade ) == false ) {
 		AsciiString msg = TheNameKeyGenerator->keyToName(m_player->getPlayerNameKey());
 		msg.concat(" lacks money to build upgrade ");
 		msg.concat(upgrade);
@@ -2014,10 +2014,10 @@ Bool AIPlayer::calcClosestConstructionZoneLocation( const ThingTemplate *constru
 {
 	if( !constructTemplate || !location )
 	{
-		return FALSE;
+		return false;
 	}
 
-  Bool success = FALSE;
+  Bool success = false;
 
 	// offset back towards the base.
 	Coord2D offset;
@@ -2096,13 +2096,13 @@ Bool AIPlayer::calcClosestConstructionZoneLocation( const ThingTemplate *constru
 	{
 		//We succeeded in calculating the best position.
 		location->set( newPos );
-    success = TRUE;
+    success = true;
 	}
 	else
 	{
 		//We failed to calculate a position, so zero out the position.
 		location->zero();
-    success = FALSE;
+    success = false;
 	}
 
 	TheTerrainVisual->removeAllBibs();	// isLocationLegalToBuild adds bib feedback, turn it off.  jba.
@@ -2801,8 +2801,8 @@ void AIPlayer::checkReadyTeams()
 			TeamInQueue *team = iter.cur();
 			// If 60 seconds passed, start anyway.
 			Bool timeExpired = team->m_frameStarted+60*LOGICFRAMES_PER_SECOND < TheGameLogic->getFrame();
-			Bool allIdle=TRUE;
-			Bool anyIdle = FALSE;
+			Bool allIdle=true;
+			Bool anyIdle = false;
 			if (team->m_reinforcement) {
 				Object *obj = TheGameLogic->findObjectByID(team->m_reinforcementID);
 				if (obj && obj->getAIUpdateInterface()) {
@@ -3214,7 +3214,7 @@ void AIPlayer::queueDozer()
 				order->m_factoryID = INVALID_ID;
 				order->m_numRequired = 1;
 				order->m_required = true;
-				order->m_isResourceGatherer = FALSE;
+				order->m_isResourceGatherer = false;
 				// prepend to head of list
 				order->m_next = nullptr;
 				TeamInQueue *team = newInstance(TeamInQueue);
@@ -3355,7 +3355,7 @@ void AIPlayer::xfer( Xfer *xfer )
 	// team build queue count
 	UnsignedShort teamBuildQueueCount = 0;
 	for( DLINK_ITERATOR< TeamInQueue > teamInQueueIt = iterate_TeamBuildQueue();
-			 teamInQueueIt.done() == FALSE;
+			 teamInQueueIt.done() == false;
 			 teamInQueueIt.advance() )
 		teamBuildQueueCount++;
 	xfer->xferUnsignedShort( &teamBuildQueueCount );
@@ -3366,7 +3366,7 @@ void AIPlayer::xfer( Xfer *xfer )
 	{
 
 		for( DLINK_ITERATOR< TeamInQueue > teamInQueueIt = iterate_TeamBuildQueue();
-				 teamInQueueIt.done() == FALSE;
+				 teamInQueueIt.done() == false;
 				 teamInQueueIt.advance() )
 		{
 
@@ -3414,7 +3414,7 @@ void AIPlayer::xfer( Xfer *xfer )
 	// team ready queue count
 	UnsignedShort teamReadyQueueCount = 0;
 	for( DLINK_ITERATOR< TeamInQueue > teamReadyQueueIt = iterate_TeamReadyQueue();
-			 teamReadyQueueIt.done() == FALSE;
+			 teamReadyQueueIt.done() == false;
 			 teamReadyQueueIt.advance() )
 		teamReadyQueueCount++;
 	xfer->xferUnsignedShort( &teamReadyQueueCount );
@@ -3425,7 +3425,7 @@ void AIPlayer::xfer( Xfer *xfer )
 	{
 
 		for( DLINK_ITERATOR< TeamInQueue > teamReadyQueueIt = iterate_TeamReadyQueue();
-				 teamReadyQueueIt.done() == FALSE;
+				 teamReadyQueueIt.done() == false;
 				 teamReadyQueueIt.advance() )
 		{
 

@@ -113,7 +113,7 @@ inline Bool GhostObjectManager::trackAllPlayers() const
 class GhostObjectManagerDummy : public GhostObjectManager
 {
 public:
-	virtual Bool isXferEnabled() const override { return FALSE; }
+	virtual Bool isXferEnabled() const override { return false; }
 	virtual void reset() override {}
 	virtual GhostObject *addGhostObject(Object *object, PartitionData *pd) override { return nullptr; }
 	virtual void removeGhostObject(GhostObject *mod) override {}

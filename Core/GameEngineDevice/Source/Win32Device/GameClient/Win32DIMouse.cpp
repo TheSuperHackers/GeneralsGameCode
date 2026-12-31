@@ -413,7 +413,7 @@ void DirectInputMouse::setMouseLimits()
 	// window cause it's annoying to mouse out of the window and click
 	// on a background window.
 	//
-	if( TheDisplay && TheDisplay->getWindowed() == TRUE )
+	if( TheDisplay && TheDisplay->getWindowed() == true )
 	{
 		RECT windowRect;
 

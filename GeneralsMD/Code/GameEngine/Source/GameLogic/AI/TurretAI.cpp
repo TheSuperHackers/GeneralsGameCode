@@ -209,7 +209,7 @@ TurretAIData::TurretAIData()
 	m_maxIdleScanInterval = 9999999;
 	m_recenterTime = 2*LOGICFRAMES_PER_SECOND;
 	m_initiallyDisabled = false;
-	m_firesWhileTurning = FALSE;
+	m_firesWhileTurning = false;
 	m_isAllowsPitch = false;
 }
 
@@ -466,7 +466,7 @@ Bool TurretAI::isWeaponSlotOkToFire(WeaponSlotType wslot) const
 {
   // If we turrets are linked, ai wants us to fire together, regardless of slot
   if( getOwner()->getAI()->areTurretsLinked() )
-    return TRUE;
+    return true;
 
 	return isWeaponSlotOnTurret(wslot);
 }
@@ -492,7 +492,7 @@ void TurretAI::notifyFired()
 //----------------------------------------------------------------------------------------------------------
 void TurretAI::notifyNewVictimChosen(Object* victim)
 {
-	setTurretTargetObject(victim, FALSE);
+	setTurretTargetObject(victim, false);
 }
 
 //----------------------------------------------------------------------------------------------------------
@@ -892,7 +892,7 @@ void TurretAI::friend_checkForIdleMoodTarget()
 	Object* enemy = ai->getNextMoodTarget( true, true );
 	if (enemy)
 	{
-		setTurretTargetObject(enemy, FALSE);
+		setTurretTargetObject(enemy, false);
 		obj->chooseBestWeaponForTarget(enemy, PREFER_MOST_DAMAGE, CMD_FROM_AI);
 		// set this magic flag to indicate that this was an independent attack-of-opportunity,
 		// and we should check to see if out-of-range, and if so, nuke it
@@ -1018,7 +1018,7 @@ StateReturnType TurretAIAimTurretState::update()
 			{
 				if (turret->friend_getTargetWasSetByIdleMood())
 				{
-					turret->setTurretTargetObject(nullptr, FALSE);
+					turret->setTurretTargetObject(nullptr, false);
 				}
 				return STATE_FAILURE;
 			}

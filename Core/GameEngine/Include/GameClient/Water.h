@@ -101,7 +101,7 @@ class WaterTransparencySetting : public Overridable
 			m_radarColor.green = 0.55f;
 			m_radarColor.blue = 1.0f;
 			m_standingWaterTexture = "TWWater01.tga";
-			m_additiveBlend = FALSE;
+			m_additiveBlend = false;
 
 			m_skyboxTextureN = "TSMorningN.tga";
 			m_skyboxTextureE = "TSMorningE.tga";

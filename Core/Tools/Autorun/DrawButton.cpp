@@ -297,9 +297,9 @@ bool DrawButton::Is_Mouse_In_Region ( int mouse_x, int mouse_y )
 		( mouse_y >= rect.top )		&&
 		( mouse_x <= rect.left + StretchedWidth ) &&
 		( mouse_y <= rect.top  + StretchedHeight )) {
-		return ( TRUE );
+		return ( true );
 	}
-	return ( FALSE );
+	return ( false );
 }
 
 //*****************************************************************************

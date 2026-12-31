@@ -120,7 +120,7 @@ void ArchiveFileSystem::loadIntoDirectoryTree(ArchiveFile* archiveFile)
 
 	FilenameList filenameList;
 
-	archiveFile->getFileListInDirectory("", "", "*", filenameList, TRUE);
+	archiveFile->getFileListInDirectory("", "", "*", filenameList, true);
 
 	FilenameListIter it = filenameList.begin();
 
@@ -243,17 +243,17 @@ File * ArchiveFileSystem::openFile(const Char *filename, Int access, FileInstanc
 Bool ArchiveFileSystem::getFileInfo(const AsciiString& filename, FileInfo *fileInfo, FileInstance instance) const
 {
 	if (fileInfo == nullptr) {
-		return FALSE;
+		return false;
 	}
 
 	if (filename.isEmpty()) {
-		return FALSE;
+		return false;
 	}
 
 	ArchiveFile* archive = getArchiveFile(filename, instance);
 
 	if (archive == nullptr)
-		return FALSE;
+		return false;
 
 	return archive->getFileInfo(filename, fileInfo);
 }

@@ -58,7 +58,7 @@ UpdateSleepTime ObjectDefectionHelper::update()
 	UnsignedInt now = TheGameLogic->getFrame();
 	if (now >= m_defectionDetectionEnd)
 	{
-		obj->friend_setUndetectedDefector(FALSE);
+		obj->friend_setUndetectedDefector(false);
 
 		// timer has reached zero, so we flash white once!!!! -- lorenzen
 		if (draw && m_doDefectorFX)
@@ -81,7 +81,7 @@ UpdateSleepTime ObjectDefectionHelper::update()
 		// PLEASE NOTE:
 		// checking the is_attacking statusbit above, only handles weapon related attacks...
 		// I also set m_undetectedDefector = FALSE in the groupDoSpecialPower[...]() functions;
-		obj->friend_setUndetectedDefector(FALSE);
+		obj->friend_setUndetectedDefector(false);
 		return UPDATE_SLEEP_FOREVER;	// hey, we're done.
 	}
 

@@ -70,7 +70,7 @@ OCLSpecialPowerModuleData::OCLSpecialPowerModuleData()
 	m_defaultOCL = nullptr;
 	m_upgradeOCL.clear();
 	m_createLoc = CREATE_AT_EDGE_NEAR_SOURCE;
-	m_isOCLAdjustPositionToPassable = FALSE;
+	m_isOCLAdjustPositionToPassable = false;
 }
 
 //-------------------------------------------------------------------------------------------------

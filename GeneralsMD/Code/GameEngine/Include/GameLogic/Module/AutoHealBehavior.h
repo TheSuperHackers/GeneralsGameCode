@@ -65,15 +65,15 @@ public:
 	AutoHealBehaviorModuleData()
 	{
 		m_initiallyActive = false;
-		m_singleBurst = FALSE;
+		m_singleBurst = false;
 		m_healingAmount = 0;
 		m_healingDelay = UINT_MAX;
 		m_startHealingDelay = 0;
 		m_radius = 0.0f;
 		m_radiusParticleSystemTmpl = nullptr;
 		m_unitHealPulseParticleSystemTmpl = nullptr;
-		m_affectsWholePlayer = FALSE;
-		m_skipSelfForHealing = FALSE;
+		m_affectsWholePlayer = false;
+		m_skipSelfForHealing = false;
 		SET_ALL_KINDOFMASK_BITS( m_kindOf );
 		m_forbiddenKindOf.clear();
 	}

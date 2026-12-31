@@ -85,10 +85,10 @@ static Bool appearsToContainFriendlies(const Object* obj, const Object* otherObj
 // the above test is wrong; we want to know how WE consider THEM, not how THEY consider US
 		if (otherPlayer && obj->getTeam()->getRelationship(otherPlayer->getDefaultTeam()) != ENEMIES)
 		{
-			return TRUE;
+			return true;
 		}
 	}
-	return FALSE;
+	return false;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -114,11 +114,11 @@ static Bool isObjectShroudedForAction ( const Object *source, const Object *targ
 			target->getShroudedStatus( source->getControllingPlayer()->getPlayerIndex() ) >= OBJECTSHROUD_FOGGED
 			)
 		{
-			return TRUE;
+			return true;
 		}
 	}
 
-	return FALSE;
+	return false;
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -144,60 +144,60 @@ Bool ActionManager::canGetRepairedAt( const Object *obj, const Object *repairDes
 
 	// sanity
 	if( obj == nullptr || repairDest == nullptr )
-		return FALSE;
+		return false;
 
 	Relationship r = obj->getRelationship(repairDest);
 
 	// only available by our allies
 	if( r != ALLIES )
-		return FALSE;
+		return false;
 
 	// dead objects cannot be repaired
 	if( obj->isEffectivelyDead() )
-		return FALSE;
+		return false;
 
 	// If I can't move, I can't get repaired
 	if( !obj->isMobile() )
-		return FALSE;
+		return false;
 
 	// nothing can be done with things that are under construction
 	if( obj->getStatusBits().test( OBJECT_STATUS_UNDER_CONSTRUCTION ) ||
 			repairDest->getStatusBits().test( OBJECT_STATUS_UNDER_CONSTRUCTION ) )
-		return FALSE;
+		return false;
 
 	// Can't get repaired at something being sold
 	if( repairDest->testStatus(OBJECT_STATUS_SOLD) )
-		return FALSE;
+		return false;
 
 	// only vehicles can go get repaired at something
-	if( obj->isKindOf( KINDOF_VEHICLE ) == FALSE )
-		return FALSE;
+	if( obj->isKindOf( KINDOF_VEHICLE ) == false )
+		return false;
 
 	// vehicles can only be repaired at something that is designated as a repair pad
 	if (obj->isKindOf( KINDOF_AIRCRAFT ))
 	{
 		// aircraft require an airfield.
 		if( !obj->isAboveTerrain() ||
-					repairDest->isKindOf( KINDOF_FS_AIRFIELD ) == FALSE )
-			return FALSE;
+					repairDest->isKindOf( KINDOF_FS_AIRFIELD ) == false )
+			return false;
 	}
 	else
 	{
-		if( repairDest->isKindOf( KINDOF_REPAIR_PAD ) == FALSE )
-			return FALSE;
+		if( repairDest->isKindOf( KINDOF_REPAIR_PAD ) == false )
+			return false;
 	}
 
 	// if I am at full health, I can't get repair there
 	BodyModuleInterface *body = obj->getBodyModule();
 	if( body->getHealth() == body->getMaxHealth() )
-		return FALSE;
+		return false;
 
 	// if the target is in the shroud, we can't do anything
 	if (isObjectShroudedForAction(obj, repairDest, commandSource))
-		return FALSE;
+		return false;
 
 	// all is well, we can be repaired here
-	return TRUE;
+	return true;
 
 }
 
@@ -209,37 +209,37 @@ Bool ActionManager::canTransferSuppliesAt( const Object *obj, const Object *tran
 
 	// sanity
 	if( obj == nullptr || transferDest == nullptr )
-		return FALSE;
+		return false;
 
 	if( transferDest->isEffectivelyDead() )
 	{
-		return FALSE;
+		return false;
 	}
 
 	// nothing can be done with things that are under construction
 	if( obj->getStatusBits().test( OBJECT_STATUS_UNDER_CONSTRUCTION ) ||
 			transferDest->getStatusBits().test( OBJECT_STATUS_UNDER_CONSTRUCTION ) )
-		return FALSE;
+		return false;
 
 	// Can't transfer at something being sold
 	if( transferDest->testStatus(OBJECT_STATUS_SOLD) )
-		return FALSE;
+		return false;
 
 	// I must be something with a Supply Transferring AI interface
 	const AIUpdateInterface *ai= obj->getAI();
 	if( ai == nullptr )
-		return FALSE;
+		return false;
 
 	const SupplyTruckAIInterface* supplyTruck = ai->getSupplyTruckAIInterface();
 	if( supplyTruck == nullptr )
-		return FALSE;
+		return false;
 
 	// If it is a warehouse, it must have boxes left and not be an enemy
 	static const NameKeyType key_warehouseUpdate = NAMEKEY("SupplyWarehouseDockUpdate");
 	SupplyWarehouseDockUpdate *warehouseModule = (SupplyWarehouseDockUpdate*)transferDest->findUpdateModule( key_warehouseUpdate );
 	if( warehouseModule )
 		if( warehouseModule->getBoxesStored() == 0 || transferDest->getRelationship( obj ) == ENEMIES )
-			return FALSE;
+			return false;
 
 	// if it is a supply center, I must have boxes, and must be controlled by the same player
 	// (not merely an ally... otherwise you may find yourself funding your allies. ick.)
@@ -247,17 +247,17 @@ Bool ActionManager::canTransferSuppliesAt( const Object *obj, const Object *tran
 	SupplyCenterDockUpdate *centerModule = (SupplyCenterDockUpdate*)transferDest->findUpdateModule( key_centerUpdate );
 	if( centerModule  )
 		if( supplyTruck->getNumberBoxes() == 0  || transferDest->getControllingPlayer() != obj->getControllingPlayer() )
-			return FALSE;
+			return false;
 
 	// if he is not a warehouse or a center, then shut the hell up
 	if( (warehouseModule == nullptr)  &&  (centerModule == nullptr) )
-		return FALSE;
+		return false;
 
 	// We do not check ClearToApproach, as it is a temporary failure that is handled
 	// in the state logic.  This function is for Legality, not conditionals.
 	// however, we DO check for the unit to be available (cf Chinook) (srj)
 	if (!supplyTruck->isAvailableForSupplying())
-		return FALSE;
+		return false;
 
 	// if the target is in the shroud, we can't do anything
 //	if (isObjectShroudedForAction(obj, transferDest))
@@ -271,12 +271,12 @@ Bool ActionManager::canTransferSuppliesAt( const Object *obj, const Object *tran
 		if( objPlayer->getPlayerType() == PLAYER_HUMAN &&
 			transferDest->getShroudedStatus( objPlayer->getPlayerIndex() ) == OBJECTSHROUD_SHROUDED )
 		{
-			return FALSE;
+			return false;
 		}
 	}
 
 	// all is well, we can transfer here
-	return TRUE;
+	return true;
 
 }
 
@@ -294,7 +294,7 @@ Bool ActionManager::canDockAt( const Object *obj, const Object *dockDest, Comman
 			break;
 	}
 	if( di == nullptr )
-		return FALSE;  // no dock update interface, can't possibly dock
+		return false;  // no dock update interface, can't possibly dock
 
 /*
 	// can't dock if the dock is closed
@@ -303,8 +303,8 @@ Bool ActionManager::canDockAt( const Object *obj, const Object *dockDest, Comman
 */
 
 	// transferring supplies is a valid docking action
-	if( canTransferSuppliesAt( obj, dockDest ) == TRUE )
-		return TRUE;
+	if( canTransferSuppliesAt( obj, dockDest ) == true )
+		return true;
 
 	// units and infantry can dock with a railed transport
 	static const NameKeyType key = NAMEKEY( "RailedTransportDockUpdate" );
@@ -313,12 +313,12 @@ Bool ActionManager::canDockAt( const Object *obj, const Object *dockDest, Comman
 	{
 
 		if( obj->isKindOf( KINDOF_VEHICLE ) || obj->isKindOf( KINDOF_INFANTRY ) )
-			return TRUE;
+			return true;
 
 	}
 
 	// cannot dock
-	return FALSE;
+	return false;
 
 }
 
@@ -329,48 +329,48 @@ Bool ActionManager::canGetHealedAt( const Object *obj, const Object *healDest, C
 
 	// sanity
 	if( obj == nullptr || healDest == nullptr )
-		return FALSE;
+		return false;
 
 	Relationship r = obj->getRelationship(healDest);
 
 	// only available by our allies
 	if( r != ALLIES )
-		return FALSE;
+		return false;
 
 	// dead objects cannot be healed
 	if( healDest->isEffectivelyDead() )
-		return FALSE;
+		return false;
 
 	// nothing can be done with things that are under construction
 	if( obj->getStatusBits().test( OBJECT_STATUS_UNDER_CONSTRUCTION ) ||
 			healDest->getStatusBits().test( OBJECT_STATUS_UNDER_CONSTRUCTION ) )
-		return FALSE;
+		return false;
 
 	// Can't get healed at something being sold
 	if( healDest->testStatus(OBJECT_STATUS_SOLD) )
-		return FALSE;
+		return false;
 
 	// only infantry can go get "healed" somewhere (vehicles get "repaired")
-	if( obj->isKindOf( KINDOF_INFANTRY ) == FALSE )
-		return FALSE;
+	if( obj->isKindOf( KINDOF_INFANTRY ) == false )
+		return false;
 
 	// infantry can only be healed at something that is designated as a heal pad
-	if( healDest->isKindOf( KINDOF_HEAL_PAD ) == FALSE )
-		return FALSE;
+	if( healDest->isKindOf( KINDOF_HEAL_PAD ) == false )
+		return false;
 
 	// if the target is in the shroud, we can't do anything
 	if (isObjectShroudedForAction(obj, healDest, commandSource))
-		return FALSE;
+		return false;
 
 	BodyModuleInterface *body = obj->getBodyModule();
 	if( body && body->getHealth() == body->getMaxHealth() )
 	{
 		//No point in healing if you have full health!
-		return FALSE;
+		return false;
 	}
 
 	// all is well, we can be healed here
-	return TRUE;
+	return true;
 
 }
 
@@ -381,7 +381,7 @@ Bool ActionManager::canRepairObject( const Object *obj, const Object *objectToRe
 
 	// sanity
 	if( obj == nullptr || objectToRepair == nullptr )
-		return FALSE;
+		return false;
 
 	Relationship r = obj->getRelationship(objectToRepair);
 
@@ -389,7 +389,7 @@ Bool ActionManager::canRepairObject( const Object *obj, const Object *objectToRe
 	// srj sez: nope, allow neutral too, so civ bldgs can be repaired
 	// GS repairing bridges cut 12/12/02 , so this check is just no to enemies
 	if( r == ENEMIES )
-		return FALSE;
+		return false;
 
 	//
 	// can't repair dead things ... the exception is bridges and bridge towers, which can
@@ -398,48 +398,48 @@ Bool ActionManager::canRepairObject( const Object *obj, const Object *objectToRe
 	// GS and again, repairing bridges is cut, so this is just a dead check
 	if( objectToRepair->isEffectivelyDead() )
 	{
-		return FALSE;
+		return false;
 	}
 
 	//GS So here's the ensuring that they can't be repaired
 	if( objectToRepair->isKindOf(KINDOF_BRIDGE) || objectToRepair->isKindOf(KINDOF_BRIDGE_TOWER) )
-		return FALSE;
+		return false;
 
 	// nothing can be done with things that are under construction
 	if( obj->getStatusBits().test( OBJECT_STATUS_UNDER_CONSTRUCTION ) ||
 			objectToRepair->getStatusBits().test( OBJECT_STATUS_UNDER_CONSTRUCTION ) )
-		return FALSE;
+		return false;
 
 	// we cannot manually repair things that are regeneration holes
-	if( objectToRepair->isKindOf( KINDOF_REBUILD_HOLE ) == TRUE )
-		return FALSE;
+	if( objectToRepair->isKindOf( KINDOF_REBUILD_HOLE ) == true )
+		return false;
 
 	// only Dozers can go repair things
-	if( obj->isKindOf( KINDOF_DOZER ) == FALSE )
-		return FALSE;
+	if( obj->isKindOf( KINDOF_DOZER ) == false )
+		return false;
 
 	// dozers can only repair buildings
-	if( objectToRepair->isKindOf( KINDOF_STRUCTURE ) == FALSE )
-		return FALSE;
+	if( objectToRepair->isKindOf( KINDOF_STRUCTURE ) == false )
+		return false;
 
 	// get the body module from the object to repair
 	BodyModuleInterface *body = objectToRepair->getBodyModule();
 
 	// buildings that are at full health cannot be repaired
 	if( body->getHealth() == body->getMaxHealth() )
-		return FALSE;
+		return false;
 
 	// if the target is in the shroud, we can't do anything
 	if (isObjectShroudedForAction(obj, objectToRepair, commandSource))
-		return FALSE;
+		return false;
 
 	if( obj->getContainedBy() )
 	{
 		// We can't heal things while in a transport (especially our own transport, you cheater)
-		return FALSE;
+		return false;
 	}
 
-	return TRUE;
+	return true;
 
 }
 
@@ -453,11 +453,11 @@ Bool ActionManager::canResumeConstructionOf( const Object *obj,
 
 	// sanity
 	if( obj == nullptr || objectBeingConstructed == nullptr )
-		return FALSE;
+		return false;
 
 	// only dozers or workers can resume construction of things
-	if( obj->isKindOf( KINDOF_DOZER ) == FALSE )
-		return FALSE;
+	if( obj->isKindOf( KINDOF_DOZER ) == false )
+		return false;
 
 	// TheSuperHackers @bugfix Stubbjax 06/01/2026 Ensure only the owner of the construction can resume it.
 #if RETAIL_COMPATIBLE_CRC
@@ -465,20 +465,20 @@ Bool ActionManager::canResumeConstructionOf( const Object *obj,
 
 	// only available to our allies
 	if( r != ALLIES )
-		return FALSE;
+		return false;
 #else
 	if (obj->getControllingPlayer() != objectBeingConstructed->getControllingPlayer())
-		return FALSE;
+		return false;
 #endif
 
 	// if the objectBeingConstructed is not actually under construction we can't resume that!
 	if( !objectBeingConstructed->getStatusBits().test( OBJECT_STATUS_UNDER_CONSTRUCTION ) )
-		return FALSE;
+		return false;
 
 	// dead things can do nothing
 	if( obj->isEffectivelyDead() )
 	{
-		return FALSE;
+		return false;
 	}
 
 	//
@@ -507,7 +507,7 @@ Bool ActionManager::canResumeConstructionOf( const Object *obj,
 
 				if( dozerAI->getCurrentTask() == DOZER_TASK_BUILD &&
 						dozerAI->getTaskTarget( DOZER_TASK_BUILD ) == objectBeingConstructed->getID() )
-					return FALSE;
+					return false;
 
 			}
 
@@ -517,14 +517,14 @@ Bool ActionManager::canResumeConstructionOf( const Object *obj,
 
 	// if the target is in the shroud, we can't do anything
 	if (isObjectShroudedForAction(obj, objectBeingConstructed, commandSource))
-		return FALSE;
+		return false;
 
 	//
 	// all is well, the objectBeingConstructeds' builder object has gone away or is no longer
 	// building the object anymore
 	//
 
-	return TRUE;
+	return true;
 
 }
 
@@ -535,49 +535,49 @@ Bool ActionManager::canEnterObject( const Object *obj, const Object *objectToEnt
 
 	// sanity
 	if( obj == nullptr || objectToEnter == nullptr )
-		return FALSE;
+		return false;
 
 	if( obj == objectToEnter )
 	{
 		//You can't contain yourself (crash fix for pow truck reselection)
-		return FALSE;
+		return false;
 	}
 
 	// can't enter dead things
 	if( objectToEnter->isEffectivelyDead() )
-		return FALSE;
+		return false;
 
 	// if the target is in the shroud, we can't do anything
 	if (isObjectShroudedForAction(obj, objectToEnter, commandSource))
-		return FALSE;
+		return false;
 
 	// nothing can be done with things that are under construction
 	if( obj->getStatusBits().test( OBJECT_STATUS_UNDER_CONSTRUCTION ) ||
 			objectToEnter->getStatusBits().test( OBJECT_STATUS_UNDER_CONSTRUCTION ) )
 	{
-		return FALSE;
+		return false;
 	}
 
 	// Can't enter something being sold
 	if( objectToEnter->testStatus(OBJECT_STATUS_SOLD) )
-		return FALSE;
+		return false;
 	if ( obj->isKindOf( KINDOF_IGNORED_IN_GUI ) ||  //As in, Angry Mob Members, Cargo Planes
 		obj->isKindOf( KINDOF_MOB_NEXUS ) ||
 		objectToEnter->isKindOf( KINDOF_IGNORED_IN_GUI ) )  // As in Cargo Planes
 	{
 
-		return FALSE;
+		return false;
 	}
 
 
   if (objectToEnter->isDisabledByType( DISABLED_SUBDUED ))
-    return FALSE; // a microwave tank has soldered the doors shut
+    return false; // a microwave tank has soldered the doors shut
 
 
 	if( obj->isKindOf( KINDOF_STRUCTURE ) || obj->isKindOf( KINDOF_IMMOBILE ) )
 	{
 		//Structures or immobiles can't garrison
-		return FALSE;
+		return false;
 	}
 
 	// Special case for unmanned vehicles. Any infantry unit can take over any unmanned vehicle!
@@ -586,7 +586,7 @@ Bool ActionManager::canEnterObject( const Object *obj, const Object *objectToEnt
 		if( !obj->isKindOf( KINDOF_REJECT_UNMANNED ) )
 		{
 			//But only if it's allowed to.
-			return TRUE;
+			return true;
 		}
 	}
 
@@ -595,11 +595,11 @@ Bool ActionManager::canEnterObject( const Object *obj, const Object *objectToEnt
 	{
 		if( obj->getStatusBits().test( OBJECT_STATUS_DECK_HEIGHT_OFFSET ) && obj->getCarrierDeckHeight() >= obj->getPosition()->z )
 		{
-			return FALSE;
+			return false;
 		}
 
 		if (!obj->isAboveTerrain())
-			return FALSE;
+			return false;
 
 		if( obj->getControllingPlayer() == objectToEnter->getControllingPlayer() )
 		{
@@ -613,13 +613,13 @@ Bool ActionManager::canEnterObject( const Object *obj, const Object *objectToEnt
 					continue;
 
 				if (pp->hasReservedSpace(obj->getID()))
-					return TRUE;
+					return true;
 
 				if (pp->shouldReserveDoorWhenQueued(obj->getTemplate()) && pp->hasAvailableSpaceFor(obj->getTemplate()))
-					return TRUE;
+					return true;
 			}
 		}
-		return FALSE;
+		return false;
 	}
 
 	// first, see if we'd like to collide with 'other'
@@ -637,7 +637,7 @@ Bool ActionManager::canEnterObject( const Object *obj, const Object *objectToEnt
 			//for terrorist converting carbombs, and pilots entering vehicles. In these cases,
 			//the vehicles don't have transport capacities, therefore returning true here
 			//foregoes that checking later on.
-			return TRUE;
+			return true;
 		}
 	}
 
@@ -645,7 +645,7 @@ Bool ActionManager::canEnterObject( const Object *obj, const Object *objectToEnt
 	if( objectToEnter->isKindOf( KINDOF_PRISON ) )
 	{
 		//We can't manually enter a prison!
-		return FALSE;
+		return false;
 	}
 #endif
 
@@ -653,7 +653,7 @@ Bool ActionManager::canEnterObject( const Object *obj, const Object *objectToEnt
 	if( objectToEnter->isKindOf( KINDOF_POW_TRUCK ) )
 	{
 		//We can't manually enter POWTruck, either!
-		return FALSE;
+		return false;
 	}
 #endif
 
@@ -661,7 +661,7 @@ Bool ActionManager::canEnterObject( const Object *obj, const Object *objectToEnt
 	ContainModuleInterface *contain = objectToEnter->getContain();
 	if( !contain )
 	{
-		return FALSE;
+		return false;
 	}
 
 	if( contain->isHealContain() )
@@ -671,7 +671,7 @@ Bool ActionManager::canEnterObject( const Object *obj, const Object *objectToEnt
 		{
 			//This container is only used for the purposes of healing and we cannot
 			//enter it with full health. This is not a normal container.
-			return FALSE;
+			return false;
 		}
 	}
 
@@ -680,7 +680,7 @@ Bool ActionManager::canEnterObject( const Object *obj, const Object *objectToEnt
 		// we don't care about valid container-ness, but we DO care about faction structures...
 		// we aren't allowed to combat drop into them
 		if (objectToEnter->isFactionStructure())
-			return FALSE;
+			return false;
 	}
 	else
 	{
@@ -694,33 +694,33 @@ Bool ActionManager::canEnterObject( const Object *obj, const Object *objectToEnt
 		{
 			// not empty... can't do it.
 			if (nonStealthContainCount > 0)
-				return FALSE;
+				return false;
 
 			// faction structure... can't do it.
 			if (objectToEnter->isFactionStructure())
-				return FALSE;
+				return false;
 
 			// it's stealth-garrisoned... ignore check-cap and fall thru to
 			// normal isValid test.
 			if (stealthContainCount > 0 && nonStealthContainCount == 0)
-				checkCapacity = FALSE;
+				checkCapacity = false;
 		}
 
 		// if our transport slot count is zero, we can't be transported. so punt.
 		/// @todo srj -- seems like we should check always (not just for checkCap), but scared to change now -- check later
 		if( checkCapacity && obj->getTransportSlotCount() == 0 )
 		{
-			return FALSE;
+			return false;
 		}
 
 		// finally: make sure that objectToEnter is a valid container for obj
-		if( contain->isValidContainerFor( obj, checkCapacity ) == FALSE )
+		if( contain->isValidContainerFor( obj, checkCapacity ) == false )
 		{
-			return FALSE;
+			return false;
 		}
 	}
 
-	return TRUE;
+	return true;
 
 }
 
@@ -752,13 +752,13 @@ CanAttackResult ActionManager::getCanAttackObject( const Object *obj, const Obje
 		if( commandSource == CMD_FROM_PLAYER )
 		{
 			//Check if it's got any weapons that can be used.
-			Bool anyValidWeapon = FALSE;
+			Bool anyValidWeapon = false;
 			for( Int i = 0; i < WEAPONSLOT_COUNT;	i++ )
 			{
 				UnsignedInt cmdSourceMask = obj->getWeaponInWeaponSlotCommandSourceMask( (WeaponSlotType)i );
 				if( cmdSourceMask )
 				{
-					anyValidWeapon = TRUE;
+					anyValidWeapon = true;
 					break;
 				}
 			}
@@ -828,17 +828,17 @@ Bool ActionManager::canConvertObjectToCarBomb( const Object *obj, const Object *
 	// sanity
 	if( obj == nullptr || objectToConvert == nullptr )
 	{
-		return FALSE;
+		return false;
 	}
 
 	if( objectToConvert->isEffectivelyDead() )
 	{
-		return FALSE;
+		return false;
 	}
 
 	// if the target is in the shroud, we can't do anything
 	if (isObjectShroudedForAction(obj, objectToConvert, commandSource))
-		return FALSE;
+		return false;
 
 	// first, see if we'd like to collide with 'other'
 	for (BehaviorModule** m = obj->getBehaviorModules(); *m; ++m)
@@ -849,10 +849,10 @@ Bool ActionManager::canConvertObjectToCarBomb( const Object *obj, const Object *
 
 		if( collide->wouldLikeToCollideWith( objectToConvert ) && collide->isCarBombCrateCollide() )
 		{
-			return TRUE;
+			return true;
 		}
 	}
-	return FALSE;
+	return false;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -862,44 +862,44 @@ Bool ActionManager::canHijackVehicle( const Object *obj, const Object *objectToH
 	// sanity
 	if( obj == nullptr || objectToHijack == nullptr )
 	{
-		return FALSE;
+		return false;
 	}
 
 	//Make sure it's alive.
 	if( objectToHijack->isEffectivelyDead() )
 	{
-		return FALSE;
+		return false;
 	}
 
 	// if the target is in the shroud, we can't do anything
 	if (isObjectShroudedForAction(obj, objectToHijack, commandSource))
 	{
-		return FALSE;
+		return false;
 	}
 
 	Relationship r = obj->getRelationship(objectToHijack);
 	//Only hijack enemy objects
 	if( r != ENEMIES )
 	{
-		return FALSE;
+		return false;
 	}
 
 	//Make sure target is a vehicle.
 	if( ! objectToHijack->isKindOf( KINDOF_VEHICLE ) )
 	{
-		return FALSE;
+		return false;
 	}
 
 	//Kris -- Hijackers can no longer hijack any aircraft.
 	if( objectToHijack->isKindOf( KINDOF_AIRCRAFT ) )
 	{
-		return FALSE;
+		return false;
 	}
 
 	//Can't hijack a drone type.
 	if( objectToHijack->isKindOf( KINDOF_DRONE ) )
 	{
-		return FALSE;
+		return false;
 	}
 
 	// last, see if we'd like to collide with 'objectToHijack'
@@ -911,11 +911,11 @@ Bool ActionManager::canHijackVehicle( const Object *obj, const Object *objectToH
 
 		if( collide->wouldLikeToCollideWith( objectToHijack ) && collide->isHijackedVehicleCrateCollide() )
 		{
-			return TRUE;
+			return true;
 		}
 	}
 
-	return FALSE;
+	return false;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -924,26 +924,26 @@ Bool ActionManager::canSabotageBuilding( const Object *obj, const Object *object
 	// sanity
 	if( obj == nullptr || objectToSabotage == nullptr )
 	{
-		return FALSE;
+		return false;
 	}
 
 	//Make sure it's alive.
 	if( objectToSabotage->isEffectivelyDead() )
 	{
-		return FALSE;
+		return false;
 	}
 
 	// if the target is in the shroud, we can't do anything
 	if (isObjectShroudedForAction(obj, objectToSabotage, commandSource))
 	{
-		return FALSE;
+		return false;
 	}
 
 	Relationship r = obj->getRelationship(objectToSabotage);
 	//Only sabotage enemy objects
 	if( r != ENEMIES )
 	{
-		return FALSE;
+		return false;
 	}
 
 	// last, see if we'd like to collide with 'objectToSabotage'
@@ -955,11 +955,11 @@ Bool ActionManager::canSabotageBuilding( const Object *obj, const Object *object
 
 		if( collide->wouldLikeToCollideWith( objectToSabotage ) && collide->isSabotageBuildingCrateCollide() )
 		{
-			return TRUE;
+			return true;
 		}
 	}
 
-	return FALSE;
+	return false;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -969,7 +969,7 @@ Bool ActionManager::canMakeObjectDefector( const Object *obj, const Object *obje
 	// sanity
 	if( obj == nullptr || objectToMakeDefector == nullptr )
 	{
-		return FALSE;
+		return false;
 	}
 
 	Relationship r = obj->getRelationship(objectToMakeDefector);
@@ -977,23 +977,23 @@ Bool ActionManager::canMakeObjectDefector( const Object *obj, const Object *obje
 	//Only make defectors of enemy objects
 	if( r != ENEMIES )
 	{
-		return FALSE;
+		return false;
 	}
 
 	//Make sure it's alive.
 	if( objectToMakeDefector->isEffectivelyDead() )
 	{
-		return FALSE;
+		return false;
 	}
 
 	// if the target is in the shroud, we can't do anything
 	if (isObjectShroudedForAction(obj, objectToMakeDefector, commandSource))
 	{
-		return FALSE;
+		return false;
 	}
 
 
-	return TRUE;
+	return true;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -1004,7 +1004,7 @@ Bool ActionManager::canCaptureBuilding( const Object *obj, const Object *objectT
 
 	// sanity
 	if( obj == nullptr || objectToCapture == nullptr )
-		return FALSE;
+		return false;
 
 	//Make sure our object has the capability of performing this special ability.
 
@@ -1047,25 +1047,25 @@ Bool ActionManager::canCaptureBuilding( const Object *obj, const Object *objectT
 	// can't capture dead things.
 	if (objectToCapture->isEffectivelyDead())
 	{
-		return FALSE;
+		return false;
 	}
 
 	// Make sure we are targeting a building!
 	if( !objectToCapture->isKindOf( KINDOF_STRUCTURE ) )
 	{
-		return FALSE;
+		return false;
 	}
 
 	// can't capture things that are under construction, or sold.
 	if (objectToCapture->testStatus(OBJECT_STATUS_UNDER_CONSTRUCTION) ||
 			objectToCapture->testStatus(OBJECT_STATUS_SOLD))
 	{
-		return FALSE;
+		return false;
 	}
 
 	// if the target is in the shroud, we can't do anything
 	if (isObjectShroudedForAction(obj, objectToCapture, commandSource))
-		return FALSE;
+		return false;
 
 	Relationship r = obj->getRelationship(objectToCapture);
 
@@ -1079,7 +1079,7 @@ Bool ActionManager::canCaptureBuilding( const Object *obj, const Object *objectT
 			!objectToCapture->testStatus( OBJECT_STATUS_DETECTED ) &&
 			!objectToCapture->testStatus( OBJECT_STATUS_DISGUISED ) )
 	{
-		return FALSE;
+		return false;
 	}
 
 	// if it's garrisoned already, we cannot capture it.
@@ -1091,15 +1091,15 @@ Bool ActionManager::canCaptureBuilding( const Object *obj, const Object *objectT
 		Int stealthContainCount = contain->getStealthUnitsContained();
 		Int nonStealthContainCount = containCount - stealthContainCount;
 		if (nonStealthContainCount > 0)
-			return FALSE;
+			return false;
 	}
 
 	// Also check if the object is a container containing stealth units, tricking
 	// the player into thinking it isn't actually an enemy.
 	if (appearsToContainFriendlies(obj, objectToCapture))
-		return FALSE;
+		return false;
 
-  return TRUE;
+  return true;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -1108,7 +1108,7 @@ Bool ActionManager::canDisableVehicleViaHacking( const Object *obj, const Object
 {
 	// sanity
 	if( obj == nullptr || objectToHack == nullptr )
-		return FALSE;
+		return false;
 
 	if (checkSourceRequirements)
 	{
@@ -1134,13 +1134,13 @@ Bool ActionManager::canDisableVehicleViaHacking( const Object *obj, const Object
 		if( !spInterface || spInterface->getPercentReady() < 1.0f )
 		{
 			//Special not ready or non-existent.
-			return FALSE;
+			return false;
 		}
 	}
 
 	if( objectToHack->isEffectivelyDead() )
 	{
-		return FALSE;
+		return false;
 	}
 
 	if( objectToHack->isKindOf( KINDOF_AIRCRAFT ) || objectToHack->isAirborneTarget() )
@@ -1150,7 +1150,7 @@ Bool ActionManager::canDisableVehicleViaHacking( const Object *obj, const Object
 
 	// if the target is in the shroud, we can't do anything
 	if (isObjectShroudedForAction(obj, objectToHack, commandSource))
-		return FALSE;
+		return false;
 
 	Relationship r = obj->getRelationship(objectToHack);
 
@@ -1161,7 +1161,7 @@ Bool ActionManager::canDisableVehicleViaHacking( const Object *obj, const Object
 		//Make sure we are targeting a building!
 		if( !objectToHack->isKindOf( KINDOF_VEHICLE ) )
 		{
-			return FALSE;
+			return false;
 		}
 
 		//If the enemy unit is stealthed and not detected, then we can't attack it!
@@ -1169,17 +1169,17 @@ Bool ActionManager::canDisableVehicleViaHacking( const Object *obj, const Object
 			!objectToHack->testStatus( OBJECT_STATUS_DETECTED ) &&
 			!objectToHack->testStatus( OBJECT_STATUS_DISGUISED ) )
 		{
-			return FALSE;
+			return false;
 		}
 
 		//Also check if the object is a container containing stealth units tricking
 		//the player into thinking it isn't actually an enemy.
 		if (appearsToContainFriendlies(obj, objectToHack))
-			return FALSE;
+			return false;
 
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 #ifdef ALLOW_SURRENDER
@@ -1191,37 +1191,37 @@ Bool ActionManager::canPickUpPrisoner( const Object *obj, const Object *prisoner
 
 	// sanity
 	if( obj == nullptr || prisoner == nullptr )
-		return FALSE;
+		return false;
 
 	// only pow trucks can pick up anything
-	if( obj->isKindOf( KINDOF_POW_TRUCK ) == FALSE )
-		return FALSE;
+	if( obj->isKindOf( KINDOF_POW_TRUCK ) == false )
+		return false;
 
 	// only infantry can be picked up
-	if( prisoner->isKindOf( KINDOF_INFANTRY ) == FALSE )
-		return FALSE;
+	if( prisoner->isKindOf( KINDOF_INFANTRY ) == false )
+		return false;
 
 	// prisoner cannot be contained inside anything
 	if( prisoner->getContainedBy() )
-		return FALSE;
+		return false;
 
 	// prisoner must be in a surrendered state
 	const AIUpdateInterface *ai = prisoner->getAI();
-	if( ai == nullptr || ai->isSurrendered() == FALSE )
-		return FALSE;
+	if( ai == nullptr || ai->isSurrendered() == false )
+		return false;
 
 	// prisoner must have been put in a surrendered state by our own player
 	// (or be surrendered to "everyone")
 	Int idx = ai->getSurrenderedPlayerIndex();
 	Player* surrenderedToPlayer = (idx >= 0) ? ThePlayerList->getNthPlayer(idx) : nullptr;
 	if (surrenderedToPlayer != nullptr && surrenderedToPlayer != obj->getControllingPlayer())
-		return FALSE;
+		return false;
 
 	// we must be enemies
 	if( obj->getRelationship( prisoner ) != ENEMIES )
-		return FALSE;
+		return false;
 
-	return TRUE;
+	return true;
 
 }
 #endif
@@ -1232,7 +1232,7 @@ Bool ActionManager::canStealCashViaHacking( const Object *obj, const Object *obj
 {
 	// sanity
 	if( obj == nullptr || objectToHack == nullptr )
-		return FALSE;
+		return false;
 
 	//Make sure our object has the capability of performing this special ability.
 	if( !obj->hasSpecialPower( SPECIAL_BLACKLOTUS_STEAL_CASH_HACK ) )
@@ -1258,17 +1258,17 @@ Bool ActionManager::canStealCashViaHacking( const Object *obj, const Object *obj
 
 	if( objectToHack->isEffectivelyDead() )
 	{
-		return FALSE;
+		return false;
 	}
 
 	if( objectToHack->getStatusBits().test( OBJECT_STATUS_UNDER_CONSTRUCTION ) )
 	{
-		return FALSE;
+		return false;
 	}
 
 	// if the target is in the shroud, we can't do anything
 	if (isObjectShroudedForAction(obj, objectToHack, commandSource))
-		return FALSE;
+		return false;
 
 	Relationship r = obj->getRelationship(objectToHack);
 
@@ -1279,19 +1279,19 @@ Bool ActionManager::canStealCashViaHacking( const Object *obj, const Object *obj
 		//Make sure we are targeting something that contains cash!
 		if( !objectToHack->isKindOf( KINDOF_CASH_GENERATOR ) )
 		{
-			return FALSE;
+			return false;
 		}
 
 		//Make sure object isn't under construction!
 		if( objectToHack->getStatusBits().test( OBJECT_STATUS_UNDER_CONSTRUCTION ) )
 		{
-			return FALSE;
+			return false;
 		}
 
 		//Make sure the building is considered hackable (temp: using capturable)
 		if( !objectToHack->isKindOf( KINDOF_CAPTURABLE ) || objectToHack->isKindOf( KINDOF_REBUILD_HOLE ) )
 		{
-			return FALSE;
+			return false;
 		}
 
 		//If the enemy unit is stealthed and not detected, then we can't attack it!
@@ -1299,17 +1299,17 @@ Bool ActionManager::canStealCashViaHacking( const Object *obj, const Object *obj
 			!objectToHack->testStatus( OBJECT_STATUS_DETECTED ) &&
 			!objectToHack->testStatus( OBJECT_STATUS_DISGUISED ) )
 		{
-			return FALSE;
+			return false;
 		}
 
 		//Also check if the object is a container containing stealth units tricking
 		//the player into thinking it isn't actually an enemy.
 		if (appearsToContainFriendlies(obj, objectToHack))
-			return FALSE;
+			return false;
 
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -1318,40 +1318,40 @@ Bool ActionManager::canDisableBuildingViaHacking( const Object *obj, const Objec
 {
 	// sanity
 	if( obj == nullptr || objectToHack == nullptr )
-		return FALSE;
+		return false;
 
 	//Make sure our object has the capability of performing this special ability.
 	if( !obj->hasSpecialPower( SPECIAL_HACKER_DISABLE_BUILDING ) )
 	{
-		return FALSE;
+		return false;
 	}
 
 	SpecialPowerModuleInterface *spInterface = obj->findSpecialPowerModuleInterface( SPECIAL_HACKER_DISABLE_BUILDING );
 	if( !spInterface || spInterface->getPercentReady() < 1.0f )
 	{
 		//Special not ready or non-existent.
-		return FALSE;
+		return false;
 	}
 
 	if( objectToHack->isEffectivelyDead() )
 	{
-		return FALSE;
+		return false;
 	}
 
 	// if the target is in the shroud, we can't do anything
 	if (isObjectShroudedForAction(obj, objectToHack, commandSource))
-		return FALSE;
+		return false;
 
 	Relationship r = obj->getRelationship(objectToHack);
 
 	// Make sure object is an enemy
 	if( r != ENEMIES )
-		return FALSE;
+		return false;
 
 	//Make sure we are targeting a building!
 	if( !objectToHack->isKindOf( KINDOF_STRUCTURE ) )
 	{
-		return FALSE;
+		return false;
 	}
 
 	//Make sure the building is considered hackable (temp: using capturable)
@@ -1359,12 +1359,12 @@ Bool ActionManager::canDisableBuildingViaHacking( const Object *obj, const Objec
 	if( ( !objectToHack->isKindOf( KINDOF_CAPTURABLE ) || objectToHack->isKindOf( KINDOF_REBUILD_HOLE ) ) &&
 		! (objectToHack->isKindOf(KINDOF_FS_TECHNOLOGY) && ! objectToHack->isKindOf(KINDOF_IMMUNE_TO_CAPTURE)) )
 	{
-		return FALSE;
+		return false;
 	}
 
 
 	if ( objectToHack->isKindOf( KINDOF_REBUILD_HOLE ) || objectToHack->testStatus( OBJECT_STATUS_UNDER_CONSTRUCTION ))
-		return FALSE;
+		return false;
 
 
 	//If the enemy unit is stealthed and not detected, then we can't attack it!
@@ -1372,27 +1372,27 @@ Bool ActionManager::canDisableBuildingViaHacking( const Object *obj, const Objec
 			!objectToHack->testStatus( OBJECT_STATUS_DETECTED ) &&
 			!objectToHack->testStatus( OBJECT_STATUS_DISGUISED ) )
 	{
-		return FALSE;
+		return false;
 	}
 
 	//Also check if the object is a container containing stealth units tricking
 	//the player into thinking it isn't actually an enemy.
 	if (appearsToContainFriendlies(obj, objectToHack))
-		return FALSE;
+		return false;
 
-	return TRUE;
+	return true;
 }
 
 // ------------------------------------------------------------------------------------------------
 Bool ActionManager::canBribeUnit( const Object *obj, const Object *objectToBribe, CommandSourceType commandSource )
 {
-	return FALSE;
+	return false;
 }
 
 // ------------------------------------------------------------------------------------------------
 Bool ActionManager::canCutBuildingPower( const Object *obj, const Object *building, CommandSourceType commandSource )
 {
-	return FALSE;
+	return false;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -1402,18 +1402,18 @@ Bool ActionManager::canSnipeVehicle( const Object *obj, const Object *objectToSn
 	//Sanity check
 	if( obj == nullptr || objectToSnipe == nullptr )
 	{
-		return FALSE;
+		return false;
 	}
 
 	//Make sure it's alive.
 	if( objectToSnipe->isEffectivelyDead() )
 	{
-		return FALSE;
+		return false;
 	}
 
 	// if the target is in the shroud, we can't do anything
 	if (isObjectShroudedForAction(obj, objectToSnipe, commandSource))
-		return FALSE;
+		return false;
 
 	Relationship r = obj->getRelationship(objectToSnipe);
 
@@ -1422,38 +1422,38 @@ Bool ActionManager::canSnipeVehicle( const Object *obj, const Object *objectToSn
 		//Make sure target is a vehicle.
 		if( !objectToSnipe->isKindOf( KINDOF_VEHICLE ) )
 		{
-			return FALSE;
+			return false;
 		}
 
 		//Can't be a drone type.
 		if( objectToSnipe->isKindOf( KINDOF_DRONE ) )
 		{
-			return FALSE;
+			return false;
 		}
 
 		//Make sure object is not flying
 		if( objectToSnipe->isAirborneTarget() )
 		{
-			return FALSE;
+			return false;
 		}
 
 		//Make sure the vehicle is manned!
 		if( objectToSnipe->isDisabledByType( DISABLED_UNMANNED ) )
 		{
-			return FALSE;
+			return false;
 		}
 
 		// TheSuperHackers @bugfix Caball009 04/09/2025 Disabled bikes may not have a rider to snipe.
 		ContainModuleInterface* contain = objectToSnipe->getContain();
 		if ( contain && contain->isRiderChangeContain() && contain->getContainedItemsList()->empty() )
 		{
-			return FALSE;
+			return false;
 		}
 
-		return TRUE;
+		return true;
 	}
 
-	return FALSE;
+	return false;
 }
 
 
@@ -1503,7 +1503,7 @@ Bool ActionManager::canDoSpecialPowerAtLocation( const Object *obj, const Coord3
 			case SPECIAL_TANK_PARADROP:
 			{
 				if( TheTerrainLogic->isUnderwater( loc->x, loc->y ) )
-					return FALSE;
+					return false;
 			}
 		}
 
@@ -1565,7 +1565,7 @@ Bool ActionManager::canDoSpecialPowerAtLocation( const Object *obj, const Coord3
         //These specials can be used anywhere!
         return isPointOnMap( loc );
       case SPECIAL_LAUNCH_BAIKONUR_ROCKET:
-			  return TRUE;
+			  return true;
 
 			//These special powers require object targets!
 			case SPECIAL_MISSILE_DEFENDER_LASER_GUIDED_MISSILES:
@@ -1598,7 +1598,7 @@ Bool ActionManager::canDoSpecialPowerAtLocation( const Object *obj, const Coord3
 #else
 				const ThingTemplate* referenceThing = mod->getReferenceThingTemplate();
 				if (!referenceThing)
-					return FALSE;
+					return false;
 
 				const Real angle = referenceThing->getPlacementViewAngle();
 
@@ -1633,7 +1633,7 @@ Bool ActionManager::canDoSpecialPowerAtObject( const Object *obj, const Object *
 
 	if( target->isEffectivelyDead() )
 	{
-		return FALSE;
+		return false;
 	}
 
 	Relationship r = obj->getRelationship(target);
@@ -1652,7 +1652,7 @@ Bool ActionManager::canDoSpecialPowerAtObject( const Object *obj, const Object *
 
 		// if the target is in the shroud, we can't do anything
 		if (isObjectShroudedForAction(obj, target, commandSource))
-			return FALSE;
+			return false;
 
 		switch( spTemplate->getSpecialPowerType() )
 		{
@@ -1662,9 +1662,9 @@ Bool ActionManager::canDoSpecialPowerAtObject( const Object *obj, const Object *
 			case SPECIAL_BATTLESHIP_BOMBARDMENT:
 				if( obj->getRelationship( target ) != ALLIES )
 				{
-					return TRUE;
+					return true;
 				}
-				return FALSE;
+				return false;
 
 			case SPECIAL_TANKHUNTER_TNT_ATTACK:
 				if( target->isKindOf( KINDOF_STRUCTURE ) || (target->isKindOf( KINDOF_VEHICLE ) && !target->isKindOf(KINDOF_AIRCRAFT)) )
@@ -1678,9 +1678,9 @@ Bool ActionManager::canDoSpecialPowerAtObject( const Object *obj, const Object *
 				// We can booby trap any building that is allied or neutral
 				if( target->isKindOf(KINDOF_STRUCTURE) && (r == NEUTRAL || r == ALLIES) )
 				{
-					return TRUE;
+					return true;
 				}
-				return FALSE;
+				return false;
 			}
 
 			case SPECIAL_MISSILE_DEFENDER_LASER_GUIDED_MISSILES:
@@ -1698,7 +1698,7 @@ Bool ActionManager::canDoSpecialPowerAtObject( const Object *obj, const Object *
 					//Make sure the building is considered hackable (temp: using capturable)
 					if( !target->isKindOf( KINDOF_CAPTURABLE ) || target->isKindOf( KINDOF_REBUILD_HOLE ) )
 					{
-						return FALSE;
+						return false;
 					}
 					return true;
 				}
@@ -1721,13 +1721,13 @@ Bool ActionManager::canDoSpecialPowerAtObject( const Object *obj, const Object *
 					//Make sure the building is considered hackable (temp: using capturable)
 					if( !target->isKindOf( KINDOF_CAPTURABLE ) || target->isKindOf( KINDOF_REBUILD_HOLE ) )
 					{
-						return FALSE;
+						return false;
 					}
 
 					//Can't cash hack a building that's under construction.
 					if( target->getStatusBits().test( OBJECT_STATUS_UNDER_CONSTRUCTION ) )
 					{
-						return FALSE;
+						return false;
 					}
 
 					if (target->isKindOf( KINDOF_CASH_GENERATOR ) )
@@ -1832,7 +1832,7 @@ Bool ActionManager::canDoSpecialPowerAtObject( const Object *obj, const Object *
 				if( target->isEffectivelyDead() ||
 						target->isKindOf( KINDOF_BRIDGE ) ||
 						target->isKindOf( KINDOF_BRIDGE_TOWER ) )
-					return FALSE;
+					return false;
 
 				if( target->isKindOf( KINDOF_STRUCTURE ) || target->isKindOf( KINDOF_VEHICLE ) )
 				{
@@ -1996,24 +1996,24 @@ Bool ActionManager::canFireWeaponAtObject( const Object *obj, const Object *targ
 	//Sanity check
 	if( obj == nullptr || target == nullptr )
 	{
-		return FALSE;
+		return false;
 	}
 
 	//Make sure we have the right weapon.
 	Weapon *weapon = obj->getWeaponInWeaponSlot( slot );
 	if( !weapon )
 	{
-		return FALSE;
+		return false;
 	}
 
-	Bool sniper = FALSE;
+	Bool sniper = false;
 	if( weapon->getDamageType() == DAMAGE_KILLPILOT )
 	{
 		if( !canSnipeVehicle( obj, target, commandSource ) )
 		{
-			return FALSE;
+			return false;
 		}
-		sniper = TRUE;
+		sniper = true;
 	}
 
 	CanAttackResult result;
@@ -2026,7 +2026,7 @@ Bool ActionManager::canFireWeaponAtObject( const Object *obj, const Object *targ
 	{
 		return weapon->estimateWeaponDamage( obj, target ) != 0.0f;
 	}
-	return FALSE;
+	return false;
 }
 
 //------------------------------------------------------------------------------------------------

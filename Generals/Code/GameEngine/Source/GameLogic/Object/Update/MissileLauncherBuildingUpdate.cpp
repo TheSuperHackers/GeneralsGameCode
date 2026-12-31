@@ -205,7 +205,7 @@ Bool MissileLauncherBuildingUpdate::initiateIntentToDoSpecialPower( const Specia
 #endif
 
 	switchToState(DOOR_WAITING_TO_CLOSE);
-	return TRUE;
+	return true;
 }
 
 //-------------------------------------------------------------------------------------------------

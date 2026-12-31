@@ -217,13 +217,13 @@ SpecialPowerTemplate::SpecialPowerTemplate()
 	m_type = SPECIAL_INVALID;
 	m_reloadTime = 0;
 	m_requiredScience = SCIENCE_INVALID;
-	m_publicTimer = FALSE;
+	m_publicTimer = false;
 	m_detectionTime = DEFAULT_DEFECTION_DETECTION_PROTECTION_TIME_LIMIT;
-	m_sharedNSync = FALSE;
+	m_sharedNSync = false;
 	m_viewObjectDuration = 0;
 	m_viewObjectRange = 0;
 	m_radiusCursorRadius = 0;
-	m_shortcutPower = FALSE;
+	m_shortcutPower = false;
 
 }
 
@@ -324,11 +324,11 @@ Bool SpecialPowerStore::canUseSpecialPower( Object *obj, const SpecialPowerTempl
 
 	// sanity
 	if( obj == nullptr || specialPowerTemplate == nullptr )
-		return FALSE;
+		return false;
 
 	// as a first sanity check, the object must have a module capable of executing the power
 	if( obj->getSpecialPowerModule( specialPowerTemplate ) == nullptr )
-		return FALSE;
+		return false;
 
 	//
 	// in order to execute the special powers we have attached special power modules to the objects
@@ -344,8 +344,8 @@ Bool SpecialPowerStore::canUseSpecialPower( Object *obj, const SpecialPowerTempl
 	{
 		Player *player = obj->getControllingPlayer();
 
-		if( player->hasScience( requiredScience ) == FALSE )
-			return FALSE;
+		if( player->hasScience( requiredScience ) == false )
+			return false;
 
 	}
 
@@ -354,7 +354,7 @@ Bool SpecialPowerStore::canUseSpecialPower( Object *obj, const SpecialPowerTempl
 
 
 	// all is well
-	return TRUE;
+	return true;
 
 }
 

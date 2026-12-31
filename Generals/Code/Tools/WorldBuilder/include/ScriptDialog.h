@@ -110,7 +110,7 @@ protected:
 	Script *getCurScript();
 	ScriptGroup *getCurGroup();
 	void reloadPlayer(Int playerIndex, ScriptList *pSL);
-	HTREEITEM findItem(ListType sel, Bool failSafe = FALSE);
+	HTREEITEM findItem(ListType sel, Bool failSafe = false);
 	void insertScript(Script *pNewScript);
 	void scanForWaypointsAndTeams(Script *pScript, Bool doUnits, Bool doWaypoints, Bool doTriggers);
 	void scanParmForWaypointsAndTeams(Parameter *pParm, Bool doUnits, Bool doWaypoints, Bool doTriggers);

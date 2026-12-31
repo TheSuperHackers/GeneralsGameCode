@@ -46,8 +46,8 @@ CreateObjectDieModuleData::CreateObjectDieModuleData()
 {
 
 	m_ocl = nullptr;
-	m_transferPreviousHealth = FALSE;
-	m_transferSelection = FALSE;
+	m_transferPreviousHealth = false;
+	m_transferSelection = false;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -154,7 +154,7 @@ void CreateObjectDie::onDie( const DamageInfo * damageInfo )
 		if (oldObjectSelected)
 		{
 			GameMessage* msg = TheMessageStream->appendMessage(GameMessage::MSG_CREATE_SELECTED_GROUP_NO_SOUND);
-			msg->appendBooleanArgument(TRUE);
+			msg->appendBooleanArgument(true);
 			msg->appendObjectIDArgument(newObject->getID());
 			TheInGameUI->selectDrawable(newObject->getDrawable());
 		}

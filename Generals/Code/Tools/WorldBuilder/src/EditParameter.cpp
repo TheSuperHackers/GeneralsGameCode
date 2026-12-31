@@ -805,7 +805,7 @@ Bool EditParameter::loadUpgrades(CComboBox *pCombo, AsciiString match)
 //-------------------------------------------------------------------------------------------------
 Bool EditParameter::loadAbilities( CComboBox *pCombo, AsciiString match )
 {
-	Bool retVal = FALSE;
+	Bool retVal = false;
 
 	MapObject *theUnit;
 	for( theUnit = MapObject::getFirstMapObject(); theUnit; theUnit = theUnit->getNext() )
@@ -870,7 +870,7 @@ Bool EditParameter::loadAbilities( CComboBox *pCombo, AsciiString match )
 						pCombo->AddString( commandButton->getName().str() );
 						if( match == commandButton->getName() )
 						{
-							retVal = TRUE;
+							retVal = true;
 						}
 					}
 				}
@@ -880,7 +880,7 @@ Bool EditParameter::loadAbilities( CComboBox *pCombo, AsciiString match )
 	else
 	{
 		//This unit doesn't have a commandset.
-		return FALSE;
+		return false;
 	}
 	return retVal;
 }
@@ -888,7 +888,7 @@ Bool EditParameter::loadAbilities( CComboBox *pCombo, AsciiString match )
 //-------------------------------------------------------------------------------------------------
 Bool EditParameter::loadAllAbilities( CComboBox *pCombo, AsciiString match )
 {
-	Bool retVal = FALSE;
+	Bool retVal = false;
 
 	if( !TheControlBar )
 	{
@@ -908,7 +908,7 @@ Bool EditParameter::loadAllAbilities( CComboBox *pCombo, AsciiString match )
 				pCombo->AddString( commandButton->getName().str() );
 				if( match == commandButton->getName() )
 				{
-					retVal = TRUE;
+					retVal = true;
 				}
 			}
 		}
@@ -920,7 +920,7 @@ Bool EditParameter::loadAllAbilities( CComboBox *pCombo, AsciiString match )
 //-------------------------------------------------------------------------------------------------
 Bool EditParameter::loadEmoticons( CComboBox *pCombo, AsciiString match )
 {
-	Bool retVal = FALSE;
+	Bool retVal = false;
 
 	Anim2DTemplate *animTemplate = TheAnim2DCollection->getTemplateHead();
 	//Iterate through all the definitions
@@ -934,7 +934,7 @@ Bool EditParameter::loadEmoticons( CComboBox *pCombo, AsciiString match )
 				pCombo->AddString( animTemplate->getName().str() );
 				if( match == animTemplate->getName() )
 				{
-					retVal = TRUE;
+					retVal = true;
 				}
 			}
 		}
@@ -1206,7 +1206,7 @@ Bool EditParameter::loadCommandButtons(CComboBox *pCombo, AsciiString match)
 
 	fp->nextLine(buf, 1024);
 	string = buf;
-	while (fp->eof() == FALSE)
+	while (fp->eof() == false)
 	{
 		token = strtok(string, seps);
 		if( token != nullptr )

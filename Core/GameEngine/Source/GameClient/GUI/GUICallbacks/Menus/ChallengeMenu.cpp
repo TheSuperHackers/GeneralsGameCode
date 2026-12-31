@@ -94,12 +94,12 @@ static WindowVideoManager *wndVideoManager = nullptr;
 
 //
 static Int	initialGadgetDelay = 2;
-static Bool justEntered = FALSE;
-static Bool isShuttingDown = FALSE;
+static Bool justEntered = false;
+static Bool isShuttingDown = false;
 
 static Int lastButtonIndex = -1;
 Int lastHilitedIndex = -1;
-Bool isAutoSelecting = FALSE;
+Bool isAutoSelecting = false;
 
 // for use by the teletype style bio text display
 UnicodeString bioLine1;
@@ -120,7 +120,7 @@ static Int buttonSequenceStep = 0;
 AudioHandle lastSelectionSound = 0;
 AudioHandle lastPreviewSound = 0;
 static Int introAudioMagicNumber = 0;
-static Bool hasPlayedIntroAudio = FALSE;
+static Bool hasPlayedIntroAudio = false;
 
 
 //-------------------------------------------------------------------------------------------------
@@ -202,7 +202,7 @@ void setGeneralBio( Int buttonIndex )
 
 	// this is hidden until the a bio is set
 	// @todo: use a fancy transition
-	bioParent->winHide(FALSE);
+	bioParent->winHide(false);
 
 	const GeneralPersona* generals = TheChallengeGenerals->getChallengeGenerals();
 	const Image *image = generals[buttonIndex].getBioPortraitSmall();
@@ -276,7 +276,7 @@ void updateButtonSequence(Int stepsPerUpdate)
 //-------------------------------------------------------------------------------------------------
 Bool updateBio(Int frames)
 {
-	Bool ret = FALSE;
+	Bool ret = false;
 
 	for (Int i = 0; i < frames; i++)
 	{
@@ -313,7 +313,7 @@ Bool updateBio(Int frames)
 			text.concat(wChar);
 			GadgetStaticTextSetText(window, text);
 			bioTextPosition++;
-			ret = TRUE;
+			ret = true;
 		}
 	}
 
@@ -335,7 +335,7 @@ void ChallengeMenuInit( WindowLayout *layout, void *userData )
 	TheChallengeGameInfo->enterGame();
 
 
-	TheShell->showShellMap(TRUE);
+	TheShell->showShellMap(true);
 
 	// init window ids and pointers
 	parentID = TheNameKeyGenerator->nameToKey( "ChallengeMenu.wnd:ParentChallengeMenu" );
@@ -368,27 +368,27 @@ void ChallengeMenuInit( WindowLayout *layout, void *userData )
 		DEBUG_ASSERTCRASH(buttonGeneralPosition[i], ("Could not find the ButtonGeneralPosition[%d]",i ));
 
 		// start all buttons hidden, then expose them later if there is a general for this spot
-		buttonGeneralPosition[i]->winHide( TRUE );
+		buttonGeneralPosition[i]->winHide( true );
 	}
 
 	// set defaults
-	bioParent->winHide(TRUE);
-	buttonPlay->winHide(TRUE);
-	isAutoSelecting = FALSE;
+	bioParent->winHide(true);
+	buttonPlay->winHide(true);
+	isAutoSelecting = false;
 	buttonSequenceStep = 0;
 	setEnabledButtons();
 
 	// show menu
-	layout->hide( FALSE );
+	layout->hide( false );
 
 	// set keyboard focus to main parent
 	TheWindowManager->winSetFocus( parentMenu );
-	justEntered = TRUE;
+	justEntered = true;
 	initialGadgetDelay = 2;
 	GameWindow *winGadgetParent = TheWindowManager->winGetWindowFromId(nullptr, TheNameKeyGenerator->nameToKey("ChallengeMenu.wnd:GadgetParent"));
 	if(winGadgetParent)
-		winGadgetParent->winHide(TRUE);
-	isShuttingDown = FALSE;
+		winGadgetParent->winHide(true);
+	isShuttingDown = false;
 
 	if(!wndVideoManager)
 		wndVideoManager = NEW WindowVideoManager;
@@ -396,7 +396,7 @@ void ChallengeMenuInit( WindowLayout *layout, void *userData )
 
 	lastSelectionSound = 0;
 	lastPreviewSound = 0;
-	hasPlayedIntroAudio = FALSE;
+	hasPlayedIntroAudio = false;
 
 }
 
@@ -415,7 +415,7 @@ void ChallengeMenuUpdate( WindowLayout *layout, void *userData )
 
 
 			initialGadgetDelay = 2;
-			justEntered = FALSE;
+			justEntered = false;
 		}
 		else
 			initialGadgetDelay--;
@@ -433,7 +433,7 @@ void ChallengeMenuUpdate( WindowLayout *layout, void *userData )
 			// "Choose your general."
 			AudioEventRTS event( "Taunts_GCAnnouncer01" );
 			TheAudio->addAudioEvent( &event );
-			hasPlayedIntroAudio = TRUE;
+			hasPlayedIntroAudio = true;
 		}
 	}
 
@@ -464,13 +464,13 @@ void ChallengeMenuShutdown( WindowLayout *layout, void *userData )
 	Bool popImmediate = *(Bool *)userData;
 	if( popImmediate )
 	{
-		layout->hide( TRUE );
+		layout->hide( true );
 		TheShell->shutdownComplete( layout );
 		return;
 	}
 
 	TheTransitionHandler->reverse("ChallengeMenuFade");
-	isShuttingDown = TRUE;
+	isShuttingDown = true;
 
 	delete TheChallengeGameInfo;
 	TheChallengeGameInfo = nullptr;
@@ -546,7 +546,7 @@ WindowMsgHandledType ChallengeMenuSystem( GameWindow *window, UnsignedInt msg, W
 		{
 			// if we're givin the opportunity to take the keyboard focus we must say we want it
 			if( mData1 == TRUE )
-				*(Bool *)mData2 = TRUE;
+				*(Bool *)mData2 = true;
 
 			return MSG_HANDLED;
 		}
@@ -601,7 +601,7 @@ WindowMsgHandledType ChallengeMenuSystem( GameWindow *window, UnsignedInt msg, W
  			// we don't need to handle these
  			if ( isAutoSelecting )
  			{
- 				isAutoSelecting = FALSE;
+ 				isAutoSelecting = false;
  				break;
  			}
 
@@ -615,7 +615,7 @@ WindowMsgHandledType ChallengeMenuSystem( GameWindow *window, UnsignedInt msg, W
 				// once the first choice has been made.
 				if (lastButtonIndex != -1)
 				{
-					isAutoSelecting = TRUE;
+					isAutoSelecting = true;
 					GameWindow *lastControl = TheWindowManager->winGetWindowFromId( nullptr, buttonGeneralPositionID[lastButtonIndex]);
 					GadgetCheckBoxToggle(lastControl);
 				}
@@ -638,7 +638,7 @@ WindowMsgHandledType ChallengeMenuSystem( GameWindow *window, UnsignedInt msg, W
 
 				lastButtonIndex = buttonIndex;
 
-				buttonPlay->winHide(FALSE);
+				buttonPlay->winHide(false);
 
 				//@todo: outro transitions
 			}
@@ -656,9 +656,9 @@ WindowMsgHandledType ChallengeMenuSystem( GameWindow *window, UnsignedInt msg, W
 				TheChallengeGameInfo->setMap(TheCampaignManager->getCurrentMap());
 
 				// turn off the last button so the screen will be pristine when the user returns
-				isAutoSelecting = TRUE;
+				isAutoSelecting = true;
 				GameWindow *lastControl = TheWindowManager->winGetWindowFromId( nullptr, buttonGeneralPositionID[lastButtonIndex]);
-				GadgetCheckBoxSetChecked(lastControl, FALSE);
+				GadgetCheckBoxSetChecked(lastControl, false);
 				lastButtonIndex = -1;
 //				introAudioHasPlayed = FALSE;
 

@@ -72,13 +72,13 @@ void Shell::construct()
 	for( i = 0; i < MAX_SHELL_STACK; i++ )
 		m_screenStack[ i ] = nullptr;
 
-	m_pendingPush = FALSE;
-	m_pendingPop = FALSE;
+	m_pendingPush = false;
+	m_pendingPop = false;
 	m_pendingPushName.set( "" );
-	m_isShellActive = TRUE;
-	m_shellMapOn = FALSE;
+	m_isShellActive = true;
+	m_shellMapOn = false;
 	m_background = nullptr;
-	m_clearBackground = FALSE;
+	m_clearBackground = false;
 	m_animateWindowManager = NEW AnimateWindowManager;
 	m_schemeManager = NEW ShellMenuSchemeManager;
 	m_saveLoadMenuLayout = nullptr;
@@ -144,9 +144,9 @@ void Shell::destroyScreenStack()
 		WindowLayout *screen = top();
 
 		// do NOT set pending pop, we are going to force a pop after the shutdown is run
-		m_pendingPop = FALSE;
+		m_pendingPop = false;
 
-		Bool immediatePop = TRUE;
+		Bool immediatePop = true;
 		screen->runShutdown( &immediatePop );
 
 		unlinkScreen( screen );
@@ -365,7 +365,7 @@ void Shell::push( AsciiString filename, Bool shutdownImmediate )
 	}
 
 	// set a push as pending with the layout name passed in
-	m_pendingPush = TRUE;
+	m_pendingPush = true;
 	m_pendingPushName = filename;
 
 	// get the top of the current stack
@@ -422,14 +422,14 @@ void Shell::pop()
 #endif
 
 	// set a pop as pending
-	m_pendingPop = TRUE;
+	m_pendingPop = true;
 
 	//
 	// run the shutdown function for the screen, when it's actually shutdown it
 	// will call Shell::shutdownComplete(), where the pending pop will be seen
 	// and the actual pop will occur
 	//
-	Bool immediatePop = FALSE;
+	Bool immediatePop = false;
 	screen->runShutdown( &immediatePop );
 
 	if (TheIMEManager)
@@ -461,14 +461,14 @@ void Shell::popImmediate()
 #endif
 
 	// do NOT set pending pop, we are going to force a pop after the shutdown is run
-	m_pendingPop = FALSE;
+	m_pendingPop = false;
 
 	// run the shutdown
-	Bool immediatePop = TRUE;
+	Bool immediatePop = true;
 	screen->runShutdown( &immediatePop );
 
 	// pop the screen of the stack
-	doPop( FALSE );
+	doPop( false );
 
 	if (TheIMEManager)
 		TheIMEManager->detach();
@@ -538,7 +538,7 @@ void Shell::showShell( Bool runInit )
 	//else
 		push( "Menus/MainMenu.wnd" );
   }
-	m_isShellActive = TRUE;
+	m_isShellActive = true;
 }
 
 void Shell::showShellMap(Bool useShellMap )
@@ -559,7 +559,7 @@ void Shell::showShellMap(Bool useShellMap )
 		InitRandom(0);
 		GameMessage *msg = TheMessageStream->appendMessage( GameMessage::MSG_NEW_GAME );
 		msg->appendIntegerArgument(GAME_SHELL);
-		m_shellMapOn = TRUE;
+		m_shellMapOn = true;
 	}
 	else
 	{
@@ -575,11 +575,11 @@ void Shell::showShellMap(Bool useShellMap )
 
 		DEBUG_ASSERTCRASH(m_background,("We Couldn't Load Menus/BlankWindow.wnd"));
 		m_background->getFirstWindow()->winSetStatus(WIN_STATUS_IMAGE);
-		m_background->hide(FALSE);
+		m_background->hide(false);
 		if (top())
 			top()->bringForward();
-		m_shellMapOn = FALSE;
-		m_clearBackground = FALSE;
+		m_shellMapOn = false;
+		m_clearBackground = false;
 	}
 }
 
@@ -592,7 +592,7 @@ void Shell::showShellMap(Bool useShellMap )
 void Shell::hideShell()
 {
 	// If we have the 3d background running, mark it to close
-	m_clearBackground = TRUE;
+	m_clearBackground = true;
 
 	DEBUG_LOG(("Shell:hideShell() - %s", (top())?top()->getFilename().str():"no top screen"));
 
@@ -600,7 +600,7 @@ void Shell::hideShell()
 
 	if( layout )
 	{
-		Bool immediatePop = TRUE;
+		Bool immediatePop = true;
 
 		layout->runShutdown( &immediatePop );
 
@@ -610,7 +610,7 @@ void Shell::hideShell()
 		TheIMEManager->detach();
 
 	// Mark that the shell is no longer up.
-	m_isShellActive = FALSE;
+	m_isShellActive = false;
 
 }
 
@@ -748,7 +748,7 @@ void Shell::shutdownComplete( WindowLayout *screen, Bool impendingPush )
 {
 
 	// there should never be a pending push AND pop operation
-	DEBUG_ASSERTCRASH( m_pendingPush == FALSE || m_pendingPop == FALSE,
+	DEBUG_ASSERTCRASH( m_pendingPush == false || m_pendingPop == false,
 										 ("There is a pending push AND pop in the shell.  Not allowed!") );
 
 	// Reset the AnimateWindowManager
@@ -762,7 +762,7 @@ void Shell::shutdownComplete( WindowLayout *screen, Bool impendingPush )
 		doPush( m_pendingPushName );
 
 		// no more pending pushy for you!
-		m_pendingPush = FALSE;
+		m_pendingPush = false;
 		m_pendingPushName.set( "" );
 
 	}
@@ -773,7 +773,7 @@ void Shell::shutdownComplete( WindowLayout *screen, Bool impendingPush )
 		doPop( impendingPush );
 
 		// no more pending pop for you!
-		m_pendingPop = FALSE;
+		m_pendingPop = false;
 
 	}
 
@@ -784,7 +784,7 @@ void Shell::shutdownComplete( WindowLayout *screen, Bool impendingPush )
 			m_background->destroyWindows();
 			deleteInstance(m_background);
 			m_background = nullptr;
-			m_clearBackground = FALSE;
+			m_clearBackground = false;
 		}
 
 	}
@@ -807,17 +807,17 @@ Bool Shell::isAnimFinished()
 {
 	// check the new way also.
 	if (!TheTransitionHandler->isFinished())
-		return FALSE;
+		return false;
 
 	if(!m_animateWindowManager)
 	{
 		DEBUG_CRASH(("We called registerWithAnimateManager and we don't have an Animate Manager created"));
-		return TRUE;
+		return true;
 	}
 	if (TheGlobalData->m_animateWindows)
 		return m_animateWindowManager->isFinished();
 	else
-		return TRUE;
+		return true;
 }
 
 void Shell::reverseAnimatewindow()
@@ -836,12 +836,12 @@ Bool Shell::isAnimReversed()
 	if(!m_animateWindowManager)
 	{
 		DEBUG_CRASH(("We called registerWithAnimateManager and we don't have an Animate Manager created"));
-		return TRUE;
+		return true;
 	}
 	if (TheGlobalData->m_animateWindows)
 		return m_animateWindowManager->isReversed();
 	else
-		return TRUE;
+		return true;
 }
 
 
@@ -892,7 +892,7 @@ WindowLayout *Shell::getPopupReplayLayout()
 WindowLayout *Shell::getOptionsLayout( Bool create )
 {
 	// if layout has not been created, create it now
-	if ((m_optionsLayout == nullptr) && (create == TRUE))
+	if ((m_optionsLayout == nullptr) && (create == true))
 	{
 		m_optionsLayout = TheWindowManager->winCreateLayout( "Menus/OptionsMenu.wnd" );
 

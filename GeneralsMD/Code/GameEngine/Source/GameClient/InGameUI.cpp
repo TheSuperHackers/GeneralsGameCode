@@ -156,7 +156,7 @@ static Bool kindOfUnitSelection( Drawable *test, void *userData )
 		// Only things with objects can be selected, and the code below isn't
 		// safe unless you've verified that there is a valid object.
 		if (!object)
-			return FALSE;
+			return false;
 
 		Bool isKindOfMatch = object->isKindOfMulti(data->m_mustbeSet, data->m_mustbeClear);
 
@@ -175,7 +175,7 @@ static Bool kindOfUnitSelection( Drawable *test, void *userData )
 			{
 				if ( !TheInGameUI->getDisplayedMaxWarning() )
 				{
-					TheInGameUI->setDisplayedMaxWarning( TRUE );
+					TheInGameUI->setDisplayedMaxWarning( true );
 					UnicodeString msg;
 					msg.format(TheGameText->fetch("GUI:MaxSelectionSize").str(), TheInGameUI->getMaxSelectCount());
 					TheInGameUI->message(msg);
@@ -184,13 +184,13 @@ static Bool kindOfUnitSelection( Drawable *test, void *userData )
 			else
 			{
 				TheInGameUI->selectDrawable( test );
-				TheInGameUI->setDisplayedMaxWarning( FALSE );
+				TheInGameUI->setDisplayedMaxWarning( false );
 				data->newlySelectedDrawables.push_back(test);
-				return TRUE;
+				return true;
 			}
 		}
 	}
-	return FALSE;
+	return false;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -212,12 +212,12 @@ static Bool similarUnitSelection( Drawable *test, void *userData )
 		// Only things with objects can be selected, and the code below isn't
 		// safe unless you've verified that there is a valid object.
 		if (!object)
-			return FALSE;
+			return false;
 
 		Bool isEquivalent = object->getTemplate()->isEquivalentTo( selectedType );
 		if( data->isCarBomb && !isEquivalent && object->testStatus( OBJECT_STATUS_IS_CARBOMB ) )
 		{
-			isEquivalent = TRUE;
+			isEquivalent = true;
 		}
 
 		// only select objects if not already selected
@@ -234,7 +234,7 @@ static Bool similarUnitSelection( Drawable *test, void *userData )
 			{
 				if ( !TheInGameUI->getDisplayedMaxWarning() )
 				{
-					TheInGameUI->setDisplayedMaxWarning( TRUE );
+					TheInGameUI->setDisplayedMaxWarning( true );
 					UnicodeString msg;
 					msg.format(TheGameText->fetch("GUI:MaxSelectionSize").str(), TheInGameUI->getMaxSelectCount());
 					TheInGameUI->message(msg);
@@ -243,13 +243,13 @@ static Bool similarUnitSelection( Drawable *test, void *userData )
 			else
 			{
 				TheInGameUI->selectDrawable( test );
-				TheInGameUI->setDisplayedMaxWarning( FALSE );
+				TheInGameUI->setDisplayedMaxWarning( false );
 				data->newlySelectedDrawables.push_back(test);
-				return TRUE;
+				return true;
 			}
 		}
 	}
-	return FALSE;
+	return false;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -586,12 +586,12 @@ void InGameUI::addSuperweapon(Int playerIndex, const AsciiString& powerName, Obj
 	SuperweaponInfo *info = newInstance(SuperweaponInfo)(
 					id,
 					-1,			// timestamp
-					FALSE,	// hiddenByScript
+					false,	// hiddenByScript
 					hiddenByScience,//Aaayeeee! This is meaningless and just clogs up the works, sez srj, nuke or repair or SHIP WITH(tm), ASAP
 													// THe trouble is: There is no mechanism to clear this bit when the science is granted, thus,
 													// the timer never, ever, ever get drawn.... unless the owning object is post-science constructed.
-					FALSE,	// ready
-          FALSE,  // evaReadyPlayed
+					false,	// ready
+          false,  // evaReadyPlayed
 					m_superweaponNormalFont,
 					m_superweaponNormalPointSize,
 					m_superweaponNormalBold,
@@ -621,12 +621,12 @@ Bool InGameUI::removeSuperweapon(Int playerIndex, const AsciiString& powerName, 
 				{
 					m_superweapons[playerIndex].erase(mapIt);
 				}
-				return TRUE;
+				return true;
 			}
 		}
 	}
 
-	return FALSE;
+	return false;
 }
 
 // ------------------------------------------------------------------------------------------------
@@ -665,7 +665,7 @@ void InGameUI::objectChangedTeam(const Object *obj, Int oldPlayerIndex, Int newP
 			if (!found)
 			{
 				if( TheGameLogic->getFrame() == 0 && !obj->getStatusBits().test( OBJECT_STATUS_UNDER_CONSTRUCTION ) &&
-					obj->isKindOf( KINDOF_COMMANDCENTER ) == FALSE )
+					obj->isKindOf( KINDOF_COMMANDCENTER ) == false )
 					addSuperweapon(newPlayerIndex, powerName, id, powerTemplate);
 			}
 		}
@@ -685,7 +685,7 @@ void InGameUI::hideObjectSuperweaponDisplayByScript(const Object *obj)
 			{
 				if ((*listIt)->m_id == objID)
 				{
-					(*listIt)->m_hiddenByScript = TRUE;
+					(*listIt)->m_hiddenByScript = true;
 				}
 			}
 		}
@@ -705,7 +705,7 @@ void InGameUI::showObjectSuperweaponDisplayByScript(const Object *obj)
 			{
 				if ((*listIt)->m_id == objID)
 				{
-					(*listIt)->m_hiddenByScript = FALSE;
+					(*listIt)->m_hiddenByScript = false;
 				}
 			}
 		}
@@ -1042,8 +1042,8 @@ InGameUI::InGameUI()
   m_duringDoubleClickAttackMoveGuardHintTimer = 0;
   m_duringDoubleClickAttackMoveGuardHintStashedPosition.zero();
 	m_maxSelectCount = -1;
-	m_isScrolling = FALSE;
-	m_isSelecting = FALSE;
+	m_isScrolling = false;
+	m_isSelecting = false;
 	m_mouseMode = MOUSEMODE_DEFAULT;
 	m_mouseModeCursor = Mouse::ARROW;
 	m_mousedOverDrawableID = INVALID_DRAWABLE_ID;
@@ -1051,8 +1051,8 @@ InGameUI::InGameUI()
 	m_currentlyPlayingMovie.clear();
 	m_militarySubtitle = nullptr;
 	m_popupMessageData = nullptr;
-	m_waypointMode = FALSE;
-	m_clientQuiet = FALSE;
+	m_waypointMode = false;
+	m_clientQuiet = false;
 
 	m_messageColor1 = GameMakeColor( 255, 255, 255, 255 );
 	m_messageColor2 = GameMakeColor( 180, 180, 180, 255 );
@@ -1060,7 +1060,7 @@ InGameUI::InGameUI()
 	m_messagePosition.y = 10;
 	m_messageFont = "Arial";
 	m_messagePointSize = 10;
-	m_messageBold = FALSE;
+	m_messageBold = false;
 	m_messageDelayMS = 5000;
 
 	m_militaryCaptionColor.red   = 200;
@@ -1072,13 +1072,13 @@ InGameUI::InGameUI()
 
 	m_militaryCaptionTitleFont = "Courier";
 	m_militaryCaptionTitlePointSize = 12;
-	m_militaryCaptionTitleBold = TRUE;
+	m_militaryCaptionTitleBold = true;
 
 	m_militaryCaptionFont = "Courier";
 	m_militaryCaptionPointSize = 12;
-	m_militaryCaptionBold = FALSE;
+	m_militaryCaptionBold = false;
 
-	m_militaryCaptionRandomizeTyping = FALSE;
+	m_militaryCaptionRandomizeTyping = false;
 	m_militaryCaptionSpeed = 1;
 	m_popupMessageColor = GameMakeColor(255,255,255,255);
 
@@ -1111,10 +1111,10 @@ InGameUI::InGameUI()
 		m_placeIcon[ i ] = nullptr;
 	m_pendingPlaceType = nullptr;
 	m_pendingPlaceSourceObjectID = INVALID_ID;
-	m_preventLeftClickDeselectionInAlternateMouseModeForOneClick = FALSE;
+	m_preventLeftClickDeselectionInAlternateMouseModeForOneClick = false;
 	m_placeAnchorStart.x = m_placeAnchorStart.y = 0;
 	m_placeAnchorEnd.x = m_placeAnchorEnd.y = 0;
-	m_placeAnchorInProgress = FALSE;
+	m_placeAnchorInProgress = false;
 
 	m_videoStream = nullptr;
 	m_videoBuffer = nullptr;
@@ -1134,13 +1134,13 @@ InGameUI::InGameUI()
 
 	m_controlBarWindow = nullptr;
 	m_replayWindow = nullptr;
-	m_messagesOn = TRUE;
+	m_messagesOn = true;
 
 	// TheSuperHackers @info the default font, size and positions of the various counters were chosen based on GenTools implementation
 	m_networkLatencyString = nullptr;
 	m_networkLatencyFont = "Tahoma";
 	m_networkLatencyPointSize = TheGlobalData->m_networkLatencyFontSize;
-	m_networkLatencyBold = TRUE;
+	m_networkLatencyBold = true;
 	m_networkLatencyPosition.x = kHudAnchorX;
 	m_networkLatencyPosition.y = kHudAnchorY;
 	m_networkLatencyColor = GameMakeColor( 173, 216, 255, 255 );
@@ -1152,7 +1152,7 @@ InGameUI::InGameUI()
 	m_renderFpsLimitString = nullptr;
 	m_renderFpsFont = "Tahoma";
 	m_renderFpsPointSize = TheGlobalData->m_renderFpsFontSize;
-	m_renderFpsBold = TRUE;
+	m_renderFpsBold = true;
 	m_renderFpsPosition.x = kHudAnchorX;
 	m_renderFpsPosition.y = kHudAnchorY;
 	m_renderFpsColor = GameMakeColor( 255, 255, 0, 255 );
@@ -1168,7 +1168,7 @@ InGameUI::InGameUI()
 	m_systemTimeString = nullptr;
 	m_systemTimeFont = "Tahoma";
 	m_systemTimePointSize = TheGlobalData->m_systemTimeFontSize;
-	m_systemTimeBold = TRUE;
+	m_systemTimeBold = true;
 	m_systemTimePosition.x = kHudAnchorX; // TheSuperHackers @info relative to the left of the screen
 	m_systemTimePosition.y = kHudAnchorY;
 	m_systemTimeColor = GameMakeColor( 255, 255, 255, 255 );
@@ -1178,7 +1178,7 @@ InGameUI::InGameUI()
 	m_gameTimeFrameString = nullptr;
 	m_gameTimeFont = "Tahoma";
 	m_gameTimePointSize = TheGlobalData->m_gameTimeFontSize;
-	m_gameTimeBold = TRUE;
+	m_gameTimeBold = true;
 	m_gameTimePosition.x = kHudAnchorX; // TheSuperHackers @info relative to the right of the screen
 	m_gameTimePosition.y = kHudAnchorY;
 	m_gameTimeColor = GameMakeColor( 255, 255, 255, 255 );
@@ -1186,7 +1186,7 @@ InGameUI::InGameUI()
 
 	m_playerInfoListFont = "Tahoma";
 	m_playerInfoListPointSize = TheGlobalData->m_playerInfoListFontSize;
-	m_playerInfoListBold = TRUE;
+	m_playerInfoListBold = true;
 	m_playerInfoListPosition.x = 0.0f;
 	m_playerInfoListPosition.y = 0.5f;
 	m_playerInfoListLabelColor = GameMakeColor(125, 124, 122, 255);
@@ -1199,33 +1199,33 @@ InGameUI::InGameUI()
 	m_superweaponFlashDuration = 1.0f;
 	m_superweaponNormalFont = "Arial";
 	m_superweaponNormalPointSize = 10;
-	m_superweaponNormalBold = FALSE;
+	m_superweaponNormalBold = false;
 	m_superweaponReadyFont = "Arial";
 	m_superweaponReadyPointSize = 10;
-	m_superweaponReadyBold = FALSE;
+	m_superweaponReadyBold = false;
 
 	m_superweaponFlashColor = GameMakeColor(255, 255, 255, 255);
 	m_superweaponLastFlashFrame = 0;
-	m_superweaponUsedFlashColor = TRUE; // so next one is false
-	m_superweaponHiddenByScript = FALSE;
+	m_superweaponUsedFlashColor = true; // so next one is false
+	m_superweaponHiddenByScript = false;
 
 	m_namedTimerPosition.x = 0.05f;
 	m_namedTimerPosition.y = 0.7f;
 	m_namedTimerFlashDuration = 1.0f;
 	m_namedTimerNormalFont = "Arial";
 	m_namedTimerNormalPointSize = 10;
-	m_namedTimerNormalBold = FALSE;
+	m_namedTimerNormalBold = false;
 	m_namedTimerReadyFont = "Arial";
 	m_namedTimerReadyPointSize = 10;
-	m_namedTimerReadyBold = FALSE;
+	m_namedTimerReadyBold = false;
 
 
 	m_namedTimerNormalColor	= GameMakeColor(255, 255,   0, 255);
 	m_namedTimerReadyColor	= GameMakeColor(255,   0, 255, 255);
 	m_namedTimerFlashColor	= GameMakeColor(  0, 255, 255, 255);
 	m_namedTimerLastFlashFrame = 0;
-	m_namedTimerUsedFlashColor = TRUE; // so next one is false
-	m_showNamedTimers = TRUE;
+	m_namedTimerUsedFlashColor = true; // so next one is false
+	m_showNamedTimers = true;
 
 	m_floatingTextTimeOut = DEFAULT_FLOATING_TEXT_TIMEOUT;
 	m_floatingTextMoveUpSpeed = 1.0f;
@@ -1233,12 +1233,12 @@ InGameUI::InGameUI()
 
 	m_drawableCaptionFont = "Arial";
 	m_drawableCaptionPointSize = 10;
-	m_drawableCaptionBold = FALSE;
+	m_drawableCaptionBold = false;
 	m_drawableCaptionColor = GameMakeColor(255, 255, 255, 255);
 
-	m_drawRMBScrollAnchor = FALSE;
-	m_moveRMBScrollAnchor = FALSE;
-	m_displayedMaxWarning = FALSE;
+	m_drawRMBScrollAnchor = false;
+	m_moveRMBScrollAnchor = false;
+	m_displayedMaxWarning = false;
 
 	m_idleWorkerWin = nullptr;
 	m_currentIdleWorkerDisplay = -1;
@@ -1963,7 +1963,7 @@ void InGameUI::update()
 						m_militarySubtitle->displayStrings[m_militarySubtitle->currentDisplayString]->reset();
 						m_militarySubtitle->displayStrings[m_militarySubtitle->currentDisplayString]->setFont(	TheFontLibrary->getFont( m_militaryCaptionFont, TheGlobalLanguageData->adjustFontSize(m_militaryCaptionPointSize), m_militaryCaptionBold ) )	;
 
-						m_militarySubtitle->blockDrawn = TRUE;
+						m_militarySubtitle->blockDrawn = true;
 						m_militarySubtitle->incrementOnFrame = currLogicFrame + (Int)(((Real)LOGICFRAMES_PER_SECOND * TheGlobalLanguageData->m_militaryCaptionDelayMS)/1000.0f);
 					}
 					else
@@ -2069,13 +2069,13 @@ void InGameUI::update()
 				lastIncome = cashPerMin;
 			}
 		}
-		moneyWin->winHide(FALSE);
-		powerWin->winHide(FALSE);
+		moneyWin->winHide(false);
+		powerWin->winHide(false);
 	}
 	else
 	{
-		moneyWin->winHide(TRUE);
-		powerWin->winHide(TRUE);
+		moneyWin->winHide(true);
+		powerWin->winHide(true);
 	}
 
 	// Update the floating Text;
@@ -2147,7 +2147,7 @@ void InGameUI::unregisterWindowLayout( WindowLayout *layout )
 //-------------------------------------------------------------------------------------------------
 void InGameUI::reset()
 {
-	m_isQuitMenuVisible = FALSE;
+	m_isQuitMenuVisible = false;
 	m_inputEnabled = true;
 	// reset the command bar
 	TheControlBar->reset();
@@ -2197,13 +2197,13 @@ void InGameUI::reset()
 	}
 	m_namedTimers.clear();
 	m_namedTimerLastFlashFrame = 0;
-	m_namedTimerUsedFlashColor = TRUE; // so next one is false
+	m_namedTimerUsedFlashColor = true; // so next one is false
 	showNamedTimerDisplay(true);
 
 	removeMilitarySubtitle();
 	clearPopupMessageData();
 	m_superweaponLastFlashFrame = 0;
-	m_superweaponUsedFlashColor = TRUE; // so next one is false
+	m_superweaponUsedFlashColor = true; // so next one is false
 	setSuperweaponDisplayEnabledByScript(true);
 
 	clearFloatingText();
@@ -2239,7 +2239,7 @@ void InGameUI::reset()
 
 	m_tooltipsDisabledUntil = 0;
 
-	UpdateDiplomacyBriefingText(AsciiString::TheEmptyString, TRUE);
+	UpdateDiplomacyBriefingText(AsciiString::TheEmptyString, true);
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -2616,7 +2616,7 @@ void InGameUI::createMouseoverHint( const GameMessage *msg )
  				m_mousedOverDrawableID = draw->getID();
 
 #if defined(RTS_DEBUG) //Extra hacky, sorry, but I need to use this in constantdebug report
-			if ( TheGlobalData->m_constantDebugUpdate == TRUE )
+			if ( TheGlobalData->m_constantDebugUpdate == true )
 				m_mousedOverDrawableID = draw->getID();
 #endif
 
@@ -2799,7 +2799,7 @@ void InGameUI::createMouseoverHint( const GameMessage *msg )
 
 			//Add basic logic to determine if we can select a unit (or hint)
 			const Object *obj = draw ? draw->getObject() : nullptr;
-			Bool drawSelectable = CanSelectDrawable(draw, FALSE);
+			Bool drawSelectable = CanSelectDrawable(draw, false);
 			if( !obj )
 			{
 				drawSelectable = false;
@@ -2898,7 +2898,7 @@ void InGameUI::createCommandHint( const GameMessage *msg )
 
 	//Add basic logic to determine if we can select a unit (or hint)
 	const Object *obj = draw ? draw->getObject() : nullptr;
-	Bool drawSelectable = CanSelectDrawable(draw, FALSE);
+	Bool drawSelectable = CanSelectDrawable(draw, false);
 	if( !obj )
 	{
 		drawSelectable = false;
@@ -3198,7 +3198,7 @@ void InGameUI::setGUICommand( const CommandButton *command )
 	if( command )
 	{
 
-		if( BitIsSet( command->getOptions(), COMMAND_OPTION_NEED_TARGET ) == FALSE )
+		if( BitIsSet( command->getOptions(), COMMAND_OPTION_NEED_TARGET ) == false )
 		{
 
 			DEBUG_CRASH( ("setGUICommand: Command '%s' does not need additional user interaction",
@@ -3430,11 +3430,11 @@ void InGameUI::setPlacementStart( const ICoord2D *start )
 
 		m_placeAnchorStart = *start;
 		m_placeAnchorEnd = *start;
-		m_placeAnchorInProgress = TRUE;
+		m_placeAnchorInProgress = true;
 
 	}
 	else
-		m_placeAnchorInProgress = FALSE;
+		m_placeAnchorInProgress = false;
 
 }
 
@@ -3491,7 +3491,7 @@ Real InGameUI::getPlacementAngle()
 void InGameUI::selectDrawable( Drawable *draw )
 {
 
-	if( draw->isSelected() == FALSE )
+	if( draw->isSelected() == false )
 	{
 
 		m_frameSelectionChanged = TheGameLogic->getFrame();
@@ -3638,11 +3638,11 @@ Bool InGameUI::isDrawableSelected( DrawableID idToCheck ) const
 	{
 
 		if( (*it)->getID() == idToCheck )
-			return TRUE;
+			return true;
 
 	}
 
-	return FALSE;
+	return false;
 
 }
 
@@ -3654,10 +3654,10 @@ Bool InGameUI::areAllObjectsSelected(const std::vector<Object*>& objectsToCheck)
 	for (std::vector<Object*>::const_iterator it = objectsToCheck.begin(); it != objectsToCheck.end(); ++it)
 	{
 		if (!(*it)->getDrawable()->isSelected())
-			return FALSE;
+			return false;
 	}
 
-	return TRUE;
+	return true;
 
 }
 
@@ -3677,11 +3677,11 @@ Bool InGameUI::isAnySelectedKindOf( KindOfType kindOf ) const
 		// get the drawable from the ID
 		draw = *it;
 		if( draw && draw->isKindOf( kindOf ) )
-			return TRUE;
+			return true;
 
 	}
 
-	return FALSE;  // no selected objects are of the kind of type
+	return false;  // no selected objects are of the kind of type
 
 }
 
@@ -3700,12 +3700,12 @@ Bool InGameUI::isAllSelectedKindOf( KindOfType kindOf ) const
 		don't have to do this lookup ... it seems "tightly coupled" to me (CBD) */
 		// get the drawable from the ID
 		draw = *it;
-		if( draw && draw->isKindOf( kindOf ) == FALSE )
-			return FALSE;  // not all objects are of the kind of type
+		if( draw && draw->isKindOf( kindOf ) == false )
+			return false;  // not all objects are of the kind of type
 
 	}
 
-	return TRUE;  // all objects have this kindof bit set in them
+	return true;  // all objects have this kindof bit set in them
 
 }
 
@@ -3715,7 +3715,7 @@ Bool InGameUI::isAllSelectedKindOf( KindOfType kindOf ) const
 void InGameUI::setInputEnabled( Bool enable )
 {
 	if(!enable)
-		setSelecting( FALSE );
+		setSelecting( false );
 
 	Bool wasEnabled = m_inputEnabled;
 
@@ -3867,7 +3867,7 @@ void InGameUI::postDraw()
 
 
 
-		Bool marginExceeded = FALSE;
+		Bool marginExceeded = false;
 
 		for (Int i=0; i<MAX_PLAYER_COUNT; ++i)
 		{
@@ -3890,7 +3890,7 @@ void InGameUI::postDraw()
 							info->setFont( m_superweaponReadyFont, m_superweaponNormalPointSize, m_superweaponNormalBold );
 							info->drawTime( startX,	startY, m_superweaponFlashColor, bgColor );
 
-							marginExceeded = TRUE;
+							marginExceeded = true;
 						}
 
 						Object * owningObject = TheGameLogic->findObjectByID(info->m_id);
@@ -4269,7 +4269,7 @@ void InGameUI::hideReplayControls()
 {
 	if (m_replayWindow)
 	{
-		m_replayWindow->winHide(TRUE);
+		m_replayWindow->winHide(true);
 	}
 }
 
@@ -4460,7 +4460,7 @@ void InGameUI::militarySubtitle( const AsciiString& label, Int duration )
 	removeMilitarySubtitle();
 
 	// update our history
-	UpdateDiplomacyBriefingText(label, FALSE);
+	UpdateDiplomacyBriefingText(label, false);
 
 	UnicodeString title = TheGameText->fetch(label);
 
@@ -4487,7 +4487,7 @@ void InGameUI::militarySubtitle( const AsciiString& label, Int duration )
 	m_militarySubtitle = NEW MilitarySubtitleData;
 
 	m_militarySubtitle->subtitle.set(title);
-	m_militarySubtitle->blockDrawn = TRUE;
+	m_militarySubtitle->blockDrawn = true;
 	m_militarySubtitle->blockBeginFrame = currLogicFrame;
 	m_militarySubtitle->lifetime = messageTimeout;
 	m_militarySubtitle->blockPos.x =  m_militarySubtitle->position.x = m_militaryCaptionPosition.x * multiplier.x;
@@ -4548,7 +4548,7 @@ Bool InGameUI::areSelectedObjectsControllable() const
 	}
 
 	// Nothing selected...
-	return FALSE;
+	return false;
 }
 
 //------------------------------------------------------------------------------
@@ -4575,11 +4575,11 @@ Bool InGameUI::canSelectedObjectsNonAttackInteractWithObject( const Object *obje
 		{
 			if( canSelectedObjectsDoAction( (ActionType)i, objectToInteractWith, rule ) )
 			{
-				return TRUE;
+				return true;
 			}
 		}
 	}
-	return FALSE;
+	return false;
 }
 
 CanAttackResult InGameUI::getCanSelectedObjectsAttack( ActionType action, const Object *objectToInteractWith, SelectionRules rule, Bool additionalChecking ) const
@@ -4691,7 +4691,7 @@ Bool InGameUI::canSelectedObjectsDoAction( ActionType action, const Object *obje
 			 (objectToInteractWith && action == ACTIONTYPE_SET_RALLY_POINT) )  //Object to interact with (and rally point mode)
 	{
 		//Sanity check OR can't set a rally point over an object.
-		return FALSE;
+		return false;
 	}
 
 	// get selected list of drawables
@@ -4709,14 +4709,14 @@ Bool InGameUI::canSelectedObjectsDoAction( ActionType action, const Object *obje
 		// get this drawable
 		other = *it;
 		count++;
-		Bool success = FALSE;
+		Bool success = false;
 
 		switch( action )
 		{
 			case ACTIONTYPE_NONE:
 				//However strange this might be, it is always possible to do "nothing"
 				//although I can't think of why this would be needed...
-				return TRUE;
+				return true;
 			case ACTIONTYPE_GET_REPAIRED_AT:
 				success = TheActionManager->canGetRepairedAt( other->getObject(), objectToInteractWith, CMD_FROM_PLAYER );
 				break;
@@ -4759,7 +4759,7 @@ Bool InGameUI::canSelectedObjectsDoAction( ActionType action, const Object *obje
 				break;
 			case ACTIONTYPE_ATTACK_OBJECT:
 				DEBUG_CRASH( ("Called InGameUI::canSelectedObjectsDoAction() with ACTIONTYPE_ATTACK_OBJECT. You must use InGameUI::getCanSelectedObjectsAttack() instead.") );
-				return FALSE;
+				return false;
 			case ACTIONTYPE_HIJACK_VEHICLE:
 				success = TheActionManager->canHijackVehicle( other->getObject(), objectToInteractWith, CMD_FROM_PLAYER );
 				break;
@@ -4805,7 +4805,7 @@ Bool InGameUI::canSelectedObjectsDoAction( ActionType action, const Object *obje
 		{
 			if( rule == SELECTION_ANY )
 			{
-				return TRUE;
+				return true;
 			}
 
 			++qualify;
@@ -4816,11 +4816,11 @@ Bool InGameUI::canSelectedObjectsDoAction( ActionType action, const Object *obje
 	//only if all the selected units qualified.
 	if( rule == SELECTION_ALL && count > 0 && qualify == count )
 	{
-		return TRUE;
+		return true;
 	}
 
 	// no can do!
-	return FALSE;
+	return false;
 }
 
 //------------------------------------------------------------------------------
@@ -5059,14 +5059,14 @@ Int InGameUI::selectAllUnitsByTypeAcrossRegion( IRegion2D *region, KindOfMaskTyp
 			temp = temp->getNextDrawable();
 		}
 	}
-	setDisplayedMaxWarning( FALSE );
+	setDisplayedMaxWarning( false );
 
 	if (newSelectionCount > 0)
 	{
 		// create selected message
 		GameMessage *teamMsg = TheMessageStream->appendMessage( GameMessage::MSG_CREATE_SELECTED_GROUP );
 
-		teamMsg->appendBooleanArgument( (oldSelectionCount == 0) ? TRUE : FALSE );
+		teamMsg->appendBooleanArgument( (oldSelectionCount == 0) ? true : false );
 
 		const Drawable *draw;
 
@@ -5099,7 +5099,7 @@ Int InGameUI::selectMatchingAcrossRegion( IRegion2D *region )
 
 	//std::set<AsciiString> drawableList;
 	std::set<const ThingTemplate*> drawableList;
-	Bool carBomb = FALSE;
+	Bool carBomb = false;
 
 	for( DrawableListCIt it = selected->begin(); it != selected->end(); ++it )
 	{
@@ -5111,7 +5111,7 @@ Int InGameUI::selectMatchingAcrossRegion( IRegion2D *region )
 			drawableList.insert( draw->getObject()->getTemplate() );
 			if( draw->getObject()->testStatus( OBJECT_STATUS_IS_CARBOMB ) )
 			{
-				carBomb = TRUE;
+				carBomb = true;
 			}
 		}
 	}
@@ -5145,7 +5145,7 @@ Int InGameUI::selectMatchingAcrossRegion( IRegion2D *region )
 				temp = temp->getNextDrawable();
 			}
 		}
-		setDisplayedMaxWarning( FALSE );
+		setDisplayedMaxWarning( false );
 	}
 
 	if (newSelectionCount > 0)
@@ -5153,7 +5153,7 @@ Int InGameUI::selectMatchingAcrossRegion( IRegion2D *region )
 		// create selected message
 		GameMessage *teamMsg = TheMessageStream->appendMessage( GameMessage::MSG_CREATE_SELECTED_GROUP_NO_SOUND );
 		// not creating a new team so pass in false
-		teamMsg->appendBooleanArgument( FALSE );
+		teamMsg->appendBooleanArgument( false );
 
 		//Loop through each drawable add append it's objectID to the event.
 		for( DrawableListCIt it = data.newlySelectedDrawables.begin(); it != data.newlySelectedDrawables.end(); ++it )
@@ -5430,7 +5430,7 @@ try_again:
 	translate.translate(text);
 	newFTD->m_text = translate;
 	newFTD->m_dString->setText(translate);
-	newFTD->m_dString->setFont(TheWindowManager->winFindFont( "Arial", POINTSIZE, FALSE ));
+	newFTD->m_dString->setFont(TheWindowManager->winFindFont( "Arial", POINTSIZE, false ));
 
 	if(m_floatingTextTimeOut <= 0)
 		newFTD->m_frameTimeOut = TheGameLogic->getFrame() +  DEFAULT_FLOATING_TEXT_TIMEOUT;
@@ -5565,7 +5565,7 @@ void InGameUI::popupMessage( const AsciiString& identifier, Int x, Int y, Int wi
 	if(m_popupMessageData)
 		clearPopupMessageData();
 
-	UpdateDiplomacyBriefingText(identifier, FALSE);
+	UpdateDiplomacyBriefingText(identifier, false);
 
 	UnicodeString message = TheGameText->fetch(identifier);
 
@@ -5593,7 +5593,7 @@ void InGameUI::popupMessage( const AsciiString& identifier, Int x, Int y, Int wi
 	m_popupMessageData->pauseMusic = pauseMusic;
 
 	if( pause )
-		TheGameLogic->setGamePaused(TRUE, pauseMusic);
+		TheGameLogic->setGamePaused(true, pauseMusic);
 
 	m_popupMessageData->layout = TheWindowManager->winCreateLayout("InGamePopupMessage.wnd");
 	m_popupMessageData->layout->runInit();
@@ -5613,7 +5613,7 @@ void InGameUI::clearPopupMessageData()
 		m_popupMessageData->layout = nullptr;
 	}
 	if( m_popupMessageData->pause )
-		TheGameLogic->setGamePaused(FALSE, m_popupMessageData->pauseMusic);
+		TheGameLogic->setGamePaused(false, m_popupMessageData->pauseMusic);
 	deleteInstance(m_popupMessageData);
 	m_popupMessageData = nullptr;
 
@@ -5798,7 +5798,7 @@ void InGameUI::updateAndDrawWorldAnimations()
 
 		// project the point to screen space
 		ICoord2D screen;
-		if( TheTacticalView->worldToScreen( &wad->m_worldPos, &screen ) == TRUE )
+		if( TheTacticalView->worldToScreen( &wad->m_worldPos, &screen ) == true )
 		{
 			UnsignedInt width = wad->m_anim->getCurrentFrameWidth();
 			UnsignedInt height = wad->m_anim->getCurrentFrameHeight();
@@ -5941,7 +5941,7 @@ void InGameUI::selectNextIdleWorker()
 
 
 		//New group or add to group? Passed in value is true if we are creating a new group.
-		teamMsg->appendBooleanArgument( TRUE );
+		teamMsg->appendBooleanArgument( true );
 
 		teamMsg->appendObjectIDArgument( selectThisObject->getID() );
 
@@ -5994,7 +5994,7 @@ void InGameUI::showIdleWorkerLayout()
 		return;
 	}
 
-	m_idleWorkerWin->winEnable(TRUE);
+	m_idleWorkerWin->winEnable(true);
 
 	m_currentIdleWorkerDisplay = getIdleWorkerCount();
 
@@ -6012,7 +6012,7 @@ void InGameUI::hideIdleWorkerLayout()
 	if(!m_idleWorkerWin)
 		return;
 	GadgetButtonSetText(m_idleWorkerWin, UnicodeString::TheEmptyString);
-	m_idleWorkerWin->winEnable(FALSE);
+	m_idleWorkerWin->winEnable(false);
 	m_currentIdleWorkerDisplay = -1;
 }
 
@@ -6174,7 +6174,7 @@ WindowMsgHandledType IdleWorkerSystem( GameWindow *window, UnsignedInt msg,
 		{
 			// if we're givin the opportunity to take the keyboard focus we must say we don't want it
 			if( mData1 == TRUE )
-				*(Bool *)mData2 = FALSE;
+				*(Bool *)mData2 = false;
 			break;
 
 		}

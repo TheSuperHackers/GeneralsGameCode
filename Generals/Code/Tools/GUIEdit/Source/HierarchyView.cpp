@@ -204,7 +204,7 @@ LRESULT CALLBACK HierarchyView::dialogProc( HWND hWndDialog, UINT message,
 			Int x = LOWORD( lParam );
 			Int y = HIWORD( lParam );
 			GameWindow *dragWindow = TheHierarchyView->getDragWindow();
-			Bool clearDragWindow = TRUE;
+			Bool clearDragWindow = true;
 
 			if( dragWindow )
 			{
@@ -244,7 +244,7 @@ LRESULT CALLBACK HierarchyView::dialogProc( HWND hWndDialog, UINT message,
 						// drag window a child of the target overWindow.  If that is
 						// the case we need a little popup menu to decide
 						//
-						if( TheEditor->windowIsGadget( overWindow ) == FALSE )
+						if( TheEditor->windowIsGadget( overWindow ) == false )
 						{
 
 							//
@@ -266,7 +266,7 @@ LRESULT CALLBACK HierarchyView::dialogProc( HWND hWndDialog, UINT message,
 							// the popup target know which window to target after they
 							// select from the popup menu
 							//
-							clearDragWindow = FALSE;
+							clearDragWindow = false;
 							TheHierarchyView->setPopupTarget( overWindow );
 
 						}
@@ -279,7 +279,7 @@ LRESULT CALLBACK HierarchyView::dialogProc( HWND hWndDialog, UINT message,
 						}
 
 						// we've made a change now
-						TheEditor->setUnsaved( TRUE );
+						TheEditor->setUnsaved( true );
 
 					}
 
@@ -710,12 +710,12 @@ void HierarchyView::addWindowToTree( GameWindow *window,
 	// add children if requested, but not on gadgets no matter what because
 	// they are "atomic units", except for tab controls.
 	//
-	if( (addChildren && TheEditor->windowIsGadget( window ) == FALSE) || (window->winGetStyle() & GWS_TAB_CONTROL) )
+	if( (addChildren && TheEditor->windowIsGadget( window ) == false) || (window->winGetStyle() & GWS_TAB_CONTROL) )
 	{
 		GameWindow *child;
 
 		for( child = window->winGetChild(); child; child = child->winGetNext() )
-			addWindowToTree( child, newItem, HIERARCHY_ADD_AT_BOTTOM, TRUE, TRUE );
+			addWindowToTree( child, newItem, HIERARCHY_ADD_AT_BOTTOM, true, true );
 
 	}
 
@@ -904,7 +904,7 @@ void HierarchyView::addWindow( GameWindow *window, HierarchyOption option )
 	HTREEITEM parentItem = findTreeEntry( parent );
 
 	// add this window
-	addWindowToTree( window, parentItem, option, TRUE, FALSE );
+	addWindowToTree( window, parentItem, option, true, false );
 
 	//
 	// force the tree control to redraw, it seems to have problems updating
@@ -978,7 +978,7 @@ void HierarchyView::bringWindowToTop( GameWindow *window )
 	HTREEITEM itemParent = findTreeEntry( window->winGetParent() );
 
 	// add the window as a child of the parent entry at the top of it's list
-	addWindowToTree( window, itemParent, HIERARCHY_ADD_AT_TOP, TRUE, FALSE );
+	addWindowToTree( window, itemParent, HIERARCHY_ADD_AT_TOP, true, false );
 
 }
 
@@ -1148,11 +1148,11 @@ void HierarchyView::moveWindowAheadOf( GameWindow *window,
 	// add ALL the children of this window as well, do not worry about
 	// gadget children
 	//
-	if( TheEditor->windowIsGadget( window ) == FALSE )
+	if( TheEditor->windowIsGadget( window ) == false )
 	{
 		GameWindow *child = window->winGetChild();
 
-		addWindowToTree( child, newItem, HIERARCHY_ADD_AT_BOTTOM, TRUE, TRUE );
+		addWindowToTree( child, newItem, HIERARCHY_ADD_AT_BOTTOM, true, true );
 
 	}
 
@@ -1194,7 +1194,7 @@ void HierarchyView::moveWindowChildOf( GameWindow *window, GameWindow *parent )
 
 	// add the window as child of the parent at the top, dont forget to
 	// also add the children of the window too!
-	addWindowToTree( window, parentItem, HIERARCHY_ADD_AT_TOP, TRUE, FALSE );
+	addWindowToTree( window, parentItem, HIERARCHY_ADD_AT_TOP, true, false );
 
 }
 
@@ -1269,7 +1269,7 @@ Bool HierarchyView::validateDragDropOperation( GameWindow *source,
 
 	// sanity
 	if( source == nullptr || target == nullptr )
-		return FALSE;
+		return false;
 
 	// if target is the source or is a child of source in any way this is illegal
 	GameWindow *other = target;
@@ -1277,13 +1277,13 @@ Bool HierarchyView::validateDragDropOperation( GameWindow *source,
 	{
 
 		if( source == other )
-			return FALSE;
+			return false;
 		other = other->winGetParent();
 
 	}
 
 	// everything is ok
-	return TRUE;
+	return true;
 
 }
 

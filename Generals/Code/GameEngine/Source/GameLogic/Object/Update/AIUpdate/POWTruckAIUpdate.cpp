@@ -171,7 +171,7 @@ UpdateSleepTime POWTruckAIUpdate::update()
 
 	// we are ultra accurate
 	if( getCurLocomotor() )
-		getCurLocomotor()->setUltraAccurate( TRUE );
+		getCurLocomotor()->setUltraAccurate( true );
 
 	// extend the regular ai update module
 	UpdateSleepTime result;
@@ -293,7 +293,7 @@ void POWTruckAIUpdate::privatePickUpPrisoner( Object *prisoner, CommandSourceTyp
 {
 
 	// if 'prisoner' is not a valid target for picking up don't bother going forward
-	if( validateTarget( prisoner ) == FALSE )
+	if( validateTarget( prisoner ) == false )
 		return;
 
 	//
@@ -303,7 +303,7 @@ void POWTruckAIUpdate::privatePickUpPrisoner( Object *prisoner, CommandSourceTyp
 	//
 	// CBD: Disabling this whole manual thing for now
 	//
-	if( FALSE && cmdSource == CMD_FROM_PLAYER )
+	if( false && cmdSource == CMD_FROM_PLAYER )
 		setAIMode( MANUAL );
 	else
 		setAIMode( AUTOMATIC );
@@ -314,7 +314,7 @@ void POWTruckAIUpdate::privatePickUpPrisoner( Object *prisoner, CommandSourceTyp
 	// move to the target
 	ignoreObstacle( prisoner );
 	if( getCurLocomotor() )
-		getCurLocomotor()->setUltraAccurate( TRUE );
+		getCurLocomotor()->setUltraAccurate( true );
 	aiMoveToObject( prisoner, CMD_FROM_AI );
 
 }
@@ -341,7 +341,7 @@ void POWTruckAIUpdate::privateReturnPrisoners( Object *prison, CommandSourceType
 
 	// dock with the prison
 	if( getCurLocomotor() )
-		getCurLocomotor()->setUltraAccurate( TRUE );
+		getCurLocomotor()->setUltraAccurate( true );
 	aiDock( prison, cmdSource );
 
 }
@@ -366,7 +366,7 @@ void POWTruckAIUpdate::updateWaiting()
 	// a players command, or just about anything ... so just keep updating the m_enteredWaitingFrame
 	// to the current frame until we actually become idle and start to wait
 	//
-	if( ai->isIdle() == FALSE )
+	if( ai->isIdle() == false )
 		m_enteredWaitingFrame = TheGameLogic->getFrame();
 
 	// get module data
@@ -443,7 +443,7 @@ void POWTruckAIUpdate::updateCollectingTarget()
 
 	// validate our target is still OK to collect
 	Object *target = TheGameLogic->findObjectByID( m_targetID );
-	if( validateTarget( target ) == FALSE )
+	if( validateTarget( target ) == false )
 	{
 
 		// find more prisoners or wait for player intervention
@@ -671,11 +671,11 @@ Object *POWTruckAIUpdate::findBestTarget()
 		// run this target through our validation scheme and don't pick it in the first
 		// place if it's not a valid target for us
 		//
-		if( validateTarget( other ) == FALSE )
+		if( validateTarget( other ) == false )
 			continue;
 
 		// ignore targets that we cannot pathfind to as we will never be able to pick them up
-		if( isQuickPathAvailable( other->getPosition() ) == FALSE )
+		if( isQuickPathAvailable( other->getPosition() ) == false )
 			continue;
 
 		// is this target closer than the one we've found so far
@@ -686,7 +686,7 @@ Object *POWTruckAIUpdate::findBestTarget()
 			// we must be able to pathfind to this target
 			if( TheAI->pathfinder()->quickDoesPathExist( ai->getLocomotorSet(),
 																							us->getPosition(),
-																							other->getPosition() ) == TRUE )
+																							other->getPosition() ) == true )
 			{
 
 				// this is our new closest target
@@ -787,7 +787,7 @@ void POWTruckAIUpdate::unloadPrisonersToPrison( Object *prison )
 	prisonUnloadData.sourceTruck = us;
 	prisonUnloadData.destPrison = prison;
 	prisonUnloadData.bounty = 0;
-	truckContain->iterateContained( putPrisonersInPrison, &prisonUnloadData, FALSE );
+	truckContain->iterateContained( putPrisonersInPrison, &prisonUnloadData, false );
 
 	// if the destination prison collects a bounty, award that to the player
 	if( prison->isKindOf( KINDOF_COLLECTS_PRISON_BOUNTY ) &&
@@ -838,7 +838,7 @@ void POWTruckAIUpdate::loadPrisoner( Object *prisoner )
 		return;
 
 	// validate that we can load this prisoner
-	if( validateTarget( prisoner ) == FALSE )
+	if( validateTarget( prisoner ) == false )
 		return;
 
 	// sanity check ... make sure we have room
@@ -862,7 +862,7 @@ void POWTruckAIUpdate::loadPrisoner( Object *prisoner )
 	//
 	AIUpdateInterface *prisonerAI = prisoner->getAIUpdateInterface();
 	if( prisonerAI )
-		prisonerAI->setSurrendered( nullptr, FALSE );
+		prisonerAI->setSurrendered( nullptr, false );
 
 	// done adding prisoner, for automatic AI find another target, for manual just wait
 	if( m_aiMode == AUTOMATIC )

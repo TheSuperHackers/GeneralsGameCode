@@ -248,7 +248,7 @@ public:
 	{
 		if( m_loading )
 		{
-			TheGameLogic->setLoadingSave( TRUE );
+			TheGameLogic->setLoadingSave( true );
 		}
 	}
 
@@ -256,7 +256,7 @@ public:
 	{
 		if( m_loading )
 		{
-			TheGameLogic->setLoadingSave( FALSE );
+			TheGameLogic->setLoadingSave( false );
 		}
 	}
 
@@ -289,7 +289,7 @@ void GameStateMap::xfer( Xfer *xfer )
 	// that refers to map in the save directory so we must always save a filename into
 	// the file that is in the save directory
 	//
-	Bool firstSave = FALSE;  // TRUE if we haven't yet saved a pristine load of a new map
+	Bool firstSave = false;  // TRUE if we haven't yet saved a pristine load of a new map
 	if( xfer->getXferMode() == XFER_SAVE )
 	{
 
@@ -326,7 +326,7 @@ void GameStateMap::xfer( Xfer *xfer )
 			// whether the map file we embed in the save file is taken from the maps directory
 			// or from the temporary map extracted to the save directory from a load
 			//
-			firstSave = TRUE;
+			firstSave = true;
 
 		}
 
@@ -387,7 +387,7 @@ void GameStateMap::xfer( Xfer *xfer )
 		// if this is a first save from a pristine map load, we need to copy the pristine
 		// map into the save game file
 		//
-		if( firstSave == TRUE )
+		if( firstSave == true )
 		{
 
 			embedPristineMap( saveGameInfo->pristineMapName, xfer );
@@ -466,7 +466,7 @@ void GameStateMap::xfer( Xfer *xfer )
 	//
 	if( xfer->getXferMode() == XFER_LOAD )
 	{
-		TheGameLogic->startNewGame( TRUE );
+		TheGameLogic->startNewGame( true );
 	}
 
 }
@@ -491,9 +491,9 @@ void GameStateMap::clearScratchPadMaps()
 	AsciiString fileToDelete;
 	WIN32_FIND_DATA item;  // search item
 	HANDLE hFile = INVALID_HANDLE_VALUE;  // handle for search resources
-	Bool done = FALSE;
-	Bool first = TRUE;
-	while( done == FALSE )
+	Bool done = false;
+	Bool first = true;
+	while( done == false )
 	{
 
 		// first, clear flag for deleting file
@@ -509,7 +509,7 @@ void GameStateMap::clearScratchPadMaps()
 				return;
 
 			// we are no longer on our first item
-			first = FALSE;
+			first = false;
 
 		}
 
@@ -530,10 +530,10 @@ void GameStateMap::clearScratchPadMaps()
 		// delete, but it seems more correct to do so
 		//
 		if( FindNextFile( hFile, &item ) == 0 )
-			done = TRUE;
+			done = true;
 
 		// delete file if set
-		if( fileToDelete.isEmpty() == FALSE )
+		if( fileToDelete.isEmpty() == false )
 			DeleteFile( fileToDelete.str() );
 
 	}

@@ -71,37 +71,37 @@ Bool CaveSystem::canSwitchIndexToIndex( Int oldIndex, Int newIndex )
 	{
 		oldTracker = m_tunnelTrackerVector[oldIndex];
 		if( oldTracker && oldTracker->getContainCount() > 0 )
-			return FALSE;// You can't switch a connection if one of the two is non empty
+			return false;// You can't switch a connection if one of the two is non empty
 	}
 	if( m_tunnelTrackerVector.size() > newIndex )
 	{
 		newTracker = m_tunnelTrackerVector[newIndex];
 		if( newTracker && newTracker->getContainCount() > 0 )
-			return FALSE;// You can't switch a connection if one of the two is non empty
+			return false;// You can't switch a connection if one of the two is non empty
 	}
 
 	// Both are either empty or non-existent, so go ahead.
 	// (Remember non-exist is only a valid case because you are going to do the switch now.)
 
-	return TRUE;
+	return true;
 }
 
 void CaveSystem::registerNewCave( Int theIndex )
 {
-	Bool needToCreate = FALSE;
+	Bool needToCreate = false;
 	if( theIndex >= m_tunnelTrackerVector.size() )
 	{
 		// You are new and off the edge, so I will fill NULLs up to you and then make a newTracker at that spot
 		while( theIndex >= m_tunnelTrackerVector.size() )
 			m_tunnelTrackerVector.push_back( nullptr );
 
-		needToCreate = TRUE;
+		needToCreate = true;
 	}
 	else
 	{
 		// else you either exist or have existed, so I will either let things be or re-create that slot
 		if( m_tunnelTrackerVector[theIndex] == nullptr )
-			needToCreate = TRUE;
+			needToCreate = true;
 	}
 
 	if( needToCreate )// if true, we new theIndex is the index of a nullptr to be filled
@@ -163,7 +163,7 @@ void CaveSystem::xfer( Xfer *xfer )
 	{
 
 		// the list must be empty now
-		if( m_tunnelTrackerVector.empty() == FALSE )
+		if( m_tunnelTrackerVector.empty() == false )
 		{
 
 			DEBUG_CRASH(( "CaveSystem::xfer - m_tunnelTrackerVector should be empty but is not" ));

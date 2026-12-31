@@ -163,34 +163,34 @@ void DisconnectMenu::showPlayerControls(Int slot) {
 	NameKeyType id = TheNameKeyGenerator->nameToKey(m_playerNameTextControlNames[slot]);
 	GameWindow *control = TheWindowManager->winGetWindowFromId(nullptr, id);
 	if (control != nullptr) {
-		control->winHide(FALSE);
+		control->winHide(false);
 	}
 
 	id = TheNameKeyGenerator->nameToKey(m_playerTimeoutTextControlNames[slot]);
 	control = TheWindowManager->winGetWindowFromId(nullptr, id);
 	if (control != nullptr) {
-		control->winHide(FALSE);
+		control->winHide(false);
 	}
 
 	id = TheNameKeyGenerator->nameToKey(m_playerVoteButtonControlNames[slot]);
 	control = TheWindowManager->winGetWindowFromId(nullptr, id);
 	if (control != nullptr) {
-		control->winHide(FALSE);
+		control->winHide(false);
 		// Disallow voting for 2-player games.  Cheating punk.
 		if ( TheGameInfo && TheGameInfo->getNumPlayers() < 3 )
 		{
-			control->winEnable(FALSE);
+			control->winEnable(false);
 		}
 		else
 		{
-			control->winEnable(TRUE);
+			control->winEnable(true);
 		}
 	}
 
 	id = TheNameKeyGenerator->nameToKey(m_playerVoteCountControlNames[slot]);
 	control = TheWindowManager->winGetWindowFromId(nullptr, id);
 	if (control != nullptr) {
-		control->winHide(FALSE);
+		control->winHide(false);
 	}
 }
 
@@ -198,34 +198,34 @@ void DisconnectMenu::hidePlayerControls(Int slot) {
 	NameKeyType id = TheNameKeyGenerator->nameToKey(m_playerNameTextControlNames[slot]);
 	GameWindow *control = TheWindowManager->winGetWindowFromId(nullptr, id);
 	if (control != nullptr) {
-		control->winHide(TRUE);
+		control->winHide(true);
 	}
 
 	id = TheNameKeyGenerator->nameToKey(m_playerTimeoutTextControlNames[slot]);
 	control = TheWindowManager->winGetWindowFromId(nullptr, id);
 	if (control != nullptr) {
-		control->winHide(TRUE);
+		control->winHide(true);
 	}
 
 	id = TheNameKeyGenerator->nameToKey(m_playerVoteButtonControlNames[slot]);
 	control = TheWindowManager->winGetWindowFromId(nullptr, id);
 	if (control != nullptr) {
-		control->winHide(TRUE);
+		control->winHide(true);
 		// Disallow voting for 2-player games.  Cheating punk.
 		if ( TheGameInfo && TheGameInfo->getNumPlayers() < 3 )
 		{
-			control->winEnable(FALSE);
+			control->winEnable(false);
 		}
 		else
 		{
-			control->winEnable(TRUE);
+			control->winEnable(true);
 		}
 	}
 
 	id = TheNameKeyGenerator->nameToKey(m_playerVoteCountControlNames[slot]);
 	control = TheWindowManager->winGetWindowFromId(nullptr, id);
 	if (control != nullptr) {
-		control->winHide(TRUE);
+		control->winHide(true);
 	}
 }
 
@@ -234,7 +234,7 @@ void DisconnectMenu::showPacketRouterTimeout() {
 	GameWindow *control = TheWindowManager->winGetWindowFromId(nullptr, id);
 
 	if (control != nullptr) {
-		control->winHide(FALSE);
+		control->winHide(false);
 	}
 
 	id = TheNameKeyGenerator->nameToKey(m_packetRouterTimeoutControlName);
@@ -242,7 +242,7 @@ void DisconnectMenu::showPacketRouterTimeout() {
 
 	if (control != nullptr) {
 		GadgetStaticTextSetText(control, L""); // start it off with a blank string.
-		control->winHide(FALSE);
+		control->winHide(false);
 	}
 }
 
@@ -251,14 +251,14 @@ void DisconnectMenu::hidePacketRouterTimeout() {
 	GameWindow *control = TheWindowManager->winGetWindowFromId(nullptr, id);
 
 	if (control != nullptr) {
-		control->winHide(TRUE);
+		control->winHide(true);
 	}
 
 	id = TheNameKeyGenerator->nameToKey(m_packetRouterTimeoutControlName);
 	control = TheWindowManager->winGetWindowFromId(nullptr, id);
 
 	if (control != nullptr) {
-		control->winHide(TRUE);
+		control->winHide(true);
 	}
 }
 

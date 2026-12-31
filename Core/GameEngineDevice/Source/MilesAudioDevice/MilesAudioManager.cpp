@@ -700,7 +700,7 @@ void MilesAudioManager::playAudioEvent( AudioRequest* req )
 
 			if (stream) {
 				if ((info->m_soundType == AT_Streaming) && event->getUninterruptible()) {
-					setDisallowSpeech(TRUE);
+					setDisallowSpeech(true);
 	 			}
 				AIL_set_stream_volume_pan(stream, getEffectiveVolume(event), 0.5f);
 				playStream(event, stream);
@@ -1056,7 +1056,7 @@ void MilesAudioManager::releaseMilesHandles( PlayingAudio *playing )
 				// TheSuperHackers @bugfix arcticdolphin 25/10/2026 The speech lock ends when the stream that set it is released.
 				if (playing->m_audioEventRTS->getAudioEventInfo()->m_soundType == AT_Streaming
 					&& playing->m_audioEventRTS->getUninterruptible()) {
-					setDisallowSpeech(FALSE);
+					setDisallowSpeech(false);
 				}
 			}
 			break;
@@ -1408,10 +1408,10 @@ Bool MilesAudioManager::hasMusicTrackCompleted( const AsciiString& trackName, In
 {
 	if (const PlayingAudio *playing = findActiveMusic(&trackName)) {
 		if (INFINITE_LOOP_COUNT - AIL_stream_loop_count(playing->m_stream) >= numberOfTimes) {
-			return TRUE;
+			return true;
 		}
 	}
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1704,7 +1704,7 @@ void MilesAudioManager::selectProvider( UnsignedInt providerNdx )
 
 	LPDIRECTSOUND lpDirectSoundInfo;
 	AIL_get_DirectSound_info( nullptr, (void**)&lpDirectSoundInfo, nullptr );
-	Bool useDolby = FALSE;
+	Bool useDolby = false;
 	if( lpDirectSoundInfo )
 	{
 		DWORD speakerConfig;
@@ -1722,28 +1722,28 @@ void MilesAudioManager::selectProvider( UnsignedInt providerNdx )
 				break;
 			case DSSPEAKER_HEADPHONE:
 				m_selectedSpeakerType = AIL_3D_HEADPHONE;
-				useDolby = TRUE;
+				useDolby = true;
 				break;
 			case DSSPEAKER_QUAD:
 				m_selectedSpeakerType = AIL_3D_4_SPEAKER;
-				useDolby = TRUE;
+				useDolby = true;
 				break;
 			case DSSPEAKER_SURROUND:
 				m_selectedSpeakerType = AIL_3D_SURROUND;
-				useDolby = TRUE;
+				useDolby = true;
 				break;
 			case DSSPEAKER_5POINT1:
 				m_selectedSpeakerType = AIL_3D_51_SPEAKER;
-				useDolby = TRUE;
+				useDolby = true;
 				break;
 			case DSSPEAKER_7POINT1:
 				m_selectedSpeakerType = AIL_3D_71_SPEAKER;
-				useDolby = TRUE;
+				useDolby = true;
 				break;
 		}
 	}
 
-	Bool success = FALSE;
+	Bool success = false;
 	if( useDolby )
 	{
 		providerNdx = getProviderIndex( "Dolby Surround" );
@@ -1779,7 +1779,7 @@ void MilesAudioManager::selectProvider( UnsignedInt providerNdx )
 		setSpeakerType(m_selectedSpeakerType);
 		if (TheVideoPlayer)
 		{
-			TheVideoPlayer->notifyVideoPlayerOfNewProvider(TRUE);
+			TheVideoPlayer->notifyVideoPlayerOfNewProvider(true);
 		}
 	}
 }
@@ -1792,7 +1792,7 @@ void MilesAudioManager::unselectProvider()
 	}
 
 	if (TheVideoPlayer) {
-		TheVideoPlayer->notifyVideoPlayerOfNewProvider(FALSE);
+		TheVideoPlayer->notifyVideoPlayerOfNewProvider(false);
 	}
 	AIL_close_3D_listener(m_listener);
 	m_listener = nullptr;
@@ -2126,7 +2126,7 @@ Bool MilesAudioManager::killLowestPrioritySoundImmediately( AudioEventRTS *event
 				{
 					// Stop this 3D sound channel immediately because we are going to play another sound in it's place.
 					stopPlayingAudio(playing);
-					return TRUE;
+					return true;
 				}
 			}
 		}
@@ -2143,12 +2143,12 @@ Bool MilesAudioManager::killLowestPrioritySoundImmediately( AudioEventRTS *event
 				{
 					// Stop this sound channel immediately because we are going to play another sound in it's place.
 					stopPlayingAudio(playing);
-					return TRUE;
+					return true;
 				}
 			}
 		}
 	}
-	return FALSE;
+	return false;
 }
 
 
@@ -2555,7 +2555,7 @@ void MilesAudioManager::setHardwareAccelerated(Bool accel)
 	}
 
 	// set it false
-	AudioManager::setHardwareAccelerated(FALSE);
+	AudioManager::setHardwareAccelerated(false);
 	UnsignedInt providerNdx = TheAudio->getProviderIndex(TheAudio->getAudioSettings()->m_preferred3DProvider[MAX_HW_PROVIDERS]);
 	TheAudio->selectProvider(providerNdx);
 }
@@ -3166,13 +3166,13 @@ void *AudioFileCache::openFile( AudioEventRTS *eventToOpenFrom )
 		U32 newFileSize;
 		AIL_decompress_ADPCM(&soundInfo, &decompressFileBuffer, &newFileSize);
 		fileSize = newFileSize;
-		openedAudioFile.m_compressed = TRUE;
+		openedAudioFile.m_compressed = true;
 		delete [] buffer;
 		openedAudioFile.m_file = decompressFileBuffer;
 		openedAudioFile.m_soundInfo = soundInfo;
 		openedAudioFile.m_openCount = 1;
 	} else if (soundInfo.format == WAVE_FORMAT_PCM) {
-		openedAudioFile.m_compressed = FALSE;
+		openedAudioFile.m_compressed = false;
 		openedAudioFile.m_file = buffer;
 		openedAudioFile.m_soundInfo = soundInfo;
 		openedAudioFile.m_openCount = 1;
@@ -3292,7 +3292,7 @@ Bool AudioFileCache::freeEnoughSpaceForSample(const OpenAudioFile& sampleThatNee
 
 	// We weren't able to find enough sounds to truncate. Therefore, this sound is not going to play.
 	if (runningTotal < spaceRequired) {
-		return FALSE;
+		return false;
 	}
 
 	std::list<AsciiString>::iterator ait;
@@ -3305,7 +3305,7 @@ Bool AudioFileCache::freeEnoughSpaceForSample(const OpenAudioFile& sampleThatNee
 		}
 	}
 
-	return TRUE;
+	return true;
 }
 
 

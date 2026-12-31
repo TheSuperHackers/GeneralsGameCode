@@ -136,11 +136,11 @@ UpdateSleepTime GrantStealthBehavior::update()
 
   m_currentScanRadius += d->m_radiusGrowRate;
 
-  Bool thisIsFinalScan = FALSE;
+  Bool thisIsFinalScan = false;
   if ( m_currentScanRadius >=  d->m_finalRadius )
   {
     m_currentScanRadius = d->m_finalRadius;
-    thisIsFinalScan = TRUE;
+    thisIsFinalScan = true;
   }
 
 	// scan objects in our region

@@ -48,7 +48,7 @@ PSRequest::PSRequest()
 {
 	player.reset();
 	requestType = PSREQUEST_READPLAYERSTATS;
-	addDiscon = addDesync = FALSE;
+	addDiscon = addDesync = false;
 	lastHouse = -1;
 }
 
@@ -438,7 +438,7 @@ public:
 	void incrOpCount() { ++m_opCount; }
 	Int getOpCount() { return m_opCount; }
 	Bool sawLocalPlayerData() { return m_sawLocalData; }
-	void gotLocalPlayerData() { m_sawLocalData = TRUE; }
+	void gotLocalPlayerData() { m_sawLocalData = true; }
 
 private:
 	Bool tryConnect();
@@ -717,8 +717,8 @@ static void getPersistentDataCallback(int localid, int profileid, persisttype_t 
 			req.password = MESSAGE_QUEUE->getPassword();
 			req.player = GameSpyPSMessageQueueInterface::parsePlayerKVPairs((len)?data:"");
 			req.player.id = profileid;
-			req.addDesync = FALSE;
-			req.addDiscon = FALSE;
+			req.addDesync = false;
+			req.addDiscon = false;
 			req.lastHouse = 0;
 			TheGameSpyPSMessageQueue->addRequest(req);
 		}

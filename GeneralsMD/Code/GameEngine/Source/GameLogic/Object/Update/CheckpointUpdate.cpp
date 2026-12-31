@@ -68,7 +68,7 @@ CheckpointUpdate::~CheckpointUpdate()
 void CheckpointUpdate::checkForAlliesAndEnemies()
 {
 	// periodic enemy checks
-	if (m_enemyScanDelay == 0 || TRUE)
+	if (m_enemyScanDelay == 0 || true)
 	{
 		m_enemyScanDelay = getCheckpointUpdateModuleData()->m_enemyScanDelayTime;
 

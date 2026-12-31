@@ -83,7 +83,7 @@ void W3DGadgetTabControlDraw( GameWindow *tabControl, WinInstanceData *instData 
 
 	W3DGameWinDefaultDraw(tabControl, instData);//draw the background
 
-	if( BitIsSet( tabControl->winGetStatus(), WIN_STATUS_BORDER ) == TRUE &&
+	if( BitIsSet( tabControl->winGetStatus(), WIN_STATUS_BORDER ) == true &&
 			!BitIsSet( tabControl->winGetStatus(), WIN_STATUS_SEE_THRU ) )
 	{
 		//draw border if desired
@@ -419,7 +419,7 @@ void W3DGadgetTabControlImageDraw( GameWindow *tabControl,
 
 	W3DGameWinDefaultDraw(tabControl, instData);//draw the background
 
-	if( BitIsSet( tabControl->winGetStatus(), WIN_STATUS_BORDER ) == TRUE &&
+	if( BitIsSet( tabControl->winGetStatus(), WIN_STATUS_BORDER ) == true &&
 			!BitIsSet( tabControl->winGetStatus(), WIN_STATUS_SEE_THRU ) )
 	{
 		//draw border if desired

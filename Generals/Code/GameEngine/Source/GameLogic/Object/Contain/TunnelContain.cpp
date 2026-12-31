@@ -53,7 +53,7 @@
 TunnelContain::TunnelContain( Thing *thing, const ModuleData* moduleData ) : OpenContain( thing, moduleData )
 {
 	m_needToRunOnBuildComplete = true;
-	m_isCurrentlyRegistered = FALSE;
+	m_isCurrentlyRegistered = false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -175,7 +175,7 @@ void TunnelContain::onRemoving( Object *obj )
 	// TheSuperHackers @bugfix Now correctly adds the objects to the world without issues with shrouded portable structures.
 	obj->setPosition(getObject()->getPosition());
 	obj->setSafeOcclusionFrame(TheGameLogic->getFrame() + obj->getTemplate()->getOcclusionDelay());
-	addOrRemoveObjFromWorld(obj, TRUE);
+	addOrRemoveObjFromWorld(obj, true);
 #endif
 
 	doUnloadSound();
@@ -195,7 +195,7 @@ void TunnelContain::onSelling()
 	// We are the last tunnel, so kick everyone out.  This makes tunnels act like Palace and Bunker
 	// rather than killing the occupants as if the last tunnel died.
 	if( tunnelTracker->friend_getTunnelCount() == 1 )
-		removeAllContained(FALSE);// Can't be order to exit, as I have no time to organize their exits.
+		removeAllContained(false);// Can't be order to exit, as I have no time to organize their exits.
 	// If they don't go right now, I will delete them in a moment
 
 	// Unregister after the kick out, or else the unregistering will activate a cavein-kill.
@@ -203,7 +203,7 @@ void TunnelContain::onSelling()
 	if( m_isCurrentlyRegistered )
 	{
 		tunnelTracker->onTunnelDestroyed( getObject() );
-		m_isCurrentlyRegistered = FALSE;
+		m_isCurrentlyRegistered = false;
 	}
 }
 
@@ -213,7 +213,7 @@ void TunnelContain::onSelling()
 Bool TunnelContain::isContained( const Object *obj ) const
 {
 	if (OpenContain::isContained(obj))
-		return TRUE;
+		return true;
 
 	const ContainedItemsList *items = getContainedItemsList();
 	return items != nullptr && std::find(items->begin(), items->end(), obj) != items->end();
@@ -352,7 +352,7 @@ void TunnelContain::onDie( const DamageInfo * damageInfo )
 		return;
 
 	tunnelTracker->onTunnelDestroyed( getObject() );
-	m_isCurrentlyRegistered = FALSE;
+	m_isCurrentlyRegistered = false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -371,7 +371,7 @@ void TunnelContain::onDelete()
 		return;
 
 	tunnelTracker->onTunnelDestroyed( getObject() );
-	m_isCurrentlyRegistered = FALSE;
+	m_isCurrentlyRegistered = false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -395,7 +395,7 @@ void TunnelContain::onBuildComplete()
 		return;
 
 	tunnelTracker->onTunnelCreated( getObject() );
-	m_isCurrentlyRegistered = TRUE;
+	m_isCurrentlyRegistered = true;
 }
 
 // ------------------------------------------------------------------------------------------------

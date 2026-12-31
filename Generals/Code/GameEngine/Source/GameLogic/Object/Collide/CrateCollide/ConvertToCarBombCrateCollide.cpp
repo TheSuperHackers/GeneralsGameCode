@@ -60,23 +60,23 @@ Bool ConvertToCarBombCrateCollide::isValidToExecute( const Object *other ) const
 {
 	if( !CrateCollide::isValidToExecute(other) )
 	{
-		return FALSE;
+		return false;
 	}
 
 	if( other->isEffectivelyDead() )
 	{
-		return FALSE;
+		return false;
 	}
 
 	if( other->isKindOf( KINDOF_AIRCRAFT ) || other->isKindOf( KINDOF_BOAT ) )
 	{
 		//Can't make carbombs out of planes and boats!
-		return FALSE;
+		return false;
 	}
 
 	if( other->getStatusBits().test( OBJECT_STATUS_IS_CARBOMB ) )
 	{
-		return FALSE;// oops, sorry, I'll convert the next one.
+		return false;// oops, sorry, I'll convert the next one.
 	}
 
 	// Check to see if this other object has a carbomb weapon set that isn't in use.
@@ -86,22 +86,22 @@ Bool ConvertToCarBombCrateCollide::isValidToExecute( const Object *other ) const
 	if( !set )
 	{
 		//This unit has no weapon set!
-		return FALSE;
+		return false;
 	}
 	if( !set->testWeaponSetFlag( WEAPONSET_CARBOMB ) )
 	{
 		//This unit has a weaponset, but the best match code above chose a different
 		//weaponset.
-		return FALSE;
+		return false;
 	}
 
 	// Also make sure that the car isn't already a carbomb!
 	if( other->testWeaponSetFlag( WEAPONSET_CARBOMB ) )
 	{
-		return FALSE;
+		return false;
 	}
 
-	return TRUE;
+	return true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -146,7 +146,7 @@ Bool ConvertToCarBombCrateCollide::executeCrateBehavior( Object *other )
 
 
 
-	return TRUE;
+	return true;
 }
 
 // ------------------------------------------------------------------------------------------------

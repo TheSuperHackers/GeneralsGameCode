@@ -253,7 +253,7 @@ void Intro::doSizzleMovie()
 
 void Intro::doPostIntro()
 {
-	TheWritableGlobalData->m_breakTheMovie = TRUE;
+	TheWritableGlobalData->m_breakTheMovie = true;
 }
 
 void Intro::doAsyncWait(UnsignedInt milliseconds)

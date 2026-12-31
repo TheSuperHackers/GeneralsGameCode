@@ -105,7 +105,7 @@ FlashTransition::FlashTransition ()
 	m_frameLength = FLASHTRANSITION_END;
 	m_win = nullptr;
 	m_drawState = -1;
-	m_isForward = TRUE;
+	m_isForward = true;
 }
 
 FlashTransition::~FlashTransition()
@@ -121,10 +121,10 @@ void FlashTransition::init( GameWindow *win )
 		m_win->winGetSize(&m_size.x, &m_size.y);
 		m_win->winGetScreenPosition(&m_pos.x, &m_pos.y );
 	}
-	m_isForward = FALSE;
+	m_isForward = false;
 	update(FLASHTRANSITION_START);
-	m_isFinished = FALSE;
-	m_isForward = TRUE;
+	m_isFinished = false;
+	m_isForward = true;
 
 }
 
@@ -142,8 +142,8 @@ void FlashTransition::update( Int frame )
 
 			if(m_isForward || !m_win)
 				break;
-			m_win->winHide(TRUE);
-			m_isFinished = TRUE;
+			m_win->winHide(true);
+			m_isFinished = true;
 		}
 		break;
 	case FLASHTRANSITION_FADE_IN_1:
@@ -164,7 +164,7 @@ void FlashTransition::update( Int frame )
 		{
 			if(!m_win)
 				break;
-			m_win->winHide(TRUE);
+			m_win->winHide(true);
 			m_drawState = frame;
 		}
 		break;
@@ -175,7 +175,7 @@ void FlashTransition::update( Int frame )
 		{
 			if(!m_win)
 				break;
-			m_win->winHide(FALSE);
+			m_win->winHide(false);
 			m_drawState = frame;
 		}
 		break;
@@ -183,8 +183,8 @@ void FlashTransition::update( Int frame )
 		{
 			if(!m_isForward || !m_win)
 				break;
-			m_win->winHide(FALSE);
-			m_isFinished = TRUE;
+			m_win->winHide(false);
+			m_isFinished = true;
 		}
 		break;
 	}
@@ -194,8 +194,8 @@ void FlashTransition::update( Int frame )
 
 void FlashTransition::reverse()
 {
-	m_isFinished = FALSE;
-	m_isForward = FALSE;
+	m_isFinished = false;
+	m_isForward = false;
 
 }
 
@@ -261,7 +261,7 @@ ButtonFlashTransition::ButtonFlashTransition ()
 	m_frameLength = BUTTONFLASHTRANSITION_END;
 	m_win = nullptr;
 	m_drawState = -1;
-	m_isForward = TRUE;
+	m_isForward = true;
 }
 
 ButtonFlashTransition::~ButtonFlashTransition()
@@ -277,10 +277,10 @@ void ButtonFlashTransition::init( GameWindow *win )
 		m_win->winGetSize(&m_size.x, &m_size.y);
 		m_win->winGetScreenPosition(&m_pos.x, &m_pos.y );
 	}
-	m_isForward = FALSE;
+	m_isForward = false;
 	update(BUTTONFLASHTRANSITION_START);
-	m_isFinished = FALSE;
-	m_isForward = TRUE;
+	m_isFinished = false;
+	m_isForward = true;
 	m_gradient = (Image *)TheMappedImageCollection->findImageByName("Gradient");
 }
 
@@ -298,15 +298,15 @@ void ButtonFlashTransition::update( Int frame )
 
 			if(m_isForward || !m_win)
 				break;
-			m_win->winHide(TRUE);
-			m_isFinished = TRUE;
+			m_win->winHide(true);
+			m_isFinished = true;
 		}
 		break;
 	case BUTTONFLASHTRANSITION_FADE_IN_1:
 		{
 				if(!m_win)
 					break;
-				m_win->winHide(TRUE);
+				m_win->winHide(true);
 				if(m_isForward)
 				{
 					AudioEventRTS buttonClick("GUIButtonsFadeIn");
@@ -326,7 +326,7 @@ void ButtonFlashTransition::update( Int frame )
 		{
 				if(!m_win)
 					break;
-				m_win->winHide(TRUE);
+				m_win->winHide(true);
 				if(m_isForward)
 					m_drawState = frame;
 				else
@@ -337,7 +337,7 @@ void ButtonFlashTransition::update( Int frame )
 		{
 				if(!m_win)
 					break;
-				m_win->winHide(TRUE);
+				m_win->winHide(true);
 				if(m_isForward)
 					m_drawState = frame;
 				else
@@ -348,7 +348,7 @@ void ButtonFlashTransition::update( Int frame )
 		{
 				if(!m_win)
 					break;
-				m_win->winHide(TRUE);
+				m_win->winHide(true);
 				if(m_isForward)
 					m_drawState = frame;
 				else
@@ -359,7 +359,7 @@ void ButtonFlashTransition::update( Int frame )
 		{
 				if(!m_win)
 					break;
-				m_win->winHide(TRUE);
+				m_win->winHide(true);
 				if(m_isForward)
 					m_drawState = frame;
 				else
@@ -370,7 +370,7 @@ void ButtonFlashTransition::update( Int frame )
 		{
 				if(!m_win)
 					break;
-				m_win->winHide(TRUE);
+				m_win->winHide(true);
 				if(m_isForward)
 					m_drawState = frame;
 				else
@@ -381,7 +381,7 @@ void ButtonFlashTransition::update( Int frame )
 		{
 				if(!m_win)
 					break;
-				m_win->winHide(TRUE);
+				m_win->winHide(true);
 				if(m_isForward)
 					m_drawState = frame;
 				else
@@ -401,13 +401,13 @@ void ButtonFlashTransition::update( Int frame )
 //					TheAudio->addAudioEvent( &buttonClick );
 //				}  // end if
 
-				m_win->winHide(FALSE);
+				m_win->winHide(false);
 				m_drawState = frame;
 			}
 			else
 			{
 
-				m_win->winHide(TRUE);
+				m_win->winHide(true);
 				m_drawState = BUTTONFLASHTRANSITION_FADE_TO_GRADE_OUT_4;
 			}
 
@@ -419,12 +419,12 @@ void ButtonFlashTransition::update( Int frame )
 				break;
 			if(m_isForward)
 			{
-				m_win->winHide(FALSE);
+				m_win->winHide(false);
 				m_drawState = frame;
 			}
 			else
 			{
-				m_win->winHide(TRUE);
+				m_win->winHide(true);
 				m_drawState = BUTTONFLASHTRANSITION_FADE_TO_GRADE_OUT_3;
 			}
 		}
@@ -435,12 +435,12 @@ void ButtonFlashTransition::update( Int frame )
 				break;
 			if(m_isForward)
 			{
-				m_win->winHide(FALSE);
+				m_win->winHide(false);
 				m_drawState = frame;
 			}
 			else
 			{
-				m_win->winHide(TRUE);
+				m_win->winHide(true);
 				m_drawState = BUTTONFLASHTRANSITION_FADE_TO_GRADE_OUT_2;
 			}
 		}
@@ -451,12 +451,12 @@ void ButtonFlashTransition::update( Int frame )
 				break;
 			if(m_isForward)
 			{
-				m_win->winHide(FALSE);
+				m_win->winHide(false);
 				m_drawState = frame;
 			}
 			else
 			{
-				m_win->winHide(TRUE);
+				m_win->winHide(true);
 				m_drawState = BUTTONFLASHTRANSITION_FADE_TO_GRADE_OUT_1;
 			}
 		}
@@ -467,12 +467,12 @@ void ButtonFlashTransition::update( Int frame )
 				break;
 			if(m_isForward)
 			{
-				m_win->winHide(FALSE);
+				m_win->winHide(false);
 				m_drawState = frame;
 			}
 			else
 			{
-				m_win->winHide(FALSE);
+				m_win->winHide(false);
 				m_drawState = BUTTONFLASHTRANSITION_FADE_TO_GRADE_IN_2;
 			}
 		}
@@ -484,12 +484,12 @@ void ButtonFlashTransition::update( Int frame )
 				break;
 			if(m_isForward)
 			{
-				m_win->winHide(FALSE);
+				m_win->winHide(false);
 				m_drawState = frame;
 			}
 			else
 			{
-				m_win->winHide(FALSE);
+				m_win->winHide(false);
 				m_drawState = BUTTONFLASHTRANSITION_FADE_TO_GRADE_IN_1;
 			}
 
@@ -499,8 +499,8 @@ void ButtonFlashTransition::update( Int frame )
 		{
 			if(!m_isForward || !m_win)
 				break;
-			m_win->winHide(FALSE);
-			m_isFinished = TRUE;
+			m_win->winHide(false);
+			m_isFinished = true;
 		}
 		break;
 	}
@@ -511,8 +511,8 @@ void ButtonFlashTransition::update( Int frame )
 
 void ButtonFlashTransition::reverse()
 {
-	m_isFinished = FALSE;
-	m_isForward = FALSE;
+	m_isFinished = false;
+	m_isForward = false;
 
 }
 
@@ -635,7 +635,7 @@ FadeTransition::FadeTransition ()
 	m_frameLength = FADETRANSITION_END;
 	m_win = nullptr;
 	m_drawState = -1;
-	m_isForward = TRUE;
+	m_isForward = true;
 }
 
 FadeTransition::~FadeTransition()
@@ -651,10 +651,10 @@ void FadeTransition::init( GameWindow *win )
 		m_win->winGetSize(&m_size.x, &m_size.y);
 		m_win->winGetScreenPosition(&m_pos.x, &m_pos.y );
 	}
-	m_isForward = FALSE;
+	m_isForward = false;
 	update(FADETRANSITION_START);
-	m_isFinished = FALSE;
-	m_isForward = TRUE;
+	m_isFinished = false;
+	m_isForward = true;
 }
 
 void FadeTransition::update( Int frame )
@@ -671,8 +671,8 @@ void FadeTransition::update( Int frame )
 
 			if(m_isForward || !m_win)
 				break;
-			m_win->winHide(TRUE);
-			m_isFinished = TRUE;
+			m_win->winHide(true);
+			m_isFinished = true;
 		}
 		break;
 	case FADETRANSITION_FADE_IN_1:
@@ -684,7 +684,7 @@ void FadeTransition::update( Int frame )
 	case FADETRANSITION_FADE_IN_7:
 	case FADETRANSITION_FADE_IN_8:
 	case FADETRANSITION_FADE_IN_9:
-		m_win->winHide(TRUE);
+		m_win->winHide(true);
 
 		m_drawState = frame;
 		break;
@@ -692,16 +692,16 @@ void FadeTransition::update( Int frame )
 		{
 			if(!m_isForward || !m_win)
 				break;
-			m_win->winHide(FALSE);
-			m_isFinished = TRUE;
+			m_win->winHide(false);
+			m_isFinished = true;
 		}
 	}
 }
 
 void FadeTransition::reverse()
 {
-	m_isFinished = FALSE;
-	m_isForward = FALSE;
+	m_isFinished = false;
+	m_isForward = false;
 
 }
 
@@ -772,7 +772,7 @@ ScaleUpTransition::ScaleUpTransition ()
 	m_frameLength = SCALEUPTRANSITION_END;
 	m_win = nullptr;
 	m_drawState = -1;
-	m_isForward = TRUE;
+	m_isForward = true;
 }
 
 ScaleUpTransition::~ScaleUpTransition()
@@ -788,10 +788,10 @@ void ScaleUpTransition::init( GameWindow *win )
 		m_win->winGetSize(&m_size.x, &m_size.y);
 		m_win->winGetScreenPosition(&m_pos.x, &m_pos.y );
 	}
-	m_isForward = FALSE;
+	m_isForward = false;
 	update(SCALEUPTRANSITION_START);
-	m_isFinished = FALSE;
-	m_isForward = TRUE;
+	m_isFinished = false;
+	m_isForward = true;
 
 	m_centerPos.x = m_pos.x + m_size.x / 2;
 	m_centerPos.y = m_pos.y + m_size.y / 2;
@@ -813,8 +813,8 @@ void ScaleUpTransition::update( Int frame )
 		{
 			if(m_isForward || !m_win)
 				break;
-			m_win->winHide(TRUE);
-			m_isFinished = TRUE;
+			m_win->winHide(true);
+			m_isFinished = true;
 		}
 		break;
 	case SCALEUPTRANSITION_1:
@@ -849,23 +849,23 @@ void ScaleUpTransition::update( Int frame )
 //	case SCALEUPTRANSITION_18:
 //	case SCALEUPTRANSITION_19:
 		if(m_win)
-			m_win->winHide(TRUE);
+			m_win->winHide(true);
 		m_drawState = frame;
 		break;
 	case SCALEUPTRANSITION_END:
 		{
 			if(!m_isForward || !m_win)
 				break;
-			m_win->winHide(FALSE);
-			m_isFinished = TRUE;
+			m_win->winHide(false);
+			m_isFinished = true;
 		}
 	}
 }
 
 void ScaleUpTransition::reverse()
 {
-	m_isFinished = FALSE;
-	m_isForward = FALSE;
+	m_isFinished = false;
+	m_isForward = false;
 
 }
 
@@ -895,7 +895,7 @@ ScoreScaleUpTransition::ScoreScaleUpTransition ()
 	m_frameLength = SCORESCALEUPTRANSITION_END;
 	m_win = nullptr;
 	m_drawState = -1;
-	m_isForward = TRUE;
+	m_isForward = true;
 }
 
 ScoreScaleUpTransition::~ScoreScaleUpTransition()
@@ -911,10 +911,10 @@ void ScoreScaleUpTransition::init( GameWindow *win )
 		m_win->winGetSize(&m_size.x, &m_size.y);
 		m_win->winGetScreenPosition(&m_pos.x, &m_pos.y );
 	}
-	m_isForward = FALSE;
+	m_isForward = false;
 	update(SCORESCALEUPTRANSITION_START);
-	m_isFinished = FALSE;
-	m_isForward = TRUE;
+	m_isFinished = false;
+	m_isForward = true;
 
 	m_centerPos.x = m_pos.x + m_size.x / 2;
 	m_centerPos.y = m_pos.y + m_size.y / 2;
@@ -936,8 +936,8 @@ void ScoreScaleUpTransition::update( Int frame )
 		{
 			if(m_isForward || !m_win)
 				break;
-			m_win->winHide(TRUE);
-			m_isFinished = TRUE;
+			m_win->winHide(true);
+			m_isFinished = true;
 		}
 		break;
 	case SCORESCALEUPTRANSITION_1:
@@ -972,23 +972,23 @@ void ScoreScaleUpTransition::update( Int frame )
 //	case SCORESCALEUPTRANSITION_18:
 //	case SCORESCALEUPTRANSITION_19:
 		if(m_win)
-			m_win->winHide(TRUE);
+			m_win->winHide(true);
 		m_drawState = frame;
 		break;
 	case SCORESCALEUPTRANSITION_END:
 		{
 			if(!m_isForward || !m_win)
 				break;
-			m_win->winHide(FALSE);
-			m_isFinished = TRUE;
+			m_win->winHide(false);
+			m_isFinished = true;
 		}
 	}
 }
 
 void ScoreScaleUpTransition::reverse()
 {
-	m_isFinished = FALSE;
-	m_isForward = FALSE;
+	m_isFinished = false;
+	m_isForward = false;
 
 }
 
@@ -1018,7 +1018,7 @@ MainMenuScaleUpTransition::MainMenuScaleUpTransition ()
 	m_frameLength = MAINMENUSCALEUPTRANSITION_END;
 	m_win = nullptr;
 	m_drawState = -1;
-	m_isForward = TRUE;
+	m_isForward = true;
 }
 
 MainMenuScaleUpTransition::~MainMenuScaleUpTransition()
@@ -1041,10 +1041,10 @@ void MainMenuScaleUpTransition::init( GameWindow *win )
 	m_growWin->winGetSize(&m_growSize.x, &m_growSize.y);
 	m_growWin->winGetScreenPosition(&m_growPos.x, &m_growPos.y );
 
-	m_isForward = FALSE;
+	m_isForward = false;
 	update(MAINMENUSCALEUPTRANSITION_START);
-	m_isFinished = FALSE;
-	m_isForward = TRUE;
+	m_isFinished = false;
+	m_isForward = true;
 	m_incrementPos.x = (m_growPos.x - m_pos.x)  / MAINMENUSCALEUPTRANSITION_END;
 	m_incrementPos.y = (m_growPos.y - m_pos.y)  / MAINMENUSCALEUPTRANSITION_END;
 	m_incrementSize.x = (m_growSize.x - m_size.x) / MAINMENUSCALEUPTRANSITION_END;
@@ -1069,17 +1069,17 @@ void MainMenuScaleUpTransition::update( Int frame )
 			if(m_isForward || !m_win || !m_growWin)
 				break;
 //			m_win->winHide(TRUE);
-			m_growWin->winHide(TRUE);
-			m_isFinished = TRUE;
+			m_growWin->winHide(true);
+			m_isFinished = true;
 		}
 		break;
 	case MAINMENUSCALEUPTRANSITION_END:
 		{
 			if(!m_isForward || !m_win || !m_growWin)
 				break;
-			m_win->winHide(TRUE);
-			m_growWin->winHide(FALSE);
-			m_isFinished = TRUE;
+			m_win->winHide(true);
+			m_growWin->winHide(false);
+			m_isFinished = true;
 		}
 	}
 	if(frame == 1)
@@ -1094,9 +1094,9 @@ void MainMenuScaleUpTransition::update( Int frame )
 	if(frame > MAINMENUSCALEUPTRANSITION_START && frame < MAINMENUSCALEUPTRANSITION_END)
 	{
 		if(m_win)
-			m_win->winHide(TRUE);
+			m_win->winHide(true);
 		if(m_growWin)
-			m_growWin->winHide(TRUE);
+			m_growWin->winHide(true);
 		m_drawState = frame;
 	}
 
@@ -1104,8 +1104,8 @@ void MainMenuScaleUpTransition::update( Int frame )
 
 void MainMenuScaleUpTransition::reverse()
 {
-	m_isFinished = FALSE;
-	m_isForward = FALSE;
+	m_isFinished = false;
+	m_isForward = false;
 
 }
 
@@ -1135,7 +1135,7 @@ MainMenuMediumScaleUpTransition::MainMenuMediumScaleUpTransition ()
 	m_frameLength = MAINMENUMEDIUMSCALEUPTRANSITION_END;
 	m_win = nullptr;
 	m_drawState = -1;
-	m_isForward = TRUE;
+	m_isForward = true;
 }
 
 MainMenuMediumScaleUpTransition::~MainMenuMediumScaleUpTransition()
@@ -1161,10 +1161,10 @@ void MainMenuMediumScaleUpTransition::init( GameWindow *win )
 	m_growWin->winGetSize(&m_growSize.x, &m_growSize.y);
 	m_growWin->winGetScreenPosition(&m_growPos.x, &m_growPos.y );
 
-	m_isForward = FALSE;
+	m_isForward = false;
 	update(MAINMENUMEDIUMSCALEUPTRANSITION_START);
-	m_isFinished = FALSE;
-	m_isForward = TRUE;
+	m_isFinished = false;
+	m_isForward = true;
 
 	m_incrementSize.x = (m_growSize.x - m_size.x) / MAINMENUMEDIUMSCALEUPTRANSITION_END;
 	m_incrementSize.y = (m_growSize.y - m_size.y) / MAINMENUMEDIUMSCALEUPTRANSITION_END;
@@ -1187,18 +1187,18 @@ void MainMenuMediumScaleUpTransition::update( Int frame )
 
 			if(m_isForward || !m_win || !m_growWin)
 				break;
-			m_win->winHide(FALSE);
-			m_growWin->winHide(TRUE);
-			m_isFinished = TRUE;
+			m_win->winHide(false);
+			m_growWin->winHide(true);
+			m_isFinished = true;
 		}
 		break;
 	case MAINMENUMEDIUMSCALEUPTRANSITION_END:
 		{
 			if(!m_isForward || !m_win || !m_growWin)
 				break;
-			m_win->winHide(TRUE);
-			m_growWin->winHide(FALSE);
-			m_isFinished = TRUE;
+			m_win->winHide(true);
+			m_growWin->winHide(false);
+			m_isFinished = true;
 		}
 	}
 	if(frame > MAINMENUMEDIUMSCALEUPTRANSITION_START && frame < MAINMENUMEDIUMSCALEUPTRANSITION_END)
@@ -1213,19 +1213,19 @@ void MainMenuMediumScaleUpTransition::update( Int frame )
 			}
 		}
 		if(m_win)
-			m_win->winHide(TRUE);
+			m_win->winHide(true);
 		if(m_growWin)
-			m_growWin->winHide(TRUE);
+			m_growWin->winHide(true);
 		m_drawState = frame;
 	}
 }
 
 void MainMenuMediumScaleUpTransition::reverse()
 {
-	m_isFinished = FALSE;
-	m_isForward = FALSE;
-	m_win->winHide(TRUE);
-	m_growWin->winHide(TRUE);
+	m_isFinished = false;
+	m_isForward = false;
+	m_win->winHide(true);
+	m_growWin->winHide(true);
 
 }
 
@@ -1254,7 +1254,7 @@ MainMenuSmallScaleDownTransition::MainMenuSmallScaleDownTransition ()
 	m_frameLength = MAINMENUSMALLSCALEDOWNTRANSITION_END;
 	m_win = nullptr;
 	m_drawState = -1;
-	m_isForward = TRUE;
+	m_isForward = true;
 }
 
 MainMenuSmallScaleDownTransition::~MainMenuSmallScaleDownTransition()
@@ -1280,10 +1280,10 @@ void MainMenuSmallScaleDownTransition::init( GameWindow *win )
 	m_growWin->winGetSize(&m_growSize.x, &m_growSize.y);
 	m_growWin->winGetScreenPosition(&m_growPos.x, &m_growPos.y );
 
-	m_isForward = FALSE;
+	m_isForward = false;
 	update(MAINMENUSMALLSCALEDOWNTRANSITION_START);
-	m_isFinished = FALSE;
-	m_isForward = TRUE;
+	m_isFinished = false;
+	m_isForward = true;
 
 	m_incrementSize.x = (m_growSize.x - m_size.x) / MAINMENUSMALLSCALEDOWNTRANSITION_END;
 	m_incrementSize.y = (m_growSize.y - m_size.y) / MAINMENUSMALLSCALEDOWNTRANSITION_END;
@@ -1306,9 +1306,9 @@ void MainMenuSmallScaleDownTransition::update( Int frame )
 
 			if(m_isForward || !m_win || !m_growWin)
 				break;
-			m_win->winHide(FALSE);
-			m_growWin->winHide(TRUE);
-			m_isFinished = TRUE;
+			m_win->winHide(false);
+			m_growWin->winHide(true);
+			m_isFinished = true;
 		}
 		break;
 	case MAINMENUSMALLSCALEDOWNTRANSITION_1:
@@ -1317,26 +1317,26 @@ void MainMenuSmallScaleDownTransition::update( Int frame )
 	case MAINMENUSMALLSCALEDOWNTRANSITION_4:
 	case MAINMENUSMALLSCALEDOWNTRANSITION_5:
 		if(m_win)
-			m_win->winHide(TRUE);
+			m_win->winHide(true);
 		if(m_growWin)
-			m_growWin->winHide(TRUE);
+			m_growWin->winHide(true);
 		m_drawState = frame;
 		break;
 	case MAINMENUSMALLSCALEDOWNTRANSITION_END:
 		{
 			if(!m_isForward || !m_win || !m_growWin)
 				break;
-			m_win->winHide(TRUE);
-			m_growWin->winHide(FALSE);
-			m_isFinished = TRUE;
+			m_win->winHide(true);
+			m_growWin->winHide(false);
+			m_isFinished = true;
 		}
 	}
 }
 
 void MainMenuSmallScaleDownTransition::reverse()
 {
-	m_isFinished = FALSE;
-	m_isForward = FALSE;
+	m_isFinished = false;
+	m_isForward = false;
 
 }
 
@@ -1367,7 +1367,7 @@ TextTypeTransition::TextTypeTransition ()
 	m_frameLength = TEXTTYPETRANSITION_END;
 	m_win = nullptr;
 	m_drawState = -1;
-	m_isForward = TRUE;
+	m_isForward = true;
 	m_dStr = nullptr;
 }
 
@@ -1387,10 +1387,10 @@ void TextTypeTransition::init( GameWindow *win )
 		m_win->winGetSize(&m_size.x, &m_size.y);
 		m_win->winGetScreenPosition(&m_pos.x, &m_pos.y );
 	}
-	m_isForward = FALSE;
+	m_isForward = false;
 	update(TEXTTYPETRANSITION_START);
-	m_isFinished = FALSE;
-	m_isForward = TRUE;
+	m_isFinished = false;
+	m_isForward = true;
 	m_dStr = TheDisplayStringManager->newDisplayString();
 	m_fullText = GadgetStaticTextGetText(m_win);
 	Int length = m_fullText.getLength();
@@ -1411,26 +1411,26 @@ void TextTypeTransition::update( Int frame )
 
 			if(m_isForward || !m_win )
 				break;
-			m_win->winHide(TRUE);
-			m_isFinished = TRUE;
+			m_win->winHide(true);
+			m_isFinished = true;
 		}
 		break;
 	case TEXTTYPETRANSITION_END:
 		{
 			if(!m_isForward || !m_win )
 				break;
-			m_win->winHide(FALSE);
-			m_isFinished = TRUE;
+			m_win->winHide(false);
+			m_isFinished = true;
 		}
 	}
 	if(frame >= m_frameLength)
 	{
-		m_win->winHide(FALSE);
+		m_win->winHide(false);
 
 	}
 	if(frame > TEXTTYPETRANSITION_START && frame < m_frameLength)
 	{
-		m_win->winHide(TRUE);
+		m_win->winHide(true);
 		m_drawState = frame;
 		AudioEventRTS buttonClick("GUITypeText");
 
@@ -1451,8 +1451,8 @@ void TextTypeTransition::update( Int frame )
 
 void TextTypeTransition::reverse()
 {
-	m_isFinished = FALSE;
-	m_isForward = FALSE;
+	m_isFinished = false;
+	m_isForward = false;
 
 	m_partialText = m_fullText;
 }
@@ -1479,7 +1479,7 @@ CountUpTransition::CountUpTransition ()
 	m_frameLength = COUNTUPTRANSITION_END;
 	m_win = nullptr;
 	m_drawState = -1;
-	m_isForward = TRUE;
+	m_isForward = true;
 
 }
 
@@ -1498,17 +1498,17 @@ void CountUpTransition::init( GameWindow *win )
 
 		if( m_win->winIsHidden() )
 		{
-			m_isForward = TRUE;
-			m_isFinished = TRUE;
+			m_isForward = true;
+			m_isFinished = true;
 			m_frameLength = 0;
 			return;
 		}
 	}
 	m_fullText = GadgetStaticTextGetText(m_win);
-	m_isForward = FALSE;
+	m_isForward = false;
 	update(COUNTUPTRANSITION_START);
-	m_isFinished = FALSE;
-	m_isForward = TRUE;
+	m_isFinished = false;
+	m_isForward = true;
 
 	AsciiString tempStr;
 	tempStr.translate(m_fullText);
@@ -1555,26 +1555,26 @@ void CountUpTransition::update( Int frame )
 			currVal.format(L"%d",m_currentValue);
 			GadgetStaticTextSetText(m_win, currVal);
 
-			m_win->winHide(TRUE);
-			m_isFinished = TRUE;
+			m_win->winHide(true);
+			m_isFinished = true;
 		}
 		break;
 	case COUNTUPTRANSITION_END:
 		{
 			if(!m_isForward || !m_win )
 				break;
-			m_win->winHide(FALSE);
-			m_isFinished = TRUE;
+			m_win->winHide(false);
+			m_isFinished = true;
 		}
 	}
 	if(frame >= m_frameLength)
 	{
-		m_win->winHide(FALSE);
+		m_win->winHide(false);
 
 	}
 	if(frame > COUNTUPTRANSITION_START && frame < m_frameLength)
 	{
-		m_win->winHide(FALSE);
+		m_win->winHide(false);
 		m_drawState = frame;
 		AudioEventRTS buttonClick("GUIScoreScreenTick");
 
@@ -1593,7 +1593,7 @@ void CountUpTransition::update( Int frame )
 	if( frame == m_frameLength )
 	{
 		GadgetStaticTextSetText(m_win, m_fullText);
-		m_isFinished = TRUE;
+		m_isFinished = true;
 	}
 }
 
@@ -1601,13 +1601,13 @@ void CountUpTransition::reverse()
 {
 	if( m_win->winIsHidden() )
 	{
-		m_isForward = FALSE;
-		m_isFinished = TRUE;
+		m_isForward = false;
+		m_isFinished = true;
 		m_frameLength = 0;
 		return;
 	}
-	m_isFinished = FALSE;
-	m_isForward = FALSE;
+	m_isFinished = false;
+	m_isForward = false;
 
 }
 
@@ -1628,7 +1628,7 @@ ScreenFadeTransition::ScreenFadeTransition ()
 	m_frameLength = SCREENFADETRANSITION_END;
 	m_win = nullptr;
 	m_drawState = -1;
-	m_isForward = TRUE;
+	m_isForward = true;
 
 }
 
@@ -1640,10 +1640,10 @@ ScreenFadeTransition::~ScreenFadeTransition()
 
 void ScreenFadeTransition::init( GameWindow *win )
 {
-	m_isForward = FALSE;
+	m_isForward = false;
 	update(SCREENFADETRANSITION_START);
-	m_isFinished = FALSE;
-	m_isForward = TRUE;
+	m_isFinished = false;
+	m_isForward = true;
 
 	m_percent = 1.0f / (SCREENFADETRANSITION_END - 1);
 
@@ -1664,12 +1664,12 @@ void ScreenFadeTransition::update( Int frame )
 	switch (frame) {
 	case SCREENFADETRANSITION_START:
 		{
-			m_isFinished = TRUE;
+			m_isFinished = true;
 		}
 		break;
 	case SCREENFADETRANSITION_END:
 		{
-			m_isFinished = TRUE;
+			m_isFinished = true;
 		}
 	}
 	m_drawState = frame;
@@ -1677,8 +1677,8 @@ void ScreenFadeTransition::update( Int frame )
 
 void ScreenFadeTransition::reverse()
 {
-	m_isFinished = FALSE;
-	m_isForward = FALSE;
+	m_isFinished = false;
+	m_isForward = false;
 }
 
 void ScreenFadeTransition::draw()
@@ -1703,7 +1703,7 @@ ControlBarArrowTransition::ControlBarArrowTransition ()
 	m_frameLength = CONTROLBARARROWTRANSITION_END;
 	m_win = nullptr;
 	m_drawState = -1;
-	m_isForward = TRUE;
+	m_isForward = true;
 	m_arrowImage = nullptr;
 
 }
@@ -1716,10 +1716,10 @@ ControlBarArrowTransition::~ControlBarArrowTransition()
 
 void ControlBarArrowTransition::init( GameWindow *win )
 {
-	m_isForward = FALSE;
+	m_isForward = false;
 	update(CONTROLBARARROWTRANSITION_START);
-	m_isFinished = FALSE;
-	m_isForward = TRUE;
+	m_isFinished = false;
+	m_isForward = true;
 
 	m_percent = 1.0f / CONTROLBARARROWTRANSITION_BEGIN_FADE;
 	m_fadePercent = 1.0f/ (CONTROLBARARROWTRANSITION_END - CONTROLBARARROWTRANSITION_BEGIN_FADE);
@@ -1728,7 +1728,7 @@ void ControlBarArrowTransition::init( GameWindow *win )
 	GameWindow *twin = TheWindowManager->winGetWindowFromId(nullptr, TheNameKeyGenerator->nameToKey("ControlBar.wnd:ButtonGeneral"));
 	if(!twin || !m_arrowImage)
 	{
-		m_isFinished = TRUE;
+		m_isFinished = true;
 		return;
 	}
 	ICoord2D screenPos, screenSize;
@@ -1757,12 +1757,12 @@ void ControlBarArrowTransition::update( Int frame )
 	switch (frame) {
 	case CONTROLBARARROWTRANSITION_START:
 		{
-			m_isFinished = TRUE;
+			m_isFinished = true;
 		}
 		break;
 	case CONTROLBARARROWTRANSITION_END:
 		{
-			m_isFinished = TRUE;
+			m_isFinished = true;
 		}
 	}
 	m_drawState = frame;
@@ -1770,8 +1770,8 @@ void ControlBarArrowTransition::update( Int frame )
 
 void ControlBarArrowTransition::reverse()
 {
-	m_isFinished = FALSE;
-	m_isForward = FALSE;
+	m_isFinished = false;
+	m_isForward = false;
 }
 
 void ControlBarArrowTransition::draw()
@@ -1812,7 +1812,7 @@ FullFadeTransition::FullFadeTransition ()
 	m_frameLength = FULLFADETRANSITION_END;
 	m_win = nullptr;
 	m_drawState = -1;
-	m_isForward = TRUE;
+	m_isForward = true;
 
 }
 
@@ -1832,10 +1832,10 @@ void FullFadeTransition::init( GameWindow *win )
 		m_win->winGetScreenPosition(&m_pos.x, &m_pos.y );
 	}
 
-	m_isForward = FALSE;
+	m_isForward = false;
 	update(FULLFADETRANSITION_START);
-	m_isFinished = FALSE;
-	m_isForward = TRUE;
+	m_isFinished = false;
+	m_isForward = true;
 
 	m_percent = 1.0f / (FULLFADETRANSITION_END/2);
 
@@ -1856,8 +1856,8 @@ void FullFadeTransition::update( Int frame )
 			if(m_isForward || !m_win )
 				break;
 
-			m_win->winHide(TRUE);
-			m_isFinished = TRUE;
+			m_win->winHide(true);
+			m_isFinished = true;
 
 		}
 		break;
@@ -1865,25 +1865,25 @@ void FullFadeTransition::update( Int frame )
 		{
 			if(!m_isForward || !m_win )
 				break;
-			m_win->winHide(FALSE);
-			m_isFinished = TRUE;
+			m_win->winHide(false);
+			m_isFinished = true;
 
 		}
 	}
 	if(frame == FULLFADETRANSITION_END/2)
 	{
 		if(m_isForward)
-			m_win->winHide(FALSE);
+			m_win->winHide(false);
 		else
-			m_win->winHide(TRUE);
+			m_win->winHide(true);
 	}
 	m_drawState = frame;
 }
 
 void FullFadeTransition::reverse()
 {
-	m_isFinished = FALSE;
-	m_isForward = FALSE;
+	m_isFinished = false;
+	m_isForward = false;
 }
 
 void FullFadeTransition::draw()
@@ -1911,7 +1911,7 @@ TextOnFrameTransition::TextOnFrameTransition ()
 {
 	m_frameLength = TEXTONFRAMETRANSITION_END;
 	m_win = nullptr;
-	m_isForward = TRUE;
+	m_isForward = true;
 
 }
 
@@ -1930,16 +1930,16 @@ void TextOnFrameTransition::init( GameWindow *win )
 	}
 	if(m_win->winIsHidden())
 	{
-		m_isFinished = TRUE;
-		m_isForward = TRUE;
+		m_isFinished = true;
+		m_isForward = true;
 		m_frameLength = 0;
 	}
 	else
 	{
-		m_isForward = FALSE;
+		m_isForward = false;
 		update(TEXTONFRAMETRANSITION_START);
-		m_isFinished = FALSE;
-		m_isForward = TRUE;
+		m_isFinished = false;
+		m_isForward = true;
 	}
 }
 
@@ -1957,8 +1957,8 @@ void TextOnFrameTransition::update( Int frame )
 			if(m_isForward || !m_win )
 				break;
 
-			m_win->winHide(TRUE);
-			m_isFinished = TRUE;
+			m_win->winHide(true);
+			m_isFinished = true;
 
 		}
 		break;
@@ -1966,8 +1966,8 @@ void TextOnFrameTransition::update( Int frame )
 		{
 			if(!m_isForward || !m_win )
 				break;
-			m_win->winHide(FALSE);
-			m_isFinished = TRUE;
+			m_win->winHide(false);
+			m_isFinished = true;
 
 		}
 	}
@@ -1975,11 +1975,11 @@ void TextOnFrameTransition::update( Int frame )
 
 void TextOnFrameTransition::reverse()
 {
-	m_isFinished = FALSE;
-	m_isForward = FALSE;
+	m_isFinished = false;
+	m_isForward = false;
 	if(m_win->winIsHidden())
 	{
-		m_isFinished = TRUE;
+		m_isFinished = true;
 		m_frameLength = 0;
 	}
 }
@@ -2001,7 +2001,7 @@ ReverseSoundTransition::ReverseSoundTransition ()
 {
 	m_frameLength = REVERSESOUNDTRANSITION_END;
 	m_win = nullptr;
-	m_isForward = TRUE;
+	m_isForward = true;
 
 }
 
@@ -2013,8 +2013,8 @@ ReverseSoundTransition::~ReverseSoundTransition()
 
 void ReverseSoundTransition::init( GameWindow *win )
 {
-	m_isFinished = TRUE;
-	m_isForward = TRUE;
+	m_isFinished = true;
+	m_isForward = true;
 }
 
 void ReverseSoundTransition::update( Int frame )
@@ -2031,7 +2031,7 @@ void ReverseSoundTransition::update( Int frame )
 			if(m_isForward  )
 				break;
 
-			m_isFinished = TRUE;
+			m_isFinished = true;
 
 		}
 		break;
@@ -2051,7 +2051,7 @@ void ReverseSoundTransition::update( Int frame )
 		{
 			if(!m_isForward  )
 				break;
-			m_isFinished = TRUE;
+			m_isFinished = true;
 
 		}
 	}
@@ -2059,8 +2059,8 @@ void ReverseSoundTransition::update( Int frame )
 
 void ReverseSoundTransition::reverse()
 {
-	m_isFinished = FALSE;
-	m_isForward = FALSE;
+	m_isFinished = false;
+	m_isForward = false;
 }
 
 void ReverseSoundTransition::draw()
@@ -2176,7 +2176,7 @@ void PushButtonImageDrawThree(GameWindow *window, Int alpha )
 			TheDisplay->drawImage( centerImage,
 																			start.x, start.y,
 																			end.x, end.y,color );
-			TheDisplay->enableClipping(FALSE);
+			TheDisplay->enableClipping(false);
 		}
 
 		// draw left end
@@ -2220,13 +2220,13 @@ static void drawTypeText( GameWindow *window, DisplayString *str)
 	str->setWordWrap(wordWrap);
 	if( BitIsSet(window->winGetStatus(), WIN_STATUS_WRAP_CENTERED)		)
 	{
-		str->setWordWrapCentered(TRUE);
-		text->setWordWrapCentered(TRUE);
+		str->setWordWrapCentered(true);
+		text->setWordWrapCentered(true);
 	}
 	else
 	{
-		text->setWordWrapCentered(FALSE);
-		str->setWordWrapCentered(FALSE);
+		text->setWordWrapCentered(false);
+		str->setWordWrapCentered(false);
 
 	}
 

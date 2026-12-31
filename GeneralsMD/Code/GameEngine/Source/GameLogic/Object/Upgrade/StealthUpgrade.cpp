@@ -60,7 +60,7 @@ void StealthUpgrade::upgradeImplementation()
 		SpawnBehaviorInterface *sbInterface = me->getSpawnBehaviorInterface();
 		if( sbInterface )
 		{
-			sbInterface->giveSlavesStealthUpgrade( TRUE );
+			sbInterface->giveSlavesStealthUpgrade( true );
 		}
 	}
 }

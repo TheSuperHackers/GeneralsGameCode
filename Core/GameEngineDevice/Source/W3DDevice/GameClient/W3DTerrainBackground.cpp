@@ -613,7 +613,7 @@ for the bibs. */
 W3DTerrainBackground::W3DTerrainBackground():
 m_vertexTerrain(nullptr),
 m_vertexTerrainSize(0),
-m_initialized(FALSE),
+m_initialized(false),
 m_indexTerrain(nullptr),
 m_indexTerrainSize(0),
 m_terrainTexture(nullptr),

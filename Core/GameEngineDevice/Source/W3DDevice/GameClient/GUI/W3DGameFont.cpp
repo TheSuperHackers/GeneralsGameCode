@@ -75,7 +75,7 @@ Bool W3DFontLibrary::loadFontData( GameFont *font )
 {
 	// sanity
 	if( font == nullptr )
-		return FALSE;
+		return false;
 
 	const char* name = font->nameString.str();
 	const Int size = font->pointSize;
@@ -87,7 +87,7 @@ Bool W3DFontLibrary::loadFontData( GameFont *font )
 	if( fontChar == nullptr )
 	{
 		DEBUG_CRASH(( "Unable to find font '%s' in Asset Manager", name ));
-		return FALSE;
+		return false;
 	}
 
 	// assign font data
@@ -98,7 +98,7 @@ Bool W3DFontLibrary::loadFontData( GameFont *font )
 	name = TheGlobalLanguageData ? TheGlobalLanguageData->m_unicodeFontName.str() : "Arial Unicode MS";
 	fontChar->AlternateUnicodeFont = WW3DAssetManager::Get_Instance()->Get_FontChars( name, size, bold );
 
-	return TRUE;
+	return true;
 }
 
 // W3DFontLibrary::releaseFontData ============================================

@@ -55,15 +55,15 @@ SelectionInfo::SelectionInfo() :
 	newCountMineBuildings(0),
 	newCountFriends(0),
 	newCountGarrisonableBuildings(0),
-	selectEnemies(FALSE),
-	selectCivilians(FALSE),
-	selectMine(FALSE),
-	selectMineBuildings(FALSE),
-	selectFriends(FALSE)
+	selectEnemies(false),
+	selectCivilians(false),
+	selectMine(false),
+	selectMineBuildings(false),
+	selectFriends(false)
 { }
 
 //-------------------------------------------------------------------------------------------------
-PickDrawableStruct::PickDrawableStruct() : drawableListToFill(nullptr), isPointSelection(FALSE)
+PickDrawableStruct::PickDrawableStruct() : drawableListToFill(nullptr), isPointSelection(false)
 {
 	forceAttackMode = TheInGameUI->isInForceAttackMode();
 	UnsignedInt pickType = getPickTypesForContext(forceAttackMode);
@@ -85,13 +85,13 @@ extern Bool contextCommandForNewSelection(const DrawableList *currentlySelectedD
 																					Bool selectionIsPoint)
 {
 	if (!(currentlySelectedDrawables && newlySelectedDrawables && outSelectionInfo))
-		return FALSE;
+		return false;
 
 	Bool forceFire = TheInGameUI->isInForceAttackMode();
 	Bool forceMove = TheInGameUI->isInForceMoveToMode();
 
 	if (forceFire || forceMove) {
-		return FALSE;
+		return false;
 	}
 
 
@@ -175,20 +175,20 @@ extern Bool contextCommandForNewSelection(const DrawableList *currentlySelectedD
 
 	if (outSelectionInfo->currentCountEnemies > 0) {
 		// If we have an enemy selected, there are no context sensitive commands
-		return FALSE;
+		return false;
 	}
 
 	if (outSelectionInfo->currentCountFriends > 0) {
-		return FALSE;
+		return false;
 	}
 
 	if (outSelectionInfo->currentCountCivilians > 0) {
-		return FALSE;
+		return false;
 	}
 
 	if (TheGlobalData->m_useAlternateMouse) {
 		// context sensitive commands never apply when selecting in alternate mouse mode
-		return FALSE;
+		return false;
 	}
 
 	if (outSelectionInfo->currentCountMine > 0) {
@@ -205,25 +205,25 @@ extern Bool contextCommandForNewSelection(const DrawableList *currentlySelectedD
 				return TheGameClient->evaluateContextCommand(newMine, newMine->getPosition(), CommandTranslator::EVALUATE_ONLY) != GameMessage::MSG_INVALID;
 			}
 
-			return FALSE;
+			return false;
 		}
 
 		if (outSelectionInfo->newCountFriends > 0) {
 			if (outSelectionInfo->newCountFriends == 1 && selectionIsPoint) {
 				return TheGameClient->evaluateContextCommand(newFriendly, newFriendly->getPosition(), CommandTranslator::EVALUATE_ONLY) != GameMessage::MSG_INVALID;
 			}
-			return FALSE;
+			return false;
 		}
 
 		if (outSelectionInfo->currentCountMineInfantry > 0 && outSelectionInfo->newCountGarrisonableBuildings == 1) {
-			return TRUE;
+			return true;
 		}
 
 		if (outSelectionInfo->newCountCivilians > 0) {
 			if (outSelectionInfo->newCountCivilians == 1 && selectionIsPoint) {
 				return TheGameClient->evaluateContextCommand(newCivilian, newCivilian->getPosition(), CommandTranslator::EVALUATE_ONLY) != GameMessage::MSG_INVALID;
 			}
-			return FALSE;
+			return false;
 		}
 
 		if (outSelectionInfo->newCountCrates > 0) {
@@ -232,7 +232,7 @@ extern Bool contextCommandForNewSelection(const DrawableList *currentlySelectedD
 	}
 
 	if (outSelectionInfo->currentCountMine == 0) {
-		return FALSE;
+		return false;
 	}
 
 	return selectionIsPoint;
@@ -338,12 +338,12 @@ Bool addDrawableToList( Drawable *draw, void *userData )
 #if defined(RTS_DEBUG)
 	if (TheGlobalData->m_allowUnselectableSelection) {
 		pds->drawableListToFill->push_back(draw);
-		return TRUE;
+		return true;
 	}
 #endif
 
 	if (!pds->drawableListToFill)
-		return FALSE;
+		return false;
 
 #if !RTS_GENERALS || !PRESERVE_OCCUPANT_DETECTION_VIA_DRAG_SELECTION
 	// TheSuperHackers @info
@@ -351,14 +351,14 @@ Bool addDrawableToList( Drawable *draw, void *userData )
 	// fog. Some players exploit this bug to determine where an opponent's units are and consider this
 	// an important feature and an advanced skill to pull off, so we must leave the exploit.
 	if (draw->getFullyObscuredByShroud())
-		return FALSE;
+		return false;
 
 	if (draw->isDrawableEffectivelyHidden())
-		return FALSE;
+		return false;
 #endif
 
 	if (!draw->getTemplate()->isAnyKindOf(pds->kindofsToMatch))
-		return FALSE;
+		return false;
 
 	if (!draw->isSelectable())
   {
@@ -374,7 +374,7 @@ Bool addDrawableToList( Drawable *draw, void *userData )
         return addDrawableToList( containDraw, userData );
     }
     else
-      return FALSE;
+      return false;
   }
 
 #if !RTS_GENERALS && PRESERVE_OCCUPANT_DETECTION_VIA_DRAG_SELECTION
@@ -389,10 +389,10 @@ Bool addDrawableToList( Drawable *draw, void *userData )
 		if (obj)
 			if (!obj->isLocallyControlled())
 				if (obj->getContain() && draw->getObject()->getContain()->getContainCount() > 0)
-					return FALSE;
+					return false;
 	}
 #endif
 
 	pds->drawableListToFill->push_back(draw);
-	return TRUE;
+	return true;
 }

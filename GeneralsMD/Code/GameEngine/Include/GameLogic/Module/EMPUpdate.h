@@ -72,7 +72,7 @@ public:
 		m_sparksPerCubicFoot = 0.001f;
 		m_effectRadius = 200;
 		m_rejectMask = 0;
-		m_doesNotAffectMyOwnBuildings = FALSE;
+		m_doesNotAffectMyOwnBuildings = false;
 
     m_victimKindOf.clear();
     m_victimKindOfNot.clear();

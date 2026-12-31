@@ -83,7 +83,7 @@ void W3DGadgetProgressBarDraw( GameWindow *window, WinInstanceData *instData )
 	window->winGetSize( &size.x, &size.y );
 
 	// get the right colors to use
-	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == FALSE )
+	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == false )
 	{
 		backColor		= GadgetProgressBarGetDisabledColor( window );
 		backBorder	= GadgetProgressBarGetDisabledBorderColor( window );
@@ -242,7 +242,7 @@ void W3DGadgetProgressBarImageDraw( GameWindow *window, WinInstanceData *instDat
 	yOffset = instData->m_imageOffset.y;
 
 	// get the right images to use
-	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == FALSE )
+	if( BitIsSet( window->winGetStatus(), WIN_STATUS_ENABLED ) == false )
 	{
 
 		backLeft				= GadgetProgressBarGetDisabledImageLeft( window );
@@ -362,7 +362,7 @@ void W3DGadgetProgressBarImageDraw( GameWindow *window, WinInstanceData *instDat
 		TheWindowManager->winDrawImage( backCenter,
 																		start.x, start.y,
 																		end.x, end.y );
-		TheDisplay->enableClipping(FALSE);
+		TheDisplay->enableClipping(false);
 	}
 
 

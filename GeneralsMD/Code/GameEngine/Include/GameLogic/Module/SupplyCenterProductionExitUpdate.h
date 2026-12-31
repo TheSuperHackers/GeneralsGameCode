@@ -77,7 +77,7 @@ public:
 	// virtual destructor prototype provided by memory pool declaration
 
 	// Required funcs to fulfill interface requirements
-	virtual Bool isExitBusy() const override {return FALSE;}	///< Contain style exiters are getting the ability to space out exits, so ask this before reserveDoor as a kind of no-commitment check.
+	virtual Bool isExitBusy() const override {return false;}	///< Contain style exiters are getting the ability to space out exits, so ask this before reserveDoor as a kind of no-commitment check.
 	virtual ExitDoorType reserveDoorForExit( const ThingTemplate* objType, Object *specificObject ) override { return DOOR_1; }
 	virtual void exitObjectViaDoor( Object *newObj, ExitDoorType exitDoor ) override;
 	virtual void unreserveDoorForExit( ExitDoorType exitDoor ) override { /* nothing */ }
@@ -86,7 +86,7 @@ public:
 	virtual void setRallyPoint( const Coord3D *pos ) override;			///< define a "rally point" for units to move towards
 	virtual const Coord3D *getRallyPoint() const override;			///< define a "rally point" for units to move towards
 	virtual Bool getExitPosition( Coord3D& exitPosition ) const override;					///< access to the "Door" position of the production object
-	virtual Bool getNaturalRallyPoint( Coord3D& rallyPoint, Bool offset = TRUE ) const override;			///< get the natural "rally point" for units to move towards
+	virtual Bool getNaturalRallyPoint( Coord3D& rallyPoint, Bool offset = true ) const override;			///< get the natural "rally point" for units to move towards
 
 	virtual UpdateSleepTime update() override										{ return UPDATE_SLEEP_FOREVER; }
 

@@ -71,7 +71,7 @@ void CreateLANGameInfoWindow( GameWindow *sizeAndPosWin )
 
 	gameInfoWindowLayout->runInit();
 	gameInfoWindowLayout->bringForward();
-	gameInfoWindowLayout->hide( TRUE );
+	gameInfoWindowLayout->hide( true );
 
 	if( !parent || !sizeAndPosWin )
 		return;
@@ -101,7 +101,7 @@ void RefreshGameInfoWindow(GameInfo *gameInfo, UnicodeString gameName)
 	if(!gameInfoWindowLayout || !gameInfo )
 		return;
 
-	parent->winHide( FALSE );
+	parent->winHide( false );
 	parent->winBringToTop();
 
 	// Set the game name
@@ -133,7 +133,7 @@ void RefreshGameInfoWindow(GameInfo *gameInfo, UnicodeString gameName)
 		Int color = -1;
 		Int addedRow;
 		GameSlot *slot = gameInfo->getSlot(i);
-		if(!slot || (slot->isOccupied() == FALSE))
+		if(!slot || (slot->isOccupied() == false))
 			continue;
 		color = slot->getColor();
 		if(color > -1 && color < numColors)
@@ -261,7 +261,7 @@ WindowMsgHandledType GameInfoWindowSystem( GameWindow *window, UnsignedInt msg,
 
 			// if we're givin the opportunity to take the keyboard focus we must say we want it
 			if( mData1 == TRUE )
-				*(Bool *)mData2 = TRUE;
+				*(Bool *)mData2 = true;
 
 			return MSG_HANDLED;
 

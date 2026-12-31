@@ -147,7 +147,7 @@ static void updateFunc( WindowLayout *layout, void *param )
 		Bool wasFinished = theAnimateWindowManager->isFinished();
 		theAnimateWindowManager->update();
 		if (theAnimateWindowManager->isFinished() && !wasFinished && theAnimateWindowManager->isReversed())
-			theWindow->winHide( TRUE );
+			theWindow->winHide( true );
 	}
 }
 
@@ -206,8 +206,8 @@ void ShowDiplomacy( Bool immediate )
 
 	if (theWindow)
 	{
-		theWindow->winHide(FALSE);
-		theWindow->winEnable(TRUE);
+		theWindow->winHide(false);
+		theWindow->winEnable(true);
 	}
 	else
 	{
@@ -240,27 +240,27 @@ void ShowDiplomacy( Bool immediate )
 			}
 		}
 	}
-	theLayout->hide(FALSE);
+	theLayout->hide(false);
 
-	radioButtonInGame->winHide(TRUE);
-	radioButtonBuddies->winHide(TRUE);
-	GadgetRadioSetSelection(radioButtonInGame, FALSE);
+	radioButtonInGame->winHide(true);
+	radioButtonBuddies->winHide(true);
+	GadgetRadioSetSelection(radioButtonInGame, false);
 	if (TheRecorder->isMultiplayer())
 	{
-		winInGame->winHide(FALSE);
-		winBuddies->winHide(TRUE);
-		winSolo->winHide(TRUE);
+		winInGame->winHide(false);
+		winBuddies->winHide(true);
+		winSolo->winHide(true);
 	}
 	else
 	{
-		winInGame->winHide(TRUE);
-		winBuddies->winHide(TRUE);
-		winSolo->winHide(FALSE);
+		winInGame->winHide(true);
+		winBuddies->winHide(true);
+		winSolo->winHide(false);
 	}
 
 	theAnimateWindowManager->reset();
 	if (!immediate && TheGlobalData->m_animateWindows)
-		theAnimateWindowManager->registerGameWindow( theWindow, WIN_ANIMATION_SLIDE_TOP, TRUE, 200 );
+		theAnimateWindowManager->registerGameWindow( theWindow, WIN_ANIMATION_SLIDE_TOP, true, 200 );
 
 	TheInGameUI->registerWindowLayout(theLayout);
 	grabWindowPointers();
@@ -268,8 +268,8 @@ void ShowDiplomacy( Bool immediate )
 
 	if(TheGameSpyInfo && TheGameSpyInfo->getLocalProfileID() != 0)
 	{
-		radioButtonInGame->winHide(FALSE);
-		radioButtonBuddies->winHide(FALSE);
+		radioButtonInGame->winHide(false);
+		radioButtonBuddies->winHide(false);
 		InitBuddyControls(1);
 		PopulateOldBuddyMessages();
 		updateBuddyInfo();
@@ -304,8 +304,8 @@ void HideDiplomacy( Bool immediate )
 	{
 		if (immediate || !TheGlobalData->m_animateWindows)
 		{
-			theWindow->winHide(TRUE);
-			theWindow->winEnable(FALSE);
+			theWindow->winHide(true);
+			theWindow->winEnable(false);
 		}
 		else
 		{
@@ -399,7 +399,7 @@ WindowMsgHandledType DiplomacySystem( GameWindow *window, UnsignedInt msg,
 		{
 			// if we're given the opportunity to take the keyboard focus we must say we don't want it
 			if( mData1 == TRUE )
-				*(Bool *)mData2 = FALSE;
+				*(Bool *)mData2 = false;
 
 			return MSG_HANDLED;
 		}
@@ -412,30 +412,30 @@ WindowMsgHandledType DiplomacySystem( GameWindow *window, UnsignedInt msg,
 			static NameKeyType buttonHideID = NAMEKEY( "Diplomacy.wnd:ButtonHide" );
 			if (controlID == buttonHideID)
 			{
-				HideDiplomacy( FALSE );
+				HideDiplomacy( false );
 			}
 			else if( controlID == radioButtonInGameID)
 			{
-				winInGame->winHide(FALSE);
-				winBuddies->winHide(TRUE);
+				winInGame->winHide(false);
+				winBuddies->winHide(true);
 			}
 			else if( controlID == radioButtonBuddiesID)
 			{
-				winInGame->winHide(TRUE);
-				winBuddies->winHide(FALSE);
+				winInGame->winHide(true);
+				winBuddies->winHide(false);
 			}
 
 			for (Int i=0; i<MAX_SLOTS; ++i)
 			{
 				if (controlID == buttonMuteID[i] && slotNumInRow[i] >= 0)
 				{
-					TheGameInfo->getSlot(slotNumInRow[i])->mute(TRUE);
+					TheGameInfo->getSlot(slotNumInRow[i])->mute(true);
 					PopulateInGameDiplomacyPopup();
 					break;
 				}
 				if (controlID == buttonUnMuteID[i] && slotNumInRow[i] >= 0)
 				{
-					TheGameInfo->getSlot(slotNumInRow[i])->mute(FALSE);
+					TheGameInfo->getSlot(slotNumInRow[i])->mute(false);
 					PopulateInGameDiplomacyPopup();
 					break;
 				}
@@ -495,9 +495,9 @@ void PopulateInGameDiplomacyPopup()
 			{
 				// can't mute self, AI players, or MIA humans
 				if (buttonMute[rowNum])
-					buttonMute[rowNum]->winHide(TRUE);
+					buttonMute[rowNum]->winHide(true);
 				if (buttonUnMute[rowNum])
-					buttonUnMute[rowNum]->winHide(TRUE);
+					buttonUnMute[rowNum]->winHide(true);
 			}
 
 			Color playerColor = TheMultiplayerSettings->getColor(slot->getApparentColor())->getColor();
@@ -529,7 +529,7 @@ void PopulateInGameDiplomacyPopup()
 			}
 			if (staticTextStatus[rowNum])
 			{
-				staticTextStatus[rowNum]->winHide(FALSE);
+				staticTextStatus[rowNum]->winHide(false);
 				if (isInGame)
 				{
 					if (isAlive)
@@ -575,17 +575,17 @@ void PopulateInGameDiplomacyPopup()
 	{
 		slotNumInRow[rowNum] = -1;
 		if (staticTextPlayer[rowNum])
-			staticTextPlayer[rowNum]->winHide(TRUE);
+			staticTextPlayer[rowNum]->winHide(true);
 		if (staticTextSide[rowNum])
-			staticTextSide[rowNum]->winHide(TRUE);
+			staticTextSide[rowNum]->winHide(true);
 		if (staticTextTeam[rowNum])
-			staticTextTeam[rowNum]->winHide(TRUE);
+			staticTextTeam[rowNum]->winHide(true);
 		if (staticTextStatus[rowNum])
-			staticTextStatus[rowNum]->winHide(TRUE);
+			staticTextStatus[rowNum]->winHide(true);
 		if (buttonMute[rowNum])
-			buttonMute[rowNum]->winHide(TRUE);
+			buttonMute[rowNum]->winHide(true);
 		if (buttonUnMute[rowNum])
-			buttonUnMute[rowNum]->winHide(TRUE);
+			buttonUnMute[rowNum]->winHide(true);
 
 		++rowNum;
 	}

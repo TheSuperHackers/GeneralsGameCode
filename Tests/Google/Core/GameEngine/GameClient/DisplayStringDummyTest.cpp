@@ -40,12 +40,12 @@ protected:
 
 TEST_F(DisplayStringDummyTest, FontKeepsMetricsWithoutDeviceData)
 {
-	GameFont *font = m_fonts.getFont("Arial", 12, FALSE);
+	GameFont *font = m_fonts.getFont("Arial", 12, false);
 	ASSERT_NE(font, nullptr);
 	EXPECT_EQ(font->fontData, nullptr);
 	EXPECT_EQ(font->height, 12);
-	EXPECT_EQ(m_fonts.getFont("Arial", 12, FALSE), font);
-	EXPECT_NE(m_fonts.getFont("Arial", 12, TRUE), font);
+	EXPECT_EQ(m_fonts.getFont("Arial", 12, false), font);
+	EXPECT_NE(m_fonts.getFont("Arial", 12, true), font);
 }
 
 TEST_F(DisplayStringDummyTest, StringKeepsTextAndFontButHasNoSize)
@@ -61,7 +61,7 @@ TEST_F(DisplayStringDummyTest, StringKeepsTextAndFontButHasNoSize)
 	EXPECT_EQ(text->getTextLength(), 9);
 
 	text->setWordWrap(20);
-	text->setUseHotkey(TRUE, 0);
+	text->setUseHotkey(true, 0);
 	text->draw(0, 0, 0, 0);
 	Int width = -1;
 	Int height = -1;

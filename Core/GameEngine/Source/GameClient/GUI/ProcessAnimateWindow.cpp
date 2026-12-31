@@ -118,7 +118,7 @@ void ProcessAnimateWindowSlideFromRight::initReverseAnimateWindow( wnd::AnimateW
 	vel.x *= -1;
 	vel.y *= -1;
 	animWin->setVel( vel );
-	animWin->setFinished( FALSE );
+	animWin->setFinished( false );
 
 }
 
@@ -136,7 +136,7 @@ void ProcessAnimateWindowSlideFromRight::initAnimateWindow( wnd::AnimateWindow *
 		DEBUG_ASSERTCRASH( animWin, ("animWin was passed into initAnimateWindow as a null... bad bad bad!"));
 		return;
 	}
-	animWin->setFinished( FALSE );
+	animWin->setFinished( false );
 
 	// it's set that the window is passed in as it's current position being it's rest position
 	// so save off the rest position
@@ -182,23 +182,23 @@ Bool ProcessAnimateWindowSlideFromRight::updateAnimateWindow( wnd::AnimateWindow
 	if(!animWin)
 	{
 		DEBUG_ASSERTCRASH( animWin, ("animWin was passed into updateAnimateWindow as a null... bad bad bad!"));
-		return TRUE;
+		return true;
 	}
 
 	// if the window has finished animating into position, return
 	if(animWin->isFinished())
-		return TRUE;
+		return true;
 
 	// if the window hasn't started animating...return that we're not finished
 	if(timeGetTime() < animWin->getStartTime())
-		return FALSE;
+		return false;
 	// it's set that the window is passed in as it's current position being it's rest position
 	// so save off the rest position
 	GameWindow *win = animWin->getGameWindow();
 	if(!win)
 	{
 		DEBUG_ASSERTCRASH( win, ("animWin contains a null for it's GameWindow... Whatup wit dat?"));
-		return TRUE;
+		return true;
 	}
 
 	Coord2D curPos = animWin->getCurPos();
@@ -210,9 +210,9 @@ Bool ProcessAnimateWindowSlideFromRight::updateAnimateWindow( wnd::AnimateWindow
 	{
 		// TheSuperHackers @bugfix bobtista 05/08/2026 Apply the end position so the window does not stop short of it
 		curPos.x = (Real)endPos.x;
-		animWin->setFinished( TRUE );
+		animWin->setFinished( true );
 		setWindowPosition(win, curPos);
-		return TRUE;
+		return true;
 	}
 	setWindowPosition(win, curPos);
 	animWin->setCurPos(curPos);
@@ -223,7 +223,7 @@ Bool ProcessAnimateWindowSlideFromRight::updateAnimateWindow( wnd::AnimateWindow
 	if( vel.x >= -1.0f)
 		vel.x = -1.0f;
 	animWin->setVel(vel);
-	return FALSE;
+	return false;
 }
 
 Bool ProcessAnimateWindowSlideFromRight::reverseAnimateWindow( wnd::AnimateWindow *animWin, Real deltaFrames )
@@ -232,16 +232,16 @@ Bool ProcessAnimateWindowSlideFromRight::reverseAnimateWindow( wnd::AnimateWindo
 	if(!animWin)
 	{
 		DEBUG_ASSERTCRASH( animWin, ("animWin was passed into updateAnimateWindow as a null... bad bad bad!"));
-		return TRUE;
+		return true;
 	}
 
 	// if the window has finished animating into position, return
 	if(animWin->isFinished())
-		return TRUE;
+		return true;
 
 	// if the window hasn't started animating...return that we're not finished
 	if(timeGetTime() < animWin->getStartTime())
-		return FALSE;
+		return false;
 
 	// it's set that the window is passed in as it's current position being it's rest position
 	// so save off the rest position
@@ -249,7 +249,7 @@ Bool ProcessAnimateWindowSlideFromRight::reverseAnimateWindow( wnd::AnimateWindo
 	if(!win)
 	{
 		DEBUG_ASSERTCRASH( win, ("animWin contains a null for it's GameWindow... Whatup wit dat?"));
-		return TRUE;
+		return true;
 	}
 
 	Coord2D curPos = animWin->getCurPos();
@@ -260,9 +260,9 @@ Bool ProcessAnimateWindowSlideFromRight::reverseAnimateWindow( wnd::AnimateWindo
 	if(curPos.x > startPos.x)
 	{
 		curPos.x = (Real)startPos.x;
-		animWin->setFinished( TRUE );
+		animWin->setFinished( true );
 		setWindowPosition(win, curPos);
-		return TRUE;
+		return true;
 	}
 	setWindowPosition(win, curPos);
 	animWin->setCurPos(curPos);
@@ -279,7 +279,7 @@ Bool ProcessAnimateWindowSlideFromRight::reverseAnimateWindow( wnd::AnimateWindo
 	if( vel.x > -m_maxVel.x)
 		vel.x = -m_maxVel.x;
 	animWin->setVel(vel);
-	return FALSE;
+	return false;
 }
 
 //-----------------------------------------------------------------------------
@@ -368,16 +368,16 @@ Bool ProcessAnimateWindowSlideFromLeft::updateAnimateWindow( wnd::AnimateWindow 
 	if(!animWin)
 	{
 		DEBUG_ASSERTCRASH( animWin, ("animWin was passed into updateAnimateWindow as a null... bad bad bad!"));
-		return TRUE;
+		return true;
 	}
 
 	// if the window has finished animating into position, return
 	if(animWin->isFinished())
-		return TRUE;
+		return true;
 
 	// if the window hasn't started animating...return that we're not finished
 	if(timeGetTime() < animWin->getStartTime())
-		return FALSE;
+		return false;
 
 	// it's set that the window is passed in as it's current position being it's rest position
 	// so save off the rest position
@@ -385,7 +385,7 @@ Bool ProcessAnimateWindowSlideFromLeft::updateAnimateWindow( wnd::AnimateWindow 
 	if(!win)
 	{
 		DEBUG_ASSERTCRASH( win, ("animWin contains a null for it's GameWindow... Whatup wit dat?"));
-		return TRUE;
+		return true;
 	}
 
 	Coord2D curPos = animWin->getCurPos();
@@ -397,9 +397,9 @@ Bool ProcessAnimateWindowSlideFromLeft::updateAnimateWindow( wnd::AnimateWindow 
 	{
 		// TheSuperHackers @bugfix bobtista 05/08/2026 Apply the end position so the window does not stop short of it
 		curPos.x = (Real)endPos.x;
-		animWin->setFinished( TRUE );
+		animWin->setFinished( true );
 		setWindowPosition(win, curPos);
-		return TRUE;
+		return true;
 	}
 	setWindowPosition(win, curPos);
 	animWin->setCurPos(curPos);
@@ -410,7 +410,7 @@ Bool ProcessAnimateWindowSlideFromLeft::updateAnimateWindow( wnd::AnimateWindow 
 	if( vel.x < 1.0f)
 		vel.x = 1.0f;
 	animWin->setVel(vel);
-	return FALSE;
+	return false;
 }
 
 Bool ProcessAnimateWindowSlideFromLeft::reverseAnimateWindow( wnd::AnimateWindow *animWin, Real deltaFrames )
@@ -419,16 +419,16 @@ Bool ProcessAnimateWindowSlideFromLeft::reverseAnimateWindow( wnd::AnimateWindow
 	if(!animWin)
 	{
 		DEBUG_ASSERTCRASH( animWin, ("animWin was passed into updateAnimateWindow as a null... bad bad bad!"));
-		return TRUE;
+		return true;
 	}
 
 	// if the window has finished animating into position, return
 	if(animWin->isFinished())
-		return TRUE;
+		return true;
 
 	// if the window hasn't started animating...return that we're not finished
 	if(timeGetTime() < animWin->getStartTime())
-		return FALSE;
+		return false;
 
 	// it's set that the window is passed in as it's current position being it's rest position
 	// so save off the rest position
@@ -436,7 +436,7 @@ Bool ProcessAnimateWindowSlideFromLeft::reverseAnimateWindow( wnd::AnimateWindow
 	if(!win)
 	{
 		DEBUG_ASSERTCRASH( win, ("animWin contains a null for it's GameWindow... Whatup wit dat?"));
-		return TRUE;
+		return true;
 	}
 
 	Coord2D curPos = animWin->getCurPos();
@@ -447,9 +447,9 @@ Bool ProcessAnimateWindowSlideFromLeft::reverseAnimateWindow( wnd::AnimateWindow
 	if(curPos.x < startPos.x)
 	{
 		curPos.x = (Real)startPos.x;
-		animWin->setFinished( TRUE );
+		animWin->setFinished( true );
 		setWindowPosition(win, curPos);
-		return TRUE;
+		return true;
 	}
 	setWindowPosition(win, curPos);
 	animWin->setCurPos(curPos);
@@ -466,7 +466,7 @@ Bool ProcessAnimateWindowSlideFromLeft::reverseAnimateWindow( wnd::AnimateWindow
 	if( vel.x < -m_maxVel.x)
 		vel.x = -m_maxVel.x;
 	animWin->setVel(vel);
-	return FALSE;
+	return false;
 }
 
 //-----------------------------------------------------------------------------
@@ -555,16 +555,16 @@ Bool ProcessAnimateWindowSlideFromTop::updateAnimateWindow( wnd::AnimateWindow *
 	if(!animWin)
 	{
 		DEBUG_ASSERTCRASH( animWin, ("animWin was passed into updateAnimateWindow as a null... bad bad bad!"));
-		return TRUE;
+		return true;
 	}
 
 	// if the window has finished animating into position, return
 	if(animWin->isFinished())
-		return TRUE;
+		return true;
 
 	// if the window hasn't started animating...return that we're not finished
 	if(timeGetTime() < animWin->getStartTime())
-		return FALSE;
+		return false;
 
 	// it's set that the window is passed in as it's current position being it's rest position
 	// so save off the rest position
@@ -572,7 +572,7 @@ Bool ProcessAnimateWindowSlideFromTop::updateAnimateWindow( wnd::AnimateWindow *
 	if(!win)
 	{
 		DEBUG_ASSERTCRASH( win, ("animWin contains a null for it's GameWindow... Whatup wit dat?"));
-		return TRUE;
+		return true;
 	}
 
 	Coord2D curPos = animWin->getCurPos();
@@ -584,8 +584,8 @@ Bool ProcessAnimateWindowSlideFromTop::updateAnimateWindow( wnd::AnimateWindow *
 	{
 		curPos.y = (Real)endPos.y;
 		setWindowPosition(win, curPos);
-		animWin->setFinished( TRUE );
-		return TRUE;
+		animWin->setFinished( true );
+		return true;
 	}
 	setWindowPosition(win, curPos);
 	animWin->setCurPos(curPos);
@@ -596,7 +596,7 @@ Bool ProcessAnimateWindowSlideFromTop::updateAnimateWindow( wnd::AnimateWindow *
 	if( vel.y < 1.0f)
 		vel.y = 1.0f;
 	animWin->setVel(vel);
-	return FALSE;
+	return false;
 }
 
 Bool ProcessAnimateWindowSlideFromTop::reverseAnimateWindow( wnd::AnimateWindow *animWin, Real deltaFrames )
@@ -605,16 +605,16 @@ Bool ProcessAnimateWindowSlideFromTop::reverseAnimateWindow( wnd::AnimateWindow 
 	if(!animWin)
 	{
 		DEBUG_ASSERTCRASH( animWin, ("animWin was passed into updateAnimateWindow as a null... bad bad bad!"));
-		return TRUE;
+		return true;
 	}
 
 	// if the window has finished animating into position, return
 	if(animWin->isFinished())
-		return TRUE;
+		return true;
 
 	// if the window hasn't started animating...return that we're not finished
 	if(timeGetTime() < animWin->getStartTime())
-		return FALSE;
+		return false;
 
 	// it's set that the window is passed in as it's current position being it's rest position
 	// so save off the rest position
@@ -622,7 +622,7 @@ Bool ProcessAnimateWindowSlideFromTop::reverseAnimateWindow( wnd::AnimateWindow 
 	if(!win)
 	{
 		DEBUG_ASSERTCRASH( win, ("animWin contains a null for it's GameWindow... Whatup wit dat?"));
-		return TRUE;
+		return true;
 	}
 
 	Coord2D curPos = animWin->getCurPos();
@@ -633,9 +633,9 @@ Bool ProcessAnimateWindowSlideFromTop::reverseAnimateWindow( wnd::AnimateWindow 
 	if(curPos.y < startPos.y)
 	{
 		curPos.y = (Real)startPos.y;
-		animWin->setFinished( TRUE );
+		animWin->setFinished( true );
 		setWindowPosition(win, curPos);
-		return TRUE;
+		return true;
 	}
 	setWindowPosition(win, curPos);
 	animWin->setCurPos(curPos);
@@ -652,7 +652,7 @@ Bool ProcessAnimateWindowSlideFromTop::reverseAnimateWindow( wnd::AnimateWindow 
 	if( vel.y < -m_maxVel.y)
 		vel.y = -m_maxVel.y;
 	animWin->setVel(vel);
-	return FALSE;
+	return false;
 }
 
 //-----------------------------------------------------------------------------
@@ -742,16 +742,16 @@ Bool ProcessAnimateWindowSlideFromBottom::updateAnimateWindow( wnd::AnimateWindo
 	if(!animWin)
 	{
 		DEBUG_ASSERTCRASH( animWin, ("animWin was passed into updateAnimateWindow as a null... bad bad bad!"));
-		return TRUE;
+		return true;
 	}
 
 	// if the window has finished animating into position, return
 	if(animWin->isFinished())
-		return TRUE;
+		return true;
 
 	// if the window hasn't started animating...return that we're not finished
 	if(timeGetTime() < animWin->getStartTime())
-		return FALSE;
+		return false;
 
 	// it's set that the window is passed in as it's current position being it's rest position
 	// so save off the rest position
@@ -759,7 +759,7 @@ Bool ProcessAnimateWindowSlideFromBottom::updateAnimateWindow( wnd::AnimateWindo
 	if(!win)
 	{
 		DEBUG_ASSERTCRASH( win, ("animWin contains a null for it's GameWindow... Whatup wit dat?"));
-		return TRUE;
+		return true;
 	}
 
 	Coord2D curPos = animWin->getCurPos();
@@ -770,9 +770,9 @@ Bool ProcessAnimateWindowSlideFromBottom::updateAnimateWindow( wnd::AnimateWindo
 	if(curPos.y < endPos.y)
 	{
 		curPos.y = (Real)endPos.y;
-		animWin->setFinished( TRUE );
+		animWin->setFinished( true );
 		setWindowPosition(win, curPos);
-		return TRUE;
+		return true;
 	}
 	setWindowPosition(win, curPos);
 	animWin->setCurPos(curPos);
@@ -783,7 +783,7 @@ Bool ProcessAnimateWindowSlideFromBottom::updateAnimateWindow( wnd::AnimateWindo
 	if( vel.y >= -1.0f)
 		vel.y = -1.0f;
 	animWin->setVel(vel);
-	return FALSE;
+	return false;
 }
 
 Bool ProcessAnimateWindowSlideFromBottom::reverseAnimateWindow( wnd::AnimateWindow *animWin, Real deltaFrames )
@@ -792,16 +792,16 @@ Bool ProcessAnimateWindowSlideFromBottom::reverseAnimateWindow( wnd::AnimateWind
 	if(!animWin)
 	{
 		DEBUG_ASSERTCRASH( animWin, ("animWin was passed into updateAnimateWindow as a null... bad bad bad!"));
-		return TRUE;
+		return true;
 	}
 
 	// if the window has finished animating into position, return
 	if(animWin->isFinished())
-		return TRUE;
+		return true;
 
 	// if the window hasn't started animating...return that we're not finished
 	if(timeGetTime() < animWin->getStartTime())
-		return FALSE;
+		return false;
 
 	// it's set that the window is passed in as it's current position being it's rest position
 	// so save off the rest position
@@ -809,7 +809,7 @@ Bool ProcessAnimateWindowSlideFromBottom::reverseAnimateWindow( wnd::AnimateWind
 	if(!win)
 	{
 		DEBUG_ASSERTCRASH( win, ("animWin contains a null for it's GameWindow... Whatup wit dat?"));
-		return TRUE;
+		return true;
 	}
 
 	Coord2D curPos = animWin->getCurPos();
@@ -820,9 +820,9 @@ Bool ProcessAnimateWindowSlideFromBottom::reverseAnimateWindow( wnd::AnimateWind
 	if(curPos.y > startPos.y)
 	{
 		curPos.y = (Real)startPos.y;
-		animWin->setFinished( TRUE );
+		animWin->setFinished( true );
 		setWindowPosition(win, curPos);
-		return TRUE;
+		return true;
 	}
 	setWindowPosition(win, curPos);
 	animWin->setCurPos(curPos);
@@ -839,7 +839,7 @@ Bool ProcessAnimateWindowSlideFromBottom::reverseAnimateWindow( wnd::AnimateWind
 	if( vel.y > -m_maxVel.y)
 		vel.y = -m_maxVel.y;
 	animWin->setVel(vel);
-	return FALSE;
+	return false;
 }
 
 
@@ -946,16 +946,16 @@ Bool ProcessAnimateWindowSlideFromBottomTimed::updateAnimateWindow( wnd::Animate
 	if(!animWin)
 	{
 		DEBUG_ASSERTCRASH( animWin, ("animWin was passed into updateAnimateWindow as a null... bad bad bad!"));
-		return TRUE;
+		return true;
 	}
 
 	// if the window has finished animating into position, return
 	if(animWin->isFinished())
-		return TRUE;
+		return true;
 
 	// if the window hasn't started animating...return that we're not finished
 	if(timeGetTime() < animWin->getStartTime())
-		return FALSE;
+		return false;
 
 	// it's set that the window is passed in as it's current position being it's rest position
 	// so save off the rest position
@@ -963,7 +963,7 @@ Bool ProcessAnimateWindowSlideFromBottomTimed::updateAnimateWindow( wnd::Animate
 	if(!win)
 	{
 		DEBUG_ASSERTCRASH( win, ("animWin contains a null for it's GameWindow... Whatup wit dat?"));
-		return TRUE;
+		return true;
 	}
 
 	ICoord2D startPos = animWin->getStartPos();
@@ -975,16 +975,16 @@ Bool ProcessAnimateWindowSlideFromBottomTimed::updateAnimateWindow( wnd::Animate
 	UnsignedInt endTime = animWin->getEndTime();
 
 	if (now < startTime)
-		return FALSE;
+		return false;
 
 	Real percentDone = 1.0f - (Real)(endTime - now) / (Real)(m_maxDuration);
 	if (now >= endTime)
 	{
 		curPos.y = (Real)endPos.y;
-		animWin->setFinished( TRUE );
+		animWin->setFinished( true );
 		setWindowPosition(win, curPos);
 		DEBUG_LOG(("window finished animating at %d (%d->%d)", now, startTime, endTime));
-		return TRUE;
+		return true;
 	}
 
 	curPos.y = startPos.y + percentDone*(endPos.y - startPos.y);
@@ -993,7 +993,7 @@ Bool ProcessAnimateWindowSlideFromBottomTimed::updateAnimateWindow( wnd::Animate
 
 	setWindowPosition(win, curPos);
 	animWin->setCurPos(curPos);
-	return FALSE;
+	return false;
 }
 
 Bool ProcessAnimateWindowSlideFromBottomTimed::reverseAnimateWindow( wnd::AnimateWindow *animWin, Real deltaFrames )
@@ -1082,16 +1082,16 @@ Bool ProcessAnimateWindowSpiral::updateAnimateWindow( wnd::AnimateWindow *animWi
 	if(!animWin)
 	{
 		DEBUG_ASSERTCRASH( animWin, ("animWin was passed into updateAnimateWindow as a null... bad bad bad!"));
-		return TRUE;
+		return true;
 	}
 
 	// if the window has finished animating into position, return
 	if(animWin->isFinished())
-		return TRUE;
+		return true;
 
 	// if the window hasn't started animating...return that we're not finished
 	if(timeGetTime() < animWin->getStartTime())
-		return FALSE;
+		return false;
 
 	// it's set that the window is passed in as it's current position being it's rest position
 	// so save off the rest position
@@ -1099,7 +1099,7 @@ Bool ProcessAnimateWindowSpiral::updateAnimateWindow( wnd::AnimateWindow *animWi
 	if(!win)
 	{
 		DEBUG_ASSERTCRASH( win, ("animWin contains a null for it's GameWindow... Whatup wit dat?"));
-		return TRUE;
+		return true;
 	}
 
 	Coord2D curPos = animWin->getCurPos();
@@ -1119,14 +1119,14 @@ Bool ProcessAnimateWindowSpiral::updateAnimateWindow( wnd::AnimateWindow *animWi
 	if(vel.y < m_max)
 	{
 		ICoord2D restPos = animWin->getRestPos();
-		animWin->setFinished( TRUE );
+		animWin->setFinished( true );
 		win->winSetPosition(restPos.x, restPos.y);
-		return TRUE;
+		return true;
 	}
 	setWindowPosition(win, curPos);
 	animWin->setCurPos(curPos);
 	animWin->setVel(vel);
-	return FALSE;
+	return false;
 }
 
 //-----------------------------------------------------------------------------
@@ -1136,12 +1136,12 @@ Bool ProcessAnimateWindowSpiral::reverseAnimateWindow( wnd::AnimateWindow *animW
 	if(!animWin)
 	{
 		DEBUG_ASSERTCRASH( animWin, ("animWin was passed into updateAnimateWindow as a null... bad bad bad!"));
-		return TRUE;
+		return true;
 	}
 
 	// if the window has finished animating into position, return
 	if(animWin->isFinished())
-		return TRUE;
+		return true;
 
 
 
@@ -1151,7 +1151,7 @@ Bool ProcessAnimateWindowSpiral::reverseAnimateWindow( wnd::AnimateWindow *animW
 	if(!win)
 	{
 		DEBUG_ASSERTCRASH( win, ("animWin contains a null for it's GameWindow... Whatup wit dat?"));
-		return TRUE;
+		return true;
 	}
 
 	Coord2D curPos = animWin->getCurPos();
@@ -1171,14 +1171,14 @@ Bool ProcessAnimateWindowSpiral::reverseAnimateWindow( wnd::AnimateWindow *animW
 	if(vel.y > m_maxR)
 	{
 		//ICoord2D restPos = animWin->getRestPos();
-		animWin->setFinished( TRUE );
+		animWin->setFinished( true );
 		//win->winSetPosition(restPos.x, restPos.y);
-		return TRUE;
+		return true;
 	}
 	setWindowPosition(win, curPos);
 	animWin->setCurPos(curPos);
 	animWin->setVel(vel);
-	return FALSE;
+	return false;
 }
 
 
@@ -1266,16 +1266,16 @@ Bool ProcessAnimateWindowSlideFromTopFast::updateAnimateWindow( wnd::AnimateWind
 	if(!animWin)
 	{
 		DEBUG_ASSERTCRASH( animWin, ("animWin was passed into updateAnimateWindow as a null... bad bad bad!"));
-		return TRUE;
+		return true;
 	}
 
 	// if the window has finished animating into position, return
 	if(animWin->isFinished())
-		return TRUE;
+		return true;
 
 	// if the window hasn't started animating...return that we're not finished
 	if(timeGetTime() < animWin->getStartTime())
-		return FALSE;
+		return false;
 
 	// it's set that the window is passed in as it's current position being it's rest position
 	// so save off the rest position
@@ -1283,7 +1283,7 @@ Bool ProcessAnimateWindowSlideFromTopFast::updateAnimateWindow( wnd::AnimateWind
 	if(!win)
 	{
 		DEBUG_ASSERTCRASH( win, ("animWin contains a null for it's GameWindow... Whatup wit dat?"));
-		return TRUE;
+		return true;
 	}
 
 	Coord2D curPos = animWin->getCurPos();
@@ -1295,8 +1295,8 @@ Bool ProcessAnimateWindowSlideFromTopFast::updateAnimateWindow( wnd::AnimateWind
 	{
 		curPos.y = (Real)endPos.y;
 		setWindowPosition(win, curPos);
-		animWin->setFinished( TRUE );
-		return TRUE;
+		animWin->setFinished( true );
+		return true;
 	}
 	setWindowPosition(win, curPos);
 	animWin->setCurPos(curPos);
@@ -1307,7 +1307,7 @@ Bool ProcessAnimateWindowSlideFromTopFast::updateAnimateWindow( wnd::AnimateWind
 	if( vel.y < 1.0f)
 		vel.y = 1.0f;
 	animWin->setVel(vel);
-	return FALSE;
+	return false;
 }
 
 Bool ProcessAnimateWindowSlideFromTopFast::reverseAnimateWindow( wnd::AnimateWindow *animWin, Real deltaFrames )
@@ -1316,16 +1316,16 @@ Bool ProcessAnimateWindowSlideFromTopFast::reverseAnimateWindow( wnd::AnimateWin
 	if(!animWin)
 	{
 		DEBUG_ASSERTCRASH( animWin, ("animWin was passed into updateAnimateWindow as a null... bad bad bad!"));
-		return TRUE;
+		return true;
 	}
 
 	// if the window has finished animating into position, return
 	if(animWin->isFinished())
-		return TRUE;
+		return true;
 
 	// if the window hasn't started animating...return that we're not finished
 	if(timeGetTime() < animWin->getStartTime())
-		return FALSE;
+		return false;
 
 	// it's set that the window is passed in as it's current position being it's rest position
 	// so save off the rest position
@@ -1333,7 +1333,7 @@ Bool ProcessAnimateWindowSlideFromTopFast::reverseAnimateWindow( wnd::AnimateWin
 	if(!win)
 	{
 		DEBUG_ASSERTCRASH( win, ("animWin contains a null for it's GameWindow... Whatup wit dat?"));
-		return TRUE;
+		return true;
 	}
 
 	Coord2D curPos = animWin->getCurPos();
@@ -1344,9 +1344,9 @@ Bool ProcessAnimateWindowSlideFromTopFast::reverseAnimateWindow( wnd::AnimateWin
 	if(curPos.y < startPos.y)
 	{
 		curPos.y = (Real)startPos.y;
-		animWin->setFinished( TRUE );
+		animWin->setFinished( true );
 		setWindowPosition(win, curPos);
-		return TRUE;
+		return true;
 	}
 	setWindowPosition(win, curPos);
 	animWin->setCurPos(curPos);
@@ -1363,7 +1363,7 @@ Bool ProcessAnimateWindowSlideFromTopFast::reverseAnimateWindow( wnd::AnimateWin
 	if( vel.y < -m_maxVel.y)
 		vel.y = -m_maxVel.y;
 	animWin->setVel(vel);
-	return FALSE;
+	return false;
 }
 
 
@@ -1399,7 +1399,7 @@ void ProcessAnimateWindowSlideFromRightFast::initReverseAnimateWindow( wnd::Anim
 	vel.x *= -1;
 	vel.y *= -1;
 	animWin->setVel( vel );
-	animWin->setFinished( FALSE );
+	animWin->setFinished( false );
 	GameWindow * win = animWin->getGameWindow();
 	ICoord2D pos, tempPos;
 	win->winGetPosition(&pos.x, &pos.y);
@@ -1435,7 +1435,7 @@ void ProcessAnimateWindowSlideFromRightFast::initAnimateWindow( wnd::AnimateWind
 		DEBUG_ASSERTCRASH( animWin, ("animWin was passed into initAnimateWindow as a null... bad bad bad!"));
 		return;
 	}
-	animWin->setFinished( FALSE );
+	animWin->setFinished( false );
 
 	// it's set that the window is passed in as it's current position being it's rest position
 	// so save off the rest position
@@ -1476,23 +1476,23 @@ Bool ProcessAnimateWindowSlideFromRightFast::updateAnimateWindow( wnd::AnimateWi
 	if(!animWin)
 	{
 		DEBUG_ASSERTCRASH( animWin, ("animWin was passed into updateAnimateWindow as a null... bad bad bad!"));
-		return TRUE;
+		return true;
 	}
 
 	// if the window has finished animating into position, return
 	if(animWin->isFinished())
-		return TRUE;
+		return true;
 
 	// if the window hasn't started animating...return that we're not finished
 	if(timeGetTime() < animWin->getStartTime())
-		return FALSE;
+		return false;
 	// it's set that the window is passed in as it's current position being it's rest position
 	// so save off the rest position
 	GameWindow *win = animWin->getGameWindow();
 	if(!win)
 	{
 		DEBUG_ASSERTCRASH( win, ("animWin contains a null for it's GameWindow... Whatup wit dat?"));
-		return TRUE;
+		return true;
 	}
 
 	Coord2D curPos = animWin->getCurPos();
@@ -1504,9 +1504,9 @@ Bool ProcessAnimateWindowSlideFromRightFast::updateAnimateWindow( wnd::AnimateWi
 	{
 		// TheSuperHackers @bugfix bobtista 05/08/2026 Apply the end position so the window does not stop short of it
 		curPos.x = (Real)endPos.x;
-		animWin->setFinished( TRUE );
+		animWin->setFinished( true );
 		setWindowPosition(win, curPos);
-		return TRUE;
+		return true;
 	}
 	setWindowPosition(win, curPos);
 	animWin->setCurPos(curPos);
@@ -1517,7 +1517,7 @@ Bool ProcessAnimateWindowSlideFromRightFast::updateAnimateWindow( wnd::AnimateWi
 	if( vel.x >= -1.0f)
 		vel.x = -1.0f;
 	animWin->setVel(vel);
-	return FALSE;
+	return false;
 }
 
 Bool ProcessAnimateWindowSlideFromRightFast::reverseAnimateWindow( wnd::AnimateWindow *animWin, Real deltaFrames )
@@ -1526,16 +1526,16 @@ Bool ProcessAnimateWindowSlideFromRightFast::reverseAnimateWindow( wnd::AnimateW
 	if(!animWin)
 	{
 		DEBUG_ASSERTCRASH( animWin, ("animWin was passed into updateAnimateWindow as a null... bad bad bad!"));
-		return TRUE;
+		return true;
 	}
 
 	// if the window has finished animating into position, return
 	if(animWin->isFinished())
-		return TRUE;
+		return true;
 
 	// if the window hasn't started animating...return that we're not finished
 	if(timeGetTime() < animWin->getStartTime())
-		return FALSE;
+		return false;
 
 	// it's set that the window is passed in as it's current position being it's rest position
 	// so save off the rest position
@@ -1543,7 +1543,7 @@ Bool ProcessAnimateWindowSlideFromRightFast::reverseAnimateWindow( wnd::AnimateW
 	if(!win)
 	{
 		DEBUG_ASSERTCRASH( win, ("animWin contains a null for it's GameWindow... Whatup wit dat?"));
-		return TRUE;
+		return true;
 	}
 
 	Coord2D curPos = animWin->getCurPos();
@@ -1554,9 +1554,9 @@ Bool ProcessAnimateWindowSlideFromRightFast::reverseAnimateWindow( wnd::AnimateW
 	if(curPos.x > startPos.x)
 	{
 		curPos.x = (Real)startPos.x;
-		animWin->setFinished( TRUE );
+		animWin->setFinished( true );
 		setWindowPosition(win, curPos);
-		return TRUE;
+		return true;
 	}
 	setWindowPosition(win, curPos);
 	animWin->setCurPos(curPos);
@@ -1573,5 +1573,5 @@ Bool ProcessAnimateWindowSlideFromRightFast::reverseAnimateWindow( wnd::AnimateW
 	if( vel.x > -m_maxVel.x)
 		vel.x = -m_maxVel.x;
 	animWin->setVel(vel);
-	return FALSE;
+	return false;
 }

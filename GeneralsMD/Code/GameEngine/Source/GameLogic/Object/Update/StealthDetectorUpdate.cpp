@@ -125,16 +125,16 @@ public:
 Bool PartitionFilterStealthedOrStealthGarrisoned::allow( Object *objOther)
 {
 	if( ! objOther )
-		return FALSE;
+		return false;
 
 	if( objOther->getStatusBits().test( OBJECT_STATUS_STEALTHED ) )
-		return TRUE;
+		return true;
 
 	ContainModuleInterface *contain = objOther->getContain();
 	if( contain && contain->isGarrisonable() && contain->getStealthUnitsContained() )
-		return TRUE;
+		return true;
 
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -200,7 +200,7 @@ UpdateSleepTime StealthDetectorUpdate::update()
 	{
 		visionRange = data->m_detectionRange;
 	}
-	Bool foundSomeone = FALSE;
+	Bool foundSomeone = false;
 
 	SimpleObjectIterator *iter = ThePartitionManager->iterateObjectsInRange(
 								self, visionRange, FROM_CENTER_2D, filters);
@@ -215,20 +215,20 @@ UpdateSleepTime StealthDetectorUpdate::update()
 		{
 
 			// we have found someone
-			foundSomeone = TRUE;
+			foundSomeone = true;
 
 			//
 			// if this object was not previously detected it is now being revealed and we
 			// want to do some UI feedback
 			//
-			if( them->testStatus( OBJECT_STATUS_DETECTED ) == FALSE )
+			if( them->testStatus( OBJECT_STATUS_DETECTED ) == false )
 			{
 
 				// for the player revealing the stealth unit do some UI feedback
 				if( rts::getObservedOrLocalPlayer() == self->getControllingPlayer() &&
 						self->getRelationship( them ) != ALLIES )
 				{
-					Bool doFeedback = TRUE;
+					Bool doFeedback = true;
 
 					//Kris: Aug 18, 2003 -- This whole system is no longer viable with the inclusion of so many
 					//stealth units. It's possible to get spammed hundreds of times in a row in MD_GLA02 because
@@ -270,7 +270,7 @@ UpdateSleepTime StealthDetectorUpdate::update()
 				if( rts::getObservedOrLocalPlayer() == them->getControllingPlayer() &&
 						self->getRelationship( them ) != ALLIES )
 				{
- 					Bool doFeedback = TRUE;
+ 					Bool doFeedback = true;
 
 					//
 					// do a radar event, for mines we only make events if there weren't other
@@ -345,7 +345,7 @@ UpdateSleepTime StealthDetectorUpdate::update()
 					if ( stealth )
 					{
 						// we have found someone
-						foundSomeone = TRUE;
+						foundSomeone = true;
 						if( self->getControllingPlayer() != rider->getControllingPlayer() && self->getRelationship( rider ) != ALLIES )
 						{
 							stealth->markAsDetected(data->m_updateRate + 2);
@@ -363,7 +363,7 @@ UpdateSleepTime StealthDetectorUpdate::update()
 	//Make sure the detector is visible to the local player before we add effects or sounds.
 	if ( self->getShroudedStatus( localPlayer->getPlayerIndex() ) <= OBJECTSHROUD_PARTIAL_CLEAR )
 	{
-    if ( self->testStatus( OBJECT_STATUS_STEALTHED ) == FALSE || self->getControllingPlayer() == localPlayer )
+    if ( self->testStatus( OBJECT_STATUS_STEALTHED ) == false || self->getControllingPlayer() == localPlayer )
     {
 		  Drawable *myDraw = self->getDrawable();
 		  Coord3D bonePosition = {-1.66f,5.5f,15};

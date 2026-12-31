@@ -91,12 +91,12 @@ static Bool isDozer( Object *obj )
 {
 	// sanity
 	if( obj == nullptr )
-		return FALSE;
+		return false;
 
 	if( obj->isKindOf(KINDOF_DOZER))
-		return TRUE;
+		return true;
 
-	return FALSE;
+	return false;
 
 }
 
@@ -249,7 +249,7 @@ void BuildAssistant::update()
 					sellValue = REAL_TO_UNSIGNEDINT( obj->getTemplate()->calcCostToBuild( player ) *
 																										 TheGlobalData->m_sellPercentage );
 
-				player->getMoney()->deposit( sellValue, TRUE, FALSE );
+				player->getMoney()->deposit( sellValue, true, false );
 				// this money shouldn't be scored since it wasn't really "earned."
 //				player->getScoreKeeper()->addMoneyEarned( sellValue );
 
@@ -345,7 +345,7 @@ Object *BuildAssistant::buildObjectNow( Object *constructorObject, const ThingTe
 	// clear out any objects from the building area that are "auto-clearable" when building
 	clearRemovableForConstruction( what, pos, angle );
 
-	if ( moveObjectsForConstruction( what, pos, angle, owningPlayer ) == FALSE )
+	if ( moveObjectsForConstruction( what, pos, angle, owningPlayer ) == false )
 	{
 		// totally bogus. We tried to move our units out of the way, but they wouldn't.
 		// Chode-boys.
@@ -355,14 +355,14 @@ Object *BuildAssistant::buildObjectNow( Object *constructorObject, const ThingTe
 	}
 
 	// do the build
-	if( isDozer( constructorObject ) && isLineBuildTemplate( what ) == FALSE )
+	if( isDozer( constructorObject ) && isLineBuildTemplate( what ) == false )
 	{
 		AIUpdateInterface *ai = constructorObject->getAIUpdateInterface();
 
 		if( ai )
 		{
 			ai->aiIdle(CMD_FROM_AI); // stop any current behavior.
-			return ai->construct( what, pos, angle, owningPlayer, FALSE );
+			return ai->construct( what, pos, angle, owningPlayer, false );
 		}
 		return nullptr;
 
@@ -400,7 +400,7 @@ Object *BuildAssistant::buildObjectNow( Object *constructorObject, const ThingTe
 			// buildings out of thin air
 			//
 			owningPlayer->onStructureCreated( constructorObject, obj );
-			owningPlayer->onStructureConstructionComplete( constructorObject, obj, FALSE );
+			owningPlayer->onStructureConstructionComplete( constructorObject, obj, false );
 
 		}
 		else
@@ -493,7 +493,7 @@ static void checkSampleBuildLocation( const Coord3D *samplePoint, void *userData
 
 		// check for the restricts building flag
 		if( terrain->getRestrictConstruction() )
-			sampleData->terrainRestricted = TRUE;
+			sampleData->terrainRestricted = true;
 
 	}
 
@@ -502,7 +502,7 @@ static void checkSampleBuildLocation( const Coord3D *samplePoint, void *userData
 
 	PathfindCell* cell = TheAI->pathfinder()->getCell( LAYER_GROUND, cellX, cellY );
 	if (!cell) {
-		sampleData->terrainRestricted = TRUE;
+		sampleData->terrainRestricted = true;
 	}	else {
 		enum PathfindCell::CellType type = cell->getType();
 		if ( (type == PathfindCell::CELL_WATER) || (type == PathfindCell::CELL_CLIFF) ||
@@ -528,7 +528,7 @@ static void checkSampleBuildLocation( const Coord3D *samplePoint, void *userData
 				samplePoint->y < sampleData->mapRegion.lo.y + TheGlobalData->m_MinDistFromEdgeOfMapForBuild ||
 				samplePoint->y > sampleData->mapRegion.hi.y - TheGlobalData->m_MinDistFromEdgeOfMapForBuild)
 		{
-			sampleData->terrainRestricted = TRUE;
+			sampleData->terrainRestricted = true;
 		}
 	}
 
@@ -669,7 +669,7 @@ LegalBuildCode BuildAssistant::isLocationClearOfObjects( const Coord3D *worldPos
 	MemoryPoolObjectHolder hold(iter);
 	for( them = iter->first(); them; them = iter->next() )
 	{
-		Bool feedbackWithFailure = TRUE;
+		Bool feedbackWithFailure = true;
 		Relationship rel = builderObject ? builderObject->getRelationship( them ) : NEUTRAL;
 
 		//Kris: If the object is stealthed and we can't see it, pretend we can build there.
@@ -681,7 +681,7 @@ LegalBuildCode BuildAssistant::isLocationClearOfObjects( const Coord3D *worldPos
 				{
 					if( BitIsSet( options, FAIL_STEALTHED_WITHOUT_FEEDBACK ) )
 					{
-						feedbackWithFailure = FALSE; //We want to fail now but without feedback
+						feedbackWithFailure = false; //We want to fail now but without feedback
 					}
 					else
 					{
@@ -694,7 +694,7 @@ LegalBuildCode BuildAssistant::isLocationClearOfObjects( const Coord3D *worldPos
 		}
 
 		// ignore any kind of class of objects that we will "remove" for building
-		if( isRemovableForConstruction( them ) == TRUE )
+		if( isRemovableForConstruction( them ) == true )
 			continue;
 
 		// ignore land mines, cluster mines and demo traps, since you can build on them
@@ -734,7 +734,7 @@ LegalBuildCode BuildAssistant::isLocationClearOfObjects( const Coord3D *worldPos
 		{
 			if( feedbackWithFailure )
 			{
-				TheTerrainVisual->addFactionBib( them, TRUE );
+				TheTerrainVisual->addFactionBib( them, true );
 				return LBC_OBJECTS_IN_THE_WAY;
 			}
 			return LBC_GENERIC_FAILURE;
@@ -746,7 +746,7 @@ LegalBuildCode BuildAssistant::isLocationClearOfObjects( const Coord3D *worldPos
 			//Kris: If object is disabled, it can't move out of the way, thus you can't build there.
 			if( feedbackWithFailure )
 			{
-				TheTerrainVisual->addFactionBib( them, TRUE );
+				TheTerrainVisual->addFactionBib( them, true );
 				return LBC_OBJECTS_IN_THE_WAY;
 			}
 			return LBC_GENERIC_FAILURE;
@@ -761,7 +761,7 @@ LegalBuildCode BuildAssistant::isLocationClearOfObjects( const Coord3D *worldPos
 		{
 			if( feedbackWithFailure )
 			{
-				TheTerrainVisual->addFactionBib( them, TRUE );
+				TheTerrainVisual->addFactionBib( them, true );
 				return LBC_OBJECTS_IN_THE_WAY;
 			}
 			return LBC_GENERIC_FAILURE;
@@ -839,7 +839,7 @@ LegalBuildCode BuildAssistant::isLocationClearOfObjects( const Coord3D *worldPos
 #endif
 
 		// ignore any kind of class of objects that we will "remove" for building
-		if( isRemovableForConstruction( them ) == TRUE )
+		if( isRemovableForConstruction( them ) == true )
 			continue;
 
 		Real themFactoryExitWidth = them->getTemplate()->getFactoryExitWidth();
@@ -1043,7 +1043,7 @@ LegalBuildCode BuildAssistant::isLocationLegalToBuild( const Coord3D *worldPos,
 		if( ai == nullptr )
 			return LBC_NO_CLEAR_PATH;
 
-		if( ai->isQuickPathAvailable( worldPos ) == FALSE )
+		if( ai->isQuickPathAvailable( worldPos ) == false )
 				return LBC_NO_CLEAR_PATH;
 
 	}
@@ -1073,14 +1073,14 @@ LegalBuildCode BuildAssistant::isLocationLegalToBuild( const Coord3D *worldPos,
 		//
 		SampleBuildData sampleData;
 		TheTerrainLogic->getExtent( &sampleData.mapRegion );
-		sampleData.terrainRestricted = FALSE;
+		sampleData.terrainRestricted = false;
 		sampleData.hiZ = terrainExtent.lo.z;  // note we set hi point to lowest point
 		sampleData.loZ = terrainExtent.hi.z;  // note we set lo point to highest point
 
 		// quick check at triple res.
 		iterateFootprint( build, angle, worldPos, 3*sampleResolution,
 		                  checkSampleBuildLocation, &sampleData );
-		if( sampleData.terrainRestricted == TRUE )
+		if( sampleData.terrainRestricted == true )
 			return LBC_RESTRICTED_TERRAIN;
 		// check if the height across the whole footprint area is too varied (not flat enough)
 		if( sampleData.hiZ - sampleData.loZ > TheGlobalData->m_allowedHeightVariationForBuilding )
@@ -1089,7 +1089,7 @@ LegalBuildCode BuildAssistant::isLocationLegalToBuild( const Coord3D *worldPos,
 		// careful check at full res.
 		iterateFootprint( build, angle, worldPos, sampleResolution,
 		                  checkSampleBuildLocation, &sampleData );
-		if( sampleData.terrainRestricted == TRUE )
+		if( sampleData.terrainRestricted == true )
 			return LBC_RESTRICTED_TERRAIN;
 		// check if the height across the whole footprint area is too varied (not flat enough)
 		if( sampleData.hiZ - sampleData.loZ > TheGlobalData->m_allowedHeightVariationForBuilding )
@@ -1122,7 +1122,7 @@ void BuildAssistant::addBibs(const Coord3D *worldPos,
 	{
 
 		// ignore any kind of class of objects that we will "remove" for building
-		if( isRemovableForConstruction( them ) == TRUE )
+		if( isRemovableForConstruction( them ) == true )
 			continue;
 
 		if( them->isKindOf( KINDOF_IMMOBILE ) )	{
@@ -1260,12 +1260,12 @@ Bool BuildAssistant::isLineBuildTemplate( const ThingTemplate *tTemplate )
 {
 	// sanity
 	if( tTemplate == nullptr )
-		return FALSE;
+		return false;
 
 	if( tTemplate->isKindOf(KINDOF_LINEBUILD))
-		return TRUE;
+		return true;
 
-	return FALSE;  // not a line build object
+	return false;  // not a line build object
 
 }
 
@@ -1280,7 +1280,7 @@ Bool BuildAssistant::isPossibleToMakeUnit( Object *builder, const ThingTemplate 
 
 	// sanity
 	if( builder == nullptr || whatToBuild == nullptr )
-		return FALSE;
+		return false;
 
 	// get the command set for the producer object
 	const CommandSet *commandSet = TheControlBar->findCommandSet( builder->getCommandSetString() );
@@ -1293,7 +1293,7 @@ Bool BuildAssistant::isPossibleToMakeUnit( Object *builder, const ThingTemplate 
 													whatToBuild->getName().str(),
 													builder->getTemplate()->getName().str(),
 													builder->getTemplate()->getName().str()) );
-		return FALSE;
+		return false;
 
 	}
 
@@ -1317,15 +1317,15 @@ Bool BuildAssistant::isPossibleToMakeUnit( Object *builder, const ThingTemplate 
 
 	}
 	if( foundCommand == nullptr )
-		return FALSE;
+		return false;
 
 	// make sure that the player can actually make this unit by checking prereqs and such
 	Player *player = builder->getControllingPlayer();
-	if( player->canBuild( foundCommand->getThingTemplate() ) == FALSE )
-		return FALSE;
+	if( player->canBuild( foundCommand->getThingTemplate() ) == false )
+		return false;
 
 	// all is well
-	return TRUE;
+	return true;
 
 }
 
@@ -1410,7 +1410,7 @@ CanMakeType BuildAssistant::canMakeUnit( Object *builder, const ThingTemplate *w
 	if (whatToBuild->getMaxSimultaneousOfType() != 0)
 	{
 		const Bool ignoreDead = true;
-		const Bool ignoreUnderConstruction = FALSE;// Most people don't want to count under construction, but I totally do
+		const Bool ignoreUnderConstruction = false;// Most people don't want to count under construction, but I totally do
 		Int existingCount;
 		player->countObjectsByThingTemplate(1, &whatToBuild, ignoreDead, &existingCount, ignoreUnderConstruction);
 		if (existingCount >= whatToBuild->getMaxSimultaneousOfType())
@@ -1441,28 +1441,28 @@ Bool BuildAssistant::isRemovableForConstruction( Object *obj )
 
 	// sanity
 	if( obj == nullptr )
-		return FALSE;
+		return false;
 
 	if (obj->isKindOf(KINDOF_INERT))
 	{
 		DEBUG_CRASH(("should not have gotten here."));
-		return FALSE;
+		return false;
 	}
 
 	// all shrubbery can be removed
 	if( obj->isKindOf( KINDOF_SHRUBBERY ) )
-		return TRUE;
+		return true;
 
 	// anything with a kindof marked as cleared by build can be removed
 	if( obj->isKindOf( KINDOF_CLEARED_BY_BUILD ) )
-		return TRUE;
+		return true;
 
 	// Rubble, scrap & dead units can be cleared.
 	if( obj->isEffectivelyDead() )
-		return TRUE;
+		return true;
 
 	// not removable
-	return FALSE;
+	return false;
 
 }
 
@@ -1484,7 +1484,7 @@ void BuildAssistant::clearRemovableForConstruction( const ThingTemplate *whatToB
 
 		// UI feedback objects (always selectable) never get destroyed by construction, but also should never
 		// trip any of the other side effects of placing them in isRemovableForConstruction()
-		if( isRemovableForConstruction( them ) == TRUE && !them->isKindOf( KINDOF_ALWAYS_SELECTABLE ) )
+		if( isRemovableForConstruction( them ) == true && !them->isKindOf( KINDOF_ALWAYS_SELECTABLE ) )
 			TheGameLogic->destroyObject( them );
 
 	}
@@ -1588,7 +1588,7 @@ void BuildAssistant::sellObject( Object *obj )
 		return;
 
 	// we can only sell structures ... sanity check this
-	if( obj->isKindOf( KINDOF_STRUCTURE ) == FALSE )
+	if( obj->isKindOf( KINDOF_STRUCTURE ) == false )
 		return;
 
 	// if object already has an entry in the sell list, we shouldn't try to sell it again
@@ -1634,7 +1634,7 @@ void BuildAssistant::sellObject( Object *obj )
 	// If the object is set unselectable too soon, it fails to be removed from the selection group
 
 	// for everybody, unselect them at this time.  You can't just deselect a drawable.  Selection is a logic property.
-	TheGameLogic->deselectObject(obj, PLAYERMASK_ALL, TRUE);
+	TheGameLogic->deselectObject(obj, PLAYERMASK_ALL, true);
 
 #if !RETAIL_COMPATIBLE_AIGROUP
 	//

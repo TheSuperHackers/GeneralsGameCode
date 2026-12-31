@@ -178,7 +178,7 @@ Bool ScreenDefaultFilter::preRender(Bool &skipRender, CustomScenePassModes &scen
 	// When MSAA is forced by Nvidia driver profile depth buffer is multisampled internally.
 	// Rendering to non-MSAA texture with this depth buffer corrupts depth testing producing black screen
 	// The smudge system has its own Copy path that works without Render To Texture.
-	return FALSE;
+	return false;
 }
 
 Bool ScreenDefaultFilter::postRender(FilterModes mode, Coord2D &scrollDelta,Bool &doExtraRender)
@@ -678,7 +678,7 @@ Int ScreenCrossFadeFilter::m_curFadeFrame;
 Real ScreenCrossFadeFilter::m_curFadeValue;
 Int ScreenCrossFadeFilter::m_fadeDirection;
 TextureClass *ScreenCrossFadeFilter::m_fadePatternTexture=nullptr;
-Bool ScreenCrossFadeFilter::m_skipRender = FALSE;
+Bool ScreenCrossFadeFilter::m_skipRender = false;
 
 ScreenCrossFadeFilter screenCrossFadeFilter;
 
@@ -780,7 +780,7 @@ Bool ScreenCrossFadeFilter::postRender(FilterModes mode, Coord2D &scrollDelta,Bo
 		//don't render anything to frame buffer because we still need to draw the new scene
 		//that we're fading into.  Okay to render on the next call.
 		m_skipRender = false;
-		doExtraRender = TRUE;
+		doExtraRender = true;
 		tex =	W3DShaderManager::endRenderToTexture();
 		return true;
 	}
@@ -1147,7 +1147,7 @@ Bool ScreenMotionBlurFilter::setup(FilterModes mode)
 		case FM_VIEW_MB_OUT_SATURATE:
 		case FM_VIEW_MB_OUT_ALPHA:
 			m_maxCount = MAX_COUNT;
-			m_decrement = TRUE;
+			m_decrement = true;
 			break;
 	}
 	return true;
@@ -2661,7 +2661,7 @@ Bool W3DShaderManager::filterPreRender(FilterTypes filter, Bool &skipRender, Cus
 			m_currentFilter = filter;
 		return result;
 	}
-	return FALSE;
+	return false;
 }
 
 // W3DShaderManager::filterPostRender =======================================================
@@ -2674,7 +2674,7 @@ Bool W3DShaderManager::filterPostRender(FilterTypes filter, FilterModes mode, Co
 		return W3DFilters[filter]->postRender(mode, scrollDelta,doExtraRender);
 
 	m_currentFilter = FT_NULL_FILTER;
-	return FALSE;
+	return false;
 }
 
 // W3DShaderManager::filterPostRender =======================================================
@@ -2686,7 +2686,7 @@ Bool W3DShaderManager::filterSetup(FilterTypes filter, FilterModes mode)
 {
 	if (W3DFilters[filter])
 		return W3DFilters[filter]->setup(mode);
-	return FALSE;
+	return false;
 }
 
 /*Draws 2 triangles covering the viewport given the current render states*/
@@ -3030,7 +3030,7 @@ Bool W3DShaderManager::testMinimumRequirements(ChipsetType *videoChipType, CpuTy
 		*memBenchIndex = 10.0f;
 	}
 
-	return TRUE;
+	return true;
 }
 
 /**Try to guess how well the video card will handle the game assuming very fast CPU*/

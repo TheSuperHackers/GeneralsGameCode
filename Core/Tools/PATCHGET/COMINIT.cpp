@@ -31,7 +31,7 @@ namespace patchget
 ComInit::ComInit()
 {
   HRESULT hRes = CoInitialize(nullptr);
-  if (SUCCEEDED(hRes)==FALSE)
+  if (SUCCEEDED(hRes)==false)
   {
     MessageBox(nullptr,"Can't initialize COM?!?!","Error:",MB_OK);
     exit(0);

@@ -114,10 +114,10 @@ public:
 	virtual Bool initiateIntentToDoSpecialPower(const SpecialPowerTemplate *specialPowerTemplate, const Object *targetObj, const Coord3D *targetPos, const Waypoint *way, UnsignedInt commandOptions ) override;
 	virtual Bool isSpecialAbility() const override { return false; }
 	virtual Bool isSpecialPower() const override { return true; }
-	virtual Bool isActive() const override {return FALSE;}
+	virtual Bool isActive() const override {return false;}
 	virtual SpecialPowerUpdateInterface* getSpecialPowerUpdateInterface() override { return this; }
 	virtual CommandOption getCommandOption() const override { return (CommandOption)0; }
-  virtual Bool isPowerCurrentlyInUse( const CommandButton *command = nullptr ) const override { return FALSE; };
+  virtual Bool isPowerCurrentlyInUse( const CommandButton *command = nullptr ) const override { return false; };
 	virtual ScienceType getExtraRequiredScience() const override { return getSpectreGunshipDeploymentUpdateModuleData()->m_extraRequiredScience; } //Does this object have more than one special power module with the same spTemplate?
 
 	virtual void onObjectCreated() override;
@@ -127,8 +127,8 @@ public:
 
 
 
-  virtual Bool doesSpecialPowerHaveOverridableDestinationActive() const override { return FALSE; };
-	virtual Bool doesSpecialPowerHaveOverridableDestination() const override { return FALSE; }	//Does it have it, even if it's not active?
+  virtual Bool doesSpecialPowerHaveOverridableDestinationActive() const override { return false; };
+	virtual Bool doesSpecialPowerHaveOverridableDestination() const override { return false; }	//Does it have it, even if it's not active?
   virtual void setSpecialPowerOverridableDestination( const Coord3D *loc ) override {};
 
 	// Disabled conditions to process (termination conditions!)

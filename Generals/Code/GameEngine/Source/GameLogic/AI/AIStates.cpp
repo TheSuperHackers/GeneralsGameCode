@@ -324,7 +324,7 @@ AttackStateMachine::AttackStateMachine( Object *obj, AIAttackState* att, AsciiSt
 								attackingObject ? objectConditions : positionConditions );
 
 
-	if (obj->isKindOf(KINDOF_IMMOBILE) == FALSE)
+	if (obj->isKindOf(KINDOF_IMMOBILE) == false)
 	{
 		if (obj->isKindOf(KINDOF_PORTABLE_STRUCTURE) && obj->isKindOf(KINDOF_CAN_ATTACK))
 		{
@@ -590,7 +590,7 @@ StateReturnType AIRappelState::update()
 			}
 			else
 			{
-				if (bldg->getContain() && bldg->getContain()->isValidContainerFor(obj, TRUE ))
+				if (bldg->getContain() && bldg->getContain()->isValidContainerFor(obj, true ))
 				{
 					bldg->getContain()->addToContain(obj);
 				}
@@ -1252,16 +1252,16 @@ static Bool cannotPossiblyAttackObject( State *thisState, void* userData )
 	{
 		if( !obj->isAbleToAttack() )
 		{
-			return TRUE;
+			return true;
 		}
 		CanAttackResult result = obj->getAbleToAttackSpecificObject( attackType, victim, obj->getAI()->getLastCommandSource() );
 		if( result != ATTACKRESULT_POSSIBLE && result != ATTACKRESULT_POSSIBLE_AFTER_MOVING )
 		{
-			return TRUE;
+			return true;
 		}
 	}
 
-	return FALSE;
+	return false;
 }
 
 
@@ -1276,7 +1276,7 @@ AIIdleState::AIIdleState( StateMachine *machine, AIIdleState::AIIdleTargetingTyp
 	State( machine,"AIIdleState"),
 	m_shouldLookForTargets(shouldLookForTargets == AIIdleState::LOOK_FOR_TARGETS)
 {
-		m_inited = FALSE;
+		m_inited = false;
 		m_initialSleepOffset = -1;
 }
 
@@ -3410,7 +3410,7 @@ StateReturnType AIMoveAndEvacuateState::update()
 		}
 
 		AIUpdateInterface *ai = obj->getAI();
-		ai->aiEvacuate(FALSE, CMD_FROM_AI);
+		ai->aiEvacuate(false, CMD_FROM_AI);
 		obj->getTeam()->setActive();
 	}
 
@@ -4825,7 +4825,7 @@ StateReturnType AIAttackAimAtTargetState::onEnter()
 // Ick.  This was originally a safety to a single line that required victim, and was never meant
 // as an early return to all cases.  We now want to use preattack frames on ground position targets
 
-	Bool inFiringRange = FALSE;
+	Bool inFiringRange = false;
 
 	//If the object is garrisoning a building, then we want to force the object
 	//to move to the best fire point, check if it's in firing range, and if not
@@ -6783,7 +6783,7 @@ StateReturnType AIHuntState::update()
 		{
 			m_huntMachine->setState( AI_ATTACK_OBJECT );
 		}
-		if (owner->getControllingPlayer() && owner->getControllingPlayer()->getUnitsShouldHunt()==FALSE) {
+		if (owner->getControllingPlayer() && owner->getControllingPlayer()->getUnitsShouldHunt()==false) {
 			// If we are not doing an all hunt, then exit hunt state - no more victims.
 			if (m_huntMachine->getCurrentStateID() == AI_IDLE && victim==nullptr) {
 				return STATE_SUCCESS; // we killed everything :) jba.

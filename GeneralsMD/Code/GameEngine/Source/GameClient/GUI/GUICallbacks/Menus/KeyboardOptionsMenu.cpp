@@ -444,7 +444,7 @@ void KeyboardOptionsMenuInit( WindowLayout *layout, void *userData )
 	shift = TheGameText->fetch( "KEYBOARD:Shift+" );
 
 	// show menu
-	layout->hide( FALSE );
+	layout->hide( false );
 
 	// set keyboard focus to main parent
 	TheWindowManager->winSetFocus( parentKeyboardOptionsMenu );
@@ -456,7 +456,7 @@ void KeyboardOptionsMenuInit( WindowLayout *layout, void *userData )
 void KeyboardOptionsMenuShutdown( WindowLayout *layout, void *userData )
 {
 		// hide menu
-	layout->hide( TRUE );
+	layout->hide( true );
 
 	// our shutdown is complete
 	TheShell->shutdownComplete( layout );
@@ -553,7 +553,7 @@ WindowMsgHandledType KeyboardOptionsMenuSystem( GameWindow *window, UnsignedInt 
 
 			// if we're givin the opportunity to take the keyboard focus we must say we want it
 			if( mData1 == TRUE )
-				*(Bool *)mData2 = TRUE;
+				*(Bool *)mData2 = true;
 
 			return MSG_HANDLED;
 

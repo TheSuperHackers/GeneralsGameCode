@@ -109,8 +109,8 @@ BattleBusSlowDeathBehavior::BattleBusSlowDeathBehavior( Thing *thing, const Modu
 										: SlowDeathBehavior( thing, moduleData )
 {
 
-	m_isRealDeath = FALSE;
-	m_isInFirstDeath = FALSE;
+	m_isRealDeath = false;
+	m_isInFirstDeath = false;
 	m_groundCheckFrame = 0;
 	m_penaltyDeathFrame = 0;
 }
@@ -126,8 +126,8 @@ BattleBusSlowDeathBehavior::~BattleBusSlowDeathBehavior()
 // ------------------------------------------------------------------------------------------------
 void BattleBusSlowDeathBehavior::onDie( const DamageInfo *damageInfo )
 {
-	m_isRealDeath = TRUE;// Set beforehand because onDie could result in picking us to beginSlowDeath
-	m_isInFirstDeath = FALSE; // and clear this incase we died while in the alternate death
+	m_isRealDeath = true;// Set beforehand because onDie could result in picking us to beginSlowDeath
+	m_isInFirstDeath = false; // and clear this incase we died while in the alternate death
 
 	SlowDeathBehavior::onDie(damageInfo);
 }
@@ -141,7 +141,7 @@ void BattleBusSlowDeathBehavior::beginSlowDeath( const DamageInfo *damageInfo )
 	if( !m_isRealDeath )
 	{
 		// We can intercept and do our extra slow death if this is not from a real onDie
-		m_isInFirstDeath = TRUE;
+		m_isInFirstDeath = true;
 		m_groundCheckFrame = TheGameLogic->getFrame() + GROUND_CHECK_DELAY;
 
 		// First do the special effects
@@ -196,7 +196,7 @@ UpdateSleepTime BattleBusSlowDeathBehavior::update()
 		if( (m_groundCheckFrame< TheGameLogic->getFrame() )  &&  !me->isAboveTerrain() )
 		{
 			// We're done since we hit the ground
-			m_isInFirstDeath = FALSE;
+			m_isInFirstDeath = false;
 
 			// Do the special FX
 			FXList::doFXObj(data->m_fxHitGround, me );

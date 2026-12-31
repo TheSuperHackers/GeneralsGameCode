@@ -92,11 +92,11 @@ Bool TerrainVisual::load( AsciiString filename )
 
 	// save the filename
 	if (filename.isEmpty())
-		return FALSE;
+		return false;
 
 	m_filenameString = filename;
 
-	return TRUE;  // success
+	return true;  // success
 
 }
 

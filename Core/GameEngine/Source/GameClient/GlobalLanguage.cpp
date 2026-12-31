@@ -129,7 +129,7 @@ GlobalLanguage::GlobalLanguage()
 	m_unicodeFontFileName.clear();
 	m_unicodeFontName.clear();
 	m_militaryCaptionSpeed = 0;
-	m_useHardWrap = FALSE;
+	m_useHardWrap = false;
 	m_resolutionFontSizeAdjustment = 0.7f;
 	m_resolutionFontSizeMethod = ResolutionFontSizeMethod_Default;
 	m_militaryCaptionDelayMS = 750;
@@ -303,7 +303,7 @@ FontDesc::FontDesc()
 {
 	name = "Arial Unicode MS";
 	size = 12;
-	bold = FALSE;
+	bold = false;
 }
 //-----------------------------------------------------------------------------
 // PRIVATE FUNCTIONS //////////////////////////////////////////////////////////

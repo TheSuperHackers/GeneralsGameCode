@@ -312,7 +312,7 @@ PerfGather::PerfGather(const char *identifier) :
 	m_next(0),
 	m_prev(0)
 {
-	m_ignore = FALSE;
+	m_ignore = false;
 	DEBUG_ASSERTCRASH(strchr(m_identifier, ',') == nullptr, ("PerfGather names must not contain commas"));
 	addToList();
 }

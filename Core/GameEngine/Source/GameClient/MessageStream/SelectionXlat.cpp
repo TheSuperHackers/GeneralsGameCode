@@ -81,10 +81,10 @@ static Bool areAllSelected( const DrawableList& listToCheck )
 			continue;
 
 		if (!(*it)->isSelected())
-			return FALSE;
+			return false;
 	}
 
-	return TRUE;
+	return true;
 }
 
 //-----------------------------------------------------------------------------
@@ -119,14 +119,14 @@ Bool CanSelectDrawable( const Drawable *draw, Bool dragSelecting )
 
 	if(!draw || !draw->getObject())
 	{
-		return FALSE;  // can't select
+		return false;  // can't select
 	}
 	const Object *obj = draw->getObject();
 
 	if( obj->isEffectivelyDead() && !obj->isKindOf(KINDOF_ALWAYS_SELECTABLE))
 	{
 		//Don't select dead/dying units.
-		return FALSE;
+		return false;
 	}
 
 	//Added this to support attacking cargo planes without being able to select them.
@@ -135,13 +135,13 @@ Bool CanSelectDrawable( const Drawable *draw, Bool dragSelecting )
 	//says we should simply have the KINDOF_SELECTABLE check only... but best to be safe.
 	if( !obj->isKindOf( KINDOF_SELECTABLE ) && obj->isKindOf( KINDOF_FORCEATTACKABLE ) )
 	{
-		return FALSE;
+		return false;
 	}
 
 	// hidden objects cannot be selected
 	if( draw->isDrawableEffectivelyHidden() )
 	{
-		return FALSE;  // can't select
+		return false;  // can't select
 	}
 
 	// ignore objects obscured by the GUI
@@ -159,7 +159,7 @@ Bool CanSelectDrawable( const Drawable *draw, Bool dragSelecting )
 		// check to see if it or any of its parents are opaque.  If so, we can't select anything.
 		if (!BitIsSet( window->winGetStatus(), WIN_STATUS_SEE_THRU ))
 		{
-			return FALSE;
+			return false;
 		}
 
 		window = window->winGetParent();
@@ -178,13 +178,13 @@ Bool CanSelectDrawable( const Drawable *draw, Bool dragSelecting )
 	//
 	if( dragSelecting && draw->isKindOf( KINDOF_STRUCTURE ) )
 	{
-		return FALSE;
+		return false;
 	}
 
 	// You cannot select something that has a logic override of unselectability or masked
 	if( obj->getStatusBits().testForAny( MAKE_OBJECT_STATUS_MASK2( OBJECT_STATUS_UNSELECTABLE, OBJECT_STATUS_MASKED ) ) )
 	{
-		return FALSE;
+		return false;
 	}
 
 	if (!obj->isSelectable())
@@ -195,11 +195,11 @@ Bool CanSelectDrawable( const Drawable *draw, Bool dragSelecting )
 	//In fact the only way you can drag select is if the unit is on your team.
 	if( dragSelecting && !obj->isLocallyControlled() )
 	{
-		return FALSE;
+		return false;
 	}
 
 	//Now we can select anything that is selectable.
-	return TRUE;
+	return true;
 
 }
 
@@ -227,7 +227,7 @@ static Bool selectSingleDrawableWithoutSound( Drawable *draw )
 		TheInGameUI->selectDrawable(draw);
 
 		GameMessage *msg = TheMessageStream->appendMessage(GameMessage::MSG_CREATE_SELECTED_GROUP_NO_SOUND);
-		msg->appendBooleanArgument(TRUE);
+		msg->appendBooleanArgument(true);
 		msg->appendObjectIDArgument(obj->getID());
 	}
 
@@ -243,21 +243,21 @@ SelectionTranslator *TheSelectionTranslator = nullptr;
 //-----------------------------------------------------------------------------
 SelectionTranslator::SelectionTranslator()
 {
-	m_leftMouseButtonIsDown = FALSE;
-	m_dragSelecting = FALSE;
+	m_leftMouseButtonIsDown = false;
+	m_dragSelecting = false;
 	m_lastGroupSelTime = 0;
 	m_lastGroupSelGroup = -1;
 	m_leftMouseDownAnchor.zero();
 	m_rightMouseDownAnchor.zero();
 	m_rightMouseDownTimeMs = 0;
 	m_rightMouseDownCameraPos.zero();
-	m_displayedMaxWarning = FALSE;
+	m_displayedMaxWarning = false;
 	m_selectCountMap.clear();
 
 	TheSelectionTranslator = this;
 
 #if defined(RTS_DEBUG) || defined(_ALLOW_DEBUG_CHEATS_IN_RELEASE)
-  m_HandOfGodSelectionMode = FALSE;
+  m_HandOfGodSelectionMode = false;
 #endif
 }
 
@@ -280,7 +280,7 @@ Bool SelectionTranslator::selectFriends( Drawable *draw, GameMessage *createTeam
 		{
 			if (!m_displayedMaxWarning)
 			{
-				m_displayedMaxWarning = TRUE;
+				m_displayedMaxWarning = true;
 				UnicodeString msg;
 				msg.format(TheGameText->fetch("GUI:MaxSelectionSize").str(), TheInGameUI->getMaxSelectCount());
 				TheInGameUI->message(msg);
@@ -318,7 +318,7 @@ Bool SelectionTranslator::killThemKillThemAll( Drawable *draw, GameMessage *kill
 			{
 				if (!m_displayedMaxWarning)
 				{
-					m_displayedMaxWarning = TRUE;
+					m_displayedMaxWarning = true;
 					UnicodeString msg;
 					msg.format(TheGameText->fetch("GUI:MaxSelectionSize").str(), TheInGameUI->getMaxSelectCount());
 					TheInGameUI->message(msg);
@@ -356,10 +356,10 @@ GameMessageDisposition SelectionTranslator::translateGameMessage(const GameMessa
 		if( m_dragSelecting )
 		{
 			//Turn off drag select
-			m_dragSelecting = FALSE;
-			TheInGameUI->setSelecting( FALSE );
+			m_dragSelecting = false;
+			TheInGameUI->setSelecting( false );
 			TheInGameUI->endAreaSelectHint(nullptr);
-			TheTacticalView->setMouseLock( FALSE );
+			TheTacticalView->setMouseLock( false );
 		}
 		return KEEP_MESSAGE;
 	}
@@ -548,8 +548,8 @@ GameMessageDisposition SelectionTranslator::onRawMousePosition(MAYBE_UNUSED cons
 			if (m_dragSelecting == false)
 			{
 				m_dragSelecting = true;
-				TheTacticalView->setMouseLock( TRUE );
-				TheInGameUI->setSelecting( TRUE );
+				TheTacticalView->setMouseLock( true );
+				TheInGameUI->setSelecting( true );
 			}
 		}
 
@@ -613,10 +613,10 @@ GameMessageDisposition SelectionTranslator::onMouseLeftDoubleClick(MAYBE_UNUSED 
 	if (!singlePoint)
 		return KEEP_MESSAGE;
 
-	Bool selectAcrossMap = (BitIsSet(modifiers, KEY_STATE_ALT) ? TRUE : FALSE);
+	Bool selectAcrossMap = (BitIsSet(modifiers, KEY_STATE_ALT) ? true : false);
 
 	// only allow things that are selectable. Also, we aren't allowed to
-	Drawable *picked = TheTacticalView->pickDrawable( &region.lo, FALSE, PICK_TYPE_SELECTABLE);
+	Drawable *picked = TheTacticalView->pickDrawable( &region.lo, false, PICK_TYPE_SELECTABLE);
 
 	// If there wasn't anyone to pick, then we want to propagate this double click.
 	if (picked == nullptr)
@@ -656,7 +656,7 @@ GameMessageDisposition SelectionTranslator::onMouseLeftDoubleClick(MAYBE_UNUSED 
 
 	if (TheInGameUI->isInPreferSelectionMode() && !listOfSelectedDrawables.empty()) {
 		GameMessage *selectMore = TheMessageStream->appendMessage( GameMessage::MSG_CREATE_SELECTED_GROUP_NO_SOUND );
-		selectMore->appendBooleanArgument(FALSE);
+		selectMore->appendBooleanArgument(false);
 		for (DrawableListIt it = listOfSelectedDrawables.begin(); it != listOfSelectedDrawables.end(); ++it) {
 			Drawable *draw = *it;
 			if (draw && draw->isMassSelectable()) {
@@ -693,7 +693,7 @@ GameMessageDisposition SelectionTranslator::onMouseoverDrawableHint(MAYBE_UNUSED
 	TheInGameUI->createMouseoverHint(msg); // this sets the cursor
 	const CommandButton *command = TheInGameUI->getGUICommand();
 
-	Bool ignoreCommand = FALSE;
+	Bool ignoreCommand = false;
 	if( command )
 	{
 		if( command->getCommandType() == GUI_COMMAND_ATTACK_MOVE ||
@@ -703,12 +703,12 @@ GameMessageDisposition SelectionTranslator::onMouseoverDrawableHint(MAYBE_UNUSED
 		{
 			//These GUI commands can take care of themselves -- don't let
 			//the selection translator meddle.
-			ignoreCommand = TRUE;
+			ignoreCommand = true;
 		}
 	}
 	if( !ignoreCommand && !draw->getTemplate()->isKindOf( KINDOF_SHRUBBERY ) )
 	{
-		if( CanSelectDrawable( draw, FALSE ) )
+		if( CanSelectDrawable( draw, false ) )
 		{
 			TheMouse->setCursor(Mouse::SELECTING);
 		}
@@ -771,19 +771,19 @@ GameMessageDisposition SelectionTranslator::onMouseLeftClick(MAYBE_UNUSED const 
 			si.currentCountMineBuildings > 0)
 	{
 		// force a new group creation
-		addToGroup = FALSE;
+		addToGroup = false;
 	}
 
 	// If there are any of my units, then select those.
 	if (si.newCountMine > 0)
 	{
-		si.selectMine = TRUE;
+		si.selectMine = true;
 
 		// EXACTLY ONE CLICKED OR DRAGGED BUILDING
 		if ( si.newCountMineBuildings == 1 && si.newCountMine == 1 )
 		{
-			addToGroup = FALSE;
-			si.selectMineBuildings = TRUE;
+			addToGroup = false;
+			si.selectMineBuildings = true;
 		}
 		else if ( si.newCountMineBuildings > 0 )////////////// SO SORRY, I KNOW THIS IS MICKEY MOUSE ///////////////////
 		{
@@ -794,7 +794,7 @@ GameMessageDisposition SelectionTranslator::onMouseLeftClick(MAYBE_UNUSED const 
 			// but does not let you select them. The selection is propagated to the container
 			// in new code in SelectionInfo.cpp, in the static addDrawableToList();
 			// -Mark Lorenzen, 6/12/03
-			Bool onlyTheOneBuildingIsSelectableAnyway = TRUE;
+			Bool onlyTheOneBuildingIsSelectableAnyway = true;
 			DrawableID buildingID = INVALID_DRAWABLE_ID;
 			for (DrawableListIt it = drawablesThatWillSelect.begin(); it != drawablesThatWillSelect.end(); ++it)
 			{
@@ -806,18 +806,18 @@ GameMessageDisposition SelectionTranslator::onMouseLeftClick(MAYBE_UNUSED const 
 					if ( buildingID == INVALID_DRAWABLE_ID ) // this is the first building
 						buildingID = d->getID();
 					else if ( buildingID != d->getID() )//oops, more than one building!
-						onlyTheOneBuildingIsSelectableAnyway = FALSE;
+						onlyTheOneBuildingIsSelectableAnyway = false;
 				}
 				else if ( d->isSelectable() )
-					onlyTheOneBuildingIsSelectableAnyway = FALSE;
+					onlyTheOneBuildingIsSelectableAnyway = false;
 
 				if ( ! onlyTheOneBuildingIsSelectableAnyway )
 					break;
 			}
 			if ( onlyTheOneBuildingIsSelectableAnyway )
 			{
-				addToGroup = FALSE;
-				si.selectMineBuildings = TRUE;
+				addToGroup = false;
+				si.selectMineBuildings = true;
 			}
 		}
 
@@ -829,18 +829,18 @@ GameMessageDisposition SelectionTranslator::onMouseLeftClick(MAYBE_UNUSED const 
 	}
 	else if (si.newCountEnemies == 1)
 	{
-		addToGroup = FALSE;
-		si.selectEnemies = TRUE;
+		addToGroup = false;
+		si.selectEnemies = true;
 	}
 	else if (si.newCountCivilians == 1)
 	{
-		addToGroup = FALSE;
-		si.selectCivilians = TRUE;
+		addToGroup = false;
+		si.selectCivilians = true;
 	}
 	else if (si.newCountFriends == 1)
 	{
-		addToGroup = FALSE;
-		si.selectFriends = TRUE;
+		addToGroup = false;
+		si.selectFriends = true;
 	}
 
 	// If we're not going to select anything, just bail now.
@@ -1023,14 +1023,14 @@ GameMessageDisposition SelectionTranslator::onRawMouseLeftButtonDown(MAYBE_UNUSE
 
 GameMessageDisposition SelectionTranslator::onRawMouseLeftButtonUp(MAYBE_UNUSED const GameMessage *msg)
 {
-	m_leftMouseButtonIsDown = FALSE;
+	m_leftMouseButtonIsDown = false;
 
 	if (m_dragSelecting) {
 		// Stop drag selecting now, thanks.
-		m_dragSelecting = FALSE;
+		m_dragSelecting = false;
 
-		TheTacticalView->setMouseLock( FALSE );
-		TheInGameUI->setSelecting( FALSE );
+		TheTacticalView->setMouseLock( false );
+		TheInGameUI->setSelecting( false );
 		TheInGameUI->endAreaSelectHint(nullptr);
 
 		// insert area selection message into stream
@@ -1060,7 +1060,7 @@ GameMessageDisposition SelectionTranslator::onRawMouseLeftButtonUp(MAYBE_UNUSED 
 				{
 					//Prevent deselection of unit if it just issued some type of UI order such as attack move, guard,
 					//initiating construction of a new structure.
-					TheInGameUI->setPreventLeftClickDeselectionInAlternateMouseModeForOneClick( FALSE );
+					TheInGameUI->setPreventLeftClickDeselectionInAlternateMouseModeForOneClick( false );
 				}
 			}
 		}
@@ -1100,7 +1100,7 @@ GameMessageDisposition SelectionTranslator::onRawMouseRightButtonUp(MAYBE_UNUSED
 		{
 			//Cancel GUI command mode... don't deselect units.
 			TheInGameUI->setGUICommand( nullptr );
-			TheInGameUI->setScrolling( FALSE );
+			TheInGameUI->setScrolling( false );
 
 			//With a GUI command cancel, we want no other behavior.
 			return DESTROY_MESSAGE;
@@ -1112,8 +1112,8 @@ GameMessageDisposition SelectionTranslator::onRawMouseRightButtonUp(MAYBE_UNUSED
 			if (TheInGameUI->getPendingPlaceSourceObjectID() != INVALID_ID)
 			{
 				TheInGameUI->placeBuildAvailable(nullptr, nullptr);
-				TheInGameUI->setPreventLeftClickDeselectionInAlternateMouseModeForOneClick(FALSE);
-				TheInGameUI->setScrolling(FALSE);
+				TheInGameUI->setPreventLeftClickDeselectionInAlternateMouseModeForOneClick(false);
+				TheInGameUI->setScrolling(false);
 
 				return DESTROY_MESSAGE;
 			}
@@ -1163,7 +1163,7 @@ GameMessageDisposition SelectionTranslator::onMetaSelectTeam(MAYBE_UNUSED const 
 			m_lastGroupSelTime = now;
 		}
 
-		Bool performSelection = TRUE;
+		Bool performSelection = true;
 
 		// check for double-press to jump view
 		if ( now - m_lastGroupSelTime < TheGlobalData->m_doubleClickTimeMS && group == m_lastGroupSelGroup )
@@ -1171,7 +1171,7 @@ GameMessageDisposition SelectionTranslator::onMetaSelectTeam(MAYBE_UNUSED const 
 			DEBUG_LOG(("META: DOUBLETAP select team %d",group));
 			// TheSuperHackers @bugfix Stubbjax 26/05/2025 Perform selection on double-press
 			// if the group or part of it is somehow deselected between presses.
-			performSelection = FALSE;
+			performSelection = false;
 			Player *player = ThePlayerList->getLocalPlayer();
 			if (player)
 			{
@@ -1330,7 +1330,7 @@ GameMessageDisposition SelectionTranslator::onMetaViewTeam(MAYBE_UNUSED const Ga
 GameMessageDisposition SelectionTranslator::onMetaOptions(MAYBE_UNUSED const GameMessage *msg)
 {
 	// stop drawing selection feedback, as we're going to ignore the selection.
-	m_leftMouseButtonIsDown = FALSE;
+	m_leftMouseButtonIsDown = false;
 
 	// let this message drop through, the commandXLat will show the options screen itself.
 	return KEEP_MESSAGE;

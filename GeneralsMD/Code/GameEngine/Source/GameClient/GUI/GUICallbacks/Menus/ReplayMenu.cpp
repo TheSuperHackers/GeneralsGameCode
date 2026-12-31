@@ -72,7 +72,7 @@ static GameWindow *listboxReplayFiles = nullptr;
 static GameWindow *buttonDelete = nullptr;
 static GameWindow *buttonCopy = nullptr;
 static Int	initialGadgetDelay = 2;
-static Bool justEntered = FALSE;
+static Bool justEntered = false;
 
 
 #if defined(RTS_DEBUG)
@@ -81,10 +81,10 @@ static GameWindow *buttonAnalyzeReplay = nullptr;
 
 void deleteReplay();
 void copyReplay();
-static Bool callCopy = FALSE;
-static Bool callDelete = FALSE;
-void deleteReplayFlag() { callDelete = TRUE;}
-void copyReplayFlag() { callCopy = TRUE;}
+static Bool callCopy = false;
+static Bool callDelete = false;
+void deleteReplayFlag() { callDelete = true;}
+void copyReplayFlag() { callCopy = true;}
 
 UnicodeString GetReplayFilenameFromListbox(GameWindow *listbox, Int index)
 {
@@ -106,7 +106,7 @@ UnicodeString GetReplayFilenameFromListbox(GameWindow *listbox, Int index)
 
 static Bool readReplayMapInfo(const AsciiString& filename, RecorderClass::ReplayHeader &header, ReplayGameInfo &info, const MapMetaData *&mapData)
 {
-	if (TheRecorder != nullptr && TheRecorder->readReplayHeader(header, filename, FALSE))
+	if (TheRecorder != nullptr && TheRecorder->readReplayHeader(header, filename, false))
 	{
 		if (ParseAsciiStringToGameInfo(&info, header.gameOptions))
 		{
@@ -266,7 +266,7 @@ void PopulateReplayFileListbox(GameWindow *listbox)
 	FilenameList replayFilenames;
 	FilenameListIter it;
 
-	TheFileSystem->getFileListInDirectory(TheRecorder->getReplayDir(), asciisearch, replayFilenames, FALSE);
+	TheFileSystem->getFileListInDirectory(TheRecorder->getReplayDir(), asciisearch, replayFilenames, false);
 
 	TheMapCache->updateCache();
 
@@ -386,7 +386,7 @@ void PopulateReplayFileListbox(GameWindow *listbox)
 //-------------------------------------------------------------------------------------------------
 void ReplayMenuInit( WindowLayout *layout, void *userData )
 {
-	TheShell->showShellMap(TRUE);
+	TheShell->showShellMap(true);
 
 	// get ids for our children controls
 	parentReplayMenuID = TheNameKeyGenerator->nameToKey( "ReplayMenu.wnd:ParentReplayMenu" );
@@ -427,20 +427,20 @@ void ReplayMenuInit( WindowLayout *layout, void *userData )
 																									 WIN_STATUS_ENABLED | WIN_STATUS_IMAGE,
 																									 4, 4,
 																									 180, 26,
-																									 &instData, nullptr, TRUE );
+																									 &instData, nullptr, true );
 #endif
 
 	// show menu
-	layout->hide( FALSE );
+	layout->hide( false );
 
 	// set keyboard focus to main parent
 	TheWindowManager->winSetFocus( parentReplayMenu );
-	justEntered = TRUE;
+	justEntered = true;
 	initialGadgetDelay = 2;
 	GameWindow *win = TheWindowManager->winGetWindowFromId(nullptr, TheNameKeyGenerator->nameToKey("ReplayMenu.wnd:GadgetParent"));
 	if(win)
-		win->winHide(TRUE);
-	isShuttingDown = FALSE;
+		win->winHide(true);
+	isShuttingDown = false;
 
 }
 
@@ -454,7 +454,7 @@ void ReplayMenuShutdown( WindowLayout *layout, void *userData )
 	if( popImmediate )
 	{
 
-		layout->hide( TRUE );
+		layout->hide( true );
 		TheShell->shutdownComplete( layout );
 		return;
 
@@ -462,7 +462,7 @@ void ReplayMenuShutdown( WindowLayout *layout, void *userData )
 
 	// our shutdown is complete
 	TheTransitionHandler->reverse("ReplayMenuFade");
-	isShuttingDown = TRUE;
+	isShuttingDown = true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -477,7 +477,7 @@ void ReplayMenuUpdate( WindowLayout *layout, void *userData )
 			TheTransitionHandler->remove("MainMenuDefaultMenuLogoFade");
 			TheTransitionHandler->setGroup("ReplayMenuFade");
 			initialGadgetDelay = 2;
-			justEntered = FALSE;
+			justEntered = false;
 		}
 		else
 			initialGadgetDelay--;
@@ -603,7 +603,7 @@ void reallyLoadReplay()
 	{
 		if(parentReplayMenu != nullptr)
 		{
-			parentReplayMenu->winHide(TRUE);
+			parentReplayMenu->winHide(true);
 		}
 	}
 	else
@@ -647,7 +647,7 @@ static void loadReplay(UnicodeString filename)
 		{
 			if(parentReplayMenu != nullptr)
 			{
-				parentReplayMenu->winHide(TRUE);
+				parentReplayMenu->winHide(true);
 			}
 		}
 		else
@@ -690,7 +690,7 @@ WindowMsgHandledType ReplayMenuSystem( GameWindow *window, UnsignedInt msg,
 
 			// if we're given the opportunity to take the keyboard focus we must say we want it
 			if( mData1 == TRUE )
-				*(Bool *)mData2 = TRUE;
+				*(Bool *)mData2 = true;
 
 			return MSG_HANDLED;
 
@@ -806,7 +806,7 @@ WindowMsgHandledType ReplayMenuSystem( GameWindow *window, UnsignedInt msg,
 
 void deleteReplay()
 {
-	callDelete = FALSE;
+	callDelete = false;
 	Int selected;
 	GadgetListBoxGetSelected( listboxReplayFiles,  &selected );
 	if(selected < 0)
@@ -835,7 +835,7 @@ void deleteReplay()
 
 void copyReplay()
 {
-	callCopy = FALSE;
+	callCopy = false;
 	Int selected;
 	GadgetListBoxGetSelected( listboxReplayFiles,  &selected );
 	if(selected < 0)

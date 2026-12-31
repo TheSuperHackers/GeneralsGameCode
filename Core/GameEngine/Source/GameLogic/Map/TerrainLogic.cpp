@@ -114,7 +114,7 @@ BridgeInfo::BridgeInfo()
 	toRight.zero();
   bridgeIndex = 0;
 	curDamageState = BODY_PRISTINE;
-	damageStateChanged = FALSE;
+	damageStateChanged = false;
 	bridgeObjectID = INVALID_ID;
 	for( Int i = 0; i < BRIDGE_MAX_TOWERS; ++i )
 		towerObjectID[ i ] = INVALID_ID;
@@ -204,7 +204,7 @@ Object *Bridge::createTower( Coord3D *worldPos,
 	{
 		BodyModuleInterface *towerBody = tower->getBodyModule();
 
-		towerBody->setIndestructible( TRUE );
+		towerBody->setIndestructible( true );
 
 	}
 
@@ -595,12 +595,12 @@ Bool LineInRegion( const Coord2D *p1, const Coord2D *p2, const Region2D *clipReg
 	// Both points inside window?
 	if ((clipCode1 | clipCode2) == 0)
 	{
-		return TRUE;
+		return true;
 	}
 
 	// Both points outside window?
 	if (clipCode1 & clipCode2)
-		return FALSE;
+		return false;
 
 	// First point outside window?
 	if (clipCode1)
@@ -608,7 +608,7 @@ Bool LineInRegion( const Coord2D *p1, const Coord2D *p2, const Region2D *clipReg
 		if (clipCode1 & CLIP_TOP)
 		{
 			if ((diff = (y2 - y1)) == 0)
-				return FALSE;
+				return false;
 			x1 += (x2 - x1) * (clipTop - y1) / diff;
 			y1 = clipTop;
 		}
@@ -616,7 +616,7 @@ Bool LineInRegion( const Coord2D *p1, const Coord2D *p2, const Region2D *clipReg
 		if (clipCode1 & CLIP_BOTTOM)
 		{
 			if ((diff = (y2 - y1)) == 0)
-				return FALSE;
+				return false;
 			x1 += (x2 - x1) * (clipBottom - y1) / diff;
 			y1 = clipBottom;
 		}
@@ -624,7 +624,7 @@ Bool LineInRegion( const Coord2D *p1, const Coord2D *p2, const Region2D *clipReg
 		if (x1 > clipRight)
 		{
 			if ((diff = (x2 - x1)) == 0)
-				return FALSE;
+				return false;
 			y1 += (y2 - y1) * (clipRight - x1) / diff;
 			x1 = clipRight;
 		}
@@ -632,7 +632,7 @@ Bool LineInRegion( const Coord2D *p1, const Coord2D *p2, const Region2D *clipReg
 		if (x1 < clipLeft)
 		{
 			if ((diff = (x2 - x1)) == 0)
-				return FALSE;
+				return false;
 			y1 += (y2 - y1) * (clipLeft - x1) / diff;
 			x1 = clipLeft;
 		}
@@ -644,7 +644,7 @@ Bool LineInRegion( const Coord2D *p1, const Coord2D *p2, const Region2D *clipReg
 		if (clipCode2 & CLIP_TOP)
 		{
 			if ((diff = (y2 - y1)) == 0)
-				return FALSE;
+				return false;
 			x2 += (x2 - x1) * (clipTop - y2) / diff;
 			y2 = clipTop;
 		}
@@ -652,7 +652,7 @@ Bool LineInRegion( const Coord2D *p1, const Coord2D *p2, const Region2D *clipReg
 		if (clipCode2 & CLIP_BOTTOM)
 		{
 			if ((diff = (y2 - y1)) == 0)
-				return FALSE;
+				return false;
 			x2 += (x2 - x1) * (clipBottom - y2) / diff;
 			y2 = clipBottom;
 		}
@@ -660,7 +660,7 @@ Bool LineInRegion( const Coord2D *p1, const Coord2D *p2, const Region2D *clipReg
 		if (x2 > clipRight)
 		{
 			if ((diff = (x2 - x1)) == 0)
-				return FALSE;
+				return false;
 			y2 += (y2 - y1) * (clipRight - x2) / diff;
 			x2 = clipRight;
 		}
@@ -668,7 +668,7 @@ Bool LineInRegion( const Coord2D *p1, const Coord2D *p2, const Region2D *clipReg
 		if (x2 < clipLeft)
 		{
 			if ((diff = (x2 - x1)) == 0)
-				return FALSE;
+				return false;
 			y2 += (y2 - y1) * (clipLeft - x2) / diff;
 			x2 = clipLeft;
 		}
@@ -954,7 +954,7 @@ void Bridge::updateDamageState()
 					// code will take care of that
 					//
 					BridgeBehaviorInterface *bbi = BridgeBehavior::getBridgeBehaviorInterfaceFromObject( bridge );
-					if( bbi == nullptr || bbi->isScaffoldPresent() == FALSE )
+					if( bbi == nullptr || bbi->isScaffoldPresent() == false )
 						TheAI->pathfinder()->changeBridgeState(m_layer, true);
 					m_bridgeInfo.damageStateChanged = true;
 				}
@@ -998,7 +998,7 @@ TerrainLogic::TerrainLogic()
 	Int i;
 
 	m_activeBoundary = 0;
-	m_waterGridEnabled = FALSE;
+	m_waterGridEnabled = false;
 	for( i = 0; i < MAX_DYNAMIC_WATER; ++i )
 	{
 
@@ -1014,7 +1014,7 @@ TerrainLogic::TerrainLogic()
 	m_waypointListHead = nullptr;
 	m_bridgeListHead = nullptr;
 	m_mapData = nullptr;
-	m_bridgeDamageStatesChanged = FALSE;
+	m_bridgeDamageStatesChanged = false;
 	m_mapDX = 0;
 	m_mapDY = 0;
 
@@ -1086,30 +1086,30 @@ void TerrainLogic::update()
 			// we adjust the changePerFrame to make us be exactly at our target height, and after
 			// the change we will remove our entry from this update phase
 			//
-			finalTransition = FALSE;
+			finalTransition = false;
 			if( changePerFrame > 0 )
 			{
 
 				if( currentHeight + changePerFrame >= targetHeight )
-					finalTransition = TRUE;
+					finalTransition = true;
 
 			}
 			else
 			{
 
 				if( currentHeight + changePerFrame <= targetHeight )
-					finalTransition = TRUE;
+					finalTransition = true;
 
 			}
 
-			if( finalTransition == TRUE )
+			if( finalTransition == true )
 			{
 
 				//
 				// make the final water height change, note we do damage on the final transition
 				// in all situations by passing a valid damage amount
 				//
-				setWaterHeight( water, targetHeight, damageAmount, TRUE );
+				setWaterHeight( water, targetHeight, damageAmount, true );
 
 				//
 				// remove our water entry from the per frame water list, we're processing this array
@@ -1128,7 +1128,7 @@ void TerrainLogic::update()
 				// we're not doing damage every frame (0 damage) from the water
 				// because it's an expensive process
 				//
-				if( doDamageThisFrame == FALSE )
+				if( doDamageThisFrame == false )
 					damageAmount = 0.0f;
 
 				//
@@ -1140,7 +1140,7 @@ void TerrainLogic::update()
 				m_waterToUpdate[ i ].currentHeight = currentHeight;
 
 				// update actual water
-				setWaterHeight( water, currentHeight, damageAmount, FALSE );
+				setWaterHeight( water, currentHeight, damageAmount, false );
 
 			}
 
@@ -1169,9 +1169,9 @@ void TerrainLogic::newMap( Bool saveGame )
 	/// @todo Mark W, remove this when you have water plane placements in the map done (Colin)
 	//
 	Waypoint *waypoint = getWaypointByName( "WaveGuide1" );
-	Bool enable = FALSE;
+	Bool enable = false;
 	if( waypoint )
-		enable = TRUE;
+		enable = true;
 	enableWaterGrid( enable );
 
 }
@@ -1188,7 +1188,7 @@ void TerrainLogic::enableWaterGrid( Bool enable )
 	// set the vertex animated water properties, that is, the clamps, the water position,
 	// the grid resolution etc ...
 	//
-	if( enable == TRUE )
+	if( enable == true )
 	{
 
 		/** @todo we should have this stuff stored with the map and have a real interface for
@@ -1271,7 +1271,7 @@ Bool TerrainLogic::loadMap( AsciiString filename, Bool query )
 
 	// sanity
 	if( filename.isEmpty() )
-		return FALSE;
+		return false;
 
 	// copy filename
 	m_filenameString = filename;
@@ -1335,7 +1335,7 @@ Bool TerrainLogic::loadMap( AsciiString filename, Bool query )
 		TheTerrainVisual->load( getSourceFilename() );
 	}
 
-	return TRUE;  // success
+	return true;  // success
 
 }
 
@@ -2183,7 +2183,7 @@ Bool TerrainLogic::isUnderwater( Real x, Real y, Real *waterZ, Real *terrainZ )
     // but we have to return the terrain Z if requested!
     if (terrainZ)
       *terrainZ=getGroundHeight(x,y);
-		return FALSE;
+		return false;
   }
 
 	//
@@ -2622,7 +2622,7 @@ void TerrainLogic::setActiveBoundary(Int newActiveBoundary)
 	ThePartitionManager->processEntirePendingUndoShroudRevealQueue();
 
 	//Store fogged cells
-	ThePartitionManager->storeFoggedCells(partitionStore, TRUE);
+	ThePartitionManager->storeFoggedCells(partitionStore, true);
 
 	m_activeBoundary = newActiveBoundary;
 
@@ -2639,18 +2639,18 @@ void TerrainLogic::setActiveBoundary(Int newActiveBoundary)
 	}
 
 	//Store permanently revealed cells.
-	ThePartitionManager->storeFoggedCells(partitionStore, FALSE);
+	ThePartitionManager->storeFoggedCells(partitionStore, false);
 
 	ThePartitionManager->reset();
 	ThePartitionManager->init();
 	TheRadar->newMap(TheTerrainLogic);
 
-	ThePartitionManager->restoreFoggedCells(partitionStore, FALSE);
+	ThePartitionManager->restoreFoggedCells(partitionStore, false);
 
 	//Tell the ghost object manager to not allow creation/modification of
 	//ghost objects.  This will prevent new ones from being recreated and allow
 	//us to restore the existing ones.
-	TheGhostObjectManager->lockGhostObjects(TRUE);
+	TheGhostObjectManager->lockGhostObjects(true);
 
 	obj = TheGameLogic->getFirstObject();
 	while (obj) {
@@ -2658,12 +2658,12 @@ void TerrainLogic::setActiveBoundary(Int newActiveBoundary)
 		obj = obj->getNextObject();
 	}
 
-	ThePartitionManager->restoreFoggedCells(partitionStore, TRUE);
+	ThePartitionManager->restoreFoggedCells(partitionStore, true);
 	//reinsert ghost objects into the partition manager.
 	TheGhostObjectManager->restorePartitionData();
 
 	//Allow creation of new ghost objects since we restored all existing ones.
-	TheGhostObjectManager->lockGhostObjects(FALSE);
+	TheGhostObjectManager->lockGhostObjects(false);
 
 	// Don't do a newMap on the pathfinder - It uses the largest active boundary to start.  jba.
 	//TheAI->pathfinder()->newMap();

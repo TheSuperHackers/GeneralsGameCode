@@ -47,7 +47,7 @@ static void raiseOverlays();
 static GameWindow *messageBoxWindow = nullptr;
 static GameWinMsgBoxFunc okFunc = nullptr;
 static GameWinMsgBoxFunc cancelFunc = nullptr;
-static Bool reOpenPlayerInfoFlag = FALSE;
+static Bool reOpenPlayerInfoFlag = false;
 /**
 	* messageBoxOK is called when a message box is destroyed
 	* by way of an OK button, so we can clear our pointers to it.
@@ -219,14 +219,14 @@ void GameSpyOpenOverlay( GSOverlayType overlay )
 	}
 	if (overlayLayouts[overlay])
 	{
-		overlayLayouts[overlay]->hide( FALSE );
+		overlayLayouts[overlay]->hide( false );
 		overlayLayouts[overlay]->bringForward();
 	}
 	else
 	{
 		overlayLayouts[overlay] = TheWindowManager->winCreateLayout( AsciiString( gsOverlays[overlay] ) );
 		overlayLayouts[overlay]->runInit();
-		overlayLayouts[overlay]->hide( FALSE );
+		overlayLayouts[overlay]->hide( false );
 		overlayLayouts[overlay]->bringForward();
 	}
 }
@@ -321,7 +321,7 @@ void GameSpyUpdateOverlays()
 
 void ReOpenPlayerInfo()
 {
-	reOpenPlayerInfoFlag = TRUE;
+	reOpenPlayerInfoFlag = true;
 }
 void CheckReOpenPlayerInfo()
 {
@@ -329,6 +329,6 @@ void CheckReOpenPlayerInfo()
 		return;
 
 	GameSpyOpenOverlay(GSOVERLAY_PLAYERINFO);
-	reOpenPlayerInfoFlag = FALSE;
+	reOpenPlayerInfoFlag = false;
 
 }

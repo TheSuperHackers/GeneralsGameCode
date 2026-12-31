@@ -176,7 +176,7 @@ void BlendMaterial::addTerrain(const char *pPath, Int terrainNdx, HTREEITEM pare
 		className = WorldHeightMapEdit::getTexClassName( terrainNdx );
 	}
 	TerrainType *terrain = TheTerrainTypes->findTerrain( className );
-	Bool doAdd = FALSE;
+	Bool doAdd = false;
 	char buffer[_MAX_PATH];
 	//
 	// if we have a 'terrain' entry, it means that our terrain index was properly defined
@@ -193,7 +193,7 @@ void BlendMaterial::addTerrain(const char *pPath, Int terrainNdx, HTREEITEM pare
 		// set the name in the tree view to that of the entry
 		strlcpy(buffer, terrain->getName().str(), ARRAY_SIZE(buffer));
 
-		doAdd = TRUE;
+		doAdd = true;
 	} else if (terrainNdx==-1) {
 		strlcpy(buffer, pPath, ARRAY_SIZE(buffer));
 		doAdd = true;

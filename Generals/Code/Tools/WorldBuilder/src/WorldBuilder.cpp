@@ -416,10 +416,10 @@ BOOL CWorldBuilderApp::InitInstance()
 
 #if ENABLE_CONFIGURABLE_SHROUD
 	// WB never uses the shroud. With shroud, terrain is black.
-	TheWritableGlobalData->m_shroudOn = FALSE;
+	TheWritableGlobalData->m_shroudOn = false;
 #endif
 
-	TheWritableGlobalData->m_isWorldBuilder = TRUE;
+	TheWritableGlobalData->m_isWorldBuilder = true;
 
 	// Change the registry key under which our settings are stored.
 	// TODO: You should modify this string to be something appropriate

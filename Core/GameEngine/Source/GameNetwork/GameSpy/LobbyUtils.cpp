@@ -93,7 +93,7 @@ static GameWindow *windowSortPing = nullptr;
 static GameWindow *windowSortBuddies = nullptr;
 
 static GameSortType theGameSortType = GAMESORT_ALPHA_ASCENDING;
-static Bool sortBuddies = TRUE;
+static Bool sortBuddies = true;
 static void showSortIcons()
 {
 	if (windowSortAlpha && windowSortPing)
@@ -101,24 +101,24 @@ static void showSortIcons()
 		switch(theGameSortType)
 		{
 			case GAMESORT_ALPHA_ASCENDING:
-				windowSortAlpha->winHide(FALSE);
-				windowSortAlpha->winEnable(TRUE);
-				windowSortPing->winHide(TRUE);
+				windowSortAlpha->winHide(false);
+				windowSortAlpha->winEnable(true);
+				windowSortPing->winHide(true);
 				break;
 			case GAMESORT_ALPHA_DESCENDING:
-				windowSortAlpha->winHide(FALSE);
-				windowSortAlpha->winEnable(FALSE);
-				windowSortPing->winHide(TRUE);
+				windowSortAlpha->winHide(false);
+				windowSortAlpha->winEnable(false);
+				windowSortPing->winHide(true);
 				break;
 			case GAMESORT_PING_ASCENDING:
-				windowSortPing->winHide(FALSE);
-				windowSortPing->winEnable(TRUE);
-				windowSortAlpha->winHide(TRUE);
+				windowSortPing->winHide(false);
+				windowSortPing->winEnable(true);
+				windowSortAlpha->winHide(true);
 				break;
 			case GAMESORT_PING_DESCENDING:
-				windowSortPing->winHide(FALSE);
-				windowSortPing->winEnable(FALSE);
-				windowSortAlpha->winHide(TRUE);
+				windowSortPing->winHide(false);
+				windowSortPing->winEnable(false);
+				windowSortAlpha->winHide(true);
 				break;
 		}
 	}
@@ -127,14 +127,14 @@ static void showSortIcons()
 	{
 		if (windowSortBuddies)
 		{
-			windowSortBuddies->winHide(FALSE);
+			windowSortBuddies->winHide(false);
 		}
 	}
 	else
 	{
 		if (windowSortBuddies)
 		{
-			windowSortBuddies->winHide(TRUE);
+			windowSortBuddies->winHide(true);
 		}
 	}
 }
@@ -146,7 +146,7 @@ Bool HandleSortButton( NameKeyType sortButton )
 	if (sortButton == buttonSortBuddiesID)
 	{
 		sortByBuddies( !sortBuddies );
-		return TRUE;
+		return true;
 	}
 	else if (sortButton == buttonSortAlphaID)
 	{
@@ -158,7 +158,7 @@ Bool HandleSortButton( NameKeyType sortButton )
 		{
 			setSortMode(GAMESORT_ALPHA_ASCENDING);
 		}
-		return TRUE;
+		return true;
 	}
 	else if (sortButton == buttonSortPingID)
 	{
@@ -170,9 +170,9 @@ Bool HandleSortButton( NameKeyType sortButton )
 		{
 			setSortMode(GAMESORT_PING_ASCENDING);
 		}
-		return TRUE;
+		return true;
 	}
-	return FALSE;
+	return false;
 }
 
 // window ids ------------------------------------------------------------------------------
@@ -336,7 +336,7 @@ static void gameTooltip(GameWindow *window,
 	TheMouse->setCursorTooltip( tooltip, 10, nullptr, 2.0f ); // the text and width are the only params used.  the others are the default values.
 }
 
-static Bool isSmall = TRUE;
+static Bool isSmall = true;
 
 GameWindow *GetGameListBox()
 {
@@ -360,7 +360,7 @@ NameKeyType GetGameInfoListBoxID()
 
 void GrabWindowInfo()
 {
-	isSmall = TRUE;
+	isSmall = true;
 	parentID = NAMEKEY( "WOLCustomLobby.wnd:WOLLobbyMenuParent" );
 	parent = TheWindowManager->winGetWindowFromId(nullptr, parentID);
 
@@ -407,7 +407,7 @@ void GrabWindowInfo()
 
 void ReleaseWindowInfo()
 {
-	isSmall = TRUE;
+	isSmall = true;
 	parent = nullptr;
 //	parentGameListSmall = nullptr;
 	parentGameListLarge = nullptr;
@@ -545,12 +545,12 @@ static Int insertGame( GameWindow *win, GameSpyStagingRoom *game, Bool showMap )
 	{
 		const WideChar *buff = gameName.str();
 		Int length =  gameName.getLength();
-		Bool hasUnicode = FALSE;
+		Bool hasUnicode = false;
 		for(Int i = 0; i < length; ++i)
 		{
 			if(buff[i] >= 256)
 			{
-				hasUnicode = TRUE;
+				hasUnicode = true;
 				break;
 			}
 		}
@@ -851,12 +851,12 @@ void ToggleGameListType()
 	isSmall = !isSmall;
 	if(isSmall)
 	{
-		parentGameListLarge->winHide(TRUE);
+		parentGameListLarge->winHide(true);
 //		parentGameListSmall->winHide(FALSE);
 	}
 	else
 	{
-		parentGameListLarge->winHide(FALSE);
+		parentGameListLarge->winHide(false);
 //		parentGameListSmall->winHide(TRUE);
 	}
 

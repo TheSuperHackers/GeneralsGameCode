@@ -192,7 +192,7 @@ ParticleUplinkCannonUpdate::ParticleUplinkCannonUpdate( Thing *thing, const Modu
 	m_startDecayFrame = 0;
 	m_lastDrivingClickFrame = 0;
 	m_2ndLastDrivingClickFrame = 0;
-	m_clientShroudedLastFrame = FALSE;
+	m_clientShroudedLastFrame = false;
 
 	for( Int i = 0; i < MAX_OUTER_NODES; i++ )
 	{
@@ -275,7 +275,7 @@ Bool ParticleUplinkCannonUpdate::initiateIntentToDoSpecialPower(const SpecialPow
 	if( m_specialPowerModule->getSpecialPowerTemplate() != specialPowerTemplate )
 	{
 		//Check to make sure our modules are connected.
-		return FALSE;
+		return false;
 	}
 
 	if( !BitIsSet( commandOptions, COMMAND_FIRED_BY_SCRIPT ) )
@@ -311,9 +311,9 @@ Bool ParticleUplinkCannonUpdate::initiateIntentToDoSpecialPower(const SpecialPow
 #endif
 
 #if !RETAIL_COMPATIBLE_CRC
-		m_manualTargetMode = FALSE;
+		m_manualTargetMode = false;
 #if !RTS_GENERALS
-		m_scriptedWaypointMode = FALSE;
+		m_scriptedWaypointMode = false;
 #endif
 #endif
 
@@ -334,7 +334,7 @@ Bool ParticleUplinkCannonUpdate::initiateIntentToDoSpecialPower(const SpecialPow
 		SpecialPowerModule *spModule = (SpecialPowerModule*)spmInterface;
 		spModule->markSpecialPowerTriggered( &m_initialTargetPosition );
 	}
-	return TRUE;
+	return true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1059,7 +1059,7 @@ Bool ParticleUplinkCannonUpdate::calculateDefaultInformation()
 	//Get the local bone positions for each of the outer nodes.
 	Coord3D bonePositions[ MAX_OUTER_NODES ];
 	Matrix3D boneMatrices[ MAX_OUTER_NODES ];
-	int numBones = obj->getMultiLogicalBonePosition( data->m_outerEffectBaseBoneName.str(), data->m_outerEffectNumBones, bonePositions, boneMatrices, FALSE );
+	int numBones = obj->getMultiLogicalBonePosition( data->m_outerEffectBaseBoneName.str(), data->m_outerEffectNumBones, bonePositions, boneMatrices, false );
 
 	if( numBones != data->m_outerEffectNumBones )
 	{
@@ -1208,7 +1208,7 @@ void ParticleUplinkCannonUpdate::setLogicalStatus( PUCStatus newStatus )
 	//Set new status.
 	m_status = newStatus;
 
-	setClientStatus( m_status, FALSE );
+	setClientStatus( m_status, false );
 }
 
 //-------------------------------------------------------------------------------------------------

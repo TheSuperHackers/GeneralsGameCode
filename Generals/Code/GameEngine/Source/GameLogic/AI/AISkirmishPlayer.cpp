@@ -333,7 +333,7 @@ Bool AISkirmishPlayer::startTraining( WorkOrder *order, Bool busyOK, AsciiString
 		}
 	}
 
-	return FALSE;
+	return false;
 
 }
 

@@ -113,14 +113,14 @@ Note - if query is true, we are  */
 Bool W3DTerrainLogic::loadMap( AsciiString filename , Bool query )
 {
 	if(!TheMapCache)
-		return FALSE;
+		return false;
 
 	WorldHeightMap *terrainHeightMap;				///< holds raw heightmap data samples
 
 	CachedFileInputStream fileStrm;
 	if ( !fileStrm.open(filename) )
 	{
-		return FALSE;
+		return false;
 	}
 
 	ChunkInputStream *pStrm = &fileStrm;
@@ -158,18 +158,18 @@ Bool W3DTerrainLogic::loadMap( AsciiString filename , Bool query )
 		REF_PTR_RELEASE(terrainHeightMap);
 	}
 	else
-		return FALSE;	//could not create heightmap object.  File not found?
+		return false;	//could not create heightmap object.  File not found?
 
 	// Note - It is very important that this get called AFTER the map is read in.  jba.
 	// enhancing functionality
 	if( TerrainLogic::loadMap( filename, query ) == false )
-		return FALSE;
+		return false;
 
 	// Map file now contains lighting & time of day info.
 	if( TheWritableGlobalData->setTimeOfDay( TheGlobalData->m_timeOfDay ) )
 		TheGameClient->setTimeOfDay( TheGlobalData->m_timeOfDay );
 
-	return TRUE;  // success
+	return true;  // success
 
 }
 

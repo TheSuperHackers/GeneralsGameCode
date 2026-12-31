@@ -117,7 +117,7 @@ void DisplayStringManager::setDefaultFont( DisplayString *string )
 			TheGlobalLanguageData->m_defaultDisplayStringFont.bold) );
 	}
 	else
-		string->setFont( TheFontLibrary->getFont( "Times New Roman", 12, FALSE ) );
+		string->setFont( TheFontLibrary->getFont( "Times New Roman", 12, false ) );
 
 }
 

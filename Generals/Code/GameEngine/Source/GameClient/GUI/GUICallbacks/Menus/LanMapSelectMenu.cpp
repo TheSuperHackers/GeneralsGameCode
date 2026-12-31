@@ -118,7 +118,7 @@ static void NullifyControls()
 //-------------------------------------------------------------------------------------------------
 void LanMapSelectMenuInit( WindowLayout *layout, void *userData )
 {
-	showLANGameOptionsUnderlyingGUIElements(FALSE);
+	showLANGameOptionsUnderlyingGUIElements(false);
 
 	// set keyboard focus to main parent
 	NameKeyType parentID = TheNameKeyGenerator->nameToKey( "LanMapSelectMenu.wnd:LanMapSelectMenuParent" );
@@ -147,9 +147,9 @@ void LanMapSelectMenuInit( WindowLayout *layout, void *userData )
 	GameWindow *radioButtonUserMaps = TheWindowManager->winGetWindowFromId( parent, radioButtonUserMapsID );
 	winMapPreview = TheWindowManager->winGetWindowFromId(parent, winMapPreviewID);
 	if (usesSystemMapDir)
-		GadgetRadioSetSelection( radioButtonSystemMaps, FALSE );
+		GadgetRadioSetSelection( radioButtonSystemMaps, false );
 	else
-		GadgetRadioSetSelection( radioButtonUserMaps, FALSE );
+		GadgetRadioSetSelection( radioButtonUserMaps, false );
 
 	AsciiString tmpString;
 	for (Int i = 0; i < MAX_SLOTS; i++)
@@ -158,8 +158,8 @@ void LanMapSelectMenuInit( WindowLayout *layout, void *userData )
 		buttonMapStartPositionID[i] = TheNameKeyGenerator->nameToKey( tmpString );
 		buttonMapStartPosition[i] = TheWindowManager->winGetWindowFromId( winMapPreview, buttonMapStartPositionID[i] );
 		DEBUG_ASSERTCRASH(buttonMapStartPosition[i], ("Could not find the ButtonMapStartPosition[%d]",i ));
-		buttonMapStartPosition[i]->winHide(TRUE);
-		buttonMapStartPosition[i]->winEnable(FALSE);
+		buttonMapStartPosition[i]->winHide(true);
+		buttonMapStartPosition[i]->winEnable(false);
 	}
 
 	// get the listbox window
@@ -169,7 +169,7 @@ void LanMapSelectMenuInit( WindowLayout *layout, void *userData )
 	{
 		if (TheMapCache)
 			TheMapCache->updateCache();
-		populateMapListbox( mapList, usesSystemMapDir, TRUE, TheLAN->GetMyGame()->getMap() );
+		populateMapListbox( mapList, usesSystemMapDir, true, TheLAN->GetMyGame()->getMap() );
 	}
 }
 
@@ -180,7 +180,7 @@ void LanMapSelectMenuShutdown( WindowLayout *layout, void *userData )
 {
 
 	// hide menu
-	layout->hide( TRUE );
+	layout->hide( true );
 
 	NullifyControls();
 
@@ -286,7 +286,7 @@ WindowMsgHandledType LanMapSelectMenuSystem( GameWindow *window, UnsignedInt msg
 
 			// if we're givin the opportunity to take the keyboard focus we must say we want it
 			if( mData1 == TRUE )
-				*(Bool *)mData2 = TRUE;
+				*(Bool *)mData2 = true;
 
 			return MSG_HANDLED;
 
@@ -322,7 +322,7 @@ WindowMsgHandledType LanMapSelectMenuSystem( GameWindow *window, UnsignedInt msg
 			{
 				if (TheMapCache)
 					TheMapCache->updateCache();
-				populateMapListbox( mapList, TRUE, TRUE, TheLAN->GetMyGame()->getMap() );
+				populateMapListbox( mapList, true, true, TheLAN->GetMyGame()->getMap() );
 				LANPreferences pref;
 				pref["UseSystemMapDir"] = "yes";
 				pref.write();
@@ -331,7 +331,7 @@ WindowMsgHandledType LanMapSelectMenuSystem( GameWindow *window, UnsignedInt msg
 			{
 				if (TheMapCache)
 					TheMapCache->updateCache();
-				populateMapListbox( mapList, FALSE, TRUE, TheLAN->GetMyGame()->getMap() );
+				populateMapListbox( mapList, false, true, TheLAN->GetMyGame()->getMap() );
 				LANPreferences pref;
 				pref["UseSystemMapDir"] = "no";
 				pref.write();
@@ -348,7 +348,7 @@ WindowMsgHandledType LanMapSelectMenuSystem( GameWindow *window, UnsignedInt msg
 
 				// set the controls to nullptr since they've been destroyed.
 				NullifyControls();
-				showLANGameOptionsUnderlyingGUIElements(TRUE);
+				showLANGameOptionsUnderlyingGUIElements(true);
 				PostToLanGameOptions( MAP_BACK );
 			}
 			else if ( controlID == buttonOK )
@@ -399,7 +399,7 @@ WindowMsgHandledType LanMapSelectMenuSystem( GameWindow *window, UnsignedInt msg
 					// set the controls to nullptr since they've been destroyed.
 					NullifyControls();
 
-					showLANGameOptionsUnderlyingGUIElements(TRUE);
+					showLANGameOptionsUnderlyingGUIElements(true);
 					PostToLanGameOptions(SEND_GAME_OPTS);
 
 				}

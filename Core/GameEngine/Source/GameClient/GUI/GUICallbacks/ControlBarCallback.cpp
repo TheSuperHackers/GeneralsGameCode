@@ -98,14 +98,14 @@ WindowMsgHandledType LeftHUDInput( GameWindow *window, UnsignedInt msg,
 			// consider changing the mouse cursor if we are not in the process of firing
 			// targeted "superweapons" which we can use the radar itself to fire
 			//
-			Bool targeting = FALSE;
+			Bool targeting = false;
 			const CommandButton *command = TheInGameUI->getGUICommand();
 			if( command &&
 					(command->getCommandType() == GUI_COMMAND_SPECIAL_POWER || command->getCommandType() == GUI_COMMAND_SPECIAL_POWER_FROM_SHORTCUT) &&
 					BitIsSet( command->getOptions(), NEED_TARGET_POS ) )
-				targeting = TRUE;
+				targeting = true;
 
-			if( targeting == FALSE )
+			if( targeting == false )
 			{
 				const DrawableList *drawableList = TheInGameUI->getAllSelectedLocalDrawables();
 				Mouse::MouseCursor cur = Mouse::ARROW;
@@ -391,7 +391,7 @@ WindowMsgHandledType ControlBarSystem( GameWindow *window, UnsignedInt msg,
 			Int controlID = control->winGetWindowId();
 			if( controlID == buttonCommunicator )
 			{
-				ToggleDiplomacy(FALSE);
+				ToggleDiplomacy(false);
 			}
 			else if( controlID == beaconPlacementButtonID && TheGameLogic->isInMultiplayerGame() &&
 				ThePlayerList->getLocalPlayer()->isPlayerActive())
@@ -534,11 +534,11 @@ void ShowControlBar( Bool immediate )
 		{
 			TheControlBar->m_animateWindowManager->reset();
 			//TheControlBar->m_animateWindowManager->registerGameWindow(window, WIN_ANIMATION_SLIDE_BOTTOM_TIMED, TRUE, 1000, 0);
-			TheControlBar->m_animateWindowManager->registerGameWindow(window, WIN_ANIMATION_SLIDE_BOTTOM, TRUE, 500, 0);
-			TheControlBar->animateSpecialPowerShortcut(TRUE);
+			TheControlBar->m_animateWindowManager->registerGameWindow(window, WIN_ANIMATION_SLIDE_BOTTOM, true, 500, 0);
+			TheControlBar->animateSpecialPowerShortcut(true);
 		}
 
-		window->winHide(FALSE);
+		window->winHide(false);
 	}
 
 	// We want to get everything recalced since this is a major state change.
@@ -569,14 +569,14 @@ void HideControlBar( Bool immediate )
 #endif
 		if (immediate)
 		{
-			window->winHide(TRUE);
+			window->winHide(true);
 		}
 	}
 
 	if (TheControlBar->m_animateWindowManager && !immediate)
 	{
 		TheControlBar->m_animateWindowManager->reverseAnimateWindow();
-		TheControlBar->animateSpecialPowerShortcut(FALSE);
+		TheControlBar->animateSpecialPowerShortcut(false);
 	}
 
 	//Always get rid of the purchase science screen!
@@ -604,22 +604,22 @@ void ToggleControlBar( Bool immediate )
 
 			//now hidden, we're making it visible again so shrink viewport under the window
 			TheControlBar->setScaledViewportHeight();
-			window->winHide(FALSE);
+			window->winHide(false);
 			TheControlBar->switchControlBarStage(CONTROL_BAR_STAGE_DEFAULT);
 
 			if (TheControlBar->m_animateWindowManager && !immediate)
 			{
 				TheControlBar->m_animateWindowManager->reset();
 				//TheControlBar->m_animateWindowManager->registerGameWindow(window, WIN_ANIMATION_SLIDE_BOTTOM_TIMED, FALSE, 500, 0);
-				TheControlBar->m_animateWindowManager->registerGameWindow(window, WIN_ANIMATION_SLIDE_BOTTOM, TRUE, 500, 0);
-				TheControlBar->animateSpecialPowerShortcut(TRUE);
+				TheControlBar->m_animateWindowManager->registerGameWindow(window, WIN_ANIMATION_SLIDE_BOTTOM, true, 500, 0);
+				TheControlBar->animateSpecialPowerShortcut(true);
 			}
 		}
 		else
 		{
 			TheControlBar->hideSpecialPowerShortcut();
 			TheControlBar->setFullViewportHeight();
-			window->winHide(TRUE);
+			window->winHide(true);
 		}
 	}
 }

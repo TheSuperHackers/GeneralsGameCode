@@ -139,7 +139,7 @@ void SupplyCenterProductionExitUpdate::exitObjectViaDoor( Object *newObj, ExitDo
 			{
 				if( stealth->isTemporaryGrant() || !newObj->testStatus( OBJECT_STATUS_CAN_STEALTH ) )
 				{
-					stealth->receiveGrant( TRUE, md->m_grantTemporaryStealthFrames );
+					stealth->receiveGrant( true, md->m_grantTemporaryStealthFrames );
 				}
 			}
 		}
@@ -152,7 +152,7 @@ Bool SupplyCenterProductionExitUpdate::getExitPosition( Coord3D& exitPosition ) 
 {
 	const Object *obj = getObject();
 	if (!obj)
-		return FALSE;
+		return false;
 
 	const Matrix3D *transform = obj->getTransformMatrix();
 
@@ -166,7 +166,7 @@ Bool SupplyCenterProductionExitUpdate::getExitPosition( Coord3D& exitPosition ) 
 	exitPosition.y = loc.Y;
 	exitPosition.z = loc.Z;
 
-	return TRUE;
+	return true;
 
 }
 
@@ -197,7 +197,7 @@ Bool SupplyCenterProductionExitUpdate::getNaturalRallyPoint( Coord3D& rallyPoint
 	const Matrix3D *transform = getObject()->getTransformMatrix();
 	transform->Transform_Vector( *transform, p, &p );
 	rallyPoint.x = p.X; rallyPoint.y = p.Y; rallyPoint.z = p.Z;
-	return TRUE;
+	return true;
 }
 
 // ------------------------------------------------------------------------------------------------

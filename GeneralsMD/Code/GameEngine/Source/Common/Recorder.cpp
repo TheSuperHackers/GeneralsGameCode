@@ -104,13 +104,13 @@ static FILE* openStatsLogFile()
 #endif
 
 RecorderClass::CRCInfo::CRCInfo() :
-	m_sawCRCMismatch(FALSE),
+	m_sawCRCMismatch(false),
 	m_localPlayer(0)
 {}
 
 RecorderClass::CRCInfo::CRCInfo(UnsignedInt localPlayer)
 {
-	m_sawCRCMismatch = FALSE;
+	m_sawCRCMismatch = false;
 	m_localPlayer = localPlayer;
 }
 
@@ -173,7 +173,7 @@ void RecorderClass::logPlayerDisconnect(UnicodeString player, Int slot)
 	{
 		return;
 	}
-	Bool flag = TRUE;
+	Bool flag = true;
 	Int playerSlotDisconOffset = disconOffset + slot * sizeof(Bool);
 	writeAtOffset(m_file, playerSlotDisconOffset, &flag, sizeof(flag));
 
@@ -198,13 +198,13 @@ void RecorderClass::logCRCMismatch()
 	if (!m_file)
 		return;
 
-	Bool flag = TRUE;
+	Bool flag = true;
 	writeAtOffset(m_file, desyncOffset, &flag, sizeof(flag));
 
 #if defined(RTS_DEBUG)
 	if (TheGlobalData->m_saveStats)
 	{
-		m_wasDesync = TRUE;
+		m_wasDesync = true;
 		FILE *logFP = openStatsLogFile();
 		if (logFP)
 		{
@@ -332,10 +332,10 @@ RecorderClass::RecorderClass()
 	m_file = nullptr;
 	m_fileName.clear();
 	m_currentFilePosition = 0;
-	m_doingAnalysis = FALSE;
-	m_archiveReplays = FALSE;
+	m_doingAnalysis = false;
+	m_archiveReplays = false;
 	m_nextFrame = 0;
-	m_wasDesync = FALSE;
+	m_wasDesync = false;
 	init(); // just for the heck of it.
 }
 
@@ -365,8 +365,8 @@ void RecorderClass::init() {
 	else
 		m_gameInfo.setMap(TheGlobalData->m_pendingFile);
 	m_gameInfo.setSeed(GetGameLogicRandomSeed());
-	m_wasDesync = FALSE;
-	m_doingAnalysis = FALSE;
+	m_wasDesync = false;
+	m_doingAnalysis = false;
 	m_playbackFrameCount = 0;
 
 	OptionPreferences optionPref;
@@ -452,7 +452,7 @@ void RecorderClass::stopPlayback() {
  */
 void RecorderClass::updateRecord()
 {
-	Bool needFlush = FALSE;
+	Bool needFlush = false;
 	static Int lastFrame = -1;
 	GameMessage *msg = TheCommandList->getFirstMessage();
 	while (msg != nullptr) {
@@ -480,7 +480,7 @@ void RecorderClass::updateRecord()
 				lastFrame = -1;
 				writeToFile(msg);
 				stopRecording();
-				needFlush = FALSE;
+				needFlush = false;
 			}
 			m_fileName.clear();
 		} else {
@@ -489,7 +489,7 @@ void RecorderClass::updateRecord()
 						(msg->getType() < GameMessage::MSG_END_NETWORK_MESSAGES)) {
 					// Only write the important messages to the file.
 					writeToFile(msg);
-					needFlush = TRUE;
+					needFlush = true;
 				}
 			}
 		}
@@ -542,7 +542,7 @@ void RecorderClass::startRecording(GameDifficulty diff, GameMode originalGameMod
 	UnsignedInt frames = 0;
 	m_file->write(&frames, sizeof(frames));	// reserve space for duration in frames
 
-	Bool flag = FALSE;
+	Bool flag = false;
 	m_file->write(&flag, sizeof(flag));	// reserve space for flag (true if we desync)
 	m_file->write(&flag, sizeof(flag));	// reserve space for flag (true if we quit early)
 	for (Int i=0; i<MAX_SLOTS; ++i)
@@ -688,7 +688,7 @@ void RecorderClass::stopRecording() {
 		{
 			if (m_wasDesync)
 				cleanUpReplayFile();
-			m_wasDesync = FALSE;
+			m_wasDesync = false;
 		}
 	}
 	if (m_file != nullptr) {
@@ -849,7 +849,7 @@ Bool RecorderClass::readReplayHeader(ReplayHeader& header, const AsciiString& fi
 	if (m_file == nullptr)
 	{
 		DEBUG_LOG(("Can't open %s (%s)", header.filename.str(), filename.str()));
-		return FALSE;
+		return false;
 	}
 
 	// Read the GENREP header.
@@ -859,7 +859,7 @@ Bool RecorderClass::readReplayHeader(ReplayHeader& header, const AsciiString& fi
 		DEBUG_LOG(("RecorderClass::readReplayHeader - replay file did not have GENREP at the start."));
 		m_file->close();
 		m_file = nullptr;
-		return FALSE;
+		return false;
 	}
 
 	// read in some stats
@@ -901,7 +901,7 @@ Bool RecorderClass::readReplayHeader(ReplayHeader& header, const AsciiString& fi
 		DEBUG_LOG(("RecorderClass::readReplayHeader - replay file did not have a valid GameInfo string."));
 		m_file->close();
 		m_file = nullptr;
-		return FALSE;
+		return false;
 	}
 	m_gameInfo.startGame(0);
 
@@ -914,7 +914,7 @@ Bool RecorderClass::readReplayHeader(ReplayHeader& header, const AsciiString& fi
 		m_gameInfo.reset();
 		m_file->close();
 		m_file = nullptr;
-		return FALSE;
+		return false;
 	}
 	// TheSuperHackers @bugfix bobtista 17/09/2026 Preserve the recorded local slot, including -1 for no local player.
 	m_gameInfo.setLocalSlotNum(header.localPlayerIndex);
@@ -932,7 +932,7 @@ Bool RecorderClass::readReplayHeader(ReplayHeader& header, const AsciiString& fi
 		m_file = nullptr;
 	}
 
-	return TRUE;
+	return true;
 }
 
 Bool RecorderClass::simulateReplay(AsciiString filename)
@@ -946,7 +946,7 @@ Bool RecorderClass::simulateReplay(AsciiString filename)
 #if defined(RTS_DEBUG)
 Bool RecorderClass::analyzeReplay( AsciiString filename )
 {
-	m_doingAnalysis = TRUE;
+	m_doingAnalysis = true;
 	return playbackFile(filename);
 }
 
@@ -1029,9 +1029,9 @@ void RecorderClass::handleCRCMessage(UnsignedInt newCRC, Int playerIndex, Bool f
 			// But not when a window with focus is opened, because that can make resuming difficult.
 			if (TheWindowManager->winGetFocus() == nullptr)
 			{
-				Bool pause = TRUE;
-				Bool pauseMusic = FALSE;
-				Bool pauseInput = FALSE;
+				Bool pause = true;
+				Bool pauseMusic = false;
+				Bool pauseInput = false;
 				TheGameLogic->setGamePaused(pause, pauseMusic, pauseInput);
 
 				// Mark this mismatch as seen when we had the chance to pause once.
@@ -1050,11 +1050,11 @@ void RecorderClass::handleCRCMessage(UnsignedInt newCRC, Int playerIndex, Bool f
 Bool RecorderClass::replayMatchesGameVersion(AsciiString filename)
 {
 	ReplayHeader header;
-	if ( readReplayHeader( header, filename, TRUE ) )
+	if ( readReplayHeader( header, filename, true ) )
 	{
 		return replayMatchesGameVersion( header );
 	}
-	return FALSE;
+	return false;
 }
 
 Bool RecorderClass::replayMatchesGameVersion(const ReplayHeader& header)
@@ -1096,7 +1096,7 @@ void RecorderClass::loadQueuedReplay()
 	TheWritableGlobalData->m_loadReplayGame.clear();
 
 	ReplayHeader header;
-	if (!readReplayHeader(header, filename, FALSE))
+	if (!readReplayHeader(header, filename, false))
 	{
 		DEBUG_LOG(("Replay '%s' could not be read", filename.str()));
 		showQueuedReplayLoadFailure();
@@ -1141,10 +1141,10 @@ Bool RecorderClass::playbackFile(AsciiString filename)
 	}
 
 	ReplayHeader header;
-	Bool success = readReplayHeader( header, filename, TRUE );
+	Bool success = readReplayHeader( header, filename, true );
 	if (!success)
 	{
-		return FALSE;
+		return false;
 	}
 
 #ifdef DEBUG_CRASHING
@@ -1231,7 +1231,7 @@ Bool RecorderClass::playbackFile(AsciiString filename)
 	// readNextFrame() closes m_file via stopPlayback() if the first frame cannot be read.
 	if(m_file == nullptr)
 	{
-		return FALSE;
+		return false;
 	}
 
 	TheWritableGlobalData->m_pendingFile = m_gameInfo.getMap();
@@ -1260,7 +1260,7 @@ Bool RecorderClass::playbackFile(AsciiString filename)
 
 	m_currentReplayFilename = filename;
 	m_playbackFrameCount = header.frameCount;
-	return TRUE;
+	return true;
 }
 
 /**

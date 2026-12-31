@@ -862,7 +862,7 @@ class AIMoveAndDeleteState : public AIInternalMoveToState
 public:
 	AIMoveAndDeleteState( StateMachine *machine ) : AIInternalMoveToState( machine, "AIMoveAndDeleteState" )
 	{
-		m_appendGoalPosition = FALSE;
+		m_appendGoalPosition = false;
 	}
 	virtual StateReturnType onEnter() override;
 	virtual void onExit( StateExitType status ) override;
@@ -986,7 +986,7 @@ public:
 	virtual AsciiString getName() const override;
 #endif
 
-	virtual Bool isAttack() const override { return TRUE; }
+	virtual Bool isAttack() const override { return true; }
 
 protected:
 	// snapshot interface
@@ -1058,7 +1058,7 @@ class AIDockState : public State
 {
 	MEMORY_POOL_GLUE_WITH_USERLOOKUP_CREATE(AIDockState, "AIDockState")
 public:
-	AIDockState( StateMachine *machine ) : State( machine, "AIDockState" ), m_dockMachine(nullptr), m_usingPrecisionMovement(FALSE) { }
+	AIDockState( StateMachine *machine ) : State( machine, "AIDockState" ), m_dockMachine(nullptr), m_usingPrecisionMovement(false) { }
 	//~AIDockState();
 	virtual StateReturnType onEnter() override;
 	virtual void onExit( StateExitType status ) override;

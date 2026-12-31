@@ -72,8 +72,8 @@
 
 #include <Utility/algorithm_adapter.h>
 
-void refreshGameList( Bool forceRefresh = FALSE );
-void refreshPlayerList( Bool forceRefresh = FALSE );
+void refreshGameList( Bool forceRefresh = false );
+void refreshPlayerList( Bool forceRefresh = false );
 
 #ifdef DEBUG_LOGGING
 #define PERF_TEST
@@ -95,7 +95,7 @@ static const time_t playerListRefreshInterval = 5000;
 
 void setUnignoreText( WindowLayout *layout, AsciiString nick, GPProfile id);
 static void doSliderTrack(GameWindow *control, Int val);
-Bool DontShowMainMenu = FALSE;
+Bool DontShowMainMenu = false;
 enum { COLUMN_PLAYERNAME = 2 };
 
 // window ids ------------------------------------------------------------------------------
@@ -128,11 +128,11 @@ static GameWindow *parent = nullptr;
 
 static Int groupRoomToJoin = 0;
 static Int	initialGadgetDelay = 2;
-static Bool justEntered = FALSE;
+static Bool justEntered = false;
 
 #if defined(RTS_DEBUG)
-Bool g_fakeCRC = FALSE;
-Bool g_debugSlots = FALSE;
+Bool g_fakeCRC = false;
+Bool g_debugSlots = false;
 #endif
 
 std::list<PeerResponse> TheLobbyQueuedUTMs;
@@ -150,7 +150,7 @@ Bool handleLobbySlashCommands(UnicodeString uText)
 
 	if (message.getCharAt(0) != '/')
 	{
-		return FALSE; // not a slash command
+		return false; // not a slash command
 	}
 
 	AsciiString remainder = message.str() + 1;
@@ -163,19 +163,19 @@ Bool handleLobbySlashCommands(UnicodeString uText)
 		UnicodeString s;
 		s.format(L"Hosting qr2:%d thread:%d", getQR2HostingStatus(), isThreadHosting);
 		TheGameSpyInfo->addText(s, GameSpyColor[GSCOLOR_DEFAULT], nullptr);
-		return TRUE; // was a slash command
+		return true; // was a slash command
 	}
 	else if (token == "me" && uText.getLength()>4)
 	{
-		TheGameSpyInfo->sendChat(UnicodeString(uText.str()+4), TRUE, listboxLobbyPlayers);
-		return TRUE; // was a slash command
+		TheGameSpyInfo->sendChat(UnicodeString(uText.str()+4), true, listboxLobbyPlayers);
+		return true; // was a slash command
 	}
 	else if (token == "refresh")
 	{
 		// Added 2/19/03 added the game refresh
-		refreshGameList(TRUE);
-		refreshPlayerList(TRUE);
-		return TRUE; // was a slash command
+		refreshGameList(true);
+		refreshPlayerList(true);
+		return true; // was a slash command
 	}
 	/*
 	if (token == "togglegamelist")
@@ -204,20 +204,20 @@ Bool handleLobbySlashCommands(UnicodeString uText)
 	{
 		g_fakeCRC = !g_fakeCRC;
 		TheGameSpyInfo->addText(L"Toggled CRC fakery", GameSpyColor[GSCOLOR_DEFAULT], nullptr);
-		return TRUE; // was a slash command
+		return true; // was a slash command
 	}
 	else if (token == "slots")
 	{
 		g_debugSlots = !g_debugSlots;
 		TheGameSpyInfo->addText(L"Toggled SlotList debug", GameSpyColor[GSCOLOR_DEFAULT], nullptr);
-		return TRUE; // was a slash command
+		return true; // was a slash command
 	}
 #endif
 
-	return FALSE; // not a slash command
+	return false; // not a slash command
 }
 
-static Bool s_tryingToHostOrJoin = FALSE;
+static Bool s_tryingToHostOrJoin = false;
 void SetLobbyAttemptHostJoin(Bool start)
 {
 	s_tryingToHostOrJoin = start;
@@ -589,7 +589,7 @@ void WOLLobbyMenuInit( WindowLayout *layout, void *userData )
 	buttonPushed = false;
 	isShuttingDown = false;
 
-	SetLobbyAttemptHostJoin(FALSE); // not trying to host or join
+	SetLobbyAttemptHostJoin(false); // not trying to host or join
 
 	gameListRefreshTime = 0;
 	playerListRefreshTime = 0;
@@ -608,7 +608,7 @@ void WOLLobbyMenuInit( WindowLayout *layout, void *userData )
 
 	buttonJoinID = TheNameKeyGenerator->nameToKey("WOLCustomLobby.wnd:ButtonJoin");
 	buttonJoin = TheWindowManager->winGetWindowFromId(parent, buttonJoinID);
-	buttonJoin->winEnable(FALSE);
+	buttonJoin->winEnable(false);
 
 	buttonBuddyID = TheNameKeyGenerator->nameToKey("WOLCustomLobby.wnd:ButtonBuddy");
 	buttonBuddy = TheWindowManager->winGetWindowFromId(parent, buttonBuddyID);
@@ -635,7 +635,7 @@ void WOLLobbyMenuInit( WindowLayout *layout, void *userData )
 	populateGroupRoomListbox(comboLobbyGroupRooms);
 
 	// Show Menu
-	layout->hide( FALSE );
+	layout->hide( false );
 
 	// if we're not in a room, this will join the best available one
 	if (!TheGameSpyInfo->getCurrentGroupRoom())
@@ -667,7 +667,7 @@ void WOLLobbyMenuInit( WindowLayout *layout, void *userData )
 
 	// animate controls
 //	TheShell->registerWithAnimateManager(parent, WIN_ANIMATION_SLIDE_TOP, TRUE);
-	TheShell->showShellMap(TRUE);
+	TheShell->showShellMap(true);
 	TheGameSpyGame->reset();
 
 	CustomMatchPreferences pref;
@@ -688,12 +688,12 @@ void WOLLobbyMenuInit( WindowLayout *layout, void *userData )
 	raiseMessageBoxes = true;
 
 	TheLobbyQueuedUTMs.clear();
-	justEntered = TRUE;
+	justEntered = true;
 	initialGadgetDelay = 2;
 	GameWindow *win = TheWindowManager->winGetWindowFromId(nullptr, TheNameKeyGenerator->nameToKey("WOLCustomLobby.wnd:GadgetParent"));
 	if(win)
-		win->winHide(TRUE);
-	DontShowMainMenu = TRUE;
+		win->winHide(true);
+	DontShowMainMenu = true;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -705,7 +705,7 @@ static void shutdownComplete( WindowLayout *layout )
 	isShuttingDown = false;
 
 	// hide the layout
-	layout->hide( TRUE );
+	layout->hide( true );
 
 	// our shutdown is complete
 	TheShell->shutdownComplete( layout, (nextScreen != nullptr) );
@@ -732,11 +732,11 @@ void WOLLobbyMenuShutdown( WindowLayout *layout, void *userData )
 //	}
 	if (GetGameInfoListBox())
 	{
-		pref.setUsesLongGameList(FALSE);
+		pref.setUsesLongGameList(false);
 	}
 	else
 	{
-		pref.setUsesLongGameList(TRUE);
+		pref.setUsesLongGameList(true);
 	}
 	pref.write();
 
@@ -765,7 +765,7 @@ void WOLLobbyMenuShutdown( WindowLayout *layout, void *userData )
 	}
 
 	TheShell->reverseAnimatewindow();
-	DontShowMainMenu = FALSE;
+	DontShowMainMenu = false;
 
 	RaiseGSMessageBox();
 	TheTransitionHandler->reverse("WOLCustomLobbyFade");
@@ -881,7 +881,7 @@ void WOLLobbyMenuUpdate( WindowLayout * layout, void *userData)
 			TheTransitionHandler->remove("MainMenuDefaultMenuLogoFade");
 			TheTransitionHandler->setGroup("WOLCustomLobbyFade");
 			initialGadgetDelay = 2;
-			justEntered = FALSE;
+			justEntered = false;
 		}
 		else
 			initialGadgetDelay--;
@@ -915,8 +915,8 @@ void WOLLobbyMenuUpdate( WindowLayout * layout, void *userData)
 #endif // PERF_TEST
 
 		Int allowedMessages = TheGameSpyInfo->getMaxMessagesPerUpdate();
-		Bool sawImportantMessage = FALSE;
-		Bool shouldRepopulatePlayers = FALSE;
+		Bool sawImportantMessage = false;
+		Bool shouldRepopulatePlayers = false;
 		PeerResponse resp;
 		while (allowedMessages-- && !sawImportantMessage && TheGameSpyPeerMessageQueue->getResponse( resp ))
 		{
@@ -927,7 +927,7 @@ void WOLLobbyMenuUpdate( WindowLayout * layout, void *userData)
 			switch (resp.peerResponseType)
 			{
 			case PeerResponse::PEERRESPONSE_JOINGROUPROOM:
-				sawImportantMessage = TRUE;
+				sawImportantMessage = true;
 				if (resp.joinGroupRoom.ok)
 				{
 					//buttonPushed = true;
@@ -948,14 +948,14 @@ void WOLLobbyMenuUpdate( WindowLayout * layout, void *userData)
 					TheGameSpyInfo->joinBestGroupRoom();
 				}
 				populateGroupRoomListbox(comboLobbyGroupRooms);
-				shouldRepopulatePlayers = TRUE;
+				shouldRepopulatePlayers = true;
 				break;
 			case PeerResponse::PEERRESPONSE_PLAYERCHANGEDFLAGS:
 				{
 					PlayerInfo p;
 					fillPlayerInfo(&resp, &p);
 					TheGameSpyInfo->updatePlayerInfo(p);
-					shouldRepopulatePlayers = TRUE;
+					shouldRepopulatePlayers = true;
 				}
 				break;
 			case PeerResponse::PEERRESPONSE_PLAYERCHANGEDNICK:
@@ -963,7 +963,7 @@ void WOLLobbyMenuUpdate( WindowLayout * layout, void *userData)
 					PlayerInfo p;
 					fillPlayerInfo(&resp, &p);
 					TheGameSpyInfo->updatePlayerInfo(p);
-					shouldRepopulatePlayers = TRUE;
+					shouldRepopulatePlayers = true;
 				}
 				break;
 			case PeerResponse::PEERRESPONSE_PLAYERINFO:
@@ -971,7 +971,7 @@ void WOLLobbyMenuUpdate( WindowLayout * layout, void *userData)
 					PlayerInfo p;
 					fillPlayerInfo(&resp, &p);
 					TheGameSpyInfo->updatePlayerInfo(p);
-					shouldRepopulatePlayers = TRUE;
+					shouldRepopulatePlayers = true;
 				}
 				break;
 			case PeerResponse::PEERRESPONSE_PLAYERJOIN:
@@ -981,7 +981,7 @@ void WOLLobbyMenuUpdate( WindowLayout * layout, void *userData)
 						PlayerInfo p;
 						fillPlayerInfo(&resp, &p);
 						TheGameSpyInfo->updatePlayerInfo(p);
-						shouldRepopulatePlayers = TRUE;
+						shouldRepopulatePlayers = true;
 					}
 				}
 				break;
@@ -997,7 +997,7 @@ void WOLLobbyMenuUpdate( WindowLayout * layout, void *userData)
 					PlayerInfo p;
 					fillPlayerInfo(&resp, &p);
 					TheGameSpyInfo->playerLeftGroupRoom(resp.nick.c_str());
-					shouldRepopulatePlayers = TRUE;
+					shouldRepopulatePlayers = true;
 				}
 				break;
 			case PeerResponse::PEERRESPONSE_MESSAGE:
@@ -1008,7 +1008,7 @@ void WOLLobbyMenuUpdate( WindowLayout * layout, void *userData)
 				break;
 			case PeerResponse::PEERRESPONSE_DISCONNECT:
 				{
-					sawImportantMessage = TRUE;
+					sawImportantMessage = true;
 					UnicodeString title, body;
 					AsciiString disconMunkee;
 					disconMunkee.format("GUI:GSDisconReason%d", resp.discon.reason);
@@ -1022,8 +1022,8 @@ void WOLLobbyMenuUpdate( WindowLayout * layout, void *userData)
 				break;
 			case PeerResponse::PEERRESPONSE_CREATESTAGINGROOM:
 				{
-					sawImportantMessage = TRUE;
-					SetLobbyAttemptHostJoin(FALSE);
+					sawImportantMessage = true;
+					SetLobbyAttemptHostJoin(false);
 					if (resp.createStagingRoom.result == PEERJoinSuccess)
 					{
 						// Woohoo!  On to our next screen!
@@ -1037,19 +1037,19 @@ void WOLLobbyMenuUpdate( WindowLayout * layout, void *userData)
 				break;
 			case PeerResponse::PEERRESPONSE_JOINSTAGINGROOM:
 				{
-					sawImportantMessage = TRUE;
-					SetLobbyAttemptHostJoin(FALSE);
-					Bool isHostPresent = TRUE;
+					sawImportantMessage = true;
+					SetLobbyAttemptHostJoin(false);
+					Bool isHostPresent = true;
 					if (resp.joinStagingRoom.ok == PEERTrue)
 					{
 						GameSpyStagingRoom *room = TheGameSpyInfo->getCurrentStagingRoom();
 						if (!room)
 						{
-							isHostPresent = FALSE;
+							isHostPresent = false;
 						}
 						else
 						{
-							isHostPresent = FALSE;
+							isHostPresent = false;
 							for (Int i=0; i<MAX_SLOTS; ++i)
 							{
 								AsciiString hostName;
@@ -1058,7 +1058,7 @@ void WOLLobbyMenuUpdate( WindowLayout * layout, void *userData)
 								if (strcmp(hostName.str(), firstPlayer) == 0)
 								{
 									DEBUG_LOG(("Saw host %s == %s in slot %d", hostName.str(), firstPlayer, i));
-									isHostPresent = TRUE;
+									isHostPresent = true;
 								}
 							}
 						}
@@ -1135,22 +1135,22 @@ void WOLLobbyMenuUpdate( WindowLayout * layout, void *userData)
 
 						//if (ParseAsciiStringToGameInfo(&room, resp.stagingRoomMapName.c_str()))
 						//if (ParseAsciiStringToGameInfo(&room, resp.stagingServerGameOptions.c_str()))
-						Bool serverOk = TRUE;
+						Bool serverOk = true;
 						if (resp.stagingRoomMapName.empty())
 						{
-							serverOk = FALSE;
+							serverOk = false;
 						}
 						// fix for ghost game problem - need to iterate over all resp.stagingRoomPlayerNames[i]
-						Bool sawSelf = FALSE;
+						Bool sawSelf = false;
 						//for (Int i=0; i<MAX_SLOTS; ++i)
 						//{
 							if (TheGameSpyInfo->getLocalName() == resp.stagingRoomPlayerNames[0].c_str())
 							{
-								sawSelf = TRUE; // don't show ghost games for myself
+								sawSelf = true; // don't show ghost games for myself
 							}
 						//}
 						if (sawSelf)
-							serverOk = FALSE;
+							serverOk = false;
 
 						if (serverOk)
 						{
@@ -1431,7 +1431,7 @@ WindowMsgHandledType WOLLobbyMenuSystem( GameWindow *window, UnsignedInt msg,
 			{
 				// if we're givin the opportunity to take the keyboard focus we must say we want it
 				if( mData1 == TRUE )
-					*(Bool *)mData2 = TRUE;
+					*(Bool *)mData2 = true;
 
 				return MSG_HANDLED;
 			}
@@ -1446,7 +1446,7 @@ WindowMsgHandledType WOLLobbyMenuSystem( GameWindow *window, UnsignedInt msg,
 					int rowSelected = mData2;
 					if( rowSelected >= 0 )
 					{
-						buttonJoin->winEnable(TRUE);
+						buttonJoin->winEnable(true);
 						static UnsignedInt lastFrame = 0;
 						static Int lastID = -1;
 						UnsignedInt now = TheGameClient->getFrame();
@@ -1465,7 +1465,7 @@ WindowMsgHandledType WOLLobbyMenuSystem( GameWindow *window, UnsignedInt msg,
 					}
 					else
 					{
-						buttonJoin->winEnable(FALSE);
+						buttonJoin->winEnable(false);
 					}
 					if (GetGameInfoListBox())
 					{
@@ -1497,7 +1497,7 @@ WindowMsgHandledType WOLLobbyMenuSystem( GameWindow *window, UnsignedInt msg,
 					// Leave any group room, then pop off the screen
 					TheGameSpyInfo->leaveGroupRoom();
 
-					SetLobbyAttemptHostJoin( TRUE ); // pretend, since we don't want to queue up another action
+					SetLobbyAttemptHostJoin( true ); // pretend, since we don't want to queue up another action
 					buttonPushed = true;
 					nextScreen = "Menus/WOLWelcomeMenu.wnd";
 					TheShell->pop();
@@ -1506,15 +1506,15 @@ WindowMsgHandledType WOLLobbyMenuSystem( GameWindow *window, UnsignedInt msg,
 				else if ( controlID == buttonRefreshID )
 				{
 					// Added 2/17/03 added the game refresh button
-					refreshGameList(TRUE);
-					refreshPlayerList(TRUE);
+					refreshGameList(true);
+					refreshPlayerList(true);
 				}
 				else if ( controlID == buttonHostID )
 				{
 					if (s_tryingToHostOrJoin)
 						break;
 
-					SetLobbyAttemptHostJoin( TRUE );
+					SetLobbyAttemptHostJoin( true );
 					TheLobbyQueuedUTMs.clear();
 					groupRoomToJoin = TheGameSpyInfo->getCurrentGroupRoom();
 					GameSpyOpenOverlay(GSOVERLAY_GAMEOPTIONS);
@@ -1574,7 +1574,7 @@ WindowMsgHandledType WOLLobbyMenuSystem( GameWindow *window, UnsignedInt msg,
 								TheGameSpyGame->setGameName(roomToJoin->getGameName());
 								TheGameSpyGame->setLadderIP(roomToJoin->getLadderIP());
 								TheGameSpyGame->setLadderPort(roomToJoin->getLadderPort());
-								SetLobbyAttemptHostJoin( TRUE );
+								SetLobbyAttemptHostJoin( true );
 								if (roomToJoin->getHasPassword())
 								{
 									GameSpyOpenOverlay(GSOVERLAY_GAMEPASSWORD);
@@ -1619,7 +1619,7 @@ WindowMsgHandledType WOLLobbyMenuSystem( GameWindow *window, UnsignedInt msg,
 					if (!txtInput.isEmpty())
 					{
 						// Send the message
-						TheGameSpyInfo->sendChat( txtInput, FALSE, listboxLobbyPlayers ); // 'emote' button now just sends text
+						TheGameSpyInfo->sendChat( txtInput, false, listboxLobbyPlayers ); // 'emote' button now just sends text
 					}
 				}
 
@@ -1655,7 +1655,7 @@ WindowMsgHandledType WOLLobbyMenuSystem( GameWindow *window, UnsignedInt msg,
 								RefreshGameListBoxes();
 								PeerRequest req;
 								req.peerRequestType = PeerRequest::PEERREQUEST_STARTGAMELIST;
-								req.gameList.restrictGameList = TRUE;
+								req.gameList.restrictGameList = true;
 								TheGameSpyPeerMessageQueue->addRequest(req);
 							}
 						}
@@ -1712,7 +1712,7 @@ WindowMsgHandledType WOLLobbyMenuSystem( GameWindow *window, UnsignedInt msg,
 					if (it != TheGameSpyInfo->getPlayerInfoMap()->end())
 						profileID = it->second.m_profileID;
 
-					Bool isBuddy = FALSE;
+					Bool isBuddy = false;
 					if (profileID <= 0)
 						rcLayout = TheWindowManager->winCreateLayout("Menus/RCNoProfileMenu.wnd");
 					else
@@ -1724,7 +1724,7 @@ WindowMsgHandledType WOLLobbyMenuSystem( GameWindow *window, UnsignedInt msg,
 						else if(TheGameSpyInfo->isBuddy(profileID))
 						{
 							rcLayout = TheWindowManager->winCreateLayout("Menus/RCBuddiesMenu.wnd");
-							isBuddy = TRUE;
+							isBuddy = true;
 						}
 						else
 							rcLayout = TheWindowManager->winCreateLayout("Menus/RCNonBuddiesMenu.wnd");
@@ -1737,7 +1737,7 @@ WindowMsgHandledType WOLLobbyMenuSystem( GameWindow *window, UnsignedInt msg,
 					rcMenu = rcLayout->getFirstWindow();
 					rcMenu->winGetLayout()->runInit();
 					rcMenu->winBringToTop();
-					rcMenu->winHide(FALSE);
+					rcMenu->winHide(false);
 					setUnignoreText( rcLayout, aName, profileID);
 					ICoord2D rcSize, rcPos;
 					rcMenu->winGetSize(&rcSize.x, &rcSize.y);
@@ -1789,7 +1789,7 @@ WindowMsgHandledType WOLLobbyMenuSystem( GameWindow *window, UnsignedInt msg,
 								rcMenu = rcLayout->getFirstWindow();
 								rcMenu->winGetLayout()->runInit();
 								rcMenu->winBringToTop();
-								rcMenu->winHide(FALSE);
+								rcMenu->winHide(false);
 								rcMenu->winSetPosition(rc->mouseX, rc->mouseY);
 
 								rcMenu->winSetUserData((void *)selectedID);

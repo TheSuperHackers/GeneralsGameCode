@@ -38,10 +38,10 @@ void parseInt( INI* ini, void * /*instance*/, void *store, const void* userData 
 	DrawGroupInfo *dgi = (DrawGroupInfo*) store;
 	if (userData == nullptr) {
 		store = &dgi->m_pixelOffsetX;
-		dgi->m_usingPixelOffsetX = TRUE;
+		dgi->m_usingPixelOffsetX = true;
 	} else {
 		store = &dgi->m_pixelOffsetY;
-		dgi->m_usingPixelOffsetY = TRUE;
+		dgi->m_usingPixelOffsetY = true;
 	}
 
 	INI::parseInt(ini, nullptr, store, nullptr);
@@ -52,10 +52,10 @@ void parsePercentToReal( INI* ini, void * /*instance*/, void *store, const void*
 	DrawGroupInfo *dgi = (DrawGroupInfo*) store;
 	if (userData == nullptr) {
 		store = &dgi->m_pixelOffsetX;
-		dgi->m_usingPixelOffsetX = FALSE;
+		dgi->m_usingPixelOffsetX = false;
 	} else {
 		store = &dgi->m_pixelOffsetY;
-		dgi->m_usingPixelOffsetY = FALSE;
+		dgi->m_usingPixelOffsetY = false;
 	}
 
 	INI::parsePercentToReal(ini, nullptr, store, nullptr);

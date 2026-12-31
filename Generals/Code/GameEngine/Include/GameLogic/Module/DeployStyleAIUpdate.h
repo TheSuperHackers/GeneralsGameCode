@@ -58,7 +58,7 @@ public:
 		m_packTime = 0;
 		m_resetTurretBeforePacking = false;
 		m_turretsFunctionOnlyWhenDeployed = false;
-		m_turretsMustCenterBeforePacking = FALSE;
+		m_turretsMustCenterBeforePacking = false;
 	}
 
 	static void buildFieldParse(MultiIniFieldParse& p)

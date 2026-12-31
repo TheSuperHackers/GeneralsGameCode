@@ -197,7 +197,7 @@ static UnsignedByte * generatePreview( const ThingTemplate *tt )
 		scale = tt->getAssetScale();
 	}
 	// set render object, or create if we need to
-	if( modelName.isEmpty() == FALSE &&
+	if( modelName.isEmpty() == false &&
 			!modelName.startsWith("No ") )
 	{
 	 	WW3DAssetManager *pMgr = W3DAssetManager::Get_Instance();

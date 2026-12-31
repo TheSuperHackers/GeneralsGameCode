@@ -564,44 +564,44 @@ GlobalData::GlobalData()
 	m_next = nullptr;
 
 #if defined(RTS_DEBUG) || defined(_ALLOW_DEBUG_CHEATS_IN_RELEASE)
-	m_specialPowerUsesDelay = TRUE;
+	m_specialPowerUsesDelay = true;
 #endif
-  m_TiVOFastMode = FALSE;
+  m_TiVOFastMode = false;
 
 #if defined(RTS_DEBUG) || ENABLE_CONFIGURABLE_SHROUD
-	m_shroudOn = TRUE;
+	m_shroudOn = true;
 #endif
 
 #if defined(RTS_DEBUG)
 	m_wireframe = 0;
-	m_stateMachineDebug = FALSE;
-	m_useCameraConstraints = TRUE;
-	m_fogOfWarOn = FALSE;
-	m_jabberOn = FALSE;
-	m_munkeeOn = FALSE;
-	m_showCollisionExtents = FALSE;
-  m_showAudioLocations = FALSE;
-	m_debugCamera = FALSE;
-	m_debugVisibility = FALSE;
+	m_stateMachineDebug = false;
+	m_useCameraConstraints = true;
+	m_fogOfWarOn = false;
+	m_jabberOn = false;
+	m_munkeeOn = false;
+	m_showCollisionExtents = false;
+  m_showAudioLocations = false;
+	m_debugCamera = false;
+	m_debugVisibility = false;
 	m_debugVisibilityTileCount = 32;	// default to 32.
 	m_debugVisibilityTileDuration = LOGICFRAMES_PER_SECOND;
-	m_debugProjectilePath = FALSE;
+	m_debugProjectilePath = false;
 	m_debugProjectileTileWidth = 10;
 	m_debugProjectileTileDuration = LOGICFRAMES_PER_SECOND;
-	m_debugThreatMap = FALSE;
+	m_debugThreatMap = false;
 	m_maxDebugThreat = 5000;
 	m_debugThreatMapTileDuration = LOGICFRAMES_PER_SECOND;
-	m_debugCashValueMap = FALSE;
+	m_debugCashValueMap = false;
 	m_maxDebugValue = 10000;
 	m_debugCashValueMapTileDuration = LOGICFRAMES_PER_SECOND;
 	m_vTune = false;
-	m_checkForLeaks = TRUE;
+	m_checkForLeaks = true;
 	m_benchmarkTimer = -1;
 	m_saveAtFrame = 0;
 	m_saveToFile = "commandline.sav";
 
 
-	m_allowUnselectableSelection = FALSE;
+	m_allowUnselectableSelection = false;
 	m_disableCameraFade = false;
 	m_disableScriptedInputDisabling = false;
 	m_disableMilitaryCaption = false;
@@ -610,67 +610,67 @@ GlobalData::GlobalData()
 	m_latencyPeriod = 0;
 	m_latencyNoise = 0;
 	m_packetLoss = 0;
-	m_saveStats = FALSE;
-	m_saveAllStats = FALSE;
-	m_useLocalMOTD = FALSE;
+	m_saveStats = false;
+	m_saveAllStats = false;
+	m_useLocalMOTD = false;
 	m_baseStatsDir = ".\\";
 	m_MOTDPath = "MOTD.txt";
-	m_extraLogging = FALSE;
+	m_extraLogging = false;
 #endif
 
 #ifdef DEBUG_CRASHING
-	m_debugIgnoreAsserts = FALSE;
+	m_debugIgnoreAsserts = false;
 #endif
 
 #ifdef DEBUG_STACKTRACE
-	m_debugIgnoreStackTrace = FALSE;
+	m_debugIgnoreStackTrace = false;
 #endif
 
 	m_playStats = -1;
-	m_incrementalAGPBuf = FALSE;
+	m_incrementalAGPBuf = false;
 	m_mapName.clear();
 	m_moveHintName.clear();
 	m_useTrees = 0;
-	m_useTreeSway = TRUE;
-	m_useDrawModuleLOD = FALSE;
-	m_useHeatEffects = TRUE;
-	m_useFpsLimit = FALSE;
-	m_dumpAssetUsage = FALSE;
+	m_useTreeSway = true;
+	m_useDrawModuleLOD = false;
+	m_useHeatEffects = true;
+	m_useFpsLimit = false;
+	m_dumpAssetUsage = false;
 	m_framesPerSecondLimit = 0;
 	m_chipSetType = 0;
-	m_headless = FALSE;
+	m_headless = false;
 	m_windowed = 0;
 	m_xResolution = DEFAULT_DISPLAY_WIDTH;
 	m_yResolution = DEFAULT_DISPLAY_HEIGHT;
 	m_maxShellScreens = 0;
-	m_useCloudMap = FALSE;
+	m_useCloudMap = false;
 	m_use3WayTerrainBlends = 1;
-	m_useLightMap = FALSE;
-	m_bilinearTerrainTex = FALSE;
-	m_trilinearTerrainTex = FALSE;
-	m_multiPassTerrain = FALSE;
-	m_adjustCliffTextures = FALSE;
-	m_stretchTerrain = FALSE;
-	m_useHalfHeightMap = FALSE;
+	m_useLightMap = false;
+	m_bilinearTerrainTex = false;
+	m_trilinearTerrainTex = false;
+	m_multiPassTerrain = false;
+	m_adjustCliffTextures = false;
+	m_stretchTerrain = false;
+	m_useHalfHeightMap = false;
 	m_terrainLOD = TERRAIN_LOD_AUTOMATIC;
 	m_terrainLODTargetTimeMS = 0;
-	m_enableDynamicLOD = TRUE;
-	m_enableStaticLOD = TRUE;
-	m_rightMouseAlwaysScrolls = FALSE;
+	m_enableDynamicLOD = true;
+	m_enableStaticLOD = true;
+	m_rightMouseAlwaysScrolls = false;
 	m_jpegQuality = DEFAULT_JPEG_QUALITY;
-	m_useWaterPlane = FALSE;
-	m_useCloudPlane = FALSE;
+	m_useWaterPlane = false;
+	m_useCloudPlane = false;
 	m_downwindAngle = ( -0.785f );//Northeast!
-	m_useShadowVolumes = FALSE;
-	m_useShadowDecals = FALSE;
+	m_useShadowVolumes = false;
+	m_useShadowDecals = false;
 	m_textureReductionFactor = -1;
-	m_enableBehindBuildingMarkers = TRUE;
-	m_scriptDebug = FALSE;
-	m_particleEdit = FALSE;
-	m_displayDebug = FALSE;
-	m_winCursors = TRUE;
-	m_constantDebugUpdate = FALSE;
-	m_showTeamDot = FALSE;
+	m_enableBehindBuildingMarkers = true;
+	m_scriptDebug = false;
+	m_particleEdit = false;
+	m_displayDebug = false;
+	m_winCursors = true;
+	m_constantDebugUpdate = false;
+	m_showTeamDot = false;
 	m_fixedSeed = -1; // disabled
 	m_horizontalScrollSpeedFactor = 1.0;
 	m_verticalScrollSpeedFactor = 1.0;
@@ -682,9 +682,9 @@ GlobalData::GlobalData()
 	m_waterExtentY = 0.0f;
 	m_waterType = 0;
 	m_featherWater = FALSE;
-	m_showSoftWaterEdge = TRUE;	//display soft water edge
-	m_usingWaterTrackEditor = FALSE;
-	m_isWorldBuilder = FALSE;
+	m_showSoftWaterEdge = true;	//display soft water edge
+	m_usingWaterTrackEditor = false;
+	m_isWorldBuilder = false;
 
 	m_showMetrics = false;
 
@@ -726,8 +726,8 @@ GlobalData::GlobalData()
 
 	m_timeOfDay = TIME_OF_DAY_AFTERNOON;
 	m_weather = WEATHER_NORMAL;
-	m_makeTrackMarks = FALSE;
-	m_hideGarrisonFlags = FALSE;
+	m_makeTrackMarks = false;
+	m_hideGarrisonFlags = false;
 	m_forceModelsToFollowTimeOfDay = true;
 	m_forceModelsToFollowWeather = true;
 
@@ -787,20 +787,20 @@ GlobalData::GlobalData()
 
 	m_baseValuePerSupplyBox = 100;
 
-	m_audioOn = TRUE;
-	m_musicOn = TRUE;
-	m_soundsOn = TRUE;
-	m_sounds3DOn = TRUE;
-	m_speechOn = TRUE;
-	m_videoOn = TRUE;
-	m_disableCameraMovement = FALSE;
+	m_audioOn = true;
+	m_musicOn = true;
+	m_soundsOn = true;
+	m_sounds3DOn = true;
+	m_speechOn = true;
+	m_videoOn = true;
+	m_disableCameraMovement = false;
 	m_maxVisibleTranslucentObjects = 512;
 	m_maxVisibleOccluderObjects = 512;
 	m_maxVisibleOccludeeObjects = 512;
 	m_maxVisibleNonOccluderOrOccludeeObjects = 512;
 	m_occludedLuminanceScale = 0.5f;
 
-	m_useFX = TRUE;
+	m_useFX = true;
 
 //	m_inGame = FALSE;
 
@@ -834,18 +834,18 @@ GlobalData::GlobalData()
 	m_getHealedAnimationName.clear();
 	m_specialPowerViewObjectName.clear();
 
-	m_drawEntireTerrain = FALSE;
+	m_drawEntireTerrain = false;
 	m_maxParticleCount = 0;
 	m_maxFieldParticleCount = 30;
 
 	m_debugAI = AI_DEBUG_NONE;
-	m_debugSupplyCenterPlacement = FALSE;
-	m_debugAIObstacles = FALSE;
-	m_showClientPhysics = TRUE;
-	m_showTerrainNormals = FALSE;
-	m_showObjectHealth = FALSE;
+	m_debugSupplyCenterPlacement = false;
+	m_debugAIObstacles = false;
+	m_showClientPhysics = true;
+	m_showTerrainNormals = false;
+	m_showObjectHealth = false;
 
-	m_particleEdit = FALSE;
+	m_particleEdit = false;
 
 	m_viewportHeightScale = 0.80f; // Default value for the original Control Bar.
 
@@ -866,9 +866,9 @@ GlobalData::GlobalData()
 	m_stealthFriendlyOpacity = 0.5f;
 	m_defaultOcclusionDelay = LOGICFRAMES_PER_SECOND * 3;	//default to 3 seconds
 
-	m_preloadAssets = FALSE;
-	m_preloadEverything = FALSE;
-	m_preloadReport = FALSE;
+	m_preloadAssets = false;
+	m_preloadEverything = false;
+	m_preloadReport = false;
 
 	m_netMinPlayers = 1; // allowing sandbox mode
 
@@ -893,7 +893,7 @@ GlobalData::GlobalData()
 	m_standardMinefieldDistance = 40.0f;
 
 	m_objectPlacementOpacity = 0.45f;
-	m_objectPlacementShadows = TRUE;
+	m_objectPlacementShadows = true;
 
 	m_groupSelectMinSelectSize = 5;
 	m_groupSelectVolumeBase = 0.5f;
@@ -901,7 +901,7 @@ GlobalData::GlobalData()
 	m_maxUnitSelectSounds = 8;
 
 	m_selectionFlashSaturationFactor = 0.5f; /// how colorful should the selection flash be? 0-4
-	m_selectionFlashHouseColor = FALSE;  /// skip the house color and just use white.
+	m_selectionFlashHouseColor = false;  /// skip the house color and just use white.
 
 	m_cameraAudibleRadius = 500.0;
 	m_groupMoveClickToGatherFactor = 1.0f;
@@ -950,12 +950,12 @@ GlobalData::GlobalData()
 	m_firewallBehavior = FirewallHelperClass::FIREWALL_TYPE_UNKNOWN;
 	m_firewallPortOverride = 0;
 	m_firewallPortAllocationDelta = 0;
-	m_loadScreenDemo = FALSE;
+	m_loadScreenDemo = false;
 	m_disableRender = false;
 
-	m_saveCameraInReplay = FALSE;
-	m_useCameraInReplay = FALSE;
-	m_enablePlayerObserver = FALSE;
+	m_saveCameraInReplay = false;
+	m_useCameraInReplay = false;
+	m_enablePlayerObserver = false;
 
 	m_networkLatencyFontSize = 8;
 	m_renderFpsFontSize = 8;
@@ -963,12 +963,12 @@ GlobalData::GlobalData()
 	m_gameTimeFontSize = 8;
 	m_playerInfoListFontSize = 8;
 
-	m_showMoneyPerMinute = FALSE;
-	m_allowMoneyPerMinuteForPlayer = FALSE;
+	m_showMoneyPerMinute = false;
+	m_allowMoneyPerMinuteForPlayer = false;
 
 	m_gameWindowTransitionSpeedMultiplier = 1.0f;
 
-	m_debugShowGraphicalFramerate = FALSE;
+	m_debugShowGraphicalFramerate = false;
 
 	// By default, show all asserts.
 
@@ -987,12 +987,12 @@ GlobalData::GlobalData()
 	m_networkPlayerTimeoutTime = 60000;
 	m_networkDisconnectScreenNotifyTime = 15000;
 
-	m_isBreakableMovie = FALSE;
-	m_breakTheMovie = FALSE;
+	m_isBreakableMovie = false;
+	m_breakTheMovie = false;
 
 	setTimeOfDay( m_timeOfDay );
 
-	m_buildMapCache = FALSE;
+	m_buildMapCache = false;
 	m_initialFile.clear();
 	m_pendingFile.clear();
 
@@ -1014,37 +1014,37 @@ GlobalData::GlobalData()
 	m_weaponBonusSet = newInstance(WeaponBonusSet);
 
 	m_shellMapName.set("Maps\\ShellMap1\\ShellMap1.map");
-	m_shellMapOn =TRUE;
-	m_playIntro = TRUE;
-	m_playSizzle = TRUE;
-	m_loadScreenRender = FALSE;
+	m_shellMapOn =true;
+	m_playIntro = true;
+	m_playSizzle = true;
+	m_loadScreenRender = false;
 
 	m_keyboardDefaultScrollFactor = m_keyboardScrollFactor = 0.5f;
-	m_drawScrollAnchor = FALSE;
-	m_moveScrollAnchor = FALSE;
+	m_drawScrollAnchor = false;
+	m_moveScrollAnchor = false;
 	m_scrollAmountCutoff = 10.0f;
 	m_cameraAdjustSpeed = 0.1f;
-	m_enforceMaxCameraHeight = TRUE;
+	m_enforceMaxCameraHeight = true;
 
-	m_animateWindows = TRUE;
+	m_animateWindows = true;
 
 	m_iniCRC = 0;
 	m_exeCRC = 0;
 
 	m_movementPenaltyDamageState = BODY_REALLYDAMAGED;
 
-	m_shouldUpdateTGAToDDS = FALSE;
+	m_shouldUpdateTGAToDDS = false;
 
 	// Default DoubleClickTime to System double click time.
 	m_doubleClickTimeMS = GetDoubleClickTime(); // Note: This is actual MS, not frames.
 
 #ifdef DUMP_PERF_STATS
-	m_dumpPerformanceStatistics = FALSE;
-  m_dumpStatsAtInterval = FALSE;
+	m_dumpPerformanceStatistics = false;
+  m_dumpStatsAtInterval = false;
   m_statsInterval = 30;
 #endif
 
-	m_forceBenchmark = FALSE;	///<forces running of CPU detection benchmark, even on known cpu's.
+	m_forceBenchmark = false;	///<forces running of CPU detection benchmark, even on known cpu's.
 
 	m_keyboardCameraRotateSpeed = 0.1f;
 
@@ -1056,15 +1056,15 @@ GlobalData::GlobalData()
 	//-allAdvice feature
 	//m_allAdvice = FALSE;
 
-	m_useAlternateMouse = FALSE;
+	m_useAlternateMouse = false;
 #if RTS_GENERALS
 	// disable mouse scrolling in alternate mouse mode, per Harvard 7/15/03
-	m_useRightMouseScrollWithAlternateMouse = FALSE;
+	m_useRightMouseScrollWithAlternateMouse = false;
 #else
-	m_useRightMouseScrollWithAlternateMouse = TRUE;
+	m_useRightMouseScrollWithAlternateMouse = true;
 #endif
-	m_clientRetaliationModeEnabled = TRUE; //On by default.
-	m_doubleClickAttackMove = FALSE;
+	m_clientRetaliationModeEnabled = true; //On by default.
+	m_doubleClickAttackMove = false;
 
 }
 
@@ -1090,7 +1090,7 @@ Bool GlobalData::setTimeOfDay( TimeOfDay tod )
 {
 	if( tod >= TIME_OF_DAY_COUNT || tod < TIME_OF_DAY_FIRST )
 	{
-		return FALSE;
+		return false;
 	}
 
 	m_timeOfDay = tod;
@@ -1100,7 +1100,7 @@ Bool GlobalData::setTimeOfDay( TimeOfDay tod )
 		m_terrainLightPos[i] = m_terrainLighting[ tod ][i].lightPos;
 	}
 
-	return TRUE;
+	return true;
 
 }
 

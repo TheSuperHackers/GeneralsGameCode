@@ -69,7 +69,7 @@ RailedTransportAIUpdate::RailedTransportAIUpdate( Thing *thing, const ModuleData
 											 : AIUpdateInterface( thing, moduleData )
 {
 
-	m_inTransit = FALSE;
+	m_inTransit = false;
 	for( Int i = 0; i < MAX_WAYPOINT_PATHS; ++i )
 	{
 
@@ -79,7 +79,7 @@ RailedTransportAIUpdate::RailedTransportAIUpdate( Thing *thing, const ModuleData
 	}
 	m_numPaths = 0;
 	m_currentPath = INVALID_PATH;
-	m_waypointDataLoaded = FALSE;
+	m_waypointDataLoaded = false;
 
 }
 
@@ -123,7 +123,7 @@ void RailedTransportAIUpdate::loadWaypointData()
 	}
 
 	// waypoint data is loaded
-	m_waypointDataLoaded = TRUE;
+	m_waypointDataLoaded = true;
 
 }
 
@@ -181,7 +181,7 @@ void RailedTransportAIUpdate::pickAndMoveToInitialLocation()
 	m_currentPath = closestPath;
 
 	// we are now "in transit"
-	setInTransit( TRUE );
+	setInTransit( true );
 
 }
 
@@ -192,7 +192,7 @@ UpdateSleepTime RailedTransportAIUpdate::update()
 	Object *us = getObject();
 
 	// load the waypoint data if not loaded
-	if( m_waypointDataLoaded == FALSE )
+	if( m_waypointDataLoaded == false )
 		loadWaypointData();
 
 	// extend base class
@@ -202,7 +202,7 @@ UpdateSleepTime RailedTransportAIUpdate::update()
 	// railed transports move ultra accurate like
 	Locomotor *currentLocomotor = getCurLocomotor();
 	if( currentLocomotor )
-		currentLocomotor->setUltraAccurate( TRUE );
+		currentLocomotor->setUltraAccurate( true );
 
 	//
 	// if we have no current path selected pick one and move to the end waypoint of that
@@ -243,13 +243,13 @@ UpdateSleepTime RailedTransportAIUpdate::update()
 			{
 
 				// we are no longer in transit
-				setInTransit( FALSE );
+				setInTransit( false );
 
 			}
 		}
 		else
 		{
-			setInTransit( FALSE );
+			setInTransit( false );
 		}
 
 	}
@@ -264,7 +264,7 @@ void RailedTransportAIUpdate::aiDoCommand( const AICommandParms *parms )
 {
 
 	// if not allowed to respond to any command get out of here
-	if( isAllowedToRespondToAiCommands(parms) == FALSE )
+	if( isAllowedToRespondToAiCommands(parms) == false )
 		return;
 
 	// we ignore all commands from the player except the one to start a transit and to unload
@@ -330,7 +330,7 @@ void RailedTransportAIUpdate::privateExecuteRailedTransport( CommandSourceType c
 	aiFollowWaypointPath( startWaypoint, CMD_FROM_AI );
 
 	// we are now in transit
-	setInTransit( TRUE );
+	setInTransit( true );
 
 }
 
@@ -355,7 +355,7 @@ void RailedTransportAIUpdate::privateEvacuate( Int exposeStealthUnits, CommandSo
 		return;
 
 	// can't unload when in transit
-	if( m_inTransit == TRUE )
+	if( m_inTransit == true )
 		return;
 
 	// cannot evacuate when we're loading or unloading anything

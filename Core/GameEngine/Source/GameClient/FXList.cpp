@@ -518,8 +518,8 @@ public:
 		m_offset.x = m_offset.y = m_offset.z = 0;
 		m_orientToObject = false;
 		m_attachToObject = false;
-		m_createAtGroundHeight = FALSE;
-		m_useCallersRadius = FALSE;
+		m_createAtGroundHeight = false;
+		m_useCallersRadius = false;
 		m_rotateX = m_rotateY = m_rotateZ = 0;
 	}
 

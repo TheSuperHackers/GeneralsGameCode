@@ -64,7 +64,7 @@ public:
 		m_defectionDetectionEnd = 0;
 		m_defectionDetectionFlashPhase = FALSE;
 		m_defectionDetectionStart = 0;
-		m_doDefectorFX = FALSE;
+		m_doDefectorFX = false;
 	}
 	// virtual destructor prototype provided by memory pool object
 
@@ -74,6 +74,6 @@ public:
 	virtual DisabledMaskType getDisabledTypesToProcess() const override { return DISABLEDMASK_ALL; }
 
 	// specific to this class.
-	void startDefectionTimer(UnsignedInt numFrames, Bool withDefectorFX = TRUE);
+	void startDefectionTimer(UnsignedInt numFrames, Bool withDefectorFX = true);
 
 };

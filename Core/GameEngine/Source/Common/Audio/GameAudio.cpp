@@ -151,14 +151,14 @@ const char *const AudioManager::MuteAudioReasonNames[] =
 
 // AudioManager Device Independent functions //////////////////////////////////////////////////////
 AudioManager::AudioManager() :
-	m_soundOn(TRUE),
-	m_sound3DOn(TRUE),
-	m_musicOn(TRUE),
-	m_speechOn(TRUE),
+	m_soundOn(true),
+	m_sound3DOn(true),
+	m_musicOn(true),
+	m_speechOn(true),
 	m_music(nullptr),
 	m_sound(nullptr),
-	m_surroundSpeakers(FALSE),
-	m_hardwareAccel(FALSE)
+	m_surroundSpeakers(false),
+	m_hardwareAccel(false)
 {
 	static_assert(ARRAY_SIZE(AudioManager::MuteAudioReasonNames) == MuteAudioReason_Count, "Incorrect array size");
 
@@ -174,7 +174,7 @@ AudioManager::AudioManager() :
 	m_systemSound3DVolume = 0.0f;
 	m_systemSoundVolume   = 0.0f;
 	m_systemSpeechVolume  = 0.0f;
-	m_volumeHasChanged			= FALSE;
+	m_volumeHasChanged			= false;
 	m_listenerOrientation.set(0.0, 1.0, 0.0);
 	theAudioHandlePool = AHSV_FirstHandle;
 	m_audioSettings = NEW AudioSettings;
@@ -182,7 +182,7 @@ AudioManager::AudioManager() :
 	m_silentAudioEvent = NEW AudioEventRTS;
 	m_savedValues = nullptr;
 	m_muteReasonBits = 0;
-	m_disallowSpeech = FALSE;
+	m_disallowSpeech = false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -279,7 +279,7 @@ void AudioManager::reset()
 	m_sound3DVolume = m_systemSound3DVolume;
 	m_speechVolume = m_systemSpeechVolume;
 
-	m_disallowSpeech = FALSE;
+	m_disallowSpeech = false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -431,7 +431,7 @@ AudioHandle AudioManager::addAudioEvent(const AudioEventRTS *eventToAdd)
 #if RETAIL_COMPATIBLE_CRC
 	const Bool logicalAudio = eventToAdd->getIsLogicalAudio();
 #else
-	const Bool logicalAudio = FALSE;
+	const Bool logicalAudio = false;
 #endif
 	const Bool notForLocal = !eventToAdd->getUninterruptible() && !shouldPlayLocally(eventToAdd);
 
@@ -979,11 +979,11 @@ Bool AudioManager::isCurrentProviderHardwareAccelerated()
 {
 	for (Int i = 0; i < MAX_HW_PROVIDERS; ++i) {
 		if (getProviderName(getSelectedProvider()) == m_audioSettings->m_preferred3DProvider[i]) {
-			return TRUE;
+			return true;
 		}
 	}
 
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -1007,38 +1007,38 @@ Bool AudioManager::shouldPlayLocally(const AudioEventRTS *audioEvent)
 
 	// Music should always play locally.
 	if (ei->m_soundType == AT_Music) {
-		return TRUE;
+		return true;
 	}
 
 	if (!BitIsSet(ei->m_type, (ST_PLAYER | ST_ALLIES | ST_ENEMIES | ST_EVERYONE))) {
 		DEBUG_CRASH(("No player restrictions specified for '%s'. Using Everyone.", ei->m_audioName.str()));
-		return TRUE;
+		return true;
 	}
 
 	if (BitIsSet(ei->m_type, ST_EVERYONE)) {
-		return TRUE;
+		return true;
 	}
 
 	Player *owningPlayer = ThePlayerList->getNthPlayer(audioEvent->getPlayerIndex());
 
 	if (BitIsSet(ei->m_type, ST_PLAYER) && BitIsSet(ei->m_type, ST_UI) && owningPlayer == nullptr) {
 		DEBUG_ASSERTCRASH(!TheGameLogic->isInGameLogicUpdate(), ("Playing %s sound -- player-based UI sound without specifying a player.", ei->m_audioName.str()));
-		return TRUE;
+		return true;
 	}
 
 	if (owningPlayer == nullptr) {
 		DEBUG_CRASH(("Sound '%s' expects an owning player, but the audio event that created it didn't specify one.", ei->m_audioName.str()));
-		return FALSE;
+		return false;
 	}
 
 	if( !localPlayer )
 	{
-		return FALSE;
+		return false;
 	}
 
 	const Team *localTeam = localPlayer->getDefaultTeam();
 	if (localTeam == nullptr) {
-		return FALSE;
+		return false;
 	}
 
 	if (BitIsSet(ei->m_type, ST_PLAYER))  {
@@ -1055,7 +1055,7 @@ Bool AudioManager::shouldPlayLocally(const AudioEventRTS *audioEvent)
 		return owningPlayer->getRelationship(localTeam) == ENEMIES;
 	}
 
-	return FALSE;
+	return false;
 }
 
 //-------------------------------------------------------------------------------------------------

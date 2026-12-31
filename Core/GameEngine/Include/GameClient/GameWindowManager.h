@@ -322,7 +322,7 @@ public:
 	/// @todo just for testing, remov this
 	Bool initTestGUI();
 
-	virtual GameWindow *getWindowUnderCursor( Int x, Int y, Bool ignoreEnabled = FALSE );	///< find the top window at the given coordinates
+	virtual GameWindow *getWindowUnderCursor( Int x, Int y, Bool ignoreEnabled = false );	///< find the top window at the given coordinates
 
 	//---------------------------------------------------------------------------
 	/////////////////////////////////////////////////////////////////////////////
