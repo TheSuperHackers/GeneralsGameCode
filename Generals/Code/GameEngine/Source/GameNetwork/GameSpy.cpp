@@ -685,8 +685,9 @@ static void PlayerUTMCallback(PEER peer, const char * nick,
 				Bool shouldUnaccept = false;
 				AsciiString key;
 				options.nextToken(&key, "=");
-				Int val = atoi(options.str()+1);
-				UnsignedInt uVal = atoi(options.str()+1);
+				const char* value = options.isEmpty() ? "" : options.str() + 1;
+				Int val = atoi(value);
+				UnsignedInt uVal = atoi(value);
 				DEBUG_LOG(("GameOpt request: key=%s, val=%s from player %d", key.str(), options.str(), slotNum));
 
 				GameSlot *slot = TheGameSpyGame->getSlot(slotNum);
