@@ -5698,6 +5698,12 @@ StateReturnType AIAttackState::update()
 			}
 		}
 
+		// TheSuperHackers @bugfix Cryo 23/12/2026 Fail when onEnter returned before it created the attack machine.
+		if (m_attackMachine == nullptr)
+		{
+			return STATE_FAILURE;
+		}
+
 		if (victim != m_attackMachine->getGoalObject())
 		{
 			// Our parent machine has changed the goal.  We need to reset to the new goal.  jba.

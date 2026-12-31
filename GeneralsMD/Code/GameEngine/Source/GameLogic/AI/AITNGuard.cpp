@@ -472,7 +472,7 @@ void AITNGuardOuterState::xfer( Xfer *xfer )
 /** Load post process */
 // ------------------------------------------------------------------------------------------------
 void AITNGuardOuterState::loadPostProcess()
-{						 AITNGuardOuterState
+{
 	onEnter();
 }
 
