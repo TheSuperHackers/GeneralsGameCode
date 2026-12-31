@@ -1176,7 +1176,6 @@ void OptionsMenuInit( WindowLayout *layout, void *userData )
 	}
 
 	// populate anti aliasing modes
-	AsciiString selectedAliasingMode = (*pref)["AntiAliasing"];
 	GadgetComboBoxReset(comboBoxAntiAliasing);
 	AsciiString temp;
 	Int i=0;
@@ -1186,12 +1185,10 @@ void OptionsMenuInit( WindowLayout *layout, void *userData )
 		str = TheGameText->fetch( temp );
 		index = GadgetComboBoxAddEntry(comboBoxAntiAliasing, str, color);
 	}
-	Int val = atoi(selectedAliasingMode.str());
+	Int val = pref->getAntiAliasing();
 	Int pos = 0;
 
 	// TheSuperHackers @info We are converting from human readable value to comboBox entry position
-	val = highestBit(val);
-
 	if (val == WW3D::MULTISAMPLE_MODE_NONE)
 		pos = OptionPreferences::AntiAliasingMode_OFF;
 	else if (val == WW3D::MULTISAMPLE_MODE_2X)
@@ -1201,10 +1198,6 @@ void OptionsMenuInit( WindowLayout *layout, void *userData )
 	else if (val == WW3D::MULTISAMPLE_MODE_8X)
 		pos = OptionPreferences::AntiAliasingMode_MSAA_8X;
 
-	if (val < 0 || val > WW3D::MULTISAMPLE_MODE_8X)
-	{
-		TheWritableGlobalData->m_antiAliasLevel = pos = 0;
-	}
 	GadgetComboBoxSetSelectedPos(comboBoxAntiAliasing, pos);
 
 	// get resolution from saved preferences file
