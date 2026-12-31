@@ -173,17 +173,13 @@ void W3DRiver::setupShader(const RenderSettings& settings) const
 		DX8Wrapper::Set_DX8_Texture_Stage_State(2, D3DTSS_ADDRESSU, D3DTADDRESS_WRAP);
 		DX8Wrapper::Set_DX8_Texture_Stage_State(2, D3DTSS_ADDRESSV, D3DTADDRESS_WRAP);
 
-		D3DXMATRIX curView;
+		D3DMATRIX curView;
 		DX8Wrapper::_Get_DX8_Transform(D3DTS_VIEW, curView);
-		D3DXMATRIX inv;
-		float det;
-		D3DXMatrixInverse(&inv, &det, &curView);
-		D3DXMATRIX scale;
-		D3DXMatrixScaling(&scale, NOISE_REPEAT_FACTOR, NOISE_REPEAT_FACTOR, 1);
-		D3DXMATRIX destMatrix = inv * scale;
-		D3DXMatrixTranslation(&scale, settings.phase, settings.phase, 0);
-		destMatrix = destMatrix * scale;
-		DX8Wrapper::_Set_DX8_Transform(D3DTS_TEXTURE2, destMatrix);
+		const Matrix4x4 inv = To_Matrix4x4(curView).Inverse();
+		Matrix3D scale(true);
+		scale.Scale(NOISE_REPEAT_FACTOR, NOISE_REPEAT_FACTOR, 1.0f);
+		const Matrix3D offset(Vector3(settings.phase, settings.phase, 0.0f));
+		DX8Wrapper::_Set_DX8_Transform(D3DTS_TEXTURE2, To_D3DMATRIX(offset * (scale * inv)));
 	}
 	device->SetTextureStageState(0, D3DTSS_MINFILTER, D3DTEXF_LINEAR);
 	device->SetTextureStageState(0, D3DTSS_MAGFILTER, D3DTEXF_LINEAR);
