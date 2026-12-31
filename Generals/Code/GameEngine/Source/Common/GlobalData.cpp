@@ -1065,7 +1065,8 @@ AsciiString GlobalData::getPath_UserData() const
 //-------------------------------------------------------------------------------------------------
 GlobalData::~GlobalData()
 {
-	DEBUG_ASSERTCRASH( TheWritableGlobalData->m_next == nullptr, ("~GlobalData: theOriginal is not original") );
+	// TheSuperHackers @bugfix DarBaala 29/12/2026 Allow deleting an override, only the original must have none left.
+	DEBUG_ASSERTCRASH( this != m_theOriginal || TheWritableGlobalData->m_next == nullptr, ("~GlobalData: theOriginal is not original") );
 
 	deleteInstance(m_weaponBonusSet);
 
@@ -1108,7 +1109,13 @@ GlobalData *GlobalData::newOverride()
 
 	// copy the data from the latest override (TheWritableGlobalData) to the newly created instance
 	DEBUG_ASSERTCRASH( TheWritableGlobalData, ("GlobalData::newOverride() - no existing data") );
+	WeaponBonusSet *weaponBonusSet = overrideData->m_weaponBonusSet;
 	*overrideData = *TheWritableGlobalData;
+
+	// TheSuperHackers @bugfix DarBaala 29/12/2026 Copy the weapon bonuses, because every instance deletes its own.
+	// The override shared the pointer of the original instance and deleted its weapon bonuses on reset.
+	*weaponBonusSet = *TheWritableGlobalData->m_weaponBonusSet;
+	overrideData->m_weaponBonusSet = weaponBonusSet;
 
 	//
 	// link the override to the previously created one, the link order is important here
@@ -1136,7 +1143,8 @@ void GlobalData::init()
 //-------------------------------------------------------------------------------------------------
 void GlobalData::reset()
 {
-	DEBUG_ASSERTCRASH(this == TheWritableGlobalData, ("calling reset on wrong GlobalData"));
+	// TheSuperHackers @bugfix DarBaala 29/12/2026 The registered subsystem is the original, also while an override is active.
+	DEBUG_ASSERTCRASH(this == GlobalData::m_theOriginal, ("calling reset on wrong GlobalData"));
 
 	//
 	// delete	any data instances that were loaded as an override and set the original
@@ -1146,7 +1154,9 @@ void GlobalData::reset()
 	{
 
 		// get next instance
-		GlobalData* next = m_next;
+		// TheSuperHackers @bugfix DarBaala 29/12/2026 Read it from the latest override and not from this original instance,
+		// which has no next instance. This loop never ended after a match on a map with GameData in its map.ini.
+		GlobalData* next = TheWritableGlobalData->m_next;
 
 		// delete the head of the global data list (the latest override)
 		delete TheWritableGlobalData;
