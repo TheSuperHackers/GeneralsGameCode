@@ -171,6 +171,8 @@ public:
 	// if the AI is idle, but subclasses might add further restrictions.
 	virtual Bool isAvailableForSupplying() const = 0;
 	virtual Bool isCurrentlyFerryingSupplies() const = 0;
+	// TheSuperHackers @feature Return true if a supply-dock command is queued (e.g. during USA Chinook takeoff/landing).
+	virtual Bool hasQueuedSupplyCommand() const { return FALSE; }
 	virtual Real getWarehouseScanDistance() const = 0; ///< How far can I look for a warehouse?
 
 	virtual void setForceWantingState(Bool v) = 0;

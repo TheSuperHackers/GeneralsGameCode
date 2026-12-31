@@ -930,6 +930,44 @@ public:
 	void groupGetHealed( Object *healDepot, CommandSourceType cmdSource );		///< go get healed at the heal depot
 	void groupGetRepaired( Object *repairDepot, CommandSourceType cmdSource );///< go get repaired at the repair depot
 	void groupEnter( Object *obj, CommandSourceType cmdSource );							///< enter the given object
+	// TheSuperHackers @feature Add Smart Load transport assignment and deterministic nearest-pair solver.
+	void groupSmartLoad( Object *preferredTransport, CommandSourceType cmdSource );	///< smart-load eligible members into nearest available friendly transports
+	static Bool isValidSmartLoadTransport( const Object *transport, const Player *player );
+	static Bool canSelectionSmartLoadNearTransport( const std::vector<const Object *> &selectedUnits,
+																									const Object *clickedTransport,
+																									CommandSourceType cmdSource );
+
+	/// Candidate (unit, transport) assignment pair ordered deterministically by 2D distance ascending.
+	struct SmartLoadCandidatePair
+	{
+		Int unitIndex;
+		Int transportIndex;
+		Real distSq;
+		ObjectID unitID;
+		ObjectID transportID;
+
+		bool operator<( const SmartLoadCandidatePair &other ) const
+		{
+			if( distSq != other.distSq )
+				return distSq < other.distSq;
+			if( unitID != other.unitID )
+				return unitID < other.unitID;
+			return transportID < other.transportID;
+		}
+	};
+
+	/// Checks whether a transport lies within the Smart Load range of a unit or the clicked transport.
+	static Bool isTransportInSmartLoadRange( const Coord3D &unitPos,
+																					 const Coord3D &transPos,
+																					 const Coord3D *preferredPos,
+																					 Bool isPreferredTransport,
+																					 Real maxRangeSq );
+
+	/// Greedily assigns closest (unit, transport) pairs without exceeding each transport's remaining slots.
+	/// Returns a vector of assigned transport indices per unit (-1 if unassigned).
+	static std::vector<Int> solveSmartLoadAssignments( const std::vector<Int> &unitSlotCosts,
+																										 std::vector<Int> &remainingSlots,
+																										 std::vector<SmartLoadCandidatePair> &pairs );
 	void groupDock( Object *obj, CommandSourceType cmdSource );							///< get near given object and wait for enter clearance
 	void groupExit( Object *objectToExit, CommandSourceType cmdSource );			///< get out of this Object
 	void groupEvacuate( CommandSourceType cmdSource );												///< empty its contents

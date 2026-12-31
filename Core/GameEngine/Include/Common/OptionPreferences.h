@@ -72,6 +72,10 @@ public:
 	Bool getRightMouseScrollWithAlternateMouseEnabled() const;
 	Bool getRetaliationModeEnabled();
 	Bool getDoubleClickAttackMoveEnabled();
+#if RTS_ZEROHOUR
+	// TheSuperHackers @feature Read Smart Load user preference from Options.ini.
+	Bool getSmartLoadEnabled() const;
+#endif
 	Int getJpegQuality() const;
 	Real getScrollFactor();
 	Bool getDrawScrollAnchor();

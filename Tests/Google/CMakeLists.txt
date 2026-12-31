@@ -3,6 +3,10 @@ add_subdirectory(Core)
 
 if(RTS_BUILD_ZEROHOUR)
     add_executable(z_googletest)
+    target_sources(z_googletest PRIVATE
+        GeneralsMD/GameEngine/GameLogic/AIGroupTest.cpp
+        GeneralsMD/GameEngine/GameLogic/OpenContainTest.cpp
+    )
     target_link_libraries(z_googletest PRIVATE
         corei_googletest
         z_gameenginedevice

@@ -98,6 +98,8 @@ public:
 	// prevent supply-ferry behavior in some cases (eg, when toting passengers)
 	virtual Bool isAvailableForSupplying() const override;
 	virtual Bool isCurrentlyFerryingSupplies() const override;
+	// TheSuperHackers @feature Report queued supply-dock commands during USA Chinook takeoff/landing.
+	virtual Bool hasQueuedSupplyCommand() const override;
 
 	virtual Bool isIdle() const override;
 

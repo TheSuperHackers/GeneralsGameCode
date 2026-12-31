@@ -38,6 +38,7 @@
 #include "GameLogic/Module/BodyModule.h"
 #include "GameLogic/Module/ContainModule.h"
 #include "GameLogic/Module/HackInternetAIUpdate.h"
+#include "GameLogic/Module/ContainModule.h"
 #include "GameLogic/Module/PhysicsUpdate.h"
 #include "GameLogic/Object.h"
 //#include "GameLogic/PartitionManager.h"
@@ -62,6 +63,32 @@ HackInternetAIUpdate::HackInternetAIUpdate( Thing *thing, const ModuleData* modu
 //-------------------------------------------------------------------------------------------------
 HackInternetAIUpdate::~HackInternetAIUpdate()
 {
+	clearPendingEnterReservation();
+}
+
+//-------------------------------------------------------------------------------------------------
+// TheSuperHackers @feature Return pending enter target while China Hacker is packing up.
+Object* HackInternetAIUpdate::getPendingEnterTarget() const
+{
+	if( !m_hasPendingCommand )
+		return nullptr;
+
+	AICommandParms parms( AICMD_NO_COMMAND, CMD_FROM_AI );
+	m_pendingCommand.reconstitute( parms );
+	if( parms.m_cmd == AICMD_ENTER )
+		return parms.m_obj;
+
+	return nullptr;
+}
+
+//-------------------------------------------------------------------------------------------------
+void HackInternetAIUpdate::clearPendingEnterReservation()
+{
+	Object *target = getPendingEnterTarget();
+	if( target && target->getContain() )
+	{
+		target->getContain()->onObjectWantsToEnterOrExit( getObject(), WANTS_NEITHER );
+	}
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -108,6 +135,7 @@ UpdateSleepTime HackInternetAIUpdate::update()
 		{
 			AICommandParms parms( AICMD_MOVE_TO_POSITION, CMD_FROM_AI );	// values don't matter, will be wiped by next line
 			m_pendingCommand.reconstitute( parms );
+			clearPendingEnterReservation();
 			m_hasPendingCommand = false;
 
  			aiDoCommand(&parms);
@@ -149,9 +177,16 @@ void HackInternetAIUpdate::aiDoCommand(const AICommandParms* parms)
 	//then
 	if( currentState == HACK_INTERNET || currentState == PACKING )
 	{
-		// nuke any existing pending cmd
+		// nuke any existing pending cmd and release any prior pending enter reservation
+		clearPendingEnterReservation();
 		m_pendingCommand.store(*parms);
 		m_hasPendingCommand = true;
+
+		// TheSuperHackers @feature Reserve pending transport slot while China Hacker packs up before entering.
+		if( parms->m_cmd == AICMD_ENTER && parms->m_obj && parms->m_obj->getContain() )
+		{
+			parms->m_obj->getContain()->onObjectWantsToEnterOrExit( getObject(), WANTS_TO_ENTER );
+		}
 
 		if( currentState == HACK_INTERNET )
 		{
@@ -162,6 +197,7 @@ void HackInternetAIUpdate::aiDoCommand(const AICommandParms* parms)
 		return;
 	}
 
+	clearPendingEnterReservation();
 	m_hasPendingCommand = false;
 	AIUpdateInterface::aiDoCommand(parms);
 }

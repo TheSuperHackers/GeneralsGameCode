@@ -1036,6 +1036,7 @@ InGameUI::InGameUI()
 
   m_inputEnabled = true;
 	m_isDragSelecting = false;
+	m_showSmartLoadCursorOverlay = false;
 	m_nextMoveHint = 0;
 	m_selectCount = 0;
 	m_frameSelectionChanged = 0;
@@ -2912,6 +2913,8 @@ void InGameUI::createCommandHint( const GameMessage *msg )
 		srcObj = (srcDraw ? srcDraw->getObject() : nullptr);
 	}
 
+	m_showSmartLoadCursorOverlay = false;
+
 	switch (m_mouseMode)
 	{
 		case MOUSEMODE_DEFAULT:
@@ -2974,6 +2977,12 @@ void InGameUI::createCommandHint( const GameMessage *msg )
 						break;
 					case GameMessage::MSG_ENTER_HINT:
 						setMouseCursor( Mouse::ENTER_FRIENDLY );
+						// TheSuperHackers @feature Show Smart Load lightbulb overlay for multi-unit selections hovering a valid friendly mobile transport.
+						if( TheGlobalData->m_smartLoadEnabled && getSelectCount() > 1 && obj &&
+								AIGroup::isValidSmartLoadTransport( obj, ThePlayerList->getLocalPlayer() ) )
+						{
+							m_showSmartLoadCursorOverlay = true;
+						}
 						break;
 					case GameMessage::MSG_CONVERT_TO_CARBOMB_HINT:
 					case GameMessage::MSG_HIJACK_HINT:
@@ -3157,6 +3166,9 @@ void InGameUI::setSelecting( Bool isSelecting )
 
 	//setMouseCursor( Mouse::SELECTING );
 	m_isSelecting = isSelecting;
+	// TheSuperHackers @feature Clear Smart Load cursor overlay when drag selection begins.
+	if( isSelecting )
+		m_showSmartLoadCursorOverlay = false;
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -4696,6 +4708,25 @@ Bool InGameUI::canSelectedObjectsDoAction( ActionType action, const Object *obje
 
 	// get selected list of drawables
 	const DrawableList *selected = getAllSelectedDrawables();
+
+	// TheSuperHackers @feature Use pending-aware, single-scan Smart Load eligibility for multi-unit transport hover/click.
+	if( action == ACTIONTYPE_ENTER_OBJECT &&
+			additionalChecking &&
+			rule == SELECTION_ANY &&
+			TheGlobalData->m_smartLoadEnabled &&
+			m_selectCount > 1 &&
+			objectToInteractWith &&
+			AIGroup::isValidSmartLoadTransport( objectToInteractWith, ThePlayerList->getLocalPlayer() ) )
+	{
+		std::vector<const Object *> selectedUnits;
+		selectedUnits.reserve( selected->size() );
+		for( DrawableListCIt selIt = selected->begin(); selIt != selected->end(); ++selIt )
+		{
+			if( *selIt && (*selIt)->getObject() )
+				selectedUnits.push_back( (*selIt)->getObject() );
+		}
+		return AIGroup::canSelectionSmartLoadNearTransport( selectedUnits, objectToInteractWith, CMD_FROM_PLAYER );
+	}
 
 	// set up counters for rule checking
 	Int count = 0;
