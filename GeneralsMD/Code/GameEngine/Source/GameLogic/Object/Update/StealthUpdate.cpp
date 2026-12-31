@@ -626,6 +626,11 @@ UpdateSleepTime StealthUpdate::update()
 		{
 			stealthDelay = stealthUpdate->getStealthDelay();
 		}
+		else
+		{
+			// TheSuperHackers @info Only mod data can remove the rider's default StealthUpdate. Use our own rules then, as allowedToStealth() does.
+			stealthDelay = getStealthUpdateModuleData()->m_stealthDelay;
+		}
 	}
 
 	UnsignedInt now = TheGameLogic->getFrame();
@@ -871,7 +876,8 @@ void StealthUpdate::markAsDetected(UnsignedInt numFrames)
 	Object *self = getObject();
 	Object *stealthOwner = calcStealthOwner();
 
-	UnsignedInt stealthDelay, orderIdlesToAttack;
+	UnsignedInt stealthDelay;
+	Bool orderIdlesToAttack;
 	if( self == stealthOwner )
 	{
 		const StealthUpdateModuleData *data = getStealthUpdateModuleData();
@@ -888,6 +894,13 @@ void StealthUpdate::markAsDetected(UnsignedInt numFrames)
 		{
 			stealthDelay = stealthUpdate->getStealthDelay();
 			orderIdlesToAttack = stealthUpdate->getOrderIdleEnemiesToAttackMeUponReveal();
+		}
+		else
+		{
+			// TheSuperHackers @info Only mod data can remove the rider's default StealthUpdate. Use our own rules then, as allowedToStealth() does.
+			const StealthUpdateModuleData* data = getStealthUpdateModuleData();
+			stealthDelay = data->m_stealthDelay;
+			orderIdlesToAttack = data->m_orderIdleEnemiesToAttackMeUponReveal;
 		}
 	}
 
