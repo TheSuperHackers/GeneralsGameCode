@@ -104,6 +104,7 @@ static Object *findBestTunnel(Player *ownerPlayer, const Coord3D *pos)
 {
 	if (!ownerPlayer) return nullptr; // should never happen, but hey.  jba.
 	TunnelTracker *tunnels = ownerPlayer->getTunnelSystem();
+	if (!tunnels) return nullptr; // TheSuperHackers @bugfix The neutral player has no tunnel system.
 	Object *bestTunnel = nullptr;
 	Real bestDistSqr = 0;
 	const std::list<ObjectID> *allTunnels = tunnels->getContainerList();
@@ -728,7 +729,8 @@ StateReturnType AITNGuardIdleState::update()
 		}
 		if (getMachineOwner()->getContainedBy()) {
 			Object *bestTunnel = findBestTunnel(owner->getControllingPlayer(), nemesis->getPosition());
-			ExitInterface* goalExitInterface = bestTunnel->getContain() ? bestTunnel->getContain()->getContainExitInterface() : nullptr;
+			// TheSuperHackers @bugfix There may be no tunnel to leave through.
+			ExitInterface* goalExitInterface = bestTunnel && bestTunnel->getContain() ? bestTunnel->getContain()->getContainExitInterface() : nullptr;
 			if( goalExitInterface == nullptr )
 				return STATE_FAILURE;
 
