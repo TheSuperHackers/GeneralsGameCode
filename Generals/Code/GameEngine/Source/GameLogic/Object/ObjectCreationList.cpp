@@ -1257,18 +1257,23 @@ protected:
 		{
 			Int pick = GameLogicRandomValue(0, m_names.size() - 1);
 
+#if RETAIL_COMPATIBLE_CRC
 			const ThingTemplate* tmpl;
 			if (m_nameAreObjects)
 				tmpl = TheThingFactory->findTemplate(m_names[pick]);
 			else
 			{
-				//this is using the generic debris type so it's probably safe to
-				//remove if requested by the GameLOD manager.
+				// TheSuperHackers @info Continuing here does affect the game logic, but the debris skip mask
+				// can be overridden by mods and maps, so removing this would likely only exacerbate the issue.
+				// The default INI files keep this inactive by setting the debris skip mask to 0.
 				if (TheGameLODManager->isDebrisSkipped())
 					continue;
 
 				tmpl = debrisTemplate;
 			}
+#else
+			const ThingTemplate* tmpl = (m_nameAreObjects) ? TheThingFactory->findTemplate(m_names[pick]) : debrisTemplate;
+#endif
 			DEBUG_ASSERTCRASH(tmpl, ("Object %s not found",m_names[pick].str()));
 			if (!tmpl)
 				continue;
