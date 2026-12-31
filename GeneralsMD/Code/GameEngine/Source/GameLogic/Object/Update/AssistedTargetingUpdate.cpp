@@ -137,7 +137,7 @@ void AssistedTargetingUpdate::makeFeedbackLaser( const ThingTemplate *laserTempl
 	// Give it a good basis in reality to ensure it can draw when on screen.
 	laser->setPosition(from->getPosition());
 
-	update->initLaser( getObject(), to, from->getPosition(), to->getPosition(), "" );
+	update->initLaser(getObject(), to, from->getPosition(), to->getPosition(), nullptr, nullptr, "");
 }
 
 //-------------------------------------------------------------------------------------------------

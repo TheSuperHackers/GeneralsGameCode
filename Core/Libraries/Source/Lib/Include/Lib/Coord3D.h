@@ -173,6 +173,20 @@ struct Coord3D
 		if (z < other.z)
 			z = other.z;
 	}
+
+	void lerp( const Coord3D &to, Real factor )
+	{
+		x += (to.x - x) * factor;
+		y += (to.y - y) * factor;
+		z += (to.z - z) * factor;
+	}
+
+	static Coord3D lerp( const Coord3D &from, const Coord3D &to, Real factor )
+	{
+		Coord3D c = from;
+		c.lerp(to, factor);
+		return c;
+	}
 };
 
 inline Coord3D operator+( const Coord3D &a, const Coord3D &b )

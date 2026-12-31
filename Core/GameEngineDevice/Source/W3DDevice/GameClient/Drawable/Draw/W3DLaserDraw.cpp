@@ -285,8 +285,8 @@ void W3DLaserDraw::doDrawModule(const Matrix3D* transformMtx)
 
 				//Get the desired direct line
 				Coord3D lineStart, lineEnd, lineVector;
-				lineStart.set( *update->getStartPos() );
-				lineEnd.set( *update->getEndPos() );
+				lineStart.set( *update->getCurrentStartPos() );
+				lineEnd.set( *update->getCurrentEndPos() );
 				//This is critical -- in the case we have sloped lines (at the end, we'll fix it)
 //				lineEnd.z = lineStart.z;
 
@@ -367,8 +367,8 @@ void W3DLaserDraw::doDrawModule(const Matrix3D* transformMtx)
 			else
 			{
 				//No arc -- way simpler!
-				laserPoints[ 0 ].Set( update->getStartPos()->x, update->getStartPos()->y, update->getStartPos()->z );
-				laserPoints[ 1 ].Set( update->getEndPos()->x, update->getEndPos()->y, update->getEndPos()->z );
+				laserPoints[ 0 ].Set( update->getCurrentStartPos()->x, update->getCurrentStartPos()->y, update->getCurrentStartPos()->z );
+				laserPoints[ 1 ].Set( update->getCurrentEndPos()->x, update->getCurrentEndPos()->y, update->getCurrentEndPos()->z );
 			}
 
 			//Get the color components for calculation purposes.

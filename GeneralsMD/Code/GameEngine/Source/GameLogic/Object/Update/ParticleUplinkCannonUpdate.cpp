@@ -524,6 +524,7 @@ UpdateSleepTime ParticleUplinkCannonUpdate::update()
 		const Bool isFiring = orbitalBirthFrame <= now && now < orbitalDeathFrame;
 		if ( isFiring )
 		{
+			const Coord3D previousTargetPosition = m_currentTargetPosition;
 
 			if( !m_manualTargetMode && !m_scriptedWaypointMode )
 			{
@@ -646,6 +647,9 @@ UpdateSleepTime ParticleUplinkCannonUpdate::update()
 			orbitPosition.set( m_currentTargetPosition );
 			orbitPosition.z += ORBITAL_BEAM_Z_OFFSET;
 
+			Coord3D previousOrbitPosition = previousTargetPosition;
+			previousOrbitPosition.z += ORBITAL_BEAM_Z_OFFSET;
+
 			Real scorchRadius = 0.0f;
 			Real damageRadius = 0.0f;
 			Real templateLaserRadius = 13.0f;
@@ -659,7 +663,7 @@ UpdateSleepTime ParticleUplinkCannonUpdate::update()
 				LaserUpdate *update = (LaserUpdate*)beam->findClientUpdateModule( nameKeyClientUpdate );
 				if( update )
 				{
-					update->initLaser( nullptr, nullptr, &orbitPosition, &m_currentTargetPosition, "" );
+					update->initLaser(nullptr, nullptr, &orbitPosition, &m_currentTargetPosition, &previousOrbitPosition, &previousTargetPosition, "");
 					// TheSuperHackers @logic-client-separation The GameLogic has a dependency on this drawable.
 					// The logical laser radius for the damage should probably be part of ParticleUplinkCannonUpdateModuleData.
 					templateLaserRadius = update->getTemplateLaserRadius();
@@ -669,6 +673,7 @@ UpdateSleepTime ParticleUplinkCannonUpdate::update()
 				audioPos.z += ORBITAL_BEAM_AUDIO_Z_OFFSET;
 				beam->setPosition( &audioPos );
 			}
+
 			// TheSuperHackers @refactor helmutbuhler/xezon 17/05/2025
 			// Originally the damageRadius was calculated with a value updated by LaserUpdate::clientUpdate.
 			// To no longer rely on GameClient updates, this class now maintains a copy of the LaserRadiusUpdate.
@@ -918,7 +923,7 @@ void ParticleUplinkCannonUpdate::createConnectorLasers( IntensityTypes intensity
 					LaserUpdate *update = (LaserUpdate*)beam->findClientUpdateModule( nameKeyClientUpdate );
 					if( update )
 					{
-						update->initLaser( nullptr, nullptr, &m_outerNodePositions[ i ], &m_connectorNodePosition, "" );
+						update->initLaser(nullptr, nullptr, &m_outerNodePositions[i], &m_connectorNodePosition, nullptr, nullptr, "");
 					}
 				}
 			}
@@ -1019,7 +1024,7 @@ void ParticleUplinkCannonUpdate::createGroundToOrbitLaser( UnsignedInt growthFra
 					Coord3D orbitPosition;
 					orbitPosition.set( m_laserOriginPosition );
 					orbitPosition.z += ORBITAL_BEAM_Z_OFFSET;
-					update->initLaser( nullptr, nullptr, &m_laserOriginPosition, &orbitPosition, "", growthFrames );
+					update->initLaser(nullptr, nullptr, &m_laserOriginPosition, &orbitPosition, nullptr, nullptr, "", growthFrames);
 				}
 			}
 		}
@@ -1058,7 +1063,7 @@ void ParticleUplinkCannonUpdate::createOrbitToTargetLaser( UnsignedInt growthFra
 					Coord3D orbitPosition;
 					orbitPosition.set( m_initialTargetPosition );
 					orbitPosition.z += ORBITAL_BEAM_Z_OFFSET;
-					update->initLaser( nullptr, nullptr, &orbitPosition, &m_initialTargetPosition, "", growthFrames );
+					update->initLaser(nullptr, nullptr, &orbitPosition, &m_initialTargetPosition, nullptr, nullptr, "", growthFrames);
 				}
 				Coord3D audioPos = m_initialTargetPosition;
 				audioPos.z += ORBITAL_BEAM_AUDIO_Z_OFFSET;
