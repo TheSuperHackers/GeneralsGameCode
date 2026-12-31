@@ -58,6 +58,7 @@
 #include "ddsfile.h"
 #include "bitmaphandler.h"
 #include "WWDebug/wwprofile.h"
+#include <Utility/bit_adapter.h>
 
 bool TextureLoader::TextureLoadSuspended;
 int TextureLoader::TextureInactiveOverrideTime = 0;
@@ -359,23 +360,9 @@ void TextureLoader::Validate_Texture_Size
 {
 	const D3DCAPS8& dx8caps=DX8Wrapper::Get_Current_Caps()->Get_DX8_Caps();
 
-	unsigned poweroftwowidth = 1;
-	while (poweroftwowidth < width)
-	{
-		poweroftwowidth <<= 1;
-	}
-
-	unsigned poweroftwoheight = 1;
-	while (poweroftwoheight < height)
-	{
-		poweroftwoheight <<= 1;
-	}
-
-	unsigned poweroftwodepth = 1;
-	while (poweroftwodepth < depth)
-	{
-		poweroftwodepth <<= 1;
-	}
+	unsigned int poweroftwowidth = std::bit_ceil(width);
+	unsigned int poweroftwoheight = std::bit_ceil(height);
+	unsigned int poweroftwodepth = std::bit_ceil(depth);
 
 	if (poweroftwowidth>dx8caps.MaxTextureWidth)
 	{
