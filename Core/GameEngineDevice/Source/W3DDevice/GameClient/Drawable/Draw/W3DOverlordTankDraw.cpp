@@ -86,7 +86,9 @@ void W3DOverlordTankDraw::doDrawModule(const Matrix3D* transformMtx)
 		)
 	{
 		Drawable *riderDraw = me->getContain()->friend_getRider()->getDrawable();
-		riderDraw->setColorTintEnvelope( *getDrawable()->getColorTintEnvelope() );
+		riderDraw->setInheritedTintStatus(getDrawable()->getTintStatus());
+		riderDraw->setFlashCount(getDrawable()->getFlashCount());
+		riderDraw->setFlashColor(getDrawable()->getFlashColor());
 
 		riderDraw->notifyDrawableDependencyCleared();
 		riderDraw->draw();
