@@ -983,112 +983,60 @@ UnsignedInt PathfindCell::costSoFar( PathfindCell *parent )
 
 Bool PathfindCell::typesMatch(const PathfindCell& targetCell, const PathfindCell& sourceCell)
 {
-	CellType targetType = targetCell.getType();
-	CellType srcType = sourceCell.getType();
-	if (targetType == srcType)
-	{
-		return true;
-	}
+	const CellType sourceType = sourceCell.getType();
+	const CellType targetType = targetCell.getType();
 
-	return false;
+	return sourceType == targetType;
 }
 
 Bool PathfindCell::waterGround(const PathfindCell& targetCell, const PathfindCell& sourceCell)
 {
-	CellType targetType = targetCell.getType();
-	CellType srcType = sourceCell.getType();
-	if ((targetType == CELL_CLEAR &&
-	     (srcType & CELL_WATER)))
-	{
-		return true;
-	}
-	if ((srcType == CELL_CLEAR &&
-	     (targetType & CELL_WATER)))
-	{
-		return true;
-	}
+	const CellType sourceType = sourceCell.getType();
+	const CellType targetType = targetCell.getType();
 
-	return false;
+#if RETAIL_COMPATIBLE_PATHFINDING
+	return (sourceType == CELL_CLEAR && (targetType & CELL_WATER)) || ((sourceType & CELL_WATER) && targetType == CELL_CLEAR);
+#else
+	return (sourceType == CELL_CLEAR && targetType == CELL_WATER) || (sourceType == CELL_WATER && targetType == CELL_CLEAR);
+#endif
 }
 
 Bool PathfindCell::groundRubble(const PathfindCell& targetCell, const PathfindCell& sourceCell)
 {
-	CellType targetType = targetCell.getType();
-	CellType srcType = sourceCell.getType();
-	if ((targetType == CELL_CLEAR &&
-	     (srcType == CELL_RUBBLE)))
-	{
-		return true;
-	}
-	if ((srcType == CELL_CLEAR &&
-	     (targetType == CELL_RUBBLE)))
-	{
-		return true;
-	}
+	const CellType sourceType = sourceCell.getType();
+	const CellType targetType = targetCell.getType();
 
-	return false;
+	return (sourceType == CELL_CLEAR && targetType == CELL_RUBBLE) || (sourceType == CELL_RUBBLE && targetType == CELL_CLEAR);
 }
 
 Bool PathfindCell::terrain(const PathfindCell& targetCell, const PathfindCell& sourceCell)
 {
-	Int targetType = targetCell.getType();
-	Int srcType = sourceCell.getType();
-	if (targetType == CELL_OBSTACLE)
-	{
-		targetType = CELL_CLEAR;
-	}
-	if (srcType == CELL_OBSTACLE)
-	{
-		srcType = CELL_CLEAR;
-	}
-	if (targetType == srcType)
+	const CellType sourceType = sourceCell.getType();
+	const CellType targetType = targetCell.getType();
+
+#if RTS_GENERALS && RETAIL_COMPATIBLE_PATHFINDING
+	if (sourceType == targetType)
 	{
 		return true;
 	}
-	return false;
+#endif
+
+	return (sourceType == CELL_CLEAR || sourceType == CELL_OBSTACLE) && (targetType == CELL_CLEAR || targetType == CELL_OBSTACLE);
 }
 
 Bool PathfindCell::crusherGround(const PathfindCell& targetCell, const PathfindCell& sourceCell)
 {
-	Int targetType = targetCell.getType();
-	Int srcType = sourceCell.getType();
-	if (targetType == CELL_OBSTACLE)
-	{
-		if (targetCell.isObstacleFence())
-		{
-			if (srcType == CELL_CLEAR)
-			{
-				return true;
-			}
-		}
-	}
-	if (srcType == CELL_OBSTACLE)
-	{
-		if (sourceCell.isObstacleFence())
-		{
-			if (targetType == CELL_CLEAR)
-			{
-				return true;
-			}
-		}
-	}
-	return false;
+	const CellType sourceType = sourceCell.getType();
+	const CellType targetType = targetCell.getType();
+
+	return (sourceType == CELL_CLEAR && targetType == CELL_OBSTACLE && targetCell.isObstacleFence()) ||
+		(sourceType == CELL_OBSTACLE && targetType == CELL_CLEAR && sourceCell.isObstacleFence());
 }
 
 Bool PathfindCell::groundCliff(const PathfindCell& targetCell, const PathfindCell& sourceCell)
 {
-	CellType targetType = targetCell.getType();
-	CellType srcType = sourceCell.getType();
+	const CellType sourceType = sourceCell.getType();
+	const CellType targetType = targetCell.getType();
 
-	if ((targetType == CELL_CLIFF) &&
-	    (srcType == CELL_CLEAR))
-	{
-		return true;
-	}
-	if ((targetType == CELL_CLEAR) &&
-	    (srcType == CELL_CLIFF))
-	{
-		return true;
-	}
-	return false;
+	return (sourceType == CELL_CLEAR && targetType == CELL_CLIFF) || (sourceType == CELL_CLIFF && targetType == CELL_CLEAR);
 }
