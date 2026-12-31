@@ -417,27 +417,27 @@ uint32 ChunkLoadClass::Read(void * buf,uint32 nbytes)
 uint32 ChunkLoadClass::Read(IOVector2Struct * v)
 {
 	assert(v != nullptr);
-	return Read(v,sizeof(v));
+	return Read(v,sizeof(*v));
 }
 
 
 uint32 ChunkLoadClass::Read(IOVector3Struct * v)
 {
 	assert(v != nullptr);
-	return Read(v,sizeof(v));
+	return Read(v,sizeof(*v));
 }
 
 
 uint32 ChunkLoadClass::Read(IOVector4Struct * v)
 {
 	assert(v != nullptr);
-	return Read(v,sizeof(v));
+	return Read(v,sizeof(*v));
 }
 
 
 uint32 ChunkLoadClass::Read(IOQuaternionStruct * q)
 {
 	assert(q != nullptr);
-	return Read(q,sizeof(q));
+	return Read(q,sizeof(*q));
 }
 

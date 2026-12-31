@@ -206,7 +206,7 @@ void doKeyUp(EntryData *e, UnicodeString mod )
 			}
 			else if( mod == ctrl )
 			{
-				e->text->setText( ctrl );
+				e->text->setText( alt );
 				e->charPos = e->text->getTextLength();
 				setKeyDown( mod, false );
 			}

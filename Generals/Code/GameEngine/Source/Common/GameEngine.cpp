@@ -793,7 +793,7 @@ void GameEngine::execute()
 							}
 							TheGameLogic->clearGameData();
 						}
-						TheGameEngine->setQuitting(TRUE);
+						setQuitting(TRUE);
 					}
 				}
 			}

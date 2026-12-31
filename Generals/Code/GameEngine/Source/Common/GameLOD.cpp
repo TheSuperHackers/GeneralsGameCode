@@ -312,7 +312,7 @@ LODPresetInfo *GameLODManager::newLODPreset(StaticGameLODLevel index)
 			return &m_lodPresets[index][m_numLevelPresets[index]-1];
 		}
 
-		DEBUG_CRASH(( "GameLODManager::newLODPreset - Too many presets defined for '%s'", TheGameLODManager->getStaticGameLODLevelName(index)));
+		DEBUG_CRASH(( "GameLODManager::newLODPreset - Too many presets defined for '%s'", getStaticGameLODLevelName(index)));
 	}
 
 	return nullptr;

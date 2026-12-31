@@ -1470,7 +1470,7 @@ bool GameLogic::onDebugKillSelection(MAYBE_UNUSED GameMessage *msg, AIGroupPtr &
 
 bool GameLogic::onDebugHurtObject(MAYBE_UNUSED GameMessage *msg)
 {
-	Object* objToHurt = TheGameLogic->findObjectByID( msg->getArgument( 0 )->objectID );
+	Object* objToHurt = findObjectByID( msg->getArgument( 0 )->objectID );
 	if (objToHurt)
 	{
 		DamageInfo damageInfo;
@@ -1486,7 +1486,7 @@ bool GameLogic::onDebugHurtObject(MAYBE_UNUSED GameMessage *msg)
 
 bool GameLogic::onDebugKillObject(MAYBE_UNUSED GameMessage *msg)
 {
-	Object* objToHurt = TheGameLogic->findObjectByID( msg->getArgument( 0 )->objectID );
+	Object* objToHurt = findObjectByID( msg->getArgument( 0 )->objectID );
 	if (objToHurt)
 	{
 		objToHurt->kill();

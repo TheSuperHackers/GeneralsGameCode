@@ -279,7 +279,7 @@ template <typename text> void StripSpacesFromMetaString ( text *string )
 			text esc;
 			slash = !slash;
 
-			if ( slash && (esc = *ptr) == 'n' || esc == 't' )
+			if ( slash && ((esc = *ptr) == 'n' || esc == 't') )
 			{
 					// remove last space
 					if ( last == ' ' )

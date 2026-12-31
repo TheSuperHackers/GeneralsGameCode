@@ -164,7 +164,7 @@ static void TimetToFileTime( time_t t, FILETIME& ft )
 
 static time_t FileTimeToTimet( const FILETIME& ft )
 {
-	LONGLONG ll = (ft.dwHighDateTime << 32) + ft.dwLowDateTime - 116444736000000000;
+	LONGLONG ll = ((LONGLONG)ft.dwHighDateTime << 32) + ft.dwLowDateTime - 116444736000000000;
 	ll /= 10000000;
 	return (time_t)ll;
 }
@@ -176,7 +176,7 @@ void FileInfo::set( const WIN32_FIND_DATA& info )
 	filename = info.cFileName;
 	for (int i=0; i<filename.size(); ++i)
 	{
-		char c[2] = { tolower(info.cFileName[i]), 0 };
+		char c[2] = { (char)tolower(info.cFileName[i]), 0 };
 		filename.replace(i, 1, c, 1);
 	}
 	creationTime = FileTimeToTimet(info.ftCreationTime);

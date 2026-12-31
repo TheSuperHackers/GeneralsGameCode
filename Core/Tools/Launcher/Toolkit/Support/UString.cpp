@@ -782,7 +782,7 @@ Int UString::Find(WChar c) const
 		return -1;
 		}
 
-	return ((ptr - mData) / sizeof(WChar));
+	return (ptr - mData);
 	}
 
 
@@ -835,7 +835,7 @@ Int UString::FindLast(WChar c) const
 		return -1;
 		}
 
-	return ((ptr - mData) / sizeof(WChar));
+	return (ptr - mData);
 	}
 
 

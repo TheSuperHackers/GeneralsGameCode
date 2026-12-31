@@ -1815,7 +1815,12 @@ static Int matchbotProfileID = 0;
 void quickmatchEnumPlayersCallback( PEER peer, PEERBool success, RoomType roomType, int index, const char * nick, int flags, void * param )
 {
 	PeerThreadClass *t = (PeerThreadClass *)param;
-	if (!t || !success || nick == nullptr || nick[0] == '\0')
+	if (!t)
+	{
+		return;
+	}
+
+	if (!success || nick == nullptr || nick[0] == '\0')
 	{
 		t->sawEndOfEnumPlayers();
 		return;

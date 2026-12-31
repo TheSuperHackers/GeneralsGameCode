@@ -44,9 +44,10 @@ void CatmullRomSpline3DClass::Update_Tangents()
 {
 	if (Keys.Count() < 2) {
 		for (int i=0; i<Keys.Count(); i++) {
-			Tangents[0].InTangent.Set(0,0,0);
-			Tangents[0].OutTangent.Set(0,0,0);
+			Tangents[i].InTangent.Set(0,0,0);
+			Tangents[i].OutTangent.Set(0,0,0);
 		}
+		return;
 	}
 
 	// first and last knot

@@ -782,7 +782,10 @@ Bool GUIEdit::readConfigFile( const char *filename )
 	Int version;
 	fscanf( fp, "GUIEdit Config file version '%d'\n", &version );
 	if( version != GUIEDIT_CONFIG_VERSION )
+	{
+		fclose( fp );
 		return FALSE;  // version has changed, use defaults again
+	}
 
 	// edit window background color
 	RGBColorReal backColor;
@@ -2461,7 +2464,7 @@ GameWindow *GUIEdit::newComboBox( GameWindow *parent,
 	//initialize combo box data
 
 	ComboBoxData *comboData = new ComboBoxData;
-	memset ( comboData, 0, sizeof(comboData));
+	memset ( comboData, 0, sizeof(ComboBoxData));
 
 	comboData->entryData = new EntryData;
 	memset ( comboData->entryData, 0, sizeof(EntryData));
