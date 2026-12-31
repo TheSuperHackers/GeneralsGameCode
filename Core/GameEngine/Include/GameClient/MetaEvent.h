@@ -488,6 +488,8 @@ public:
 	void verifyMetaMap();
 
 	const MetaMapRec *getFirstMetaMapRec() const { return m_metaMaps; }
+
+	Bool isPlainKeyDownMapped(MappableKeyType key) const; ///< a usable meta event without modifiers consumes the key down
 };
 
 extern MetaMap *TheMetaMap;
