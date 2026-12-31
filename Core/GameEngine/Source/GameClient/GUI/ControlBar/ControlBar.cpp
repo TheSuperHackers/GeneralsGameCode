@@ -196,6 +196,25 @@ void ControlBar::populatePurchaseScience( Player* player )
 	commandSet3 = findCommandSet(player->getPlayerTemplate()->getPurchaseScienceCommandSetRank3()); // TEMP WILL CHANGE TO PROPER WAY ONCE WORKING
 	commandSet8 = findCommandSet(player->getPlayerTemplate()->getPurchaseScienceCommandSetRank8()); // TEMP WILL CHANGE TO PROPER WAY ONCE WORKING
 
+	// TheSuperHackers @bugfix Alan0v 27/12/2026 Preserve an in-progress mouse press on a promotion button
+	// so repopulating the open panel on UI dirty refreshes does not cancel the click before mouse release.
+	GameWindow *pressedButton = nullptr;
+	const CommandButton *pressedCommand = nullptr;
+	if (m_contextParent[CP_PURCHASE_SCIENCE] != nullptr && !m_contextParent[CP_PURCHASE_SCIENCE]->winIsHidden())
+	{
+		GameWindow *grabWindow = TheWindowManager->winGetGrabWindow();
+		if (grabWindow != nullptr &&
+			m_contextParent[CP_PURCHASE_SCIENCE]->winIsChild(grabWindow) &&
+			!grabWindow->winIsHidden() &&
+			grabWindow->winGetEnabled() &&
+			BitIsSet(grabWindow->winGetInstanceData()->getState(), WIN_STATE_SELECTED))
+		{
+			pressedCommand = (const CommandButton *)GadgetButtonGetData(grabWindow);
+			if (pressedCommand != nullptr)
+				pressedButton = grabWindow;
+		}
+	}
+
 	for( i = 0; i < MAX_PURCHASE_SCIENCE_RANK_1; i++ )
 		if (m_sciencePurchaseWindowsRank1[i] != nullptr)
 			m_sciencePurchaseWindowsRank1[i]->winHide(TRUE);
@@ -401,6 +420,14 @@ void ControlBar::populatePurchaseScience( Player* player )
 
 		}
 
+	}
+
+	if (pressedButton != nullptr &&
+		!pressedButton->winIsHidden() &&
+		pressedButton->winGetEnabled() &&
+		GadgetButtonGetData(pressedButton) == pressedCommand)
+	{
+		BitSet(pressedButton->winGetInstanceData()->m_state, WIN_STATE_SELECTED);
 	}
 
 
