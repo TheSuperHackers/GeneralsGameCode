@@ -687,6 +687,15 @@ UpdateSleepTime DumbProjectileBehavior::update()
 	}
 	else
 	{
+#if !RETAIL_COMPATIBLE_CRC
+		// TheSuperHackers @bugfix bobtista 25/12/2026 Use the flight path end coordinates if the flight path consists of one curve point,
+		// because that curve point is always at the map origin.
+		if (m_flightPath.size() < 2)
+		{
+			flightStep = m_flightPathEnd;
+		}
+#endif
+
 		getObject()->setPosition(&flightStep);
 	}
 
