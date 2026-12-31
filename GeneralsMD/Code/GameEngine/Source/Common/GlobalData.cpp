@@ -1339,6 +1339,27 @@ UnsignedInt GlobalData::generateExeCRC()
 	return exeCRC.get();
 }
 
+// TheSuperHackers @info Converts to the ANSI code page. Returns false if the path has characters that do not exist in it.
+static Bool convertPathToAnsi(const UnicodeString& widePath, AsciiString& ansiPath)
+{
+#if defined(_MSC_VER) && (_MSC_VER < 1300)
+	// VC6 defines WC_NO_BEST_FIT_CHARS only for newer Windows targets
+	const DWORD WC_NO_BEST_FIT_CHARS = 0x00000400;
+#endif
+
+	// Without WC_NO_BEST_FIT_CHARS, characters replaced with a similar looking one are not reported in usedDefaultChar.
+	// Windows can use UTF-8 as the ANSI code page. It has all characters, but does not allow these parameters.
+	const Bool isUtf8 = GetACP() == CP_UTF8;
+	const DWORD flags = isUtf8 ? 0 : WC_NO_BEST_FIT_CHARS;
+	const Int size = WideCharToMultiByte(CP_ACP, flags, widePath.str(), -1, nullptr, 0, nullptr, nullptr);
+	if (size <= 0)
+		return false;
+
+	BOOL usedDefaultChar = FALSE;
+	WideCharToMultiByte(CP_ACP, flags, widePath.str(), -1, ansiPath.getBufferForRead(size - 1), size, nullptr, isUtf8 ? nullptr : &usedDefaultChar);
+	return !usedDefaultChar;
+}
+
 AsciiString GlobalData::BuildUserDataPathFromRegistry()
 {
 #if defined(_MSC_VER) && (_MSC_VER < 1300)
@@ -1365,8 +1386,25 @@ AsciiString GlobalData::BuildUserDataPathFromRegistry()
 		HRESULT hr = pSHGetKnownFolderPath(FOLDERID_Documents, KF_FLAG_DEFAULT, nullptr, &pszPath);
 
 		if (SUCCEEDED(hr) && pszPath) {
-			myDocumentsDirectory.translate(pszPath);
+			// TheSuperHackers @bugfix 23/12/2026 Convert the path to the ANSI code page instead of UTF-8,
+			// because it is used with ANSI file functions. Fixes missing user data with non ASCII folder names.
+			// The separator is appended before the conversion, because a multibyte character can end with byte 0x5C.
+			UnicodeString widePath = pszPath;
 			CoTaskMemFree(pszPath);
+			if (!widePath.endsWith(L"\\"))
+				widePath.concat(L'\\');
+
+			if (!convertPathToAnsi(widePath, myDocumentsDirectory)) {
+				// The path has characters that do not exist in the ANSI code page. Try the short path, which is usually plain ASCII.
+				UnicodeString shortPath;
+				const DWORD shortSize = GetShortPathNameW(widePath.str(), nullptr, 0);
+				if (shortSize > 0) {
+					GetShortPathNameW(widePath.str(), shortPath.getBufferForRead(shortSize - 1), shortSize);
+				}
+				if (shortPath.isEmpty() || !convertPathToAnsi(shortPath, myDocumentsDirectory)) {
+					DEBUG_LOG(("The Documents path '%ls' cannot be represented in the ANSI code page; user data will not be available", widePath.str()));
+				}
+			}
 		}
 	}
 	else {
