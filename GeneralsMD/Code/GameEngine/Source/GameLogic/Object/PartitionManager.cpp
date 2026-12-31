@@ -1627,7 +1627,7 @@ ObjectShroudStatus PartitionData::getShroudedStatus(Int playerIndex)
 		else if( shroudedCells == m_coiInUseCount )
 		{	m_shroudedness[playerIndex] = OBJECTSHROUD_SHROUDED;				// every cell I use is shrouded
 			m_everSeenByPlayer[playerIndex] = false; //force object as never seen by the player
-			if (m_ghostObject && m_shroudednessPrevious[playerIndex] == OBJECTSHROUD_FOGGED)
+			if (m_ghostObject)
 			{
 				//we are shrouding an area that used to be fogged so release our memory of what was there.
 				m_ghostObject->freeSnapShot(playerIndex);
@@ -1671,10 +1671,11 @@ ObjectShroudStatus PartitionData::getShroudedStatus(Int playerIndex)
 			//Record that this object was seen by the player.  This info will be used to show fogged enemy faction buildings.
 			m_everSeenByPlayer[playerIndex] = true;
 			m_shroudedness[playerIndex] = OBJECTSHROUD_CLEAR;
-			if (m_ghostObject && m_shroudednessPrevious[playerIndex] == OBJECTSHROUD_FOGGED)
+			if (m_ghostObject)
 			{
-				//object was previously fogged but now is visible so we no longer
-				//need a ghost object.
+				//object is visible now so we no longer need a ghost object.
+				// TheSuperHackers @bugfix Always free the snapshot. A neutral building that was never seen by this
+				// player changes from fogged to shrouded when an enemy captures it, but keeps its snapshot.
 				m_ghostObject->freeSnapShot(playerIndex);
 			}
 		}
@@ -1683,10 +1684,9 @@ ObjectShroudStatus PartitionData::getShroudedStatus(Int playerIndex)
 			//Record that this object was seen by the player.  This info will be used to show fogged enemy faction buildings.
 			m_everSeenByPlayer[playerIndex] = true;
 			m_shroudedness[playerIndex] = OBJECTSHROUD_PARTIAL_CLEAR;		// I am at least partially clear otherwise
-			if (m_ghostObject && m_shroudednessPrevious[playerIndex] == OBJECTSHROUD_FOGGED)
+			if (m_ghostObject)
 			{
-				//object was previously fogged but now is visible so we no longer
-				//need a ghost object.
+				//object is visible now so we no longer need a ghost object.
 				m_ghostObject->freeSnapShot(playerIndex);
 			}
 		}
