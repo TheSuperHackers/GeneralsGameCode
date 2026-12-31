@@ -67,6 +67,7 @@
 #include "WW3D2/mesh.h"
 #include "WW3D2/meshmdl.h"
 #include "Common/BitFlagsIO.h"
+#include <Utility/algorithm_adapter.h>
 
 
 //-------------------------------------------------------------------------------------------------
@@ -2501,7 +2502,7 @@ void W3DModelDraw::handleClientRecoil()
 		Int count = barrels.size();
 		Int recoilCount = recoils.size();
 		DEBUG_ASSERTCRASH(count == recoilCount, ("Barrel count != recoil count!"));
-		count = (count>recoilCount)?recoilCount:count;
+		count = std::min(count, recoilCount);
 		for (Int i = 0; i < count; ++i)
 		{
 			if (barrels[i].m_muzzleFlashBone != 0)

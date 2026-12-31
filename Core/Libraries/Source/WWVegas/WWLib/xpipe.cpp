@@ -36,6 +36,7 @@
 #include	"always.h"
 #include "XPIPE.h"
 #include	<stddef.h>
+#include <Utility/algorithm_adapter.h>
 
 
 //---------------------------------------------------------------------------------------------------------
@@ -54,7 +55,7 @@ int BufferPipe::Put(void const * source, int slen)
 		int len = slen;
 		if (BufferPtr.Get_Size() != 0) {
 			int theoretical_max = BufferPtr.Get_Size() - Index;
-			len = (slen < theoretical_max) ? slen : theoretical_max;
+			len = std::min(theoretical_max, slen);
 		}
 
 		if (len > 0) {

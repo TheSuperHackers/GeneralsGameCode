@@ -41,6 +41,7 @@
 
 #include "WWLib/always.h"
 #include <Utility/bit_adapter.h>
+#include <Utility/algorithm_adapter.h>
 #include "dllist.h"
 #include "d3d8.h"
 #include "WWMath/matrix4.h"
@@ -1116,8 +1117,8 @@ WWINLINE void DX8Wrapper::Clamp_Color(Vector4& color)
 #endif // defined(_MSC_VER) && _MSC_VER < 1300
 
 	for (int i=0;i<4;++i) {
-		float f=(color[i]<0.0f) ? 0.0f : color[i];
-		color[i]=(f>1.0f) ? 1.0f : f;
+		float f=std::max(color[i], 0.0f);
+		color[i]=std::min(f, 1.0f);
 	}
 }
 

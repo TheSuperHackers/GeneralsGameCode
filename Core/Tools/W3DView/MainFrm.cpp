@@ -79,6 +79,7 @@
 
 //#undef STRICT
 #include "WW3D2/ww3d.h"
+#include <Utility/algorithm_adapter.h>
 
 
 #ifdef RTS_DEBUG
@@ -111,12 +112,12 @@ __inline void Adjust_Light_Intensity (Vector3 &color, float inc)
 	color.X = color.X + inc;
 	color.Y = color.Y + inc;
 	color.Z = color.Z + inc;
-	color.X = (color.X < 0) ? 0 : color.X;
-	color.Y = (color.Y < 0) ? 0 : color.Y;
-	color.Z = (color.Z < 0) ? 0 : color.Z;
-	color.X = (color.X > 1.0F) ? 1.0F : color.X;
-	color.Y = (color.Y > 1.0F) ? 1.0F : color.Y;
-	color.Z = (color.Z > 1.0F) ? 1.0F : color.Z;
+	color.X = std::max (color.X, 0.0F);
+	color.Y = std::max (color.Y, 0.0F);
+	color.Z = std::max (color.Z, 0.0F);
+	color.X = std::min (color.X, 1.0F);
+	color.Y = std::min (color.Y, 1.0F);
+	color.Z = std::min (color.Z, 1.0F);
 }
 
 

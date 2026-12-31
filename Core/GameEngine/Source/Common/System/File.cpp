@@ -52,6 +52,7 @@
 
 
 #include "Common/file.h"
+#include <Utility/algorithm_adapter.h>
 
 
 //----------------------------------------------------------------------------
@@ -221,7 +222,7 @@ Int File::size()
 
 	seek( pos, START );
 
-	return size < 0 ? 0 : size;
+	return std::max(size, 0);
 }
 
 //============================================================================

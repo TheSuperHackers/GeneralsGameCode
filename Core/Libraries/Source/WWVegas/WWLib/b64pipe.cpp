@@ -35,6 +35,7 @@
 #include	"always.h"
 #include	"b64pipe.h"
 #include	"base64.h"
+#include <Utility/algorithm_adapter.h>
 
 
 // Base64 encodes or decodes the data (as specified in the pipe's constructor). The nature of Base64
@@ -66,7 +67,7 @@ int Base64Pipe::Put(void const * source, int slen)
 	}
 
 	if (Counter > 0) {
-		int len = (slen < (fromsize-Counter)) ? slen : (fromsize-Counter);
+		int len = std::min(fromsize - Counter, slen);
 		memmove(&from[Counter], source, len);
 		Counter += len;
 		slen -= len;

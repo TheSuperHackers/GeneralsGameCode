@@ -38,6 +38,7 @@
 
 #include "robjlist.h"
 #include "WW3D2/w3d_file.h"
+#include <Utility/algorithm_adapter.h>
 
 class RenderInfoClass;
 
@@ -71,8 +72,8 @@ class DefaultStaticSortListClass : public StaticSortListClass
 		unsigned int 	Get_Min_Sort() const 			{return MinSort;};
 		unsigned int 	Get_Max_Sort() const 			{return MaxSort;};
 
-		void				Set_Min_Sort(unsigned int value)	{MinSort = (value > MAX_SORT_LEVEL) ? MAX_SORT_LEVEL : value;}
-		void				Set_Max_Sort(unsigned int value)	{MaxSort = (value > MAX_SORT_LEVEL) ? MAX_SORT_LEVEL : value;}
+		void				Set_Min_Sort(unsigned int value)	{MinSort = std::min<unsigned int>(value, MAX_SORT_LEVEL);}
+		void				Set_Max_Sort(unsigned int value)	{MaxSort = std::min<unsigned int>(value, MAX_SORT_LEVEL);}
 
 	private:
 		// These are for use by controlling classes to allow control of what levels

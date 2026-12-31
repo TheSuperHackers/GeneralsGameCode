@@ -465,7 +465,7 @@ ColorBarClass::Paint_Bar_Vert
 
 		// Loop through all rows of color in this 'switch'
 		int end_pos = m_ColorPoints[color_point].EndPos;
-		end_pos = (end_pos > (y_pos + height)) ? (y_pos + height) : end_pos;
+		end_pos = std::min (end_pos, y_pos + height);
 		for (; row < m_ColorPoints[color_point].EndPos; row ++) {
 
 			// Paint a complete row of color data
@@ -520,7 +520,7 @@ ColorBarClass::Paint_Bar_Horz
 
 			// Loop through all columns of color in this 'switch'
 			int end_pos = m_ColorPoints[color_point].EndPos;
-			end_pos = (end_pos > (x_pos + width)) ? (x_pos + width) : end_pos;
+			end_pos = std::min (end_pos, x_pos + width);
 			for (; col < m_ColorPoints[color_point].EndPos; col ++) {
 
 				// Paint a complete column of color data
@@ -579,7 +579,7 @@ ColorBarClass::Paint_Bar_Horz
 
 			// Loop through all columns of color in this 'switch'
 			int end_pos = m_ColorPoints[color_point].EndPos;
-			end_pos = (end_pos > (x_pos + width)) ? (x_pos + width) : end_pos;
+			end_pos = std::min (end_pos, x_pos + width);
 			for (; col < m_ColorPoints[color_point].EndPos; col ++) {
 
 				// Paint a complete column of color data

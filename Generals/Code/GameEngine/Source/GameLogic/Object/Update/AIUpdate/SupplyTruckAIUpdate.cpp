@@ -40,6 +40,7 @@
 
 #include "GameClient/Drawable.h"
 #include "GameClient/InGameUI.h"
+#include <Utility/algorithm_adapter.h>
 
 
 #define NO_DEBUG_SUPPLY_STATE
@@ -98,7 +99,7 @@ UpdateSleepTime SupplyTruckAIUpdate::update()
 
 	// extend
 	UpdateSleepTime ret = AIUpdateInterface::update();
-	return (mine < ret) ? mine : ret;
+	return std::min(ret, mine);
 }
 
 //-------------------------------------------------------------------------------------------------
