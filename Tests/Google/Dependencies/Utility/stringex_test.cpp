@@ -26,3 +26,30 @@ TEST(StringEx, StrlcpyTruncatesAndTerminates)
 	EXPECT_EQ(strlcpy_t(buffer, "hello"), 5u);
 	EXPECT_STREQ(buffer, "hel");
 }
+
+TEST(StringEx, StrnlenStopsAtNullOrMaxlen)
+{
+	const char buffer[] = { 'a', 'b', 'c', '\0' };
+	EXPECT_EQ(strnlen_t(buffer, 2), 2u);
+	EXPECT_EQ(strnlen_t(buffer, 0), 0u);
+	// maxlen larger than the buffer must stop at the null without forming a pointer past it.
+	EXPECT_EQ(strnlen_t(buffer, static_cast<size_t>(-1)), 3u);
+}
+
+TEST(StringEx, StartsWithAndEndsWith)
+{
+	EXPECT_TRUE(startsWith("hello", "he"));
+	EXPECT_TRUE(startsWith("hello", "hello"));
+	EXPECT_TRUE(startsWith("hello", ""));
+	EXPECT_FALSE(startsWith("hello", "hex"));
+	EXPECT_FALSE(startsWith("he", "hello"));
+
+	EXPECT_TRUE(endsWith("hello", "lo"));
+	EXPECT_TRUE(endsWith("hello", "hello"));
+	EXPECT_TRUE(endsWith("hello", ""));
+	EXPECT_FALSE(endsWith("hello", "Lo"));
+	EXPECT_FALSE(endsWith("lo", "hello"));
+
+	EXPECT_TRUE(startsWith(L"hello", L"he"));
+	EXPECT_FALSE(endsWith(L"hello", L"he"));
+}
