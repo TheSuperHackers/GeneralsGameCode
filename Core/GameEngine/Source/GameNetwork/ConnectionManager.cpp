@@ -301,6 +301,7 @@ void ConnectionManager::init()
 	for (i = 0; i < MAX_SLOTS; ++i) {
 		m_packetRouterFallback[i] = -1;
 	}
+	m_currentSenderAddr = 0;
 
 	for (i = 0; i < MAX_SLOTS; ++i) {
 		deleteInstance(m_frameData[i]);
@@ -474,6 +475,7 @@ void ConnectionManager::doRelay() {
 
 			// Get the command list from the packet.
 			NetCommandList *cmdList = packet.getCommandList();
+			m_currentSenderAddr = m_transport->m_inBuffer[i].addr;
 
 			// Iterate through the commands in this packet and send them to the proper connections.
 			for (NetCommandRef* cmd = cmdList->getFirstMessage(); cmd; cmd = cmd->getNext()) {
@@ -497,6 +499,8 @@ void ConnectionManager::doRelay() {
 			break;
 		}
 	}
+
+	m_currentSenderAddr = 0;
 
 	NetCommandList *cmdList = m_netCommandWrapperList->getReadyCommands();
 	for (NetCommandRef* cmd = cmdList->getFirstMessage(); cmd; cmd = cmd->getNext()) {
@@ -2591,4 +2595,12 @@ void ConnectionManager::requestFrameDataResend(Int playerID, UnsignedInt frame) 
 	}
 
 	msg->detach();
+}
+
+Bool ConnectionManager::isCurrentSender(Int playerID) const {
+	if ((playerID < 0) || (playerID >= MAX_SLOTS) || (m_connections[playerID] == nullptr)) {
+		return FALSE;
+	}
+	// The port is not compared, a NAT can send from a different port than the one it receives on.
+	return m_connections[playerID]->getUser()->GetIPAddr() == m_currentSenderAddr;
 }

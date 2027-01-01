@@ -133,6 +133,7 @@ public:
 	void notifyOthersOfNewFrame(UnsignedInt frame);
 
 	UnsignedInt getNextPacketRouterSlot(UnsignedInt playerID); ///< returns the packet router player that comes after the given player.
+	Bool isCurrentSender(Int playerID) const; ///< returns true if the packet being processed came from the IP address of this player.
 
 	Int getAverageFPS();
 	Int getSlotAverageFPS(Int slot);
@@ -194,6 +195,7 @@ private:
 
 	NetCommandList *m_pendingCommands;
 	NetCommandList *m_relayedCommands;
+	UnsignedInt m_currentSenderAddr;
 
 	FrameMetrics m_frameMetrics;
 
