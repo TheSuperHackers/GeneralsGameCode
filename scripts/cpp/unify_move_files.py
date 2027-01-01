@@ -767,6 +767,9 @@ def main():
     #unify_file(Game.ZEROHOUR, "GameEngine/Include/GameClient/Eva.h", Game.CORE, "GameEngine/Include/GameClient/Eva.h")
     #unify_file(Game.ZEROHOUR, "GameEngine/Source/GameClient/Eva.cpp", Game.CORE, "GameEngine/Source/GameClient/Eva.cpp")
 
+    #unify_file(Game.ZEROHOUR, "GameEngine/Include/GameLogic/Module/SpyVisionUpdate.h", Game.CORE, "GameEngine/Include/GameLogic/Module/SpyVisionUpdate.h")
+    #unify_file(Game.ZEROHOUR, "GameEngine/Source/GameLogic/Object/Update/SpyVisionUpdate.cpp", Game.CORE, "GameEngine/Source/GameLogic/Object/Update/SpyVisionUpdate.cpp")
+
     return
 
 
