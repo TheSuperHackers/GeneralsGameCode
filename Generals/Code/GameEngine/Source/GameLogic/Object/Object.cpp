@@ -205,7 +205,8 @@ Object::Object( const ThingTemplate *tt, const ObjectStatusMaskType &objectStatu
 	m_smcUntil(NEVER),
 	m_privateStatus(0),
 	m_formationID(NO_FORMATION_ID),
-	m_isReceivingDifficultyBonus(FALSE)
+	m_isReceivingDifficultyBonus(FALSE),
+	m_visionSpiedMask (PLAYERMASK_NONE)
 {
 #if defined(RTS_DEBUG)
 	m_hasDiedAlready = false;
@@ -223,6 +224,11 @@ Object::Object( const ThingTemplate *tt, const ObjectStatusMaskType &objectStatu
 
 	m_formationOffset.x = m_formationOffset.y = 0.0f;
 	m_iPos.zero();
+	for (i = 0; i < MAX_PLAYER_COUNT; ++i)
+	{
+		m_visionSpiedBy[i] = 0;
+	}
+
 	for( i = 0; i < DISABLED_COUNT; i++ )
 	{
 		m_disabledTillFrame[ i ] = NEVER;
@@ -1373,7 +1379,7 @@ Bool Object::getAmmoPipShowingInfo(Int& numTotal, Int& numFull) const
 	where we already know that isAbleToAttack() == true. so you should always
 	call isAbleToAttack prior to calling this! (srj)
 */
-CanAttackResult Object::getAbleToAttackSpecificObject( AbleToAttackType t, const Object* target, CommandSourceType commandSource ) const
+CanAttackResult Object::getAbleToAttackSpecificObject( AbleToAttackType t, const Object* target, CommandSourceType commandSource, WeaponSlotType specificSlot ) const
 {
 	// NO! BAD! WRONG!
 	// If we can't attack at all, then we cannot attack this
@@ -1381,14 +1387,14 @@ CanAttackResult Object::getAbleToAttackSpecificObject( AbleToAttackType t, const
 	//	return FALSE;
 
 	// Otherwise leave it up to our weapons.
-	return m_weaponSet.getAbleToAttackSpecificObject( t, this, target, commandSource );
+	return m_weaponSet.getAbleToAttackSpecificObject( t, this, target, commandSource, specificSlot );
 }
 
 //=============================================================================
 //Used for base defenses and otherwise stationary units to see if you can attack a position potentially out of range.
-CanAttackResult Object::getAbleToUseWeaponAgainstTarget( AbleToAttackType attackType, const Object *victim, const Coord3D *pos, CommandSourceType commandSource ) const
+CanAttackResult Object::getAbleToUseWeaponAgainstTarget( AbleToAttackType attackType, const Object *victim, const Coord3D *pos, CommandSourceType commandSource, WeaponSlotType specificSlot ) const
 {
-	return m_weaponSet.getAbleToUseWeaponAgainstTarget( attackType, this, victim, pos, commandSource );
+	return m_weaponSet.getAbleToUseWeaponAgainstTarget( attackType, this, victim, pos, commandSource, specificSlot );
 }
 
 
@@ -3642,6 +3648,7 @@ void Object::crc( Xfer *xfer )
 	*    TheSuperHackers @tweak Serialize all object status types (m_status) and disabled types (m_disabledTillFrame)
 	*    including Zero Hour specific entries.
 	* 9: Extra sighting for reveal to all with different range units (Added in Zero Hour)
+	*    TheSuperHackers @info Also xfers m_visionSpiedBy and m_visionSpiedMask in Generals (Added in Zero Hour)
 	*/
 //-------------------------------------------------------------------------------------------------
 void Object::xfer( Xfer *xfer )
@@ -3760,6 +3767,17 @@ void Object::xfer( Xfer *xfer )
 
 	// sighting info, last shroud - must be saved cause we save PartitionCell::m_shroudLevel
 	xfer->xferSnapshot( m_partitionLastShroud );
+
+#if RTS_GENERALS
+	if( version >= 9 )
+#endif
+	{
+		// vision spied by
+		xfer->xferUser( m_visionSpiedBy, sizeof( Int ) * MAX_PLAYER_COUNT );
+
+		// vision spied by mask
+		xfer->xferUser( &m_visionSpiedMask, sizeof( PlayerMaskType ) );
+	}
 
 	// sighting info, last threat
 	// John M says we don't need to save this (CBD)
@@ -4628,7 +4646,7 @@ void Object::look()
 					}
 
 					// Other players can also be looking through our eyes.
-#if RTS_GENERALS
+#if RTS_GENERALS && RETAIL_COMPATIBLE_CRC
 					lookingMask |= controller->getVisionSpiedMask();
 #else
 					lookingMask |= m_visionSpiedMask;
@@ -4891,6 +4909,41 @@ Real Object::getShroudRange() const
 void Object::setShroudRange( Real newShroudRange )
 {
 	m_shroudRange = newShroudRange;
+}
+
+//-------------------------------------------------------------------------------------------------
+void Object::setVisionSpied(Bool setting, Int byWhom)
+{
+	Bool needRefresh = FALSE; // If this setting is an edge trigger on the reference count, I need to refresh
+
+	if( setting )
+	{
+		m_visionSpiedBy[ byWhom ] = m_visionSpiedBy[ byWhom ] + 1;
+		if( m_visionSpiedBy[ byWhom ] == 1 )
+			needRefresh = TRUE;
+	}
+	else
+	{
+		m_visionSpiedBy[ byWhom ] = m_visionSpiedBy[ byWhom ] - 1;
+		if( m_visionSpiedBy[ byWhom ] == 0 )
+			needRefresh = TRUE;
+	}
+
+	if( needRefresh )
+	{
+		PlayerMaskType workingMask = 0;
+		for (Int i = 0; i < MAX_PLAYER_COUNT; ++i)
+		{
+			if( m_visionSpiedBy[i] > 0 )
+				BitSet( workingMask, ( 1 << i ) );
+			else
+				BitClear( workingMask, ( 1 << i ) );
+		}
+
+		m_visionSpiedMask = workingMask;
+
+		handlePartitionCellMaintenance();
+	}
 }
 
 //-------------------------------------------------------------------------------------------------
